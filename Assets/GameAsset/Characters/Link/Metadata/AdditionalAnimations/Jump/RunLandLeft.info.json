@@ -1,0 +1,28 @@
+{
+  "name": "RunLandLeft",
+  "source_animation": "Nml_Move_Run_Land_FootL",
+  "source_file": "Model/Player_Animation.anim.bfres.zs",
+  "source_frame_count": 9,
+  "source_timebase_fps": 30,
+  "export_frame_count": 18,
+  "export_fps": 60,
+  "duration_seconds": 0.3,
+  "loop": false,
+  "animated_bones": 63,
+  "rig_bones": 224,
+  "baked_frame_samples": 19,
+  "in_place": true,
+  "in_place_axes": "source X/Z; vertical source Y preserved",
+  "root_yaw_removed_for_character_controller": false,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.1500001709573553
+  ],
+  "original_root_motion_fbx": "Link_RunLandLeft_RootMotion.fbx",
+  "unity_loop_pose_correction": false,
+  "max_sampled_bone_movement_meters": 0.48647733729898596,
+  "max_endpoint_bone_gap_meters": 0.4131072568126551,
+  "source_timebase_note": "30 source frames/second is the existing project's conversion convention, not a verified game runtime clock.",
+  "fbx_sha256": "977f791f49478c31a43258dfbd5a4495708c0b12fdecf5774d53b6c2e8678c46"
+}

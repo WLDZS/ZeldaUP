@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/SoldierConstruct_Death.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/DeathInfo.json",
+    "sourceFbxSha256": "9b51347c040eee69dcd15dd0df4c0daf1881632ccae7a5f12afe6cf0e29bb505",
+    "sourceInfoSha256": "b020b1ace6d11bfb2cc713932417499e50404b5b0580f39bbc48879563b62360",
+    "clipAsset": "Assets/Characters/SoldierConstruct/Animations/Clips/Death.anim"
+}

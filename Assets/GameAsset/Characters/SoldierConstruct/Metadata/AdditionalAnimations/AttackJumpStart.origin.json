@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/SoldierConstruct_AttackJumpStart.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/AttackJumpStartInfo.json",
+    "sourceFbxSha256": "8e7dd445be679e67b2ca467ccff2591133c337fe22dcf0e86fff913981f22259",
+    "sourceInfoSha256": "7ed33dedff754dca65c05b120ea77ad9a1b5cee78c2027b3769fba5ae18124f7",
+    "clipAsset": "Assets/Characters/SoldierConstruct/Animations/Clips/AttackJumpStart.anim"
+}

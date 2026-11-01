@@ -1,0 +1,28 @@
+{
+  "name": "Walk",
+  "source_animation": "Walk",
+  "source_file": "Model/Enemy_Zonau_Robot_Junior_Animation.anim.bfres.zs",
+  "source_frame_count": 100,
+  "source_timebase_fps": 30,
+  "export_fps": 60,
+  "export_frame_count": 200,
+  "duration_seconds": 3.3333333333333335,
+  "loop": true,
+  "in_place": true,
+  "animated_bones": 55,
+  "rig_bones": 57,
+  "baked_frame_samples": 201,
+  "original_cubic_tracks": 155,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_sampled_bone_movement_meters": 0.31949543760996985,
+  "scale_mode": "MAYA",
+  "scale_compensation_helpers": [],
+  "maximum_source_matrix_error": 8.940696716308594e-07,
+  "non_unit_scale_tracks": [],
+  "source_timebase_note": "30 source frames/second follows the project's source animation time convention; per-state original playback multipliers are not baked.",
+  "original_root_motion_fbx": "SoldierConstruct_Walk_RootMotion.fbx"
+}

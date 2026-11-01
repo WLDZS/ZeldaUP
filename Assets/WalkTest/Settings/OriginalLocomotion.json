@@ -1,0 +1,376 @@
+{
+  "source_file": "AS/Player.root.asb.zs",
+  "source_asb_sha256": "8e298494551db978a417a273cf22ed54ca0e3dae6045fc7d3f291aac3e777772",
+  "main_build_id": "082ce09b06e33a123cb1e2770f5f9147709033db000000000000000000000000",
+  "parser": "https://github.com/dt-12345/asb",
+  "parser_commit": "cdb25f3c8678f25ade73769d83be507e4432b0bf",
+  "command": {
+    "Name": "Move",
+    "Unknown 1": -1.0,
+    "Ignore Same Command": false,
+    "Interpolation Type": 0,
+    "GUID": "34030a43-30fc-458f-9dba-fb481ce708c8",
+    "Node Index": 89
+  },
+  "walkAnimationRate": 0.8999999761581421,
+  "runAnimationRate": 1.5,
+  "dashAnimationRate": 1.75,
+  "blendBlackboard": "LeftStickLength",
+  "walkBranchInterval": [
+    0.0,
+    0.9900000095367432
+  ],
+  "runBranchInterval": [
+    0.5,
+    1.0
+  ],
+  "inputCalcAdjustValue": 0.05000000074505806,
+  "fadeFrameInitial": 3.0,
+  "fadeFrameStInitial": 5.0,
+  "evidence_nodes": [
+    {
+      "Node Index": 89,
+      "Node Type": "Sequential",
+      "No State Transition": true,
+      "Tags": [
+        "Move"
+      ],
+      "GUID": "c57849b0-01bd-406e-be3e-f69bb0e029c7",
+      "Body": {
+        "Use Sync Range Mult": false,
+        "Sync Range Mult": 0,
+        "Unknown 3": 0,
+        "Child Nodes": [
+          90,
+          170
+        ]
+      }
+    },
+    {
+      "Node Index": 170,
+      "Node Type": "PreviousTagSelector",
+      "No State Transition": true,
+      "GUID": "0e72e9c7-6466-4401-9983-e17e8977cbf5",
+      "Body": {
+        "Tag Set Index": 0,
+        "Child Nodes": [
+          {
+            "Tags": [
+              "LockOnMove"
+            ],
+            "Node Index": 126
+          },
+          {
+            "Tags": [
+              "LandRightFoot"
+            ],
+            "Node Index": 185
+          },
+          {
+            "Tags": [
+              "LandLeftFoot"
+            ],
+            "Node Index": 252
+          },
+          {
+            "Tags": [],
+            "Node Index": 171
+          }
+        ]
+      }
+    },
+    {
+      "Node Index": 171,
+      "Node Type": "OneDimensionalBlender",
+      "No State Transition": true,
+      "GUID": "565356d9-ecc3-4503-a9df-30cd7a758224",
+      "Body": {
+        "Parameter": {
+          "Blackboard Index": 13,
+          "Type": "float",
+          "Select Flag": "SelectOnUpdate"
+        },
+        "Lerp Mode": 0,
+        "Child Nodes": [
+          {
+            "Condition Min": 0.0,
+            "Condition Max": 250.0,
+            "Node Index": 154
+          },
+          {
+            "Condition Min": 50.0,
+            "Condition Max": 9999.0,
+            "Node Index": 172
+          }
+        ]
+      }
+    },
+    {
+      "Node Index": 154,
+      "Node Type": "OneDimensionalBlender",
+      "No State Transition": true,
+      "GUID": "a0613422-9e0b-49ca-a7d2-c65b21b084a0",
+      "Body": {
+        "Parameter": {
+          "Blackboard Index": 0,
+          "Type": "float",
+          "Select Flag": "SelectOnUpdate"
+        },
+        "Lerp Mode": 0,
+        "Child Nodes": [
+          {
+            "Condition Min": 0.0,
+            "Condition Max": 1.4900000095367432,
+            "Node Index": 141
+          },
+          {
+            "Condition Min": 1.0099999904632568,
+            "Condition Max": 999.0,
+            "Node Index": 153
+          }
+        ]
+      }
+    },
+    {
+      "Node Index": 141,
+      "Node Type": "OneDimensionalBlender",
+      "No State Transition": true,
+      "GUID": "19f9e137-aec7-4c75-9d3f-9763470ed5e5",
+      "Calc Controllers": [
+        {
+          "Parameter": {
+            "Blackboard Index": 0,
+            "Type": "float"
+          },
+          "Adjust Value": 0.05000000074505806,
+          "Calc Mode": "Generic",
+          "Default Value": -1.0,
+          "Adjust Rate": 1.0,
+          "Base Result": 0.0,
+          "Min": -100000.0,
+          "Max": 100000.0,
+          "Select Flag": "SelectOnUpdate"
+        }
+      ],
+      "Body": {
+        "Parameter": {
+          "Parameter": {
+            "Blackboard Index": 0,
+            "Type": "float"
+          },
+          "Adjust Value": 0.05000000074505806,
+          "Calc Mode": "Generic",
+          "Default Value": -1.0,
+          "Adjust Rate": 1.0,
+          "Base Result": 0.0,
+          "Min": -100000.0,
+          "Max": 100000.0,
+          "Select Flag": "SelectOnUpdate"
+        },
+        "Lerp Mode": 0,
+        "Child Nodes": [
+          {
+            "Condition Min": 0.0,
+            "Condition Max": 0.9900000095367432,
+            "Node Index": 147
+          },
+          {
+            "Condition Min": 0.5,
+            "Condition Max": 1.0,
+            "Node Index": 143
+          }
+        ]
+      }
+    },
+    {
+      "Node Index": 142,
+      "Node Type": "SkeletalAnimation",
+      "No State Transition": true,
+      "Tags": [
+        "Move"
+      ],
+      "GUID": "e61bedf1-c6d7-4b21-93ae-707ac4e53a88",
+      "Sync Controls": [
+        {
+          "GUID": "2193b540-e7f0-43d6-9ce8-9f22eb881352",
+          "Fade In Frame": {
+            "Blackboard Index": 67,
+            "Type": "float",
+            "Select Flag": "SelectOnUpdate",
+            "Default Value": 2.0
+          },
+          "Unknown": 0
+        }
+      ],
+      "Body": {
+        "Animation": "Nml_Move_Run",
+        "Unknown 1": 0,
+        "Unknown 2": 0,
+        "Unknown 3": false,
+        "Unknown 4": 0.0,
+        "Events": [
+          266
+        ],
+        "Frame Controls": [
+          155,
+          168
+        ]
+      }
+    },
+    {
+      "Node Index": 146,
+      "Node Type": "SkeletalAnimation",
+      "No State Transition": true,
+      "Tags": [
+        "Move"
+      ],
+      "GUID": "ea340e40-0e80-4260-b81c-dbcf5f0e33f1",
+      "Sync Controls": [
+        {
+          "GUID": "7361ecff-733f-4438-b77c-1db910176c26",
+          "Fade In Frame": {
+            "Blackboard Index": 67,
+            "Type": "float",
+            "Select Flag": "SelectOnUpdate",
+            "Default Value": 2.0
+          },
+          "Unknown": 0
+        }
+      ],
+      "Body": {
+        "Animation": "Nml_Move_Walk",
+        "Unknown 1": 0,
+        "Unknown 2": 0,
+        "Unknown 3": false,
+        "Unknown 4": 0.0,
+        "Events": [
+          266
+        ],
+        "Frame Controls": [
+          157,
+          167
+        ]
+      }
+    },
+    {
+      "Node Index": 150,
+      "Node Type": "SkeletalAnimation",
+      "No State Transition": true,
+      "Tags": [
+        "Move"
+      ],
+      "GUID": "8ae802ed-1ddf-4eb4-a460-8ed0f574f3f6",
+      "Sync Controls": [
+        {
+          "GUID": "5493a953-fb53-4845-96d1-7ba1e1af8570",
+          "Fade In Frame": {
+            "Blackboard Index": 67,
+            "Type": "float",
+            "Select Flag": "SelectOnUpdate",
+            "Default Value": 2.0
+          },
+          "Unknown": 0
+        }
+      ],
+      "Body": {
+        "Animation": "Nml_Move_Dash",
+        "Unknown 1": 0,
+        "Unknown 2": 0,
+        "Unknown 3": false,
+        "Unknown 4": 0.0,
+        "Events": [
+          266
+        ],
+        "Frame Controls": [
+          156,
+          169
+        ]
+      }
+    },
+    {
+      "Node Index": 155,
+      "Node Type": "FrameController",
+      "No State Transition": true,
+      "GUID": "f06c9c98-49cb-466e-a4c6-c6ce8fb75286",
+      "Body": {
+        "Animation Rate": 1.5,
+        "Start Frame": 0.0,
+        "End Frame": -1.0,
+        "Loop Flags": 0,
+        "Loop Cancel Flag": false,
+        "Unknown 2": false,
+        "Loop Num": -1,
+        "Max Random Loop Num": -1,
+        "Is Not Use Random Bonus Loop": false,
+        "Animation Freeze Point": -1.0,
+        "Animation Freeze Frame": -1.0,
+        "Loop Duration": -1.0,
+        "Is Include Initial Loop": false,
+        "Unknown 10": -1.0,
+        "Unknown 11": false,
+        "Unknown 12": 0,
+        "Unknown 13": 0
+      }
+    },
+    {
+      "Node Index": 156,
+      "Node Type": "FrameController",
+      "No State Transition": true,
+      "GUID": "d2911970-c98e-4527-83d0-b1800d19f401",
+      "Body": {
+        "Animation Rate": 1.75,
+        "Start Frame": 0.0,
+        "End Frame": -1.0,
+        "Loop Flags": 0,
+        "Loop Cancel Flag": false,
+        "Unknown 2": false,
+        "Loop Num": -1,
+        "Max Random Loop Num": -1,
+        "Is Not Use Random Bonus Loop": false,
+        "Animation Freeze Point": -1.0,
+        "Animation Freeze Frame": -1.0,
+        "Loop Duration": -1.0,
+        "Is Include Initial Loop": false,
+        "Unknown 10": -1.0,
+        "Unknown 11": false,
+        "Unknown 12": 0,
+        "Unknown 13": 0
+      }
+    },
+    {
+      "Node Index": 157,
+      "Node Type": "FrameController",
+      "No State Transition": true,
+      "GUID": "c06e695a-c4b0-483d-a8c4-c04a0021a522",
+      "Body": {
+        "Animation Rate": 0.8999999761581421,
+        "Start Frame": 0.0,
+        "End Frame": -1.0,
+        "Loop Flags": 0,
+        "Loop Cancel Flag": false,
+        "Unknown 2": false,
+        "Loop Num": -1,
+        "Max Random Loop Num": -1,
+        "Is Not Use Random Bonus Loop": false,
+        "Animation Freeze Point": -1.0,
+        "Animation Freeze Frame": -1.0,
+        "Loop Duration": -1.0,
+        "Is Include Initial Loop": false,
+        "Unknown 10": -1.0,
+        "Unknown 11": false,
+        "Unknown 12": 0,
+        "Unknown 13": 0
+      }
+    }
+  ],
+  "unverified": [
+    "final world speed and engine timebase",
+    "horizontal acceleration",
+    "braking and start/stop state handling",
+    "direction and turn response",
+    "raw stick dead zone and response curve",
+    "gravity and terrain contact handling"
+  ],
+  "completeOriginalMovementParity": false,
+  "note": "Animation multipliers above are exact ASB values. Unity controller adapter values are not established as original movement constants."
+}

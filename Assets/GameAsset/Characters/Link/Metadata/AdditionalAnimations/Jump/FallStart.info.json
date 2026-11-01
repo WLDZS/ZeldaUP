@@ -1,0 +1,28 @@
+{
+  "name": "FallStart",
+  "source_animation": "Fall",
+  "source_file": "Model/Player_Animation.anim.bfres.zs",
+  "source_frame_count": 5,
+  "source_timebase_fps": 30,
+  "export_frame_count": 10,
+  "export_fps": 60,
+  "duration_seconds": 0.16666666666666666,
+  "loop": false,
+  "animated_bones": 63,
+  "rig_bones": 224,
+  "baked_frame_samples": 11,
+  "in_place": true,
+  "in_place_axes": "source X/Z; vertical source Y preserved",
+  "root_yaw_removed_for_character_controller": false,
+  "source_root_translation_meters": [
+    0.0,
+    -0.6154292160645127,
+    0.0
+  ],
+  "original_root_motion_fbx": "Link_FallStart_RootMotion.fbx",
+  "unity_loop_pose_correction": false,
+  "max_sampled_bone_movement_meters": 0.8342519646470832,
+  "max_endpoint_bone_gap_meters": 0.8342519646470832,
+  "source_timebase_note": "30 source frames/second is the existing project's conversion convention, not a verified game runtime clock.",
+  "fbx_sha256": "356c4631066abded8467e0cc3c4aaf3297027aa7dd011d9a96a72e3d8890f75e"
+}

@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9b2e9f85ab4a4efaac3563d2122cb1f, type: 3}
+  m_Name: BokoblinMovementTuning
+  m_EditorClassIdentifier: Assembly-CSharp::Zelda.Characters.BokoblinMovementTuning
+  walkSpeed: 3
+  runSpeed: 8.4
+  escapeSpeed: 9
+  strafeSpeed: 3
+  backwardsSpeed: -3
+  liftWalkSpeed: 1.5
+  walkSpeedApproachRatio: 0.1
+  runSpeedApproachRatio: 0.1
+  walkArrivalDistance: 0.5
+  runArrivalDistance: 0.2
+  walkTurnSpeed: 240
+  runTurnSpeed: 180
+  escapeTurnSpeed: 600
+  backwardsTurnSpeed: 450
+  turnSpeed: 900
+  walkRotationApproachRatio: 0.14
+  runRotationApproachRatio: 0.14
+  linearVelocityReduceNormal: 0.1
+  linearVelocityReduceStrong: 0.05
+  linearVelocityReduceWeak: 0.7
+  angularVelocityReduceNormal: 0.45
+  angularVelocityReduceStrong: 0.2
+  angularVelocityReduceWeak: 0.7
+  worldGravityMagnitude: 29
+  gravityScale: 1
+  jumpGravityMagnitude: 50
+  maximumSlopeAngle: 75
+  initialMaxSpeedAlongGravity: 200
+  thresholdStepHeightOffsetAsWall: 1
+  bounceSuppressorThresholdVelY: 20
+  edgeUnstuckApplySpeedY: -5
+  edgeUnstuckApplySpeedXZ: 0.5
+  edgeUnstuckRayCheckLength: 2
+  edgeUnstuckRayStartOffset: 1
+  edgeUnstuckHeightThreshold: 0.1
+  edgeUnstuckDeltaFrames: 2
+  walkAnimationRate: 1
+  runAnimationRate: 1
+  movementFadeFrames: 5
+  acceleration: 12
+  braking: 18
+  reversalAcceleration: 22
+  gravity: 24
+  terminalFallSpeed: 40
+  groundStickSpeed: 2
+  slopeLimit: 45
+  stepHeight: 0.28
+  movementBlendSeconds: 0.16666667

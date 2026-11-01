@@ -1,0 +1,38 @@
+{
+  "name": "Run",
+  "source_animation": "Run",
+  "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+  "source_frame_count": 17,
+  "source_timebase_fps": 30,
+  "export_fps": 60,
+  "export_frame_count": 34,
+  "duration_seconds": 0.5666666666666667,
+  "loop": true,
+  "in_place": true,
+  "animated_bones": 76,
+  "rig_bones": 80,
+  "baked_frame_samples": 35,
+  "original_cubic_tracks": 107,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_relative_loop_gap_meters": 0.0019162877091716839,
+  "max_sampled_bone_movement_meters": 1.5594514148030416,
+  "scale_mode": "MAYA",
+  "scale_compensation_helpers": [
+    "SSC_Tongue_2",
+    "SSC_Nose_2"
+  ],
+  "maximum_source_matrix_error": 1.430511474609375e-06,
+  "non_unit_scale_tracks": [
+    {
+      "bone": "Nose_2",
+      "minimum": 0.999999857358489,
+      "maximum": 1.5000100592336094
+    }
+  ],
+  "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked.",
+  "original_root_motion_fbx": "Bokoblin_Run_RootMotion.fbx"
+}

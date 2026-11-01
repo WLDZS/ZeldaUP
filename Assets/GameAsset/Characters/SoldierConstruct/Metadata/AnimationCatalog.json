@@ -1,0 +1,834 @@
+[
+  {
+    "name": "Angry",
+    "frames": 60,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Bow_End",
+    "frames": 24,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Bow_Loop",
+    "frames": 30,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Bow_Start",
+    "frames": 20,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Dash_Spear",
+    "frames": 50,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Front_Lsword_End",
+    "frames": 67,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Front_Lsword_Loop",
+    "frames": 12,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Front_Lsword_Start",
+    "frames": 58,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Horn_Sharp",
+    "frames": 111,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Horn_Sharp_Middle",
+    "frames": 111,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Jump_End",
+    "frames": 42,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Jump_Loop",
+    "frames": 10,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Jump_Start",
+    "frames": 55,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Punch_R",
+    "frames": 52,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Ratation_End",
+    "frames": 71,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Ratation_Spear",
+    "frames": 130,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Ratation_Start",
+    "frames": 56,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Ratation_Walk",
+    "frames": 14,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Side_Lsword",
+    "frames": 127,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Side_Lsword_Two",
+    "frames": 150,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Small",
+    "frames": 75,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Small_Spear",
+    "frames": 46,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Small_Two",
+    "frames": 90,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Attack_Throw",
+    "frames": 60,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Away",
+    "frames": 48,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Bury_Wait",
+    "frames": 1,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Damage_Chance",
+    "frames": 60,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Damage_Chance_Return",
+    "frames": 55,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Damage_Small",
+    "frames": 20,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Damage_Small_Lsword",
+    "frames": 20,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Damage_Small_Spear",
+    "frames": 20,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Dead",
+    "frames": 60,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Back_Getup",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Back_Wait",
+    "frames": 1,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Getup",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Knock_Back",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Knock_Front",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Knock_Left_Back",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Knock_Left_Back_45",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Knock_Left_Front",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Knock_Right_Back",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Knock_Right_Back_45",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Knock_Right_Front",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Down_Wait",
+    "frames": 1,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Drown",
+    "frames": 48,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Find",
+    "frames": 21,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Find_Beam",
+    "frames": 21,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Fire_End",
+    "frames": 34,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Fire_Loop",
+    "frames": 38,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Fire_Start",
+    "frames": 20,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Grabbed",
+    "frames": 48,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Guard_Just_Shield",
+    "frames": 20,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Guard_Shield_Loop",
+    "frames": 30,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Guard_Shield_Run",
+    "frames": 20,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Guard_Shield_Start",
+    "frames": 6,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Guard_Shield_Walk",
+    "frames": 30,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Guard_Shock_Shield",
+    "frames": 17,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Ignition",
+    "frames": 30,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Light_End",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Light_Loop",
+    "frames": 32,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Light_Start",
+    "frames": 18,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Miss",
+    "frames": 60,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Miss_Shield",
+    "frames": 60,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Noise",
+    "frames": 86,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Pre_Find",
+    "frames": 150,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Rebound",
+    "frames": 30,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Run",
+    "frames": 72,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Run_Lsword",
+    "frames": 72,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Run_Spear",
+    "frames": 72,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch",
+    "frames": 100,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch_Beam_End",
+    "frames": 21,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch_Beam_Loop",
+    "frames": 52,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch_Beam_Start",
+    "frames": 27,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch_Beam_Up_End",
+    "frames": 21,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch_Beam_Up_Loop",
+    "frames": 52,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch_Beam_Up_Loop_Around",
+    "frames": 52,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch_Beam_Up_Start",
+    "frames": 27,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch_Down",
+    "frames": 150,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch_Quick",
+    "frames": 32,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Serch_Up",
+    "frames": 100,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Signal_End",
+    "frames": 19,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Signal_Loop",
+    "frames": 24,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Signal_Start",
+    "frames": 24,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Throw_End",
+    "frames": 70,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Throw_Loop",
+    "frames": 30,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Throw_Start",
+    "frames": 50,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Wait",
+    "frames": 240,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Wait_Battle",
+    "frames": 120,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Wait_Battle_Lsword",
+    "frames": 120,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Wait_Battle_Spear",
+    "frames": 119,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Wait_Generated",
+    "frames": 120,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Wait_Lsword",
+    "frames": 240,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Wait_Spear",
+    "frames": 120,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Walk",
+    "frames": 100,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Walk_Battle",
+    "frames": 100,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Walk_Battle_Bow",
+    "frames": 100,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Walk_Battle_Lsword",
+    "frames": 100,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Walk_Battle_Spear",
+    "frames": 100,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Walk_Lsword",
+    "frames": 100,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Walk_Spear",
+    "frames": 100,
+    "loop": true,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Weapon_Catch",
+    "frames": 24,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Weapon_Catch_Lsword",
+    "frames": 24,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Weapon_Catch_Shield",
+    "frames": 24,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  },
+  {
+    "name": "Weapon_Catch_Spear",
+    "frames": 26,
+    "loop": false,
+    "bones": 55,
+    "rotation": "EULER_XYZ",
+    "scale": "MAYA"
+  }
+]

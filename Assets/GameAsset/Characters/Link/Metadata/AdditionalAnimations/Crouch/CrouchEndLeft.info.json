@@ -1,0 +1,28 @@
+{
+  "name": "CrouchEndLeft",
+  "source_animation": "Squat_Wait_To_Nml_Wait_FootL",
+  "source_file": "Model/Player_Animation.anim.bfres.zs",
+  "source_frame_count": 12,
+  "source_timebase_fps": 30,
+  "export_frame_count": 24,
+  "export_fps": 60,
+  "duration_seconds": 0.4,
+  "loop": false,
+  "animated_bones": 63,
+  "rig_bones": 224,
+  "baked_frame_samples": 25,
+  "in_place": true,
+  "in_place_axes": "source X/Z; vertical source Y preserved",
+  "root_yaw_removed_for_character_controller": false,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "original_root_motion_fbx": "Link_CrouchEndLeft_RootMotion.fbx",
+  "unity_loop_pose_correction": false,
+  "max_sampled_bone_movement_meters": 0.77731774224631,
+  "max_endpoint_bone_gap_meters": 0.77731774224631,
+  "source_timebase_note": "30 source frames/second is the existing project's conversion convention, not a verified game runtime clock.",
+  "fbx_sha256": "e75a07dcbd8c8d3ce749fe0597abed1e7e6b3ea1f90e6a30dcb322a65986f605"
+}

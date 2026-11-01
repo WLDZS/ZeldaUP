@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/Bokoblin/Animations/Bokoblin_Walk.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/Bokoblin/Animations/WalkInfo.json",
+    "sourceFbxSha256": "002a9426a9ba352bac25df44057348d49fea04a1c10c3b30e0c16043342a6d78",
+    "sourceInfoSha256": "9005b4ac35a1e6964b71c1df340ad70d86574a25bdbe9dc1e0498226e1936f38",
+    "clipAsset": "Assets/Characters/Bokoblin/Animations/Clips/Walk.anim"
+}

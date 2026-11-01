@@ -1,0 +1,27 @@
+{
+  "name": "GuardHit",
+  "source_animation": "Guard_Shock_Shield",
+  "source_file": "Model/Enemy_Zonau_Robot_Junior_Animation.anim.bfres.zs",
+  "source_frame_count": 17,
+  "source_timebase_fps": 30,
+  "export_fps": 60,
+  "export_frame_count": 34,
+  "duration_seconds": 0.5666666666666667,
+  "loop": false,
+  "in_place": false,
+  "animated_bones": 55,
+  "rig_bones": 57,
+  "baked_frame_samples": 35,
+  "original_cubic_tracks": 147,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_sampled_bone_movement_meters": 0.4442419602498998,
+  "scale_mode": "MAYA",
+  "scale_compensation_helpers": [],
+  "maximum_source_matrix_error": 7.450580596923828e-07,
+  "non_unit_scale_tracks": [],
+  "source_timebase_note": "30 source frames/second follows the project's source animation time convention; per-state original playback multipliers are not baked."
+}

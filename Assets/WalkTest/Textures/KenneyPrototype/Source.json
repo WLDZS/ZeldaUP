@@ -1,0 +1,15 @@
+{
+  "page": "https://kenney.nl/assets/prototype-textures",
+  "archive": "https://kenney.nl/media/pages/assets/prototype-textures/a88c69fa18-1677578307/kenney_prototype-textures.zip",
+  "sha256": "a1d3e0ea60194b3fc3cc95b9d296af6551e879eef8a9497c914cc85705326cb6",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "archive_member": "PNG/Light/texture_08.png",
+  "texture_sha256": "2b54e92daf59829059bedf18beaefc3678a67228ea56a5ed1a390c3d24c89205",
+  "texture_pixels": [
+    1024,
+    1024
+  ],
+  "checker_cells_per_texture_axis": 2,
+  "scene_checker_cell_meters": 1
+}

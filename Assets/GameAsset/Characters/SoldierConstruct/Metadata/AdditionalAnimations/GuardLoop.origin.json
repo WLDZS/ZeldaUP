@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/SoldierConstruct_GuardLoop.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/GuardLoopInfo.json",
+    "sourceFbxSha256": "468a42c5f2ab7d1a978375a7f556f36844889bb91269ad20fdc20068083bc325",
+    "sourceInfoSha256": "96e551804fe7d0f955865e29aaee227d4a0cbc124c4ee0fbf5db4e19cd24082d",
+    "clipAsset": "Assets/Characters/SoldierConstruct/Animations/Clips/GuardLoop.anim"
+}

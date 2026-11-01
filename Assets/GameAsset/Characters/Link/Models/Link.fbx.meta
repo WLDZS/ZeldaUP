@@ -1,0 +1,231 @@
+fileFormatVersion: 2
+guid: 0562813644c0499bd97b20c34b1c0e41
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Armor_1043_Lower__Mt_Lower_1043
+    second: {fileID: 2100000, guid: a2ccdb8092d3a288186b37da9f347d8a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Armor_1043_Lower__Mt_Lower_Skin
+    second: {fileID: 2100000, guid: 6f7396782ed8b50d588a3c344a4ff13f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Armor_1043_Lower__Mt_UpperSkirt
+    second: {fileID: 2100000, guid: caca2603767c208c9a3a02c5a5a8c7e6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Armor_1043_RaulSkin_Upper__Mt_UpperSkirt
+    second: {fileID: 2100000, guid: 21797757c38fd5ecfb39430727d8be25, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Armor_1043_RaulSkin_Upper__Mt_Upper_1043
+    second: {fileID: 2100000, guid: 93c84d362ce4144fcbe7d17f737278eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Armor_1043_RaulSkin_Upper__Mt_Upper_1043_B
+    second: {fileID: 2100000, guid: 402f23f07a76a8363b3a4d56a6e60a9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Armor_1043_RaulSkin_Upper__Mt_Upper_Skin
+    second: {fileID: 2100000, guid: d7024dcd76a35d3b6a34ae071c3f6e4a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Armor_Default_Head__Mt_Hair
+    second: {fileID: 2100000, guid: 15942dbf89734e007852a8068282f3a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Armor_Default_Head__Mt_Hairband
+    second: {fileID: 2100000, guid: 12fa68e846a7777ed99585df97340ceb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin_RightHand__Mt_Monyou_Ornaments_Time
+    second: {fileID: 2100000, guid: 74c16cd75b661af7d8eac3b127842f10, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin_RightHand__Mt_Ornaments_Time
+    second: {fileID: 2100000, guid: e82747c66a3f47d3f992672a2830ab08, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin_RightHand__Mt_Upper_Monyou_A
+    second: {fileID: 2100000, guid: 3dda5d8f55eac1bad9f905b63f88fb91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin_RightHand__Mt_Upper_Monyou_B
+    second: {fileID: 2100000, guid: bd88ce46b07ee6746ac72b6b824d5789, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin_RightHand__Mt_Upper_Monyou_C
+    second: {fileID: 2100000, guid: 13bdf31a8184f94a4ace89711415aab4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin_RightHand__Mt_Upper_Skin_RaulSkin_A
+    second: {fileID: 2100000, guid: 51f89a8b798f00fdf9b7e374ec5400bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin_RightHand__Mt_Upper_Skin_RaulSkin_B
+    second: {fileID: 2100000, guid: c5d532b56565de630810936b48fb0eec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin_RightHand__Mt_Upper_Skin_RaulSkin_C
+    second: {fileID: 2100000, guid: fe7b61a651f7b57eb83811325b7225ef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin__Mt_Earring
+    second: {fileID: 2100000, guid: 2792cca0bbfb56bf2a222d52a153758a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin__Mt_Eyeball_L
+    second: {fileID: 2100000, guid: 90020fe85a311a761bdefbd7420f559c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin__Mt_Eyeball_R
+    second: {fileID: 2100000, guid: 46831326f979fac509cc48260f522d20, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin__Mt_Eyelashes
+    second: {fileID: 2100000, guid: 8dcf1d8404fad63fd9af485caa75c4a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin__Mt_Face
+    second: {fileID: 2100000, guid: aea7371da1bc5bd1c9fc8b3fd67e77aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Link_RaulSkin__Mt_Head
+    second: {fileID: 2100000, guid: 6d263362f31bcdcdaac881eaaca554d3, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

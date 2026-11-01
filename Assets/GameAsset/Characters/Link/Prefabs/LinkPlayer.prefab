@@ -1,0 +1,516 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3392538584724018279
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 43768108214328904}
+  m_Layer: 0
+  m_Name: CameraTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &43768108214328904
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3392538584724018279}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.15643448, y: 0, z: 0, w: 0.98768836}
+  m_LocalPosition: {x: 0, y: 1.35, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 954717201689146113}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4928633374776575341
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 954717201689146113}
+  - component: {fileID: 7852089044027881517}
+  - component: {fileID: 6839481229816218910}
+  - component: {fileID: 3936446831139803901}
+  - component: {fileID: 4830129955000454326}
+  m_Layer: 0
+  m_Name: LinkPlayer
+  m_TagString: Player
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &954717201689146113
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4928633374776575341}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8100487220113653283}
+  - {fileID: 43768108214328904}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7852089044027881517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4928633374776575341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcb9da3b7237848b389b37a89e6421eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerViewMono
+  cameraTarget: {fileID: 43768108214328904}
+--- !u!114 &6839481229816218910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4928633374776575341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13268f938a3e7484bb8bad27b58af478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PositionViewMono
+  smoothTime: 0.04
+--- !u!114 &3936446831139803901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4928633374776575341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 367e0b398d8ae4a0d8a8bc752124e1a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationViewMono
+  animator: {fileID: 2777202415060575321}
+  visualRoot: {fileID: 8100487220113653283}
+  animationSet: {fileID: 11400000, guid: 2fecc3daf121c43b3b1835df90b84f1f, type: 2}
+--- !u!114 &4830129955000454326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4928633374776575341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 201239ae16ca14742b3dd88394074001, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsActorPreview
+  sourceConfig: {fileID: 4900000, guid: 3621dbe4466174f48bfdd88e893fdb61, type: 3}
+  config:
+    ClassName: GameActor
+    Components:
+    - Type: TransformComponent
+      ClientOnly: 0
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 42133629173
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      BoxCollider:
+        Enabled: 1
+        Layer: 0
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+    - Type: PlayerComponent
+      ClientOnly: 0
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 42133629173
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      BoxCollider:
+        Enabled: 1
+        Layer: 0
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+    - Type: PlayerMovementComponent
+      ClientOnly: 0
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 42133629173
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      BoxCollider:
+        Enabled: 1
+        Layer: 0
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+    - Type: InputBlackboardComponent
+      ClientOnly: 0
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 42133629173
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      BoxCollider:
+        Enabled: 1
+        Layer: 0
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+    - Type: PrefabComp
+      ClientOnly: 0
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 42133629173
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 96bc0ab73801a4ba2aa47ff0c3338028
+      BoxCollider:
+        Enabled: 1
+        Layer: 0
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+    - Type: PlayerInputComponent
+      ClientOnly: 1
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 42133629173
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      BoxCollider:
+        Enabled: 1
+        Layer: 0
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+    - Type: CapsuleColliderComponent
+      ClientOnly: 0
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 42133629173
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      BoxCollider:
+        Enabled: 1
+        Layer: 0
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        CenterXRaw: 0
+        CenterYRaw: 3865470566
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 7730941132
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+    - Type: CharacterControllerComponent
+      ClientOnly: 0
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 42133629173
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      BoxCollider:
+        Enabled: 1
+        Layer: 0
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+  drawGizmos: 1
+  visual: {fileID: 0}
+--- !u!1001 &6999422310721722400
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 954717201689146113}
+    m_Modifications:
+    - target: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1874507999440305337, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+      propertyPath: m_Name
+      value: Link
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+--- !u!95 &2777202415060575321 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5163495033185893497, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+  m_PrefabInstance: {fileID: 6999422310721722400}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8100487220113653283 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1245324137836324355, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+  m_PrefabInstance: {fileID: 6999422310721722400}
+  m_PrefabAsset: {fileID: 0}

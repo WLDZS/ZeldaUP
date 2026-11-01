@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/SoldierConstruct_AttackHorn.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/AttackHornInfo.json",
+    "sourceFbxSha256": "0f2814870026765a196fe6d776dc5e063be8cbb3048844ab2673ee028b1e15cc",
+    "sourceInfoSha256": "38a28abc44fd17cdf2e50cbc58c5bcb206dc35b1179d2f696276d995d081927c",
+    "clipAsset": "Assets/Characters/SoldierConstruct/Animations/Clips/AttackHorn.anim"
+}

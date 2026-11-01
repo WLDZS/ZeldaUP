@@ -1,0 +1,105 @@
+{
+  "bindings": [
+    {
+      "material": "Enemy_Zonau_Robot_Junior__Mt_Body",
+      "baseColor": "Textures/Enemy_Zonau_Robot_Junior_Body_Alb.png",
+      "normalMap": "Textures/Enemy_Zonau_Robot_Junior_Body_Nrm.png",
+      "alphaClip": true,
+      "smoothness": 0.25,
+      "emissionMap": "Textures/CmnTex_3e19bc968992b7e87b0871fb249b4920.png"
+    },
+    {
+      "material": "Enemy_Zonau_Robot_Junior__Mt_Body_B",
+      "baseColor": "Textures/Enemy_Zonau_Robot_Junior_Body_Alb.png",
+      "normalMap": "Textures/Enemy_Zonau_Robot_Junior_Body_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": ""
+    },
+    {
+      "material": "Enemy_Zonau_Robot_Junior__Mt_Junior",
+      "baseColor": "Textures/Enemy_Zonau_Robot_Junior_Head_Alb.png",
+      "normalMap": "Textures/Enemy_Zonau_Robot_Junior_Head_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": "Textures/Enemy_Zonau_Robot_Junior_Head_Emm.png"
+    },
+    {
+      "material": "Enemy_Zonau_Robot_Junior__Mt_Junior_B",
+      "baseColor": "Textures/Enemy_Zonau_Robot_Junior_Head_Alb.png",
+      "normalMap": "Textures/Enemy_Zonau_Robot_Junior_Head_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": ""
+    },
+    {
+      "material": "Enemy_Zonau_Robot_Junior__Mt_Junior_Eye",
+      "baseColor": "Textures/CmnTex_7906253383b1eaec96860f192c31063d.png",
+      "normalMap": "Textures/CmnTex_ae32d2485cf2355d6311ab9352fe76d3.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": "Textures/Enemy_Zonau_Robot_Junior_Eye_Emc.png"
+    },
+    {
+      "material": "Enemy_Zonau_Robot_Junior__Mt_Ring",
+      "baseColor": "Textures/Enemy_Zonau_Robot_Junior_Body_Alb.png",
+      "normalMap": "Textures/Enemy_Zonau_Robot_Junior_Body_Nrm.png",
+      "alphaClip": true,
+      "smoothness": 0.25,
+      "emissionMap": "Textures/CmnTex_3e19bc968992b7e87b0871fb249b4920.png"
+    },
+    {
+      "material": "Enemy_Zonau_Robot_Junior__Mt_Ring_B",
+      "baseColor": "Textures/Enemy_Zonau_Robot_Junior_Body_Alb.png",
+      "normalMap": "Textures/Enemy_Zonau_Robot_Junior_Body_Nrm.png",
+      "alphaClip": true,
+      "smoothness": 0.25,
+      "emissionMap": "Textures/CmnTex_3e19bc968992b7e87b0871fb249b4920.png"
+    },
+    {
+      "material": "Enemy_Zonau_Robot_Junior__Mt_ZonauString_Base",
+      "baseColor": "Textures/ZonauString_Emm.png",
+      "normalMap": "",
+      "alphaClip": true,
+      "smoothness": 0.25,
+      "emissionMap": "Textures/ZonauString_Emm.png",
+      "baseColorTint": [
+        0.10000000149011612,
+        2.5399999618530273,
+        2.190000057220459,
+        1.0
+      ],
+      "emissionColorTint": [
+        0.10000000149011612,
+        2.5399999618530273,
+        2.190000057220459,
+        1.0
+      ],
+      "alphaCutoff": 0.01
+    },
+    {
+      "material": "Enemy_Zonau_Robot_Junior__Mt_Zonau_Robot_Switch",
+      "baseColor": "Textures/CmnTex_0cbbc26516cd5ee0c79ef2db4dee06df.png",
+      "normalMap": "Textures/Enemy_Zonau_Robot_Junior_Switch_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": "Textures/Enemy_Zonau_Robot_Junior_Switch_Emc.png"
+    },
+    {
+      "material": "Enemy_Zonau_Robot_Horn_Sharp_Junior__Mt_Horn",
+      "baseColor": "Textures/CmnTex_523a1026979ab0868bb4affcc7e35b27.png",
+      "normalMap": "Textures/CmnTex_800d4470888db9d3f79c2014e23dfdd1.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": ""
+    },
+    {
+      "material": "Enemy_Zonau_Robot_Horn_Sharp_Junior__Mt_Horn_B",
+      "baseColor": "Textures/CmnTex_523a1026979ab0868bb4affcc7e35b27.png",
+      "normalMap": "Textures/CmnTex_800d4470888db9d3f79c2014e23dfdd1.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": ""
+    }
+  ]
+}

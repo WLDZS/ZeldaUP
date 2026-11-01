@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/SoldierConstruct_AttackOneHand.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/AttackOneHandInfo.json",
+    "sourceFbxSha256": "bf3a246bd51d4975cebc6a8f323499005a6a65f34633e58aaad4be0c1ef88c13",
+    "sourceInfoSha256": "0f419065c9721a226191739bc6d387b0a66c7d3b4d171875cb268d75be75c085",
+    "clipAsset": "Assets/Characters/SoldierConstruct/Animations/Clips/AttackOneHand.anim"
+}

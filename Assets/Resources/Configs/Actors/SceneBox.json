@@ -1,0 +1,13 @@
+{
+    "ClassName": "GameActor",
+    "Components": [
+        {
+            "Type": "TransformComponent",
+            "ClientOnly": false
+        },
+        {
+            "Type": "BoxColliderComponent",
+            "ClientOnly": false
+        }
+    ]
+}

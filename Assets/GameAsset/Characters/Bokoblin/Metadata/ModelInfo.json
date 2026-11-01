@@ -1,0 +1,60 @@
+{
+  "actor": "Enemy_Bokoblin_Junior",
+  "variant": "red",
+  "meshes": 6,
+  "vertices": 6092,
+  "triangles": 5201,
+  "bones": 80,
+  "original_body_bones": 76,
+  "original_horn_bones": 2,
+  "scale_compensation_helpers": [
+    "SSC_Tongue_2",
+    "SSC_Nose_2"
+  ],
+  "unweighted_vertices": 0,
+  "bounds_meters_blender_xyz": [
+    [
+      -2.060546875,
+      2.060546875
+    ],
+    [
+      -1.1837730407714844,
+      0.352783203125
+    ],
+    [
+      -0.01239013671875,
+      3.0238938331604004
+    ]
+  ],
+  "horn_attachment_bone": "Material_Pod",
+  "horn_attachment_note": "Attachment reconstructed using the authored Material_Pod bone transform; native attachment call was not traced.",
+  "eye_material_adaptation": {
+    "source": {
+      "path": "Model/Enemy_Bokoblin.anim.bfres.zs",
+      "sha256": "4305486e6d229c6d77cc67edb5cdf287834eb0becaabbe434a9ad98f741f9158",
+      "bytes": 1177
+    },
+    "animation": "Enemy_Bokoblin_Eye_Master",
+    "patterns": {
+      "_a0": {
+        "0": "CmnTex_8bf12ec0f28141452e74f3e3a70803f6",
+        "1": "CmnTex_e511a87230183bee69f772153d072feb",
+        "2": "CmnTex_60b2b38a3ba79df8673f184d9403e9b6",
+        "3": "CmnTex_662f3504f1dc6370a9da3d659c12d759",
+        "4": "Enemy_Bokoblin_Eye_Red_Alb"
+      },
+      "_e0": {
+        "0": "CmnTex_8bf12ec0f28141452e74f3e3a70803f6",
+        "1": "CmnTex_e511a87230183bee69f772153d072feb",
+        "2": "CmnTex_60b2b38a3ba79df8673f184d9403e9b6",
+        "3": "CmnTex_662f3504f1dc6370a9da3d659c12d759",
+        "4": "Enemy_Bokoblin_Eye_Red_Emc"
+      }
+    },
+    "export_palette_frame": 4,
+    "note": "The original default palette uses a channel mask plus a custom shader. The portable PBR material uses the original directly-colored frame-4 eye textures; it is a presentation adaptation, not a reproduction of the original eye shader."
+  },
+  "animations_exported": 0,
+  "materials": 6,
+  "textures": 20
+}

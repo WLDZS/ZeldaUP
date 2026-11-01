@@ -1,0 +1,39 @@
+{
+  "cause": "Visual facing immediately chased requested input while the movement vector was still turning, so the animation direction error decayed too early.",
+  "fix": "Smooth visual facing towards actual CharacterController planar displacement; retain original clips and existing tuning.",
+  "movement_script_sha256": "35c76e8b0cfd84cc93b29930ae93bbf7f274cdc4220d258b19827b8fa5d536a5",
+  "comparison": [
+    {
+      "case": "W+Shift to W+A+Shift (45 degrees)",
+      "before_peak_bank_degrees": 9.209129333496094,
+      "after_peak_bank_degrees": 13.444511413574219,
+      "before_seconds_above_3_degrees": 0.18471379578113556,
+      "after_seconds_above_3_degrees": 0.4170573055744171
+    },
+    {
+      "case": "W+Shift to A+Shift (90 degrees)",
+      "before_peak_bank_degrees": 15.451828002929688,
+      "after_peak_bank_degrees": 20.278629302978516,
+      "before_seconds_above_3_degrees": 0.21906393766403198,
+      "after_seconds_above_3_degrees": 0.7212506532669067
+    }
+  ],
+  "observed_visibility_frames": 469,
+  "observed_control_check_frames": 738,
+  "control_checks_passed": 12,
+  "original_tuning_retained": {
+    "turnAnimationFullAngle": 90,
+    "turnAnimationDampingSeconds": 0.05,
+    "turnSmoothTime": 0.075
+  },
+  "original_curved_clips_unchanged": true,
+  "complete_original_engine_parity": false,
+  "preview": "output/WalkTest/TurningVisibility.mp4",
+  "continuous_arc_after": {
+    "name": "W+Shift with 90 degrees/second camera arc",
+    "maxBankDegrees": 3.256232738494873,
+    "secondsAbove3Degrees": 2.280485153198242,
+    "meanBankAfterHalfSecond": 3.1514816284179688,
+    "maxTurnBlend": 0.0851246565580368
+  }
+}

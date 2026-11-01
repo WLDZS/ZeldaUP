@@ -1,0 +1,7 @@
+{
+    "name": "Zelda.Simulation",
+    "rootNamespace": "Zelda.Simulation",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

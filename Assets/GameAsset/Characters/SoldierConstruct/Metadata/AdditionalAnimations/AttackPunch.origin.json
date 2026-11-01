@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/SoldierConstruct_AttackPunch.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/AttackPunchInfo.json",
+    "sourceFbxSha256": "f85e0fe1bdd0eb749e82af632138af0471010897f57366bafc71eed92d559d9a",
+    "sourceInfoSha256": "66793a1cbc16a3e20d7c581cd8b7f5b5649845228bf78944b633e992a034121e",
+    "clipAsset": "Assets/Characters/SoldierConstruct/Animations/Clips/AttackPunch.anim"
+}

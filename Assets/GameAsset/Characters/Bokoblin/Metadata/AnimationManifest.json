@@ -1,0 +1,389 @@
+{
+  "clips": [
+    {
+      "name": "Idle",
+      "source_animation": "Wait",
+      "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+      "source_frame_count": 40,
+      "source_timebase_fps": 30,
+      "export_fps": 60,
+      "export_frame_count": 80,
+      "duration_seconds": 1.3333333333333333,
+      "loop": true,
+      "in_place": false,
+      "animated_bones": 76,
+      "rig_bones": 80,
+      "baked_frame_samples": 81,
+      "original_cubic_tracks": 101,
+      "source_root_translation_meters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_relative_loop_gap_meters": 0.0005484495016569002,
+      "max_sampled_bone_movement_meters": 0.25651150451216076,
+      "scale_mode": "MAYA",
+      "scale_compensation_helpers": [
+        "SSC_Tongue_2",
+        "SSC_Nose_2"
+      ],
+      "maximum_source_matrix_error": 1.4007091522216797e-06,
+      "non_unit_scale_tracks": [
+        {
+          "bone": "Nose_2",
+          "minimum": 0.999994165962562,
+          "maximum": 1.5354721801060045
+        }
+      ],
+      "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked."
+    },
+    {
+      "name": "BattleIdle",
+      "source_animation": "Wait_Battle",
+      "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+      "source_frame_count": 120,
+      "source_timebase_fps": 30,
+      "export_fps": 60,
+      "export_frame_count": 240,
+      "duration_seconds": 4.0,
+      "loop": true,
+      "in_place": false,
+      "animated_bones": 76,
+      "rig_bones": 80,
+      "baked_frame_samples": 241,
+      "original_cubic_tracks": 114,
+      "source_root_translation_meters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_relative_loop_gap_meters": 0.0013178465569743457,
+      "max_sampled_bone_movement_meters": 0.2763014311204886,
+      "scale_mode": "MAYA",
+      "scale_compensation_helpers": [
+        "SSC_Tongue_2",
+        "SSC_Nose_2"
+      ],
+      "maximum_source_matrix_error": 2.3245811462402344e-06,
+      "non_unit_scale_tracks": [
+        {
+          "bone": "Tongue_1",
+          "minimum": 0.8206891181573693,
+          "maximum": 2.066982348627789
+        },
+        {
+          "bone": "Nose_2",
+          "minimum": 0.8747207945769467,
+          "maximum": 1.4416489999192925
+        }
+      ],
+      "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked."
+    },
+    {
+      "name": "Walk",
+      "source_animation": "Walk",
+      "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+      "source_frame_count": 24,
+      "source_timebase_fps": 30,
+      "export_fps": 60,
+      "export_frame_count": 48,
+      "duration_seconds": 0.8,
+      "loop": true,
+      "in_place": true,
+      "animated_bones": 76,
+      "rig_bones": 80,
+      "baked_frame_samples": 49,
+      "original_cubic_tracks": 105,
+      "source_root_translation_meters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_relative_loop_gap_meters": 0.0002979397791032864,
+      "max_sampled_bone_movement_meters": 0.9191477300478248,
+      "scale_mode": "MAYA",
+      "scale_compensation_helpers": [
+        "SSC_Tongue_2",
+        "SSC_Nose_2"
+      ],
+      "maximum_source_matrix_error": 2.0265579223632812e-06,
+      "non_unit_scale_tracks": [
+        {
+          "bone": "Nose_2",
+          "minimum": 1.000012807042367,
+          "maximum": 1.4783353935927153
+        }
+      ],
+      "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked.",
+      "original_root_motion_fbx": "Bokoblin_Walk_RootMotion.fbx"
+    },
+    {
+      "name": "Run",
+      "source_animation": "Run",
+      "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+      "source_frame_count": 17,
+      "source_timebase_fps": 30,
+      "export_fps": 60,
+      "export_frame_count": 34,
+      "duration_seconds": 0.5666666666666667,
+      "loop": true,
+      "in_place": true,
+      "animated_bones": 76,
+      "rig_bones": 80,
+      "baked_frame_samples": 35,
+      "original_cubic_tracks": 107,
+      "source_root_translation_meters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_relative_loop_gap_meters": 0.0019162877091716839,
+      "max_sampled_bone_movement_meters": 1.5594514148030416,
+      "scale_mode": "MAYA",
+      "scale_compensation_helpers": [
+        "SSC_Tongue_2",
+        "SSC_Nose_2"
+      ],
+      "maximum_source_matrix_error": 1.430511474609375e-06,
+      "non_unit_scale_tracks": [
+        {
+          "bone": "Nose_2",
+          "minimum": 0.999999857358489,
+          "maximum": 1.5000100592336094
+        }
+      ],
+      "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked.",
+      "original_root_motion_fbx": "Bokoblin_Run_RootMotion.fbx"
+    },
+    {
+      "name": "AttackPunch",
+      "source_animation": "Attack_Punch_R",
+      "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+      "source_frame_count": 45,
+      "source_timebase_fps": 30,
+      "export_fps": 60,
+      "export_frame_count": 90,
+      "duration_seconds": 1.5,
+      "loop": false,
+      "in_place": false,
+      "animated_bones": 76,
+      "rig_bones": 80,
+      "baked_frame_samples": 91,
+      "original_cubic_tracks": 127,
+      "source_root_translation_meters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_relative_loop_gap_meters": 0.0032960229219332828,
+      "max_sampled_bone_movement_meters": 2.1464627371574725,
+      "scale_mode": "MAYA",
+      "scale_compensation_helpers": [
+        "SSC_Tongue_2",
+        "SSC_Nose_2"
+      ],
+      "maximum_source_matrix_error": 4.980713129043579e-06,
+      "non_unit_scale_tracks": [
+        {
+          "bone": "Tongue_1",
+          "minimum": 0.999987721152138,
+          "maximum": 1.555542252179288
+        },
+        {
+          "bone": "Tongue_2",
+          "minimum": 0.999987721152138,
+          "maximum": 1.555542252179288
+        },
+        {
+          "bone": "Nose_1",
+          "minimum": 0.940904382754193,
+          "maximum": 1.189770138332796
+        },
+        {
+          "bone": "Nose_2",
+          "minimum": 0.8776190280914307,
+          "maximum": 2.0473121712566353
+        }
+      ],
+      "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked."
+    },
+    {
+      "name": "Hit",
+      "source_animation": "Damage_Small",
+      "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+      "source_frame_count": 20,
+      "source_timebase_fps": 30,
+      "export_fps": 60,
+      "export_frame_count": 40,
+      "duration_seconds": 0.6666666666666666,
+      "loop": false,
+      "in_place": false,
+      "animated_bones": 76,
+      "rig_bones": 80,
+      "baked_frame_samples": 41,
+      "original_cubic_tracks": 146,
+      "source_root_translation_meters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_relative_loop_gap_meters": 0.0,
+      "max_sampled_bone_movement_meters": 0.22304294285423085,
+      "scale_mode": "MAYA",
+      "scale_compensation_helpers": [
+        "SSC_Tongue_2",
+        "SSC_Nose_2"
+      ],
+      "maximum_source_matrix_error": 1.3113021850585938e-06,
+      "non_unit_scale_tracks": [
+        {
+          "bone": "Eyeball_L",
+          "minimum": 0.3966069146990776,
+          "maximum": 1.0069542862474918
+        },
+        {
+          "bone": "Eyeball_R",
+          "minimum": 0.868894589249976,
+          "maximum": 1.0004980441881344
+        },
+        {
+          "bone": "Eyelid_D_L",
+          "minimum": 0.9940190582633477,
+          "maximum": 1.0627670893064989
+        },
+        {
+          "bone": "Eyelid_D_R",
+          "minimum": 0.9991704957938055,
+          "maximum": 1.0978122742380947
+        },
+        {
+          "bone": "Eyelid_U_L",
+          "minimum": 0.8229399361734977,
+          "maximum": 1.0000013670796761
+        },
+        {
+          "bone": "Eyelid_U_R",
+          "minimum": 0.868894589249976,
+          "maximum": 1.0004980441881344
+        },
+        {
+          "bone": "Nose_2",
+          "minimum": 0.6593482736789156,
+          "maximum": 2.189782414585352
+        }
+      ],
+      "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked."
+    },
+    {
+      "name": "JumpStart",
+      "source_animation": "Jump_Start",
+      "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+      "source_frame_count": 15,
+      "source_timebase_fps": 30,
+      "export_fps": 60,
+      "export_frame_count": 30,
+      "duration_seconds": 0.5,
+      "loop": false,
+      "in_place": false,
+      "animated_bones": 76,
+      "rig_bones": 80,
+      "baked_frame_samples": 31,
+      "original_cubic_tracks": 105,
+      "source_root_translation_meters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_relative_loop_gap_meters": 2.245608063306676,
+      "max_sampled_bone_movement_meters": 2.245608063306676,
+      "scale_mode": "MAYA",
+      "scale_compensation_helpers": [
+        "SSC_Tongue_2",
+        "SSC_Nose_2"
+      ],
+      "maximum_source_matrix_error": 2.175569534301758e-06,
+      "non_unit_scale_tracks": [
+        {
+          "bone": "Nose_2",
+          "minimum": 0.999988141196809,
+          "maximum": 1.9777701549589781
+        }
+      ],
+      "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked."
+    },
+    {
+      "name": "JumpLoop",
+      "source_animation": "Jump_Loop",
+      "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+      "source_frame_count": 10,
+      "source_timebase_fps": 30,
+      "export_fps": 60,
+      "export_frame_count": 20,
+      "duration_seconds": 0.3333333333333333,
+      "loop": true,
+      "in_place": false,
+      "animated_bones": 76,
+      "rig_bones": 80,
+      "baked_frame_samples": 21,
+      "original_cubic_tracks": 61,
+      "source_root_translation_meters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_relative_loop_gap_meters": 0.0,
+      "max_sampled_bone_movement_meters": 0.8706361056000843,
+      "scale_mode": "MAYA",
+      "scale_compensation_helpers": [
+        "SSC_Tongue_2",
+        "SSC_Nose_2"
+      ],
+      "maximum_source_matrix_error": 5.662441253662109e-06,
+      "non_unit_scale_tracks": [
+        {
+          "bone": "Nose_2",
+          "minimum": 1.6250097751617432,
+          "maximum": 1.7864716053009033
+        }
+      ],
+      "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked."
+    },
+    {
+      "name": "Land",
+      "source_animation": "Jump_End",
+      "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+      "source_frame_count": 24,
+      "source_timebase_fps": 30,
+      "export_fps": 60,
+      "export_frame_count": 48,
+      "duration_seconds": 0.8,
+      "loop": false,
+      "in_place": false,
+      "animated_bones": 76,
+      "rig_bones": 80,
+      "baked_frame_samples": 49,
+      "original_cubic_tracks": 62,
+      "source_root_translation_meters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_relative_loop_gap_meters": 2.888219658698198,
+      "max_sampled_bone_movement_meters": 3.064288919871343,
+      "scale_mode": "MAYA",
+      "scale_compensation_helpers": [
+        "SSC_Tongue_2",
+        "SSC_Nose_2"
+      ],
+      "maximum_source_matrix_error": 1.5497207641601562e-06,
+      "non_unit_scale_tracks": [
+        {
+          "bone": "Nose_2",
+          "minimum": 1.0,
+          "maximum": 1.0486071109771729
+        }
+      ],
+      "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked."
+    }
+  ]
+}

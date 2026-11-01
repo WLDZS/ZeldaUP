@@ -1,0 +1,28 @@
+{
+  "name": "CrouchStart",
+  "source_animation": "Nml_Wait_To_Squat_Wait",
+  "source_file": "Model/Player_Animation.anim.bfres.zs",
+  "source_frame_count": 12,
+  "source_timebase_fps": 30,
+  "export_frame_count": 24,
+  "export_fps": 60,
+  "duration_seconds": 0.4,
+  "loop": false,
+  "animated_bones": 63,
+  "rig_bones": 224,
+  "baked_frame_samples": 25,
+  "in_place": true,
+  "in_place_axes": "source X/Z; vertical source Y preserved",
+  "root_yaw_removed_for_character_controller": false,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "original_root_motion_fbx": "Link_CrouchStart_RootMotion.fbx",
+  "unity_loop_pose_correction": false,
+  "max_sampled_bone_movement_meters": 0.7802266163541842,
+  "max_endpoint_bone_gap_meters": 0.7802266163541842,
+  "source_timebase_note": "30 source frames/second is the existing project's conversion convention, not a verified game runtime clock.",
+  "fbx_sha256": "33ab99575a092c0d8b37538886f61c0540001f1472649ae0aebd6af2048033d9"
+}

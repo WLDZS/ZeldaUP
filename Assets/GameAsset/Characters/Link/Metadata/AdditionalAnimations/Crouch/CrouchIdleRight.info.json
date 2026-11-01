@@ -1,0 +1,28 @@
+{
+  "name": "CrouchIdleRight",
+  "source_animation": "Squat_Wait_FootR",
+  "source_file": "Model/Player_Animation.anim.bfres.zs",
+  "source_frame_count": 48,
+  "source_timebase_fps": 30,
+  "export_frame_count": 96,
+  "export_fps": 60,
+  "duration_seconds": 1.6,
+  "loop": true,
+  "animated_bones": 63,
+  "rig_bones": 224,
+  "baked_frame_samples": 97,
+  "in_place": true,
+  "in_place_axes": "source X/Z; vertical source Y preserved",
+  "root_yaw_removed_for_character_controller": false,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "original_root_motion_fbx": "Link_CrouchIdleRight_RootMotion.fbx",
+  "unity_loop_pose_correction": false,
+  "max_sampled_bone_movement_meters": 0.017083566690465662,
+  "max_endpoint_bone_gap_meters": 0.0,
+  "source_timebase_note": "30 source frames/second is the existing project's conversion convention, not a verified game runtime clock.",
+  "fbx_sha256": "bbc99afff2a6323e99a3b40e6670ee3168ee9840ab030d4af79fd9d8e66a3048"
+}

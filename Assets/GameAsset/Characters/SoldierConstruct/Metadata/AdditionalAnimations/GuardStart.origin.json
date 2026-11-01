@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/SoldierConstruct_GuardStart.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/GuardStartInfo.json",
+    "sourceFbxSha256": "e90fd6831b0bff7ffa4436dca9766f89fda481ec228fdfb989065119b2d0508f",
+    "sourceInfoSha256": "8b2ecab3f5de1098a348b34291cb941b0902595de1be27577293649849224f8a",
+    "clipAsset": "Assets/Characters/SoldierConstruct/Animations/Clips/GuardStart.anim"
+}

@@ -1,0 +1,165 @@
+{
+  "bindings": [
+    {
+      "material": "Armor_1043_RaulSkin_Upper__Mt_Upper_1043",
+      "baseColor": "Textures/Armor_1043_Upper_Alb.0.png",
+      "normalMap": "Textures/Armor_1043_Upper_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Earring",
+      "baseColor": "Textures/Link_Earring_Alb.png",
+      "normalMap": "",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Eyeball_L",
+      "baseColor": "Textures/Link_Eyeball_L_Alb.png",
+      "normalMap": "",
+      "alphaClip": false,
+      "smoothness": 0.7
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Eyeball_R",
+      "baseColor": "Textures/Link_Eyeball_R_Alb.png",
+      "normalMap": "",
+      "alphaClip": false,
+      "smoothness": 0.7
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Eyelashes",
+      "baseColor": "Textures/Link_Eyelashes_Alb.png",
+      "normalMap": "",
+      "alphaClip": true,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Face",
+      "baseColor": "Textures/Link_Head_Alb.png",
+      "normalMap": "Textures/Link_Head_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Head",
+      "baseColor": "Textures/Link_Head_Alb.png",
+      "normalMap": "Textures/Link_Head_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Armor_Default_Head__Mt_Hair",
+      "baseColor": "Textures/CmnTex_663b832057458e316025359947323e3e.png",
+      "normalMap": "Textures/Link_Hair_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Armor_Default_Head__Mt_Hairband",
+      "baseColor": "Textures/CmnTex_663b832057458e316025359947323e3e.png",
+      "normalMap": "Textures/Link_Hair_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Armor_1043_Lower__Mt_Lower_Skin",
+      "baseColor": "Textures/Link_RaulSkin_Alb.png",
+      "normalMap": "Textures/Link_RaulSkin_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Armor_1043_Lower__Mt_UpperSkirt",
+      "baseColor": "Textures/Armor_1043_Upper_Alb.0.png",
+      "normalMap": "Textures/Armor_1043_Upper_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Ornaments_Time",
+      "baseColor": "Textures/Link_RaulSkin_Ornaments_Time_Alb.png",
+      "normalMap": "Textures/Link_RaulSkin_Ornaments_Time_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Armor_1043_Lower__Mt_Lower_1043",
+      "baseColor": "Textures/Armor_1043_Lower_Alb.0.png",
+      "normalMap": "Textures/Armor_1043_Lower_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Armor_1043_RaulSkin_Upper__Mt_Upper_1043_B",
+      "baseColor": "Textures/Armor_1043_Upper_Alb.0.png",
+      "normalMap": "Textures/Armor_1043_Upper_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Armor_1043_RaulSkin_Upper__Mt_Upper_Skin",
+      "baseColor": "Textures/Link_RaulSkin_Alb.png",
+      "normalMap": "Textures/Link_RaulSkin_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Monyou_Ornaments_Time",
+      "baseColor": "Textures/Link_RaulSkin_Monyou_B_Alb.png",
+      "normalMap": "Textures/Link_RaulSkin_Monyou_B_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Monyou_A",
+      "baseColor": "Textures/Link_RaulSkin_Monyou_B_Alb.png",
+      "normalMap": "Textures/Link_RaulSkin_Monyou_B_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Monyou_B",
+      "baseColor": "Textures/Link_RaulSkin_Monyou_B_Alb.png",
+      "normalMap": "Textures/Link_RaulSkin_Monyou_B_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Monyou_C",
+      "baseColor": "Textures/Link_RaulSkin_Monyou_B_Alb.png",
+      "normalMap": "Textures/Link_RaulSkin_Monyou_B_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Skin_RaulSkin_A",
+      "baseColor": "Textures/Unity/Link_Arm_A_BaseColor.png",
+      "normalMap": "Textures/Link_RaulSkin_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Skin_RaulSkin_B",
+      "baseColor": "Textures/Unity/Link_Arm_B_BaseColor.png",
+      "normalMap": "Textures/Link_RaulSkin_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Skin_RaulSkin_C",
+      "baseColor": "Textures/Unity/Link_Arm_C_BaseColor.png",
+      "normalMap": "Textures/Link_RaulSkin_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    },
+    {
+      "material": "Armor_1043_RaulSkin_Upper__Mt_UpperSkirt",
+      "baseColor": "Textures/Armor_1043_Upper_Alb.0.png",
+      "normalMap": "Textures/Armor_1043_Upper_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25
+    }
+  ]
+}

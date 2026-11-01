@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/SoldierConstruct_Find.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/FindInfo.json",
+    "sourceFbxSha256": "f6cc6d41b0781f11a63b564e6c7568857c22eeb44cd16e633e8a1f300b0fc56f",
+    "sourceInfoSha256": "7ae5d00dae6e547c28cbe4b099c87d00f07e5fb389f16bf4de5bfc1741d97901",
+    "clipAsset": "Assets/Characters/SoldierConstruct/Animations/Clips/Find.anim"
+}

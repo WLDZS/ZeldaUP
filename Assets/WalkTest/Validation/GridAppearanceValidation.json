@@ -1,0 +1,11 @@
+{
+    "scene": "Assets/WalkTest/Scenes/LinkWalkTest.unity",
+    "texture": "Assets/WalkTest/Textures/KenneyPrototype/CheckerGrid.png",
+    "textureSource": "https://kenney.nl/assets/prototype-textures",
+    "treeObjects": 0,
+    "hillObjects": 0,
+    "checkerCellMeters": 1.0,
+    "groundedOnGrid": true,
+    "walkingOnGrid": true,
+    "observedFrames": 43
+}

@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36851c9ab5f7548f8a0cfae2e48463ed, type: 3}
+  m_Name: SoldierConstructMovementTuning
+  m_EditorClassIdentifier: Assembly-CSharp::Zelda.Characters.SoldierConstructMovementTuning
+  walkSpeed: 3
+  runSpeed: 8.4
+  escapeSpeed: 9
+  strafeSpeed: 3.5
+  backwardsSpeed: -3
+  liftWalkSpeed: 1.5
+  walkSpeedApproachRatio: 0.1
+  runSpeedApproachRatio: 0.1
+  walkArrivalDistance: 1
+  runArrivalDistance: 1
+  strafeApproachRate: 0.12
+  strafeMinRate: 0.01
+  strafeMaxRate: 0.1
+  walkTurnSpeed: 240
+  runTurnSpeed: 180
+  escapeTurnSpeed: 600
+  backwardsTurnSpeed: 450
+  turnSpeed: 900
+  walkRotationApproachRatio: 0.14
+  runRotationApproachRatio: 0.14
+  turnResponseRatio: 0.16
+  quickTurnResponseRatio: 0.7
+  linearVelocityReduceNormal: 0.7
+  linearVelocityReduceStrong: 0.05
+  linearVelocityReduceWeak: 0.7
+  angularVelocityReduceNormal: 0.45
+  angularVelocityReduceStrong: 0.2
+  angularVelocityReduceWeak: 0.7
+  worldGravityMagnitude: 29
+  gravityScale: 1
+  maximumSlopeAngle: 75
+  enableMaxSlopeAngleContact: 1
+  initialMaxSpeedAlongGravity: 200
+  jumpGravityMagnitude: 50
+  jumpHeight: 1
+  jumpMaxSpeed: 21
+  jumpAttackHeight: 1
+  jumpAttackMaxForwardSpeed: 21
+  thresholdStepHeightOffsetAsWall: 1
+  bounceSuppressorThresholdVelY: 20
+  edgeUnstuckApplySpeedY: -5
+  edgeUnstuckApplySpeedXZ: 0.5
+  edgeUnstuckRayCheckLength: 2
+  edgeUnstuckRayStartOffset: 1
+  edgeUnstuckHeightThreshold: 0.1
+  edgeUnstuckDeltaFrames: 2
+  idleAnimationRate: 1
+  walkAnimationRate: 1
+  runAnimationRate: 1
+  idleDefaultFadeFrames: 15
+  idleFromSearchFadeFrames: 0
+  idleFromTurnFadeFrames: 10
+  battleIdleFadeFrames: 10
+  walkFadeFrames: 15
+  runFadeFrames: 15
+  movementSyncStartFrame: 10
+  animations:
+    idle: {fileID: 7400000, guid: 26eb88612aeac790cb1a5077b06887e5, type: 2}
+    battleIdle: {fileID: 7400000, guid: 0bdff8f9b69201b269c9581492b52175, type: 2}
+    walk: {fileID: 7400000, guid: 7f3d66770ca61aa76afaab655427b70f, type: 2}
+    run: {fileID: 7400000, guid: 19e94f5de4e59339aaccfc5357bb889c, type: 2}
+    attackPunch: {fileID: 7400000, guid: a9dcf668b8d777940af647e937e0c0bf, type: 2}
+    hit: {fileID: 7400000, guid: 631d7fe93af17fa48a14c2bfdde9e5e5, type: 2}
+    death: {fileID: 7400000, guid: 5e686a8058f358d96ba00cb8237b296b, type: 2}
+    attackJumpStart: {fileID: 7400000, guid: 78e497ae1e3c6ce138d552dd6df755a8, type: 2}
+    attackJumpLoop: {fileID: 7400000, guid: 7d45e876bc8afd8f5bd7814df1a12550, type: 2}
+    attackJumpEnd: {fileID: 7400000, guid: 83fd3d1dd37dcb18ba105d951696e3aa, type: 2}
+    guardStart: {fileID: 7400000, guid: 2c4c374a60af1a08e8ca041e7b0f5b46, type: 2}
+    guardLoop: {fileID: 7400000, guid: 9f50ba59dae795bf583df5c7ce6ce060, type: 2}
+    guardHit: {fileID: 7400000, guid: 9ccad242685064f778b4177123222794, type: 2}
+    attackOneHand: {fileID: 7400000, guid: 84c0b537e41a36f3daff17c075379ce3, type: 2}
+    find: {fileID: 7400000, guid: 0ea77e28c36b135369255f4ed5b3cf3e, type: 2}
+    attackHorn: {fileID: 7400000, guid: 647ac5ee8341bc16b8d3353d4f421542, type: 2}

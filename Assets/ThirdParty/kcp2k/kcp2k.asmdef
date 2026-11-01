@@ -1,0 +1,6 @@
+{
+    "name": "kcp2k",
+    "rootNamespace": "kcp2k",
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

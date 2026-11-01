@@ -1,0 +1,42 @@
+{
+  "name": "BattleIdle",
+  "source_animation": "Wait_Battle",
+  "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+  "source_frame_count": 120,
+  "source_timebase_fps": 30,
+  "export_fps": 60,
+  "export_frame_count": 240,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "in_place": false,
+  "animated_bones": 76,
+  "rig_bones": 80,
+  "baked_frame_samples": 241,
+  "original_cubic_tracks": 114,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_relative_loop_gap_meters": 0.0013178465569743457,
+  "max_sampled_bone_movement_meters": 0.2763014311204886,
+  "scale_mode": "MAYA",
+  "scale_compensation_helpers": [
+    "SSC_Tongue_2",
+    "SSC_Nose_2"
+  ],
+  "maximum_source_matrix_error": 2.3245811462402344e-06,
+  "non_unit_scale_tracks": [
+    {
+      "bone": "Tongue_1",
+      "minimum": 0.8206891181573693,
+      "maximum": 2.066982348627789
+    },
+    {
+      "bone": "Nose_2",
+      "minimum": 0.8747207945769467,
+      "maximum": 1.4416489999192925
+    }
+  ],
+  "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked."
+}

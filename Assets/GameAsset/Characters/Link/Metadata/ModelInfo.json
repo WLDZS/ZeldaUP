@@ -1,0 +1,23 @@
+{
+  "meshes": 24,
+  "vertices": 20817,
+  "triangles": 21563,
+  "bones": 224,
+  "unweighted_vertices": 0,
+  "max_bind_pose_difference": 2.6891779469906396e-07,
+  "bounds_meters_blender_xyz": [
+    [
+      -0.92626953125,
+      0.91845703125
+    ],
+    [
+      -0.2193603515625,
+      0.23095703125
+    ],
+    [
+      -0.0011796951293945312,
+      1.7861328125
+    ]
+  ],
+  "animations_exported": 0
+}

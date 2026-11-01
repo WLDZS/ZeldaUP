@@ -1,0 +1,4485 @@
+{
+  "actor": "Enemy_Zonau_Robot_Junior",
+  "variant": "Soldier Construct I",
+  "sources": [
+    {
+      "path": "Model/Enemy_Zonau_Robot_Junior.Enemy_Zonau_Robot_Junior.bfres.mc",
+      "sha256": "c589468042cf3f8c18e669c44cb954f9092140c390f09cac161e16c34a7c9e0b",
+      "bytes": 84006
+    },
+    {
+      "path": "Model/Enemy_Zonau_Robot_Horn.Enemy_Zonau_Robot_Horn_Sharp_Junior.bfres.mc",
+      "sha256": "8cc57b34fd54e308f0595a279533a47c3091df357299fec500f6057821e92a67",
+      "bytes": 4973
+    }
+  ],
+  "shared_string_source": {
+    "path": "Shader/ExternalBinaryString.bfres.mc",
+    "sha256": "fac7b20e1789c1223eca633db41e81b4d67a20e12b7eb22f93343a85141bb16b",
+    "bytes": 13425
+  },
+  "parts": [
+    {
+      "file": "Enemy_Zonau_Robot_Junior.Enemy_Zonau_Robot_Junior.bfres",
+      "model": "Enemy_Zonau_Robot_Junior",
+      "shapes": [
+        "Arm_Eff__Mt_ZonauString_Base",
+        "Arm_Ring_L__Mt_Ring",
+        "Arm_Ring_L__Mt_Ring_B",
+        "Body_Swicth__Mt_Zonau_Robot_Switch",
+        "Body_Top__Mt_Body",
+        "Body_Top__Mt_Body_B",
+        "Junior_Head__Mt_Junior",
+        "Junior_Head__Mt_Junior_B",
+        "Junior_Head__Mt_Junior_Eye"
+      ],
+      "source_bones": 55,
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Skl_Root",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.6181254386901855,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Body_1",
+          "parent_index": 1,
+          "position": [
+            0.0,
+            -0.12550386786460876,
+            0.0
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            -1.5707963705062866,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Body_2",
+          "parent_index": 2,
+          "position": [
+            0.11670000106096268,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Body_3",
+          "parent_index": 3,
+          "position": [
+            0.1351817548274994,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Waist_L",
+          "parent_index": 3,
+          "position": [
+            0.12337423861026764,
+            -4.512575833359733e-05,
+            -0.18379929661750793
+          ],
+          "rotation": [
+            -1.5707963705062866,
+            1.5707963705062866,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Waist_R",
+          "parent_index": 3,
+          "position": [
+            0.12337402254343033,
+            -4.512579835136421e-05,
+            0.18379899859428406
+          ],
+          "rotation": [
+            1.5707963705062866,
+            1.5707963705062866,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Neck_Root",
+          "parent_index": 1,
+          "position": [
+            0.0,
+            0.31071794033050537,
+            0.0
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            1.5707963705062866,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Neck_1",
+          "parent_index": 7,
+          "position": [
+            0.14076854288578033,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Neck_2",
+          "parent_index": 8,
+          "position": [
+            0.3798436224460602,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Chin_Under",
+          "parent_index": 9,
+          "position": [
+            -0.10455822944641113,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            3.1415927410125732,
+            0.0,
+            1.5707963705062866,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Neck_3",
+          "parent_index": 9,
+          "position": [
+            0.28728896379470825,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.008079401217401028,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Neck_4",
+          "parent_index": 11,
+          "position": [
+            0.27353039383888245,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.7352026700973511,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Head",
+          "parent_index": 12,
+          "position": [
+            0.18148595094680786,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.7432821393013,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Material_Pod",
+          "parent_index": 13,
+          "position": [
+            0.039000000804662704,
+            0.04899999871850014,
+            0.0
+          ],
+          "rotation": [
+            -1.5707963705062866,
+            -1.5707963705062866,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Spine_1",
+          "parent_index": 1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            1.5707963705062866,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Spine_2",
+          "parent_index": 15,
+          "position": [
+            0.1583143174648285,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Clavicle_L",
+          "parent_index": 16,
+          "position": [
+            0.06437850743532181,
+            0.0,
+            0.2824999988079071
+          ],
+          "rotation": [
+            0.0,
+            -1.5707963705062866,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_1_L",
+          "parent_index": 17,
+          "position": [
+            0.1919950395822525,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            4.6017952115562366e-08,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_2_L",
+          "parent_index": 18,
+          "position": [
+            0.2678907811641693,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_3_L",
+          "parent_index": 19,
+          "position": [
+            0.24924783408641815,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_4_L",
+          "parent_index": 20,
+          "position": [
+            0.24923543632030487,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_5_L",
+          "parent_index": 21,
+          "position": [
+            0.24952532351016998,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_6_Fix_L",
+          "parent_index": 22,
+          "position": [
+            0.24865677952766418,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_6_L",
+          "parent_index": 22,
+          "position": [
+            0.24865677952766418,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_7_L",
+          "parent_index": 24,
+          "position": [
+            0.3590833842754364,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.026075217872858047,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Hand_L",
+          "parent_index": 25,
+          "position": [
+            0.14216555655002594,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_A_1_L",
+          "parent_index": 26,
+          "position": [
+            -0.05812413990497589,
+            0.1561962515115738,
+            0.0330372154712677
+          ],
+          "rotation": [
+            -1.5707963705062866,
+            -0.46440747380256653,
+            1.850348711013794,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_A_2_L",
+          "parent_index": 27,
+          "position": [
+            0.16056285798549652,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.050296369940042496,
+            -0.04017423093318939,
+            -0.43295297026634216,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_B_1_L",
+          "parent_index": 26,
+          "position": [
+            0.12520445883274078,
+            0.13025422394275665,
+            0.02701028250157833
+          ],
+          "rotation": [
+            -1.5707963705062866,
+            -0.6022789478302002,
+            0.834949254989624,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_B_2_L",
+          "parent_index": 29,
+          "position": [
+            0.20014046132564545,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            1.437496052858478e-06,
+            -1.1056004041165579e-05,
+            -0.25858834385871887,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_C_1_L",
+          "parent_index": 26,
+          "position": [
+            0.17806486785411835,
+            0.0005221020546741784,
+            0.03950723633170128
+          ],
+          "rotation": [
+            -1.5707963705062866,
+            -0.5100972652435303,
+            0.026075245812535286,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_C_2_L",
+          "parent_index": 31,
+          "position": [
+            0.1945921927690506,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.42304742336273193,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_D_1_L",
+          "parent_index": 26,
+          "position": [
+            0.13680925965309143,
+            -0.1317392736673355,
+            0.025098273530602455
+          ],
+          "rotation": [
+            -1.5707963705062866,
+            -0.5778283476829529,
+            -0.652628481388092,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_D_2_L",
+          "parent_index": 33,
+          "position": [
+            0.20017902553081512,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            2.226707510999404e-05,
+            -1.7624815882300027e-05,
+            -0.32341986894607544,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Weapon_L",
+          "parent_index": 26,
+          "position": [
+            0.0004040631465613842,
+            -0.0004985201521776617,
+            0.12935034930706024
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            3.1415927410125732,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Clavicle_R",
+          "parent_index": 16,
+          "position": [
+            0.06437826156616211,
+            0.0,
+            -0.2824999988079071
+          ],
+          "rotation": [
+            -3.1415927410125732,
+            -1.5707963705062866,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_1_R",
+          "parent_index": 36,
+          "position": [
+            -0.19199499487876892,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            4.470348358154297e-08,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_2_R",
+          "parent_index": 37,
+          "position": [
+            -0.267890989780426,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_3_R",
+          "parent_index": 38,
+          "position": [
+            -0.24924799799919128,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_4_R",
+          "parent_index": 39,
+          "position": [
+            -0.24923600256443024,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_5_R",
+          "parent_index": 40,
+          "position": [
+            -0.24952000379562378,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_6_Fix_R",
+          "parent_index": 41,
+          "position": [
+            -0.24865999817848206,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_6_R",
+          "parent_index": 41,
+          "position": [
+            -0.24865999817848206,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Arm_7_R",
+          "parent_index": 43,
+          "position": [
+            -0.3590799868106842,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.026075217872858047,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Hand_R",
+          "parent_index": 44,
+          "position": [
+            -0.1421699970960617,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_A_1_R",
+          "parent_index": 45,
+          "position": [
+            0.05812382325530052,
+            -0.15619637072086334,
+            -0.03303699195384979
+          ],
+          "rotation": [
+            -1.5707963705062866,
+            -0.46440747380256653,
+            1.850348711013794,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_A_2_R",
+          "parent_index": 46,
+          "position": [
+            -0.16056284308433533,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.050296369940042496,
+            -0.04017423093318939,
+            -0.43295297026634216,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_B_1_R",
+          "parent_index": 45,
+          "position": [
+            -0.12520486116409302,
+            -0.1302543431520462,
+            -0.0270099937915802
+          ],
+          "rotation": [
+            -1.5707963705062866,
+            -0.6022789478302002,
+            0.834949254989624,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_B_2_R",
+          "parent_index": 48,
+          "position": [
+            -0.20014047622680664,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            1.437496052858478e-06,
+            -1.1056004041165579e-05,
+            -0.25858834385871887,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_C_1_R",
+          "parent_index": 45,
+          "position": [
+            -0.1780652403831482,
+            -0.0005222272593528032,
+            -0.039507001638412476
+          ],
+          "rotation": [
+            -1.5707963705062866,
+            -0.5100972652435303,
+            0.026075243949890137,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_C_2_R",
+          "parent_index": 50,
+          "position": [
+            -0.1945921629667282,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.42304742336273193,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_D_1_R",
+          "parent_index": 45,
+          "position": [
+            -0.1368095725774765,
+            0.13173915445804596,
+            -0.025098005309700966
+          ],
+          "rotation": [
+            -1.5707963705062866,
+            -0.5778283476829529,
+            -0.652628481388092,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Finger_D_2_R",
+          "parent_index": 52,
+          "position": [
+            -0.20017899572849274,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            2.2267082385951653e-05,
+            -1.7624815882300027e-05,
+            -0.32341986894607544,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Weapon_R",
+          "parent_index": 45,
+          "position": [
+            -0.0004014613223262131,
+            0.000498472829349339,
+            -0.12935000658035278
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Enemy_Zonau_Robot_Horn.Enemy_Zonau_Robot_Horn_Sharp_Junior.bfres",
+      "model": "Enemy_Zonau_Robot_Horn_Sharp_Junior",
+      "shapes": [
+        "Horn_Model__Mt_Horn",
+        "Horn_Model__Mt_Horn_B"
+      ],
+      "source_bones": 2,
+      "bones": [
+        {
+          "name": "Sub_Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Sub_Horn_Model",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "CmnTex_0cbbc26516cd5ee0c79ef2db4dee06df",
+      "width": 64,
+      "height": 64,
+      "array_layers": 1,
+      "mips_in_source": 7,
+      "exported_mip": 0,
+      "format": "0x302",
+      "png": "Textures/CmnTex_0cbbc26516cd5ee0c79ef2db4dee06df.png",
+      "source": {
+        "path": "TexToGo/CmnTex_0cbbc26516cd5ee0c79ef2db4dee06df.txtg",
+        "sha256": "e7a78fe39ab891742f8b059da1d06de0b81adafc0c4acde746baff392d8e5167",
+        "bytes": 701
+      }
+    },
+    {
+      "name": "CmnTex_1f324dbb7774461a91a45b26557319bb",
+      "width": 1,
+      "height": 1,
+      "array_layers": 1,
+      "mips_in_source": 1,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/CmnTex_1f324dbb7774461a91a45b26557319bb.png",
+      "source": {
+        "path": "TexToGo/CmnTex_1f324dbb7774461a91a45b26557319bb.txtg",
+        "sha256": "325f67a29efde9a42939b303e190afb6e119605e1fa93133a4e25a709c262329",
+        "bytes": 109
+      }
+    },
+    {
+      "name": "CmnTex_3e19bc968992b7e87b0871fb249b4920",
+      "width": 1,
+      "height": 1,
+      "array_layers": 1,
+      "mips_in_source": 1,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/CmnTex_3e19bc968992b7e87b0871fb249b4920.png",
+      "source": {
+        "path": "TexToGo/CmnTex_3e19bc968992b7e87b0871fb249b4920.txtg",
+        "sha256": "91867bc9b7d49b66ac0eeafe46fd77d8905903550dbabecf1434ecb12e4e330e",
+        "bytes": 109
+      }
+    },
+    {
+      "name": "CmnTex_523a1026979ab0868bb4affcc7e35b27",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x302",
+      "png": "Textures/CmnTex_523a1026979ab0868bb4affcc7e35b27.png",
+      "source": {
+        "path": "TexToGo/CmnTex_523a1026979ab0868bb4affcc7e35b27.txtg",
+        "sha256": "6365adffd5fc1874c9d3e265196934960f1336eb4aec340f6dcae992dc172404",
+        "bytes": 18338
+      }
+    },
+    {
+      "name": "CmnTex_551b5eaf22bdfba466c0ae378ab8219d",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/CmnTex_551b5eaf22bdfba466c0ae378ab8219d.png",
+      "source": {
+        "path": "TexToGo/CmnTex_551b5eaf22bdfba466c0ae378ab8219d.txtg",
+        "sha256": "3ffeed9ab9fc5bf524ff740b0253eab31738ac622f3485e55a0869a7f422113f",
+        "bytes": 11091
+      }
+    },
+    {
+      "name": "CmnTex_7906253383b1eaec96860f192c31063d",
+      "width": 1,
+      "height": 1,
+      "array_layers": 1,
+      "mips_in_source": 1,
+      "exported_mip": 0,
+      "format": "0x602",
+      "png": "Textures/CmnTex_7906253383b1eaec96860f192c31063d.png",
+      "source": {
+        "path": "TexToGo/CmnTex_7906253383b1eaec96860f192c31063d.txtg",
+        "sha256": "3d564a2f9407a7593bdc3b29a4cdadece2fe14cc657ae863bba4fdd65dfb3a56",
+        "bytes": 109
+      }
+    },
+    {
+      "name": "CmnTex_800d4470888db9d3f79c2014e23dfdd1",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x302",
+      "png": "Textures/CmnTex_800d4470888db9d3f79c2014e23dfdd1.png",
+      "source": {
+        "path": "TexToGo/CmnTex_800d4470888db9d3f79c2014e23dfdd1.txtg",
+        "sha256": "2c6728ca7901b4267a95f52d31b913b381950557a81fe6708de8482544339210",
+        "bytes": 7075
+      }
+    },
+    {
+      "name": "CmnTex_ae32d2485cf2355d6311ab9352fe76d3",
+      "width": 1,
+      "height": 1,
+      "array_layers": 1,
+      "mips_in_source": 1,
+      "exported_mip": 0,
+      "format": "0x602",
+      "png": "Textures/CmnTex_ae32d2485cf2355d6311ab9352fe76d3.png",
+      "source": {
+        "path": "TexToGo/CmnTex_ae32d2485cf2355d6311ab9352fe76d3.txtg",
+        "sha256": "ba22b86f41bbb8df0e0b137747f4b61fd03b72907bec56ae69f854c95d5b1f4d",
+        "bytes": 109
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Body_Alb",
+      "width": 512,
+      "height": 512,
+      "array_layers": 1,
+      "mips_in_source": 10,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Body_Alb.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Body_Alb.txtg",
+        "sha256": "3b8a3df12773ba44e2d50ab4802d33ae5223227b2dc66ab514d2c91931ac7860",
+        "bytes": 105019
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Body_Nrm",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Body_Nrm.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Body_Nrm.txtg",
+        "sha256": "4e4b6ff35f2564e717a5d4ac672c4535b7c6534779542f8ee3a39ec5d00bcb1e",
+        "bytes": 78854
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Body_Spm",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Body_Spm.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Body_Spm.txtg",
+        "sha256": "00f5ffa41d040280b1fcd9b684c645552d17b9288d1a843ba1cfd56ccef7821c",
+        "bytes": 48477
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Eye_Emc",
+      "width": 64,
+      "height": 64,
+      "array_layers": 1,
+      "mips_in_source": 7,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Eye_Emc.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Eye_Emc.txtg",
+        "sha256": "993eb9d7b65420970d08925e363a7889cf9e1e050a2cb4a27d49378c354f6f66",
+        "bytes": 722
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Head_Alb",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Head_Alb.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Head_Alb.txtg",
+        "sha256": "d5a98f4f490ac26836d6b73be2ee16530518bf67fcbc777b5f6f6f9910a6fac6",
+        "bytes": 20893
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Head_Emm",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Head_Emm.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Head_Emm.txtg",
+        "sha256": "aef335631adc610ed19febc17e105f2d322fdac70048e615e5a6e60804e31e21",
+        "bytes": 1794
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Head_Nrm",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Head_Nrm.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Head_Nrm.txtg",
+        "sha256": "9410127d4b3a9f2825a2bfb918ca0a6076a13b67c57c436ef1ef9bdf93f5523c",
+        "bytes": 27235
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Head_Spm",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Head_Spm.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Head_Spm.txtg",
+        "sha256": "8be82b8b728c3ccef3954c9e5b60f598d71b2df82d4a949403f4cd104e58d25f",
+        "bytes": 12439
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Switch_Emc",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x302",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Switch_Emc.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Switch_Emc.txtg",
+        "sha256": "ae4a59bef5bba99bfaee8b9a3db0faef309cd1bdb60b2c8f1f84471a6b5d300d",
+        "bytes": 1546
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Switch_Nrm",
+      "width": 32,
+      "height": 32,
+      "array_layers": 1,
+      "mips_in_source": 6,
+      "exported_mip": 0,
+      "format": "0x302",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Switch_Nrm.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Switch_Nrm.txtg",
+        "sha256": "a3349a3d07b458282b7c1a07ff24415279c83af44a5deb7e5be462bef0d15dec",
+        "bytes": 493
+      }
+    },
+    {
+      "name": "Enemy_Zonau_Robot_Junior_Switch_Spm",
+      "width": 32,
+      "height": 32,
+      "array_layers": 1,
+      "mips_in_source": 6,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/Enemy_Zonau_Robot_Junior_Switch_Spm.png",
+      "source": {
+        "path": "TexToGo/Enemy_Zonau_Robot_Junior_Switch_Spm.txtg",
+        "sha256": "2439fc1dc1202f30f23450e5c6474cb17776a5a1fae136f4b84cdf9fe8687f07",
+        "bytes": 461
+      }
+    },
+    {
+      "name": "ZonauString_Emm",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/ZonauString_Emm.png",
+      "source": {
+        "path": "TexToGo/ZonauString_Emm.txtg",
+        "sha256": "6b94f0b30efb136f954046a0278ed297c71bfc54e66a9467c2b5c8b51de2b092",
+        "bytes": 5834
+      }
+    },
+    {
+      "name": "ZonauString_Gn4",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/ZonauString_Gn4.png",
+      "source": {
+        "path": "TexToGo/ZonauString_Gn4.txtg",
+        "sha256": "ecd3503f7f3037a30a21904227b227e1fc89d03a6ac693bdfb948570689af60f",
+        "bytes": 14205
+      }
+    },
+    {
+      "name": "ZonauString_Ind",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/ZonauString_Ind.png",
+      "source": {
+        "path": "TexToGo/ZonauString_Ind.txtg",
+        "sha256": "1900cfb23577e957407d7d28a40a822b92d375f28606a7674ba4e727f9068a7b",
+        "bytes": 6520
+      }
+    }
+  ],
+  "materials": {
+    "Enemy_Zonau_Robot_Junior/Mt_Body": {
+      "name": "Mt_Body",
+      "textures": [
+        "Enemy_Zonau_Robot_Junior_Body_Alb",
+        "CmnTex_3e19bc968992b7e87b0871fb249b4920",
+        "Enemy_Zonau_Robot_Junior_Body_Nrm",
+        "Enemy_Zonau_Robot_Junior_Body_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_e0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_enable_emission": "true",
+        "o_force_export_vtx_color": "<default value>",
+        "o_enable_proctexcoord0": "<default value>",
+        "o_enable_indirect1": "<default value>",
+        "o_indirect1_signed_fetch": "<default value>",
+        "o_enable_indirect4": "<default value>",
+        "o_indirect4_signed_fetch": "<default value>",
+        "gsys_enable_color_buffer": "<default value>",
+        "o_texture_scene_color_post": "<default value>",
+        "o_enable_scene_color0_fog": "<default value>",
+        "o_enable_scene_color0_edge_stop": "<default value>",
+        "gsys_gbuffer_xlu": "<default value>",
+        "o_enable_gbuffer_xlu_blend": "<default value>",
+        "o_enable_texcoord1": "<default value>",
+        "o_enable_texcoord2": "<default value>",
+        "o_enable_texcoord3": "<default value>",
+        "o_enable_texcoord4": "<default value>",
+        "o_enable_texcoord5": "<default value>",
+        "o_enable_normalmap": "<default value>",
+        "o_enable_backface_modify": "<default value>",
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "2",
+        "o_metal_color": "200",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_emission_color": "201",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "1113441821",
+        "o_grossy_color": "<default value>",
+        "o_texcoord0_srt": "<default value>",
+        "o_transparency_color": "<default value>",
+        "o_proctexcoord0_mapping": "<default value>",
+        "o_texture1_texcoord": "<default value>",
+        "o_texture1_decode": "<default value>",
+        "o_texture2_texcoord": "<default value>",
+        "o_texture3_texcoord": "<default value>",
+        "o_texture4_texcoord": "<default value>",
+        "o_texture4_decode": "<default value>",
+        "o_indirect4_texcoord": "<default value>",
+        "o_texture5_texcoord": "<default value>",
+        "o_texture6_texcoord": "<default value>",
+        "o_texture_scene_color0_texcoord": "<default value>",
+        "o_texcoord1_srt": "<default value>",
+        "o_texcoord2_srt": "<default value>",
+        "o_texcoord3_srt": "<default value>",
+        "o_texcoord4_srt": "<default value>",
+        "o_texcoord5_srt": "<default value>",
+        "o_normal_color": "<default value>",
+        "o_albedo_color": "<default value>",
+        "o_ao_color": "<default value>",
+        "o_expression_post_normal": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_const_value0": 0.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_mimicly_ratio": 0.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_const_value3": 1.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_indirect_scale1": [
+          1.0,
+          1.0
+        ],
+        "p_indirect_scale4": [
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color0": [
+          1.0,
+          0.11999999731779099,
+          0.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt1": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt2": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt3": "TexSrt[MODE_MAYA (150.0, 150.0) -0.7853981852531433 (0.0, 0.0)]",
+        "p_tex_srt4": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt5": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "mask"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "true"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Enemy_Zonau_Robot_Junior/Mt_Body_B": {
+      "name": "Mt_Body_B",
+      "textures": [
+        "Enemy_Zonau_Robot_Junior_Body_Alb",
+        "Enemy_Zonau_Robot_Junior_Body_Nrm",
+        "Enemy_Zonau_Robot_Junior_Body_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_enable_emission": "<default value>",
+        "o_force_export_vtx_color": "<default value>",
+        "o_enable_proctexcoord0": "<default value>",
+        "o_enable_indirect1": "<default value>",
+        "o_indirect1_signed_fetch": "<default value>",
+        "o_enable_indirect4": "<default value>",
+        "o_indirect4_signed_fetch": "<default value>",
+        "gsys_enable_color_buffer": "<default value>",
+        "o_texture_scene_color_post": "<default value>",
+        "o_enable_scene_color0_fog": "<default value>",
+        "o_enable_scene_color0_edge_stop": "<default value>",
+        "gsys_gbuffer_xlu": "<default value>",
+        "o_enable_gbuffer_xlu_blend": "<default value>",
+        "o_enable_texcoord1": "<default value>",
+        "o_enable_texcoord2": "<default value>",
+        "o_enable_texcoord3": "<default value>",
+        "o_enable_texcoord4": "<default value>",
+        "o_enable_texcoord5": "<default value>",
+        "o_enable_normalmap": "<default value>",
+        "o_enable_backface_modify": "<default value>",
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "10",
+        "o_metal_color": "200",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_emission_color": "<default value>",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "742147760",
+        "o_grossy_color": "200",
+        "o_texcoord0_srt": "<default value>",
+        "o_transparency_color": "<default value>",
+        "o_proctexcoord0_mapping": "<default value>",
+        "o_texture1_texcoord": "<default value>",
+        "o_texture1_decode": "<default value>",
+        "o_texture2_texcoord": "<default value>",
+        "o_texture3_texcoord": "<default value>",
+        "o_texture4_texcoord": "<default value>",
+        "o_texture4_decode": "<default value>",
+        "o_indirect4_texcoord": "<default value>",
+        "o_texture5_texcoord": "<default value>",
+        "o_texture6_texcoord": "<default value>",
+        "o_texture_scene_color0_texcoord": "<default value>",
+        "o_texcoord1_srt": "<default value>",
+        "o_texcoord2_srt": "<default value>",
+        "o_texcoord3_srt": "<default value>",
+        "o_texcoord4_srt": "<default value>",
+        "o_texcoord5_srt": "<default value>",
+        "o_normal_color": "<default value>",
+        "o_albedo_color": "<default value>",
+        "o_ao_color": "<default value>",
+        "o_expression_post_normal": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_const_value0": 1.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_mimicly_ratio": 0.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_const_value3": 1.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_indirect_scale1": [
+          1.0,
+          1.0
+        ],
+        "p_indirect_scale4": [
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt1": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt2": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt3": "TexSrt[MODE_MAYA (175.0, 175.0) -0.7853981852531433 (0.0, 0.0)]",
+        "p_tex_srt4": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt5": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Enemy_Zonau_Robot_Junior/Mt_Junior": {
+      "name": "Mt_Junior",
+      "textures": [
+        "Enemy_Zonau_Robot_Junior_Head_Alb",
+        "Enemy_Zonau_Robot_Junior_Head_Emm",
+        "Enemy_Zonau_Robot_Junior_Head_Nrm",
+        "Enemy_Zonau_Robot_Junior_Head_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_e0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_enable_emission": "true",
+        "o_force_export_vtx_color": "<default value>",
+        "o_enable_proctexcoord0": "<default value>",
+        "o_enable_indirect1": "<default value>",
+        "o_indirect1_signed_fetch": "<default value>",
+        "o_enable_indirect4": "<default value>",
+        "o_indirect4_signed_fetch": "<default value>",
+        "gsys_enable_color_buffer": "<default value>",
+        "o_texture_scene_color_post": "<default value>",
+        "o_enable_scene_color0_fog": "<default value>",
+        "o_enable_scene_color0_edge_stop": "<default value>",
+        "gsys_gbuffer_xlu": "<default value>",
+        "o_enable_gbuffer_xlu_blend": "<default value>",
+        "o_enable_texcoord1": "<default value>",
+        "o_enable_texcoord2": "<default value>",
+        "o_enable_texcoord3": "<default value>",
+        "o_enable_texcoord4": "<default value>",
+        "o_enable_texcoord5": "<default value>",
+        "o_enable_normalmap": "<default value>",
+        "o_enable_backface_modify": "<default value>",
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "2",
+        "o_metal_color": "200",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_emission_color": "201",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "1113441821",
+        "o_grossy_color": "<default value>",
+        "o_texcoord0_srt": "<default value>",
+        "o_transparency_color": "<default value>",
+        "o_proctexcoord0_mapping": "<default value>",
+        "o_texture1_texcoord": "<default value>",
+        "o_texture1_decode": "<default value>",
+        "o_texture2_texcoord": "<default value>",
+        "o_texture3_texcoord": "<default value>",
+        "o_texture4_texcoord": "<default value>",
+        "o_texture4_decode": "<default value>",
+        "o_indirect4_texcoord": "<default value>",
+        "o_texture5_texcoord": "<default value>",
+        "o_texture6_texcoord": "<default value>",
+        "o_texture_scene_color0_texcoord": "<default value>",
+        "o_texcoord1_srt": "<default value>",
+        "o_texcoord2_srt": "<default value>",
+        "o_texcoord3_srt": "<default value>",
+        "o_texcoord4_srt": "<default value>",
+        "o_texcoord5_srt": "<default value>",
+        "o_normal_color": "<default value>",
+        "o_albedo_color": "<default value>",
+        "o_ao_color": "<default value>",
+        "o_expression_post_normal": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_const_value0": 10.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_mimicly_ratio": 0.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_const_value3": 1.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_indirect_scale1": [
+          1.0,
+          1.0
+        ],
+        "p_indirect_scale4": [
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color0": [
+          0.05999999865889549,
+          0.012000000104308128,
+          0.009999999776482582,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt1": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt2": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt3": "TexSrt[MODE_MAYA (130.0, 130.0) -0.6108652353286743 (0.0, 0.0)]",
+        "p_tex_srt4": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt5": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Enemy_Zonau_Robot_Junior/Mt_Junior_B": {
+      "name": "Mt_Junior_B",
+      "textures": [
+        "Enemy_Zonau_Robot_Junior_Head_Alb",
+        "Enemy_Zonau_Robot_Junior_Head_Nrm",
+        "Enemy_Zonau_Robot_Junior_Head_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_enable_emission": "<default value>",
+        "o_force_export_vtx_color": "<default value>",
+        "o_enable_proctexcoord0": "<default value>",
+        "o_enable_indirect1": "<default value>",
+        "o_indirect1_signed_fetch": "<default value>",
+        "o_enable_indirect4": "<default value>",
+        "o_indirect4_signed_fetch": "<default value>",
+        "gsys_enable_color_buffer": "<default value>",
+        "o_texture_scene_color_post": "<default value>",
+        "o_enable_scene_color0_fog": "<default value>",
+        "o_enable_scene_color0_edge_stop": "<default value>",
+        "gsys_gbuffer_xlu": "<default value>",
+        "o_enable_gbuffer_xlu_blend": "<default value>",
+        "o_enable_texcoord1": "<default value>",
+        "o_enable_texcoord2": "<default value>",
+        "o_enable_texcoord3": "<default value>",
+        "o_enable_texcoord4": "<default value>",
+        "o_enable_texcoord5": "<default value>",
+        "o_enable_normalmap": "<default value>",
+        "o_enable_backface_modify": "<default value>",
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "10",
+        "o_metal_color": "200",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_emission_color": "<default value>",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "742147760",
+        "o_grossy_color": "200",
+        "o_texcoord0_srt": "<default value>",
+        "o_transparency_color": "<default value>",
+        "o_proctexcoord0_mapping": "<default value>",
+        "o_texture1_texcoord": "<default value>",
+        "o_texture1_decode": "<default value>",
+        "o_texture2_texcoord": "<default value>",
+        "o_texture3_texcoord": "<default value>",
+        "o_texture4_texcoord": "<default value>",
+        "o_texture4_decode": "<default value>",
+        "o_indirect4_texcoord": "<default value>",
+        "o_texture5_texcoord": "<default value>",
+        "o_texture6_texcoord": "<default value>",
+        "o_texture_scene_color0_texcoord": "<default value>",
+        "o_texcoord1_srt": "<default value>",
+        "o_texcoord2_srt": "<default value>",
+        "o_texcoord3_srt": "<default value>",
+        "o_texcoord4_srt": "<default value>",
+        "o_texcoord5_srt": "<default value>",
+        "o_normal_color": "<default value>",
+        "o_albedo_color": "<default value>",
+        "o_ao_color": "<default value>",
+        "o_expression_post_normal": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_const_value0": 1.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_mimicly_ratio": 0.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_const_value3": 1.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_indirect_scale1": [
+          1.0,
+          1.0
+        ],
+        "p_indirect_scale4": [
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt1": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt2": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt3": "TexSrt[MODE_MAYA (75.0, 75.0) -0.6108652353286743 (0.0, 0.0)]",
+        "p_tex_srt4": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt5": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Enemy_Zonau_Robot_Junior/Mt_Junior_Eye": {
+      "name": "Mt_Junior_Eye",
+      "textures": [
+        "CmnTex_7906253383b1eaec96860f192c31063d",
+        "Enemy_Zonau_Robot_Junior_Eye_Emc",
+        "CmnTex_ae32d2485cf2355d6311ab9352fe76d3",
+        "CmnTex_1f324dbb7774461a91a45b26557319bb"
+      ],
+      "samplers": [
+        "_a0",
+        "_e0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_enable_emission": "true",
+        "o_force_export_vtx_color": "<default value>",
+        "o_enable_proctexcoord0": "<default value>",
+        "o_enable_indirect1": "<default value>",
+        "o_indirect1_signed_fetch": "<default value>",
+        "o_enable_indirect4": "<default value>",
+        "o_indirect4_signed_fetch": "<default value>",
+        "gsys_enable_color_buffer": "<default value>",
+        "o_texture_scene_color_post": "<default value>",
+        "o_enable_scene_color0_fog": "<default value>",
+        "o_enable_scene_color0_edge_stop": "<default value>",
+        "gsys_gbuffer_xlu": "<default value>",
+        "o_enable_gbuffer_xlu_blend": "<default value>",
+        "o_enable_texcoord1": "<default value>",
+        "o_enable_texcoord2": "<default value>",
+        "o_enable_texcoord3": "<default value>",
+        "o_enable_texcoord4": "<default value>",
+        "o_enable_texcoord5": "<default value>",
+        "o_enable_normalmap": "<default value>",
+        "o_enable_backface_modify": "<default value>",
+        "o_texcoord_toon_spec_srt": "<default value>",
+        "o_material_behave": "10",
+        "o_metal_color": "1",
+        "o_metal_channel": "20",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_emission_color": "207",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "689506543",
+        "o_grossy_color": "<default value>",
+        "o_texcoord0_srt": "0",
+        "o_transparency_color": "<default value>",
+        "o_proctexcoord0_mapping": "<default value>",
+        "o_texture1_texcoord": "<default value>",
+        "o_texture1_decode": "<default value>",
+        "o_texture2_texcoord": "<default value>",
+        "o_texture3_texcoord": "<default value>",
+        "o_texture4_texcoord": "<default value>",
+        "o_texture4_decode": "<default value>",
+        "o_indirect4_texcoord": "<default value>",
+        "o_texture5_texcoord": "<default value>",
+        "o_texture6_texcoord": "<default value>",
+        "o_texture_scene_color0_texcoord": "<default value>",
+        "o_texcoord1_srt": "<default value>",
+        "o_texcoord2_srt": "<default value>",
+        "o_texcoord3_srt": "<default value>",
+        "o_texcoord4_srt": "<default value>",
+        "o_texcoord5_srt": "<default value>",
+        "o_normal_color": "<default value>",
+        "o_albedo_color": "<default value>",
+        "o_ao_color": "<default value>",
+        "o_expression_post_normal": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_const_value0": 0.019999999552965164,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_mimicly_ratio": 0.0,
+        "p_const_value1": 0.4000000059604645,
+        "p_const_value2": 1.0,
+        "p_const_value3": 0.5,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_indirect_scale1": [
+          1.0,
+          1.0
+        ],
+        "p_indirect_scale4": [
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          0.5699999928474426
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt1": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt2": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt3": "TexSrt[MODE_MAYA (100.0, 100.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt4": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt5": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Enemy_Zonau_Robot_Junior/Mt_Ring": {
+      "name": "Mt_Ring",
+      "textures": [
+        "Enemy_Zonau_Robot_Junior_Body_Alb",
+        "CmnTex_3e19bc968992b7e87b0871fb249b4920",
+        "Enemy_Zonau_Robot_Junior_Body_Nrm",
+        "Enemy_Zonau_Robot_Junior_Body_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_e0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_enable_emission": "true",
+        "o_force_export_vtx_color": "true",
+        "o_enable_proctexcoord0": "<default value>",
+        "o_enable_indirect1": "<default value>",
+        "o_indirect1_signed_fetch": "<default value>",
+        "o_enable_indirect4": "<default value>",
+        "o_indirect4_signed_fetch": "<default value>",
+        "gsys_enable_color_buffer": "<default value>",
+        "o_texture_scene_color_post": "<default value>",
+        "o_enable_scene_color0_fog": "<default value>",
+        "o_enable_scene_color0_edge_stop": "<default value>",
+        "gsys_gbuffer_xlu": "<default value>",
+        "o_enable_gbuffer_xlu_blend": "<default value>",
+        "o_enable_texcoord1": "<default value>",
+        "o_enable_texcoord2": "<default value>",
+        "o_enable_texcoord3": "<default value>",
+        "o_enable_texcoord4": "<default value>",
+        "o_enable_texcoord5": "<default value>",
+        "o_enable_normalmap": "<default value>",
+        "o_enable_backface_modify": "<default value>",
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "2",
+        "o_metal_color": "200",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_emission_color": "202",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "25870675",
+        "o_grossy_color": "<default value>",
+        "o_texcoord0_srt": "<default value>",
+        "o_transparency_color": "201",
+        "o_proctexcoord0_mapping": "<default value>",
+        "o_texture1_texcoord": "<default value>",
+        "o_texture1_decode": "<default value>",
+        "o_texture2_texcoord": "<default value>",
+        "o_texture3_texcoord": "<default value>",
+        "o_texture4_texcoord": "<default value>",
+        "o_texture4_decode": "<default value>",
+        "o_indirect4_texcoord": "<default value>",
+        "o_texture5_texcoord": "<default value>",
+        "o_texture6_texcoord": "<default value>",
+        "o_texture_scene_color0_texcoord": "<default value>",
+        "o_texcoord1_srt": "<default value>",
+        "o_texcoord2_srt": "<default value>",
+        "o_texcoord3_srt": "<default value>",
+        "o_texcoord4_srt": "<default value>",
+        "o_texcoord5_srt": "<default value>",
+        "o_normal_color": "<default value>",
+        "o_albedo_color": "<default value>",
+        "o_ao_color": "<default value>",
+        "o_expression_post_normal": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_const_value0": 20.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_mimicly_ratio": 0.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_const_value3": 1.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_indirect_scale1": [
+          1.0,
+          1.0
+        ],
+        "p_indirect_scale4": [
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color0": [
+          1.0,
+          0.11999999731779099,
+          0.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt1": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt2": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt3": "TexSrt[MODE_MAYA (200.0, 200.0) 0.6108652353286743 (0.0, 0.0)]",
+        "p_tex_srt4": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt5": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "both"
+        ],
+        "gsys_render_state_mode": [
+          "mask"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "true"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Enemy_Zonau_Robot_Junior/Mt_Ring_B": {
+      "name": "Mt_Ring_B",
+      "textures": [
+        "Enemy_Zonau_Robot_Junior_Body_Alb",
+        "CmnTex_3e19bc968992b7e87b0871fb249b4920",
+        "Enemy_Zonau_Robot_Junior_Body_Nrm",
+        "Enemy_Zonau_Robot_Junior_Body_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_e0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_enable_emission": "true",
+        "o_force_export_vtx_color": "true",
+        "o_enable_proctexcoord0": "<default value>",
+        "o_enable_indirect1": "<default value>",
+        "o_indirect1_signed_fetch": "<default value>",
+        "o_enable_indirect4": "<default value>",
+        "o_indirect4_signed_fetch": "<default value>",
+        "gsys_enable_color_buffer": "<default value>",
+        "o_texture_scene_color_post": "<default value>",
+        "o_enable_scene_color0_fog": "<default value>",
+        "o_enable_scene_color0_edge_stop": "<default value>",
+        "gsys_gbuffer_xlu": "<default value>",
+        "o_enable_gbuffer_xlu_blend": "<default value>",
+        "o_enable_texcoord1": "<default value>",
+        "o_enable_texcoord2": "<default value>",
+        "o_enable_texcoord3": "<default value>",
+        "o_enable_texcoord4": "<default value>",
+        "o_enable_texcoord5": "<default value>",
+        "o_enable_normalmap": "<default value>",
+        "o_enable_backface_modify": "<default value>",
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "10",
+        "o_metal_color": "200",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_emission_color": "202",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2802588378",
+        "o_grossy_color": "200",
+        "o_texcoord0_srt": "<default value>",
+        "o_transparency_color": "201",
+        "o_proctexcoord0_mapping": "<default value>",
+        "o_texture1_texcoord": "<default value>",
+        "o_texture1_decode": "<default value>",
+        "o_texture2_texcoord": "<default value>",
+        "o_texture3_texcoord": "<default value>",
+        "o_texture4_texcoord": "<default value>",
+        "o_texture4_decode": "<default value>",
+        "o_indirect4_texcoord": "<default value>",
+        "o_texture5_texcoord": "<default value>",
+        "o_texture6_texcoord": "<default value>",
+        "o_texture_scene_color0_texcoord": "<default value>",
+        "o_texcoord1_srt": "<default value>",
+        "o_texcoord2_srt": "<default value>",
+        "o_texcoord3_srt": "<default value>",
+        "o_texcoord4_srt": "<default value>",
+        "o_texcoord5_srt": "<default value>",
+        "o_normal_color": "<default value>",
+        "o_albedo_color": "<default value>",
+        "o_ao_color": "<default value>",
+        "o_expression_post_normal": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_const_value0": 20.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_mimicly_ratio": 0.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_const_value3": 1.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_indirect_scale1": [
+          1.0,
+          1.0
+        ],
+        "p_indirect_scale4": [
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color0": [
+          1.0,
+          0.11999999731779099,
+          0.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt1": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt2": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt3": "TexSrt[MODE_MAYA (200.0, 200.0) 0.6108652353286743 (0.0, 0.0)]",
+        "p_tex_srt4": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt5": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "mask"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "true"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Enemy_Zonau_Robot_Junior/Mt_ZonauString_Base": {
+      "name": "Mt_ZonauString_Base",
+      "textures": [
+        "ZonauString_Emm",
+        "ZonauString_Gn4",
+        "ZonauString_Ind"
+      ],
+      "samplers": [
+        "_e0",
+        "_gn0",
+        "_i0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_enable_emission": "true",
+        "o_force_export_vtx_color": "<default value>",
+        "o_enable_proctexcoord0": "true",
+        "o_enable_indirect1": "true",
+        "o_indirect1_signed_fetch": "false",
+        "o_enable_indirect4": "true",
+        "o_indirect4_signed_fetch": "false",
+        "gsys_enable_color_buffer": "true",
+        "o_texture_scene_color_post": "true",
+        "o_enable_scene_color0_fog": "true",
+        "o_enable_scene_color0_edge_stop": "true",
+        "gsys_gbuffer_xlu": "true",
+        "o_enable_gbuffer_xlu_blend": "false",
+        "o_enable_texcoord1": "true",
+        "o_enable_texcoord2": "true",
+        "o_enable_texcoord3": "true",
+        "o_enable_texcoord4": "true",
+        "o_enable_texcoord5": "true",
+        "o_enable_normalmap": "false",
+        "o_enable_backface_modify": "true",
+        "o_texcoord_toon_spec_srt": "<default value>",
+        "o_material_behave": "<default value>",
+        "o_metal_color": "0",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "400",
+        "o_specular_channel": "<default value>",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_emission_color": "200",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "<default value>",
+        "o_grossy_color": "<default value>",
+        "o_texcoord0_srt": "0",
+        "o_transparency_color": "201",
+        "o_proctexcoord0_mapping": "1",
+        "o_texture1_texcoord": "1",
+        "o_texture1_decode": "1",
+        "o_texture2_texcoord": "2",
+        "o_texture3_texcoord": "6",
+        "o_texture4_texcoord": "1",
+        "o_texture4_decode": "1",
+        "o_indirect4_texcoord": "6",
+        "o_texture5_texcoord": "7",
+        "o_texture6_texcoord": "8",
+        "o_texture_scene_color0_texcoord": "3",
+        "o_texcoord1_srt": "1",
+        "o_texcoord2_srt": "2",
+        "o_texcoord3_srt": "3",
+        "o_texcoord4_srt": "4",
+        "o_texcoord5_srt": "5",
+        "o_normal_color": "0",
+        "o_albedo_color": "400",
+        "o_ao_color": "300",
+        "o_expression_post_normal": "728898322"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value6": 0.12999999523162842,
+        "p_const_value7": 0.699999988079071,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_const_value0": 5.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_mimicly_ratio": 0.0,
+        "p_const_value1": 0.5600000023841858,
+        "p_const_value2": -0.4000000059604645,
+        "p_const_value3": 50.0,
+        "p_const_value4": 0.10000000149011612,
+        "p_const_value5": 1.0,
+        "p_indirect_scale1": [
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "p_indirect_scale4": [
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color0": [
+          0.10000000149011612,
+          2.5399999618530273,
+          2.190000057220459,
+          1.0
+        ],
+        "p_const_color1": [
+          0.0,
+          4.400000095367432,
+          0.3449999988079071,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.4000000059604645,
+          0.0,
+          0.05000000074505806,
+          5.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt1": "TexSrt[MODE_MAYA (2.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt2": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt3": "TexSrt[MODE_MAYA (1.0, 0.5) 0.0 (0.0, 0.0)]",
+        "p_tex_srt4": "TexSrt[MODE_MAYA (0.4000000059604645, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt5": "TexSrt[MODE_MAYA (1.0, 0.5) 0.0 (0.0, 0.0)]",
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 0.5) 0.0 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "both"
+        ],
+        "gsys_render_state_mode": [
+          "custom"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "true"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.009999999776482582
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Enemy_Zonau_Robot_Junior/Mt_Zonau_Robot_Switch": {
+      "name": "Mt_Zonau_Robot_Switch",
+      "textures": [
+        "CmnTex_0cbbc26516cd5ee0c79ef2db4dee06df",
+        "Enemy_Zonau_Robot_Junior_Switch_Emc",
+        "Enemy_Zonau_Robot_Junior_Switch_Nrm",
+        "Enemy_Zonau_Robot_Junior_Switch_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_e0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_enable_emission": "true",
+        "o_force_export_vtx_color": "<default value>",
+        "o_enable_proctexcoord0": "<default value>",
+        "o_enable_indirect1": "<default value>",
+        "o_indirect1_signed_fetch": "<default value>",
+        "o_enable_indirect4": "<default value>",
+        "o_indirect4_signed_fetch": "<default value>",
+        "gsys_enable_color_buffer": "<default value>",
+        "o_texture_scene_color_post": "<default value>",
+        "o_enable_scene_color0_fog": "<default value>",
+        "o_enable_scene_color0_edge_stop": "<default value>",
+        "gsys_gbuffer_xlu": "<default value>",
+        "o_enable_gbuffer_xlu_blend": "<default value>",
+        "o_enable_texcoord1": "<default value>",
+        "o_enable_texcoord2": "<default value>",
+        "o_enable_texcoord3": "<default value>",
+        "o_enable_texcoord4": "<default value>",
+        "o_enable_texcoord5": "<default value>",
+        "o_enable_normalmap": "<default value>",
+        "o_enable_backface_modify": "<default value>",
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "<default value>",
+        "o_metal_color": "3",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_emission_color": "200",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "4274892985",
+        "o_grossy_color": "<default value>",
+        "o_texcoord0_srt": "<default value>",
+        "o_transparency_color": "<default value>",
+        "o_proctexcoord0_mapping": "<default value>",
+        "o_texture1_texcoord": "<default value>",
+        "o_texture1_decode": "<default value>",
+        "o_texture2_texcoord": "<default value>",
+        "o_texture3_texcoord": "<default value>",
+        "o_texture4_texcoord": "<default value>",
+        "o_texture4_decode": "<default value>",
+        "o_indirect4_texcoord": "<default value>",
+        "o_texture5_texcoord": "<default value>",
+        "o_texture6_texcoord": "<default value>",
+        "o_texture_scene_color0_texcoord": "<default value>",
+        "o_texcoord1_srt": "<default value>",
+        "o_texcoord2_srt": "<default value>",
+        "o_texcoord3_srt": "<default value>",
+        "o_texcoord4_srt": "<default value>",
+        "o_texcoord5_srt": "<default value>",
+        "o_normal_color": "<default value>",
+        "o_albedo_color": "<default value>",
+        "o_ao_color": "<default value>",
+        "o_expression_post_normal": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_const_value0": 3.200000047683716,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_mimicly_ratio": 0.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_const_value3": 1.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_indirect_scale1": [
+          1.0,
+          1.0
+        ],
+        "p_indirect_scale4": [
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt1": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt2": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt3": "TexSrt[MODE_MAYA (45.0, 45.0) -0.6108652353286743 (0.0, 0.0)]",
+        "p_tex_srt4": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt5": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]",
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Enemy_Zonau_Robot_Horn_Sharp_Junior/Mt_Horn": {
+      "name": "Mt_Horn",
+      "textures": [
+        "CmnTex_523a1026979ab0868bb4affcc7e35b27",
+        "CmnTex_800d4470888db9d3f79c2014e23dfdd1",
+        "CmnTex_551b5eaf22bdfba466c0ae378ab8219d"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "2",
+        "o_metal_color": "1",
+        "o_metal_channel": "20",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2395356617",
+        "o_grossy_color": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data": 0,
+        "p_user_data1": 0,
+        "p_const_value3": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt3": "TexSrt[MODE_MAYA (80.0, 80.0) -0.6981316804885864 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Enemy_Zonau_Robot_Horn_Sharp_Junior/Mt_Horn_B": {
+      "name": "Mt_Horn_B",
+      "textures": [
+        "CmnTex_523a1026979ab0868bb4affcc7e35b27",
+        "CmnTex_800d4470888db9d3f79c2014e23dfdd1",
+        "CmnTex_551b5eaf22bdfba466c0ae378ab8219d"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_options": {
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "10",
+        "o_metal_color": "200",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "742147760",
+        "o_grossy_color": "200"
+      },
+      "shader_parameters": {
+        "p_user_data": 0,
+        "p_user_data1": 0,
+        "p_const_value3": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt3": "TexSrt[MODE_MAYA (80.0, 80.0) -0.6981316804885864 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "export_texture_overrides": {},
+  "unity_texture_adaptations": [],
+  "material_note": "Original texture and material metadata. Portable PBR mapping is a separate presentation adaptation, not the original compiled shader."
+}

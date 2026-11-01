@@ -1,0 +1,28 @@
+{
+  "name": "CrouchRun",
+  "source_animation": "Squat_Move_Run",
+  "source_file": "Model/Player_Animation.anim.bfres.zs",
+  "source_frame_count": 24,
+  "source_timebase_fps": 30,
+  "export_frame_count": 48,
+  "export_fps": 60,
+  "duration_seconds": 0.8,
+  "loop": true,
+  "animated_bones": 63,
+  "rig_bones": 224,
+  "baked_frame_samples": 49,
+  "in_place": true,
+  "in_place_axes": "source X/Z; vertical source Y preserved",
+  "root_yaw_removed_for_character_controller": false,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    1.6840999807754997
+  ],
+  "original_root_motion_fbx": "Link_CrouchRun_RootMotion.fbx",
+  "unity_loop_pose_correction": false,
+  "max_sampled_bone_movement_meters": 0.8497349637260393,
+  "max_endpoint_bone_gap_meters": 7.091982208098702e-06,
+  "source_timebase_note": "30 source frames/second is the existing project's conversion convention, not a verified game runtime clock.",
+  "fbx_sha256": "7e31936402cae29a585a847c3dd2d013caa019348c84d918ea5ea056767ceba4"
+}

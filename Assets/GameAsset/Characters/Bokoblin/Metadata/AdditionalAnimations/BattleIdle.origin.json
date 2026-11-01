@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/Bokoblin/Animations/Bokoblin_BattleIdle.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/Bokoblin/Animations/BattleIdleInfo.json",
+    "sourceFbxSha256": "42d4c6a3b8de70abd5174599abddca42e25355a04505f08fafca1b1f7f3e1b28",
+    "sourceInfoSha256": "e9f719a7656fd44050c5ad5882c4c46c94e27b0b154780da33187469db688dc8",
+    "clipAsset": "Assets/Characters/Bokoblin/Animations/Clips/BattleIdle.anim"
+}

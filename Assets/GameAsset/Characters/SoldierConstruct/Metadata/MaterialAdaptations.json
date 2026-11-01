@@ -1,0 +1,9 @@
+{
+  "Mt_ZonauString_Base": {
+    "baseMap": "ZonauString_Emm",
+    "emissionMap": "ZonauString_Emm",
+    "tintSource": "p_const_color0",
+    "alphaCutoff": 0.01,
+    "scope": "Static double-sided cutout/emission approximation using original grayscale/alpha texture and original color. Scene-color distortion, scrolling and original custom shader are not reproduced."
+  }
+}

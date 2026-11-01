@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/SoldierConstruct_Hit.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/HitInfo.json",
+    "sourceFbxSha256": "8d5f65725b1d2f282d515c5ebbee52f83e0b72cb3dbfb6616dcfc382eb4afa83",
+    "sourceInfoSha256": "833eec19e9d9f739c44c51dc8c12f3ec4e23a65d876d0e0fdd60c7017e7913c9",
+    "clipAsset": "Assets/Characters/SoldierConstruct/Animations/Clips/Hit.anim"
+}

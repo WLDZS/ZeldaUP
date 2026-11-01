@@ -1,0 +1,27 @@
+{
+  "name": "GuardStart",
+  "source_animation": "Guard_Shield_Start",
+  "source_file": "Model/Enemy_Zonau_Robot_Junior_Animation.anim.bfres.zs",
+  "source_frame_count": 6,
+  "source_timebase_fps": 30,
+  "export_fps": 60,
+  "export_frame_count": 12,
+  "duration_seconds": 0.2,
+  "loop": false,
+  "in_place": false,
+  "animated_bones": 55,
+  "rig_bones": 57,
+  "baked_frame_samples": 13,
+  "original_cubic_tracks": 171,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_sampled_bone_movement_meters": 1.0894996146094629,
+  "scale_mode": "MAYA",
+  "scale_compensation_helpers": [],
+  "maximum_source_matrix_error": 7.748603820800781e-07,
+  "non_unit_scale_tracks": [],
+  "source_timebase_note": "30 source frames/second follows the project's source animation time convention; per-state original playback multipliers are not baked."
+}

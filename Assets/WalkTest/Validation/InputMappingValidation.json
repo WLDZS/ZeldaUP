@@ -1,0 +1,21 @@
+{
+    "keyboardWalkVerified": true,
+    "leftShiftRunVerified": true,
+    "rightShiftRunVerified": true,
+    "releaseShiftReturnsToWalk": true,
+    "shiftAloneDoesNotMove": true,
+    "diagonalRunSpeedVerified": true,
+    "analogWalkVerified": true,
+    "analogRunVerified": true,
+    "keyboardShiftDoesNotChangeAnalogWalk": true,
+    "sourceAnimationRatesVerified": true,
+    "sourceWalkAnimationRate": 0.8999999761581421,
+    "sourceRunAnimationRate": 1.5,
+    "measuredWalkSpeed": 1.5750463008880615,
+    "measuredRunSpeed": 5.555549144744873,
+    "measuredWalkPlaybackRate": 0.8999990820884705,
+    "measuredRunPlaybackRate": 1.4999998807907104,
+    "observedFrames": 590,
+    "completeOriginalMovementParity": false,
+    "remaining": "Final movement speed, acceleration, braking, turn response and stick processing are not yet established as original engine behavior."
+}

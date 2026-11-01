@@ -1,0 +1,27 @@
+{
+  "name": "BattleIdle",
+  "source_animation": "Wait_Battle",
+  "source_file": "Model/Enemy_Zonau_Robot_Junior_Animation.anim.bfres.zs",
+  "source_frame_count": 120,
+  "source_timebase_fps": 30,
+  "export_fps": 60,
+  "export_frame_count": 240,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "in_place": false,
+  "animated_bones": 55,
+  "rig_bones": 57,
+  "baked_frame_samples": 241,
+  "original_cubic_tracks": 151,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_sampled_bone_movement_meters": 0.26247423410624715,
+  "scale_mode": "MAYA",
+  "scale_compensation_helpers": [],
+  "maximum_source_matrix_error": 8.344650268554688e-07,
+  "non_unit_scale_tracks": [],
+  "source_timebase_note": "30 source frames/second follows the project's source animation time convention; per-state original playback multipliers are not baked."
+}

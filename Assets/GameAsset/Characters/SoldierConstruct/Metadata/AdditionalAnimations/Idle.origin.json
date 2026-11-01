@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/SoldierConstruct_Idle.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/SoldierConstruct/Animations/IdleInfo.json",
+    "sourceFbxSha256": "d332bc23d9953cfb1c10cf02450b80feeee62edc4ba157b85677bd454e1c9797",
+    "sourceInfoSha256": "31eb82ec9f6c3ac2198de5bb52abe8dad2d54474f0d0065b6ce16af40e53749b",
+    "clipAsset": "Assets/Characters/SoldierConstruct/Animations/Clips/Idle.anim"
+}

@@ -1,0 +1,17 @@
+{
+  "unityVersion": "6000.6.6f1",
+  "prefab": "Assets/Characters/Link/Prefabs/Link.prefab",
+  "meshes": 24,
+  "vertices": 17690,
+  "triangles": 21563,
+  "bones": 224,
+  "unweightedVertices": 0,
+  "invalidBoneReferences": 0,
+  "missingTextures": 0,
+  "urpMaterials": true,
+  "genericAvatarValid": true,
+  "boneDeformationVerified": true,
+  "heightMeters": 1.7873120307922363,
+  "testedBone": "Arm_1_L",
+  "maxVertexMovementMeters": 0.3807547390460968
+}

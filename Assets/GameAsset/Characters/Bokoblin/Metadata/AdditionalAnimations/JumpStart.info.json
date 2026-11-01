@@ -1,0 +1,37 @@
+{
+  "name": "JumpStart",
+  "source_animation": "Jump_Start",
+  "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+  "source_frame_count": 15,
+  "source_timebase_fps": 30,
+  "export_fps": 60,
+  "export_frame_count": 30,
+  "duration_seconds": 0.5,
+  "loop": false,
+  "in_place": false,
+  "animated_bones": 76,
+  "rig_bones": 80,
+  "baked_frame_samples": 31,
+  "original_cubic_tracks": 105,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_relative_loop_gap_meters": 2.245608063306676,
+  "max_sampled_bone_movement_meters": 2.245608063306676,
+  "scale_mode": "MAYA",
+  "scale_compensation_helpers": [
+    "SSC_Tongue_2",
+    "SSC_Nose_2"
+  ],
+  "maximum_source_matrix_error": 2.175569534301758e-06,
+  "non_unit_scale_tracks": [
+    {
+      "bone": "Nose_2",
+      "minimum": 0.999988141196809,
+      "maximum": 1.9777701549589781
+    }
+  ],
+  "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked."
+}

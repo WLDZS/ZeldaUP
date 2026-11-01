@@ -1,0 +1,67 @@
+{
+  "name": "Hit",
+  "source_animation": "Damage_Small",
+  "source_file": "Model/Enemy_Bokoblin_Animation.anim.bfres.zs",
+  "source_frame_count": 20,
+  "source_timebase_fps": 30,
+  "export_fps": 60,
+  "export_frame_count": 40,
+  "duration_seconds": 0.6666666666666666,
+  "loop": false,
+  "in_place": false,
+  "animated_bones": 76,
+  "rig_bones": 80,
+  "baked_frame_samples": 41,
+  "original_cubic_tracks": 146,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_relative_loop_gap_meters": 0.0,
+  "max_sampled_bone_movement_meters": 0.22304294285423085,
+  "scale_mode": "MAYA",
+  "scale_compensation_helpers": [
+    "SSC_Tongue_2",
+    "SSC_Nose_2"
+  ],
+  "maximum_source_matrix_error": 1.3113021850585938e-06,
+  "non_unit_scale_tracks": [
+    {
+      "bone": "Eyeball_L",
+      "minimum": 0.3966069146990776,
+      "maximum": 1.0069542862474918
+    },
+    {
+      "bone": "Eyeball_R",
+      "minimum": 0.868894589249976,
+      "maximum": 1.0004980441881344
+    },
+    {
+      "bone": "Eyelid_D_L",
+      "minimum": 0.9940190582633477,
+      "maximum": 1.0627670893064989
+    },
+    {
+      "bone": "Eyelid_D_R",
+      "minimum": 0.9991704957938055,
+      "maximum": 1.0978122742380947
+    },
+    {
+      "bone": "Eyelid_U_L",
+      "minimum": 0.8229399361734977,
+      "maximum": 1.0000013670796761
+    },
+    {
+      "bone": "Eyelid_U_R",
+      "minimum": 0.868894589249976,
+      "maximum": 1.0004980441881344
+    },
+    {
+      "bone": "Nose_2",
+      "minimum": 0.6593482736789156,
+      "maximum": 2.189782414585352
+    }
+  ],
+  "source_timebase_note": "30 source frames/second is the existing project export convention; original runtime rate multipliers are not baked."
+}

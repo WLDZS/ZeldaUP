@@ -1,0 +1,31 @@
+{
+  "actor": "Enemy_Zonau_Robot_Junior",
+  "variant": "Soldier Construct I",
+  "meshes": 11,
+  "vertices": 10449,
+  "triangles": 6095,
+  "bones": 57,
+  "original_body_bones": 55,
+  "original_horn_bones": 2,
+  "scale_compensation_helpers": [],
+  "unweighted_vertices": 0,
+  "materials": 11,
+  "textures": 22,
+  "bounds_meters_blender_xyz": [
+    [
+      -2.673027515411377,
+      2.673027276992798
+    ],
+    [
+      -0.44997379183769226,
+      0.47094735503196716
+    ],
+    [
+      0.043108005076646805,
+      3.35378360748291
+    ]
+  ],
+  "horn_attachment_bone": "Material_Pod",
+  "horn_attachment_note": "Uses authored Material_Pod bind pose. Original Horn/TgtHorn sensors track this bone; native rendering attachment code has not been traced.",
+  "material_scope": "Original textures adapted to portable PBR/URP; original custom shader/material animations are not reproduced."
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Jump",
+  "source_animation": "Nml_Wait_Jump",
+  "source_file": "Model/Player_Animation.anim.bfres.zs",
+  "source_frame_count": 10,
+  "source_timebase_fps": 30,
+  "export_frame_count": 20,
+  "export_fps": 60,
+  "duration_seconds": 0.3333333333333333,
+  "loop": false,
+  "animated_bones": 63,
+  "rig_bones": 224,
+  "baked_frame_samples": 21,
+  "in_place": true,
+  "in_place_axes": "source X/Z; vertical source Y preserved",
+  "root_yaw_removed_for_character_controller": false,
+  "source_root_translation_meters": [
+    0.0,
+    -0.2794245679942833,
+    0.0
+  ],
+  "original_root_motion_fbx": "Link_Jump_RootMotion.fbx",
+  "unity_loop_pose_correction": false,
+  "max_sampled_bone_movement_meters": 1.223477696635973,
+  "max_endpoint_bone_gap_meters": 0.6016529513761854,
+  "source_timebase_note": "30 source frames/second is the existing project's conversion convention, not a verified game runtime clock.",
+  "fbx_sha256": "6e1a255cde6e8a31323f0d3353380e92991cadaeea4f152a662edeab6bb4343e"
+}

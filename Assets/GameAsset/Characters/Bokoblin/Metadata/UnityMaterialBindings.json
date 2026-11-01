@@ -1,0 +1,52 @@
+{
+  "bindings": [
+    {
+      "material": "Bokoblin_Red__Mt_Apron",
+      "baseColor": "Textures/Bokoblin_Red_Apron_Alb.png",
+      "normalMap": "Textures/Bokoblin_Red_Apron_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": ""
+    },
+    {
+      "material": "Bokoblin_Red__Mt_Cloth",
+      "baseColor": "Textures/Bokoblin_Red_Cloth_Alb.png",
+      "normalMap": "Textures/Bokoblin_Red_Cloth_Nrm.png",
+      "alphaClip": true,
+      "smoothness": 0.25,
+      "emissionMap": ""
+    },
+    {
+      "material": "Bokoblin_Red__Mt_Eye",
+      "baseColor": "Textures/Unity/Bokoblin_Eye_BaseColor.png",
+      "normalMap": "Textures/CmnTex_201998d1276ec7bd582d08b744783e6f.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": "Textures/Unity/Bokoblin_Eye_Emission.png"
+    },
+    {
+      "material": "Bokoblin_Red__Mt_Necklace",
+      "baseColor": "Textures/Bokoblin_Red_Necklace_Alb.png",
+      "normalMap": "Textures/Bokoblin_Red_Necklace_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": ""
+    },
+    {
+      "material": "Bokoblin_Red__Mt_Skin",
+      "baseColor": "Textures/Bokoblin_Red_Body_Alb.png",
+      "normalMap": "Textures/Bokoblin_Red_Body_Nrm.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": ""
+    },
+    {
+      "material": "Enemy_Bokoblin_Horn_Sharp_Junior__Mt_Horn",
+      "baseColor": "Textures/CmnTex_02d73c657121debde8b7ee5424eb07e4.png",
+      "normalMap": "Textures/CmnTex_3501ded2659738ff1d82769b051a43de.png",
+      "alphaClip": false,
+      "smoothness": 0.25,
+      "emissionMap": ""
+    }
+  ]
+}

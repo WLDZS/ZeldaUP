@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/home/my/Projects/Zelda/output/Link/Animations/Additional/Link_Land.fbx",
+    "sourceInfo": "/home/my/Projects/Zelda/output/Link/Animations/Additional/LandInfo.json",
+    "sourceFbxSha256": "4489f382f7453539ab7639207501940e2297ea2f0d8ef0724e56baf9795a4a76",
+    "sourceInfoSha256": "20cc69c2c1fed44aa31339019775666271f136e48b7634440592950baba4af59",
+    "clipAsset": "Assets/Characters/Link/Animations/Clips/Jump/Land.anim"
+}
