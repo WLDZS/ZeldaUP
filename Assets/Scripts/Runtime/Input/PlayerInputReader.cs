@@ -13,6 +13,7 @@ public sealed class PlayerInputReader : MonoBehaviour
     private bool draggingUI;
     private InputAction moveAction;
     private InputAction runAction;
+    private InputAction jumpAction;
     private PlayerInputComp playerInput;
     private Transform movementReference;
     private GameClient gameClient;
@@ -23,6 +24,7 @@ public sealed class PlayerInputReader : MonoBehaviour
         InputMgr.Ins.Blackboard.Clear();
         moveAction = InputSystem.actions.FindAction("Player/Move", throwIfNotFound: true);
         runAction = InputSystem.actions.FindAction("Player/Sprint", throwIfNotFound: true);
+        jumpAction = InputSystem.actions.FindAction("Player/Jump", throwIfNotFound: true);
         SetClient(gameClient);
     }
 
@@ -83,7 +85,7 @@ public sealed class PlayerInputReader : MonoBehaviour
             playerInput.ClearInput();
             return;
         }
-        playerInput.SetInput(moveAction.ReadValue<Vector2>(), runAction.IsPressed(), movementReference.forward);
+        playerInput.SetInput(moveAction.ReadValue<Vector2>(), runAction.IsPressed(), movementReference.forward, jumpAction.WasPressedThisFrame());
     }
 
     private bool IsOverUI(Vector2 position)

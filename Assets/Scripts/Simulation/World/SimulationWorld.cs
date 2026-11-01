@@ -58,7 +58,7 @@ namespace Zelda.Simulation.World
                 PlayerMove input = commands.Moves[index++];
                 if (input.PlayerId != pair.Key)
                     throw new InvalidOperationException("帧输入必须与玩家控制关系对应。");
-                GetActor(pair.Value).Components.Get<InputStateComp>()!.SetMove(input.MoveX, input.MoveZ, input.RunPressed);
+                GetActor(pair.Value).Components.Get<InputStateComp>()!.SetMove(input.MoveX, input.MoveZ, input.RunPressed, input.JumpSequence);
             }
             BaseProcMgr.Ins.Simulate(commands.Frame, RootProc.Ins.FixedDeltaTime);
             Frame = commands.Frame;

@@ -9,13 +9,15 @@ namespace Zelda.Simulation.Commands
         public readonly Fix64 MoveX;
         public readonly Fix64 MoveZ;
         public readonly bool RunPressed;
+        public readonly long JumpSequence;
 
-        public PlayerMove(long playerId, Fix64 moveX, Fix64 moveZ, bool runPressed = false)
+        public PlayerMove(long playerId, Fix64 moveX, Fix64 moveZ, bool runPressed = false, long jumpSequence = 0)
         {
             PlayerId = playerId;
             MoveX = moveX;
             MoveZ = moveZ;
             RunPressed = runPressed;
+            JumpSequence = jumpSequence;
         }
     }
 }

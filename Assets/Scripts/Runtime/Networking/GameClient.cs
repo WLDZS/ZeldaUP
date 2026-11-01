@@ -295,9 +295,9 @@ public class GameClient : MonoBehaviour
             previousSteps = prediction.SimulatedFrameCount;
             for (int i = 0; i < steps; i++)
             {
-                var input = new PlayerMove(PlayerId, blackboard.LocalMoveX, blackboard.LocalMoveZ, blackboard.LocalRunPressed);
+                var input = new PlayerMove(PlayerId, blackboard.LocalMoveX, blackboard.LocalMoveZ, blackboard.LocalRunPressed, blackboard.LocalJumpSequence);
                 if (!prediction.Predict(input)) break;
-                SendInput(World.Frame, input.MoveX, input.MoveZ, input.RunPressed);
+                SendInput(World.Frame, input.MoveX, input.MoveZ, input.RunPressed, input.JumpSequence);
                 RootProc.Ins.ConfirmFrame(World.Frame);
             }
             SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
@@ -353,7 +353,7 @@ public class GameClient : MonoBehaviour
     private void OnApplicationFocus(bool focused)
     {
         if (!focused && hasSnapshot && World.LocalActorId != 0)
-            World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().SetLocalMove(Fix64.Zero, Fix64.Zero);
+            World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().ClearLocalInput();
     }
 
     private void CheckStateHash(WorldSnapshot snapshot, SnapshotHash expectedHash)
@@ -372,11 +372,11 @@ public class GameClient : MonoBehaviour
             $"{serverAddress}:{serverPort}", PlayerId, this);
     }
 
-    private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed)
+    private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence)
     {
         long sequence = ++inputSequence;
         predictionLead.RecordSent(sequence, frame, PredictionTimeTicks(Time.realtimeSinceStartupAsDouble));
-        Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed)));
+        Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed, jumpSequence)));
         SentInputCount++;
     }
 

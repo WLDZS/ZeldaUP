@@ -10,7 +10,8 @@ namespace Zelda.Protocol
         public readonly Fix64 MoveX;
         public readonly Fix64 MoveZ;
         public readonly bool RunPressed;
-        public MoveInput(long sequence, long targetFrame, Fix64 moveX, Fix64 moveZ, bool runPressed = false)
-        { Sequence = sequence; TargetFrame = targetFrame; MoveX = moveX; MoveZ = moveZ; RunPressed = runPressed; }
+        public readonly long JumpSequence;
+        public MoveInput(long sequence, long targetFrame, Fix64 moveX, Fix64 moveZ, bool runPressed = false, long jumpSequence = 0)
+        { Sequence = sequence; TargetFrame = targetFrame; MoveX = moveX; MoveZ = moveZ; RunPressed = runPressed; JumpSequence = jumpSequence; }
     }
 }

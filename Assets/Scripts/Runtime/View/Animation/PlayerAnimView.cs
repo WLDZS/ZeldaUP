@@ -62,7 +62,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         // 读取最终模拟输入：可能是权威确认，也可能是客户端预测；不直接读取设备状态。
         var simulatedMoveDirection = new Vector3(_input.MoveX.ToFloat(), 0f, _input.MoveZ.ToFloat());
         var frame = _state.Evaluate(planarVelocity, simulatedMoveDirection, facingRotation, _player.WalkSpeed.ToFloat(), _player.RunSpeed.ToFloat(),
-            visualRoot.rotation, deltaTime, snapFacing);
+            visualRoot.rotation, deltaTime, snapFacing, _movement.IsGrounded, velocity.Y.ToFloat());
         if (snapFacing || deltaTime > 0f)
             visualRoot.rotation = frame.FacingRotation;
         _animationPlayer.Apply(frame, deltaTime);

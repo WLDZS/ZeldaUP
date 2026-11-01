@@ -8,6 +8,8 @@ public sealed class AnimatorPlayer : IDisposable
     private static readonly int SpeedId = Animator.StringToHash("Speed");
     private static readonly int PlaybackId = Animator.StringToHash("PlaybackRate");
     private static readonly int TurnId = Animator.StringToHash("Turn");
+    private static readonly int GroundedId = Animator.StringToHash("IsGrounded");
+    private static readonly int VerticalSpeedId = Animator.StringToHash("VerticalSpeed");
 
     private readonly Animator animator;
     private readonly CharacterAnimSet settings;
@@ -55,6 +57,8 @@ public sealed class AnimatorPlayer : IDisposable
         animator.SetBool(MovingId, frame.IsMoving);
         animator.SetFloat(SpeedId, frame.Speed);
         animator.SetFloat(PlaybackId, frame.PlaybackRate);
+        animator.SetBool(GroundedId, frame.IsGrounded);
+        animator.SetFloat(VerticalSpeedId, frame.VerticalSpeed);
         if (deltaTime > 0f && settings.TurnDampingTime > 0f)
             animator.SetFloat(TurnId, frame.Turn, settings.TurnDampingTime, deltaTime);
         else animator.SetFloat(TurnId, frame.Turn);

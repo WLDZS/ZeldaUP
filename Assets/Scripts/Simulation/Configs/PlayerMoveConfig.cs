@@ -14,6 +14,8 @@ namespace Zelda.Simulation.Configs
         public long BrakingRaw = Fix64.FromInt(18).RawValue;
         public long ReversalAccelerationRaw = Fix64.FromInt(22).RawValue;
         public long GravityRaw = Fix64.FromDecimal(9.81m).RawValue;
+        // 项目适配值；原版最终起跳速度尚未确证。
+        public long JumpHeightRaw = Fix64.One.RawValue;
         public long TerminalFallSpeedRaw = Fix64.FromInt(50).RawValue;
 
         public PlayerMoveConfig Clone() => (PlayerMoveConfig)MemberwiseClone();
@@ -21,8 +23,8 @@ namespace Zelda.Simulation.Configs
         public void Validate()
         {
             if (WalkSpeedRaw < 0 || RunSpeedRaw < 0 || AccelerationRaw <= 0
-                || BrakingRaw <= 0 || ReversalAccelerationRaw <= 0 || GravityRaw < 0 || TerminalFallSpeedRaw <= 0)
-                throw new ArgumentException("走跑速度与重力不能为负，加减速度和最大下落速度必须大于零。");
+                || BrakingRaw <= 0 || ReversalAccelerationRaw <= 0 || GravityRaw < 0 || JumpHeightRaw < 0 || TerminalFallSpeedRaw <= 0)
+                throw new ArgumentException("走跑速度、跳跃高度与重力不能为负，加减速度和最大下落速度必须大于零。");
         }
     }
 }

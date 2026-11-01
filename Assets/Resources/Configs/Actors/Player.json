@@ -64,7 +64,8 @@
                     "BrakingRaw": 77309411328,
                     "ReversalAccelerationRaw": 94489280512,
                     "GravityRaw": 42133629173,
-                    "TerminalFallSpeedRaw": 214748364800
+                    "TerminalFallSpeedRaw": 214748364800,
+                    "JumpHeightRaw": 4294967296
                 }
             },
             "Prefab": {

@@ -19,7 +19,7 @@ namespace Zelda.Client.Components
 
         /// <summary>将输入模块采集的相机相对输入转换为世界方向，写入待上报黑板。</summary>
         /// <param name="cameraForward">摄像机环绕目标的世界前向；忽略俯仰产生的竖直分量。</param>
-        public void SetInput(Vector2 move, bool runPressed, Vector3 cameraForward)
+        public void SetInput(Vector2 move, bool runPressed, Vector3 cameraForward, bool jumpPressed = false)
         {
             Vector3 forward = new Vector3(cameraForward.x, 0f, cameraForward.z).normalized;
             Vector3 right = new Vector3(forward.z, 0f, -forward.x);
@@ -30,12 +30,13 @@ namespace Zelda.Client.Components
             var fixedDirection = new FixVector3(Fix64.FromFloat(direction.x), Fix64.Zero,
                 Fix64.FromFloat(direction.z)).Normalized;
             _blackboard.SetLocalMove(fixedDirection.X, fixedDirection.Z, runPressed);
+            if (jumpPressed) _blackboard.RequestJump();
         }
 
         /// <summary>本地输入停用或窗口失去焦点时调用，避免保留旧的移动方向。</summary>
         public void ClearInput()
         {
-            _blackboard.SetLocalMove(Fix64.Zero, Fix64.Zero);
+            _blackboard.ClearLocalInput();
         }
     }
 }

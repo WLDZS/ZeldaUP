@@ -74,6 +74,15 @@ Editor/：仅编辑器使用的工具。
   玩家预制体根对象使用 PlayerView，并由 RequireComponent 保证存在 PositionView。
   这些脚本只在 Unity 中使用，不复制到 .NET 服务器。
 
+空格跳跃
+  Player/Jump 每次按下增加 LocalJumpSequence；同一画面补算多帧复用该序号，尚未产生 Tick 时也保留这次按下。
+  模拟保存 JumpSequence 和已消费序号；只在地面接受新的起跳请求，空中请求立即消费，按住不会落地连跳。
+  PlayerMoveConfig.JumpHeightRaw 默认 1 米，为项目适配值；原版最终起跳速度尚未确证。起跳速度使用定点 Sqrt(2 * Gravity * JumpHeight) 计算。
+  PlayerMoveComp 管理竖直速度，CharacterControllerComp.Move 负责扫掠、顶头与落地；预测和回放使用同一路径。
+  Controller 使用 IsGrounded 和 VerticalSpeed 进入 Jump、FallStart、FallLoop、Land；Jump/Land 按 Speed 混合站立与跑动片段，空中动作保持正常倍率。
+  Clips/Jump/InPlace 下六个播放副本固定 Link_Rig/Root 位置到 Idle 基准，源片段保留；由本次编辑器脚本生成，不在 Play 或构建时重复生成。
+  原版来源及时间基准限制见 output/Link/Animations/Additional/README.txt 和 work/validation/space_jump/OriginalEvidence.json。
+
 玩家走跑动画
   Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。
   挂在 LinkPlayer.prefab 根对象，Animator 和模型朝向节点引用子物体 Link；CameraTarget 是独立节点。
@@ -271,7 +280,7 @@ Actors 当前分层
 
 Actor 输入采集
   Simulation/Components/Unity/PlayerInputComp.cs：继承 GameCompBase，仅在 Unity 本地玩家上装配。
-  PlayerInputReader 取得项目 InputSystem_Actions 中的 Player/Move 与 Player/Sprint；按键与手柄绑定继续在该资源中维护。
+  PlayerInputReader 取得项目 InputSystem_Actions 中的 Player/Move、Player/Sprint 与 Player/Jump；空格和手柄南侧键沿用 Jump 的已有绑定。
   PostInit 直接缓存工厂已经装配的 InputStateComp。
   SetInput(move, runPressed, cameraForward) 接收已采集的动作值，把摄像机前向投影到 XZ 平面，并据此构造正交的前/右方向。
   W/S 沿镜头水平前后移动，A/D 沿镜头左右移动；组合方向通过 Fix64.FromFloat 转成 FixVector3，归一化后写入 LocalMoveX/LocalMoveZ。
@@ -306,7 +315,7 @@ Actor 配置
   编辑器以米/秒显示，保存时量化为整数；运行时由两端工厂直接读取原始定点值。
   Movement 参数仅对 MoveComp 生效；JsonUtility 会为其他组件补出默认内嵌对象，工厂忽略这些无关参数。
   Player.json 同时装配 PlayerComp 和 PlayerMoveComp。
-  CompConfig.Player 使用 PlayerConfig；它的 Movement 字段使用 PlayerMoveConfig，保存走跑速度、加减速度、重力和最大下落速度七项定点 Raw 参数。
+  CompConfig.Player 使用 PlayerConfig；它的 Movement 字段使用 PlayerMoveConfig，保存走跑速度、加减速度、重力、跳跃高度和最大下落速度八项定点 Raw 参数。
   初始值迁自 LinkWalkTuning.asset：走路 1.575048、跑步 5.5555515 米/秒；加速 12、刹车 18、反向加速 22 米/秒²。
   Tools/Zelda/Actor 配置中选择 Player → 玩家即可编辑移动参数；编辑时克隆原值，只量化改动字段，校验通过后提交，保留其他参数及 Raw 精度。保存 JSON 后需同步两端并重新创建玩家。
   CompConfig.Prefab 使用 PrefabConfig，保存 PrefabKey 字符串；工厂将它写入 PrefabComp。
@@ -387,7 +396,7 @@ Actor 管理与创建委托
   Protocol/ 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP。
   服务器对应副本在 LockstepServer/src/Protocol，修改时同步两端源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 13；MoveInput 包含 Sequence 和 TargetFrame，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
+  当前协议版本 14；MoveInput 包含 Sequence、TargetFrame 和 JumpSequence，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。

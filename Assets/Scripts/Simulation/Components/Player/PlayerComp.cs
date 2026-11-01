@@ -15,6 +15,7 @@ namespace Zelda.Simulation.Components
         public Fix64 Braking { get; private set; }
         public Fix64 ReversalAcceleration { get; private set; }
         public Fix64 Gravity { get; private set; }
+        public Fix64 JumpSpeed { get; private set; }
         public Fix64 TerminalFallSpeed { get; private set; }
 
         /// <summary>由确认输入的逻辑模拟更新；本地按键采集不会直接修改它。</summary>
@@ -35,6 +36,7 @@ namespace Zelda.Simulation.Components
             Braking = Fix64.FromRaw(movement.BrakingRaw);
             ReversalAcceleration = Fix64.FromRaw(movement.ReversalAccelerationRaw);
             Gravity = Fix64.FromRaw(movement.GravityRaw);
+            JumpSpeed = Fix64.Sqrt(Fix64.FromInt(2) * Gravity * Fix64.FromRaw(movement.JumpHeightRaw));
             TerminalFallSpeed = Fix64.FromRaw(movement.TerminalFallSpeedRaw);
         }
         public void WriteState(BinaryWriter writer) => writer.Write((byte)MoveState);

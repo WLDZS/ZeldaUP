@@ -14,10 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimationSet
   BaseController: {fileID: 9100000, guid: 83e7154c4a3586877a6dd4bbad4e673b, type: 2}
   Clips:
+  - Original: {fileID: 7400000, guid: 2eee6b87126214e569b730290629fe18, type: 2}
+    Replacement: {fileID: 7400000, guid: 2eee6b87126214e569b730290629fe18, type: 2}
+  - Original: {fileID: 7400000, guid: b8efbd1d961214ee886e66fa9cfaeb45, type: 2}
+    Replacement: {fileID: 7400000, guid: b8efbd1d961214ee886e66fa9cfaeb45, type: 2}
   - Original: {fileID: 7400000, guid: 7fe8a009959d6ce5eb3d67478d61f8ae, type: 2}
     Replacement: {fileID: 7400000, guid: 7fe8a009959d6ce5eb3d67478d61f8ae, type: 2}
+  - Original: {fileID: 7400000, guid: bff393740503b40b48f8907b3bf7ca26, type: 2}
+    Replacement: {fileID: 7400000, guid: bff393740503b40b48f8907b3bf7ca26, type: 2}
+  - Original: {fileID: 7400000, guid: 760e6db5276cb49e7ac5fbb069fc9444, type: 2}
+    Replacement: {fileID: 7400000, guid: 760e6db5276cb49e7ac5fbb069fc9444, type: 2}
   - Original: {fileID: 7400000, guid: b3308308e70d51df1bc50cc64ef09cf3, type: 2}
     Replacement: {fileID: 7400000, guid: b3308308e70d51df1bc50cc64ef09cf3, type: 2}
+  - Original: {fileID: 7400000, guid: e7f02cbccb9ea4376a5df8f13af707eb, type: 2}
+    Replacement: {fileID: 7400000, guid: e7f02cbccb9ea4376a5df8f13af707eb, type: 2}
+  - Original: {fileID: 7400000, guid: 82b3034a97a434e7c808903becab4f19, type: 2}
+    Replacement: {fileID: 7400000, guid: 82b3034a97a434e7c808903becab4f19, type: 2}
   - Original: {fileID: 7400000, guid: 259ecdfc2b53dc842810597bd0e07cd6, type: 2}
     Replacement: {fileID: 7400000, guid: 259ecdfc2b53dc842810597bd0e07cd6, type: 2}
   - Original: {fileID: 7400000, guid: 263f9fa57908207c3bc73a7e9bcd4c42, type: 2}

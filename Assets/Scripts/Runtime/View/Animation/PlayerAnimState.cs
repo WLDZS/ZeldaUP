@@ -10,14 +10,19 @@ public sealed class PlayerAnimState
         public readonly float PlaybackRate;
         public readonly float Turn;
         public readonly Quaternion FacingRotation;
+        public readonly bool IsGrounded;
+        public readonly float VerticalSpeed;
 
-        public Frame(bool isMoving, float speed, float playbackRate, float turn, Quaternion facingRotation)
+        public Frame(bool isMoving, float speed, float playbackRate, float turn, Quaternion facingRotation,
+            bool isGrounded = true, float verticalSpeed = 0f)
         {
             IsMoving = isMoving;
             Speed = speed;
             PlaybackRate = playbackRate;
             Turn = turn;
             FacingRotation = facingRotation;
+            IsGrounded = isGrounded;
+            VerticalSpeed = verticalSpeed;
         }
     }
 
@@ -31,7 +36,7 @@ public sealed class PlayerAnimState
     }
 
     public Frame Evaluate(Vector3 planarVelocity, Vector3 confirmedMoveDirection, Quaternion facingRotation, float walkSpeed, float runSpeed,
-        Quaternion currentRotation, float deltaTime, bool snapFacing)
+        Quaternion currentRotation, float deltaTime, bool snapFacing, bool isGrounded = true, float verticalSpeed = 0f)
     {
         float speed = planarVelocity.magnitude;
         float threshold = isMoving ? settings.StopMovingSpeed : settings.StartMovingSpeed;
@@ -80,6 +85,6 @@ public sealed class PlayerAnimState
             }
         }
 
-        return new Frame(isMoving, speed, playbackRate, turn, rotation);
+        return new Frame(isMoving, speed, playbackRate, turn, rotation, isGrounded, verticalSpeed);
     }
 }

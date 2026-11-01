@@ -180,7 +180,7 @@ namespace Zelda.Simulation.Prediction
             {
                 InputStateComp input = world.GetActor(player.Value).Components.Get<InputStateComp>()!;
                 moves[index++] = player.Key == localPlayerId ? localInput
-                    : new PlayerMove(player.Key, input.MoveX, input.MoveZ, input.RunPressed);
+                    : new PlayerMove(player.Key, input.MoveX, input.MoveZ, input.RunPressed, input.JumpSequence);
             }
             return new FrameCommands { Frame = frame, Moves = moves };
         }
@@ -235,7 +235,8 @@ namespace Zelda.Simulation.Prediction
             for (int i = 0; i < first.Moves.Length; i++)
             {
                 PlayerMove a = first.Moves[i], b = second.Moves[i];
-                if (a.PlayerId != b.PlayerId || a.MoveX != b.MoveX || a.MoveZ != b.MoveZ || a.RunPressed != b.RunPressed) return false;
+                if (a.PlayerId != b.PlayerId || a.MoveX != b.MoveX || a.MoveZ != b.MoveZ || a.RunPressed != b.RunPressed
+                    || a.JumpSequence != b.JumpSequence) return false;
             }
             for (int i = 0; i < first.SpawnedActors.Length; i++)
             {

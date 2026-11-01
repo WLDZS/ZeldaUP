@@ -11,8 +11,8 @@ namespace Zelda.Protocol
     /// <summary>KCP 一条可靠消息对应一条协议。BinaryWriter/Reader 的整数是小端；定点数传 RawValue。</summary>
     public static class MessageCodec
     {
-        // 版本 13：统一 Comp 类型名；配置和快照中的组件标识同步更新。
-        public const int Version = 13;
+        // 版本 14：输入和组件快照包含跳跃按下序号。
+        public const int Version = 14;
         public const int MaxPlayers = 16;
         public const int MaxActors = 65536;
 
@@ -55,7 +55,7 @@ namespace Zelda.Protocol
         public static byte[] Encode(JoinRejected value) => Write(MessageType.JoinRejected, w => w.Write(value.Reason));
         public static byte[] Encode(SnapshotRequest value) => Write(MessageType.SnapshotRequest, w => { });
         public static byte[] Encode(MoveInput value) => Write(MessageType.MoveInput, w =>
-        { w.Write(value.Sequence); w.Write(value.TargetFrame); w.Write(value.MoveX.RawValue); w.Write(value.MoveZ.RawValue); w.Write(value.RunPressed); });
+        { w.Write(value.Sequence); w.Write(value.TargetFrame); w.Write(value.MoveX.RawValue); w.Write(value.MoveZ.RawValue); w.Write(value.RunPressed); w.Write(value.JumpSequence); });
         public static byte[] Encode(InputArrivalFeedback value) => Write(MessageType.InputArrivalFeedback, w =>
         {
             if (value.Sequence <= 0 || value.TargetFrame <= 0 || value.ServerFrame < 0)
@@ -73,7 +73,7 @@ namespace Zelda.Protocol
         public static bool TryDecode(ArraySegment<byte> data, out SnapshotRequest value) => Read(data, MessageType.SnapshotRequest,
             r => new SnapshotRequest(), out value);
         public static bool TryDecode(ArraySegment<byte> data, out MoveInput value) => Read(data, MessageType.MoveInput,
-            r => new MoveInput(ReadId(r), ReadId(r), ReadAxis(r), ReadAxis(r), r.ReadBoolean()), out value);
+            r => new MoveInput(ReadId(r), ReadId(r), ReadAxis(r), ReadAxis(r), r.ReadBoolean(), ReadJumpSequence(r)), out value);
         public static bool TryDecode(ArraySegment<byte> data, out InputArrivalFeedback value) => Read(data, MessageType.InputArrivalFeedback,
             r => {
                 long sequence = ReadId(r), targetFrame = ReadId(r), serverFrame = r.ReadInt64();
@@ -90,7 +90,7 @@ namespace Zelda.Protocol
             WorldSnapshotSerializer.WritePlayers(w, frame.JoinedPlayers);
             w.Write(frame.Moves.Length);
             foreach (PlayerMove input in frame.Moves)
-            { w.Write(input.PlayerId); w.Write(input.MoveX.RawValue); w.Write(input.MoveZ.RawValue); w.Write(input.RunPressed); }
+            { w.Write(input.PlayerId); w.Write(input.MoveX.RawValue); w.Write(input.MoveZ.RawValue); w.Write(input.RunPressed); w.Write(input.JumpSequence); }
             WriteHash(w, frame.StateHash);
         });
 
@@ -112,7 +112,7 @@ namespace Zelda.Protocol
             {
                 long id = ReadId(r);
                 if (id <= previous) throw new InvalidDataException();
-                frame.Moves[i] = new PlayerMove(id, ReadAxis(r), ReadAxis(r), r.ReadBoolean());
+                frame.Moves[i] = new PlayerMove(id, ReadAxis(r), ReadAxis(r), r.ReadBoolean(), ReadJumpSequence(r));
                 previous = id;
             }
             frame.StateHash = ReadHash(r);
@@ -203,6 +203,8 @@ namespace Zelda.Protocol
         { int count = reader.ReadInt32(); if (count < 0 || count > max) throw new InvalidDataException(); return count; }
         private static long ReadId(BinaryReader reader)
         { long id = reader.ReadInt64(); if (id <= 0) throw new InvalidDataException(); return id; }
+        private static long ReadJumpSequence(BinaryReader reader)
+        { long value = reader.ReadInt64(); if (value < 0) throw new InvalidDataException(); return value; }
         private static Fix64 ReadAxis(BinaryReader reader)
         {
             Fix64 value = Fix64.FromRaw(reader.ReadInt64());

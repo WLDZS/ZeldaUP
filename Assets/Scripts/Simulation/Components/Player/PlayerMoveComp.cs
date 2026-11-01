@@ -15,6 +15,8 @@ namespace Zelda.Simulation.Components
         private TransformComp _transform = null!;
         private InputStateComp _input = null!;
         private CharacterControllerComp? _controller;
+        private long lastJumpSequence;
+        public bool IsGrounded => _controller?.IsGrounded ?? true;
 
         /// <summary>当前逻辑速度，下一帧继续使用；中途加入时从快照恢复。</summary>
         public FixVector3 Velocity { get; set; } = FixVector3.Zero;
@@ -22,6 +24,7 @@ namespace Zelda.Simulation.Components
         public override void Init(ActorBase actor)
         {
             Velocity = FixVector3.Zero;
+            lastJumpSequence = 0;
         }
 
         public override void PostInit(ActorBase actor)
@@ -35,6 +38,8 @@ namespace Zelda.Simulation.Components
 
         public void Simulate(Fix64 deltaTime)
         {
+            bool jumpRequested = _input.JumpSequence > lastJumpSequence;
+            if (jumpRequested) lastJumpSequence = _input.JumpSequence;
             bool hasMove = _input.MoveX != Fix64.Zero || _input.MoveZ != Fix64.Zero;
             if (hasMove)
                 _player.MoveState = _input.RunPressed ? PlayerMoveState.Run : PlayerMoveState.Walk;
@@ -59,7 +64,8 @@ namespace Zelda.Simulation.Components
             }
             else
             {
-                Fix64 vertical = Velocity.Y - _player.Gravity * deltaTime;
+                Fix64 vertical = jumpRequested && _controller.IsGrounded ? _player.JumpSpeed : Velocity.Y;
+                vertical -= _player.Gravity * deltaTime;
                 if (vertical < -_player.TerminalFallSpeed) vertical = -_player.TerminalFallSpeed;
                 _controller.Move(new FixVector3(horizontalVelocity.X, vertical, horizontalVelocity.Z) * deltaTime);
                 var result = _controller.LastMove;
@@ -83,12 +89,15 @@ namespace Zelda.Simulation.Components
             writer.Write(Velocity.X.RawValue);
             writer.Write(Velocity.Y.RawValue);
             writer.Write(Velocity.Z.RawValue);
+            writer.Write(lastJumpSequence);
         }
 
         public void ReadState(BinaryReader reader)
         {
             Velocity = new FixVector3(Fix64.FromRaw(reader.ReadInt64()),
                 Fix64.FromRaw(reader.ReadInt64()), Fix64.FromRaw(reader.ReadInt64()));
+            lastJumpSequence = reader.ReadInt64();
+            if (lastJumpSequence < 0) throw new InvalidDataException("跳跃序号不能为负。");
         }
     }
 }

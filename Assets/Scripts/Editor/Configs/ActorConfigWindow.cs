@@ -404,7 +404,8 @@ namespace Zelda.Editor.Configs
             double braking = EditorGUILayout.DelayedDoubleField("减速度", Fix64.FromRaw(movement.BrakingRaw).ToDouble());
             double reversal = EditorGUILayout.DelayedDoubleField("反向加速度", Fix64.FromRaw(movement.ReversalAccelerationRaw).ToDouble());
             GUILayout.Space(8);
-            GUILayout.Label("下落", EditorStyles.miniLabel);
+            GUILayout.Label("跳跃与下落", EditorStyles.miniLabel);
+            double jumpHeight = EditorGUILayout.DelayedDoubleField("跳跃高度（米）", Fix64.FromRaw(movement.JumpHeightRaw).ToDouble());
             double gravity = EditorGUILayout.DelayedDoubleField("重力（米/秒²）", Fix64.FromRaw(movement.GravityRaw).ToDouble());
             double terminalFallSpeed = EditorGUILayout.DelayedDoubleField("最大下落速度（米/秒）", Fix64.FromRaw(movement.TerminalFallSpeedRaw).ToDouble());
             if (EditorGUI.EndChangeCheck())
@@ -419,6 +420,7 @@ namespace Zelda.Editor.Configs
                     if (braking != Fix64.FromRaw(movement.BrakingRaw).ToDouble()) edited.BrakingRaw = Fix64.FromDecimal((decimal)braking).RawValue;
                     if (reversal != Fix64.FromRaw(movement.ReversalAccelerationRaw).ToDouble()) edited.ReversalAccelerationRaw = Fix64.FromDecimal((decimal)reversal).RawValue;
                     if (gravity != Fix64.FromRaw(movement.GravityRaw).ToDouble()) edited.GravityRaw = Fix64.FromDecimal((decimal)gravity).RawValue;
+                    if (jumpHeight != Fix64.FromRaw(movement.JumpHeightRaw).ToDouble()) edited.JumpHeightRaw = Fix64.FromDecimal((decimal)jumpHeight).RawValue;
                     if (terminalFallSpeed != Fix64.FromRaw(movement.TerminalFallSpeedRaw).ToDouble()) edited.TerminalFallSpeedRaw = Fix64.FromDecimal((decimal)terminalFallSpeed).RawValue;
                     edited.Validate();
                     Undo.RecordObject(this, "修改玩家移动参数");
@@ -428,7 +430,7 @@ namespace Zelda.Editor.Configs
                 }
                 catch (Exception error) when (error is OverflowException || error is ArgumentException)
                 {
-                    ShowError("走跑速度和重力需大于等于 0，加减速度和最大下落速度需大于 0，且均小于 2147483648。");
+                    ShowError("走跑速度、跳跃高度和重力需大于等于 0，加减速度和最大下落速度需大于 0，且均小于 2147483648。");
                 }
             }
             GUILayout.Space(12);
