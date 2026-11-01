@@ -1,0 +1,143 @@
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using Zelda.Simulation.Components;
+using Zelda.Simulation.Math;
+using Zelda.Simulation.Snapshots;
+
+/// <summary>按确认帧播放远端角色的表现状态，不修改预测世界。</summary>
+public sealed class ActorViewTimeline
+{
+    public readonly struct State
+    {
+        public readonly Vector3 Position;
+        public readonly Quaternion Rotation;
+        public readonly Vector3 Velocity;
+        public readonly Vector3 MoveDirection;
+        public readonly bool IsGrounded;
+
+        public State(Vector3 position, Quaternion rotation, Vector3 velocity,
+            Vector3 moveDirection, bool isGrounded)
+        {
+            Position = position;
+            Rotation = rotation;
+            Velocity = velocity;
+            MoveDirection = moveDirection;
+            IsGrounded = isGrounded;
+        }
+    }
+
+    private readonly struct Sample
+    {
+        public readonly long Frame;
+        public readonly State State;
+
+        public Sample(long frame, State state) { Frame = frame; State = state; }
+    }
+
+    private readonly int tickRate;
+    private readonly Queue<Sample> future = new Queue<Sample>();
+    // 这些实例只解析状态，不登记到管理器，也不参与 Actor 生命周期。
+    private readonly TransformComp transformState = new TransformComp();
+    private readonly PlayerMoveComp movementState = new PlayerMoveComp();
+    private readonly InputStateComp inputState = new InputStateComp();
+    private readonly CharacterControllerComp controllerState = new CharacterControllerComp();
+    private Sample previous;
+    private long latestFrame;
+    private double cursor;
+    private bool initialized;
+
+    public State Current { get; private set; }
+
+    public ActorViewTimeline(int tickRate) { this.tickRate = tickRate; }
+
+    public void Push(long frame, ActorSnapshot snapshot)
+    {
+        if (initialized && frame <= latestFrame) return;
+
+        Vector3 position = Vector3.zero, velocity = Vector3.zero, direction = Vector3.zero;
+        Quaternion rotation = Quaternion.identity;
+        bool grounded = true;
+        foreach (CompSnapshot component in snapshot.Components)
+        {
+            switch (component.Type)
+            {
+                case nameof(TransformComp):
+                    Read(transformState, component.Data);
+                    position = ToVector(transformState.Position);
+                    FixQuaternion value = transformState.Rotation;
+                    rotation = new Quaternion(value.X.ToFloat(), value.Y.ToFloat(),
+                        value.Z.ToFloat(), value.W.ToFloat());
+                    break;
+                case nameof(PlayerMoveComp):
+                    Read(movementState, component.Data);
+                    velocity = ToVector(movementState.Velocity);
+                    break;
+                case nameof(InputStateComp):
+                    Read(inputState, component.Data);
+                    direction = new Vector3(inputState.MoveX.ToFloat(), 0f, inputState.MoveZ.ToFloat());
+                    break;
+                case nameof(CharacterControllerComp):
+                    Read(controllerState, component.Data);
+                    grounded = controllerState.IsGrounded;
+                    break;
+            }
+        }
+
+        var sample = new Sample(frame, new State(position, rotation, velocity, direction, grounded));
+        latestFrame = frame;
+        if (!initialized)
+        {
+            initialized = true;
+            previous = sample;
+            cursor = frame;
+            Current = sample.State;
+            return;
+        }
+
+        future.Enqueue(sample);
+        while (future.Count > 64)
+        {
+            previous = future.Dequeue();
+            if (cursor < previous.Frame)
+            {
+                cursor = previous.Frame;
+                Current = previous.State;
+            }
+        }
+    }
+
+    public void Advance(float deltaTime)
+    {
+        if (!initialized) return;
+
+        double target = System.Math.Max(previous.Frame, latestFrame - 2);
+        double rate = target - cursor > 8 ? 1.05 : 1;
+        cursor = System.Math.Min(target, cursor + System.Math.Max(0f, deltaTime) * tickRate * rate);
+        while (future.Count > 0 && future.Peek().Frame <= cursor)
+            previous = future.Dequeue();
+
+        if (future.Count == 0)
+        {
+            Current = previous.State;
+            return;
+        }
+
+        Sample next = future.Peek();
+        float fraction = (float)((cursor - previous.Frame) / (next.Frame - previous.Frame));
+        Current = new State(Vector3.Lerp(previous.State.Position, next.State.Position, fraction),
+            Quaternion.Slerp(previous.State.Rotation, next.State.Rotation, fraction),
+            Vector3.Lerp(previous.State.Velocity, next.State.Velocity, fraction),
+            previous.State.MoveDirection, previous.State.IsGrounded);
+    }
+
+    private static void Read(IStateComp component, byte[] data)
+    {
+        using (var stream = new MemoryStream(data, false))
+        using (var reader = new BinaryReader(stream))
+            component.ReadState(reader);
+    }
+
+    private static Vector3 ToVector(FixVector3 value) =>
+        new Vector3(value.X.ToFloat(), value.Y.ToFloat(), value.Z.ToFloat());
+}

@@ -31,6 +31,11 @@ public sealed class PositionView : ActorView
         if (_logicTransform == null) return;
 
         Vector3 target = ReadLogicPosition();
+        if (Timeline != null)
+        {
+            transform.position = target;
+            return;
+        }
         // 按经过的时间计算插值比例，让不同画面帧率下的平滑速度尽量一致。
         float alpha = smoothTime <= 0f ? 1f : 1f - Mathf.Exp(-Time.unscaledDeltaTime / smoothTime);
         transform.position = Vector3.Lerp(transform.position, target, alpha);
@@ -45,6 +50,7 @@ public sealed class PositionView : ActorView
 
     private Vector3 ReadLogicPosition()
     {
+        if (Timeline != null) return Timeline.Current.Position;
         var position = _logicTransform.Position;
         return new Vector3(position.X.ToFloat(), position.Y.ToFloat(), position.Z.ToFloat());
     }

@@ -193,7 +193,11 @@ public class GameClient : MonoBehaviour
             long previousSteps = prediction.SimulatedFrameCount;
             long previousPrediction = World.Frame;
             World.IsReplaying = true;
-            try { prediction.RestoreSnapshot(snapshot); }
+            try
+            {
+                actorViews.ResetTimeline();
+                prediction.RestoreSnapshot(snapshot);
+            }
             finally { World.IsReplaying = false; }
             actorViews.Reconcile();
             SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
@@ -310,6 +314,7 @@ public class GameClient : MonoBehaviour
         }
         finally
         {
+            actorViews?.Advance(Time.unscaledDeltaTime);
             SimulationMilliseconds = (Stopwatch.GetTimestamp() - simulateStart) * 1000.0 / Stopwatch.Frequency;
         }
     }
@@ -362,7 +367,11 @@ public class GameClient : MonoBehaviour
         ServerStateHash = expectedHash;
         LastHashFrame = snapshot.Frame;
         HashCheckCount++;
-        if (LocalStateHash == expectedHash) return;
+        if (LocalStateHash == expectedHash)
+        {
+            actorViews.RecordConfirmed(snapshot);
+            return;
+        }
 
         HashMismatchCount++;
         if (HasDesync) return;

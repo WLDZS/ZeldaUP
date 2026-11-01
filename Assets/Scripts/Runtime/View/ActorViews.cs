@@ -5,6 +5,7 @@ using UnityEngine;
 using Zelda.Simulation.Actors;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Events;
+using Zelda.Simulation.Snapshots;
 using Zelda.Simulation.World;
 
 /// <summary>拥有一个世界的 Actor 表现实例、事件订阅与本地玩家绑定。</summary>
@@ -14,6 +15,7 @@ public sealed class ActorViews : IDisposable
     private readonly PrefabCatalog prefabs;
     private readonly Action<PlayerView> localPlayerViewChanged;
     private readonly Dictionary<long, (ActorBase Actor, GameObject Instance)> views = new Dictionary<long, (ActorBase, GameObject)>();
+    private readonly Dictionary<long, ActorViewTimeline> timelines = new Dictionary<long, ActorViewTimeline>();
     private readonly IDisposable createdSubscription;
     private readonly IDisposable removedSubscription;
 
@@ -41,7 +43,12 @@ public sealed class ActorViews : IDisposable
             views.Add(message.Actor.Id, (message.Actor, instance));
             registered = true;
             instance.name = $"Actor {message.Actor.Id}";
-            foreach (ActorView view in instance.GetComponentsInChildren<ActorView>(true)) view.Init(message.Actor);
+            timelines.TryGetValue(message.Actor.Id, out var timeline);
+            foreach (ActorView view in instance.GetComponentsInChildren<ActorView>(true))
+            {
+                view.Timeline = timeline;
+                view.Init(message.Actor);
+            }
             if (message.Actor.Id == world.LocalActorId) SetLocalPlayerView(instance.GetComponent<PlayerView>());
         }
         catch
@@ -64,6 +71,7 @@ public sealed class ActorViews : IDisposable
         if (world.IsReplaying) return;
         if (!views.TryGetValue(message.ActorId, out var view)) return;
         views.Remove(message.ActorId);
+        timelines.Remove(message.ActorId);
         try
         {
             if (LocalPlayerView != null && LocalPlayerView.Actor.Id == message.ActorId) SetLocalPlayerView(null);
@@ -71,11 +79,45 @@ public sealed class ActorViews : IDisposable
         finally { DestroyView(view.Instance); }
     }
 
+    /// <summary>只接收已通过同帧校验的历史状态，不从重放后的预测头提取远端表现。</summary>
+    public void RecordConfirmed(WorldSnapshot snapshot)
+    {
+        foreach (var player in snapshot.Players)
+        {
+            if (player.ActorId == world.LocalActorId) continue;
+            if (!timelines.TryGetValue(player.ActorId, out var timeline))
+            {
+                timeline = new ActorViewTimeline(snapshot.TickRate);
+                timelines.Add(player.ActorId, timeline);
+                if (views.TryGetValue(player.ActorId, out var view))
+                    foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
+                        component.Timeline = timeline;
+            }
+            timeline.Push(snapshot.Frame, snapshot.Actors.First(actor => actor.ActorId == player.ActorId));
+        }
+    }
+
+    public void Advance(float deltaTime)
+    {
+        foreach (var timeline in timelines.Values) timeline.Advance(deltaTime);
+    }
+
+    /// <summary>完整快照恢复采用新基准，不在旧历史与新快照之间插值。</summary>
+    public void ResetTimeline()
+    {
+        timelines.Clear();
+        foreach (var view in views.Values)
+            foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
+                component.Timeline = null;
+    }
+
     /// <summary>恢复/重放完成后按最终对象集合协调；普通状态回滚保留 Actor、View 和动画播放。</summary>
     public void Reconcile()
     {
         if (world.IsReplaying) return;
         var actors = world.Actors.ToDictionary(actor => actor.Id);
+        foreach (long id in timelines.Keys.Where(id => !actors.ContainsKey(id)).ToArray())
+            timelines.Remove(id);
         foreach (long id in views.Keys.ToArray())
         {
             var view = views[id];
@@ -112,6 +154,7 @@ public sealed class ActorViews : IDisposable
         {
             foreach (var view in views.Values) DestroyView(view.Instance);
             views.Clear();
+            timelines.Clear();
         }
     }
 

@@ -40,7 +40,7 @@ Runtime/：依赖 Unity 的客户端适配与表现代码。
                  运行中可调整；收发保持顺序，关闭后释放待收/待发数据，断线也清除测量记录。设置按工程保存在本机EditorPrefs。
                  只在 Unity 编辑器生效，客户端构建仍直接使用 KcpClient。
   Physics/    离线物理预览、预览会话与 Gizmos 绘制适配。
-  View/       ActorView、PositionView、PlayerView 与 ActorViews；Animation/ 保存动画绑定、配置和播放状态。
+  View/       ActorView、PositionView、PlayerView 与 ActorViews；ActorViewTimeline 保存远端玩家确认状态的播放缓冲，Animation/ 保存动画绑定、配置和播放状态。
 
 Editor/：仅编辑器使用的工具。
   Configs/    Actor 配置窗口与物理配置编辑。
@@ -68,7 +68,10 @@ Editor/：仅编辑器使用的工具。
   这是逐帧跟随平滑，没有额外的位置队列；同一 Update 补算多帧时，以最新逻辑位置为目标。
   Init 与重新启用时立即对齐；传送等需要跳过平滑的情况可调用 SnapToLogic()。
   尚未绑定 Actor 时不更新；显示结果不写回模拟层，不改变固定步长，不处理旋转和缩放。
-  联机时跟随客户端当前预测状态；普通回滚原位恢复组件，不重建存活 Actor/View，不调用 SnapToLogic。
+  本地玩家与非玩家 Actor 跟随当前预测状态；远端玩家的位置、朝向、速度、接地与动画输入共同读取 ActorViewTimeline 的确认历史。普通回滚原位恢复组件，不重建存活 Actor/View，不调用 SnapToLogic。
+  GameClient 通过 StateChecked 收集哈希相符的确认快照；ActorViews 将远端玩家状态交给时间线，每个画面推进一次。远端保留 2 Tick（31.25ms）插值，不在同帧回放时跳到预测头；本地不增加此缓冲。
+  时间线复用共享组件的 ReadState 解析器，不手写状态字节偏移，不登记额外 Actor；浮点仅用于表现。常态按原速播放，积压超过 8 帧时以 1.05 倍追赶，最多缓存 64 个未来样本。完整快照恢复会清空旧时间线，以新基准重新开始。
+  远端 PositionView 直接采用时间线已经插值的位置，不再叠加本地 0.04 秒的位置平滑。
   权威确认长时间没有前进时，最多保留 9999 Tick（约156.23秒）未确认预测；达到上限暂停新增预测，网络与恢复继续处理。
   GameClient 创建玩家表现对象后，遍历其 ActorView 调用 Init(actor)。
   玩家预制体根对象使用 PlayerView，并由 RequireComponent 保证存在 PositionView。
@@ -97,7 +100,7 @@ Editor/：仅编辑器使用的工具。
   这些类型全部属于客户端 Runtime，不装配成 Simulation 组件，也不进入服务器配置指纹。
   Editor/Animation/AnimationImportUtility 统一角色导入的常量曲线压缩与骨架路径匹配，Link 和其他角色导入入口复用；只有执行既有重导入工具时才更新动画资源。
   GameClient.CreateView 通过已有 ActorView.Init 流程绑定本地与远端玩家；不走仅装配到本地玩家的 ClientOnly 分支。
-  Init 直接缓存 Actor 已装配的组件，并立即采用快照恢复后的速度和朝向；Update 的执行顺序为 100，在 GameClient 后写入参数。
+  Init 直接缓存 Actor 已装配的组件，并立即采用快照恢复后的速度和朝向；远端玩家优先读取与位置同步的确认表现状态。Update 的执行顺序为 100，在 GameClient 后写入参数。
   IsMoving 根据实际水平速度并使用起停滞回判断；Speed 为实际 m/s；PlaybackRate 为速度除以走跑权重插值后的动画参考速度。
   Turn 由模拟输入方向 MoveX/MoveZ 与模型朝向的角差产生，正值左转、负值右转；不直接使用尚未生成帧命令的 LocalMove。
   模型朝向平滑跟随 TransformComp.Rotation 的完整三维旋转；玩家移动组件按实际水平速度更新旋转，停止后保留。快照绑定时立即对齐，静止时也继续完成三维旋转平滑。

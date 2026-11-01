@@ -61,14 +61,18 @@ public sealed class PlayerAnimView : ActorView, IDisposable
 
     private void UpdatePresentation(float deltaTime, bool snapFacing)
     {
-        var velocity = _movement.Velocity;
-        var planarVelocity = new Vector3(velocity.X.ToFloat(), 0f, velocity.Z.ToFloat());
+        var logicVelocity = _movement.Velocity;
+        var velocity = Timeline != null ? Timeline.Current.Velocity
+            : new Vector3(logicVelocity.X.ToFloat(), logicVelocity.Y.ToFloat(), logicVelocity.Z.ToFloat());
+        var planarVelocity = new Vector3(velocity.x, 0f, velocity.z);
         var rotation = _logicTransform.Rotation;
-        var facingRotation = new Quaternion(rotation.X.ToFloat(), rotation.Y.ToFloat(), rotation.Z.ToFloat(), rotation.W.ToFloat());
+        var facingRotation = Timeline != null ? Timeline.Current.Rotation
+            : new Quaternion(rotation.X.ToFloat(), rotation.Y.ToFloat(), rotation.Z.ToFloat(), rotation.W.ToFloat());
         // 读取最终模拟输入：可能是权威确认，也可能是客户端预测；不直接读取设备状态。
-        var simulatedMoveDirection = new Vector3(_input.MoveX.ToFloat(), 0f, _input.MoveZ.ToFloat());
+        var simulatedMoveDirection = Timeline != null ? Timeline.Current.MoveDirection
+            : new Vector3(_input.MoveX.ToFloat(), 0f, _input.MoveZ.ToFloat());
         var frame = _state.Evaluate(planarVelocity, simulatedMoveDirection, facingRotation, _player.WalkSpeed.ToFloat(), _player.RunSpeed.ToFloat(),
-            visualRoot.rotation, deltaTime, snapFacing, _movement.IsGrounded, velocity.Y.ToFloat());
+            visualRoot.rotation, deltaTime, snapFacing, Timeline != null ? Timeline.Current.IsGrounded : _movement.IsGrounded, velocity.y);
         if (snapFacing || deltaTime > 0f)
             visualRoot.rotation = frame.FacingRotation;
         _animationPlayer.Apply(frame, deltaTime);
