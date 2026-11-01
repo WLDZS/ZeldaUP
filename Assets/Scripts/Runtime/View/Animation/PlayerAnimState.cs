@@ -12,9 +12,10 @@ public sealed class PlayerAnimState
         public readonly Quaternion FacingRotation;
         public readonly bool IsGrounded;
         public readonly float VerticalSpeed;
+        public readonly bool HasMoveInput;
 
         public Frame(bool isMoving, float speed, float playbackRate, float turn, Quaternion facingRotation,
-            bool isGrounded = true, float verticalSpeed = 0f)
+            bool isGrounded = true, float verticalSpeed = 0f, bool hasMoveInput = false)
         {
             IsMoving = isMoving;
             Speed = speed;
@@ -23,6 +24,7 @@ public sealed class PlayerAnimState
             FacingRotation = facingRotation;
             IsGrounded = isGrounded;
             VerticalSpeed = verticalSpeed;
+            HasMoveInput = hasMoveInput;
         }
     }
 
@@ -85,6 +87,7 @@ public sealed class PlayerAnimState
             }
         }
 
-        return new Frame(isMoving, speed, playbackRate, turn, rotation, isGrounded, verticalSpeed);
+        return new Frame(isMoving, speed, playbackRate, turn, rotation, isGrounded, verticalSpeed,
+            confirmedMoveDirection.sqrMagnitude > 0f);
     }
 }

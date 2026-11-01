@@ -13,9 +13,9 @@ namespace Zelda.Simulation.Configs
         public long AccelerationRaw = Fix64.FromInt(12).RawValue;
         public long BrakingRaw = Fix64.FromInt(18).RawValue;
         public long ReversalAccelerationRaw = Fix64.FromInt(22).RawValue;
-        public long GravityRaw = Fix64.FromDecimal(9.81m).RawValue;
-        // 项目适配值；原版最终起跳速度尚未确证。
-        public long JumpHeightRaw = Fix64.One.RawValue;
+        // 原版普通环境静态基准；尚未复刻动态重力与起跳修正。
+        public long GravityRaw = Fix64.FromInt(29).RawValue;
+        public long JumpHeightRaw = Fix64.FromDecimal(.58m).RawValue;
         public long TerminalFallSpeedRaw = Fix64.FromInt(50).RawValue;
 
         public PlayerMoveConfig Clone() => (PlayerMoveConfig)MemberwiseClone();

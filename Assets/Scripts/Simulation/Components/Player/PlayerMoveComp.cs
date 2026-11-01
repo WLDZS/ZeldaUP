@@ -65,7 +65,9 @@ namespace Zelda.Simulation.Components
             else
             {
                 Fix64 vertical = jumpRequested && _controller.IsGrounded ? _player.JumpSpeed : Velocity.Y;
-                vertical -= _player.Gravity * deltaTime;
+                // 接地时由控制器探地与贴地；避免向下位移在台阶棱边投影后阻碍前进。
+                vertical = _controller.IsGrounded && vertical <= Fix64.Zero
+                    ? Fix64.Zero : vertical - _player.Gravity * deltaTime;
                 if (vertical < -_player.TerminalFallSpeed) vertical = -_player.TerminalFallSpeed;
                 _controller.Move(new FixVector3(horizontalVelocity.X, vertical, horizontalVelocity.Z) * deltaTime);
                 var result = _controller.LastMove;

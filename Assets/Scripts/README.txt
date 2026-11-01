@@ -77,11 +77,13 @@ Editor/：仅编辑器使用的工具。
 空格跳跃
   Player/Jump 每次按下增加 LocalJumpSequence；同一画面补算多帧复用该序号，尚未产生 Tick 时也保留这次按下。
   模拟保存 JumpSequence 和已消费序号；只在地面接受新的起跳请求，空中请求立即消费，按住不会落地连跳。
-  PlayerMoveConfig.JumpHeightRaw 默认 1 米，为项目适配值；原版最终起跳速度尚未确证。起跳速度使用定点 Sqrt(2 * Gravity * JumpHeight) 计算。
-  PlayerMoveComp 管理竖直速度，CharacterControllerComp.Move 负责扫掠、顶头与落地；预测和回放使用同一路径。
-  Controller 使用 IsGrounded 和 VerticalSpeed 进入 Jump、FallStart、FallLoop、Land；Jump/Land 按 Speed 混合站立与跑动片段，空中动作保持正常倍率。
-  Clips/Jump/InPlace 下六个播放副本固定 Link_Rig/Root 位置到 Idle 基准，源片段保留；由本次编辑器脚本生成，不在 Play 或构建时重复生成。
-  原版来源及时间基准限制见 output/Link/Animations/Additional/README.txt 和 work/validation/space_jump/OriginalEvidence.json。
+  PlayerMoveConfig 默认重力 29、跳高 0.58 米，采用原版普通环境的静态基准；尚未复刻动态重力与环境起跳修正，不能视为原版全部运行时参数。起跳速度使用定点 Sqrt(2 * Gravity * JumpHeight) 计算。
+  PlayerMoveComp 管理竖直速度，接地时由控制器探地贴地，起跳和腾空时积分重力；CharacterControllerComp.Move 负责扫掠、顶头与落地，预测和回放使用同一路径。
+  AnimatorPlayer 在起跳边沿发送一次 Jump Trigger，锁定离地速度和前脚选段，落地入口锁定当前脚姿势及是否有移动输入；Controller 负责混合与状态切换。
+  Jump 在到达顶点或播放至 85% 时进入 JumpFallStart，避免末帧停顿；JumpFallStart/Loop 与普通坠落 FallStart/Loop 使用相同片段、不同混合时间。跳后 0.15/0.30 秒，普通坠落 0.05/0.15 秒，是 Unity 适配值，不是已确认的原版时间单位换算。
+  Land/LandMove 根据落地时的移动意图使用停止落地或落地接移动，站立、左右脚跑跳及六种落地片段均由 SO 的槽位映射绑定；动作播放不随空中实时速度改变。
+  Clips/Jump/InPlace 下十一个播放副本固定 Link_Rig/Root 位置到 Idle 基准，源片段保留；由本次编辑器脚本生成，不在 Play 或构建时重复生成。
+  原版来源及时间基准限制见 output/Link/Animations/Additional/README.txt、work/research/OriginalJump/AnimationEvidence.json 与 NativeEvidence.md；本轮适配记录见 work/validation/jump_refine/Summary.json。
 
 玩家走跑动画
   Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。

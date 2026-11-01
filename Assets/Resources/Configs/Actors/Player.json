@@ -14,7 +14,7 @@
                     "AccelerationRaw": 51539607552,
                     "BrakingRaw": 77309411328,
                     "ReversalAccelerationRaw": 94489280512,
-                    "GravityRaw": 42133629173,
+                    "GravityRaw": 124554051584,
                     "TerminalFallSpeedRaw": 214748364800
                 }
             },
@@ -63,9 +63,9 @@
                     "AccelerationRaw": 51539607552,
                     "BrakingRaw": 77309411328,
                     "ReversalAccelerationRaw": 94489280512,
-                    "GravityRaw": 42133629173,
+                    "GravityRaw": 124554051584,
                     "TerminalFallSpeedRaw": 214748364800,
-                    "JumpHeightRaw": 4294967296
+                    "JumpHeightRaw": 2491081031
                 }
             },
             "Prefab": {
@@ -113,7 +113,7 @@
                     "AccelerationRaw": 51539607552,
                     "BrakingRaw": 77309411328,
                     "ReversalAccelerationRaw": 94489280512,
-                    "GravityRaw": 42133629173,
+                    "GravityRaw": 124554051584,
                     "TerminalFallSpeedRaw": 214748364800
                 }
             },
@@ -162,7 +162,7 @@
                     "AccelerationRaw": 51539607552,
                     "BrakingRaw": 77309411328,
                     "ReversalAccelerationRaw": 94489280512,
-                    "GravityRaw": 42133629173,
+                    "GravityRaw": 124554051584,
                     "TerminalFallSpeedRaw": 214748364800
                 }
             },
@@ -211,7 +211,7 @@
                     "AccelerationRaw": 51539607552,
                     "BrakingRaw": 77309411328,
                     "ReversalAccelerationRaw": 94489280512,
-                    "GravityRaw": 42133629173,
+                    "GravityRaw": 124554051584,
                     "TerminalFallSpeedRaw": 214748364800
                 }
             },
@@ -260,7 +260,7 @@
                     "AccelerationRaw": 51539607552,
                     "BrakingRaw": 77309411328,
                     "ReversalAccelerationRaw": 94489280512,
-                    "GravityRaw": 42133629173,
+                    "GravityRaw": 124554051584,
                     "TerminalFallSpeedRaw": 214748364800
                 }
             },
@@ -309,7 +309,7 @@
                     "AccelerationRaw": 51539607552,
                     "BrakingRaw": 77309411328,
                     "ReversalAccelerationRaw": 94489280512,
-                    "GravityRaw": 42133629173,
+                    "GravityRaw": 124554051584,
                     "TerminalFallSpeedRaw": 214748364800
                 }
             },
@@ -358,7 +358,7 @@
                     "AccelerationRaw": 51539607552,
                     "BrakingRaw": 77309411328,
                     "ReversalAccelerationRaw": 94489280512,
-                    "GravityRaw": 42133629173,
+                    "GravityRaw": 124554051584,
                     "TerminalFallSpeedRaw": 214748364800
                 }
             },

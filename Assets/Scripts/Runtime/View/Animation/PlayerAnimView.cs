@@ -16,6 +16,12 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     [Tooltip("拖入角色根对象下的模型节点；CameraTarget 应与它分开。")]
     private Transform visualRoot;
 
+    [SerializeField, InspectorName("左脚趾")]
+    private Transform leftToe;
+
+    [SerializeField, InspectorName("右脚趾")]
+    private Transform rightToe;
+
     [SerializeField, FormerlySerializedAs("settings"), InspectorName("角色动画配置")]
     private CharacterAnimSet animationSet;
 
@@ -37,7 +43,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         if (_animationPlayer == null || !_animationPlayer.IsBoundTo(animator, animationSet))
         {
             _animationPlayer?.Dispose();
-            _animationPlayer = new AnimatorPlayer(animator, animationSet);
+            _animationPlayer = new AnimatorPlayer(animator, animationSet, leftToe, rightToe);
         }
         else _animationPlayer.RefreshClips();
         _state = new PlayerAnimState(animationSet);

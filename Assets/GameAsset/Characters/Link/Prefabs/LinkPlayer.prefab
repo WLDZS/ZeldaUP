@@ -108,6 +108,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationViewMono
   animator: {fileID: 2777202415060575321}
   visualRoot: {fileID: 8100487220113653283}
+  leftToe: {fileID: 5877697518548631167}
+  rightToe: {fileID: 4543963139554269375}
   animationSet: {fileID: 11400000, guid: 2fecc3daf121c43b3b1835df90b84f1f, type: 2}
 --- !u!114 &4830129955000454326
 MonoBehaviour:
@@ -137,6 +139,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -177,6 +180,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -217,6 +221,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -257,6 +262,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -297,6 +303,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 96bc0ab73801a4ba2aa47ff0c3338028
@@ -337,6 +344,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -377,6 +385,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -417,6 +426,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -507,6 +517,16 @@ PrefabInstance:
 --- !u!95 &2777202415060575321 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5163495033185893497, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+  m_PrefabInstance: {fileID: 6999422310721722400}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4543963139554269375 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6786247233153712287, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+  m_PrefabInstance: {fileID: 6999422310721722400}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5877697518548631167 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3509209290148292191, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
   m_PrefabInstance: {fileID: 6999422310721722400}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &8100487220113653283 stripped

@@ -10,18 +10,29 @@ public sealed class AnimatorPlayer : IDisposable
     private static readonly int TurnId = Animator.StringToHash("Turn");
     private static readonly int GroundedId = Animator.StringToHash("IsGrounded");
     private static readonly int VerticalSpeedId = Animator.StringToHash("VerticalSpeed");
+    private static readonly int JumpId = Animator.StringToHash("Jump");
+    private static readonly int TakeoffSpeedId = Animator.StringToHash("TakeoffSpeed");
+    private static readonly int TakeoffFootId = Animator.StringToHash("TakeoffFoot");
+    private static readonly int LandToMoveId = Animator.StringToHash("LandToMove");
+    private static readonly int LandSpeedId = Animator.StringToHash("LandSpeed");
+    private static readonly int LandFootId = Animator.StringToHash("LandFoot");
 
     private readonly Animator animator;
     private readonly CharacterAnimSet settings;
     private readonly RuntimeAnimatorController originalController;
     private readonly AnimatorOverrideController controller;
+    private readonly Transform leftToe, rightToe;
+    private bool wasGrounded = true;
+    private float previousVerticalSpeed;
     private bool disposed;
 
-    public AnimatorPlayer(Animator animator, CharacterAnimSet settings)
+    public AnimatorPlayer(Animator animator, CharacterAnimSet settings, Transform leftToe, Transform rightToe)
     {
         var overrides = settings.CreateOverrides();
         this.animator = animator;
         this.settings = settings;
+        this.leftToe = leftToe;
+        this.rightToe = rightToe;
         originalController = animator.runtimeAnimatorController;
         controller = new AnimatorOverrideController(settings.BaseController)
         {
@@ -59,9 +70,35 @@ public sealed class AnimatorPlayer : IDisposable
         animator.SetFloat(PlaybackId, frame.PlaybackRate);
         animator.SetBool(GroundedId, frame.IsGrounded);
         animator.SetFloat(VerticalSpeedId, frame.VerticalSpeed);
+        bool jumpStarted = !frame.IsGrounded && frame.VerticalSpeed > 0f && (wasGrounded || previousVerticalSpeed <= 0f);
+        if (jumpStarted)
+        {
+            animator.SetFloat(TakeoffSpeedId, frame.Speed);
+            animator.SetFloat(TakeoffFootId, SelectFoot());
+            animator.SetTrigger(JumpId);
+        }
+        if (frame.IsGrounded)
+        {
+            animator.ResetTrigger(JumpId);
+            if (!wasGrounded)
+            {
+                animator.SetBool(LandToMoveId, frame.HasMoveInput);
+                animator.SetFloat(LandSpeedId, frame.Speed);
+                animator.SetFloat(LandFootId, SelectFoot());
+            }
+        }
+        wasGrounded = frame.IsGrounded;
+        previousVerticalSpeed = frame.VerticalSpeed;
         if (deltaTime > 0f && settings.TurnDampingTime > 0f)
             animator.SetFloat(TurnId, frame.Turn, settings.TurnDampingTime, deltaTime);
         else animator.SetFloat(TurnId, frame.Turn);
+    }
+
+    private float SelectFoot()
+    {
+        // 原版左右脚判定方向尚未确证；当前按模型局部 Z 领先的一侧选择，0 左、1 右。
+        Transform model = animator.transform;
+        return model.InverseTransformPoint(leftToe.position).z >= model.InverseTransformPoint(rightToe.position).z ? 0f : 1f;
     }
 
     public void Dispose()
