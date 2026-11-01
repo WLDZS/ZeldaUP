@@ -126,8 +126,9 @@ namespace Zelda.Simulation.Physics
 
         private static void AddPlane(List<FixVector3> planes, FixVector3 normal)
         {
+            // 方向接近的约束仍可能限制不同的位移，只合并完全相同的法线。
             foreach (FixVector3 plane in planes)
-                if (FixVector3.Dot(plane, normal) > Fix64.FromDecimal(0.9999m)) return;
+                if (plane.X == normal.X && plane.Y == normal.Y && plane.Z == normal.Z) return;
             planes.Add(normal);
         }
 
