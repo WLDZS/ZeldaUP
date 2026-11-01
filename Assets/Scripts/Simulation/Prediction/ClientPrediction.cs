@@ -12,8 +12,9 @@ namespace Zelda.Simulation.Prediction
     /// <summary>单世界客户端预测：保存帧末状态，按连续权威命令确认，猜错时恢复并重放。</summary>
     public sealed class ClientPrediction
     {
-        public const int MaxPredictionFrames = 64;
-        private const int HistoryCapacity = 128;
+        public const int MaxPredictionFrames = 9999;
+        // 额外保留确认帧，供首个未确认帧回滚时恢复基准。
+        private const int HistoryCapacity = MaxPredictionFrames + 1;
 
         private sealed class HistoryFrame
         {

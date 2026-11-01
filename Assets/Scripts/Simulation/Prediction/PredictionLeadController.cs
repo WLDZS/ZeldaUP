@@ -14,8 +14,10 @@ namespace Zelda.Simulation.Prediction
         public const int SafetyMarginFrames = 2;
         private const int Capacity = 128;
         private const long SampleLifetimeTicks = 2 * TimeSpan.TicksPerSecond;
+        private const long LeadDecreaseIntervalTicks = TimeSpan.TicksPerSecond / 2;
         private const long ClockCalibrationIntervalTicks = TimeSpan.TicksPerSecond;
-        private const double MaxClockRateAdjustment = 0.05;
+        private const double MaxClockRateIncrease = 0.05;
+        private const double MaxClockRateDecrease = 0.25;
         private const int ClockResetThresholdFrames = 8;
         private static readonly long TickDuration = TimeSpan.TicksPerSecond / RootProc.Ins.TickRate;
 
@@ -130,13 +132,16 @@ namespace Zelda.Simulation.Prediction
             else if (required < TargetOffsetFrames && nowTicks >= nextDecreaseTimeTicks
                 && input.SentAtTicks >= decreaseSamplesAfterTicks)
             {
-                TargetOffsetFrames--;
+                // 消除多余偏移的50%；分半求均值，避免大帧号相加或求差溢出。
+                long halves = TargetOffsetFrames / 2 + required / 2;
+                long remainders = TargetOffsetFrames % 2 + required % 2;
+                TargetOffsetFrames = halves + (remainders < 0 ? -1 : remainders / 2);
                 DelayDecrease(nowTicks);
             }
             return true;
         }
 
-        /// <summary>由本地经过时间计算目标位置；只读统计过期不主动降低提前量，预测硬上限仍为64。</summary>
+        /// <summary>由本地经过时间计算目标位置；只读统计过期不主动降低提前量，目标受未确认预测窗口硬上限约束。</summary>
         public long GetTargetFrame(long nowTicks, long confirmedFrame)
         {
             if (!IsInitialized) return confirmedFrame;
@@ -212,8 +217,9 @@ namespace Zelda.Simulation.Prediction
                         elapsed = TimeSpan.Zero;
                     }
                     else if (System.Math.Abs(error) > 1)
-                        ClockRate += System.Math.Max(-MaxClockRateAdjustment,
-                            System.Math.Min(MaxClockRateAdjustment, (error - System.Math.Sign(error)) * 0.01));
+                        // 将死区外的误差换算为一秒内需要增减的Tick比例；超前时允许更快收敛。
+                        ClockRate += System.Math.Max(-MaxClockRateDecrease,
+                            System.Math.Min(MaxClockRateIncrease, (error - System.Math.Sign(error)) / clock.TickRate));
                     lastClockCalibrationFeedback = FeedbackCount;
                 }
             }
@@ -224,8 +230,8 @@ namespace Zelda.Simulation.Prediction
 
         private void DelayDecrease(long nowTicks)
         {
-            nextDecreaseTimeTicks = nowTicks > long.MaxValue - TimeSpan.TicksPerSecond
-                ? long.MaxValue : nowTicks + TimeSpan.TicksPerSecond;
+            nextDecreaseTimeTicks = nowTicks > long.MaxValue - LeadDecreaseIntervalTicks
+                ? long.MaxValue : nowTicks + LeadDecreaseIntervalTicks;
             // 减小后必须等到新的发送样本；不能让调参之前积压的反馈继续推动慢减。
             decreaseSamplesAfterTicks = nowTicks;
         }

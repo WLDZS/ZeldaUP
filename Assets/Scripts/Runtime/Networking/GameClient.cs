@@ -17,6 +17,8 @@ using Stopwatch = System.Diagnostics.Stopwatch;
 [DisallowMultipleComponent]
 public class GameClient : MonoBehaviour
 {
+    private const int MaxPendingFrameCount = 64;
+
     [Header("服务器连接")]
     [SerializeField] private string serverAddress = "47.122.106.128";
     [SerializeField] private int serverPort = 7777;
@@ -225,7 +227,7 @@ public class GameClient : MonoBehaviour
             LatestReceivedFrame = frame.Frame;
             ReceivedFrameCount++;
             if (snapshotRequested) return;
-            if (frames.Count >= ClientPrediction.MaxPredictionFrames)
+            if (frames.Count >= MaxPendingFrameCount)
             {
                 // 长时间低帧率/后台积压时，用新基准跳过旧队列，避免应用层无限落后。
                 frames.Clear();

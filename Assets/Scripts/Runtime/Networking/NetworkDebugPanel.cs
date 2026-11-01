@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Zelda.Simulation.Prediction;
 using Zelda.Simulation.World;
 
 /// <summary>原生 OnGUI 联机调试面板，只读取客户端统计；F3 显示或隐藏。</summary>
@@ -134,7 +135,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
         values[18] = gameClient.HashCheckCount > 0 ? gameClient.LocalStateHash.ToString() : "—";
         values[19] = gameClient.HashCheckCount > 0 ? gameClient.ServerStateHash.ToString() : "—";
         values[20] = gameClient.HashMismatchCount.ToString();
-        values[21] = gameClient.IsJoined ? $"{gameClient.ConfirmedFrame} / {gameClient.PredictionDepth} / 上限 64" : "—";
+        values[21] = gameClient.IsJoined ? $"{gameClient.ConfirmedFrame} / {gameClient.PredictionDepth} / 上限 {ClientPrediction.MaxPredictionFrames}" : "—";
         values[22] = $"{gameClient.RollbackCount} / {gameClient.LastRollbackDepth} 帧";
         values[23] = gameClient.SnapshotRequestCount + (gameClient.IsRecovering ? " · 恢复中" : "");
         values[24] = gameClient.IsJoined ? $"{gameClient.TargetPredictionDepth} / {gameClient.ArrivalJitterFrames} Tick" : "—";
