@@ -28,7 +28,7 @@ public sealed class RootProcMono : MonoBehaviour
     {
         var root = RootProc.Ins;
         startingSubscription ??= root.Events.Subscribe<SimulationStarting>(
-            _ => ActorMgr.Ins.ComponentFactory.RegisterAssembly(typeof(PlayerInputComponent).Assembly));
+            _ => ActorMgr.Ins.CompFactory.RegisterAssembly(typeof(PlayerInputComp).Assembly));
         try
         {
             root.Start();

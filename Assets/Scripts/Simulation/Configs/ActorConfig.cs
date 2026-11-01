@@ -12,27 +12,27 @@ namespace Zelda.Simulation.Configs
         /// <summary>选择 ActorMgr 工厂表中的类，与配置文件名（例如 Player）分开。</summary>
         public string ClassName = "GameActor";
 
-        public List<ComponentConfig> Components = new();
+        public List<CompConfig> Components = new();
 
         /// <summary>配置编辑、预览热更新与 Actor 装配共用的物理参数和组合约束。</summary>
         public void ValidatePhysics()
         {
             if (Components == null) throw new ArgumentException("配置缺少组件列表。");
-            ComponentConfig? box = null, capsule = null, controller = null;
-            foreach (ComponentConfig component in Components)
+            CompConfig? box = null, capsule = null, controller = null;
+            foreach (CompConfig component in Components)
             {
                 if (component == null) throw new ArgumentException("配置中存在空组件。");
-                if (component.Type == nameof(BoxColliderComponent))
+                if (component.Type == nameof(BoxColliderComp))
                 {
                     (component.BoxCollider ?? new BoxColliderConfig()).Validate();
                     box = component;
                 }
-                else if (component.Type == nameof(CapsuleColliderComponent))
+                else if (component.Type == nameof(CapsuleColliderComp))
                 {
                     (component.CapsuleCollider ?? new CapsuleColliderConfig()).Validate();
                     capsule = component;
                 }
-                else if (component.Type == nameof(CharacterControllerComponent))
+                else if (component.Type == nameof(CharacterControllerComp))
                 {
                     (component.CharacterController ?? new CharacterControllerConfig()).Validate();
                     controller = component;

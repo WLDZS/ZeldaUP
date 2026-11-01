@@ -602,7 +602,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -642,7 +642,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -1620,7 +1620,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -1660,7 +1660,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -1809,7 +1809,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -1849,7 +1849,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -1998,7 +1998,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -2038,7 +2038,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -2368,7 +2368,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -2408,7 +2408,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -2727,7 +2727,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -2767,7 +2767,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -2916,7 +2916,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -2956,7 +2956,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -3105,7 +3105,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -3145,7 +3145,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -3308,7 +3308,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -3348,7 +3348,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -3720,7 +3720,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -3760,7 +3760,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -3909,7 +3909,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -3949,7 +3949,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -4473,7 +4473,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -4513,7 +4513,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -4662,7 +4662,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -4702,7 +4702,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -5159,7 +5159,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -5199,7 +5199,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -5587,7 +5587,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -5627,7 +5627,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -6138,7 +6138,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -6178,7 +6178,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -6508,7 +6508,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -6548,7 +6548,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: BoxColliderComponent
+    - Type: BoxColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480

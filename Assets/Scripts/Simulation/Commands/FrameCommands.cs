@@ -1,5 +1,5 @@
 using System;
-using Zelda.Networking.Snapshots;
+using Zelda.Simulation.Snapshots;
 
 namespace Zelda.Simulation.Commands
 {

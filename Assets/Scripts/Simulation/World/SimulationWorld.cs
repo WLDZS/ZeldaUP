@@ -9,7 +9,7 @@ using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Events;
 using Zelda.Simulation.Physics;
-using Zelda.Networking.Snapshots;
+using Zelda.Simulation.Snapshots;
 
 namespace Zelda.Simulation.World
 {
@@ -58,7 +58,7 @@ namespace Zelda.Simulation.World
                 PlayerMove input = commands.Moves[index++];
                 if (input.PlayerId != pair.Key)
                     throw new InvalidOperationException("帧输入必须与玩家控制关系对应。");
-                GetActor(pair.Value).Components.Get<InputBlackboardComponent>()!.SetMove(input.MoveX, input.MoveZ, input.RunPressed);
+                GetActor(pair.Value).Components.Get<InputStateComp>()!.SetMove(input.MoveX, input.MoveZ, input.RunPressed);
             }
             BaseProcMgr.Ins.Simulate(commands.Frame, RootProc.Ins.FixedDeltaTime);
             Frame = commands.Frame;
@@ -78,7 +78,7 @@ namespace Zelda.Simulation.World
                     writer.Flush();
                     snapshots[i] = new ActorSnapshot(BaseProcMgr.Ins.AllocateId(), scene.ActorConfigKey)
                     {
-                        Components = new[] { new ComponentSnapshot(nameof(BoxColliderComponent), stream.ToArray()) }
+                        Components = new[] { new CompSnapshot(nameof(BoxColliderComp), stream.ToArray()) }
                     };
                 }
             }

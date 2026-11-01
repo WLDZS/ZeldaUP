@@ -125,7 +125,7 @@ MonoBehaviour:
   config:
     ClassName: GameActor
     Components:
-    - Type: TransformComponent
+    - Type: TransformComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -165,7 +165,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: PlayerComponent
+    - Type: PlayerComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -205,7 +205,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: PlayerMovementComponent
+    - Type: PlayerMoveComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -245,7 +245,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: InputBlackboardComponent
+    - Type: InputStateComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -325,7 +325,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: PlayerInputComponent
+    - Type: PlayerInputComp
       ClientOnly: 1
       Movement:
         SpeedRaw: 21474836480
@@ -365,7 +365,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: CapsuleColliderComponent
+    - Type: CapsuleColliderComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
@@ -405,7 +405,7 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-    - Type: CharacterControllerComponent
+    - Type: CharacterControllerComp
       ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480

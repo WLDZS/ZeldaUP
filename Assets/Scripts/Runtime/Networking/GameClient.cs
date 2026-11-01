@@ -1,3 +1,4 @@
+using Zelda.Simulation.Prediction;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,7 +9,7 @@ using Zelda.Simulation.Commands;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
-using Zelda.Networking.Snapshots;
+using Zelda.Simulation.Snapshots;
 using Zelda.Simulation.World;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
@@ -21,7 +22,7 @@ public class GameClient : MonoBehaviour
     [SerializeField] private int serverPort = 7777;
 
     private KcpClient client;
-    private ActorViewCollection actorViews;
+    private ActorViews actorViews;
     private Dictionary<string, ActorConfig> actorConfigs;
     private string configHash;
     private readonly Queue<FrameCommands> frames = new Queue<FrameCommands>();
@@ -38,8 +39,8 @@ public class GameClient : MonoBehaviour
     public SimulationWorld World { get; private set; }
 
     /// <summary>当前本地玩家已经完成 Init 的表现对象；尚未加入或离开后为 null。</summary>
-    public PlayerViewMono LocalPlayerView => actorViews?.LocalPlayerView;
-    public event Action<PlayerViewMono> LocalPlayerViewChanged;
+    public PlayerView LocalPlayerView => actorViews?.LocalPlayerView;
+    public event Action<PlayerView> LocalPlayerViewChanged;
 
     /// <summary>相机已更新、预测尚未推进时采集一次设备输入；采集器负责自己的订阅生命周期。</summary>
     public event Action CollectInput;
@@ -178,7 +179,7 @@ public class GameClient : MonoBehaviour
             PlayerId = joined.PlayerId;
             ConnectionStatus = "等待快照";
             World = new SimulationWorld(actorConfigs, PlayerId);
-            actorViews = new ActorViewCollection(World, view => LocalPlayerViewChanged?.Invoke(view));
+            actorViews = new ActorViews(World, view => LocalPlayerViewChanged?.Invoke(view));
             prediction = new ClientPrediction(World, PlayerId);
             prediction.StateChecked += CheckStateHash;
         }
@@ -288,7 +289,7 @@ public class GameClient : MonoBehaviour
             int steps = predictionLead.GetPredictionSteps(RootProc.Ins, PredictionTimeTicks(Time.realtimeSinceStartupAsDouble),
                 World.Frame, ConfirmedFrame, canPredict: World.LocalActorId != 0);
             if (World.LocalActorId == 0) return;
-            var blackboard = World.GetActor(World.LocalActorId).Components.Get<InputBlackboardComponent>();
+            var blackboard = World.GetActor(World.LocalActorId).Components.Get<InputStateComp>();
             previousSteps = prediction.SimulatedFrameCount;
             for (int i = 0; i < steps; i++)
             {
@@ -350,7 +351,7 @@ public class GameClient : MonoBehaviour
     private void OnApplicationFocus(bool focused)
     {
         if (!focused && hasSnapshot && World.LocalActorId != 0)
-            World.GetActor(World.LocalActorId).Components.Get<InputBlackboardComponent>().SetLocalMove(Fix64.Zero, Fix64.Zero);
+            World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().SetLocalMove(Fix64.Zero, Fix64.Zero);
     }
 
     private void CheckStateHash(WorldSnapshot snapshot, SnapshotHash expectedHash)

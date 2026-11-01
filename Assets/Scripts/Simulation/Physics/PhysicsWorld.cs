@@ -21,7 +21,7 @@ namespace Zelda.Simulation.Physics
             foreach (var actor in world.Actors)
             {
                 if (actor.Id == ownerId) continue;
-                BoxColliderComponent? box = actor.Components.Get<BoxColliderComponent>();
+                BoxColliderComp? box = actor.Components.Get<BoxColliderComp>();
                 if (box != null && box.Enabled && (config.CollisionMask & (1u << box.Layer)) != 0)
                     boxes.Add(new PhysicsBox(actor.Id, box.Shape));
             }

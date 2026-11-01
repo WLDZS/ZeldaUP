@@ -4,15 +4,15 @@ using System.Text;
 using Zelda.Simulation.Commands;
 using Zelda.Simulation.Math;
 using Zelda.Simulation.World;
-using Zelda.Networking.Snapshots;
+using Zelda.Simulation.Snapshots;
 
 namespace Zelda.Protocol
 {
     /// <summary>KCP 一条可靠消息对应一条协议。BinaryWriter/Reader 的整数是小端；定点数传 RawValue。</summary>
     public static class MessageCodec
     {
-        // 版本 12：服务器反馈输入到达时的已完成帧，供客户端校准预测提前量。
-        public const int Version = 12;
+        // 版本 13：统一 Comp 类型名；配置和快照中的组件标识同步更新。
+        public const int Version = 13;
         public const int MaxPlayers = 16;
         public const int MaxActors = 65536;
 
@@ -160,7 +160,7 @@ namespace Zelda.Protocol
                 if (id <= previous) throw new InvalidDataException();
                 previous = id;
                 var actor = new ActorSnapshot(id, ReadName(reader));
-                actor.Components = new ComponentSnapshot[ReadCount(reader, 128)];
+                actor.Components = new CompSnapshot[ReadCount(reader, 128)];
                 string previousType = "";
                 for (int j = 0; j < actor.Components.Length; j++)
                 {
@@ -170,7 +170,7 @@ namespace Zelda.Protocol
                     int length = ReadCount(reader, 65536);
                     byte[] state = reader.ReadBytes(length);
                     if (state.Length != length) throw new EndOfStreamException();
-                    actor.Components[j] = new ComponentSnapshot(type, state);
+                    actor.Components[j] = new CompSnapshot(type, state);
                 }
                 actors[i] = actor;
             }

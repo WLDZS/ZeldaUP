@@ -2,11 +2,11 @@
     "ClassName": "GameActor",
     "Components": [
         {
-            "Type": "TransformComponent",
+            "Type": "TransformComp",
             "ClientOnly": false
         },
         {
-            "Type": "BoxColliderComponent",
+            "Type": "BoxColliderComp",
             "ClientOnly": false
         }
     ]

@@ -13,14 +13,14 @@ public sealed class PlayerInputReader : MonoBehaviour
     private bool draggingUI;
     private InputAction moveAction;
     private InputAction runAction;
-    private PlayerInputComponent playerInput;
+    private PlayerInputComp playerInput;
     private Transform movementReference;
     private GameClient gameClient;
 
     private void OnEnable()
     {
         draggingUI = false;
-        InputMar.Ins.Blackboard.Clear();
+        InputMgr.Ins.Blackboard.Clear();
         moveAction = InputSystem.actions.FindAction("Player/Move", throwIfNotFound: true);
         runAction = InputSystem.actions.FindAction("Player/Sprint", throwIfNotFound: true);
         SetClient(gameClient);
@@ -49,7 +49,7 @@ public sealed class PlayerInputReader : MonoBehaviour
         if (!Application.isFocused)
         {
             draggingUI = false;
-            InputMar.Ins.Blackboard.Clear();
+            InputMgr.Ins.Blackboard.Clear();
             return;
         }
 
@@ -63,14 +63,14 @@ public sealed class PlayerInputReader : MonoBehaviour
         }
         // 从 UI 开始的鼠标拖拽不转动镜头，拖出摇杆区域后仍保持屏蔽，直到松手。
         Vector2 look = mouse != null && !draggingUI ? mouse.delta.ReadValue() : Vector2.zero;
-        InputMar.Ins.Blackboard.SetLookInput(look);
+        InputMgr.Ins.Blackboard.SetLookInput(look);
     }
 
     /// <summary>由本地 View 绑定流程提供输入组件和相机朝向节点；离开时清空旧输入。</summary>
-    public void BindPlayer(PlayerViewMono view)
+    public void BindPlayer(PlayerView view)
     {
         playerInput?.ClearInput();
-        playerInput = view == null ? null : view.Actor.Components.Get<PlayerInputComponent>();
+        playerInput = view == null ? null : view.Actor.Components.Get<PlayerInputComp>();
         movementReference = view == null ? null : view.CameraTarget;
     }
 
@@ -100,7 +100,7 @@ public sealed class PlayerInputReader : MonoBehaviour
     private void OnDisable()
     {
         draggingUI = false;
-        InputMar.Ins.Blackboard.Clear();
+        InputMgr.Ins.Blackboard.Clear();
         if (gameClient != null)
         {
             gameClient.LocalPlayerViewChanged -= BindPlayer;
@@ -114,7 +114,7 @@ public sealed class PlayerInputReader : MonoBehaviour
         if (!hasFocus)
         {
             draggingUI = false;
-            InputMar.Ins.Blackboard.Clear();
+            InputMgr.Ins.Blackboard.Clear();
             playerInput?.ClearInput();
         }
     }

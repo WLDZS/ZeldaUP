@@ -2,7 +2,7 @@
     "ClassName": "GameActor",
     "Components": [
         {
-            "Type": "TransformComponent",
+            "Type": "TransformComp",
             "ClientOnly": false,
             "Movement": {
                 "SpeedRaw": 21474836480
@@ -51,7 +51,7 @@
             }
         },
         {
-            "Type": "BoxColliderComponent",
+            "Type": "BoxColliderComp",
             "ClientOnly": false,
             "Movement": {
                 "SpeedRaw": 21474836480
