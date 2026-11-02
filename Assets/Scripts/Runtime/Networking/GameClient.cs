@@ -28,6 +28,7 @@ public class GameClient : MonoBehaviour
     private Dictionary<string, ActorConfig> actorConfigs;
     private string configHash;
     private readonly Queue<FrameCommands> frames = new Queue<FrameCommands>();
+    private readonly List<FrameCommands> frameBatch = new List<FrameCommands>(RootProc.MaxTicksPerUpdate);
     private ClientPrediction prediction;
     private PredictionLeadController predictionLead;
     private bool hasSnapshot;
@@ -265,15 +266,17 @@ public class GameClient : MonoBehaviour
             try
             {
                 for (int i = 0; i < RootProc.MaxTicksPerUpdate && frames.Count > 0; i++)
-                {
-                    FrameCommands frame = frames.Dequeue();
-                    if (!prediction.NeedsSnapshot) prediction.Receive(frame);
-                    // 只登记首次完成的新帧；历史回放保持现有 TickCount，不重复发布 Tick。
-                    while (RootProc.Ins.TickCount < World.Frame)
-                        RootProc.Ins.ConfirmFrame(RootProc.Ins.TickCount + 1);
-                }
+                    frameBatch.Add(frames.Dequeue());
+                if (frameBatch.Count > 0) prediction.Receive(frameBatch);
+                // 只登记首次完成的新帧；历史回放保持现有 TickCount，不重复发布 Tick。
+                while (RootProc.Ins.TickCount < World.Frame)
+                    RootProc.Ins.ConfirmFrame(RootProc.Ins.TickCount + 1);
             }
-            finally { World.IsReplaying = false; }
+            finally
+            {
+                frameBatch.Clear();
+                World.IsReplaying = false;
+            }
             actorViews.Reconcile();
             SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
             ReconciliationMilliseconds += (Stopwatch.GetTimestamp() - reconcileStart) * 1000.0 / Stopwatch.Frequency;
@@ -401,6 +404,7 @@ public class GameClient : MonoBehaviour
         snapshotRequested = false;
         SimulationMilliseconds = 0;
         frames.Clear();
+        frameBatch.Clear();
         try { BaseProcMgr.Ins.Clear(); }
         finally
         {

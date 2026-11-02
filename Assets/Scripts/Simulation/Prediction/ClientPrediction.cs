@@ -63,6 +63,18 @@ namespace Zelda.Simulation.Prediction
             ConfirmAvailableFrames();
         }
 
+        /// <summary>先登记整批权威命令，再统一确认，避免同一批消息反复重演相同历史。</summary>
+        public void Receive(IReadOnlyList<FrameCommands> commands)
+        {
+            if (NeedsSnapshot) return;
+            for (int i = 0; i < commands.Count; i++)
+            {
+                FrameCommands frame = commands[i];
+                if (frame.Frame > ConfirmedFrame) authoritative[frame.Frame] = frame;
+            }
+            ConfirmAvailableFrames();
+        }
+
         /// <summary>以快照帧末为新基准；仅重放它之后仍在历史中的本地输入，不重新发送。</summary>
         public void RestoreSnapshot(WorldSnapshot snapshot)
         {
