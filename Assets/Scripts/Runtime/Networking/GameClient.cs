@@ -45,8 +45,8 @@ public class GameClient : MonoBehaviour
     public PlayerView LocalPlayerView => actorViews?.LocalPlayerView;
     public event Action<PlayerView> LocalPlayerViewChanged;
 
-    /// <summary>相机已更新、预测尚未推进时采集一次设备输入；采集器负责自己的订阅生命周期。</summary>
-    public event Action CollectInput;
+    /// <summary>相机已更新、预测尚未推进时向本地输入源取一条操作命令。</summary>
+    public event Func<PlayerMove?> CollectInput;
 
     public long ConfirmedFrame => prediction?.ConfirmedFrame ?? 0;
     public int PredictionDepth => prediction == null ? 0 : (int)(prediction.PredictedFrame - prediction.ConfirmedFrame);
@@ -294,15 +294,15 @@ public class GameClient : MonoBehaviour
                 RequestSnapshot();
                 return;
             }
-            CollectInput?.Invoke();
+            PlayerMove? sampledInput = CollectInput?.Invoke();
             int steps = predictionLead.GetPredictionSteps(RootProc.Ins, PredictionTimeTicks(Time.realtimeSinceStartupAsDouble),
                 World.Frame, ConfirmedFrame, canPredict: World.LocalActorId != 0);
             if (World.LocalActorId == 0) return;
-            var blackboard = World.GetActor(World.LocalActorId).Components.Get<InputStateComp>();
+            PlayerMove input = sampledInput ?? new PlayerMove(PlayerId, Fix64.Zero, Fix64.Zero,
+                jumpSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().JumpSequence);
             previousSteps = prediction.SimulatedFrameCount;
             for (int i = 0; i < steps; i++)
             {
-                var input = new PlayerMove(PlayerId, blackboard.LocalMoveX, blackboard.LocalMoveZ, blackboard.LocalRunPressed, blackboard.LocalJumpSequence);
                 if (!prediction.Predict(input)) break;
                 SendInput(World.Frame, input.MoveX, input.MoveZ, input.RunPressed, input.JumpSequence);
                 RootProc.Ins.ConfirmFrame(World.Frame);
@@ -356,12 +356,6 @@ public class GameClient : MonoBehaviour
         snapshotRequested = true;
         SnapshotRequestCount++;
         ConnectionStatus = "恢复中";
-    }
-
-    private void OnApplicationFocus(bool focused)
-    {
-        if (!focused && hasSnapshot && World.LocalActorId != 0)
-            World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().ClearLocalInput();
     }
 
     private void CheckStateHash(WorldSnapshot snapshot, SnapshotHash expectedHash)

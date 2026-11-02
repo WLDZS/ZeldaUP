@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using Zelda.Client.Components;
+using Zelda.Simulation.Commands;
+using Zelda.Simulation.Components;
+using Zelda.Simulation.Math;
 
 /// <summary>采集本地相机与玩家设备输入；在相机更新后、客户端预测前转换移动方向。</summary>
 [DisallowMultipleComponent]
@@ -14,7 +16,8 @@ public sealed class PlayerInputReader : MonoBehaviour
     private InputAction moveAction;
     private InputAction runAction;
     private InputAction jumpAction;
-    private PlayerInputComp playerInput;
+    private InputStateComp inputState;
+    private long jumpSequence;
     private Transform movementReference;
     private GameClient gameClient;
 
@@ -68,24 +71,43 @@ public sealed class PlayerInputReader : MonoBehaviour
         InputMgr.Ins.Blackboard.SetLookInput(look);
     }
 
-    /// <summary>由本地 View 绑定流程提供输入组件和相机朝向节点；离开时清空旧输入。</summary>
+    /// <summary>绑定本地角色和相机朝向节点；角色切换时丢弃旧角色尚未发送的跳跃。</summary>
     public void BindPlayer(PlayerView view)
     {
-        playerInput?.ClearInput();
-        playerInput = view == null ? null : view.Actor.Components.Get<PlayerInputComp>();
+        inputState = view == null ? null : view.Actor.Components.Get<InputStateComp>();
         movementReference = view == null ? null : view.CameraTarget;
+        ClearInput();
     }
 
-    private void CollectMoveInput()
+    private PlayerMove? CollectMoveInput()
     {
-        // GameClient 在相机完成 Update 后请求采样；同一画面补算多 Tick 时复用这份设备状态。
-        if (playerInput == null) return;
+        // 每画面采样一次；GameClient 将同一条操作命令用于本画面产生的所有新 Tick。
+        if (inputState == null) return null;
         if (!Application.isFocused)
         {
-            playerInput.ClearInput();
-            return;
+            ClearInput();
+            return new PlayerMove(gameClient.PlayerId, Fix64.Zero, Fix64.Zero, jumpSequence: jumpSequence);
         }
-        playerInput.SetInput(moveAction.ReadValue<Vector2>(), runAction.IsPressed(), movementReference.forward, jumpAction.WasPressedThisFrame());
+        return CreateMove(moveAction.ReadValue<Vector2>(), runAction.IsPressed(),
+            movementReference.forward, jumpAction.WasPressedThisFrame());
+    }
+
+    private PlayerMove CreateMove(Vector2 move, bool runPressed, Vector3 cameraForward, bool jumpPressed)
+    {
+        Vector3 forward = new Vector3(cameraForward.x, 0f, cameraForward.z).normalized;
+        Vector3 right = new Vector3(forward.z, 0f, -forward.x);
+        Vector3 direction = right * move.x + forward * move.y;
+        var fixedDirection = new FixVector3(Fix64.FromFloat(direction.x), Fix64.Zero,
+            Fix64.FromFloat(direction.z)).Normalized;
+        // 原位快照恢复可能推进模拟序号；没有新 Tick 时仍保留已采集的跳跃。
+        jumpSequence = System.Math.Max(jumpSequence, inputState.JumpSequence);
+        if (jumpPressed) jumpSequence = checked(jumpSequence + 1);
+        return new PlayerMove(gameClient.PlayerId, fixedDirection.X, fixedDirection.Z, runPressed, jumpSequence);
+    }
+
+    private void ClearInput()
+    {
+        jumpSequence = inputState?.JumpSequence ?? 0;
     }
 
     private bool IsOverUI(Vector2 position)
@@ -117,7 +139,7 @@ public sealed class PlayerInputReader : MonoBehaviour
         {
             draggingUI = false;
             InputMgr.Ins.Blackboard.Clear();
-            playerInput?.ClearInput();
+            ClearInput();
         }
     }
 }

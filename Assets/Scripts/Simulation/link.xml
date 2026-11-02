@@ -1,5 +1,0 @@
-<linker>
-  <!-- 这两个程序集通过反射发现组件；保留类型、特性和无参构造。 -->
-  <assembly fullname="Zelda.Simulation" preserve="all" />
-  <assembly fullname="Zelda.UnityComponents" preserve="all" />
-</linker>

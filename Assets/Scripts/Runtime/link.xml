@@ -1,0 +1,4 @@
+<linker>
+  <!-- 模拟组件通过反射发现；保留类型、特性和无参构造。 -->
+  <assembly fullname="Zelda.Simulation" preserve="all" />
+</linker>

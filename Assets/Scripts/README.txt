@@ -7,7 +7,10 @@
 
 代码目录约定
 
-Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码；Components/Unity 是客户端专用例外。
+共享的 Simulation/ 与 Protocol/ 位于 LockstepServer/shared/Runtime；Core/、Math/、Components/ 等模拟层短路径相对该目录内的 Simulation。
+本工程 Assets/Scripts 下保留 Runtime/ 与 Editor/，共享源码通过 com.zelda.shared 本地包引用。
+
+Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码。
   Core/       纯 C# Singleton。
   Math/       定点数、向量和旋转。
   Physics/    碰撞形状、查询与角色控制器求解。
@@ -17,7 +20,6 @@ Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码；Compo
     Common/   TransformComp、MoveComp 与 PrefabComp。
     Player/   PlayerComp、PlayerMoveComp、InputStateComp 与 PlayerMoveState。
     Physics/  BoxColliderComp、CapsuleColliderComp 与 CharacterControllerComp。
-    Unity/    客户端专用 PlayerInputComp，使用独立程序集。
   Configs/    Actor 与组件的纯 C# 配置数据，不保存运行时组件实例。
   Commands/   FrameCommands 与 PlayerMove，保存逐逻辑帧消费的命令，不读取设备。
   Events/     类型化事件总线与模拟生命周期、Actor 事件。
@@ -53,9 +55,8 @@ Editor/：仅编辑器使用的工具。
 依赖方向
   Runtime -> Simulation；Editor 可以读取 Unity 场景并导出模拟数据。
   Simulation 不依赖 Runtime、UnityEngine、UnityEditor、KCP 或 MonoBehaviour。
-  Simulation 的 asmdef 使用 noEngineReferences，避免无意引用 Unity 类型。
-  Components/Unity 使用独立的 Zelda.UnityComponents.asmdef，引用模拟层和 Unity.InputSystem。
-  该目录的组件仅在客户端编译，不复制到服务器；放在 Components 下便于一起维护 Actor 组件。
+  LockstepServer/shared/Runtime/Zelda.Simulation.asmdef 编译共享模拟与协议，使用 noEngineReferences 避免无意引用 Unity 类型。
+  组件仍按共享、客户端专用与服务端专用职责分类；ClientOnly 用于客户端专用组件过滤，设备输入采集属于 Runtime/Input。
   逻辑位置以 Simulation 状态为准；Transform 是输出，不能成为下一帧模拟输入。
   编辑器把浮点配置统一量化后导出；运行时读取相同的逻辑数据。
 
@@ -78,7 +79,7 @@ Editor/：仅编辑器使用的工具。
   这些脚本只在 Unity 中使用，不复制到 .NET 服务器。
 
 空格跳跃
-  Player/Jump 每次按下增加 LocalJumpSequence；同一画面补算多帧复用该序号，尚未产生 Tick 时也保留这次按下。
+  PlayerInputReader 每次采到 Player/Jump 按下时增加自己持有的 jumpSequence；同一画面补算多帧复用该序号，尚未产生 Tick 时也保留这次按下。
   模拟保存 JumpSequence 和已消费序号；只在地面接受新的起跳请求，空中请求立即消费，按住不会落地连跳。
   PlayerMoveConfig 默认重力 29、跳高 0.58 米，采用原版普通环境的静态基准；尚未复刻动态重力与环境起跳修正，不能视为原版全部运行时参数。起跳速度使用定点 Sqrt(2 * Gravity * JumpHeight) 计算。
   PlayerMoveComp 管理竖直速度，接地时由控制器探地贴地，起跳和腾空时积分重力；CharacterControllerComp.Move 负责扫掠、顶头与落地，预测和回放使用同一路径。
@@ -99,10 +100,10 @@ Editor/：仅编辑器使用的工具。
   相同 Animator/配置重复 Init 时复用覆盖控制器并刷新片段，重置该角色的表现状态；不逐帧重新覆盖或重播动画。
   这些类型全部属于客户端 Runtime，不装配成 Simulation 组件，也不进入服务器配置指纹。
   Editor/Animation/AnimationImportUtility 统一角色导入的常量曲线压缩与骨架路径匹配，Link 和其他角色导入入口复用；只有执行既有重导入工具时才更新动画资源。
-  GameClient.CreateView 通过已有 ActorView.Init 流程绑定本地与远端玩家；不走仅装配到本地玩家的 ClientOnly 分支。
+  ActorViews 通过已有 ActorView.Init 流程绑定本地与远端玩家，动画表现不依赖客户端专用组件装配。
   Init 直接缓存 Actor 已装配的组件，并立即采用快照恢复后的速度和朝向；远端玩家优先读取与位置同步的确认表现状态。Update 的执行顺序为 100，在 GameClient 后写入参数。
   IsMoving 根据实际水平速度并使用起停滞回判断；Speed 为实际 m/s；PlaybackRate 为速度除以走跑权重插值后的动画参考速度。
-  Turn 由模拟输入方向 MoveX/MoveZ 与模型朝向的角差产生，正值左转、负值右转；不直接使用尚未生成帧命令的 LocalMove。
+  Turn 由模拟采用方向 MoveX/MoveZ 与模型朝向的角差产生，正值左转、负值右转；不直接读取设备采样。
   模型朝向平滑跟随 TransformComp.Rotation 的完整三维旋转；玩家移动组件按实际水平速度更新旋转，停止后保留。快照绑定时立即对齐，静止时也继续完成三维旋转平滑。
   当前原始 WalkTurn 片段的上身倾斜很轻，明显压重心主要来自 RunTurn 片段；需要更夸张的慢走倾斜时在动画 SO 中替换对应片段。
   关闭 Root Motion，使用 Animator Normal 更新；不回写逻辑位置、速度或输入，不修改角色根节点与 CameraTarget 的旋转。
@@ -137,7 +138,7 @@ Editor/：仅编辑器使用的工具。
   GameAsset/UI/Mobile/MobileControls.prefab 是左下角的 uGUI 摇杆，已放入 sandBox001 场景。
   场景中的 EventSystem 使用 InputSystemUIInputModule，绑定已有 InputSystem_Actions 的 UI 动作。
   Input System 自带的 OnScreenStick 输出到 <Gamepad>/leftStick，沿用 Player/Move 的已有绑定。
-  后续仍由 PlayerInputComp 按摄像机方向转换、转成定点数并上报；键盘与服务器协议沿用原逻辑。
+  后续由 PlayerInputReader 按摄像机方向转换为世界定点方向，返回 PlayerMove 供预测和上报；键盘与服务器协议沿用原逻辑。
   摇杆当前只控制方向，推杆幅度不改变现有走路速度；松手归零，移动组件按现有减速参数停下。
   Runtime/Input/MobileControls.cs 负责手机显示、安全区域适配，以及失焦/切后台时归零。
   手机端显示；编辑器默认开启“编辑器预览”，可用鼠标拖动；桌面构建隐藏触屏控件。
@@ -170,16 +171,16 @@ Editor/：仅编辑器使用的工具。
   Unity 自动生成的 .csproj/.slnx 不作为手工配置文件修改。
   移动 Unity 资源时同时保留 .meta/GUID，优先通过 AssetDatabase 或编辑器操作。
 
-两端代码保存
-  Unity 源码位于 Assets/Scripts/Simulation。
-  服务器完整副本位于 LockstepServer/src/Simulation，可脱离 Unity 仓库独立构建。
-  两端 .cs 文件是同一实现的副本，不是分别设计的两套逻辑。
-  修改模拟代码时同步相对路径和内容；发版前核对共享 .cs 文件一致，Components/Unity 属于客户端例外。
-  目前没有自动复制工具；仅修改一端不会自动更新另一端。
-  .asmdef/.meta 属于 Unity；.csproj 属于服务器，不相互复制。
-  Assets/csc.rsp 在 Unity 工程内定义 ZELDA_CLIENT；.NET 服务器不定义该符号。
-  共享代码中的客户端绘制声明使用 #if ZELDA_CLIENT，保留相同源码，由各端编译器选择。
-  不建立指向另一个项目目录的 Compile Include 或符号链接。
+共享源码与仓库
+  LockstepServer/shared/package.json 声明 com.zelda.shared；包根为 shared，Runtime 下同级保存 Zelda.Simulation.asmdef、csc.rsp、Simulation/ 与 Protocol/。
+  Unity 的包依赖为 file:../../LockstepServer/shared；服务器主项目直接编译自身仓库 shared/Runtime 下同一份源码，无需 Unity 工程。
+  shared 包源码、package.json、.asmdef、csc.rsp 及全部 .meta/GUID 由 LockstepServer Git 管理；ZeldaUP Git 保存客户端代码、资源和 Packages/manifest.json、packages-lock.json。
+  新机器将两仓库克隆为同一父目录下的 ZeldaUP、LockstepServer，检出配套版本后再打开 Unity；file 本地依赖不锁定服务器 Git 提交。
+  共享源码只改 shared 一处并验证两端编译，不复制回 Assets 或 src；客户端设备采集仍位于 Runtime/Input。
+  JSON 仍分别保存于 Assets/Resources/Configs 与 LockstepServer/Configs，修改后继续同步相对路径和内容。
+  shared/Runtime/csc.rsp 与共享 asmdef 同目录，为该程序集的 Unity Editor/Player 编译定义 ZELDA_CLIENT；.NET 服务器不定义此符号。
+  共享代码中的客户端绘制声明使用 #if ZELDA_CLIENT，由各端编译器选择；裁剪保留清单仍位于本工程 Assets/Scripts/Runtime/link.xml。
+  服务器可独立 dotnet build/dotnet publish；客户端、服务器部署各自构建产物及运行所需资源、配置，不依赖开发机源码或本地包路径。
 
 当前范围
   模拟层已有 Math/Fix64.cs 定点数、Math/FixVector3.cs 三维向量和 Actors 分层类型。
@@ -232,7 +233,7 @@ Actors 当前分层
   Start/Stop 控制开始与暂停；Advance(TimeSpan) 累计外部时间，Tick 事件提供帧号和固定步长。
   单次最多补算 8 帧，余量保留；Start 不重置帧号、对象或事件订阅。
   服务器 Program 已接入；Unity 通过 Runtime/Core/RootProcMono 驱动，场景只启用一个。
-  RootProcMono.OnEnable 先订阅 SimulationStarting，再调用 RootProc.Start；组件通过准备事件登记成功后才启动计时。
+  RootProcMono.OnEnable 调用 RootProc.Start；模拟启动成功后再开始外部计时，不登记输入采集程序集。
   OnDisable 停止模拟并释放订阅；启动失败也释放订阅，若 Started 通知失败则主动停止模拟。
   外部使用 Stopwatch，不受 Unity timeScale 影响；长时间停顿也会保留待补算时间。
   NetworkDriven 模式下 Advance 不推进；GameClient 向 GetPredictionSteps 传入本地经过时间，消费预算后预测并发送输入，再调用 ConfirmFrame 登记首次完成的帧。
@@ -274,7 +275,7 @@ Actors 当前分层
   每帧从输入黑板读取方向与 RunPressed，更新 PlayerComp.MoveState，再读取玩家组件的参数调整 Velocity 并更新 Position。
   松键减速时保留 Walk/Run，速度归零后变为 Idle；仅按跑步键而没有方向输入不会使静止玩家进入 Run。
   松键按 Braking 刹停，反向输入优先使用 ReversalAcceleration；移动组件不处理表现转向和动画；装配控制器时，坡度和台阶由控制器处理。
-  Components/Player/InputStateComp.cs：保存每个 Actor 的 MoveX/MoveZ（Fix64，世界水平面方向分量，范围 [-1, 1]）以及 RunPressed（bool，跑步键是否按住）。
+  Components/Player/InputStateComp.cs：只保存逻辑帧已采用的 MoveX/MoveZ（Fix64，世界水平面方向分量，范围 [-1, 1]）、RunPressed 和 JumpSequence。
   黑板通过 SetMove 写入、Clear 清空；只保存输入，不读取设备或推进位置，服务器也保留完整源码。
   Components/Core/ActorCompSet.cs：Add 添加组件，Get<T>() 按具体类型查找，未找到返回 null。
   同一种具体类型只允许添加一次；Ordered 为只读集合视图，保留添加顺序并反映后续添加。
@@ -284,36 +285,28 @@ Actors 当前分层
   组件需要释放资源时实现 IDisposable；管理器销毁 Actor 时逆序 Dispose，再通知世界移除索引和 View。
 
 Actor 输入采集
-  Simulation/Components/Unity/PlayerInputComp.cs：继承 GameCompBase，仅在 Unity 本地玩家上装配。
-  PlayerInputReader 取得项目 InputSystem_Actions 中的 Player/Move、Player/Sprint 与 Player/Jump；空格和手柄南侧键沿用 Jump 的已有绑定。
-  PostInit 直接缓存工厂已经装配的 InputStateComp。
-  SetInput(move, runPressed, cameraForward) 接收已采集的动作值，把摄像机前向投影到 XZ 平面，并据此构造正交的前/右方向。
-  W/S 沿镜头水平前后移动，A/D 沿镜头左右移动；组合方向通过 Fix64.FromFloat 转成 FixVector3，归一化后写入 LocalMoveX/LocalMoveZ。
+  Runtime/Input/PlayerInputReader 取得项目 InputSystem_Actions 中的 Player/Move、Player/Sprint 与 Player/Jump；空格和手柄南侧键沿用 Jump 的已有绑定。
+  读取器负责设备采集、相机相对方向转换和本地 jumpSequence；InputStateComp 只保存模拟已采用值，不保存设备状态或待发送输入。
+  读取器把摄像机前向投影到 XZ 平面，并据此构造正交的前/右方向；W/S 沿镜头水平前后移动，A/D 沿镜头左右移动。
+  组合方向通过 Fix64.FromFloat 转成 FixVector3 并归一化，CollectMoveInput 返回包含 PlayerId、世界方向、RunPressed 与 JumpSequence 的完整 PlayerMove。
   只保留方向，不保留摇杆幅度；网络发送两个方向分量的 RawValue，两端用相同定点数通过 FixVector3.Normalized 归一化，斜向不加速。
-  InputStateComp 不依赖 PlayerInputComp；服务器、远端玩家与回放可通过 SetMove 写入命令。
+  服务器、客户端预测与回放都通过 SetMove 将采用的命令写入 InputStateComp；WriteState 仍依次写入两个方向 RawValue、RunPressed 与 JumpSequence，状态格式不变。
   本地采集数据用于生成逐帧输入；预测使用已固定的本地样本和远端上次模拟输入，权威确认后按同帧真实命令纠正。
-  历史重放只读原量化命令，不重新采样相机/设备，不重复发送；LocalMove 不进入快照与共享状态哈希。
-  GameClient 为本地玩家装配输入组件；CameraRig.Awake 将已有客户端引用交给同物体的 PlayerInputReader，由读取器自身启停管理本地 View 事件订阅。单独停用相机不解绑移动输入；服务器与远端不读取摄像机。
+  历史重放只读原量化命令，不重新采样相机/设备，也不重复发送；读取器的临时状态不进入世界快照与共享状态哈希。
+  CameraRig.Awake 将已有客户端引用交给同物体的 PlayerInputReader，由读取器自身启停管理本地 View 和 CollectInput 订阅。单独停用相机不解绑移动输入；服务器与远端不读取摄像机。
   Update：PlayerInputReader（-100）采集鼠标 → CameraRig（-50）更新视角 → GameClient（默认 0）处理网络和权威协调。
-  随后 GameClient 发布 CollectInput，请 PlayerInputReader 转换本帧世界方向，再按新逻辑帧预测和发送；一个画面采样可用于多个新 Tick。
+  随后 GameClient 调用 event Func<PlayerMove?> CollectInput，每画面取一次完整命令，再供本画面新增的多个 Tick 复用；GameClient 只调度预测和发送，不再转换方向或保存设备输入。
+  读取器未绑定 Actor/View 时返回 null；与没有读取器时一样，由 GameClient 使用零方向、不跑步且沿用当前模拟 JumpSequence 的中性命令。停用、失焦或角色切换时由读取器清理尚未发送的跳跃。
   PlayerAnimView（100）读取最终模拟状态；LateUpdate 中 PositionView 平滑位置，GameClient 刷新 KCP 发送。
   InputMgr/InputBlackboard 只保存相机 LookInput，不重复采集无消费者的 WASD 移动输入。
   PlayerInputReader 挂在场景的 CameraRig 对象上，每个客户端采集一份；玩家预制体不再挂它，远端角色不会写入本地相机输入。
-  玩家由 ActorMgr 装配、BaseProcMgr 初始化；PlayerInputReader 调用 SetInput，停用或失焦时调用 ClearInput。
+  玩家由 ActorMgr 装配、BaseProcMgr 初始化；读取器只返回命令，不直接写入 Actor 的输入组件。
   输入采集不实现 ISimulatedComp，不参与确定性逻辑帧的模拟。
-
-  装配示例（Zelda.Client.Components 与 Zelda.Simulation.Components）：
-    actor.Components.Add(new InputStateComp());
-    var playerInput = new PlayerInputComp();
-    actor.Components.Add(playerInput);
-    BaseProcMgr.Ins.Create(actor);
-    // PlayerInputReader.CollectMoveInput: playerInput.SetInput(move, runPressed, cameraTarget.forward);
-    // Unity OnDisable / OnApplicationFocus(false): playerInput.ClearInput();
 
 Actor 配置
   Configs/ActorConfig.cs：保存 ClassName（默认 GameActor）和 List<CompConfig> Components，不保存实例编号。
   CompConfig 是装配声明，Type 保存组件类型标识，ClientOnly 表示客户端专用。
-  当前标识为 TransformComp、MoveComp、PlayerComp、PlayerMoveComp、InputStateComp、PlayerInputComp、PrefabComp、BoxColliderComp、CapsuleColliderComp、CharacterControllerComp。
+  当前标识为 TransformComp、MoveComp、PlayerComp、PlayerMoveComp、InputStateComp、PrefabComp、BoxColliderComp、CapsuleColliderComp、CharacterControllerComp。
   数据使用 [Serializable] 和公共字段，Unity JsonUtility 可以直接读写，配置类不依赖 Unity。
   Position、Rotation、Velocity 和输入值属于运行时状态；移动速率 Speed 属于可调配置。
   CompConfig.Movement 使用 MoveConfig，保存 SpeedRaw（Q32.32）；默认 5 米/秒，允许零、不允许负值。
@@ -327,7 +320,7 @@ Actor 配置
   PrefabComp 是通用组件，两端均可装配；它只保存资源标识，Unity 表现层负责查找预制体、实例化和绑定 ActorView。
   Player.json 已装配 PrefabComp，PrefabKey 指向 LinkPlayer.prefab；服务器仓库保留相同 JSON。
   配置列表保存组件装配顺序；ActorMgr 按 ClassName 调用创建委托，CompFactory 创建组件。
-  ClientOnly=true 的条目在服务器装配时应跳过；PlayerInputComp 在 Unity 中也只为本地玩家装配。
+  组件保留共享、客户端专用与服务端专用的职责分类；ClientOnly=true 的条目在服务器装配时应跳过，客户端由 includeClientOnly 决定是否装配。
   组件标识作为 JSON 契约维护，改名时需同步现有配置与工厂映射。
 
 Actor 配置面板
@@ -364,7 +357,8 @@ Actor 管理与创建委托
   默认 Register(nameof(GameActor), () => new GameActor())；多份配置可通过相同 ClassName 复用委托。
   类名使用 StringComparer.Ordinal 精确匹配；Register 直接 Add，创建时按配置 ClassName 取出委托执行。
   原版组织依据见 work/research/OriginalArchitecture/ClassOrganization/ClassOrganizationFindings.txt；C# 创建/初始化机制是本项目适配。
-  Create(config) 按 ClassName 取出并调用创建委托，返回 ActorBase；实际 GameActor 经 ActorBase 继承 BaseProc。
+  Create(config, world) 按 ClassName 取出并调用创建委托，返回 ActorBase；实际 GameActor 经 ActorBase 继承 BaseProc。
+  创建前必须提供非空的所属 SimulationWorld；ActorMgr 在 Init/PostInit 前绑定 World 与 ConfigKey。
   ActorMgr 只创建和装配，随后调用 BaseProcMgr.Create 完成 Init/PostInit、编号和登记。
   创建失败不登记这个 Actor、不消耗它的编号；构造与初始化中不创建其他 Actor。各端须按相同顺序创建。
   回调须返回全新、未装配的 Actor；不缓存运行时 Actor 或组件实例。
@@ -379,18 +373,16 @@ Actor 管理与创建委托
   新组件放入已登记程序集并添加 ActorComp 特性即可，无需修改逐组件创建清单。
   有配置的组件实现 IConfigurableComp.ApplyConfig，直接读取 CompConfig；移动组件在此读取定点速度。
   依赖与 ClientOnly 按实际装配集合检查；装配顺序以配置为准，全部装配后统一 Init/PostInit。
-  Simulation 程序集由 ActorMgr 构造时登记；客户端由 RootProcMono 在 SimulationStarting 处理方法中登记 Unity 组件程序集。
-  启动准备事件同步返回后才进入运行状态；不使用单独的注册类或 Unity 自动初始化回调。
-  编辑模式创建本地玩家前，调用 ActorMgr.Ins.CompFactory.RegisterAssembly(typeof(PlayerInputComp).Assembly)；同一程序集可重复登记。
-  Simulation/link.xml 保留两个组件程序集的反射信息，避免构建裁剪移除仅通过配置引用的类型。
+  Simulation 程序集由 ActorMgr 构造时登记；需要其他组件程序集时显式调用 RegisterAssembly，同一程序集可重复登记。
+  Runtime/link.xml 保留模拟组件的反射信息，避免构建裁剪移除仅通过配置引用的类型。
   注册和创建均在单线程使用，不在帧更新中动态扫描程序集。
 
 调用示例与范围
-    var serverActor = ActorMgr.Ins.Create(config);
-    var remoteActor = ActorMgr.Ins.Create(config);
-    // 在 RootProcMono 完成组件注册后创建本地 Actor。
-    var localActor = ActorMgr.Ins.Create(config, includeClientOnly: true);
-  ActorMgr 只接收已解析的 ActorConfig，不负责读文件、生成 GameObject、发网络消息或推进逻辑帧。
+    var serverActor = ActorMgr.Ins.Create(config, world);
+    var remoteActor = ActorMgr.Ins.Create(config, world);
+    // 需要装配客户端专用组件时启用 includeClientOnly。
+    var localActor = ActorMgr.Ins.Create(config, world, includeClientOnly: true);
+  ActorMgr 接收已解析的 ActorConfig 和所属 SimulationWorld，不负责读文件、生成 GameObject、发网络消息或推进逻辑帧。
   MoveComp.SetMoveDirection(unitDirection) 按 Speed 设置 Velocity；零向量停止，调用方负责归一化。
   网络创建命令和快照通过 SimulationWorld 调用创建服务，传入服务器确定的 actorId。
   行为检查：工作区根目录执行 dotnet run --project tests/ActorFactory.Tests/ActorFactory.Tests.csproj。
@@ -398,8 +390,7 @@ Actor 管理与创建委托
   Unity 检查会向单例登记测试类型、创建测试 Actor；完成后重载脚本域清理，再次检查前也应重载。
 
 加入协议
-  Protocol/ 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP。
-  服务器对应副本在 LockstepServer/src/Protocol，修改时同步两端源码。
+  LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
   当前协议版本 14；MoveInput 包含 Sequence、TargetFrame 和 JumpSequence，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
@@ -430,20 +421,20 @@ Actor 管理与创建委托
   Simulation/Snapshots/WorldSnapshot.cs、ActorSnapshot.cs：保存帧号、TickRate、LastProcId、全部世界 Actor，以及 PlayerId→ActorId 控制关系。
   ActorSnapshot 保存 ActorId、ConfigKey、组件类型名和状态字节；ConfigKey 是 Configs 下的相对路径，例如 Actors/Player.json。
   需要恢复的共享组件实现 IStateComp.WriteState/ReadState；当前位置与完整三维旋转、普通/玩家移动速度、玩家移动状态和确认输入均已接入。
-  静态配置、缓存引用、LocalMove 和 Unity 表现不序列化。新增有状态组件实现 IStateComp 后即可纳入快照与哈希。
-  Simulation/Snapshots 位于现有 Zelda.Simulation.asmdef 下，与模拟层同属 Zelda.Simulation 程序集。
+  静态配置、缓存引用、读取器的临时设备状态和 Unity 表现不序列化。新增有状态组件实现 IStateComp 后即可纳入快照与哈希。
+  shared/Runtime/Simulation/Snapshots 与协议、模拟层同属 shared/Runtime/Zelda.Simulation.asmdef 定义的 Zelda.Simulation 程序集。
   WorldSnapshotSerializer.Write 按 ActorId 排序对象、按组件类型名 Ordinal 排序状态、按 PlayerId 排序控制关系；StateHash 不参与散列。
   WorldSnapshotHasher 使用 System.IO.Hashing.XxHash128，seed=0，返回两个 ulong 组成的 SnapshotHash；Unity 6.6 直接使用内置 BCL 扩展，服务器 ThirdParty/xxHash 保留微软原版 DLL、许可证、版本与 SHA256 清单。
   服务器 Step 后每帧算一次哈希；客户端用对应历史帧比较，预测命令不同先恢复其前一帧并重放，再比较权威同帧哈希。
   普通预测错误不计为失步；权威重放后哈希仍不同才记录报告并请求快照。初始加入/重同步恢复后捕获真实状态校验。
   GameClient 保存统计，Runtime/Networking/DesyncReport 输出首次失步报告，均不进入确定性模拟。
   World/SimulationWorld.cs：Actors 从 BaseProcMgr.Objects 按编号筛选本世界对象，不另存完整对象表；Players 只保存 PlayerId→ActorId。
-  世界对象通过 SpawnActors 或帧命令的 SpawnedActors 创建；直接 ActorMgr.Create 且未指定 World 的独立对象不进入世界快照。
+  世界对象通过 SpawnActors 或帧命令的 SpawnedActors 创建；快照按 World 归属收集 Actor。
   ActorMgr 在 Init/PostInit 前设置 World 和 ConfigKey；SpawnActors 先创建整批对象，再恢复状态，最后发布 ActorCreated。
   World.Clear 清理本世界全部 Actor，保留其他受管对象；房间退出由 BaseProcMgr.Clear 清理全部对象，RestoreLastId 恢复编号。
   Events/ActorEvents.cs 提供 ActorCreated(Actor) 和 ActorRemoved(ActorId)，表现对象按 ActorId 管理。
   当前每进程一个模拟世界；加入握手统一校验整个 Configs 目录中的 JSON 总指纹，通过后才允许加入。
-  详细协议、运行方式和检查命令见 LockstepServer/src/Protocol/README.txt。
+  详细协议、运行方式和检查命令见 LockstepServer/shared/Runtime/Protocol/README.txt。
 
 Unity 多人平移测试
   Assets/NetworkTest/LockstepMovementTest.unity：本机 127.0.0.1:17877，WASD 行走，左 Shift 跑步；可用 ParrelSync 打开同一场景。
@@ -454,7 +445,7 @@ Unity 多人平移测试
   没有 PrefabComp 的逻辑 Actor 不创建 View；只有本地受控玩家提供 CameraTarget。
   更换外观在 Actor 配置面板中选择“预制体”；GameClient 不再单独指定 playerPrefab，避免两个入口不一致。
   sandBox001 的 GameClient 保留原有公网地址与端口；服务器 config 参数选择新玩家的默认配置。
-  运行公网测试前需要同步两端代码和整个 Configs JSON 目录，保持相对路径一致；本次未部署公网服务器。
+  运行公网测试前检出配套客户端与服务器版本，并同步整个 Configs JSON 目录及相对路径；本次未部署公网服务器。
   GameClient.Update 接收网络、处理权威帧、采样输入并推进预测；LateUpdate 只刷新 KCP 发送。每个新逻辑帧生成一条固定 TargetFrame 的输入。
   每个 Update 取出本轮待处理队列中的全部权威命令，复用列表统一登记后协调一次；保留收帧队列 64 条上限，不再按新增预测的 8 Tick 预算截断登记。本批命令造成的差异只重演一次，沿途使用全部已登记权威输入，连续权威帧仍分别校验哈希。随后最多新增 8 个预测 Tick；单次历史回放最多覆盖 9999 个未确认 Tick。
   常态新增预测由客户端本地 64 Tick/s 时钟推进；收包与 RTT 变化不直接决定这一轮要追到哪一帧。
@@ -465,16 +456,16 @@ Unity 多人平移测试
   目标恶化时立即补齐100%缺口，本轮就给RootProc建立有界预算；稳定后每500ms消除当前偏移与近期P99所需偏移差值的50%，按整数向下取均值，要求调参后新发送的反馈，无新反馈不自行减小。常态时钟每秒最多校准一次且需要有效新样本，一Tick死区，误差按一秒64Tick换算为调度速率比例，最多加速5%或减速25%，大幅落后达到8Tick则向前重建预算。缩小实际超前距离时暂时少运行一些Tick，不倒退世界或改写已固定输入。
   每轮最多新增8Tick，始终P-C<=9999；触顶/等待恢复清积压，冻结期间不积欠账。反馈触发的快增也只消费可用窗口，不修改、重发旧输入，模拟步长始终1/64秒。
   权威队列最多 64 条，超过则合并为一个恢复请求；等待快照期间不累积旧帧，也不继续新增预测。
-  本地窗口失焦时清空待上报输入，下一个新逻辑帧上报停止；远端未确认输入暂沿用上一模拟状态，权威到达后纠正。PositionView 平滑显示逻辑位置，相机跟随角色的 CameraTarget。
+  本地窗口失焦时读取器返回中性命令，下一个新逻辑帧上报停止；已固定的历史输入不改写。远端未确认输入暂沿用上一模拟状态，权威到达后纠正。PositionView 平滑显示逻辑位置，相机跟随角色的 CameraTarget。
   编辑模式客户端回归：unity command script run --file ../scripts/validation/ClientRuntimeChecks.cs --entry ClientRuntimeChecks.Run，覆盖发送周期、真实预制体初始化失败清理、View 订阅与相机/输入独立启停；不连接网络或保存场景。
 
 客户端预测与恢复
-  Simulation/Prediction/ClientPrediction.cs（Zelda.Simulation.Prediction）是纯 C# 客户端协调器，两端保留同源副本，服务端只用于共享验证，不驱动服务端回滚。
+  shared/Runtime/Simulation/Prediction/ClientPrediction.cs（Zelda.Simulation.Prediction）是纯 C# 客户端协调器，两端编译同一份源码，服务端只用于共享验证，不驱动服务端回滚。
   保存 10000 槽帧末快照、实际执行命令和本地输入；最大预测窗口为 9999 Tick（约156.23秒），即 PredictedFrame-ConfirmedFrame<=9999。历史容量随上限增加一槽，保留回滚基准；常态目标仍由动态提前量决定。
   Receive 的批量入口先登记整批权威命令，再从最早差异之前的快照恢复，沿途使用已登记的权威命令并重新预测尚未确认部分；相同命令直接验证历史同帧哈希，缺帧不跳过连续确认。
   SnapshotRequest 只用于真正失步、历史不足或权威帧队列积压；服务器在帧末向请求者回复同帧完整快照。
   快照 K 替换旧基准，K 之后已发送输入保留原身份并本地重放，不重新上报；服务器保留已接收的未来输入。
-  SimulationWorld.RestoreSnapshot 对同 ActorId/ConfigKey 原位恢复，保留 LocalMove；真实增删仍由 BaseProcMgr 管理。
+  SimulationWorld.RestoreSnapshot 对同 ActorId/ConfigKey 原位恢复，保留 Actor 实例与表现绑定；读取器的本地计数独立于世界状态，真实增删仍由 BaseProcMgr 管理。
   恢复/重放期间模拟事件照常发布，ActorViews 暂缓表现增删，结束后 Reconcile 最终对象集合。
   服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v13要求客户端、服务器程序及完整 Configs 目录一起更新。
   验证入口：python3 scripts/validation/check_lockstep.py（每组64Tick）；Unity编辑模式运行PredictionChecks.Run、PredictionTimingChecks.Run与ClientRuntimeChecks.Run。

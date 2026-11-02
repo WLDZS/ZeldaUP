@@ -256,6 +256,12 @@
       "dependencies": {},
       "hash": "8072a6094026686562e8a866ca856897a24e9c79"
     },
+    "com.zelda.shared": {
+      "version": "file:../../LockstepServer/shared",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,
