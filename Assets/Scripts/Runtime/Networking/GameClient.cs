@@ -28,7 +28,7 @@ public class GameClient : MonoBehaviour
     private Dictionary<string, ActorConfig> actorConfigs;
     private string configHash;
     private readonly Queue<FrameCommands> frames = new Queue<FrameCommands>();
-    private readonly List<FrameCommands> frameBatch = new List<FrameCommands>(RootProc.MaxTicksPerUpdate);
+    private readonly List<FrameCommands> frameBatch = new List<FrameCommands>(MaxPendingFrameCount);
     private ClientPrediction prediction;
     private PredictionLeadController predictionLead;
     private bool hasSnapshot;
@@ -265,7 +265,7 @@ public class GameClient : MonoBehaviour
             World.IsReplaying = true;
             try
             {
-                for (int i = 0; i < RootProc.MaxTicksPerUpdate && frames.Count > 0; i++)
+                while (frames.Count > 0)
                     frameBatch.Add(frames.Dequeue());
                 if (frameBatch.Count > 0) prediction.Receive(frameBatch);
                 // 只登记首次完成的新帧；历史回放保持现有 TickCount，不重复发布 Tick。
