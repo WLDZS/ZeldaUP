@@ -131,11 +131,11 @@ public sealed class ActorViewTimeline
             previous.State.MoveDirection, previous.State.IsGrounded);
     }
 
-    private static void Read(IStateComp component, byte[] data)
+    private static void Read(ISnapshotComp component, byte[] data)
     {
         using (var stream = new MemoryStream(data, false))
         using (var reader = new BinaryReader(stream))
-            component.ReadState(reader);
+            component.ReadSnapshot(reader);
     }
 
     private static Vector3 ToVector(FixVector3 value) =>

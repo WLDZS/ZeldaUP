@@ -98,7 +98,6 @@ namespace Zelda.Editor.Physics
         private static ActorConfig CharacterConfig()
         {
             var value = JsonUtility.FromJson<ActorConfig>(File.ReadAllText("Assets/Resources/Configs/Actors/Player.json"));
-            value.Components.RemoveAll(c => c.ClientOnly);
             if (!value.Components.Any(c => c.Type == nameof(CapsuleColliderComp)))
                 value.Components.Add(new CompConfig { Type = nameof(CapsuleColliderComp), CapsuleCollider = new CapsuleColliderConfig() });
             if (!value.Components.Any(c => c.Type == nameof(CharacterControllerComp)))

@@ -603,7 +603,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -614,6 +613,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -643,7 +643,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -654,6 +653,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -1621,7 +1621,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -1632,6 +1631,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -1661,7 +1661,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -1672,6 +1671,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -1810,7 +1810,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -1821,6 +1820,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -1850,7 +1850,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -1861,6 +1860,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -1999,7 +1999,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -2010,6 +2009,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -2039,7 +2039,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -2050,6 +2049,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -2369,7 +2369,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -2380,6 +2379,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -2409,7 +2409,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -2420,6 +2419,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -2728,7 +2728,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -2739,6 +2738,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -2768,7 +2768,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -2779,6 +2778,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -2917,7 +2917,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -2928,6 +2927,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -2957,7 +2957,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -2968,6 +2967,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -3106,7 +3106,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -3117,6 +3116,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -3146,7 +3146,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -3157,6 +3156,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -3309,7 +3309,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -3320,6 +3319,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -3349,7 +3349,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -3360,6 +3359,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -3721,7 +3721,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -3732,6 +3731,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -3761,7 +3761,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -3772,6 +3771,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -3910,7 +3910,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -3921,6 +3920,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -3950,7 +3950,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -3961,6 +3960,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -4474,7 +4474,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -4485,6 +4484,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -4514,7 +4514,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -4525,6 +4524,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -4663,7 +4663,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -4674,6 +4673,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -4703,7 +4703,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -4714,6 +4713,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -5160,7 +5160,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -5171,6 +5170,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -5200,7 +5200,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -5211,6 +5210,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -5588,7 +5588,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -5599,6 +5598,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -5628,7 +5628,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -5639,6 +5638,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -6139,7 +6139,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -6150,6 +6149,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -6179,7 +6179,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -6190,6 +6189,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -6509,7 +6509,6 @@ MonoBehaviour:
     ClassName: GameActor
     Components:
     - Type: TransformComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -6520,6 +6519,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
@@ -6549,7 +6549,6 @@ MonoBehaviour:
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
     - Type: BoxColliderComp
-      ClientOnly: 0
       Movement:
         SpeedRaw: 21474836480
       Player:
@@ -6560,6 +6559,7 @@ MonoBehaviour:
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
           GravityRaw: 42133629173
+          JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 

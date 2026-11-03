@@ -53,7 +53,7 @@ public sealed class PreviewSession : MonoBehaviour
                 using (var stream = new MemoryStream())
                 using (var writer = new BinaryWriter(stream))
                 {
-                    new TransformComp { Position = initialPositions[i] }.WriteState(writer);
+                    new TransformComp { Position = initialPositions[i] }.WriteSnapshot(writer);
                     snapshots[i] = new ActorSnapshot(BaseProcMgr.Ins.AllocateId(), key) { Components = new[] {
                         new CompSnapshot(nameof(TransformComp), stream.ToArray()) } };
                 }

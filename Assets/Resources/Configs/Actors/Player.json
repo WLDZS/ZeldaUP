@@ -3,7 +3,6 @@
     "Components": [
         {
             "Type": "TransformComp",
-            "ClientOnly": false,
             "Movement": {
                 "SpeedRaw": 21474836480
             },
@@ -52,7 +51,6 @@
         },
         {
             "Type": "PlayerComp",
-            "ClientOnly": false,
             "Movement": {
                 "SpeedRaw": 21474836480
             },
@@ -102,7 +100,6 @@
         },
         {
             "Type": "PlayerMoveComp",
-            "ClientOnly": false,
             "Movement": {
                 "SpeedRaw": 21474836480
             },
@@ -151,7 +148,6 @@
         },
         {
             "Type": "InputStateComp",
-            "ClientOnly": false,
             "Movement": {
                 "SpeedRaw": 21474836480
             },
@@ -200,7 +196,6 @@
         },
         {
             "Type": "PrefabComp",
-            "ClientOnly": false,
             "Movement": {
                 "SpeedRaw": 21474836480
             },
@@ -249,7 +244,6 @@
         },
         {
             "Type": "CharacterControllerComp",
-            "ClientOnly": false,
             "Movement": {
                 "SpeedRaw": 21474836480
             },
@@ -298,7 +292,6 @@
         },
         {
             "Type": "CapsuleColliderComp",
-            "ClientOnly": false,
             "Movement": {
                 "SpeedRaw": 21474836480
             },

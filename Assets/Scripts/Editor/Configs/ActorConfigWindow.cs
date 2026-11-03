@@ -22,7 +22,6 @@ namespace Zelda.Editor.Configs
             public readonly string Label;
             public readonly string Description;
             public readonly string[] Dependencies;
-            public readonly bool ClientOnly;
             public readonly MemberInfo[] Members;
 
             public ComponentOption(Type componentType, ActorCompAttribute metadata)
@@ -31,7 +30,6 @@ namespace Zelda.Editor.Configs
                 Label = metadata.Label;
                 Description = metadata.Description;
                 Dependencies = metadata.Dependencies.Select(type => type.Name).ToArray();
-                ClientOnly = metadata.ClientOnly;
                 var fields = componentType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
                     .Where(field => !field.IsDefined(typeof(System.Runtime.CompilerServices.CompilerGeneratedAttribute), false))
                     .OrderBy(field => field.MetadataToken);
@@ -61,12 +59,6 @@ namespace Zelda.Editor.Configs
         private Vector2 _actorScroll;
         private Vector2 _componentScroll;
         private Vector2 _inspectorScroll;
-        private GUIStyle _scopeMarkerStyle;
-
-        private GUIStyle ScopeMarkerStyle => _scopeMarkerStyle ??= new GUIStyle(EditorStyles.miniBoldLabel)
-        {
-            alignment = TextAnchor.MiddleCenter
-        };
 
         [MenuItem("Tools/Zelda/Actor 配置")]
         public static void OpenWindow()
@@ -222,11 +214,6 @@ namespace Zelda.Editor.Configs
                         Repaint();
                         GUIUtility.ExitGUI();
                     }
-                    var marker = option.ClientOnly
-                        ? new GUIContent("U", "Unity：仅 Unity 客户端可用")
-                        : new GUIContent("G", "General：服务器与 Unity 客户端共用");
-                    GUI.Label(new Rect(buttonRect.xMax - 30, buttonRect.y, 22, buttonRect.height),
-                        marker, ScopeMarkerStyle);
                     GUILayout.Space(2);
                 }
                 EditorGUILayout.EndScrollView();
@@ -288,7 +275,6 @@ namespace Zelda.Editor.Configs
                     else
                     {
                         GUILayout.Label(new GUIContent(option.Label, option.Type), EditorStyles.boldLabel);
-                        if (option.ClientOnly) GUILayout.Label("仅本地玩家", EditorStyles.miniLabel);
                         GUILayout.Space(10);
                         DrawComponentConfig(_config.Components[_selectedComponent]);
                         DrawComponentMembers(option, rect.width - 20);
@@ -521,7 +507,6 @@ namespace Zelda.Editor.Configs
                     _config.Components.Add(new CompConfig
                     {
                         Type = option.Type,
-                        ClientOnly = option.ClientOnly,
                         Movement = option.Type == nameof(MoveComp) ? new MoveConfig() : null,
                         Player = option.Type == nameof(PlayerComp) ? new PlayerConfig() : null,
                         Prefab = option.Type == nameof(PrefabComp) ? new PrefabConfig() : null,
@@ -662,7 +647,6 @@ namespace Zelda.Editor.Configs
                 ComponentOption option = Options.FirstOrDefault(o => o.Type == component?.Type);
                 if (option == null) return "配置中包含无法识别的组件类型。";
                 if (!seen.Add(component.Type)) return $"组件重复：{component.Type}";
-                if (component.ClientOnly != option.ClientOnly) return $"{component.Type} 的 ClientOnly 应为 {option.ClientOnly}。";
             }
             return "";
         }
