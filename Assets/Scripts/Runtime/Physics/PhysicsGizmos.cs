@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using Zelda.Simulation.Math;
 using Zelda.Simulation.Physics;
@@ -5,6 +6,7 @@ using Zelda.Simulation.Physics;
 /// <summary>只有此绘制后端把定点数据转成 Unity 浮点数。</summary>
 public sealed class PhysicsGizmos : IPhysicsDebugDraw
 {
+    [NoAutoStaticsCleanup]
     public static readonly PhysicsGizmos Instance = new PhysicsGizmos();
     public static Vector3 Vector(FixVector3 v) => new Vector3(v.X.ToFloat(), v.Y.ToFloat(), v.Z.ToFloat());
     public static Quaternion Rotation(FixQuaternion q) => new Quaternion(q.X.ToFloat(), q.Y.ToFloat(), q.Z.ToFloat(), q.W.ToFloat());

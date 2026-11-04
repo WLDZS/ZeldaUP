@@ -4204,6 +4204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 920a90136d94a43abaf98175154600c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraRig
+  rootProc: {fileID: 1686582739}
   gameClient: {fileID: 1420757618}
   mouseDegreesPerPixel: 0.12
   initialPitch: 18
@@ -4304,6 +4305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1538b7fd44dc479fa84eb969aeddcaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputReader
+  rootProc: {fileID: 1686582739}
 --- !u!1 &1420757617
 GameObject:
   m_ObjectHideFlags: 0
@@ -4334,6 +4336,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03bfaf0af5c9942cea40d50d0ed8890f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameClient
+  rootProc: {fileID: 1686582739}
   serverAddress: 47.122.106.128
   serverPort: 7777
 --- !u!4 &1420757619

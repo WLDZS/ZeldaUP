@@ -2,44 +2,60 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Zelda.Core;
 using Zelda.Simulation.Actors;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Events;
 using Zelda.Simulation.Snapshots;
 using Zelda.Simulation.World;
 
-/// <summary>拥有一个世界的 Actor 表现实例、事件订阅与本地玩家绑定。</summary>
-public sealed class ActorViews : IDisposable
+/// <summary>客户端根持有的表现系统；拥有当前世界的 View、确认时间线和相机目标通知。</summary>
+public sealed class ActorViews : SystemBaseProc
 {
-    private readonly SimulationWorld world;
-    private readonly PrefabCatalog prefabs;
-    private readonly Action<PlayerView> localPlayerViewChanged;
+    // 世界资源与本地玩家通知
+    private SimulationWorld world;
+    private PrefabCatalog prefabs;
+    public override int UpdateOrder => 100;
+    public event Action<PlayerView> LocalPlayerViewChanged;
+    public string LastError { get; private set; } = "";
+
+    // 表现对象与确认历史
     private readonly Dictionary<long, (ActorBase Actor, GameObject Instance)> views = new Dictionary<long, (ActorBase, GameObject)>();
     private readonly Dictionary<long, ActorViewTimeline> timelines = new Dictionary<long, ActorViewTimeline>();
-    private readonly IDisposable createdSubscription;
-    private readonly IDisposable removedSubscription;
+    private readonly HashSet<ActorBase> failedActors = new HashSet<ActorBase>();
+
+    // 世界事件订阅
+    private IDisposable createdSubscription;
+    private IDisposable removedSubscription;
 
     public PlayerView LocalPlayerView { get; private set; }
 
-    public ActorViews(SimulationWorld world, Action<PlayerView> localPlayerViewChanged)
+    public void BindWorld(SimulationWorld value)
     {
-        this.world = world;
-        this.localPlayerViewChanged = localPlayerViewChanged;
-        prefabs = Resources.Load<PrefabCatalog>(PrefabCatalog.ResourceName);
-        createdSubscription = world.Events.Subscribe<ActorCreated>(CreateView);
-        removedSubscription = world.Events.Subscribe<ActorRemoved>(RemoveView);
+        ClearWorld();
+        LastError = "";
+        world = value;
+        if (world == null) return;
+        try
+        {
+            prefabs = Resources.Load<PrefabCatalog>(PrefabCatalog.ResourceName);
+            createdSubscription = world.Events.Subscribe<ActorCreated>(CreateView);
+            removedSubscription = world.Events.Subscribe<ActorRemoved>(RemoveView);
+        }
+        catch (Exception error) { ReportError(error); }
     }
 
     private void CreateView(ActorCreated message)
     {
-        if (world.IsReplaying) return;
-        var prefab = message.Actor.Components.Get<PrefabComp>();
-        // 没有表现资源的逻辑 Actor 仍参与世界模拟和快照。
-        if (prefab == null) return;
-        GameObject instance = UnityEngine.Object.Instantiate(prefabs.Get(prefab.PrefabKey));
+        if (world == null || world.IsReplaying || failedActors.Contains(message.Actor)) return;
+        GameObject instance = null;
         bool registered = false;
         try
         {
+            var prefab = message.Actor.Components.Get<PrefabComp>();
+            // 没有表现资源的逻辑 Actor 仍可接受本地输入、参与模拟和快照。
+            if (prefab == null) return;
+            instance = UnityEngine.Object.Instantiate(prefabs.Get(prefab.PrefabKey));
             views.Add(message.Actor.Id, (message.Actor, instance));
             registered = true;
             instance.name = $"Actor {message.Actor.Id}";
@@ -51,24 +67,27 @@ public sealed class ActorViews : IDisposable
             }
             if (message.Actor.Id == world.LocalActorId) SetLocalPlayerView(instance.GetComponent<PlayerView>());
         }
-        catch
+        catch (Exception error)
         {
             // Init 中途失败也由创建方释放 View 资源并销毁整个实例。
             if (registered) RemoveView(new ActorRemoved(message.Actor.Id));
             else DestroyView(instance);
-            throw;
+            failedActors.Add(message.Actor);
+            ReportError(error);
         }
     }
 
     private void SetLocalPlayerView(PlayerView view)
     {
         LocalPlayerView = view;
-        localPlayerViewChanged(view);
+        try { LocalPlayerViewChanged?.Invoke(view); }
+        catch (Exception error) { ReportError(error); }
     }
 
     private void RemoveView(ActorRemoved message)
     {
-        if (world.IsReplaying) return;
+        if (world == null || world.IsReplaying) return;
+        failedActors.RemoveWhere(actor => actor.Id == message.ActorId);
         if (!views.TryGetValue(message.ActorId, out var view)) return;
         views.Remove(message.ActorId);
         timelines.Remove(message.ActorId);
@@ -82,95 +101,139 @@ public sealed class ActorViews : IDisposable
     /// <summary>只接收已通过同帧校验的历史状态，不从重放后的预测头提取远端表现。</summary>
     public void RecordConfirmed(WorldSnapshot snapshot)
     {
-        foreach (var player in snapshot.Players)
+        if (world == null) return;
+        try
         {
-            if (player.ActorId == world.LocalActorId) continue;
-            if (!timelines.TryGetValue(player.ActorId, out var timeline))
+            foreach (var player in snapshot.Players)
             {
-                timeline = new ActorViewTimeline(snapshot.TickRate);
-                timelines.Add(player.ActorId, timeline);
-                if (views.TryGetValue(player.ActorId, out var view))
-                    foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
-                        component.Timeline = timeline;
+                if (player.ActorId == world.LocalActorId) continue;
+                if (!timelines.TryGetValue(player.ActorId, out var timeline))
+                {
+                    timeline = new ActorViewTimeline(snapshot.TickRate);
+                    timelines.Add(player.ActorId, timeline);
+                    if (views.TryGetValue(player.ActorId, out var view))
+                        foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
+                            component.Timeline = timeline;
+                }
+                timeline.Push(snapshot.Frame, snapshot.Actors.First(actor => actor.ActorId == player.ActorId));
             }
-            timeline.Push(snapshot.Frame, snapshot.Actors.First(actor => actor.ActorId == player.ActorId));
         }
+        catch (Exception error) { ReportError(error); }
     }
 
-    public void Advance(float deltaTime)
+    protected override void Update(TimeSpan elapsed)
     {
-        foreach (var timeline in timelines.Values) timeline.Advance(deltaTime);
+        try
+        {
+            foreach (var timeline in timelines.Values) timeline.Advance((float)elapsed.TotalSeconds);
+        }
+        catch (Exception error) { ReportError(error); }
     }
 
     /// <summary>完整快照恢复采用新基准，不在旧历史与新快照之间插值。</summary>
     public void ResetTimeline()
     {
-        timelines.Clear();
-        foreach (var view in views.Values)
-            foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
-                component.Timeline = null;
+        try
+        {
+            timelines.Clear();
+            foreach (var view in views.Values)
+                foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
+                    component.Timeline = null;
+        }
+        catch (Exception error) { ReportError(error); }
     }
 
     /// <summary>恢复/重放完成后按最终对象集合协调；普通状态回滚保留 Actor、View 和动画播放。</summary>
     public void Reconcile()
     {
-        if (world.IsReplaying) return;
-        var actors = world.Actors.ToDictionary(actor => actor.Id);
-        foreach (long id in timelines.Keys.Where(id => !actors.ContainsKey(id)).ToArray())
-            timelines.Remove(id);
-        foreach (long id in views.Keys.ToArray())
-        {
-            var view = views[id];
-            if (!actors.TryGetValue(id, out ActorBase actor)
-                || actor.Components.Get<PrefabComp>()?.PrefabKey != view.Actor.Components.Get<PrefabComp>()?.PrefabKey
-                || actor.ConfigKey != view.Actor.ConfigKey)
-            {
-                RemoveView(new ActorRemoved(id));
-                continue;
-            }
-            if (ReferenceEquals(view.Actor, actor)) continue;
-
-            // 历史生命周期确实替换了同编号 Actor，重绑缓存引用；沿用已有的表现位置与相机目标。
-            Vector3 position = view.Instance.transform.position;
-            Quaternion rotation = view.Instance.transform.rotation;
-            foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true)) component.Init(actor);
-            view.Instance.transform.SetPositionAndRotation(position, rotation);
-            views[id] = (actor, view.Instance);
-            if (id == world.LocalActorId) SetLocalPlayerView(view.Instance.GetComponent<PlayerView>());
-        }
-        foreach (ActorBase actor in actors.Values)
-            if (!views.ContainsKey(actor.Id)) CreateView(new ActorCreated(actor));
-    }
-
-    public void Dispose()
-    {
-        createdSubscription.Dispose();
-        removedSubscription.Dispose();
+        if (world == null || world.IsReplaying) return;
         try
         {
-            if (LocalPlayerView != null) SetLocalPlayerView(null);
+            var actors = world.Actors.ToDictionary(actor => actor.Id);
+            failedActors.RemoveWhere(actor => !actors.TryGetValue(actor.Id, out var current) || !ReferenceEquals(actor, current));
+            foreach (long id in timelines.Keys.Where(id => !actors.ContainsKey(id)).ToArray())
+                timelines.Remove(id);
+            foreach (long id in views.Keys.ToArray())
+            {
+                var view = views[id];
+                if (!actors.TryGetValue(id, out ActorBase actor)
+                    || actor.Components.Get<PrefabComp>()?.PrefabKey != view.Actor.Components.Get<PrefabComp>()?.PrefabKey
+                    || actor.ConfigKey != view.Actor.ConfigKey)
+                {
+                    RemoveView(new ActorRemoved(id));
+                    continue;
+                }
+                if (ReferenceEquals(view.Actor, actor)) continue;
+
+                try
+                {
+                    // 历史生命周期确实替换了同编号 Actor，重绑引用并保留表现位置与相机目标。
+                    Vector3 position = view.Instance.transform.position;
+                    Quaternion rotation = view.Instance.transform.rotation;
+                    foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true)) component.Init(actor);
+                    view.Instance.transform.SetPositionAndRotation(position, rotation);
+                    views[id] = (actor, view.Instance);
+                    if (id == world.LocalActorId) SetLocalPlayerView(view.Instance.GetComponent<PlayerView>());
+                }
+                catch (Exception error)
+                {
+                    RemoveView(new ActorRemoved(id));
+                    failedActors.Add(actor);
+                    ReportError(error);
+                }
+            }
+            foreach (ActorBase actor in actors.Values)
+                if (!views.ContainsKey(actor.Id)) CreateView(new ActorCreated(actor));
         }
-        finally
-        {
-            foreach (var view in views.Values) DestroyView(view.Instance);
-            views.Clear();
-            timelines.Clear();
-        }
+        catch (Exception error) { ReportError(error); }
     }
 
-    private static void DestroyView(GameObject view)
+    private void ClearWorld()
+    {
+        createdSubscription?.Dispose();
+        removedSubscription?.Dispose();
+        createdSubscription = removedSubscription = null;
+        world = null;
+        prefabs = null;
+        if (LocalPlayerView != null) SetLocalPlayerView(null);
+        foreach (var view in views.Values) DestroyView(view.Instance);
+        views.Clear();
+        timelines.Clear();
+        failedActors.Clear();
+    }
+
+    protected override void Destroy()
+    {
+        ClearWorld();
+        LocalPlayerViewChanged = null;
+    }
+
+    private void ReportError(Exception error)
+    {
+        LastError = error.Message;
+        Debug.LogException(error);
+    }
+
+    private void DestroyView(GameObject view)
     {
         // 退出 Play 时 Unity 可能已先销毁对象，其 View.OnDestroy 已完成资源释放。
         if (view == null) return;
         try
         {
             foreach (ActorView component in view.GetComponentsInChildren<ActorView>(true))
-                if (component is IDisposable resource) resource.Dispose();
+                if (component is IDisposable resource)
+                    try { resource.Dispose(); }
+                    catch (Exception error) { ReportError(error); }
         }
+        catch (Exception error) { ReportError(error); }
         finally
         {
-            if (Application.isPlaying) UnityEngine.Object.Destroy(view);
-            else UnityEngine.Object.DestroyImmediate(view);
+            try
+            {
+                if (Application.isPlaying) UnityEngine.Object.Destroy(view);
+                else UnityEngine.Object.DestroyImmediate(view);
+            }
+            catch (Exception error) { ReportError(error); }
         }
     }
 }

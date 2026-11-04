@@ -10,32 +10,15 @@ using Zelda.Simulation.Configs;
 namespace Zelda.Editor.Catalogs
 {
     /// <summary>进入 Play 和打包前，将 Actor 配置中的资源标识转换为可打包的 Unity 引用。</summary>
-    [InitializeOnLoad]
     public static class PrefabCatalogBuilder
     {
         public const string AssetPath = "Assets/Resources/" + PrefabCatalog.ResourceName + ".asset";
-
-        static PrefabCatalogBuilder()
-        {
-            EditorApplication.playModeStateChanged += OnPlayModeChanged;
-        }
-
-        private static void OnPlayModeChanged(PlayModeStateChange state)
-        {
-            if (state != PlayModeStateChange.ExitingEditMode) return;
-            try { Build(); }
-            catch (Exception error)
-            {
-                Debug.LogException(error);
-                EditorApplication.isPlaying = false;
-            }
-        }
 
         public static PrefabCatalog Build()
         {
             string directory = ConfigBuildProcessor.ConfigDirectory + "/Actors";
             var prefabs = new SortedDictionary<string, GameObject>(StringComparer.Ordinal);
-            foreach (string file in Directory.GetFiles(directory, "*.json", SearchOption.AllDirectories)
+            foreach (string file in Directory.GetFiles(directory, "*.json")
                 .OrderBy(path => path, StringComparer.Ordinal))
             {
                 var config = JsonUtility.FromJson<ActorConfig>(File.ReadAllText(file));

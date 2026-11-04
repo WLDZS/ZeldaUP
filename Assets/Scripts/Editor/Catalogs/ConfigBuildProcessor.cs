@@ -1,19 +1,17 @@
 using System;
 using System.IO;
-using System.Linq;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;
-using Zelda.Protocol;
 
 namespace Zelda.Editor.Catalogs
 {
-    /// <summary>维护配置的路径和资源引用清单；不计算指纹，也不复制 JSON。</summary>
+    /// <summary>进入 Play 和构建前导出场景配置、检查目录，并更新预制体清单。</summary>
     [InitializeOnLoad]
     public sealed class ConfigBuildProcessor : BuildPlayerProcessor
     {
-        public const string ConfigDirectory = "Assets/Resources/Configs";
-        private const string CatalogPath = "Assets/Resources/" + ConfigCatalog.ResourceName + ".asset";
+        public const string AssetDirectory = "Packages/com.zelda.shared/Resources/Configs";
+        public static string ConfigDirectory => FileUtil.GetPhysicalPath(AssetDirectory);
 
         static ConfigBuildProcessor()
         {
@@ -23,7 +21,7 @@ namespace Zelda.Editor.Catalogs
         private static void OnPlayModeChanged(PlayModeStateChange state)
         {
             if (state != PlayModeStateChange.ExitingEditMode) return;
-            try { BuildCatalog(); }
+            try { PrepareConfigs(); }
             catch (Exception error)
             {
                 Debug.LogException(error);
@@ -33,33 +31,22 @@ namespace Zelda.Editor.Catalogs
 
         public override void PrepareForBuild(BuildPlayerContext buildPlayerContext)
         {
-            BuildCatalog();
-            PrefabCatalogBuilder.Build();
+            PrepareConfigs();
         }
 
-        public static ConfigCatalog BuildCatalog()
+        public static void PrepareConfigs()
         {
             Physics.ScenePhysicsExporter.ExportLoadedScenes();
-            var entries = ConfigFingerprint.GetFiles(ConfigDirectory).Select(file => new ConfigCatalog.Entry
+            // Resources 只提供资源名；固定两组平铺 JSON，才能无损还原指纹使用的相对路径。
+            foreach (string file in Directory.GetFiles(ConfigDirectory, "*", SearchOption.AllDirectories))
             {
-                Path = Path.GetRelativePath(ConfigDirectory, file).Replace('\\', '/'),
-                Asset = AssetDatabase.LoadAssetAtPath<TextAsset>(file.Replace('\\', '/'))
-            }).ToArray();
-
-            var catalog = AssetDatabase.LoadAssetAtPath<ConfigCatalog>(CatalogPath);
-            if (catalog == null)
-            {
-                catalog = ScriptableObject.CreateInstance<ConfigCatalog>();
-                catalog.Entries = entries;
-                AssetDatabase.CreateAsset(catalog, CatalogPath);
+                if (Path.GetExtension(file) == ".meta") continue;
+                string relativePath = Path.GetRelativePath(ConfigDirectory, file).Replace('\\', '/');
+                string group = Path.GetDirectoryName(relativePath);
+                if ((group != "Actors" && group != "Worlds") || Path.GetExtension(file) != ".json")
+                    throw new InvalidDataException($"配置只支持 Actors/*.json 和 Worlds/*.json，不允许子目录或其他文件：{relativePath}");
             }
-            else if (!catalog.Entries.SequenceEqual(entries))
-            {
-                catalog.Entries = entries;
-                EditorUtility.SetDirty(catalog);
-                AssetDatabase.SaveAssetIfDirty(catalog);
-            }
-            return catalog;
+            PrefabCatalogBuilder.Build();
         }
     }
 }

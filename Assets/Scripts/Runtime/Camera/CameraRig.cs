@@ -2,20 +2,22 @@ using Unity.Cinemachine;
 using UnityEngine;
 
 /// <summary>
-/// 监听本地玩家 View 的变化，将其摄像机目标交给 CameraMgr，并逐帧驱动视角。
-/// 本组件的视角参数在绑定目标时传给 CameraMgr；修改后重新启用组件即可应用。
+/// 监听本地玩家 View 的变化，将场景摄像机与参数交给所属 CameraProc。
+/// 本组件的视角参数在绑定目标时传给 CameraProc；修改后重新启用组件即可应用。
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(CinemachineCamera), typeof(PlayerInputReader))]
-// 在 PlayerInputReader（-100）之后更新视角；GameClient 随后请求移动输入并推进预测。
 [DefaultExecutionOrder(-50)]
 public sealed class CameraRig : MonoBehaviour
 {
+    // 场景绑定
+    [SerializeField] private RootProcMono rootProc;
     [Header("本地玩家")]
     [SerializeField, InspectorName("客户端")]
     [Tooltip("指定当前场景的 GameClient；本地玩家 View 就绪后自动绑定其 CameraTarget。")]
     private GameClient gameClient;
 
+    // 视角参数
     [Header("鼠标视角")]
     [SerializeField, Min(0f), InspectorName("鼠标灵敏度（度/像素）")]
     [Tooltip("鼠标每移动 1 像素，视角旋转的角度。0.12 表示移动 100 像素旋转 12 度。鼠标输入已是本帧位移，不再乘帧时间。")]
@@ -29,7 +31,7 @@ public sealed class CameraRig : MonoBehaviour
     [Tooltip("X 为最小角度，Y 为最大角度。当前 -30 到 65：最多向上看 30 度，向下看 65 度；X 应小于或等于 Y。")]
     private Vector2 pitchLimits = new Vector2(-30f, 65f);
 
-    // 以下参数已从 WalkTest 复制到 sandBox001 的 Cinemachine 组件中。
+    // 以下参数与 sandBox001 的 Cinemachine 组件配置一致。
     // 它们保存在场景里，请直接在对应组件上调节；本脚本不会重复覆盖这些数值。
     //
     // 同物体的 CinemachineCamera（镜头）：
@@ -55,47 +57,40 @@ public sealed class CameraRig : MonoBehaviour
     //   UpdateMethod / BlendUpdateMethod = LateUpdate：在本帧输入和视角更新之后更新相机。
     //   DefaultBlend = EaseInOut，0.2 秒：切换虚拟相机时使用缓入缓出的默认过渡。
 
+    // 运行时相机
     private CinemachineCamera virtualCamera;
-
-    private void Awake()
-    {
-        // 输入继续独立运行；即使只停用 CameraRig，也不能中断本地玩家的绑定更新。
-        GetComponent<PlayerInputReader>().SetClient(gameClient);
-    }
+    private ActorViews views;
+    private CameraProc cameraSystem;
 
     private void OnEnable()
     {
         virtualCamera = GetComponent<CinemachineCamera>();
-        gameClient.LocalPlayerViewChanged += OnLocalPlayerViewChanged;
+        cameraSystem = rootProc.Root.Camera;
+        views = gameClient.Root.Views;
+        views.LocalPlayerViewChanged += OnLocalPlayerViewChanged;
         // View 可能已经创建；晚启用或重新启用相机时也能立即绑定。
-        OnLocalPlayerViewChanged(gameClient.LocalPlayerView);
+        OnLocalPlayerViewChanged(views.LocalPlayerView);
     }
 
     private void OnLocalPlayerViewChanged(PlayerView view)
     {
         if (view == null)
         {
-            CameraMgr.Ins.Release(virtualCamera);
+            cameraSystem.Release(virtualCamera);
             return;
         }
 
-        // 同一表现对象仅更换了逻辑实例时，输入仍需重绑，镜头则保留当前俯仰和跟随状态。
-        if (CameraMgr.Ins.VirtualCamera == virtualCamera && virtualCamera.Follow == view.CameraTarget
+        // 同一表现对象仅更换了逻辑实例时，镜头保留当前俯仰和跟随状态。
+        if (cameraSystem.VirtualCamera == virtualCamera && virtualCamera.Follow == view.CameraTarget
             && virtualCamera.LookAt == view.CameraTarget) return;
 
-        CameraMgr.Ins.Init(virtualCamera, view.CameraTarget,
+        cameraSystem.Init(virtualCamera, view.CameraTarget,
             mouseDegreesPerPixel, pitchLimits, initialPitch);
-    }
-
-    private void Update()
-    {
-        if (CameraMgr.Ins.VirtualCamera == virtualCamera)
-            CameraMgr.Ins.Tick();
     }
 
     private void OnDisable()
     {
-        gameClient.LocalPlayerViewChanged -= OnLocalPlayerViewChanged;
-        CameraMgr.Ins.Release(virtualCamera);
+        if (views != null) views.LocalPlayerViewChanged -= OnLocalPlayerViewChanged;
+        if (cameraSystem != null) cameraSystem.Release(virtualCamera);
     }
 }

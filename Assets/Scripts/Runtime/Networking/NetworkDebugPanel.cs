@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zelda.Simulation.Prediction;
-using Zelda.Simulation.World;
 
 /// <summary>原生 OnGUI 联机调试面板，只读取客户端统计；F3 显示或隐藏。</summary>
 [DisallowMultipleComponent]
@@ -10,6 +9,7 @@ using Zelda.Simulation.World;
 [DefaultExecutionOrder(200)]
 public sealed class NetworkDebugPanel : MonoBehaviour
 {
+    // 面板显示配置
     [SerializeField, InspectorName("显示面板")]
     private bool visible = true;
     [SerializeField, InspectorName("左上角位置")]
@@ -17,6 +17,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
     [SerializeField, Range(0.75f, 2f), InspectorName("界面缩放")]
     private float scale = 1f;
 
+    // 采样周期与显示行
     private const double SampleInterval = 0.5;
     private const float Width = 420f;
     private const float RowHeight = 22f;
@@ -31,7 +32,9 @@ public sealed class NetworkDebugPanel : MonoBehaviour
         "目标深度 / 抖动", "到达余量 / 迟到"
     };
     private readonly string[] values = new string[labels.Length];
-    private GameClient gameClient;
+
+    // 客户端与界面缓存
+    private ClientProc gameClient;
     private GUIStyle labelStyle;
     private GUIStyle valueStyle;
     private GUIStyle titleStyle;
@@ -39,11 +42,15 @@ public sealed class NetworkDebugPanel : MonoBehaviour
     private GUIStyle hashStyle;
     private GUILayoutOption labelWidth;
     private string errorText = "";
+
+    // 本轮采样与耗时峰值
     private double sampleStarted;
     private int renderFrames;
     private double maxFrameMilliseconds;
     private double maxSimulationMilliseconds;
     private double maxReconciliationMilliseconds;
+
+    // 速率计算的上一轮计数
     private long previousReceivedFrames;
     private long previousSimulatedFrames;
     private long previousInputs;
@@ -52,7 +59,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
 
     private void OnEnable()
     {
-        gameClient = GetComponent<GameClient>();
+        gameClient = GetComponent<GameClient>().Proc;
         // 样式只创建一次，不在 OnGUI 每次重绘时创建。
         labelStyle = new GUIStyle
         {
@@ -117,7 +124,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
         values[4] = !gameClient.IsJoined ? "—"
             : gameClient.RoundTripMilliseconds == 0 ? "采样中" : $"{gameClient.RoundTripMilliseconds} ms";
         values[5] = gameClient.IsJoined
-            ? $"{RootProc.Ins.TickRate} Tick/s / {1000.0 / RootProc.Ins.TickRate:F2} ms" : "—";
+            ? $"{gameClient.Root.TickRate} Tick/s / {1000.0 / gameClient.Root.TickRate:F2} ms" : "—";
         values[6] = $"{receivedRate:F1} / {simulatedRate:F1} 帧/s";
         values[7] = gameClient.IsJoined ? $"{gameClient.LatestReceivedFrame} / {gameClient.World.Frame}" : "—";
         values[8] = $"{gameClient.PendingFrameCount} / 峰值 {gameClient.PeakPendingFrameCount}";

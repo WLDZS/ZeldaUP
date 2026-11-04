@@ -10,10 +10,13 @@ using Zelda.Simulation.Physics;
 [ExecuteAlways, DisallowMultipleComponent]
 public sealed class PhysicsPreview : ActorView
 {
+    // 配置与预览资源
     [SerializeField] private TextAsset sourceConfig;
     [SerializeField] private ActorConfig config = new ActorConfig();
     [SerializeField] private bool drawGizmos = true;
     [SerializeField] private Transform visual;
+
+    // 刷新与待提交编辑状态
     private bool refreshVisual = true;
     public ActorConfig Config => config;
     public TextAsset SourceConfig => sourceConfig;

@@ -35,13 +35,17 @@ public sealed class ActorViewTimeline
         public Sample(long frame, State state) { Frame = frame; State = state; }
     }
 
+    // 播放频率与待播样本
     private readonly int tickRate;
     private readonly Queue<Sample> future = new Queue<Sample>();
+
     // 这些实例只解析状态，不登记到管理器，也不参与 Actor 生命周期。
     private readonly TransformComp transformState = new TransformComp();
     private readonly PlayerMoveComp movementState = new PlayerMoveComp();
     private readonly InputStateComp inputState = new InputStateComp();
     private readonly CharacterControllerComp controllerState = new CharacterControllerComp();
+
+    // 播放游标与当前状态
     private Sample previous;
     private long latestFrame;
     private double cursor;

@@ -3,15 +3,17 @@
 using System;
 using System.Diagnostics;
 using UnityEngine;
-using Zelda.Simulation.World;
 
 /// <summary>客户端模拟启动入口：启动纯 C# 模拟并提供经过的时间。</summary>
 [DisallowMultipleComponent]
-[DefaultExecutionOrder(100)]
+[DefaultExecutionOrder(50)]
 public sealed class RootProcMono : MonoBehaviour
 {
+    public ClientRoot Root { get; } = new ClientRoot();
+
     private readonly Stopwatch clock = new Stopwatch();
     private TimeSpan previousTime;
+    private TimeSpan frameElapsed;
 
     private void Awake()
     {
@@ -22,13 +24,14 @@ public sealed class RootProcMono : MonoBehaviour
 
     private void OnEnable()
     {
-        var root = RootProc.Ins;
+        var root = Root;
         try
         {
             root.Start();
             // 初始化耗时不计入模拟经过的时间。
             clock.Restart();
             previousTime = TimeSpan.Zero;
+            frameElapsed = TimeSpan.Zero;
         }
         catch
         {
@@ -46,13 +49,18 @@ public sealed class RootProcMono : MonoBehaviour
     private void Update()
     {
         TimeSpan now = clock.Elapsed;
-        RootProc.Ins.Advance(now - previousTime);
+        frameElapsed = now - previousTime;
+        Root.UpdateFrame(frameElapsed);
         previousTime = now;
     }
+
+    private void LateUpdate() => Root.LateUpdateFrame(frameElapsed);
 
     private void OnDisable()
     {
         clock.Stop();
-        RootProc.Ins.Stop();
+        Root.Stop();
     }
+
+    private void OnDestroy() => Root.Dispose();
 }

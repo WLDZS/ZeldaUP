@@ -8,18 +8,19 @@ using Zelda.Editor.Configs;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
-using Zelda.Simulation.World;
 
 namespace Zelda.Editor.Physics
 {
     [CustomEditor(typeof(PhysicsPreview))]
     public sealed class PhysicsPreviewEditor : UnityEditor.Editor
     {
+        // 场景手柄与编辑反馈
         private readonly BoxBoundsHandle boxHandle = new BoxBoundsHandle();
         private string error = "";
+
+        // 当前目标与编辑权限
         private PhysicsPreview Preview => (PhysicsPreview)target;
-        private bool CanEdit => !Application.isPlaying || (!RootProc.Ins.NetworkDriven && (Preview.Actor == null
-            || FindObjectsByType<PreviewSession>().Any(s => s.World == Preview.Actor.World)));
+        private bool CanEdit => !Application.isPlaying || Preview.Actor != null;
 
         public override void OnInspectorGUI()
         {
@@ -44,7 +45,7 @@ namespace Zelda.Editor.Physics
                 {
                     using (new EditorGUI.DisabledScope(Preview.SourceConfig == null || Application.isPlaying))
                         if (GUILayout.Button("从 JSON 载入")) Commit(JsonUtility.FromJson<ActorConfig>(Preview.SourceConfig.text));
-                    if (GUILayout.Button("保存 Unity 配置 JSON")) SaveConfig();
+                    if (GUILayout.Button("保存配置 JSON")) SaveConfig();
                 }
             }
             if (Preview.Actor != null)
@@ -87,11 +88,11 @@ namespace Zelda.Editor.Physics
             try
             {
                 Preview.ValidateConfig();
-                string path = Preview.SourceConfig != null ? AssetDatabase.GetAssetPath(Preview.SourceConfig)
-                    : EditorUtility.SaveFilePanelInProject("保存 Actor 配置", Preview.name, "json", "选择配置文件", "Assets/Resources/Configs/Actors");
+                string path = Preview.SourceConfig != null ? FileUtil.GetPhysicalPath(AssetDatabase.GetAssetPath(Preview.SourceConfig))
+                    : EditorUtility.SaveFilePanel("保存 Actor 配置", Catalogs.ConfigBuildProcessor.ConfigDirectory + "/Actors", Preview.name, "json");
                 if (string.IsNullOrEmpty(path)) return;
-                File.WriteAllText(path, JsonUtility.ToJson(Preview.Config, true) + "\n"); AssetDatabase.ImportAsset(path);
-                serializedObject.Update(); serializedObject.FindProperty("sourceConfig").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(path);
+                File.WriteAllText(path, JsonUtility.ToJson(Preview.Config, true) + "\n"); AssetDatabase.Refresh();
+                serializedObject.Update(); serializedObject.FindProperty("sourceConfig").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(FileUtil.GetLogicalPath(path));
                 serializedObject.ApplyModifiedProperties(); error = "";
             }
             catch (Exception exception) when (exception is ArgumentException || exception is IOException) { error = exception.Message; }

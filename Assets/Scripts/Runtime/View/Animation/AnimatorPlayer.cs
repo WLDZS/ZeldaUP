@@ -4,24 +4,32 @@ using UnityEngine;
 /// <summary>每个角色独立拥有覆盖控制器；Controller 负责状态切换，本类只绑定片段并提交参数。</summary>
 public sealed class AnimatorPlayer : IDisposable
 {
+    // 移动与转弯参数标识
     private static readonly int MovingId = Animator.StringToHash("IsMoving");
     private static readonly int SpeedId = Animator.StringToHash("Speed");
     private static readonly int PlaybackId = Animator.StringToHash("PlaybackRate");
     private static readonly int TurnId = Animator.StringToHash("Turn");
+
+    // 起跳参数标识
     private static readonly int GroundedId = Animator.StringToHash("IsGrounded");
     private static readonly int VerticalSpeedId = Animator.StringToHash("VerticalSpeed");
     private static readonly int JumpId = Animator.StringToHash("Jump");
     private static readonly int TakeoffSpeedId = Animator.StringToHash("TakeoffSpeed");
     private static readonly int TakeoffFootId = Animator.StringToHash("TakeoffFoot");
+
+    // 落地参数标识
     private static readonly int LandToMoveId = Animator.StringToHash("LandToMove");
     private static readonly int LandSpeedId = Animator.StringToHash("LandSpeed");
     private static readonly int LandFootId = Animator.StringToHash("LandFoot");
 
+    // 角色绑定与覆盖控制器
     private readonly Animator animator;
     private readonly CharacterAnimSet settings;
     private readonly RuntimeAnimatorController originalController;
     private readonly AnimatorOverrideController controller;
     private readonly Transform leftToe, rightToe;
+
+    // 跨帧播放状态与释放标记
     private bool wasGrounded = true;
     private float previousVerticalSpeed;
     private bool disposed;

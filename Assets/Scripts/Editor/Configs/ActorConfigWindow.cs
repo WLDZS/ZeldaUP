@@ -1,11 +1,14 @@
+using Zelda.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
-using Zelda.Simulation.Actors;
+using UnityEngine.UIElements;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
@@ -14,7 +17,8 @@ namespace Zelda.Editor.Configs
 {
     public sealed class ActorConfigWindow : EditorWindow
     {
-        private const string DefaultFolder = Zelda.Editor.Catalogs.ConfigBuildProcessor.ConfigDirectory + "/Actors";
+        private static string DefaultFolder => Zelda.Editor.Catalogs.ConfigBuildProcessor.ConfigDirectory + "/Actors";
+        private const string StylePath = "Assets/Scripts/Editor/Configs/ActorConfigWindow.uss";
 
         private sealed class ComponentOption
         {
@@ -41,8 +45,9 @@ namespace Zelda.Editor.Configs
             }
         }
 
-        // 每次脚本重载后建立一次缓存；不在 OnGUI 中反射扫描。
+        // 每次脚本重载后建立一次缓存；不在界面刷新时反射扫描。
         // 排序只影响添加菜单，Actor 的装配顺序仍由配置列表决定。
+        [NoAutoStaticsCleanup]
         private static readonly ComponentOption[] Options = TypeCache.GetTypesWithAttribute<ActorCompAttribute>()
             .Where(type => type.IsClass && !type.IsAbstract && !type.ContainsGenericParameters
                 && typeof(IActorComp).IsAssignableFrom(type))
@@ -53,524 +58,477 @@ namespace Zelda.Editor.Configs
         [SerializeField] private ActorConfig _config = new();
         [SerializeField] private string _filePath = "";
         [SerializeField] private int _selectedComponent;
+        [SerializeField] private string _search = "";
+        private string _savedJson = "";
         private List<string> _configFiles = new();
-        private string _search = "";
-        private string _validationMessage = "";
-        private Vector2 _actorScroll;
-        private Vector2 _componentScroll;
-        private Vector2 _inspectorScroll;
+        private readonly RootProc root = new RootProc();
+
+        private Label configTitle;
+        private ToolbarMenu actorType;
+        private ToolbarButton saveButton, moveUp, moveDown, removeButton;
+        private ListView actorList, componentList;
+        private ScrollView inspector;
+        private VisualElement dependencies;
+        private HelpBox validationMessage;
 
         [MenuItem("Tools/Zelda/Actor 配置")]
-        public static void OpenWindow()
-        {
-            GetWindow<ActorConfigWindow>().Show();
-        }
+        public static void OpenWindow() => GetWindow<ActorConfigWindow>().Show();
 
         private void OnEnable()
         {
             titleContent = new GUIContent("Actor 配置");
             minSize = new Vector2(720, 360);
             saveChangesMessage = "Actor 配置有未保存的修改。";
-            RefreshPanel();
+            if (!hasUnsavedChanges && string.IsNullOrEmpty(_savedJson)) _savedJson = JsonUtility.ToJson(_config);
+            Undo.undoRedoPerformed += OnUndoRedo;
+        }
+
+        private void OnDisable() => Undo.undoRedoPerformed -= OnUndoRedo;
+        private void OnDestroy() => root.Dispose();
+
+        public void CreateGUI()
+        {
+            var content = rootVisualElement;
+            content.Clear();
+            content.AddToClassList("actor-config-window");
+            content.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>(StylePath));
+            content.Add(CreateToolbar());
+            var columns = new TwoPaneSplitView(0, 180, TwoPaneSplitViewOrientation.Horizontal)
+                { viewDataKey = "actor-config-columns" };
+            columns.AddToClassList("actor-config-split");
+            columns.Add(CreateActorPane());
+            var details = new TwoPaneSplitView(0, 250, TwoPaneSplitViewOrientation.Horizontal)
+                { viewDataKey = "actor-config-details" };
+            details.AddToClassList("actor-config-split");
+            details.Add(CreateComponentPane());
+            details.Add(CreateInspectorPane());
+            columns.Add(details);
+            content.Add(columns);
+            validationMessage = new HelpBox("", HelpBoxMessageType.Error) { name = "validation" };
+            validationMessage.AddToClassList("actor-config-validation");
+            content.Add(validationMessage);
             RefreshLibrary();
+            RefreshPanel();
         }
 
-        private void OnGUI()
+        private Toolbar CreateToolbar()
         {
-            DrawToolbar();
-
-            float errorHeight = string.IsNullOrEmpty(_validationMessage) ? 0
-                : EditorStyles.helpBox.CalcHeight(new GUIContent(_validationMessage), position.width - 12) + 12;
-            float height = position.height - 30 - errorHeight;
-            float actorWidth = Mathf.Clamp(position.width * 0.22f, 170, 240);
-            float componentWidth = Mathf.Clamp(position.width * 0.38f, 250, 480);
-
-            DrawActorPane(new Rect(0, 30, actorWidth, height));
-            DrawComponentPane(new Rect(actorWidth + 1, 30, componentWidth, height));
-            DrawInspectorPane(new Rect(actorWidth + componentWidth + 2, 30,
-                position.width - actorWidth - componentWidth - 2, height));
-
-            var separator = new Color(0, 0, 0, 0.25f);
-            EditorGUI.DrawRect(new Rect(actorWidth, 30, 1, height), separator);
-            EditorGUI.DrawRect(new Rect(actorWidth + componentWidth + 1, 30, 1, height), separator);
-            if (errorHeight > 0)
-                EditorGUI.HelpBox(new Rect(6, position.height - errorHeight + 6,
-                    position.width - 12, errorHeight - 12), _validationMessage, MessageType.Error);
-        }
-
-        private void DrawToolbar()
-        {
-            GUILayout.BeginArea(new Rect(0, 0, position.width, 26));
-            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar, GUILayout.Height(26)))
-            {
-                string name = string.IsNullOrEmpty(_filePath) ? "新建 Actor" : Path.GetFileNameWithoutExtension(_filePath);
-                GUILayout.Label(new GUIContent(name + (hasUnsavedChanges ? " *" : ""), _filePath), EditorStyles.boldLabel);
-                GUILayout.Space(12);
-                GUILayout.Label("Actor 类型", GUILayout.Width(65));
-                string[] classNames = ActorMgr.Ins.Creators.Keys.ToArray();
-                int classIndex = Array.IndexOf(classNames, _config.ClassName);
-                EditorGUI.BeginChangeCheck();
-                int selectedClass = EditorGUILayout.Popup(classIndex, classNames, EditorStyles.toolbarPopup, GUILayout.Width(140));
-                if (EditorGUI.EndChangeCheck() && selectedClass >= 0)
+            var toolbar = new Toolbar();
+            configTitle = new Label();
+            configTitle.AddToClassList("actor-config-title");
+            toolbar.Add(configTitle);
+            actorType = new ToolbarMenu { name = "actorType" };
+            foreach (string name in root.Actors.Creators.Keys)
+                actorType.menu.AppendAction(name, _ =>
                 {
                     Undo.RecordObject(this, "修改 Actor 类型");
-                    _config.ClassName = classNames[selectedClass];
+                    _config.ClassName = name;
                     Changed();
-                }
-                GUILayout.FlexibleSpace();
-                using (new EditorGUI.DisabledScope(!hasUnsavedChanges && !string.IsNullOrEmpty(_filePath)))
-                {
-                    if (GUILayout.Button("保存", EditorStyles.toolbarButton, GUILayout.Width(60)))
-                    {
-                        TrySave(false);
-                        GUIUtility.ExitGUI();
-                    }
-                }
-                var moreLabel = new GUIContent("⋯");
-                Rect moreRect = GUILayoutUtility.GetRect(moreLabel, EditorStyles.toolbarButton, GUILayout.Width(30));
-                if (GUI.Button(moreRect, moreLabel, EditorStyles.toolbarButton))
-                    ShowMoreMenu(moreRect);
-            }
-            GUILayout.EndArea();
+                }, _ => _config.ClassName == name ? DropdownMenuAction.Status.Checked : DropdownMenuAction.Status.Normal);
+            toolbar.Add(actorType);
+            saveButton = new ToolbarButton(() => TrySave(false)) { text = "保存", name = "save" };
+            toolbar.Add(saveButton);
+            var more = new ToolbarMenu { text = "更多", name = "more" };
+            more.menu.AppendAction("另存为…", _ => TrySave(true));
+            more.menu.AppendAction("复制 JSON", _ => EditorGUIUtility.systemCopyBuffer = JsonUtility.ToJson(_config, true));
+            more.menu.AppendAction("显示文件位置", _ => EditorUtility.RevealInFinder(_filePath),
+                _ => string.IsNullOrEmpty(_filePath) ? DropdownMenuAction.Status.Disabled : DropdownMenuAction.Status.Normal);
+            toolbar.Add(more);
+            return toolbar;
         }
 
-        private void DrawActorPane(Rect rect)
+        private VisualElement CreateActorPane()
         {
-            GUILayout.BeginArea(rect);
-            using (new EditorGUILayout.VerticalScope(GUILayout.ExpandHeight(true)))
+            var pane = CreatePane("Actor", "actor-config-actors");
+            var header = (Toolbar)pane[0];
+            header.Add(new ToolbarSpacer { flex = true });
+            header.Add(new ToolbarButton(RefreshLibrary) { text = "刷新", tooltip = "刷新配置列表" });
+            var search = new ToolbarSearchField { name = "configSearch" };
+            search.SetValueWithoutNotify(_search);
+            search.RegisterValueChangedCallback(evt => { _search = evt.newValue; RefreshLibrary(); });
+            search.AddToClassList("actor-config-search");
+            pane.Add(search);
+            actorList = new ListView { name = "configs", fixedItemHeight = 24, selectionType = SelectionType.Single };
+            actorList.AddToClassList("actor-config-list");
+            actorList.makeItem = () => new Label();
+            actorList.bindItem = (element, index) =>
             {
-                using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
-                {
-                    GUILayout.Label("Actor", EditorStyles.boldLabel);
-                    GUILayout.FlexibleSpace();
-                    if (GUILayout.Button(new GUIContent("↻", "刷新配置列表"), EditorStyles.toolbarButton, GUILayout.Width(26)))
-                    {
-                        RefreshLibrary();
-                        GUIUtility.ExitGUI();
-                    }
-                }
-                GUILayout.Space(6);
-                EditorGUI.BeginChangeCheck();
-                _search = EditorGUILayout.TextField(_search, EditorStyles.toolbarSearchField);
-                if (EditorGUI.EndChangeCheck())
-                {
-                    RefreshLibrary();
-                    GUIUtility.ExitGUI();
-                }
-                GUILayout.Space(4);
-                _actorScroll = EditorGUILayout.BeginScrollView(_actorScroll);
-                if (_configFiles.Count == 0)
-                    GUILayout.Label("没有匹配的配置", EditorStyles.centeredGreyMiniLabel);
-                foreach (string path in _configFiles)
-                {
-                    var label = new GUIContent(Path.GetFileNameWithoutExtension(path), path);
-                    if (GUILayout.Toggle(path == _filePath, label, EditorStyles.toolbarButton, GUILayout.Height(28)) && path != _filePath)
-                    {
-                        if (ConfirmSwitch()) LoadConfig(path);
-                        GUIUtility.ExitGUI();
-                    }
-                }
-                EditorGUILayout.EndScrollView();
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    if (GUILayout.Button("新建", GUILayout.Height(24)))
-                    {
-                        NewConfig();
-                        GUIUtility.ExitGUI();
-                    }
-                    if (GUILayout.Button("打开…", GUILayout.Height(24)))
-                    {
-                        OpenConfig();
-                        GUIUtility.ExitGUI();
-                    }
-                }
-                GUILayout.Space(4);
-            }
-            GUILayout.EndArea();
+                ((Label)element).text = Path.GetFileNameWithoutExtension(_configFiles[index]);
+                element.tooltip = _configFiles[index];
+            };
+            actorList.selectionChanged += items =>
+            {
+                string path = items.OfType<string>().FirstOrDefault();
+                if (path == null || path == _filePath) return;
+                if (ConfirmSwitch()) LoadConfig(path);
+                else SelectConfigFile();
+            };
+            pane.Add(actorList);
+            var footer = new Toolbar();
+            footer.Add(new ToolbarButton(NewConfig) { text = "新建", name = "new" });
+            footer.Add(new ToolbarButton(OpenConfig) { text = "打开…", name = "open" });
+            pane.Add(footer);
+            return pane;
         }
 
-        private void DrawComponentPane(Rect rect)
+        private VisualElement CreateComponentPane()
         {
-            GUILayout.BeginArea(rect);
-            using (new EditorGUILayout.VerticalScope(GUILayout.ExpandHeight(true)))
+            var pane = CreatePane("组件", "actor-config-components");
+            componentList = new ListView { name = "components", fixedItemHeight = 28, selectionType = SelectionType.Single };
+            componentList.AddToClassList("actor-config-list");
+            componentList.makeItem = () => new Label();
+            componentList.bindItem = (element, index) =>
             {
-                using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
-                    GUILayout.Label("组件", EditorStyles.boldLabel);
-                GUILayout.Space(6);
-                _componentScroll = EditorGUILayout.BeginScrollView(_componentScroll);
-                if (_config.Components.Count == 0)
-                    GUILayout.Label("点击下方“添加”", EditorStyles.centeredGreyMiniLabel);
-                for (int i = 0; i < _config.Components.Count; i++)
-                {
-                    ComponentOption option = Options.First(o => o.Type == _config.Components[i].Type);
-                    var label = new GUIContent($"{i}: {option.Label}", option.Description + "\n" + option.Type);
-                    Rect buttonRect = GUILayoutUtility.GetRect(label, GUI.skin.button,
-                        GUILayout.Height(44), GUILayout.ExpandWidth(true));
-                    // 使用原生按钮皮肤；Toggle 保留当前选中项的按下状态。
-                    if (GUI.Toggle(buttonRect, i == _selectedComponent, label, GUI.skin.button) && i != _selectedComponent)
-                    {
-                        _selectedComponent = i;
-                        GUI.FocusControl(null);
-                        Repaint();
-                        GUIUtility.ExitGUI();
-                    }
-                    GUILayout.Space(2);
-                }
-                EditorGUILayout.EndScrollView();
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    using (new EditorGUI.DisabledScope(_selectedComponent <= 0))
-                    {
-                        if (GUILayout.Button(new GUIContent("↑", "上移"), GUILayout.Width(28), GUILayout.Height(24)))
-                        {
-                            MoveComponent(-1);
-                            GUIUtility.ExitGUI();
-                        }
-                    }
-                    using (new EditorGUI.DisabledScope(_selectedComponent < 0 || _selectedComponent >= _config.Components.Count - 1))
-                    {
-                        if (GUILayout.Button(new GUIContent("↓", "下移"), GUILayout.Width(28), GUILayout.Height(24)))
-                        {
-                            MoveComponent(1);
-                            GUIUtility.ExitGUI();
-                        }
-                    }
-                    using (new EditorGUI.DisabledScope(_selectedComponent < 0))
-                    {
-                        if (GUILayout.Button(new GUIContent("−", "移除组件"), GUILayout.Width(28), GUILayout.Height(24)))
-                        {
-                            RemoveComponent();
-                            GUIUtility.ExitGUI();
-                        }
-                    }
-                    GUILayout.FlexibleSpace();
-                    var addLabel = new GUIContent("添加 ▾");
-                    // 点击会消耗当前事件，提前取得按钮区域作为菜单锚点。
-                    Rect addRect = GUILayoutUtility.GetRect(addLabel, GUI.skin.button,
-                        GUILayout.Width(70), GUILayout.Height(24));
-                    if (GUI.Button(addRect, addLabel))
-                        ShowAddMenu(addRect);
-                }
-                GUILayout.Space(4);
-            }
-            GUILayout.EndArea();
+                var option = Options.First(o => o.Type == _config.Components[index].Type);
+                ((Label)element).text = $"{index}: {option.Label}";
+                element.tooltip = option.Description + "\n" + option.Type;
+            };
+            componentList.selectionChanged += _ =>
+            {
+                _selectedComponent = componentList.selectedIndex;
+                UpdateComponentActions();
+                RefreshInspector();
+            };
+            pane.Add(componentList);
+            var footer = new Toolbar();
+            moveUp = new ToolbarButton(() => MoveComponent(-1)) { text = "↑", tooltip = "上移", name = "moveUp" };
+            moveDown = new ToolbarButton(() => MoveComponent(1)) { text = "↓", tooltip = "下移", name = "moveDown" };
+            removeButton = new ToolbarButton(RemoveComponent) { text = "−", tooltip = "移除组件", name = "remove" };
+            footer.Add(moveUp); footer.Add(moveDown); footer.Add(removeButton);
+            footer.Add(new ToolbarSpacer { flex = true });
+            var add = new ToolbarMenu { text = "添加", name = "addComponent" };
+            foreach (ComponentOption option in Options)
+                add.menu.AppendAction(option.Label, _ => AddComponent(option),
+                    _ => _config.Components.Any(c => c.Type == option.Type) ? DropdownMenuAction.Status.Disabled : DropdownMenuAction.Status.Normal);
+            footer.Add(add);
+            pane.Add(footer);
+            return pane;
         }
 
-        private void DrawInspectorPane(Rect rect)
+        private VisualElement CreateInspectorPane()
         {
-            ComponentOption option = _selectedComponent < 0 ? null
-                : Options.First(o => o.Type == _config.Components[_selectedComponent].Type);
-            GUILayout.BeginArea(rect);
-            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
-                GUILayout.Label("组件参数", EditorStyles.boldLabel);
-            _inspectorScroll = EditorGUILayout.BeginScrollView(_inspectorScroll);
-            GUILayout.Space(12);
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                GUILayout.Space(10);
-                using (new EditorGUILayout.VerticalScope())
-                {
-                    if (option == null)
-                        GUILayout.Label("选择一个组件", EditorStyles.centeredGreyMiniLabel);
-                    else
-                    {
-                        GUILayout.Label(new GUIContent(option.Label, option.Type), EditorStyles.boldLabel);
-                        GUILayout.Space(10);
-                        DrawComponentConfig(_config.Components[_selectedComponent]);
-                        DrawComponentMembers(option, rect.width - 20);
-                    }
-                }
-                GUILayout.Space(10);
-            }
-            EditorGUILayout.EndScrollView();
-            if (option != null) DrawComponentDependencies(option);
-            GUILayout.EndArea();
+            var pane = CreatePane("组件参数", "actor-config-inspector");
+            inspector = new ScrollView { name = "parameters", viewDataKey = "actor-config-inspector-scroll" };
+            inspector.AddToClassList("actor-config-parameters");
+            pane.Add(inspector);
+            dependencies = new VisualElement { name = "dependencies" };
+            dependencies.AddToClassList("actor-config-dependencies");
+            pane.Add(dependencies);
+            return pane;
         }
 
-        private void DrawComponentDependencies(ComponentOption option)
+        private static VisualElement CreatePane(string title, string className)
         {
-            // 放在参数滚动区之外，始终显示在面板底部。
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                GUILayout.Space(10);
-                using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
-                {
-                    GUILayout.Label("依赖组件", EditorStyles.boldLabel);
-                    if (option.Dependencies.Length == 0)
-                        GUILayout.Label("无", EditorStyles.miniLabel);
-
-                    foreach (string dependency in option.Dependencies)
-                    {
-                        ComponentOption required = Options.FirstOrDefault(o => o.Type == dependency);
-                        bool added = _config.Components.Any(c => c.Type == dependency);
-                        using (new EditorGUILayout.HorizontalScope())
-                        {
-                            GUILayout.Label(new GUIContent(required?.Label ?? dependency, dependency));
-                            GUILayout.FlexibleSpace();
-                            GUILayout.Label(added ? "已添加" : "缺失", EditorStyles.miniLabel);
-                        }
-                    }
-                }
-                GUILayout.Space(10);
-            }
-            GUILayout.Space(8);
+            var pane = new VisualElement();
+            pane.AddToClassList("actor-config-pane"); pane.AddToClassList(className);
+            var toolbar = new Toolbar(); toolbar.Add(new Label(title)); pane.Add(toolbar);
+            return pane;
         }
 
-        private void DrawComponentConfig(CompConfig component)
+        private void RefreshInspector()
         {
-            if (PhysicsConfigGUI.IsPhysics(component.Type))
+            inspector.Clear(); dependencies.Clear();
+            if (_selectedComponent < 0)
             {
-                if (PhysicsConfigGUI.Draw(component, () => Undo.RecordObject(this, "修改物理参数"))) Changed();
-                if (GUILayout.Button("在场景中预览此 Actor"))
-                    Zelda.Editor.Physics.PhysicsPreviewBuilder.CreatePreview(_config);
-                GUILayout.Space(12);
+                inspector.Add(new Label("选择一个组件"));
                 return;
             }
-            if (component.Type == nameof(PrefabComp))
+            CompConfig component = _config.Components[_selectedComponent];
+            ComponentOption option = Options.First(o => o.Type == component.Type);
+            AddSection(inspector, option.Label).tooltip = option.Type;
+            if (!string.IsNullOrEmpty(option.Description))
             {
-                string key = component.Prefab?.PrefabKey ?? "";
-                string path = AssetDatabase.GUIDToAssetPath(key);
-                // 兼容之前手填的项目资源路径；新选择统一保存 GUID。
-                if (string.IsNullOrEmpty(path)) path = key;
-                var prefab = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
-
-                EditorGUI.BeginChangeCheck();
-                var selected = (GameObject)EditorGUILayout.ObjectField(new GUIContent("预制体",
-                    "点击右侧圆圈选择，或从 Project 窗口拖入预制体。"), prefab, typeof(GameObject), false);
-                if (EditorGUI.EndChangeCheck())
-                    SetPrefab(component, selected);
-
-                if (!string.IsNullOrEmpty(key) && prefab == null)
-                    EditorGUILayout.HelpBox("预制体资源未找到，请重新选择。", MessageType.Warning);
-                return;
+                var description = new Label(option.Description);
+                description.AddToClassList("actor-config-description"); inspector.Add(description);
             }
-
-            if (component.Type == nameof(PlayerComp))
+            if (component.Type == nameof(MoveComp)) AddMovementConfig(component);
+            else if (component.Type == nameof(PlayerComp)) AddPlayerConfig(component);
+            else if (component.Type == nameof(PrefabComp)) AddPrefabConfig(component);
+            else if (PhysicsConfigGUI.IsPhysics(component.Type)) AddPhysicsConfig(component);
+            AddRuntimeMembers(option);
+            AddSection(dependencies, "依赖组件");
+            if (option.Dependencies.Length == 0) dependencies.Add(new Label("无"));
+            foreach (string dependency in option.Dependencies)
             {
-                DrawPlayerMovementConfig(component);
-                return;
+                string label = Options.FirstOrDefault(o => o.Type == dependency)?.Label ?? dependency;
+                bool added = _config.Components.Any(c => c.Type == dependency);
+                if (added) dependencies.Add(new Label(label + "：已添加") { tooltip = dependency });
+                else dependencies.Add(new HelpBox(label + "：缺失", HelpBoxMessageType.Warning));
             }
-
-            if (component.Type != nameof(MoveComp)) return;
-
-            GUILayout.Label("移动配置", EditorStyles.miniLabel);
-            long raw = component.Movement?.SpeedRaw ?? MoveConfig.DefaultSpeedRaw;
-            EditorGUI.BeginChangeCheck();
-            double speed = EditorGUILayout.DelayedDoubleField(new GUIContent("速度（米/秒）",
-                "单位方向移动时的速率；0 表示停止。保存后在下次创建角色时生效。"), Fix64.FromRaw(raw).ToDouble());
-            if (EditorGUI.EndChangeCheck())
-            {
-                try
-                {
-                    if (double.IsNaN(speed) || double.IsInfinity(speed) || speed < 0)
-                        throw new ArgumentOutOfRangeException(nameof(speed));
-                    Fix64 value = Fix64.FromDecimal((decimal)speed);
-                    Undo.RecordObject(this, "修改移动速度");
-                    component.Movement = new MoveConfig { SpeedRaw = value.RawValue };
-                    Changed();
-                }
-                catch (Exception error) when (error is OverflowException || error is ArgumentOutOfRangeException)
-                {
-                    ShowError("请输入大于等于 0、且小于 2147483648 的移动速度。");
-                }
-            }
-            GUILayout.Space(12);
         }
 
-        private void DrawPlayerMovementConfig(CompConfig component)
+        private void AddMovementConfig(CompConfig component)
+        {
+            AddDouble(inspector, "移动速度（米/秒）", (component.Movement ?? new MoveConfig()).SpeedRaw, raw =>
+            {
+                if (raw < 0) throw new ArgumentOutOfRangeException(nameof(raw), "移动速度不能小于零。");
+                Undo.RecordObject(this, "修改移动速度");
+                component.Movement = new MoveConfig { SpeedRaw = raw };
+            });
+        }
+
+        private void AddPlayerConfig(CompConfig component)
         {
             var movement = (component.Player ?? new PlayerConfig()).Movement;
-            EditorGUI.BeginChangeCheck();
-            GUILayout.Label("走跑速度（米/秒）", EditorStyles.miniLabel);
-            double walk = EditorGUILayout.DelayedDoubleField("行走速度", Fix64.FromRaw(movement.WalkSpeedRaw).ToDouble());
-            double run = EditorGUILayout.DelayedDoubleField("跑步速度", Fix64.FromRaw(movement.RunSpeedRaw).ToDouble());
-            GUILayout.Space(8);
-            GUILayout.Label("速度响应（米/秒²）", EditorStyles.miniLabel);
-            double acceleration = EditorGUILayout.DelayedDoubleField("加速度", Fix64.FromRaw(movement.AccelerationRaw).ToDouble());
-            double braking = EditorGUILayout.DelayedDoubleField("减速度", Fix64.FromRaw(movement.BrakingRaw).ToDouble());
-            double reversal = EditorGUILayout.DelayedDoubleField("反向加速度", Fix64.FromRaw(movement.ReversalAccelerationRaw).ToDouble());
-            GUILayout.Space(8);
-            GUILayout.Label("跳跃与下落", EditorStyles.miniLabel);
-            double jumpHeight = EditorGUILayout.DelayedDoubleField("跳跃高度（米）", Fix64.FromRaw(movement.JumpHeightRaw).ToDouble());
-            double gravity = EditorGUILayout.DelayedDoubleField("重力（米/秒²）", Fix64.FromRaw(movement.GravityRaw).ToDouble());
-            double terminalFallSpeed = EditorGUILayout.DelayedDoubleField("最大下落速度（米/秒）", Fix64.FromRaw(movement.TerminalFallSpeedRaw).ToDouble());
-            if (EditorGUI.EndChangeCheck())
+            void Edit(Action<PlayerMoveConfig> change)
             {
-                try
-                {
-                    var edited = movement.Clone();
-                    // 只量化实际编辑的字段，保留其他配置和未改动 Raw 值的精度。
-                    if (walk != Fix64.FromRaw(movement.WalkSpeedRaw).ToDouble()) edited.WalkSpeedRaw = Fix64.FromDecimal((decimal)walk).RawValue;
-                    if (run != Fix64.FromRaw(movement.RunSpeedRaw).ToDouble()) edited.RunSpeedRaw = Fix64.FromDecimal((decimal)run).RawValue;
-                    if (acceleration != Fix64.FromRaw(movement.AccelerationRaw).ToDouble()) edited.AccelerationRaw = Fix64.FromDecimal((decimal)acceleration).RawValue;
-                    if (braking != Fix64.FromRaw(movement.BrakingRaw).ToDouble()) edited.BrakingRaw = Fix64.FromDecimal((decimal)braking).RawValue;
-                    if (reversal != Fix64.FromRaw(movement.ReversalAccelerationRaw).ToDouble()) edited.ReversalAccelerationRaw = Fix64.FromDecimal((decimal)reversal).RawValue;
-                    if (gravity != Fix64.FromRaw(movement.GravityRaw).ToDouble()) edited.GravityRaw = Fix64.FromDecimal((decimal)gravity).RawValue;
-                    if (jumpHeight != Fix64.FromRaw(movement.JumpHeightRaw).ToDouble()) edited.JumpHeightRaw = Fix64.FromDecimal((decimal)jumpHeight).RawValue;
-                    if (terminalFallSpeed != Fix64.FromRaw(movement.TerminalFallSpeedRaw).ToDouble()) edited.TerminalFallSpeedRaw = Fix64.FromDecimal((decimal)terminalFallSpeed).RawValue;
-                    edited.Validate();
-                    Undo.RecordObject(this, "修改玩家移动参数");
-                    component.Player ??= new PlayerConfig();
-                    component.Player.Movement = edited;
-                    Changed();
-                }
-                catch (Exception error) when (error is OverflowException || error is ArgumentException)
-                {
-                    ShowError("走跑速度、跳跃高度和重力需大于等于 0，加减速度和最大下落速度需大于 0，且均小于 2147483648。");
-                }
+                var copy = (component.Player ?? new PlayerConfig()).Movement.Clone();
+                change(copy); copy.Validate();
+                Undo.RecordObject(this, "修改玩家移动参数");
+                component.Player ??= new PlayerConfig(); component.Player.Movement = copy;
             }
-            GUILayout.Space(12);
+            AddSection(inspector, "走跑速度（米/秒）");
+            AddDouble(inspector, "行走速度", movement.WalkSpeedRaw, raw => Edit(value => value.WalkSpeedRaw = raw));
+            AddDouble(inspector, "跑步速度", movement.RunSpeedRaw, raw => Edit(value => value.RunSpeedRaw = raw));
+            AddSection(inspector, "速度响应（米/秒²）");
+            AddDouble(inspector, "加速度", movement.AccelerationRaw, raw => Edit(value => value.AccelerationRaw = raw));
+            AddDouble(inspector, "减速度", movement.BrakingRaw, raw => Edit(value => value.BrakingRaw = raw));
+            AddDouble(inspector, "反向加速度", movement.ReversalAccelerationRaw, raw => Edit(value => value.ReversalAccelerationRaw = raw));
+            AddSection(inspector, "跳跃与下落");
+            AddDouble(inspector, "跳跃高度（米）", movement.JumpHeightRaw, raw => Edit(value => value.JumpHeightRaw = raw));
+            AddDouble(inspector, "重力（米/秒²）", movement.GravityRaw, raw => Edit(value => value.GravityRaw = raw));
+            AddDouble(inspector, "最大下落速度（米/秒）", movement.TerminalFallSpeedRaw, raw => Edit(value => value.TerminalFallSpeedRaw = raw));
         }
 
-        private void SetPrefab(CompConfig component, GameObject prefab)
+        private void AddPrefabConfig(CompConfig component)
         {
-            if (prefab != null && !PrefabUtility.IsPartOfPrefabAsset(prefab))
-            {
-                ShowError("请选择 Project 窗口中的预制体资源。");
-                return;
-            }
-
-            Undo.RecordObject(this, "修改预制体");
-            component.Prefab = new PrefabConfig
-            {
-                PrefabKey = prefab == null ? "" : AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(prefab))
-            };
-            Changed();
+            string key = component.Prefab?.PrefabKey ?? "";
+            string path = AssetDatabase.GUIDToAssetPath(key);
+            if (string.IsNullOrEmpty(path)) path = key;
+            var prefab = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            AddField(inspector, new ObjectField("预制体") { objectType = typeof(GameObject), allowSceneObjects = false },
+                (UnityEngine.Object)prefab, value =>
+                {
+                    var selected = (GameObject)value;
+                    if (selected != null && !PrefabUtility.IsPartOfPrefabAsset(selected))
+                        throw new ArgumentException("请选择 Project 窗口中的预制体资源。");
+                    Undo.RecordObject(this, "修改预制体");
+                    component.Prefab = new PrefabConfig { PrefabKey = selected == null ? ""
+                        : AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(selected)) };
+                }, rebuildInspector: true);
+            if (!string.IsNullOrEmpty(key) && prefab == null)
+                inspector.Add(new HelpBox("预制体资源未找到，请重新选择。", HelpBoxMessageType.Warning));
         }
 
-        private static void DrawComponentMembers(ComponentOption option, float width)
+        private void AddPhysicsConfig(CompConfig component)
         {
-            // 预制体在配置区编辑；玩家组件仍需显示 MoveState 等运行时成员。
+            if (component.Type == nameof(BoxColliderComp))
+            {
+                var box = component.BoxCollider ?? new BoxColliderConfig();
+                void Edit(Action<BoxColliderConfig> change)
+                {
+                    var copy = (component.BoxCollider ?? new BoxColliderConfig()).Clone();
+                    change(copy); copy.Validate();
+                    Undo.RecordObject(this, "修改盒碰撞体"); component.BoxCollider = copy;
+                }
+                AddField(inspector, new Toggle("启用碰撞"), box.Enabled, value => Edit(copy => copy.Enabled = value));
+                AddField(inspector, new SliderInt("碰撞层", 0, 31) { showInputField = true }, box.Layer, value => Edit(copy => copy.Layer = value));
+                AddField(inspector, new Vector3Field("中心（米）"), PhysicsConfigGUI.Vector(box.CenterXRaw, box.CenterYRaw, box.CenterZRaw),
+                    value => Edit(copy => SetVector(value, ref copy.CenterXRaw, ref copy.CenterYRaw, ref copy.CenterZRaw)));
+                AddField(inspector, new Vector3Field("尺寸（米）"), PhysicsConfigGUI.Vector(box.SizeXRaw, box.SizeYRaw, box.SizeZRaw),
+                    value => Edit(copy => SetVector(value, ref copy.SizeXRaw, ref copy.SizeYRaw, ref copy.SizeZRaw)));
+                var rotation = new Quaternion((float)Value(box.RotationXRaw), (float)Value(box.RotationYRaw),
+                    (float)Value(box.RotationZRaw), (float)Value(box.RotationWRaw));
+                AddField(inspector, new Vector3Field("旋转（度）"), rotation.eulerAngles,
+                    value => Edit(copy => PhysicsConfigGUI.SetRotation(copy, Quaternion.Euler(value))));
+            }
+            else if (component.Type == nameof(CapsuleColliderComp))
+            {
+                var capsule = component.CapsuleCollider ?? new CapsuleColliderConfig();
+                void Edit(Action<CapsuleColliderConfig> change)
+                {
+                    var copy = (component.CapsuleCollider ?? new CapsuleColliderConfig()).Clone();
+                    change(copy); copy.Validate();
+                    Undo.RecordObject(this, "修改胶囊碰撞体"); component.CapsuleCollider = copy;
+                }
+                AddField(inspector, new Vector3Field("中心（米）"), PhysicsConfigGUI.Vector(capsule.CenterXRaw, capsule.CenterYRaw, capsule.CenterZRaw),
+                    value => Edit(copy => SetVector(value, ref copy.CenterXRaw, ref copy.CenterYRaw, ref copy.CenterZRaw)));
+                AddDouble(inspector, "半径（米）", capsule.RadiusRaw, raw => Edit(copy => copy.RadiusRaw = raw));
+                AddDouble(inspector, "总高度（米）", capsule.HeightRaw, raw => Edit(copy => copy.HeightRaw = raw));
+            }
+            else
+            {
+                var controller = component.CharacterController ?? new CharacterControllerConfig();
+                void Edit(Action<CharacterControllerConfig> change)
+                {
+                    var copy = (component.CharacterController ?? new CharacterControllerConfig()).Clone();
+                    change(copy); copy.Validate();
+                    Undo.RecordObject(this, "修改角色控制器"); component.CharacterController = copy;
+                }
+                AddDouble(inspector, "接触余量（米）", controller.SkinWidthRaw, raw => Edit(copy => copy.SkinWidthRaw = raw));
+                AddDouble(inspector, "台阶高度（米）", controller.StepOffsetRaw, raw => Edit(copy => copy.StepOffsetRaw = raw));
+                float slope = (float)(Math.Acos(Math.Clamp(Value(controller.SlopeLimitCosRaw), 0, 1)) * 180 / Math.PI);
+                AddField(inspector, new Slider("坡度上限（度）", 0, 89) { showInputField = true }, slope,
+                    value => Edit(copy => copy.SlopeLimitCosRaw = PhysicsConfigGUI.Raw(Math.Cos(value * Math.PI / 180))));
+                AddDouble(inspector, "贴地距离（米）", controller.GroundProbeDistanceRaw, raw => Edit(copy => copy.GroundProbeDistanceRaw = raw));
+                AddField(inspector, new IntegerField("碰撞掩码") { tooltip = "按位选择 0–31 层；-1 表示全部。" },
+                    unchecked((int)controller.CollisionMask), value => Edit(copy => copy.CollisionMask = unchecked((uint)value)));
+            }
+            inspector.Add(new Button(() =>
+            {
+                var preview = new GameObject("ActorPhysicsPreview");
+                Undo.RegisterCreatedObjectUndo(preview, "创建物理预览");
+                preview.AddComponent<PhysicsPreview>().SetConfiguration(_config);
+                Selection.activeGameObject = preview; SceneView.RepaintAll();
+            }) { text = "在场景中预览此 Actor" });
+        }
+
+        private static double Value(long raw) => Fix64.FromRaw(raw).ToDouble();
+
+        private static void SetVector(Vector3 edited, ref long x, ref long y, ref long z)
+        {
+            Vector3 previous = PhysicsConfigGUI.Vector(x, y, z);
+            if (edited.x != previous.x) x = PhysicsConfigGUI.Raw(edited.x);
+            if (edited.y != previous.y) y = PhysicsConfigGUI.Raw(edited.y);
+            if (edited.z != previous.z) z = PhysicsConfigGUI.Raw(edited.z);
+        }
+
+        private void AddDouble(VisualElement parent, string label, long raw, Action<long> apply)
+        {
+            AddField(parent, new DoubleField(label) { isDelayed = true, formatString = "0.########" },
+                Value(raw), value => apply(PhysicsConfigGUI.Raw(value)));
+        }
+
+        private void AddField<T>(VisualElement parent, BaseField<T> field, T value, Action<T> apply, bool rebuildInspector = false)
+        {
+            field.name = field.label;
+            field.AddToClassList(BaseField<T>.alignedFieldUssClassName);
+            field.SetValueWithoutNotify(value);
+            if (field is Vector3Field vector)
+                foreach (FloatField coordinate in vector.Query<FloatField>().ToList()) coordinate.isDelayed = true;
+            field.RegisterValueChangedCallback(evt =>
+            {
+                try { apply(evt.newValue); Changed(rebuildInspector); }
+                catch (Exception error) when (error is ArgumentException || error is OverflowException)
+                {
+                    field.SetValueWithoutNotify(evt.previousValue);
+                    ShowError(error.Message);
+                }
+            });
+            parent.Add(field);
+        }
+
+        private static Label AddSection(VisualElement parent, string text)
+        {
+            var label = new Label(text); label.AddToClassList("actor-config-section"); parent.Add(label); return label;
+        }
+
+        private void AddRuntimeMembers(ComponentOption option)
+        {
             if (option.Type == nameof(PrefabComp)) return;
-
-            if (option.Members.Length == 0)
+            AddSection(inspector, "运行时状态");
+            if (option.Members.Length == 0) inspector.Add(new Label("此组件没有可显示的字段或属性。"));
+            foreach (MemberInfo member in option.Members)
             {
-                GUILayout.Label("此组件没有可显示的字段或属性。", EditorStyles.wordWrappedMiniLabel);
-                return;
-            }
-
-            GUILayout.Label("运行时状态", EditorStyles.miniLabel);
-            using (new EditorGUI.DisabledScope(true))
-            {
-                foreach (MemberInfo member in option.Members)
+                if (option.Type == nameof(MoveComp) && member.Name == nameof(MoveComp.Speed)) continue;
+                if (option.Type == nameof(PlayerComp) && (member.Name == nameof(PlayerComp.WalkSpeed)
+                    || member.Name == nameof(PlayerComp.RunSpeed) || member.Name == nameof(PlayerComp.Acceleration)
+                    || member.Name == nameof(PlayerComp.Braking) || member.Name == nameof(PlayerComp.ReversalAcceleration))) continue;
+                Type valueType = member is FieldInfo field ? field.FieldType : ((PropertyInfo)member).PropertyType;
+                var display = new TextField(ObjectNames.NicifyVariableName(member.Name))
                 {
-                    if (option.Type == nameof(MoveComp) && member.Name == nameof(MoveComp.Speed)) continue;
-                    if (option.Type == nameof(PlayerComp)
-                        && (member.Name == nameof(PlayerComp.WalkSpeed) || member.Name == nameof(PlayerComp.RunSpeed)
-                            || member.Name == nameof(PlayerComp.Acceleration) || member.Name == nameof(PlayerComp.Braking)
-                            || member.Name == nameof(PlayerComp.ReversalAcceleration))) continue;
-                    Type valueType = member is FieldInfo field ? field.FieldType : ((PropertyInfo)member).PropertyType;
-                    string kind = member is FieldInfo ? "字段" : "属性";
-                    var label = new GUIContent(ObjectNames.NicifyVariableName(member.Name),
-                        $"{kind}：{member.Name}\n{valueType.FullName}");
-                    Rect row = EditorGUILayout.GetControlRect();
-                    float labelWidth = Mathf.Min(110, width * 0.4f);
-                    EditorGUI.LabelField(new Rect(row.x, row.y, labelWidth, row.height), label);
-                    Rect valueRect = new Rect(row.x + labelWidth, row.y, row.width - labelWidth, row.height);
-                    // 配置模板没有运行时实例，不创建组件、调用 getter 或伪造当前值。
-                    string state = valueType.IsValueType || valueType == typeof(string)
-                        ? "运行时状态" : "运行时绑定";
-                    EditorGUI.LabelField(valueRect, new GUIContent(valueType.Name, state), EditorStyles.textField);
-                }
+                    value = valueType.Name, isReadOnly = true,
+                    tooltip = $"{member.Name}\n{valueType.FullName}\n" + (valueType.IsValueType || valueType == typeof(string) ? "运行时状态" : "运行时绑定")
+                };
+                display.AddToClassList(BaseField<string>.alignedFieldUssClassName);
+                display.SetEnabled(false); inspector.Add(display);
             }
         }
 
         private void RefreshLibrary()
         {
             _configFiles = Directory.Exists(DefaultFolder)
-                ? Directory.GetFiles(DefaultFolder, "*.json").Select(Path.GetFullPath).ToList()
-                : new List<string>();
-            if (!string.IsNullOrEmpty(_filePath) && File.Exists(_filePath) && !_configFiles.Contains(_filePath))
-                _configFiles.Add(_filePath);
-            _configFiles = _configFiles.Where(path => Path.GetFileNameWithoutExtension(path)
-                .IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0)
+                ? Directory.GetFiles(DefaultFolder, "*.json").Select(Path.GetFullPath).ToList() : new List<string>();
+            if (!string.IsNullOrEmpty(_filePath) && File.Exists(_filePath) && !_configFiles.Contains(_filePath)) _configFiles.Add(_filePath);
+            _configFiles = _configFiles.Where(path => Path.GetFileNameWithoutExtension(path).IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0)
                 .OrderBy(Path.GetFileNameWithoutExtension, StringComparer.OrdinalIgnoreCase).ToList();
-            Repaint();
+            if (actorList == null) return;
+            actorList.itemsSource = _configFiles; actorList.Rebuild(); SelectConfigFile();
         }
 
-        private void RefreshPanel()
+        private void SelectConfigFile()
+        {
+            int index = _configFiles.IndexOf(_filePath);
+            actorList.SetSelectionWithoutNotify(index < 0 ? Array.Empty<int>() : new[] { index });
+        }
+
+        private void RefreshPanel(bool rebuildInspector = true)
         {
             _selectedComponent = _config.Components.Count == 0 ? -1 : Mathf.Clamp(_selectedComponent, 0, _config.Components.Count - 1);
-            _validationMessage = Validate(_config);
-            Repaint();
-        }
-
-        private void ShowAddMenu(Rect buttonRect)
-        {
-            var menu = new GenericMenu();
-            foreach (ComponentOption option in Options)
+            if (configTitle == null) return;
+            string name = string.IsNullOrEmpty(_filePath) ? "新建 Actor" : Path.GetFileNameWithoutExtension(_filePath);
+            configTitle.text = name + (hasUnsavedChanges ? " *" : ""); configTitle.tooltip = _filePath;
+            actorType.text = "Actor 类型：" + _config.ClassName;
+            saveButton.SetEnabled(hasUnsavedChanges || string.IsNullOrEmpty(_filePath));
+            ShowError(Validate(_config));
+            if (rebuildInspector)
             {
-                var label = new GUIContent(option.Label);
-                if (_config.Components.Any(c => c.Type == option.Type)) menu.AddDisabledItem(label, true);
-                else menu.AddItem(label, false, () =>
-                {
-                    _config.Components.Add(new CompConfig
-                    {
-                        Type = option.Type,
-                        Movement = option.Type == nameof(MoveComp) ? new MoveConfig() : null,
-                        Player = option.Type == nameof(PlayerComp) ? new PlayerConfig() : null,
-                        Prefab = option.Type == nameof(PrefabComp) ? new PrefabConfig() : null,
-                        BoxCollider = option.Type == nameof(BoxColliderComp) ? new BoxColliderConfig() : null,
-                        CapsuleCollider = option.Type == nameof(CapsuleColliderComp) ? new CapsuleColliderConfig() : null,
-                        CharacterController = option.Type == nameof(CharacterControllerComp) ? new CharacterControllerConfig() : null
-                    });
-                    _selectedComponent = _config.Components.Count - 1;
-                    Changed();
-                });
+                componentList.itemsSource = _config.Components; componentList.Rebuild();
+                componentList.SetSelectionWithoutNotify(_selectedComponent < 0 ? Array.Empty<int>() : new[] { _selectedComponent });
+                RefreshInspector();
             }
-            menu.DropDown(buttonRect);
+            UpdateComponentActions();
         }
 
-        private void ShowMoreMenu(Rect buttonRect)
+        private void UpdateComponentActions()
         {
-            var menu = new GenericMenu();
-            menu.AddItem(new GUIContent("另存为…"), false, () => TrySave(true));
-            menu.AddSeparator("");
-            menu.AddItem(new GUIContent("复制 JSON"), false, () => EditorGUIUtility.systemCopyBuffer = JsonUtility.ToJson(_config, true));
-            if (!string.IsNullOrEmpty(_filePath))
-                menu.AddItem(new GUIContent("显示文件位置"), false, () => EditorUtility.RevealInFinder(_filePath));
-            else menu.AddDisabledItem(new GUIContent("显示文件位置"));
-            menu.DropDown(buttonRect);
+            moveUp.SetEnabled(_selectedComponent > 0);
+            moveDown.SetEnabled(_selectedComponent >= 0 && _selectedComponent < _config.Components.Count - 1);
+            removeButton.SetEnabled(_selectedComponent >= 0);
+        }
+
+        private void AddComponent(ComponentOption option)
+        {
+            Undo.RecordObject(this, "添加组件");
+            _config.Components.Add(new CompConfig
+            {
+                Type = option.Type,
+                Movement = option.Type == nameof(MoveComp) ? new MoveConfig() : null,
+                Player = option.Type == nameof(PlayerComp) ? new PlayerConfig() : null,
+                Prefab = option.Type == nameof(PrefabComp) ? new PrefabConfig() : null,
+                BoxCollider = option.Type == nameof(BoxColliderComp) ? new BoxColliderConfig() : null,
+                CapsuleCollider = option.Type == nameof(CapsuleColliderComp) ? new CapsuleColliderConfig() : null,
+                CharacterController = option.Type == nameof(CharacterControllerComp) ? new CharacterControllerConfig() : null
+            });
+            _selectedComponent = _config.Components.Count - 1; Changed(true);
         }
 
         private void MoveComponent(int offset)
         {
+            Undo.RecordObject(this, "调整组件顺序");
             CompConfig component = _config.Components[_selectedComponent];
-            _config.Components.RemoveAt(_selectedComponent);
-            _selectedComponent += offset;
-            _config.Components.Insert(_selectedComponent, component);
-            Changed();
+            _config.Components.RemoveAt(_selectedComponent); _selectedComponent += offset;
+            _config.Components.Insert(_selectedComponent, component); Changed(true);
         }
 
         private void RemoveComponent()
         {
-            _config.Components.RemoveAt(_selectedComponent);
-            Changed();
+            Undo.RecordObject(this, "移除组件");
+            _config.Components.RemoveAt(_selectedComponent); Changed(true);
         }
 
-        private void Changed()
+        private void Changed(bool rebuildInspector = false)
         {
-            hasUnsavedChanges = true;
-            RefreshPanel();
+            hasUnsavedChanges = JsonUtility.ToJson(_config) != _savedJson; RefreshPanel(rebuildInspector);
         }
+
+        private void OnUndoRedo() { Changed(true); RefreshLibrary(); }
+        private void OnProjectChange() { RefreshLibrary(); if (inspector != null) RefreshPanel(); }
 
         private void NewConfig()
         {
             if (!ConfirmSwitch()) return;
-            _config = new ActorConfig();
-            _filePath = "";
-            _selectedComponent = -1;
-            hasUnsavedChanges = false;
-            RefreshPanel();
-            RefreshLibrary();
+            Undo.ClearUndo(this);
+            _config = new ActorConfig(); _filePath = ""; _selectedComponent = -1;
+            _savedJson = JsonUtility.ToJson(_config); hasUnsavedChanges = false;
+            RefreshPanel(); RefreshLibrary();
         }
 
         private void OpenConfig()
         {
             if (!ConfirmSwitch()) return;
             string path = EditorUtility.OpenFilePanel("打开 Actor 配置", DefaultFolder, "json");
-            if (string.IsNullOrEmpty(path)) return;
-            LoadConfig(path);
+            if (!string.IsNullOrEmpty(path)) LoadConfig(path);
         }
 
         private void LoadConfig(string path)
@@ -580,17 +538,12 @@ namespace Zelda.Editor.Configs
                 var config = JsonUtility.FromJson<ActorConfig>(File.ReadAllText(path));
                 string error = ValidateStructure(config);
                 if (!string.IsNullOrEmpty(error)) throw new InvalidDataException(error);
-                _config = config;
-                _filePath = Path.GetFullPath(path);
-                _selectedComponent = 0;
-                hasUnsavedChanges = false;
-                RefreshPanel();
-                RefreshLibrary();
+                Undo.ClearUndo(this);
+                _config = config; _filePath = Path.GetFullPath(path); _selectedComponent = 0;
+                _savedJson = JsonUtility.ToJson(_config); hasUnsavedChanges = false;
+                RefreshPanel(); RefreshLibrary();
             }
-            catch (Exception error)
-            {
-                ShowError("打开失败：" + error.Message);
-            }
+            catch (Exception error) { ShowError("打开失败：" + error.Message); SelectConfigFile(); }
         }
 
         private bool TrySave(bool saveAs)
@@ -605,24 +558,13 @@ namespace Zelda.Editor.Configs
             try
             {
                 File.WriteAllText(path, JsonUtility.ToJson(_config, true) + "\n");
-                _filePath = path;
-                hasUnsavedChanges = false;
-                AssetDatabase.Refresh();
-                RefreshPanel();
-                RefreshLibrary();
-                return true;
+                _filePath = Path.GetFullPath(path); _savedJson = JsonUtility.ToJson(_config); hasUnsavedChanges = false;
+                AssetDatabase.Refresh(); RefreshPanel(); RefreshLibrary(); return true;
             }
-            catch (Exception exception)
-            {
-                ShowError("保存失败：" + exception.Message);
-                return false;
-            }
+            catch (Exception exception) { ShowError("保存失败：" + exception.Message); return false; }
         }
 
-        public override void SaveChanges()
-        {
-            if (TrySave(false)) base.SaveChanges();
-        }
+        public override void SaveChanges() { if (TrySave(false)) base.SaveChanges(); }
 
         private bool ConfirmSwitch()
         {
@@ -633,8 +575,9 @@ namespace Zelda.Editor.Configs
 
         private void ShowError(string message)
         {
-            _validationMessage = message;
-            Repaint();
+            if (validationMessage == null) return;
+            validationMessage.text = message;
+            validationMessage.EnableInClassList("actor-config-hidden", string.IsNullOrEmpty(message));
         }
 
         private static string ValidateStructure(ActorConfig config)
@@ -651,11 +594,11 @@ namespace Zelda.Editor.Configs
             return "";
         }
 
-        private static string Validate(ActorConfig config)
+        private string Validate(ActorConfig config)
         {
             string error = ValidateStructure(config);
             if (!string.IsNullOrEmpty(error)) return error;
-            if (!ActorMgr.Ins.Creators.ContainsKey(config.ClassName)) return $"Actor 类型尚未注册：{config.ClassName}";
+            if (!root.Actors.Creators.ContainsKey(config.ClassName)) return $"Actor 类型尚未注册：{config.ClassName}";
             try { config.ValidatePhysics(); }
             catch (Exception exception) when (exception is ArgumentException || exception is OverflowException) { return exception.Message; }
             foreach (CompConfig component in config.Components)

@@ -3,14 +3,17 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using kcp2k;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEngine;
 
 /// <summary>编辑器专用的 UDP 双向延迟，只补足自然 RTT 与目标下限的差额。</summary>
 public sealed class WeakNetworkKcpClient : KcpClient
 {
+    // 弱网配置与持久化
     public const int MaximumRttMilliseconds = 5000;
     private static readonly string PreferenceKey = "Zelda.WeakNetwork.MinimumRtt." + Application.dataPath;
+    [NoAutoStaticsCleanup]
     private static int minimumRttMilliseconds = Mathf.Clamp(EditorPrefs.GetInt(PreferenceKey, 0), 0, MaximumRttMilliseconds);
 
     /// <summary>实测 RTT 下限；差额分配到两个方向，0 关闭，初测前保守按零自然延迟估计。</summary>
@@ -24,8 +27,11 @@ public sealed class WeakNetworkKcpClient : KcpClient
         }
     }
 
+    // 双向延迟队列
     private readonly Queue<(double Due, byte[] Data)> incoming = new();
     private readonly Queue<(double Due, double QueuedAt, byte[] Data)> outgoing = new();
+
+    // 自然 RTT 测量与延迟计算
     private readonly Dictionary<uint, double> pingDelays = new();
     private double naturalRttSeconds;
     private uint lastMeasuredPing;

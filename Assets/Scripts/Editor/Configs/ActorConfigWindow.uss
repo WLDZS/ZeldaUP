@@ -1,0 +1,86 @@
+.actor-config-window {
+    flex-grow: 1;
+}
+
+.actor-config-title {
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-font-style: bold;
+}
+
+.actor-config-split {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.actor-config-pane {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.actor-config-actors {
+    min-width: 150px;
+}
+
+.actor-config-components {
+    min-width: 190px;
+}
+
+.actor-config-inspector {
+    min-width: 250px;
+}
+
+.actor-config-search {
+    margin: 4px;
+    width: auto;
+    min-width: 0;
+    align-self: stretch;
+    flex-shrink: 1;
+}
+
+.actor-config-search .unity-search-field-base__text-field {
+    min-width: 0;
+}
+
+.actor-config-list {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.actor-config-list .unity-label {
+    padding-left: 6px;
+    -unity-text-align: middle-left;
+}
+
+.actor-config-parameters {
+    flex-grow: 1;
+    min-height: 0;
+    padding: 4px 8px 8px;
+}
+
+.actor-config-section {
+    margin-top: 8px;
+    margin-bottom: 4px;
+    -unity-font-style: bold;
+}
+
+.actor-config-description {
+    margin-bottom: 8px;
+    white-space: normal;
+}
+
+.actor-config-dependencies {
+    padding: 0 8px 8px;
+    border-top-width: 1px;
+    border-top-color: var(--unity-colors-window-border);
+}
+
+.actor-config-validation {
+    margin: 4px;
+}
+
+.actor-config-hidden {
+    display: none;
+}

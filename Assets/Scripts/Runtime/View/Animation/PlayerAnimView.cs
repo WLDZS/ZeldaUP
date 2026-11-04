@@ -9,6 +9,7 @@ using Zelda.Simulation.Components;
 [DefaultExecutionOrder(100)]
 public sealed class PlayerAnimView : ActorView, IDisposable
 {
+    // 动画资源与模型引用
     [SerializeField, InspectorName("模型 Animator")]
     private Animator animator;
 
@@ -25,10 +26,13 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     [SerializeField, FormerlySerializedAs("settings"), InspectorName("角色动画配置")]
     private CharacterAnimSet animationSet;
 
+    // 逻辑组件引用
     private PlayerComp _player;
     private PlayerMoveComp _movement;
     private InputStateComp _input;
     private TransformComp _logicTransform;
+
+    // 角色独立的播放状态
     private PlayerAnimState _state;
     private AnimatorPlayer _animationPlayer;
 
@@ -54,7 +58,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
 
     private void Update()
     {
-        // 执行顺序在 GameClient.Update 之后，Animator 的常规求值之前。
+        // 执行顺序在根的系统更新之后，Animator 的常规求值之前。
         if (_state == null) return;
         UpdatePresentation(Time.deltaTime, false);
     }
