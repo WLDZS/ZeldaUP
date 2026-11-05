@@ -145,3 +145,6 @@ crashlytics-build.properties
 ._*
 Thumbs.db
 Desktop.ini
+
+# Optional local art sources; not required to import, run, or build the project
+/ArtSource/

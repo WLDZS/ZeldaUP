@@ -138,16 +138,22 @@ Editor/：仅编辑器使用的工具。
   CameraProc 接收 PlayerView.CameraTarget，绑定 Cinemachine 的 Follow/LookAt；离开或相机停用时清空绑定，保留 yaw 作为 MovementForward 的参考；初始未绑定时默认朝向世界前方。
   场景保留一份 CameraRig 和 PlayerInputReader；玩家预制体不负责创建相机或采集鼠标视角输入。
 
-手机移动摇杆
-  GameAsset/UI/Mobile/MobileControls.prefab 是左下角的 uGUI 摇杆，已放入 sandBox001 场景。
+手机操作面板
+  GameAsset/UI/Mobile/MobileControls.prefab 保存左下白色摇杆和右下白色攻击按钮，sandBox001 沿用同一预制体实例。
   场景中的 EventSystem 使用 InputSystemUIInputModule，绑定已有 InputSystem_Actions 的 UI 动作。
-  Input System 自带的 OnScreenStick 输出到 <Gamepad>/leftStick，沿用 Player/Move 的已有绑定。
-  后续由所属 InputProc 按摄像机方向转换为世界定点方向，返回 PlayerMove 供预测和上报；键盘与服务器协议沿用原逻辑。
-  摇杆当前只控制方向，推杆幅度不改变现有走路速度；松手归零，移动组件按现有减速参数停下。
-  Runtime/Input/MobileControls.cs 负责手机显示、安全区域适配，以及失焦/切后台时归零。
+  MobileJoystick 替换旧 OnScreenStick 测试控件，固定圆形触摸范围内由一个 pointerId 独占拖动；松手回中，其他手指不能抢占。
+  PlayerInputReader 直接读取摇杆的原始二维幅度，避免虚拟 Gamepad 的默认死区再次处理；InputProc 按镜头方向转换为定点世界输入。
+  共享 PlayerMoveComp 保留模长，当前线性目标速度为“幅度 × RunSpeed”，超过单位长度时限幅；小幅推杆走路，大幅推杆跑步。
+  线性映射及以 WalkSpeed 为走跑分界是本项目适配值，尚未证实为原版曲线。松手归零后仍按现有减速度停止。
+  键盘仍为 WASD 走路、Shift 跑步、空格跳跃。攻击按钮只提供按压反馈，onClick 暂无战斗绑定，不触发跳跃。
+  PlayerInputReader 只领取从 UI 外开始的镜头触点，滑动位移按屏幕高度换算到 1080 参考像素，沿用 CameraRig 灵敏度及俯仰限制。
+  摇杆、按钮及视角使用不同触点；从控件开始的触摸拖出后也不接管镜头。触点结束、取消、失焦及切后台均释放。
+  Runtime/Input/MobileControls.cs 负责手机显示、安全区域适配，以及失焦/切后台时归零并释放按钮反馈。
   手机端显示；编辑器默认开启“编辑器预览”，可用鼠标拖动；桌面构建隐藏触屏控件。
   PlayerInputReader 屏蔽从 UI 开始的鼠标拖拽对镜头的影响，拖出摇杆区域也会持续屏蔽到松手。
-  外观、左下角偏移与大小可在预制体中调整；拖动范围由 OnScreenStick 的 Movement Range 设置。
+  外观、偏移与大小在预制体中调整；MobileJoystick 的 Movement Radius 控制推满所需距离。
+  正式贴图位于 GameAsset/UI/Mobile/Textures，PNG、.meta、预制体及输入代码一同纳入客户端版本管理。
+  Unity 导入、运行和构建直接使用这些资源，不依赖本地美术源文件或生成/导出脚本；更新素材时替换同名 PNG 并保留 .meta。
 
 联机调试面板
   Runtime/Networking/NetworkDebugPanel.cs 使用原生 OnGUI/GUILayout，挂在 GameClient 的同一个对象上。
@@ -213,7 +219,7 @@ FixVector3 当前范围
   每个分量遵守 Fix64 的截断和溢出规则。
   LengthSquared/Length 提供长度平方与长度，中间平方遵守 Fix64 的溢出规则。
   Normalized 返回同方向的单位向量，零向量返回零；先缩放再求长度，避免极大或极小方向的平方溢出/下溢。
-  归一化存在定点截断误差；PlayerMoveComp 通过 direction.Normalized 统一处理移动方向；Dot 判断反向，MoveTowards 按加速度逼近目标速度。
+  归一化存在定点截断误差；PlayerMoveComp 保留输入幅度，仅对长度超过 1 的向量归一化限幅；Dot 判断反向，MoveTowards 按加速度逼近目标速度。
 
 Proc 与 Actor 分层
   BaseProc -> ActorBase -> GameActor。
@@ -302,8 +308,8 @@ Actor 输入采集
   Runtime/Input/PlayerInputReader 取得项目 InputSystem_Actions 中的 Player/Move、Player/Sprint 与 Player/Jump；空格和手柄南侧键沿用 Jump 的已有绑定。
   读取器桥接设备采集，InputProc 负责相机相对方向转换和本地 jumpSequence；InputStateComp 只保存模拟已采用值，不保存设备状态或待发送输入。
   读取器把摄像机前向投影到 XZ 平面，并据此构造正交的前/右方向；W/S 沿镜头水平前后移动，A/D 沿镜头左右移动。
-  组合方向通过 Fix64.FromFloat 转成 FixVector3 并归一化，CollectMoveInput 返回包含 PlayerId、世界方向、RunPressed 与 JumpSequence 的完整 PlayerMove。
-  只保留方向，不保留摇杆幅度；网络发送两个方向分量的 RawValue，两端用相同定点数通过 FixVector3.Normalized 归一化，斜向不加速。
+  组合输入通过 Fix64.FromFloat 转成 FixVector3 并保留幅度，CollectMoveInput 返回包含 PlayerId、世界水平输入、RunPressed 与 JumpSequence 的完整 PlayerMove。
+  网络发送两个输入分量的 RawValue；共享模拟只对超过单位长度的输入限幅，斜向不加速。RunPressed 选择速度上限，摇杆使用跑步上限。
   服务器、客户端预测与回放都通过 SetMove 将采用的命令写入 InputStateComp；WriteSnapshot 仍依次写入两个方向 RawValue、RunPressed 与 JumpSequence，状态格式不变。
   本地采集数据用于生成逐帧输入；预测使用已固定的本地样本和远端上次模拟输入，权威确认后按同帧真实命令纠正。
   历史重放只读原量化命令，不重新采样相机/设备，也不重复发送；读取器的临时状态不进入世界快照与共享状态哈希。
@@ -411,7 +417,7 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 14；MoveInput 包含 Sequence、TargetFrame 和 JumpSequence，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
+  当前协议版本 15；MoveInput 保留二维幅度并包含 Sequence、TargetFrame 和 JumpSequence，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
@@ -489,7 +495,7 @@ Unity 联机入口
   快照 K 替换旧基准，K 之后已发送输入保留原身份并本地重放，不重新上报；服务器保留已接收的未来输入。
   SimulationWorld.RestoreSnapshot 对同 ActorId/ConfigKey 原位恢复，保留 Actor 实例与表现绑定；InputProc 的本地计数独立于世界状态，真实增删仍由 world.Procs 管理。
   恢复/重放期间模拟事件照常发布，ActorViews 暂缓表现增删，结束后 Reconcile 最终对象集合。
-  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v14要求客户端、服务器程序及完整 Configs 目录一起更新。
+  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v15要求客户端、服务器程序及完整 Configs 目录一起更新；握手拒绝不支持幅度输入的旧端。
 
 编译与行为检查
   工作区根目录执行 dotnet build LockstepServer/LockstepServer.csproj --no-restore；Unity 改动检查 ZeldaUP 工程编译。

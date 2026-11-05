@@ -9,22 +9,27 @@ using UnityEngine.InputSystem;
 public sealed class PlayerInputReader : MonoBehaviour
 {
     [SerializeField] private RootProcMono rootProc;
+    [SerializeField] private MobileJoystick moveStick;
 
     // UI 拖拽屏蔽
     private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
     private bool draggingUI;
+    private int lookTouchId = -1;
 
     // 设备动作
     private InputAction moveAction;
     private InputAction runAction;
     private InputAction jumpAction;
-    internal Vector2 MoveInput => moveAction.ReadValue<Vector2>();
+    internal Vector2 MoveInput => moveStick != null && moveStick.IsPressed ? moveStick.Value : moveAction.ReadValue<Vector2>();
+    internal bool MoveUsesAnalog => (moveStick != null && moveStick.IsPressed) ||
+        moveAction.activeControl?.device is Gamepad || moveAction.activeControl?.device is Joystick;
     internal bool RunPressed => runAction.IsPressed();
     internal bool JumpPressed => jumpAction.WasPressedThisFrame();
 
     private void OnEnable()
     {
         draggingUI = false;
+        lookTouchId = -1;
         moveAction = InputSystem.actions.FindAction("Player/Move", throwIfNotFound: true);
         runAction = InputSystem.actions.FindAction("Player/Sprint", throwIfNotFound: true);
         jumpAction = InputSystem.actions.FindAction("Player/Jump", throwIfNotFound: true);
@@ -36,8 +41,40 @@ public sealed class PlayerInputReader : MonoBehaviour
         if (!Application.isFocused)
         {
             draggingUI = false;
+            lookTouchId = -1;
             return Vector2.zero;
         }
+        var touchscreen = Touchscreen.current;
+        if (touchscreen != null)
+        {
+            bool ownerStillPressed = false;
+            foreach (var touch in touchscreen.touches)
+            {
+                if (touch.touchId.ReadValue() == lookTouchId && touch.press.isPressed)
+                    ownerStillPressed = true;
+            }
+            // 触点槽可能在一次输入更新里被新手指复用，不能只等旧触点的 Ended。
+            if (!ownerStillPressed) lookTouchId = -1;
+
+            foreach (var touch in touchscreen.touches)
+            {
+                // 按下后同帧移动时 phase 已可能是 Moved，按下边沿仍保留。
+                if (lookTouchId < 0 && touch.press.wasPressedThisFrame && touch.press.isPressed &&
+                    !IsOverUI(touch.startPosition.ReadValue()))
+                {
+                    lookTouchId = touch.touchId.ReadValue();
+                    return Vector2.zero;
+                }
+
+                if (touch.touchId.ReadValue() == lookTouchId && touch.press.isPressed)
+                    return touch.delta.ReadValue() * (1080f / Mathf.Max(1, Screen.height));
+            }
+        }
+        else
+        {
+            lookTouchId = -1;
+        }
+
         var mouse = Mouse.current;
         if (mouse != null)
         {
@@ -63,13 +100,20 @@ public sealed class PlayerInputReader : MonoBehaviour
     private void OnDisable()
     {
         draggingUI = false;
+        lookTouchId = -1;
         if (rootProc != null) rootProc.Root.Input.RemoveReader(this);
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) lookTouchId = -1;
     }
 
     private void OnApplicationFocus(bool hasFocus)
     {
         if (hasFocus) return;
         draggingUI = false;
+        lookTouchId = -1;
         rootProc.Root.Input.Blackboard.Clear();
         rootProc.Root.Input.ClearLocalInput();
     }

@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.OnScreen;
 
-/// <summary>控制触屏摇杆的显示和安全区域；移动输入由 OnScreenStick 写入 Input System。</summary>
+/// <summary>触屏操作面板的显示、安全区域及后台输入清理。</summary>
 [DisallowMultipleComponent]
 public sealed class MobileControls : MonoBehaviour
 {
@@ -10,10 +9,13 @@ public sealed class MobileControls : MonoBehaviour
     private RectTransform safeArea;
 
     [SerializeField, InspectorName("移动摇杆")]
-    private OnScreenStick moveStick;
+    private MobileJoystick moveStick;
+
+    [SerializeField, InspectorName("攻击按钮（功能待接入）")]
+    private UnityEngine.UI.Button attackButton;
 
     [SerializeField, InspectorName("编辑器预览")]
-    [Tooltip("进入运行时显示摇杆，方便用鼠标拖动；手机端始终显示。")]
+    [Tooltip("进入运行时显示触屏操作面板，方便用鼠标预览；手机端始终显示。")]
     private bool showInEditor = true;
 
     private Rect lastSafeArea;
@@ -46,23 +48,25 @@ public sealed class MobileControls : MonoBehaviour
 
     private void OnApplicationFocus(bool focused)
     {
-        if (!focused) ResetStick();
+        if (!focused) ResetControls();
     }
 
     private void OnApplicationPause(bool paused)
     {
-        if (paused) ResetStick();
+        if (paused) ResetControls();
     }
 
     private void OnDisable()
     {
-        ResetStick();
+        ResetControls();
     }
 
-    private void ResetStick()
+    private void ResetControls()
     {
         // 切到后台时可能收不到松手事件，主动归零，避免返回后继续移动。
-        if (moveStick.control != null)
-            moveStick.OnPointerUp(new PointerEventData(EventSystem.current));
+        moveStick.ResetInput();
+        var pointer = new PointerEventData(EventSystem.current);
+        attackButton.OnPointerUp(pointer);
+        attackButton.OnPointerExit(pointer);
     }
 }

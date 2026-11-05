@@ -59,16 +59,18 @@ public sealed class InputProc : SystemBaseProc
             ClearLocalInput();
             return new PlayerMove(playerId, Fix64.Zero, Fix64.Zero, jumpSequence: jumpSequence);
         }
-        return CreateMove(reader.MoveInput, reader.RunPressed, movementForward, reader.JumpPressed);
+        return CreateMove(reader.MoveInput, reader.RunPressed || reader.MoveUsesAnalog, movementForward, reader.JumpPressed);
     }
 
     private PlayerMove CreateMove(Vector2 move, bool runPressed, Vector3 cameraForward, bool jumpPressed)
     {
+        // 模拟摇杆的完整范围对应跑步速度；键盘仍以 Shift 选择走跑。
+        move = Vector2.ClampMagnitude(move, 1f);
         Vector3 forward = new Vector3(cameraForward.x, 0f, cameraForward.z).normalized;
         Vector3 right = new Vector3(forward.z, 0f, -forward.x);
         Vector3 direction = right * move.x + forward * move.y;
-        var fixedDirection = new FixVector3(Fix64.FromFloat(direction.x), Fix64.Zero,
-            Fix64.FromFloat(direction.z)).Normalized;
+        var fixedDirection = new FixVector3(Fix64.FromFloat(Mathf.Clamp(direction.x, -1f, 1f)), Fix64.Zero,
+            Fix64.FromFloat(Mathf.Clamp(direction.z, -1f, 1f)));
         // 原位快照恢复可能推进模拟序号；没有新 Tick 时仍保留已采集的跳跃。
         jumpSequence = System.Math.Max(jumpSequence, inputState.JumpSequence);
         if (jumpPressed) jumpSequence = checked(jumpSequence + 1);
