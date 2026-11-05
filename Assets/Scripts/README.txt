@@ -22,7 +22,7 @@ Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码。
     Common/   TransformComp、MoveComp 与 PrefabComp。
     Player/   PlayerComp、PlayerMoveComp、InputStateComp 与 PlayerMoveState。
     Physics/  BoxColliderComp、CapsuleColliderComp 与 CharacterControllerComp。
-  Configs/    根目录保留 ActorConfig、CompConfig，描述 Actor 与组件装配，不保存运行时实例。
+  Configs/    根目录保留 ActorConfig、CompConfig 与 ConfigFingerprint，负责装配配置及配置指纹，不保存运行时实例。
     Common/   MoveConfig 与 PrefabConfig。
     Player/   PlayerConfig 与 PlayerMoveConfig。
     Physics/  BoxColliderConfig、CapsuleColliderConfig、CharacterControllerConfig 与 ScenePhysicsConfig。
@@ -32,7 +32,7 @@ Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码。
   Prediction/ ClientPrediction 与 PredictionLeadController；命名空间 Zelda.Simulation.Prediction。
   Snapshots/  Actor/组件/世界状态、序列化与哈希；命名空间 Zelda.Simulation.Snapshots。
 
-Protocol/：两端共用的消息类型、编解码与配置指纹，不依赖 Unity 或 KCP。
+Protocol/：两端共用的消息类型与编解码，不依赖 Unity 或 KCP；握手只传递配置模块计算的指纹。
 
 Runtime/：依赖 Unity 的客户端适配与表现代码。
   Core/       ClientRoot 装配与 RootProcMono 驱动入口。
@@ -48,6 +48,7 @@ Runtime/：依赖 Unity 的客户端适配与表现代码。
                  只在 Unity 编辑器生效，客户端构建仍直接使用 KcpClient。
   Physics/    场景碰撞编辑数据、Actor 物理配置预览与 Gizmos 绘制适配。
   View/       ActorView、PositionView、PlayerView 与 ActorViews；ActorViewTimeline 保存远端玩家确认状态的播放缓冲，Animation/ 保存动画绑定、配置和播放状态。
+                 ClothPoseDriver 按配置曲线修正肩袖及身体辅助骨；ClothProxyDriver 把 MagicCloth 代理网格的模拟结果写回衣骨。
 
 Editor/：仅编辑器使用的工具。
   Configs/    Actor 配置窗口与物理配置编辑。
@@ -340,12 +341,19 @@ Actor 配置面板
   Unity 菜单 Tools/Zelda/Actor 配置，界面由 Editor/Configs/ActorConfigWindow.cs 的 CreateGUI 创建。
   使用 UI Toolkit 原生编辑器控件，继承编辑器主题；同目录 ActorConfigWindow.uss 负责布局、间距与分栏尺寸。
   使用可拖动的三栏布局：左侧配置文件列表，中间组件列表，右侧选中组件的参数区；列表采用原生选中样式。
-  左侧支持搜索和切换配置；底部新建/打开，组件区底部添加/移除和上下调整顺序。
+  左侧支持搜索和切换配置；底部新建/打开，组件区底部添加/移除；拖动整行组件调整顺序，使用原生插入位置提示。
   右上角保存；更多菜单提供另存为、复制 JSON 和显示文件位置。类名与路径放在悬停提示中。
   默认保存目录 LockstepServer/shared/Resources/Configs/Actors；Player.json 是通过面板保存的玩家配置示例。
   顶栏“Actor 类型”选择已注册的 ClassName；Player 是配置文件名，GameActor 是实例类名。
   同类型不能重复添加，保存时检查组件依赖；编辑中的未保存修改在切换或关闭窗口时提示。
-  参数、组件增删与顺序调整支持 Undo/Redo，撤销后同步刷新列表、参数与校验提示。
+  参数、组件增删与拖拽排序支持 Undo/Redo；排序后选中项和参数区跟随该组件，保存时按当前顺序写入 JSON 的 Components 数组。
+  列表使用组件引用的副本承接原生拖拽，回调先记录 Undo 再调整配置顺序；撤销后同步刷新列表、参数与校验提示。
+  选择带模型或碰撞体的有效配置时自动进入独立 Actor 预览舞台；顶栏“场景预览”可关闭或重新打开。
+  ActorConfigPreviewStage 复用 Scene 视图与 CheckerGrid.mat 棋盘地面，不创建持久化预览场景资产。
+  模型按 PrefabKey 读取预制体的可见网格和材质，以静态姿态显示，不运行预制体上的游戏脚本。
+  碰撞体线框与模型叠加；选中盒碰撞体或胶囊组件后，可用 Scene 手柄调整中心、尺寸、旋转、半径和高度。
+  手柄与窗口字段修改同一份配置草稿，共用 Undo/Redo；通过窗口保存写入 JSON。纯逻辑或无效配置不打开空预览。
+  配置切换复用预览场景；退出舞台、关闭窗口、进入 Play 或脚本重载时释放临时场景与蒙皮烘焙网格。
   选中 Player 的“移动”组件可编辑“速度（米/秒）”；保存后对新创建的 Actor 生效。
   添加“预制体”（G）组件后，右侧使用 Unity 对象选择框，可点击圆圈选择或从 Project 拖入预制体，选择 None 可清空。
   面板将资源 GUID 保存为 PrefabKey，重新打开时还原对象引用；保留 .meta 的移动、重命名不影响标识。
@@ -486,3 +494,10 @@ Unity 联机入口
 编译与行为检查
   工作区根目录执行 dotnet build LockstepServer/LockstepServer.csproj --no-restore；Unity 改动检查 ZeldaUP 工程编译。
   按改动范围在当前场景检查输入、相机、动画、碰撞或联机行为，并恢复临时调整的编辑器状态。
+
+Link 衣袖表现
+  LinkPlayer.prefab 使用身体辅助骨修正、衣袖辅助骨修正和 MagicCloth 代理模拟；都属于 Unity 表现，不进入共享模拟、快照或网络协议。
+  Animator 与位置 LateUpdate 完成后，ClothProxyDriver 在 MagicCloth.OnPreSimulation 恢复 17 根目标骨的绑定姿态，再调用 ClothPoseDriver 求值 8 个辅助姿态；模拟结束后按三角形绑定写回 8 根衣骨，避免上帧输出累积到下帧输入。
+  BackCloth、ShoulderCloth、Sleeve、Sleeve_D 四组代理分别为 5/5/15/5 个粒子；拓扑、固定点、输入蒙皮权重和骨骼映射取自原版资源。Assets/GameAsset/Characters/Link/Cloth 下保存四个代理 Mesh；辅助曲线和绑定保存在预制体内，运行时不读取研究目录或 JSON。
+  保留原衣服网格和权重，由隐藏的代理驱动衣骨；原来的肩布 BoneCloth 已移除。头发、马尾、裙摆沿用各自的 MagicCloth 组，不与肩袖重复控制骨骼；碰撞代理使用插件组件，不添加 Unity Collider 或 Rigidbody。
+  目前辅助角分解、曲线合成及动态骨旋转采用经过动作检查的移植公式，MagicCloth 约束也与 Havok 不同；此实现不代表原版完整求解器。当前验证覆盖 Idle、跑步、转向、起跳与落地的抽样姿态，以及对象禁用、重新启用和位置朝向变化；没有验证安卓真机或所有动作。

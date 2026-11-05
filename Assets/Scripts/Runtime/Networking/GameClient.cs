@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Zelda.Protocol;
 using Zelda.Simulation.Configs;
 
 /// <summary>场景中的连接入口：加载配置并连接所属客户端根的常驻网络系统。</summary>

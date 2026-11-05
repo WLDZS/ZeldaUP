@@ -98,7 +98,7 @@ namespace Zelda.Editor.Physics
             catch (Exception exception) when (exception is ArgumentException || exception is IOException) { error = exception.Message; }
         }
 
-        private void WriteBoxHandle(BoxColliderConfig value, Vector3 position, Vector3 center, Quaternion rotation)
+        private static void WriteBoxHandle(BoxColliderConfig value, Vector3 position, Vector3 center, Quaternion rotation, BoxBoundsHandle boxHandle)
         {
             // 拖动单侧边框也会移动手柄局部中心，必须经过绘制坐标系旋转后一起保存。
             Vector3 offset = center + rotation * boxHandle.center - position;
@@ -113,11 +113,17 @@ namespace Zelda.Editor.Physics
         {
             if (!CanEdit) return;
             var copy = JsonUtility.FromJson<ActorConfig>(JsonUtility.ToJson(Preview.Config));
-            bool changed = false;
             Vector3 position = Preview.Actor == null ? Preview.transform.position
                 : PhysicsGizmos.Vector(Preview.Actor.Components.Get<TransformComp>()!.Position);
+            if (DrawHandles(copy, position, boxHandle)) Commit(copy);
+        }
+
+        internal static bool DrawHandles(ActorConfig copy, Vector3 position, BoxBoundsHandle boxHandle, string componentType = null)
+        {
+            bool changed = false;
             foreach (var component in copy.Components)
             {
+                if (componentType != null && component.Type != componentType) continue;
                 if (component.Type == nameof(BoxColliderComp))
                 {
                     var value = (component.BoxCollider ?? new BoxColliderConfig()).Clone();
@@ -133,7 +139,7 @@ namespace Zelda.Editor.Physics
                     }
                     if (EditorGUI.EndChangeCheck())
                     {
-                        WriteBoxHandle(value, position, center, rotation);
+                        WriteBoxHandle(value, position, center, rotation, boxHandle);
                         component.BoxCollider = value; changed = true;
                     }
                 }
@@ -156,7 +162,7 @@ namespace Zelda.Editor.Physics
                     }
                 }
             }
-            if (changed) Commit(copy);
+            return changed;
         }
     }
 }

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -65,11 +66,17 @@ namespace Zelda.Editor.Configs
 
         private Label configTitle;
         private ToolbarMenu actorType;
-        private ToolbarButton saveButton, moveUp, moveDown, removeButton;
+        private ToolbarButton saveButton, removeButton;
         private ListView actorList, componentList;
         private ScrollView inspector;
         private VisualElement dependencies;
         private HelpBox validationMessage;
+        private ToolbarToggle previewToggle;
+        private ActorConfigPreviewStage previewStage;
+
+        internal ActorConfig Config => _config;
+        internal string ConfigName => string.IsNullOrEmpty(_filePath) ? "新建 Actor" : Path.GetFileNameWithoutExtension(_filePath);
+        internal string SelectedComponentType => _selectedComponent >= 0 ? _config.Components[_selectedComponent].Type : "";
 
         [MenuItem("Tools/Zelda/Actor 配置")]
         public static void OpenWindow() => GetWindow<ActorConfigWindow>().Show();
@@ -81,9 +88,15 @@ namespace Zelda.Editor.Configs
             saveChangesMessage = "Actor 配置有未保存的修改。";
             if (!hasUnsavedChanges && string.IsNullOrEmpty(_savedJson)) _savedJson = JsonUtility.ToJson(_config);
             Undo.undoRedoPerformed += OnUndoRedo;
+            EditorApplication.playModeStateChanged += OnPlayModeChanged;
         }
 
-        private void OnDisable() => Undo.undoRedoPerformed -= OnUndoRedo;
+        private void OnDisable()
+        {
+            Undo.undoRedoPerformed -= OnUndoRedo;
+            EditorApplication.playModeStateChanged -= OnPlayModeChanged;
+            ClosePreview();
+        }
         private void OnDestroy() => root.Dispose();
 
         public void CreateGUI()
@@ -126,6 +139,13 @@ namespace Zelda.Editor.Configs
                     Changed();
                 }, _ => _config.ClassName == name ? DropdownMenuAction.Status.Checked : DropdownMenuAction.Status.Normal);
             toolbar.Add(actorType);
+            previewToggle = new ToolbarToggle { text = "场景预览", name = "scenePreview", tooltip = "在独立预览舞台中显示模型与碰撞体" };
+            previewToggle.RegisterValueChangedCallback(evt =>
+            {
+                if (evt.newValue) RefreshPreview(open: true);
+                else ClosePreview();
+            });
+            toolbar.Add(previewToggle);
             saveButton = new ToolbarButton(() => TrySave(false)) { text = "保存", name = "save" };
             toolbar.Add(saveButton);
             var more = new ToolbarMenu { text = "更多", name = "more" };
@@ -174,7 +194,11 @@ namespace Zelda.Editor.Configs
         private VisualElement CreateComponentPane()
         {
             var pane = CreatePane("组件", "actor-config-components");
-            componentList = new ListView { name = "components", fixedItemHeight = 28, selectionType = SelectionType.Single };
+            componentList = new ListView
+            {
+                name = "components", fixedItemHeight = 28, selectionType = SelectionType.Single,
+                reorderable = true, reorderMode = ListViewReorderMode.Simple
+            };
             componentList.AddToClassList("actor-config-list");
             componentList.makeItem = () => new Label();
             componentList.bindItem = (element, index) =>
@@ -188,13 +212,14 @@ namespace Zelda.Editor.Configs
                 _selectedComponent = componentList.selectedIndex;
                 UpdateComponentActions();
                 RefreshInspector();
+                if (SelectedComponentType == nameof(PrefabComp) || PhysicsConfigGUI.IsPhysics(SelectedComponentType))
+                    RefreshPreview(open: true);
             };
+            componentList.itemIndexChanged += MoveComponent;
             pane.Add(componentList);
             var footer = new Toolbar();
-            moveUp = new ToolbarButton(() => MoveComponent(-1)) { text = "↑", tooltip = "上移", name = "moveUp" };
-            moveDown = new ToolbarButton(() => MoveComponent(1)) { text = "↓", tooltip = "下移", name = "moveDown" };
             removeButton = new ToolbarButton(RemoveComponent) { text = "−", tooltip = "移除组件", name = "remove" };
-            footer.Add(moveUp); footer.Add(moveDown); footer.Add(removeButton);
+            footer.Add(removeButton);
             footer.Add(new ToolbarSpacer { flex = true });
             var add = new ToolbarMenu { text = "添加", name = "addComponent" };
             foreach (ComponentOption option in Options)
@@ -364,13 +389,6 @@ namespace Zelda.Editor.Configs
                 AddField(inspector, new IntegerField("碰撞掩码") { tooltip = "按位选择 0–31 层；-1 表示全部。" },
                     unchecked((int)controller.CollisionMask), value => Edit(copy => copy.CollisionMask = unchecked((uint)value)));
             }
-            inspector.Add(new Button(() =>
-            {
-                var preview = new GameObject("ActorPhysicsPreview");
-                Undo.RegisterCreatedObjectUndo(preview, "创建物理预览");
-                preview.AddComponent<PhysicsPreview>().SetConfiguration(_config);
-                Selection.activeGameObject = preview; SceneView.RepaintAll();
-            }) { text = "在场景中预览此 Actor" });
         }
 
         private static double Value(long raw) => Fix64.FromRaw(raw).ToDouble();
@@ -463,17 +481,16 @@ namespace Zelda.Editor.Configs
             ShowError(Validate(_config));
             if (rebuildInspector)
             {
-                componentList.itemsSource = _config.Components; componentList.Rebuild();
+                componentList.itemsSource = _config.Components.ToList(); componentList.Rebuild();
                 componentList.SetSelectionWithoutNotify(_selectedComponent < 0 ? Array.Empty<int>() : new[] { _selectedComponent });
                 RefreshInspector();
             }
             UpdateComponentActions();
+            RefreshPreview();
         }
 
         private void UpdateComponentActions()
         {
-            moveUp.SetEnabled(_selectedComponent > 0);
-            moveDown.SetEnabled(_selectedComponent >= 0 && _selectedComponent < _config.Components.Count - 1);
             removeButton.SetEnabled(_selectedComponent >= 0);
         }
 
@@ -491,14 +508,16 @@ namespace Zelda.Editor.Configs
                 CharacterController = option.Type == nameof(CharacterControllerComp) ? new CharacterControllerConfig() : null
             });
             _selectedComponent = _config.Components.Count - 1; Changed(true);
+            RefreshPreview(open: true);
         }
 
-        private void MoveComponent(int offset)
+        private void MoveComponent(int from, int to)
         {
             Undo.RecordObject(this, "调整组件顺序");
-            CompConfig component = _config.Components[_selectedComponent];
-            _config.Components.RemoveAt(_selectedComponent); _selectedComponent += offset;
-            _config.Components.Insert(_selectedComponent, component); Changed(true);
+            CompConfig component = _config.Components[from];
+            _config.Components.RemoveAt(from);
+            _config.Components.Insert(to, component);
+            _selectedComponent = to; Changed(true);
         }
 
         private void RemoveComponent()
@@ -513,7 +532,52 @@ namespace Zelda.Editor.Configs
         }
 
         private void OnUndoRedo() { Changed(true); RefreshLibrary(); }
-        private void OnProjectChange() { RefreshLibrary(); if (inspector != null) RefreshPanel(); }
+        private void OnProjectChange()
+        {
+            RefreshLibrary();
+            if (inspector != null) RefreshPanel();
+            if (previewStage != null) previewStage.Refresh(reloadModel: true);
+        }
+
+        private void OnPlayModeChanged(PlayModeStateChange state)
+        {
+            if (state == PlayModeStateChange.ExitingEditMode) ClosePreview();
+        }
+
+        private void RefreshPreview(bool open = false)
+        {
+            bool available = !EditorApplication.isPlayingOrWillChangePlaymode && _config.Components.Any(component =>
+                component.Type == nameof(BoxColliderComp) || component.Type == nameof(CapsuleColliderComp)
+                || component.Type == nameof(PrefabComp) && !string.IsNullOrEmpty(component.Prefab?.PrefabKey))
+                && string.IsNullOrEmpty(Validate(_config));
+            previewToggle?.SetEnabled(available);
+            if (!available) ClosePreview();
+            else if (previewStage != null) previewStage.Refresh();
+            else if (open) previewStage = ActorConfigPreviewStage.Open(this);
+            previewToggle?.SetValueWithoutNotify(previewStage != null);
+        }
+
+        private void ClosePreview()
+        {
+            if (previewStage != null && StageUtility.GetCurrentStage() == previewStage) StageUtility.GoBackToPreviousStage();
+            previewStage = null;
+            previewToggle?.SetValueWithoutNotify(false);
+        }
+
+        internal void PreviewClosed(ActorConfigPreviewStage stage)
+        {
+            if (previewStage != stage) return;
+            previewStage = null;
+            previewToggle?.SetValueWithoutNotify(false);
+        }
+
+        internal void ApplyPreviewConfig(ActorConfig value)
+        {
+            value.ValidatePhysics();
+            Undo.RecordObject(this, "调整预览碰撞体");
+            _config = value;
+            Changed(true);
+        }
 
         private void NewConfig()
         {
@@ -542,6 +606,7 @@ namespace Zelda.Editor.Configs
                 _config = config; _filePath = Path.GetFullPath(path); _selectedComponent = 0;
                 _savedJson = JsonUtility.ToJson(_config); hasUnsavedChanges = false;
                 RefreshPanel(); RefreshLibrary();
+                RefreshPreview(open: true);
             }
             catch (Exception error) { ShowError("打开失败：" + error.Message); SelectConfigFile(); }
         }
