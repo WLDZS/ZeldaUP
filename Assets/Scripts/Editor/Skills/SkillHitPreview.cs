@@ -21,9 +21,10 @@ namespace Zelda.Editor.Skills
         private Vector3[] positions, scales;
         private Quaternion[] rotations;
         private Animator animator;
-        private CharacterAnimSet animSet;
-        private CharacterAnimSet previewAnimationSet;
-        private Transform weapon, hand, sheath, weaponParent;
+        private SkillPreviewProfile profile;
+        private string profileContent;
+        private string bindingError;
+        private readonly List<(Transform Object, Transform Parent, Transform Drawn, Transform Stored, bool InitiallyDrawn)> weapons = new();
         private SkillConfigData skill;
         private HitDetectorData detector;
         private string detectorKey;
@@ -40,12 +41,13 @@ namespace Zelda.Editor.Skills
                 new Quaternion(F(detector.RotationXRaw), F(detector.RotationYRaw), F(detector.RotationZRaw), F(detector.RotationWRaw)).normalized, Vector3.one)
             : (Matrix4x4?)null;
         public float? NormalizedPhase { get; private set; }
-        public void Refresh(GameObject prefab, string skillKey, SkillConfigData skill,
-            string detectorKey, HitDetectorData detector, int tick, CharacterAnimSet animationSet = null)
+        public void Refresh(SkillPreviewProfile profile, string skillKey, SkillConfigData skill,
+            string detectorKey, HitDetectorData detector, int tick)
         {
-            bool changed = sourcePrefab != prefab;
-            sourcePrefab = prefab; this.skill = skill; this.detectorKey = detectorKey;
-            previewAnimationSet = animationSet;
+            string content = profile != null ? JsonUtility.ToJson(profile) : "";
+            bool changed = this.profile != profile || profileContent != content || sourcePrefab != (profile != null ? profile.Prefab : null);
+            this.profile = profile; profileContent = content; sourcePrefab = profile != null ? profile.Prefab : null;
+            this.skill = skill; this.detectorKey = detectorKey;
             this.detector = detector; this.tick = Mathf.Clamp(tick, 0, Mathf.Max(0, skill?.DurationTicks ?? tick));
             if (disposed) return;
             if (changed) BuildModel();
@@ -82,7 +84,7 @@ namespace Zelda.Editor.Skills
         private void BuildModel()
         {
             if (model != null) UnityEngine.Object.DestroyImmediate(model);
-            model = null; animator = null; animSet = null; weapon = hand = sheath = weaponParent = null;
+            model = null; animator = null; bindingError = ""; weapons.Clear();
             anchors.Clear(); bones = Array.Empty<Transform>();
             if (sourcePrefab == null) return;
             model = preview.InstantiatePrefabInScene(sourcePrefab);
@@ -91,18 +93,7 @@ namespace Zelda.Editor.Skills
             foreach (MonoBehaviour behaviour in model.GetComponentsInChildren<MonoBehaviour>(true)) behaviour.enabled = false;
             foreach (Animator item in model.GetComponentsInChildren<Animator>(true)) item.enabled = false;
             foreach (Cloth cloth in model.GetComponentsInChildren<Cloth>(true)) cloth.enabled = false;
-            var view = model.GetComponent<PlayerAnimView>();
-            if (view != null)
-            {
-                var so = new SerializedObject(view);
-                animator = so.FindProperty("animator").objectReferenceValue as Animator;
-                animSet = so.FindProperty("animationSet").objectReferenceValue as CharacterAnimSet;
-                weapon = so.FindProperty("weapon").objectReferenceValue as Transform;
-                hand = so.FindProperty("handSocket").objectReferenceValue as Transform;
-                sheath = so.FindProperty("sheathSocket").objectReferenceValue as Transform;
-                weaponParent = weapon != null ? weapon.parent : null;
-            }
-            if (animator == null) animator = model.GetComponentInChildren<Animator>(true);
+            animator = model.GetComponentInChildren<Animator>(true);
             bones = model.GetComponentsInChildren<Transform>(true);
             positions = bones.Select(t => t.localPosition).ToArray();
             rotations = bones.Select(t => t.localRotation).ToArray();
@@ -112,13 +103,25 @@ namespace Zelda.Editor.Skills
                 string path = AnimationUtility.CalculateTransformPath(bone, model.transform);
                 anchors.Add(path, bone);
             }
+            foreach (var binding in profile.Weapons ?? Array.Empty<PreviewWeaponBinding>())
+            {
+                if (binding == null || string.IsNullOrEmpty(binding.ObjectPath)
+                    || !anchors.TryGetValue(binding.ObjectPath, out var item)
+                    || !anchors.TryGetValue(binding.DrawnParentPath ?? "", out var drawn)
+                    || !anchors.TryGetValue(binding.StoredParentPath ?? "", out var stored))
+                {
+                    bindingError = "预览配置的武器对象或挂点不存在。"; continue;
+                }
+                weapons.Add((item, item.parent, drawn, stored, binding.InitiallyDrawn));
+            }
         }
 
         private void Sample()
         {
             Status = ""; NormalizedPhase = null;
             validShape = false;
-            if (model == null) { Status = "请选择角色预制体。"; return; }
+            if (model == null) { Status = "请选择包含模型的预览配置。"; return; }
+            if (!string.IsNullOrEmpty(bindingError)) { Status = bindingError; return; }
             if (skill != null)
             {
                 try { skill.ToConfig("preview"); }
@@ -129,7 +132,7 @@ namespace Zelda.Editor.Skills
                 try { detector.ToConfig(string.IsNullOrEmpty(detectorKey) ? "preview" : detectorKey); validShape = true; }
                 catch (ArgumentException error) { Status = error.Message; return; }
             }
-            if (weapon != null && weaponParent != null) weapon.SetParent(weaponParent, false);
+            foreach (var weapon in weapons) weapon.Object.SetParent(weapon.Parent, false);
             for (int i = 0; i < bones.Length; i++)
             {
                 bones[i].localPosition = positions[i]; bones[i].localRotation = rotations[i]; bones[i].localScale = scales[i];
@@ -143,7 +146,7 @@ namespace Zelda.Editor.Skills
             else if (active.Length == 1)
             {
                 var module = active[0];
-                CharacterAnimSet selectedSet = previewAnimationSet != null ? previewAnimationSet : animSet;
+                CharacterAnimSet selectedSet = profile.AnimationSet;
                 CharacterAnimSet.SkillAnimationBinding? binding = selectedSet?.SkillAnimations?.FirstOrDefault(b => b.Key == module.AnimationKey);
                 if (animator == null || !binding.HasValue || binding.Value.Clip == null) Status = "动画绑定或片段不存在。";
                 else if (binding.Value.Layer != 0) Status = "上身动画需要底层动作上下文；当前预览不能还原混合。";
@@ -179,12 +182,11 @@ namespace Zelda.Editor.Skills
             }
             var weaponModule = skill?.Modules?.Where(m => m.Type == "Weapon" && m.StartTick <= tick)
                 .OrderBy(m => m.StartTick).LastOrDefault();
-            if (weapon != null && hand != null && sheath != null)
+            foreach (var weapon in weapons)
             {
-                bool drawn = weaponModule != null ? weaponModule.WeaponDrawn
-                    : skill?.Modules?.Any(m => m.Type == "Hit") == true;
-                weapon.SetParent(drawn ? hand : sheath, false);
-                weapon.localPosition = Vector3.zero; weapon.localRotation = Quaternion.identity; weapon.localScale = Vector3.one;
+                bool drawn = weaponModule != null ? weaponModule.WeaponDrawn : weapon.InitiallyDrawn;
+                weapon.Object.SetParent(drawn ? weapon.Drawn : weapon.Stored, false);
+                weapon.Object.localPosition = Vector3.zero; weapon.Object.localRotation = Quaternion.identity; weapon.Object.localScale = Vector3.one;
             }
             if (detector != null && !anchors.ContainsKey(detector.AnchorPath ?? ""))
                 Status = "挂点不存在：" + detector.AnchorPath;

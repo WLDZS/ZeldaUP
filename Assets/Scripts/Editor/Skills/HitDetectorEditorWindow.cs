@@ -6,20 +6,16 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Zelda.Editor.Catalogs;
 using Zelda.Simulation.Configs;
-using Zelda.Simulation.Components;
 using Zelda.Simulation.Math;
 
 namespace Zelda.Editor.Skills
 {
     public sealed class HitDetectorEditorWindow : EditorWindow
     {
-        private const string PrefabPreference = "Zelda.SkillHitPreviewPrefab";
         [SerializeField] private HitDetectorDraft draft;
         [SerializeField] private string path = "", loadedText = "", savedJson = "";
-        [SerializeField] private GameObject prefab;
-        [SerializeField] private CharacterAnimSet animationSet;
+        [SerializeField] private SkillPreviewProfile previewProfile;
         [SerializeField] private string skillKey = "";
         [SerializeField] private int tick;
         private SkillConfigData skill;
@@ -34,7 +30,7 @@ namespace Zelda.Editor.Skills
         private bool refreshing;
         public event Action Saved;
         public event Action<string, HitDetectorData> Changed;
-        public event Action<GameObject, CharacterAnimSet> PreviewTargetChanged;
+        public event Action<SkillPreviewProfile> PreviewTargetChanged;
         private HitDetectorData Data => draft.Data;
         private string Key => draft.Key;
         public HitDetectorData PreviewData => Data;
@@ -64,10 +60,9 @@ namespace Zelda.Editor.Skills
             RefreshPreview();
         }
 
-        public void SetPreviewTarget(GameObject prefab, CharacterAnimSet animations)
+        public void SetPreviewTarget(SkillPreviewProfile profile)
         {
-            this.prefab = prefab;
-            animationSet = animations != null ? animations : DefaultAnimationSet(prefab);
+            previewProfile = profile;
             RefreshPreview();
             if (fields != null) RebuildFields();
         }
@@ -78,13 +73,6 @@ namespace Zelda.Editor.Skills
             minSize = new Vector2(620, 420);
             saveChangesMessage = "命中检测配置有未保存的修改。";
             if (draft == null) { draft = CreateInstance<HitDetectorDraft>(); draft.hideFlags = HideFlags.HideAndDontSave; }
-            if (prefab == null)
-            {
-                string prefabPath = AssetDatabase.GUIDToAssetPath(EditorPrefs.GetString(PrefabPreference, ""));
-                prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
-                if (prefab == null) prefab = DefaultPrefab();
-            }
-            if (animationSet == null) animationSet = DefaultAnimationSet(prefab);
             preview = new SkillHitPreview();
             Undo.undoRedoPerformed += OnUndo;
             ReloadLibrary();
@@ -160,18 +148,13 @@ namespace Zelda.Editor.Skills
             fields.Add(keyField);
             var title = new TextField("名称") { value = Data.DisplayName, isDelayed = true };
             title.RegisterValueChangedCallback(e => Edit("修改名称", () => Data.DisplayName = e.newValue)); fields.Add(title);
-            var prefabField = new ObjectField("预览角色") { objectType = typeof(GameObject), allowSceneObjects = false, value = prefab };
-            prefabField.RegisterValueChangedCallback(e =>
+            var profileField = new ObjectField("预览配置") { objectType = typeof(SkillPreviewProfile), allowSceneObjects = false, value = previewProfile };
+            profileField.RegisterValueChangedCallback(e =>
             {
-                prefab = e.newValue as GameObject;
-                animationSet = DefaultAnimationSet(prefab);
-                EditorPrefs.SetString(PrefabPreference, prefab == null ? "" : AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(prefab)));
-                RefreshPreview(); RebuildFields(); PreviewTargetChanged?.Invoke(prefab, animationSet);
+                previewProfile = e.newValue as SkillPreviewProfile;
+                RefreshPreview(); RebuildFields(); PreviewTargetChanged?.Invoke(previewProfile);
             });
-            fields.Add(prefabField);
-            var animationField = new ObjectField("预览动画配置") { objectType = typeof(CharacterAnimSet), allowSceneObjects = false, value = animationSet };
-            animationField.RegisterValueChangedCallback(e => { animationSet = e.newValue as CharacterAnimSet; RefreshPreview(); PreviewTargetChanged?.Invoke(prefab, animationSet); });
-            fields.Add(animationField);
+            fields.Add(profileField);
             var paths = AnchorPaths();
             if (!paths.Contains(Data.AnchorPath)) paths.Add(Data.AnchorPath);
             var anchor = new PopupField<string>("挂点", paths, Math.Max(0, paths.IndexOf(Data.AnchorPath)), value => value == "" ? "角色根" : Path.GetFileName(value), value => value == "" ? "角色根" : value)
@@ -225,30 +208,14 @@ namespace Zelda.Editor.Skills
         }
         private void OnUndo() { hasUnsavedChanges = JsonUtility.ToJson(Data) != savedJson || (string.IsNullOrEmpty(path) && !string.IsNullOrEmpty(Key)); if (fields != null) RebuildFields(); RefreshPreview(); Changed?.Invoke(Key, Data); }
 
-        private static CharacterAnimSet DefaultAnimationSet(GameObject target)
-        {
-            var view = target != null ? target.GetComponent<PlayerAnimView>() : null;
-            return view != null ? new SerializedObject(view).FindProperty("animationSet").objectReferenceValue as CharacterAnimSet : null;
-        }
-
         private List<string> AnchorPaths()
         {
             var result = new List<string> { "" };
+            var prefab = previewProfile != null ? previewProfile.Prefab : null;
             if (prefab != null)
                 foreach (Transform t in prefab.GetComponentsInChildren<Transform>(true))
                     if (t != prefab.transform) result.Add(AnimationUtility.CalculateTransformPath(t, prefab.transform));
             return result;
-        }
-        private static GameObject DefaultPrefab()
-        {
-            try
-            {
-                string file = Path.Combine(ConfigBuildProcessor.ConfigDirectory, "Actors", "Player.json");
-                var actor = JsonUtility.FromJson<ActorConfig>(File.ReadAllText(file));
-                string key = actor.Components.FirstOrDefault(c => c.Type == nameof(PrefabComp))?.Prefab?.PrefabKey;
-                return AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(key));
-            }
-            catch (Exception) { return null; }
         }
         private void ReloadLibrary()
         {
@@ -327,7 +294,7 @@ namespace Zelda.Editor.Skills
         private void RefreshPreview()
         {
             if (preview == null) return;
-            preview.Refresh(prefab, skillKey, skill, Key, Data, tick, animationSet);
+            preview.Refresh(previewProfile, skillKey, skill, Key, Data, tick);
             previewContainer?.MarkDirtyRepaint(); UpdateStatus();
         }
     }

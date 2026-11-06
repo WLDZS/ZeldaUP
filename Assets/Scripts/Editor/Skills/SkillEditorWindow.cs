@@ -44,8 +44,7 @@ namespace Zelda.Editor.Skills
         private SkillTimelineView timeline;
         private SkillGraphView graphView;
         [SerializeField] private int previewTick;
-        [SerializeField] private GameObject previewPrefab;
-        [SerializeField] private CharacterAnimSet previewAnimations;
+        [SerializeField] private SkillPreviewProfile previewProfile;
         [SerializeField] private HitDetectorEditorWindow detectorEditor;
         private SkillHitPreview skillPreview;
         private IMGUIContainer previewViewport;
@@ -85,17 +84,6 @@ namespace Zelda.Editor.Skills
                 detectorEditor.Changed += OnDetectorChanged;
                 detectorEditor.PreviewTargetChanged += OnPreviewTargetChanged;
                 OnDetectorChanged(detectorEditor.SelectedKey, detectorEditor.PreviewData);
-            }
-            if (previewPrefab == null)
-            {
-                string actorPath = Path.Combine(Zelda.Editor.Catalogs.ConfigBuildProcessor.ConfigDirectory, "Actors", "Player.json");
-                if (File.Exists(actorPath))
-                {
-                    var actor = JsonUtility.FromJson<ActorConfig>(File.ReadAllText(actorPath));
-                    string prefabKey = actor.Components.FirstOrDefault(c => c.Type == "PrefabComp")?.Prefab?.PrefabKey;
-                    previewPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(prefabKey ?? ""));
-                    ResolvePreviewAnimations();
-                }
             }
             if (!loaded)
             {
@@ -272,22 +260,14 @@ namespace Zelda.Editor.Skills
             var content = new VisualElement(); content.AddToClassList("skill-content-pane");
             split.Add(previewPane); split.Add(content); workspace.Add(split);
             var target = new VisualElement(); target.AddToClassList("skill-preview-target");
-            var model = new ObjectField("预览模型") { objectType = typeof(GameObject), allowSceneObjects = false, value = previewPrefab };
-            model.RegisterValueChangedCallback(evt =>
+            var profile = new ObjectField("预览配置") { objectType = typeof(SkillPreviewProfile), allowSceneObjects = false, value = previewProfile };
+            profile.RegisterValueChangedCallback(evt =>
             {
-                previewPrefab = evt.newValue as GameObject; ResolvePreviewAnimations();
-                if (detectorEditor != null) detectorEditor.SetPreviewTarget(previewPrefab, previewAnimations);
-                RefreshDocument();
-            });
-            target.Add(model);
-            var animations = new ObjectField("动画配置") { objectType = typeof(CharacterAnimSet), allowSceneObjects = false, value = previewAnimations };
-            animations.RegisterValueChangedCallback(evt =>
-            {
-                previewAnimations = evt.newValue as CharacterAnimSet;
-                if (detectorEditor != null) detectorEditor.SetPreviewTarget(previewPrefab, previewAnimations);
+                previewProfile = evt.newValue as SkillPreviewProfile;
+                if (detectorEditor != null) detectorEditor.SetPreviewTarget(previewProfile);
                 RefreshSkillPreview();
             });
-            target.Add(animations);
+            target.Add(profile);
             previewPane.Add(target);
             var controls = new Toolbar();
             previewPlayButton = new ToolbarButton(() =>
@@ -614,7 +594,7 @@ namespace Zelda.Editor.Skills
                 detectorEditor.PreviewTargetChanged -= OnPreviewTargetChanged;
             }
             detectorEditor = HitDetectorEditorWindow.Open(detectorKey, graphMode ? "" : key, graphMode ? null : skill, previewTick);
-            detectorEditor.SetPreviewTarget(previewPrefab, previewAnimations);
+            detectorEditor.SetPreviewTarget(previewProfile);
             detectorEditor.Saved += OnDetectorsSaved;
             detectorEditor.Changed += OnDetectorChanged;
             detectorEditor.PreviewTargetChanged += OnPreviewTargetChanged;
@@ -632,9 +612,9 @@ namespace Zelda.Editor.Skills
             detectorDraftKey = detectorKey; detectorDraft = data; RefreshSkillPreview();
         }
 
-        private void OnPreviewTargetChanged(GameObject model, CharacterAnimSet animations)
+        private void OnPreviewTargetChanged(SkillPreviewProfile profile)
         {
-            previewPrefab = model; previewAnimations = animations; RefreshDocument();
+            previewProfile = profile; RefreshDocument();
         }
 
         private void SetPreviewTick(int tick, bool stopPlayback = true)
@@ -645,12 +625,6 @@ namespace Zelda.Editor.Skills
             timeline?.SetPlayhead(previewTick);
             if (detectorEditor != null) detectorEditor.SetTick(previewTick);
             RefreshSkillPreview();
-        }
-
-        private void ResolvePreviewAnimations()
-        {
-            var view = previewPrefab != null ? previewPrefab.GetComponentInChildren<PlayerAnimView>(true) : null;
-            previewAnimations = view == null ? null : new SerializedObject(view).FindProperty("animationSet").objectReferenceValue as CharacterAnimSet;
         }
 
         private (string Key, HitDetectorData Data) PreviewDetector()
@@ -666,7 +640,7 @@ namespace Zelda.Editor.Skills
         {
             if (graphMode || skillPreview == null) return;
             var detector = PreviewDetector();
-            skillPreview.Refresh(previewPrefab, key, skill, detector.Key, detector.Data, previewTick, previewAnimations);
+            skillPreview.Refresh(previewProfile, key, skill, detector.Key, detector.Data, previewTick);
             if (previewStatus != null) previewStatus.text = string.IsNullOrEmpty(skillPreview.Status)
                 ? detector.Data == null && skill.Modules.Any(m => m.Type == "Hit") ? "请选择命中检测器"
                     : $"{previewTick} Tick · {(skillPreview.IsHitActive ? "Hit 生效" : "Hit 未生效")}" : skillPreview.Status;
