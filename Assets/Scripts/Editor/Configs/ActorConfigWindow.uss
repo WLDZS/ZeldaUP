@@ -32,6 +32,21 @@
     min-width: 250px;
 }
 
+.actor-config-preview {
+    min-height: 150px;
+}
+
+.actor-config-preview-viewport {
+    flex-grow: 1;
+    min-height: 100px;
+    overflow: hidden;
+}
+
+.actor-config-preview-status {
+    flex-shrink: 0;
+    white-space: normal;
+}
+
 .actor-config-search {
     margin: 4px;
     width: auto;
@@ -49,15 +64,14 @@
     min-height: 0;
 }
 
-.actor-config-list .unity-label {
-    padding-left: 6px;
-    -unity-text-align: middle-left;
-}
-
 .actor-config-parameters {
     flex-grow: 1;
     min-height: 0;
     padding: 4px 8px 8px;
+}
+
+.actor-config-fields {
+    flex-shrink: 0;
 }
 
 .actor-config-section {
@@ -72,9 +86,38 @@
 }
 
 .actor-config-dependencies {
-    padding: 0 8px 8px;
+    flex-shrink: 0;
+    padding: 0 0 8px;
     border-top-width: 1px;
     border-top-color: var(--unity-colors-window-border);
+}
+
+.actor-config-dependency {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 22px;
+    margin-bottom: 2px;
+}
+
+.actor-config-dependency > .unity-object-field {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.actor-config-dependency .unity-base-field__label {
+    min-width: 80px;
+    width: 80px;
+}
+
+.actor-config-dependency .unity-base-field__input {
+    min-width: 0;
+}
+
+.actor-config-dependency-status {
+    flex-shrink: 0;
+    margin-left: 6px;
 }
 
 .actor-config-validation {

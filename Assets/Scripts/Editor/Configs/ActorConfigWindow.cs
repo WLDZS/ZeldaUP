@@ -6,7 +6,6 @@ using System.Linq;
 using System.Reflection;
 using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -29,9 +28,17 @@ namespace Zelda.Editor.Configs
             public readonly string Description;
             public readonly string[] Dependencies;
             public readonly MemberInfo[] Members;
+            private readonly Type componentType;
+            private MonoScript script;
+
+            public MonoScript Script => script != null ? script : script = AssetDatabase.FindAssets($"t:MonoScript {componentType.Name}")
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Select(AssetDatabase.LoadAssetAtPath<MonoScript>)
+                .FirstOrDefault(value => value != null && value.GetClass() == componentType);
 
             public ComponentOption(Type componentType, ActorCompAttribute metadata)
             {
+                this.componentType = componentType;
                 Type = componentType.Name;
                 Label = metadata.Label;
                 Description = metadata.Description;
@@ -69,11 +76,16 @@ namespace Zelda.Editor.Configs
         private ToolbarMenu actorType;
         private ToolbarButton saveButton, removeButton;
         private ListView actorList, componentList;
-        private ScrollView inspector;
+        private VisualElement inspector;
         private VisualElement dependencies;
         private HelpBox validationMessage;
         private ToolbarToggle previewToggle;
-        private ActorConfigPreviewStage previewStage;
+        private ActorConfigPreview preview;
+        private TwoPaneSplitView previewSplit;
+        private IMGUIContainer previewViewport;
+        private Label previewStatus;
+        [SerializeField] private bool previewEnabled = true;
+        private bool? previewVisible;
 
         internal ActorConfig Config => _config;
         internal string ConfigName => string.IsNullOrEmpty(_filePath) ? "新建 Actor" : Path.GetFileNameWithoutExtension(_filePath);
@@ -105,7 +117,9 @@ namespace Zelda.Editor.Configs
             var content = rootVisualElement;
             content.Clear();
             content.AddToClassList("actor-config-window");
+            content.AddToClassList("editor-button-controls");
             content.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>(StylePath));
+            content.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/Scripts/Editor/Styles/EditorButtons.uss"));
             content.Add(CreateToolbar());
             var columns = new TwoPaneSplitView(0, 180, TwoPaneSplitViewOrientation.Horizontal)
                 { viewDataKey = "actor-config-columns" };
@@ -115,7 +129,15 @@ namespace Zelda.Editor.Configs
                 { viewDataKey = "actor-config-details" };
             details.AddToClassList("actor-config-split");
             details.Add(CreateComponentPane());
-            details.Add(CreateInspectorPane());
+            previewSplit = new TwoPaneSplitView(1, 240, TwoPaneSplitViewOrientation.Vertical)
+                { viewDataKey = "actor-config-preview-split" };
+            previewSplit.AddToClassList("actor-config-split");
+            previewSplit.AddToClassList("actor-config-inspector");
+            previewSplit.Add(CreateInspectorPane());
+            previewSplit.Add(CreatePreviewPane());
+            previewVisible = null;
+            previewSplit.RegisterCallback<GeometryChangedEvent>(_ => SetPreviewVisible(preview != null));
+            details.Add(previewSplit);
             columns.Add(details);
             content.Add(columns);
             validationMessage = new HelpBox("", HelpBoxMessageType.Error) { name = "validation" };
@@ -140,9 +162,10 @@ namespace Zelda.Editor.Configs
                     Changed();
                 }, _ => _config.ClassName == name ? DropdownMenuAction.Status.Checked : DropdownMenuAction.Status.Normal);
             toolbar.Add(actorType);
-            previewToggle = new ToolbarToggle { text = "场景预览", name = "scenePreview", tooltip = "在独立预览舞台中显示模型与碰撞体" };
+            previewToggle = new ToolbarToggle { text = "预览", name = "modelPreview", tooltip = "在面板中显示模型与碰撞体" };
             previewToggle.RegisterValueChangedCallback(evt =>
             {
+                previewEnabled = evt.newValue;
                 if (evt.newValue) RefreshPreview(open: true);
                 else ClosePreview();
             });
@@ -169,12 +192,13 @@ namespace Zelda.Editor.Configs
             search.RegisterValueChangedCallback(evt => { _search = evt.newValue; RefreshLibrary(); });
             search.AddToClassList("actor-config-search");
             pane.Add(search);
-            actorList = new ListView { name = "configs", fixedItemHeight = 24, selectionType = SelectionType.Single };
+            actorList = new ListView { name = "configs", fixedItemHeight = 32, selectionType = SelectionType.Single };
             actorList.AddToClassList("actor-config-list");
-            actorList.makeItem = () => new Label();
+            actorList.AddToClassList("editor-button-list");
+            actorList.makeItem = CreateListItem;
             actorList.bindItem = (element, index) =>
             {
-                ((Label)element).text = Path.GetFileNameWithoutExtension(_configFiles[index]);
+                ((Label)element[0]).text = Path.GetFileNameWithoutExtension(_configFiles[index]);
                 element.tooltip = _configFiles[index];
             };
             actorList.selectionChanged += items =>
@@ -197,15 +221,16 @@ namespace Zelda.Editor.Configs
             var pane = CreatePane("组件", "actor-config-components");
             componentList = new ListView
             {
-                name = "components", fixedItemHeight = 28, selectionType = SelectionType.Single,
+                name = "components", fixedItemHeight = 32, selectionType = SelectionType.Single,
                 reorderable = true, reorderMode = ListViewReorderMode.Simple
             };
             componentList.AddToClassList("actor-config-list");
-            componentList.makeItem = () => new Label();
+            componentList.AddToClassList("editor-button-list");
+            componentList.makeItem = CreateListItem;
             componentList.bindItem = (element, index) =>
             {
                 var option = Options.First(o => o.Type == _config.Components[index].Type);
-                ((Label)element).text = $"{index}: {option.Label}";
+                ((Label)element[0]).text = $"{index}: {option.Label}";
                 element.tooltip = option.Description + "\n" + option.Type;
             };
             componentList.selectionChanged += _ =>
@@ -234,13 +259,45 @@ namespace Zelda.Editor.Configs
         private VisualElement CreateInspectorPane()
         {
             var pane = CreatePane("组件参数", "actor-config-inspector");
-            inspector = new ScrollView { name = "parameters", viewDataKey = "actor-config-inspector-scroll" };
-            inspector.AddToClassList("actor-config-parameters");
-            pane.Add(inspector);
+            var scroll = new ScrollView { name = "parameters", viewDataKey = "actor-config-inspector-scroll" };
+            scroll.AddToClassList("actor-config-parameters");
+            inspector = new VisualElement(); inspector.AddToClassList("actor-config-fields");
+            scroll.Add(inspector);
             dependencies = new VisualElement { name = "dependencies" };
             dependencies.AddToClassList("actor-config-dependencies");
-            pane.Add(dependencies);
+            scroll.Add(dependencies);
+            pane.Add(scroll);
             return pane;
+        }
+
+        private VisualElement CreatePreviewPane()
+        {
+            var pane = CreatePane("预览", "actor-config-preview");
+            var toolbar = (Toolbar)pane[0];
+            toolbar.Add(new ToolbarSpacer { flex = true });
+            toolbar.Add(new ToolbarButton(() => { preview?.FrameModel(); previewViewport.MarkDirtyRepaint(); })
+                { text = "框选", tooltip = "框选模型与碰撞体，重置视角" });
+            previewViewport = new IMGUIContainer(() =>
+            {
+                preview?.Draw(previewViewport.contentRect);
+                if (previewStatus != null) previewStatus.text = preview?.Status ?? "";
+            })
+            {
+                name = "actorPreview",
+                tooltip = "拖动旋转 · 中键平移 · 滚轮缩放。选中碰撞体时左键拖手柄，Alt + 左键旋转视角。"
+            };
+            previewViewport.AddToClassList("actor-config-preview-viewport"); pane.Add(previewViewport);
+            previewStatus = new Label(); previewStatus.AddToClassList("actor-config-preview-status"); pane.Add(previewStatus);
+            return pane;
+        }
+
+        private static VisualElement CreateListItem()
+        {
+            var item = new VisualElement();
+            var label = new Label();
+            label.AddToClassList("editor-button-item");
+            item.Add(label);
+            return item;
         }
 
         private static VisualElement CreatePane(string title, string className)
@@ -278,10 +335,18 @@ namespace Zelda.Editor.Configs
             if (option.Dependencies.Length == 0) dependencies.Add(new Label("无"));
             foreach (string dependency in option.Dependencies)
             {
-                string label = Options.FirstOrDefault(o => o.Type == dependency)?.Label ?? dependency;
+                ComponentOption dependencyOption = Options.FirstOrDefault(o => o.Type == dependency);
                 bool added = _config.Components.Any(c => c.Type == dependency);
-                if (added) dependencies.Add(new Label(label + "：已添加") { tooltip = dependency });
-                else dependencies.Add(new HelpBox(label + "：缺失", HelpBoxMessageType.Warning));
+                var row = new VisualElement(); row.AddToClassList("actor-config-dependency");
+                var reference = new ObjectField(dependencyOption?.Label ?? dependency)
+                {
+                    objectType = typeof(MonoScript), allowSceneObjects = false,
+                    value = dependencyOption?.Script, tooltip = dependency
+                };
+                reference.SetEnabled(false);
+                row.Add(reference);
+                var status = new Label(added ? "已添加" : "缺失"); status.AddToClassList("actor-config-dependency-status"); row.Add(status);
+                dependencies.Add(row);
             }
         }
 
@@ -584,12 +649,13 @@ namespace Zelda.Editor.Configs
         {
             RefreshLibrary();
             if (inspector != null) RefreshPanel();
-            if (previewStage != null) previewStage.Refresh(reloadModel: true);
+            if (preview != null) { preview.Refresh(reloadModel: true); previewViewport?.MarkDirtyRepaint(); }
         }
 
         private void OnPlayModeChanged(PlayModeStateChange state)
         {
             if (state == PlayModeStateChange.ExitingEditMode) ClosePreview();
+            else if (state == PlayModeStateChange.EnteredEditMode) RefreshPreview();
         }
 
         private void RefreshPreview(bool open = false)
@@ -599,24 +665,27 @@ namespace Zelda.Editor.Configs
                 || component.Type == nameof(PrefabComp) && !string.IsNullOrEmpty(component.Prefab?.PrefabKey))
                 && string.IsNullOrEmpty(Validate(_config));
             previewToggle?.SetEnabled(available);
-            if (!available) ClosePreview();
-            else if (previewStage != null) previewStage.Refresh();
-            else if (open) previewStage = ActorConfigPreviewStage.Open(this);
-            previewToggle?.SetValueWithoutNotify(previewStage != null);
+            if (open) previewEnabled = true;
+            if (!available || !previewEnabled) { ClosePreview(); return; }
+            preview ??= new ActorConfigPreview(this);
+            preview.Refresh();
+            SetPreviewVisible(true);
+            previewViewport?.MarkDirtyRepaint();
+            previewToggle?.SetValueWithoutNotify(true);
         }
 
         private void ClosePreview()
         {
-            if (previewStage != null && StageUtility.GetCurrentStage() == previewStage) StageUtility.GoBackToPreviousStage();
-            previewStage = null;
+            preview?.Dispose(); preview = null;
+            SetPreviewVisible(false);
             previewToggle?.SetValueWithoutNotify(false);
         }
 
-        internal void PreviewClosed(ActorConfigPreviewStage stage)
+        private void SetPreviewVisible(bool visible)
         {
-            if (previewStage != stage) return;
-            previewStage = null;
-            previewToggle?.SetValueWithoutNotify(false);
+            if (previewSplit?.fixedPane == null || previewVisible == visible) return;
+            previewVisible = visible;
+            if (visible) previewSplit.UnCollapse(); else previewSplit.CollapseChild(1);
         }
 
         internal void ApplyPreviewConfig(ActorConfig value)

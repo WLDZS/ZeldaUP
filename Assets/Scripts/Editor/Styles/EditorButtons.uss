@@ -1,0 +1,49 @@
+.editor-button-list .unity-collection-view__item {
+    background-color: transparent;
+}
+
+.editor-button-list .unity-collection-view__item > .editor-button-item {
+    flex-grow: 1;
+    margin: 2px 4px;
+    padding-left: 8px;
+    border-width: 1px;
+    border-color: var(--unity-colors-button-border);
+    border-radius: 3px;
+    background-color: var(--unity-colors-button-background);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-align: middle-left;
+}
+
+.editor-button-list .unity-collection-view__item:hover > .editor-button-item {
+    background-color: var(--unity-colors-button-background-hover);
+}
+
+.editor-button-list .unity-collection-view__item--selected > .editor-button-item {
+    border-color: var(--unity-colors-highlight-background);
+    background-color: var(--unity-colors-button-background-pressed);
+}
+
+.editor-button-controls .unity-toolbar-button,
+.editor-button-controls .unity-toolbar-menu,
+.editor-button-controls .unity-toolbar-toggle {
+    margin: 1px 2px;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: var(--unity-colors-button-border);
+    background-color: var(--unity-colors-button-background);
+}
+
+.editor-button-controls .unity-toolbar-button:hover:enabled,
+.editor-button-controls .unity-toolbar-menu:hover:enabled,
+.editor-button-controls .unity-toolbar-toggle:hover:enabled {
+    background-color: var(--unity-colors-button-background-hover);
+}
+
+.editor-button-controls .unity-toolbar-button:active:enabled,
+.editor-button-controls .unity-toolbar-menu:active:enabled,
+.editor-button-controls .unity-toolbar-toggle:active:enabled,
+.editor-button-controls .unity-toolbar-toggle:checked:enabled {
+    border-color: var(--unity-colors-highlight-background);
+    background-color: var(--unity-colors-button-background-pressed);
+}

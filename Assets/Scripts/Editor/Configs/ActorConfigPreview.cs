@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Zelda.Editor.Physics;
+using Zelda.Editor.Preview;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
@@ -15,119 +15,82 @@ using Zelda.Simulation.Physics;
 
 namespace Zelda.Editor.Configs
 {
-    internal sealed class ActorConfigPreviewStage : PreviewSceneStage
+    internal sealed class ActorConfigPreview : IDisposable
     {
-        private const string GroundMaterialPath = "Assets/GameAsset/Environment/Materials/CheckerGrid.mat";
-        [SerializeField] private ActorConfigWindow owner;
+        private readonly ActorConfigWindow owner;
+        private readonly ModelPreviewViewport viewport = new();
         private readonly BoxBoundsHandle boxHandle = new();
         private readonly List<Mesh> ownedMeshes = new();
-        private readonly List<(SceneView View, bool Lighting, bool Gizmos, bool Mode2D)> viewSettings = new();
         private GameObject model, prefab;
         private Bounds bounds;
         private string configName;
+        private bool disposed;
+        public string Status { get; private set; } = "";
 
-        internal static ActorConfigPreviewStage Open(ActorConfigWindow owner)
-        {
-            var stage = CreateInstance<ActorConfigPreviewStage>();
-            stage.owner = owner;
-            StageUtility.GoToStage(stage, true);
-            return stage;
-        }
+        public ActorConfigPreview(ActorConfigWindow owner) => this.owner = owner;
 
-        protected override bool OnOpenStage()
+        public void Refresh(bool reloadModel = false)
         {
-            if (!base.OnOpenStage()) return false;
-            var floor = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            SceneManager.MoveGameObjectToScene(floor, scene);
-            floor.name = "棋盘地面";
-            floor.hideFlags = HideFlags.DontSave | HideFlags.NotEditable;
-            floor.transform.position = Vector3.down * .005f;
-            floor.transform.localScale = new Vector3(3.6f, 1, 3.6f);
-            floor.GetComponent<Renderer>().sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(GroundMaterialPath);
-            DestroyImmediate(floor.GetComponent<Collider>());
-            SceneView.duringSceneGui += OnSceneGUI;
-            Refresh();
-            return true;
-        }
-
-        protected override void OnCloseStage()
-        {
-            SceneView.duringSceneGui -= OnSceneGUI;
-            base.OnCloseStage();
-            ClearMeshes();
-            foreach (var settings in viewSettings)
+            Status = "";
+            try
             {
-                if (settings.View == null) continue;
-                settings.View.sceneLighting = settings.Lighting;
-                settings.View.drawGizmos = settings.Gizmos;
-                settings.View.in2DMode = settings.Mode2D;
-            }
-            viewSettings.Clear();
-            if (owner != null) owner.PreviewClosed(this);
-        }
+                string key = owner.Config.Components.FirstOrDefault(c => c.Type == nameof(PrefabComp))?.Prefab?.PrefabKey ?? "";
+                string path = AssetDatabase.GUIDToAssetPath(key);
+                if (string.IsNullOrEmpty(path)) path = key;
+                var asset = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                bool reframe = configName != owner.ConfigName || asset != prefab || reloadModel;
+                if (asset != prefab || reloadModel) BuildModel(asset);
 
-        protected override GUIContent CreateHeaderContent() => new("Actor 配置预览");
-
-        protected override void OnFirstTimeOpenStageInSceneView(SceneView sceneView)
-        {
-            viewSettings.Add((sceneView, sceneView.sceneLighting, sceneView.drawGizmos, sceneView.in2DMode));
-            sceneView.sceneLighting = false;
-            sceneView.in2DMode = false;
-            sceneView.drawGizmos = true;
-            Frame(sceneView);
-        }
-
-        internal void Refresh(bool reloadModel = false)
-        {
-            string key = owner.Config.Components.FirstOrDefault(c => c.Type == nameof(PrefabComp))?.Prefab?.PrefabKey ?? "";
-            string path = AssetDatabase.GUIDToAssetPath(key);
-            if (string.IsNullOrEmpty(path)) path = key;
-            var asset = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (asset != prefab || reloadModel) BuildModel(asset);
-
-            bool hasBounds = false;
-            bounds = default;
-            void Include(Bounds value)
-            {
-                if (hasBounds) bounds.Encapsulate(value);
-                else { bounds = value; hasBounds = true; }
-            }
-            if (model != null)
-                foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>()) Include(renderer.bounds);
-            foreach (CompConfig component in owner.Config.Components)
-            {
-                Aabb? box = component.Type == nameof(BoxColliderComp)
-                    ? (component.BoxCollider ?? new BoxColliderConfig()).CreateShape(FixVector3.Zero).Bounds
-                    : component.Type == nameof(CapsuleColliderComp)
-                        ? (component.CapsuleCollider ?? new CapsuleColliderConfig()).CreateShape(FixVector3.Zero).Bounds : null;
-                if (!box.HasValue) continue;
-                Vector3 min = PhysicsGizmos.Vector(box.Value.Min), max = PhysicsGizmos.Vector(box.Value.Max);
-                Include(new Bounds((min + max) * .5f, max - min));
-            }
-            if (!hasBounds) bounds = new Bounds(Vector3.up, Vector3.one * 2);
-            if (configName != owner.ConfigName)
-            {
-                bool reframe = configName != null;
+                bool hasBounds = false;
+                bounds = default;
+                void Include(Bounds value)
+                {
+                    if (hasBounds) bounds.Encapsulate(value);
+                    else { bounds = value; hasBounds = true; }
+                }
+                if (model != null)
+                    foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>()) Include(renderer.bounds);
+                foreach (CompConfig component in owner.Config.Components)
+                {
+                    Aabb? box = component.Type == nameof(BoxColliderComp)
+                        ? (component.BoxCollider ?? new BoxColliderConfig()).CreateShape(FixVector3.Zero).Bounds
+                        : component.Type == nameof(CapsuleColliderComp)
+                            ? (component.CapsuleCollider ?? new CapsuleColliderConfig()).CreateShape(FixVector3.Zero).Bounds : null;
+                    if (!box.HasValue) continue;
+                    Vector3 min = PhysicsGizmos.Vector(box.Value.Min), max = PhysicsGizmos.Vector(box.Value.Max);
+                    Include(new Bounds((min + max) * .5f, max - min));
+                }
+                if (!hasBounds) bounds = new Bounds(Vector3.up, Vector3.one * 2);
                 configName = owner.ConfigName;
-                Scene previewScene = scene;
-                previewScene.name = "Actor 预览 · " + configName;
-                if (reframe && StageUtility.GetCurrentStage() == this && SceneView.lastActiveSceneView != null)
-                    Frame(SceneView.lastActiveSceneView);
+                if (reframe) FrameModel();
             }
-            SceneView.RepaintAll();
+            catch (Exception error) when (error is ArgumentException || error is OverflowException)
+            {
+                Status = error.Message;
+            }
         }
 
-        private void Frame(SceneView view)
+        public void FrameModel() => viewport.Frame(bounds);
+
+        public void Draw(Rect rect)
         {
-            view.pivot = bounds.center;
-            view.rotation = Quaternion.Euler(12, 155, 0);
-            view.size = Mathf.Max(.5f, bounds.extents.magnitude * 1.5f);
-            view.orthographic = false;
+            string selected = owner.SelectedComponentType;
+            bool editable = selected == nameof(BoxColliderComp) || selected == nameof(CapsuleColliderComp);
+            viewport.Draw(rect, DrawOverlay, editable);
+        }
+
+        public void Dispose()
+        {
+            if (disposed) return;
+            disposed = true;
+            if (model != null) UnityEngine.Object.DestroyImmediate(model);
+            ClearMeshes();
+            viewport.Dispose();
         }
 
         private void BuildModel(GameObject asset)
         {
-            if (model != null) DestroyImmediate(model);
+            if (model != null) UnityEngine.Object.DestroyImmediate(model);
             ClearMeshes();
             prefab = asset;
             if (asset == null) return;
@@ -167,19 +130,19 @@ namespace Zelda.Editor.Configs
         private GameObject CreateObject(string name)
         {
             var result = new GameObject(name) { hideFlags = HideFlags.DontSave | HideFlags.NotEditable };
-            SceneManager.MoveGameObjectToScene(result, scene);
+            SceneManager.MoveGameObjectToScene(result, viewport.Renderer.camera.scene);
             return result;
         }
 
         private void ClearMeshes()
         {
-            foreach (Mesh mesh in ownedMeshes) DestroyImmediate(mesh);
+            foreach (Mesh mesh in ownedMeshes) UnityEngine.Object.DestroyImmediate(mesh);
             ownedMeshes.Clear();
         }
 
-        private void OnSceneGUI(SceneView view)
+        private void DrawOverlay()
         {
-            if (owner == null || StageUtility.GetCurrentStage() != this) return;
+            if (owner == null) return;
             CompareFunction previous = Handles.zTest;
             try
             {
@@ -211,7 +174,7 @@ namespace Zelda.Editor.Configs
             }
             catch (Exception error) when (error is ArgumentException || error is OverflowException)
             {
-                Handles.Label(Vector3.up * 2, error.Message);
+                Status = error.Message;
             }
             finally { Handles.zTest = previous; }
         }
