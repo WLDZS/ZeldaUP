@@ -26,7 +26,8 @@ public sealed class GameClient : MonoBehaviour
             var actorConfigs = new Dictionary<string, ActorConfig>(StringComparer.Ordinal);
             var skillConfigs = new List<SkillConfig>();
             var skillGraphs = new List<SkillGraphConfig>();
-            foreach (string group in new[] { "Actors", "Worlds", "Skills", "SkillGraphs" })
+            var hitDetectors = new List<HitDetectorConfig>();
+            foreach (string group in new[] { "Actors", "Worlds", "Skills", "SkillGraphs", "HitDetectors" })
             {
                 foreach (TextAsset asset in Resources.LoadAll<TextAsset>("Configs/" + group))
                 {
@@ -37,9 +38,11 @@ public sealed class GameClient : MonoBehaviour
                         skillConfigs.Add(JsonUtility.FromJson<SkillConfigData>(asset.text).ToConfig(asset.name));
                     else if (group == "SkillGraphs")
                         skillGraphs.Add(JsonUtility.FromJson<SkillGraphConfigData>(asset.text).ToConfig(asset.name));
+                    else if (group == "HitDetectors")
+                        hitDetectors.Add(JsonUtility.FromJson<HitDetectorData>(asset.text).ToConfig(asset.name));
                 }
             }
-            var skills = new SkillLibrary(skillConfigs, skillGraphs);
+            var skills = new SkillLibrary(skillConfigs, skillGraphs, hitDetectors);
             string configHash = ConfigFingerprint.Compute(configs);
             if (!Proc.Connect(serverAddress, serverPort, actorConfigs, skills, configHash, this)) enabled = false;
         }
