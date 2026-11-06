@@ -168,10 +168,11 @@ public sealed class PlayerAnimView : ActorView, IDisposable
 
         if (source?.CurrentSkill is Skill skill)
             foreach (ISkillModule module in skill.Modules)
-                if (module is AnimationModule animation && animation.IsPlaying)
+                if (module is AnimationModule animation && (animation.IsPlaying
+                    || (skill.ElapsedTicks == 0 && animation.Config.StartTick == 0)))
                 {
                     int duration = animation.Config.EndTick - animation.Config.StartTick;
-                    float phase = (animation.ElapsedTicks - 1f + fraction) / duration;
+                    float phase = animation.IsPlaying ? (animation.ElapsedTicks - 1f + fraction) / duration : 0f;
                     _animationPlayer.ApplySkill(animation.Config.AnimationKey, phase, deltaTime, snap);
                     return;
                 }
