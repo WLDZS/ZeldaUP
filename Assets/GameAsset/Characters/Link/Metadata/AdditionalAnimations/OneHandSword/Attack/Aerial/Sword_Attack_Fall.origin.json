@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Attack_Fall.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_Attack_FallInfo.json",
+    "sourceFbxSha256": "b77a3a0610f6dd5859719cf3012d8f79ee6dc1be812fe84e6cef63f514e29129",
+    "sourceInfoSha256": "98bb8029bd133a62933a76b7bd7af70c8ef390e9fa0393692ac27b7d582fe28b",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Aerial/Sword_Attack_Fall.anim"
+}

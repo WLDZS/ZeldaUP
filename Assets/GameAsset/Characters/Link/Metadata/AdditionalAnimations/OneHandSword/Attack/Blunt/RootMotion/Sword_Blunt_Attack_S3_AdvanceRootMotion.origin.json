@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Blunt_Attack_S3_Advance_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_Blunt_Attack_S3_AdvanceRootMotionInfo.json",
+    "sourceFbxSha256": "1fd62a5d2a14e2ec846acab3510ad7961eb2435ed65a7446c93535397ca7236e",
+    "sourceInfoSha256": "d94c1c2dee7410dc762211fc4ac7d4db9db159ff2941f8c12c0b3fb7c7ef78bf",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/RootMotion/Sword_Blunt_Attack_S3_AdvanceRootMotion.anim"
+}

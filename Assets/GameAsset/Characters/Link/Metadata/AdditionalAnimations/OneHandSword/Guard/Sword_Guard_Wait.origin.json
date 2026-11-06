@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Guard_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_Guard_WaitInfo.json",
+    "sourceFbxSha256": "543fe715f07587d6dbc293cc034a7d79c82f26ab16748370b90d6b5d5f6443db",
+    "sourceInfoSha256": "e8af9c65770cc3cb067652d11a7fda99b9e4e828709f2b0ddbc8ceec38f216b7",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Wait.anim"
+}

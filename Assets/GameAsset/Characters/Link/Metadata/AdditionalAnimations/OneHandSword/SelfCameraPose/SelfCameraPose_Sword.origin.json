@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_SelfCameraPose_Sword.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/SelfCameraPose_SwordInfo.json",
+    "sourceFbxSha256": "205906397e7c6bca29c2b4a56655fd92b669f5173fd30e6358a2ec8483f85565",
+    "sourceInfoSha256": "e8542961dcfd407d058a557055d8dde7a8f5c9341fcae71c9b36f428a7ee7027",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SelfCameraPose/SelfCameraPose_Sword.anim"
+}

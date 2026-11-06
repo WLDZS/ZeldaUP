@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Nml_Move_Dash_D45_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Nml_Move_Dash_D45RootMotionInfo.json",
+    "sourceFbxSha256": "bde9841b12b51a03d39614db3120eea10dca7aeba115ace0cf78348d92762751",
+    "sourceInfoSha256": "6697c175be76eec1af1df9c20a6883e43151c3f201042bbda369e8b69b11d614",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Dash_D45RootMotion.anim"
+}

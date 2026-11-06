@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_PauseMenu_Equip_Sword.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/PauseMenu_Equip_SwordInfo.json",
+    "sourceFbxSha256": "08a59fe9b211bf4c43da350800fda846208fda4858e06e0d4831b176e68446f0",
+    "sourceInfoSha256": "f1e028f2177ab08fc0f09be2e66f1e06fb76fb3b799188973457ee48fd219829",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/MenuPose/PauseMenu_Equip_Sword.anim"
+}

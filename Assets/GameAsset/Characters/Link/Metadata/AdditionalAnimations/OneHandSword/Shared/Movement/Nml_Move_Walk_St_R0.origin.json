@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Nml_Move_Walk_St_R0.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Nml_Move_Walk_St_R0Info.json",
+    "sourceFbxSha256": "d6e3b7c251c19f84a47cfa401b7937466bcb2a554c0751dd5942b2fe08014744",
+    "sourceInfoSha256": "a084f420a0b633e1cbea8d66e6bc89baae3ce31062b04583285fa77be6c5ad2b",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_St_R0.anim"
+}

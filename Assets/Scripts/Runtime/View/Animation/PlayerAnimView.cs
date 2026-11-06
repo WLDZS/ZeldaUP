@@ -1,8 +1,11 @@
 using System;
+using System.IO;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Zelda.Simulation.Actors;
 using Zelda.Simulation.Components;
+using Zelda.Simulation.Configs;
+using Zelda.Simulation.Skills;
 
 /// <summary>通过 ActorView 绑定 Actor，将逻辑状态交给独立动画状态与 Animator 播放器。</summary>
 [DisallowMultipleComponent]
@@ -26,11 +29,27 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     [SerializeField, FormerlySerializedAs("settings"), InspectorName("角色动画配置")]
     private CharacterAnimSet animationSet;
 
+    [SerializeField, InspectorName("武器")]
+    private Transform weapon;
+
+    [SerializeField, InspectorName("手部挂点")]
+    private Transform handSocket;
+
+    [SerializeField, InspectorName("收刀挂点")]
+    private Transform sheathSocket;
+
     // 逻辑组件引用
     private PlayerComp _player;
     private PlayerMoveComp _movement;
     private InputStateComp _input;
     private TransformComp _logicTransform;
+    private SkillComp _skill;
+    private WeaponComp _weaponState;
+    private bool _weaponConfigured;
+
+    // 远端使用独立组件解析确认快照，绝不推进此组件或读取预测头的技能进度。
+    private SkillComp _confirmedSkill;
+    private byte[] _confirmedSkillSnapshot;
 
     // 角色独立的播放状态
     private PlayerAnimState _state;
@@ -42,6 +61,20 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         _movement = actor.Components.Get<PlayerMoveComp>();
         _input = actor.Components.Get<InputStateComp>();
         _logicTransform = actor.Components.Get<TransformComp>();
+        _skill = actor.Components.Get<SkillComp>();
+        _weaponState = actor.Components.Get<WeaponComp>();
+        // 旧预制体三个引用都未配置时沿用旧表现；只配置一部分属于装配错误。
+        _weaponConfigured = weapon != null || handSocket != null || sheathSocket != null;
+        if (_weaponConfigured && (weapon == null || handSocket == null || sheathSocket == null || _weaponState == null))
+            throw new InvalidOperationException("武器表现需要完整的武器、手部与收刀挂点，以及 WeaponComp。 ");
+        _confirmedSkill = null;
+        _confirmedSkillSnapshot = null;
+        if (_skill != null)
+        {
+            _confirmedSkill = new SkillComp();
+            _confirmedSkill.ApplyConfig(new CompConfig { SkillGraphKey = _skill.StateMachine?.Config.Key });
+            _confirmedSkill.Init(actor);
+        }
 
         // 覆盖控制器属于当前角色；重复绑定同一配置时复用，不修改共享资源。
         if (_animationPlayer == null || !_animationPlayer.IsBoundTo(animator, animationSet))
@@ -79,12 +112,80 @@ public sealed class PlayerAnimView : ActorView, IDisposable
             visualRoot.rotation, deltaTime, snapFacing, Timeline != null ? Timeline.Current.IsGrounded : _movement.IsGrounded, velocity.y);
         if (snapFacing || deltaTime > 0f)
             visualRoot.rotation = frame.FacingRotation;
+        ApplyWeaponPresentation();
         _animationPlayer.Apply(frame, deltaTime);
+        ApplySkillPresentation(deltaTime, snapFacing);
+    }
+
+    private void ApplyWeaponPresentation()
+    {
+        // 控制关系尚未确定或远端没有确认时间线时，不能读取远端预测头的武器状态。
+        bool local = Actor.World.LocalActorId != 0 && Actor.Id == Actor.World.LocalActorId;
+        bool drawn = Timeline != null ? Timeline.Current.WeaponDrawn
+            : local && _weaponState != null && _weaponState.IsDrawn;
+        if (_weaponConfigured)
+        {
+            Transform target = drawn ? handSocket : sheathSocket;
+            if (weapon.parent != target)
+            {
+                weapon.SetParent(target, false);
+                weapon.localPosition = Vector3.zero;
+                weapon.localRotation = Quaternion.identity;
+                weapon.localScale = Vector3.one;
+            }
+        }
+        var direction = Timeline != null ? Timeline.Current.MoveDirection
+            : local ? new Vector3(_input.MoveX.ToFloat(), 0f, _input.MoveZ.ToFloat()) : Vector3.zero;
+        bool run = Timeline != null ? Timeline.Current.RunPressed : local && _input.RunPressed;
+        // 模拟摇杆保留幅度；键盘走路映射到低输入侧，Shift 跑步映射到全幅度。
+        float amount = Mathf.Clamp01(direction.magnitude) * (run ? 1f : 0.5f);
+        _animationPlayer.ApplyWeapon(drawn, amount);
+    }
+
+    private void ApplySkillPresentation(float deltaTime, bool snap)
+    {
+        SkillComp source = _skill;
+        float fraction = 0f;
+        // 远端尚未建立确认时间线时先保持移动表现，不能短暂显示预测头中的攻击。
+        if (Timeline == null && (Actor.World.LocalActorId == 0 || Actor.Id != Actor.World.LocalActorId))
+            source = null;
+        if (Timeline != null)
+        {
+            byte[] snapshot = Timeline.Current.SkillSnapshot;
+            source = snapshot == null ? null : _confirmedSkill;
+            fraction = Timeline.Current.SkillTickFraction;
+            if (source != null && !ReferenceEquals(snapshot, _confirmedSkillSnapshot))
+            {
+                using (var stream = new MemoryStream(snapshot, false))
+                using (var reader = new BinaryReader(stream))
+                {
+                    source.ReadSnapshot(reader);
+                    if (stream.Position != stream.Length) throw new InvalidDataException("技能表现快照长度不匹配。");
+                }
+                _confirmedSkillSnapshot = snapshot;
+            }
+        }
+
+        if (source?.CurrentSkill is Skill skill)
+            foreach (ISkillModule module in skill.Modules)
+                if (module is AnimationModule animation && animation.IsPlaying)
+                {
+                    int duration = animation.Config.EndTick - animation.Config.StartTick;
+                    float phase = (animation.ElapsedTicks - 1f + fraction) / duration;
+                    _animationPlayer.ApplySkill(animation.Config.AnimationKey, phase, deltaTime, snap);
+                    return;
+                }
+        _animationPlayer.ApplySkill(null, 0f, deltaTime, snap);
     }
 
     public void Dispose()
     {
         _state = null;
+        _skill = null;
+        _weaponState = null;
+        _weaponConfigured = false;
+        _confirmedSkill = null;
+        _confirmedSkillSnapshot = null;
         _animationPlayer?.Dispose();
         _animationPlayer = null;
     }

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Nml_LockonBattleToWait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Nml_LockonBattleToWaitInfo.json",
+    "sourceFbxSha256": "228118d0e963ce5e188bfff8e87289c4f9a34f705930a4ce137b025f9f8c302d",
+    "sourceInfoSha256": "320543c2164b355a1e25f230a73bb7819f043dcda87cc82e91d76f3e514642fa",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattleToWait.anim"
+}

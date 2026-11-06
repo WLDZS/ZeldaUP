@@ -1,0 +1,140 @@
+单手剑动画素材选片与 AS 使用证据
+
+本目录只读取既有原版 Player.root.json / animation_catalog.json，并整理选片依据。
+没有操作 Unity，没有修改现有 Assets，也没有实现攻击或装备系统。
+
+结果入口
+
+Mapping.json
+  focusCommands：48 个相关命令在 WeaponType=1 分支的动画、选路路径、事件和 FrameController。
+  equipLeaves / equipSwitchMarkers：拔收剑叶节点与武器状态事件。
+  dashAttack：CutDash 对应节点、完整原始事件。
+  singleHandSwordNamedCatalog：164 条带 Sword 且不含 Lsword 的源素材；包含马背、拍照等可选场景，不能无区别当作地面普攻。
+  supplementalWithoutSwordKeyword：132 条由命令图查到的共享依赖，标明地面/锁定/蓄力/蹲行/盾/空手/马背等用途。
+  prioritySharedBaseClips：29 条与当前地面持剑动作关系直接的基础补选素材。
+  selectedNodes、partialMasks、boneGroups：保留原始节点和掩码证据。
+
+build_mapping.py 可从既有解码重新生成 Mapping.json。
+命令路径表示图结构可达性，只固定WeaponType=1；其他参数的互斥条件没有进行完整求解。
+单个叶节点可被多条状态路径共享，第一条结构路径不能当成完整可执行状态规则。
+
+1. 拔剑与收剑
+
+拔剑源素材均为 32 帧：
+  Equip_Sword_On_Natural
+  Equip_Sword_On_Run
+  Equip_Sword_On_Lockon
+  Equip_Sword_On_Lockon_NoGuard
+  Equip_Sword_On_Squat
+  Equip_Sword_On_Build
+  Equip_Sword_On_Run_Build
+  Equip_Sword_On_Lockon_Build
+  Equip_Sword_On_Lockon_NoGuard_Build
+  Equip_ShieldSword_On（特殊剑盾相关分支，亦为32帧）
+
+收剑源素材均为24帧：
+  Equip_Sword_Off_Natural
+  Equip_Sword_Off_Run
+  Equip_Sword_Off_Lockon
+  Equip_Sword_Off_Squat
+
+另有 Equip_Sword_Extinction_Natural / Run / Squat，各12帧。
+它们是武器燃烧时的灭火动作：WeaponBurn=true进入Sequential1267，先灭火再收剑；
+Extinction叶节点在frame4有FireExtinguish事件。不是剑模型消失，也不是标准归鞘动作的替代品。
+
+WeaponEquipOn(1131) / WeaponEquipOnUpper和Lower(4275) 进入相关选择图。
+WeaponEquipOff(1339) / WeaponEquipOffUpper和Lower(4420) 进入收武器选择图。
+Equip_ShieldSword_On的已查路径是EquipShield=false且WeaponGuardEnhance=true，
+不能仅按名字理解成左手盾和右手剑同时拔出。
+NoGuard分支出现在LockOnTarget=0、近乎无摇杆输入、BattleMode=true的路径；
+NoGuard不等同于文件名带NoShield的无盾专用动作。
+同一个 FSKA 可以被多个 AS 节点复用；不同节点的事件、起始帧与截断范围未必相同。
+
+可直接识别的装备状态事件：
+  常规 On 节点：WeaponDrawn，源frame0，参数[0]。
+  常规 Off 节点：WeaponHold，源frame4，参数[0]。
+  多数普通收剑节点由 FrameController 使用0..13帧；另一个分支使用0..14帧。
+  原始文件仍是24帧，应完整导出，运行时截断单独记录。
+
+WeaponDrawn / WeaponHold 是显式事件名。原生处理函数和实际骨骼重新挂接实现未恢复，
+不要把参数[0]改写成未经证实的槽位枚举，也不要说已经实现/验证了原版手/鞘切换。
+导出的 AnimationClip 本身不会因保留骨骼曲线就自动把武器从背部挂到手里。
+
+2. 跑步中突然攻击
+
+CutDash(3745) 的单手剑分支直接指向 Sword_Attack_Dash(3748)：33帧，不循环。
+此叶没有挂 FrameController，Sync Start Frame=27（这不是导出起始帧）。
+事件节点3751给出：
+  AtCollision：2..8；AcceptInput：6..-1；SwordCancel：12..-1；
+  JumpCancel：10..-1；WeaponBlur：0..8；KeepBoneControlAngle：0..33。
+该攻击叶没有 WeaponDrawn 事件。
+
+现有 AS Transitions 没找到明确提到 CutDash 的条目；攻击何时选择、拔剑能否跳过、
+是否先发装备命令等属于原生调度行为，不能从动画名字推导“跑步→完整拔剑→冲刺攻击”。
+本次把 Equip_Sword_On_Run、Sword_Attack_Dash、基础跑步与持剑上层都备齐，保留后续装配所需素材。
+
+3. 持剑跑步和待机并非仅靠带 Sword 的单个全身动画
+
+Move(89) 使用 Nml_Move_Walk / Run / Dash 及其起步、转向、坡度素材。
+Wait 使用 Nml_Wait、Nml_LockonBattleToWait 及左右脚停止等共享素材。
+MoveUpper(1779) / WaitUpper(1670) 叠加持剑姿态。
+
+MoveUpper 的 WeaponType=1 分支在1812读取 EquipShield：
+  有盾 -> BoneBlender1813，“両腕”组；
+  无盾 -> BoneBlender1796，“右腕”组。
+两者都可能读取 Sword_Move_Run_Upper / Sword_Move_Run_Upper_Build（24帧循环）。
+IsAttachedWeapon(bool30) 选择 Build 版本；对应常规跑步 FrameController 倍率为1.5，
+部分起相位通过 Toe_R / Toe_L 的 BoneComparison 选取。
+
+因此 NoShield 跑动不需要一定存在另一个 SwordNoShield_Move_Run 文件：
+它可以复用同一持剑素材，只覆盖右臂，让左臂继续基础步态。
+原 AS 的骨组还包含脊柱权重；正式复现时不能将“右腕”机械理解为只有 Wrist_R 一个骨。
+
+Upper 素材虽存有大量骨骼轨道，也不代表应直接作为全身跑步播放。
+原调用者通过局部组混合；导出原始素材时应在元数据中标明上层用途。
+
+4. Build / NoShield / 钝器分支
+
+普通 CutS1/S2/S3/CutSF：
+  WeaponBlunt=false -> Sword_Attack_S1/S2/S3/SF；
+  WeaponBlunt=true -> Sword_Blunt_Attack_S1/S2/S3/SF；
+  每段另有 Advance 距离接近变体。
+当前目录没有 Sword_Attack_S1/S2/S3/SF_Build 这一族。
+不要把 Lsword_Attack_*_Build 当作单手剑“融合版连段”。
+
+WeaponAttach(7908) 的单手分支选择 Build_Sword_Get / Build_SwordNoShield_Get，均38帧。
+其选择涉及 IsOneTouchWithDrawnWeapon 与 EquipShield；某些节点从frame4开始。
+这些是融合取得/装备动作，不是普通攻击连段。
+
+NoShield 另有锁定待机、格挡待机、格挡受击、弹反、偷袭等独立素材。
+SwordNoShield_Attack_Ninja 是偷袭，不能用它补普通连段；普通无盾连段未发现独立S1/S2/S3/SF文件。
+
+5. 不带 Sword 的关键补选
+
+优先复用项目已有素材，并补未导出的部分：
+  Nml_Wait、Nml_Move_Walk、Nml_Move_Run、Nml_Move_Dash；
+  Nml_Move_Run_Ed_L/R、Nml_Move_Walk_Ed_L/R，相关起步与转向族；
+  Nml_LockonBattle_Wait、Nml_LockonBattleToWait；
+  Nml_LockonBattle_Walk/Run/Dash 的 F/B/L/R 方向；
+  Move_Upper_Run_Slope_D45 / U45；
+  Charge_Move_N/F/B/L/R（蓄力移动下层），并结合 Nml_Lockon_Walk/Run 方向素材；
+  Squat_Move_Walk/Run 与坡度、转向、起身族（蹲行可选范围）；
+  Shield_Guard_Just/Hit/Break 等（带盾侧动作，不能误称剑刃攻击）；
+  Equip_Empty_On_*（无可用武器时的失败动作，可选）。
+
+Mapping.json保留命令图中出现的Horse、BareHands等上下文并分类，是审计证据，
+并不意味着这些都必须加入当前地面单手剑素材包。
+
+6. 静态姿态、武器族和时序边界
+
+A_Pose_SwordNoShield_Wait、Squat_Sword_Wait_Upper 等源帧数为0，是合法静态姿态。
+可作为Pose素材；不要伪造一段动作或把它报告为损坏文件。
+反过来，A_Pose_Sword_Wait / A_Pose_Sword_Build_Wait 是100帧循环，不应仅因A_Pose前缀就当静止帧。
+
+AS 显式 WeaponType 选择中：1走Sword、2走Lsword、3走Spear。
+Lsword是双手大剑族。CutS4和ChargeAttackF在该资源里是长枪相关入口，CutAfterJump为大剑动作；
+这些通用式命令名不保证适用于所有武器，不能仅按名字“第4段”“蓄力结束”补入单手剑。
+
+源AS/FSKA帧坐标、游戏原生调度帧、当前项目64Tick、导出采样率是不同概念。
+项目既有导出约定30源帧/秒、60采样/秒；此约定不是对原版原生时钟的独立证明。
+事件中-1、未知字段保留原样，不据此生成未经验证的攻击/装备逻辑。

@@ -29,7 +29,7 @@ public static class AdditionalCharacterAssets
         public string name, source_animation, source_file;
         public int source_frame_count, export_frame_count, source_timebase_fps, export_fps, animated_bones;
         public float duration_seconds;
-        public bool loop, unity_loop_pose_correction;
+        public bool loop, unity_loop_pose_correction, static_pose;
     }
     [Serializable] private class Bindings { public Binding[] bindings; }
     [Serializable] private class Binding
@@ -72,7 +72,7 @@ public static class AdditionalCharacterAssets
         public string name, asset, sourceAnimation, sourceFile, sourceFbxSha256, sourceInfoSha256, rootPath;
         public int sourceFrames, exportIntervals, sourceTimebaseFps, sourceAnimatedBones, curveCount, sampleCount;
         public float fps, seconds, maxBoneMovementMeters, maxBoneRotationDegrees, maxMeshMovementMeters;
-        public bool loop, loopBlend, finiteCurves, bindingsValid, temporaryDependenciesAbsent, dynamicallyDeformed;
+        public bool loop, loopBlend, finiteCurves, bindingsValid, temporaryDependenciesAbsent, dynamicallyDeformed, staticPose;
         public bool expectedInPlaceXZ, sourceRootSamplesAvailable, sourceVerticalRangeVerified;
         public Vector3 rootDeltaMeters, rootRangeMeters;
         public float maxRootXZMovementMeters, sourceRootYRangeMeters;
@@ -142,7 +142,7 @@ public static class AdditionalCharacterAssets
                         string infoAsset = originPath.Replace(".origin.json", ".info.json");
                         File.WriteAllText(infoAsset, infoText);
                         AssetDatabase.ImportAsset(infoAsset, ImportAssetOptions.ForceSynchronousImport);
-                        AssetDatabase.SaveAssets();
+                        AssetDatabase.SaveAssetIfDirty(clip);
                     }
                     var clipReport = ValidateClip(clip, item, info, origin, prefab, temporary);
                     characterReport.clips.Add(clipReport);
@@ -176,7 +176,6 @@ public static class AdditionalCharacterAssets
         finally
         {
             AssetDatabase.DeleteAsset(temporary);
-            AssetDatabase.SaveAssets();
             Directory.CreateDirectory(Path.GetDirectoryName(reportPath));
             File.WriteAllText(reportPath, JsonUtility.ToJson(report, true) + "\n");
         }
@@ -280,7 +279,7 @@ public static class AdditionalCharacterAssets
             sourceFile = info.source_file, sourceFbxSha256 = origin.sourceFbxSha256, sourceInfoSha256 = origin.sourceInfoSha256,
             sourceFrames = info.source_frame_count, exportIntervals = info.export_frame_count, sourceTimebaseFps = info.source_timebase_fps,
             sourceAnimatedBones = info.animated_bones, curveCount = bindings.Length, fps = clip.frameRate, seconds = clip.length,
-            loop = settings.loopTime, loopBlend = settings.loopBlend, expectedInPlaceXZ = item.inPlaceXZ };
+            loop = settings.loopTime, loopBlend = settings.loopBlend, expectedInPlaceXZ = item.inPlaceXZ, staticPose = info.static_pose };
         if (clip.frameRate != 60 || Mathf.Abs(clip.length - info.duration_seconds) > 0.001f || bindings.Length == 0
             || settings.loopTime != info.loop || settings.loopBlend != (info.loop && info.unity_loop_pose_correction))
             throw new InvalidDataException("Clip settings differ from source metadata: " + item.name);
@@ -346,7 +345,7 @@ public static class AdditionalCharacterAssets
             report.rootDeltaMeters = currentRoot - initialRoot;
             report.rootRangeMeters = max - min;
             report.dynamicallyDeformed = report.maxMeshMovementMeters > 0.00001f;
-            if (!report.dynamicallyDeformed) throw new InvalidDataException("Clip does not deform the character mesh: " + item.name);
+            if (!report.dynamicallyDeformed && !info.static_pose) throw new InvalidDataException("Clip does not deform the character mesh: " + item.name);
             if (item.inPlaceXZ && report.maxRootXZMovementMeters > 0.001f)
                 throw new InvalidDataException("In-place root XZ drift exceeds 1 mm: " + item.name + " = " + report.maxRootXZMovementMeters);
             string sourcePath = item.sourceInfo.EndsWith("Info.json", StringComparison.Ordinal)

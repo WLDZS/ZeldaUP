@@ -10,6 +10,7 @@ using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Zelda.Editor.Skills;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
@@ -268,7 +269,9 @@ namespace Zelda.Editor.Configs
             }
             if (component.Type == nameof(MoveComp)) AddMovementConfig(component);
             else if (component.Type == nameof(PlayerComp)) AddPlayerConfig(component);
+            else if (component.Type == nameof(PlayerSkillComp)) AddPlayerSkillConfig(component);
             else if (component.Type == nameof(PrefabComp)) AddPrefabConfig(component);
+            else if (component.Type == nameof(SkillComp)) AddSkillConfig(component);
             else if (PhysicsConfigGUI.IsPhysics(component.Type)) AddPhysicsConfig(component);
             AddRuntimeMembers(option);
             AddSection(dependencies, "依赖组件");
@@ -315,6 +318,18 @@ namespace Zelda.Editor.Configs
             AddDouble(inspector, "最大下落速度（米/秒）", movement.TerminalFallSpeedRaw, raw => Edit(value => value.TerminalFallSpeedRaw = raw));
         }
 
+        private void AddPlayerSkillConfig(CompConfig component)
+        {
+            var config = component.PlayerSkills ?? new PlayerSkillConfig();
+            AddDouble(inspector, "自动收刀速度（米/秒）", config.AutoSheathSpeedRaw, raw =>
+            {
+                if (raw <= 0) throw new ArgumentOutOfRangeException(nameof(raw), "自动收刀速度必须大于零。");
+                Undo.RecordObject(this, "修改自动收刀速度");
+                component.PlayerSkills ??= new PlayerSkillConfig();
+                component.PlayerSkills.AutoSheathSpeedRaw = raw;
+            }, "移动速度达到此值时触发自动收刀，并用于选择跑步攻击。");
+        }
+
         private void AddPrefabConfig(CompConfig component)
         {
             string key = component.Prefab?.PrefabKey ?? "";
@@ -333,6 +348,39 @@ namespace Zelda.Editor.Configs
                 }, rebuildInspector: true);
             if (!string.IsNullOrEmpty(key) && prefab == null)
                 inspector.Add(new HelpBox("预制体资源未找到，请重新选择。", HelpBoxMessageType.Warning));
+        }
+
+        private void AddSkillConfig(CompConfig component)
+        {
+            Dictionary<string, SkillGraphConfigData> graphs;
+            try { graphs = SkillConfigFiles.LoadGraphs(); }
+            catch (Exception error)
+            {
+                inspector.Add(new HelpBox("读取连携图失败：" + error.Message, HelpBoxMessageType.Error));
+                graphs = new Dictionary<string, SkillGraphConfigData>(StringComparer.Ordinal);
+            }
+
+            string selected = component.SkillGraphKey ?? "";
+            var choices = new List<string> { "" };
+            choices.AddRange(graphs.Keys.OrderBy(key => key, StringComparer.Ordinal));
+            if (!string.IsNullOrEmpty(selected) && !graphs.ContainsKey(selected)) choices.Add(selected);
+            string Format(string key)
+            {
+                if (string.IsNullOrEmpty(key)) return "无（直接释放技能）";
+                if (!graphs.TryGetValue(key, out SkillGraphConfigData graph)) return key + "（未找到）";
+                return string.IsNullOrEmpty(graph.DisplayName) ? key : key + " · " + graph.DisplayName;
+            }
+            var field = new PopupField<string>("连携图", choices, choices.IndexOf(selected), Format, Format);
+            AddField(inspector, field, selected, value =>
+            {
+                Undo.RecordObject(this, "修改技能连携图");
+                component.SkillGraphKey = value;
+            }, rebuildInspector: true);
+            var open = new Button(() => SkillEditorWindow.OpenGraph(component.SkillGraphKey)) { text = "打开连携图" };
+            open.SetEnabled(!string.IsNullOrEmpty(selected) && graphs.ContainsKey(selected));
+            inspector.Add(open);
+            if (!string.IsNullOrEmpty(selected) && !graphs.ContainsKey(selected))
+                inspector.Add(new HelpBox("连携图不存在，请重新选择或创建。", HelpBoxMessageType.Warning));
         }
 
         private void AddPhysicsConfig(CompConfig component)
@@ -401,9 +449,9 @@ namespace Zelda.Editor.Configs
             if (edited.z != previous.z) z = PhysicsConfigGUI.Raw(edited.z);
         }
 
-        private void AddDouble(VisualElement parent, string label, long raw, Action<long> apply)
+        private void AddDouble(VisualElement parent, string label, long raw, Action<long> apply, string tooltip = "")
         {
-            AddField(parent, new DoubleField(label) { isDelayed = true, formatString = "0.########" },
+            AddField(parent, new DoubleField(label) { isDelayed = true, formatString = "0.########", tooltip = tooltip },
                 Value(raw), value => apply(PhysicsConfigGUI.Raw(value)));
         }
 
@@ -675,6 +723,13 @@ namespace Zelda.Editor.Configs
                 {
                     try { (component.Player ?? new PlayerConfig()).Movement.Validate(); }
                     catch (ArgumentException exception) { return exception.Message; }
+                }
+                if (component.Type == nameof(SkillComp) && !string.IsNullOrEmpty(component.SkillGraphKey))
+                {
+                    try { SkillConfigFiles.ValidateKey(component.SkillGraphKey); }
+                    catch (ArgumentException exception) { return exception.Message; }
+                    if (!File.Exists(Path.Combine(SkillConfigFiles.GraphsDirectory, component.SkillGraphKey + ".json")))
+                        return $"技能连携图不存在：{component.SkillGraphKey}";
                 }
                 foreach (string dependency in option.Dependencies)
                 {

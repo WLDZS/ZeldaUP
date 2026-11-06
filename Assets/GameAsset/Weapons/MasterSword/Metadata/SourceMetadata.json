@@ -1,0 +1,2603 @@
+{
+  "actor": "Weapon_Sword_070",
+  "primary_model": "Weapon_Sword_070_Intensify",
+  "game_title_id": "0100F2C0115B6000",
+  "game_version": "1.0.0",
+  "sources": [
+    {
+      "path": "work/romfs/Model/Weapon_Sword_070.Weapon_Sword_070.bfres.mc",
+      "sha256": "6897c4c91d2d562e74f0132bc769dfad87d6e84a4c4772c7d66374d41cdfe90b",
+      "bytes": 13862
+    },
+    {
+      "path": "work/romfs/Model/Weapon_Sword_070_Intensify.Weapon_Sword_070_Intensify.bfres.mc",
+      "sha256": "d951eb8b4c03749a3029c1c1cf702347f8e2130fc794efc88b662666ba94cd5d",
+      "bytes": 13682
+    },
+    {
+      "path": "work/romfs/Model/Weapon_Sheath_070.Weapon_Sheath_070.bfres.mc",
+      "sha256": "0d5084bd2c9ae80b12d8f7b7f153ac9b9194b2806cb494c3ca9751b8e8f9ea88",
+      "bytes": 14575
+    },
+    {
+      "path": "work/romfs/Model/Weapon_Sword_070_Broken.Weapon_Sword_070_Broken.bfres.mc",
+      "sha256": "d4369eb0ab3eba7b0e322cbb47db369f6a9a77f13bb592640baf2fddd1e64599",
+      "bytes": 28169
+    }
+  ],
+  "parts": [
+    {
+      "file": "Weapon_Sword_070.Weapon_Sword_070.bfres",
+      "model": "Weapon_Sword_070",
+      "role": "alternate",
+      "source": {
+        "path": "work/master_sword/bfres/Weapon_Sword_070.Weapon_Sword_070.bfres",
+        "sha256": "94441cfcda1767887b603d052b8fc2e9c8c9f8701b0ad4cd986f2b3b7d37fe6a",
+        "bytes": 57344
+      },
+      "shapes": [
+        {
+          "name": "Weapon_Sword_070_Blade__Mt_Sword_070_Blade",
+          "material": "Mt_Sword_070_Blade",
+          "lod_count": 2
+        },
+        {
+          "name": "Weapon_Sword_070__Mt_Sword_070",
+          "material": "Mt_Sword_070",
+          "lod_count": 2
+        }
+      ],
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_A",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            1.1521354913711548
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_B",
+          "parent_index": 0,
+          "position": [
+            -0.04313686117529869,
+            0.0,
+            0.9771354794502258
+          ],
+          "rotation": [
+            1.5707963705062866,
+            -1.5707963705062866,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_C",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.5771355032920837
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_W",
+          "parent_index": 0,
+          "position": [
+            -0.04899662360548973,
+            0.0,
+            1.1521354913711548
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_Z",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.160277858376503
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Weapon_Sword_070_Intensify.Weapon_Sword_070_Intensify.bfres",
+      "model": "Weapon_Sword_070_Intensify",
+      "role": "primary",
+      "source": {
+        "path": "work/master_sword/bfres/Weapon_Sword_070_Intensify.Weapon_Sword_070_Intensify.bfres",
+        "sha256": "35979767dccace6115fc015773d703ac8e04a0cafe545f99eeb5aa8a8a230cf0",
+        "bytes": 57344
+      },
+      "shapes": [
+        {
+          "name": "Weapon_Sword_070_Intensify_Blade__Mt_Sword_070_Blade",
+          "material": "Mt_Sword_070_Blade",
+          "lod_count": 2
+        },
+        {
+          "name": "Weapon_Sword_070_Intensify__Mt_Sword_070",
+          "material": "Mt_Sword_070",
+          "lod_count": 2
+        }
+      ],
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_A",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            1.107135534286499
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_B",
+          "parent_index": 0,
+          "position": [
+            -0.04313686117529869,
+            0.0,
+            0.9771354794502258
+          ],
+          "rotation": [
+            1.5707963705062866,
+            -1.5707963705062866,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_C",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.014643418602645397,
+            0.30000001192092896
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_W",
+          "parent_index": 0,
+          "position": [
+            -0.04899662360548973,
+            0.0,
+            1.1521354913711548
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_Z",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.16003814339637756
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Weapon_Sheath_070.Weapon_Sheath_070.bfres",
+      "model": "Weapon_Sheath_070",
+      "role": "sheath",
+      "source": {
+        "path": "work/master_sword/bfres/Weapon_Sheath_070.Weapon_Sheath_070.bfres",
+        "sha256": "4a06e98e5917b05e487853eff8429c2dc72ec4841c90c2564550ed7bf71a7388",
+        "bytes": 57344
+      },
+      "shapes": [
+        {
+          "name": "Sheath_070__Mt_Sheath_070",
+          "material": "Mt_Sheath_070",
+          "lod_count": 2
+        }
+      ],
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Weapon_Sword_070_Broken.Weapon_Sword_070_Broken.bfres",
+      "model": "Weapon_Sword_070_Broken",
+      "role": "broken",
+      "source": {
+        "path": "work/master_sword/bfres/Weapon_Sword_070_Broken.Weapon_Sword_070_Broken.bfres",
+        "sha256": "fb75e82f6b1f4252fa09db0b523efbb5a7ac7c055dbb0ce1296e4d99ec260bc7",
+        "bytes": 98304
+      },
+      "shapes": [
+        {
+          "name": "Weapon_Sword_070_Broken_Blade_1__Mt_Blade_Hide",
+          "material": "Mt_Blade_Hide",
+          "lod_count": 2
+        },
+        {
+          "name": "Weapon_Sword_070_Broken__Mt_Sword_070",
+          "material": "Mt_Sword_070",
+          "lod_count": 2
+        }
+      ],
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_A",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.597000002861023
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_B",
+          "parent_index": 0,
+          "position": [
+            -0.0458613820374012,
+            0.0,
+            0.4954909384250641
+          ],
+          "rotation": [
+            1.5707963705062866,
+            -1.5707963705062866,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_C",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.5770999789237976
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_W",
+          "parent_index": 0,
+          "position": [
+            -0.07249999791383743,
+            0.0,
+            0.6097816228866577
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_Z",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.1605699211359024
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "materials": {
+    "Weapon_Sword_070/Mt_Sword_070": {
+      "name": "Mt_Sword_070",
+      "textures": [
+        "Weapon_Sword_070_Alb",
+        "Weapon_Sword_070_Nrm",
+        "Weapon_Sword_070_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_s0",
+        "_n0": "_n0",
+        "_e0": "<default value>"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_b0": "_b0",
+        "_u1": "<Default Value>"
+      },
+      "shader_options": {
+        "o_enable_texcoord1": "<default value>",
+        "o_enable_emission": "<default value>",
+        "o_material_behave": "1",
+        "o_metal_color": "3",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2395356617",
+        "o_texture3_texcoord": "<default value>",
+        "o_texcoord1_mapping": "<default value>",
+        "o_texcoord1_srt": "<default value>",
+        "o_emission_color": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data": 0,
+        "p_user_data1": 0,
+        "p_const_value3": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "texture_transforms": {
+        "p_tex_srt0": {
+          "mode": "MODE_MAYA",
+          "scaling": [
+            1.0,
+            1.0
+          ],
+          "rotation": 0.0,
+          "translation": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Weapon_Sword_070/Mt_Sword_070_Blade": {
+      "name": "Mt_Sword_070_Blade",
+      "textures": [
+        "Weapon_Sword_070_Alb",
+        "CmnTex_af690aa43e7eca83d165f046ca9ae06f",
+        "Weapon_Sword_070_Nrm",
+        "Weapon_Sword_070_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_e0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_s0",
+        "_n0": "_n0",
+        "_e0": "_e0"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_b0": "_b0",
+        "_u1": "_u1"
+      },
+      "shader_options": {
+        "o_enable_texcoord1": "true",
+        "o_enable_emission": "true",
+        "o_material_behave": "1",
+        "o_metal_color": "3",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2293810583",
+        "o_texture3_texcoord": "1",
+        "o_texcoord1_mapping": "1",
+        "o_texcoord1_srt": "0",
+        "o_emission_color": "202"
+      },
+      "shader_parameters": {
+        "p_user_data": 0,
+        "p_user_data1": 0,
+        "p_const_value3": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 0.0,
+        "p_const_value1": 0.0,
+        "p_const_value2": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "p_const_color0": [
+          0.0,
+          0.6000000238418579,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          0.5232916474342346,
+          0.5079631209373474,
+          0.28036144375801086,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt0": "TexSrt[MODE_3DS_MAX (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "texture_transforms": {
+        "p_tex_srt0": {
+          "mode": "MODE_3DS_MAX",
+          "scaling": [
+            1.0,
+            1.0
+          ],
+          "rotation": 0.0,
+          "translation": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Weapon_Sword_070_Intensify/Mt_Sword_070": {
+      "name": "Mt_Sword_070",
+      "textures": [
+        "Weapon_Sword_070_Intensify_Alb",
+        "Weapon_Sword_070_Intensify_Nrm",
+        "Weapon_Sword_070_Intensify_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_s0",
+        "_n0": "_n0",
+        "_e0": "<default value>",
+        "_t0": "<default value>",
+        "_a1": "<default value>",
+        "_s1": "<default value>"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_b0": "_b0",
+        "_u1": "<Default Value>"
+      },
+      "shader_options": {
+        "o_enable_proctexcoord0": "<default value>",
+        "o_texture4_post": "<default value>",
+        "o_enable_texcoord1": "<default value>",
+        "o_enable_emission": "<default value>",
+        "o_material_behave": "1",
+        "o_metal_color": "3",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2395356617",
+        "o_proctexcoord0_mapping": "<default value>",
+        "o_texture3_texcoord": "<default value>",
+        "o_texture4_texcoord": "<default value>",
+        "o_texcoord1_mapping": "<default value>",
+        "o_texcoord1_srt": "<default value>",
+        "o_albedo_color": "<default value>",
+        "o_emission_color": "<default value>",
+        "o_expression_post_normal": "<default value>"
+      },
+      "shader_parameters": {
+        "p_user_data": 0,
+        "p_user_data1": 0,
+        "p_const_value3": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "texture_transforms": {
+        "p_tex_srt0": {
+          "mode": "MODE_MAYA",
+          "scaling": [
+            1.0,
+            1.0
+          ],
+          "rotation": 0.0,
+          "translation": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Weapon_Sword_070_Intensify/Mt_Sword_070_Blade": {
+      "name": "Mt_Sword_070_Blade",
+      "textures": [
+        "Weapon_Sword_070_Intensify_Blade_Alb_Gn1",
+        "CmnTex_af690aa43e7eca83d165f046ca9ae06f",
+        "Weapon_Sword_070_Intensify_Blade_Nrm",
+        "Weapon_Sword_070_Intensify_Blade_Spm",
+        "Weapon_Sword_070_Intensify_Blade_Gn0",
+        "Weapon_Sword_070_Intensify_Blade_Gn3",
+        "Weapon_Sword_070_Intensify_Blade_Gn1"
+      ],
+      "samplers": [
+        "_a0",
+        "_e0",
+        "_n0",
+        "_s0",
+        "_gn0",
+        "_gn1",
+        "_gn2"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_s0",
+        "_n0": "_n0",
+        "_e0": "_e0",
+        "_t0": "_gn0",
+        "_a1": "_gn1",
+        "_s1": "_gn2"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_b0": "_b0",
+        "_u1": "_u1"
+      },
+      "shader_options": {
+        "o_enable_proctexcoord0": "true",
+        "o_texture4_post": "true",
+        "o_enable_texcoord1": "true",
+        "o_enable_emission": "true",
+        "o_material_behave": "1",
+        "o_metal_color": "5",
+        "o_metal_channel": "11",
+        "o_specmask_scaler": "202",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2933587635",
+        "o_proctexcoord0_mapping": "3",
+        "o_texture3_texcoord": "1",
+        "o_texture4_texcoord": "3",
+        "o_texcoord1_mapping": "1",
+        "o_texcoord1_srt": "0",
+        "o_albedo_color": "201",
+        "o_emission_color": "200",
+        "o_expression_post_normal": "2269806034"
+      },
+      "shader_parameters": {
+        "p_user_data": 0,
+        "p_user_data1": 0,
+        "p_const_value3": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 0.0,
+        "p_const_value1": 0.0,
+        "p_const_value2": 0.20000000298023224,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": -10.0,
+        "p_const_value5": -0.5,
+        "p_const_value6": 0.0,
+        "p_const_value7": 0.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "p_const_color0": [
+          0.0,
+          0.6000000238418579,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          0.5232916474342346,
+          0.5079631209373474,
+          0.28036144375801086,
+          1.0
+        ],
+        "p_const_color2": [
+          0.0,
+          1.0,
+          0.0884278416633606,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt0": "TexSrt[MODE_3DS_MAX (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "texture_transforms": {
+        "p_tex_srt0": {
+          "mode": "MODE_3DS_MAX",
+          "scaling": [
+            1.0,
+            1.0
+          ],
+          "rotation": 0.0,
+          "translation": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Weapon_Sheath_070/Mt_Sheath_070": {
+      "name": "Mt_Sheath_070",
+      "textures": [
+        "Weapon_Sheath_070_Alb",
+        "Weapon_Sheath_070_Nrm",
+        "Weapon_Sheath_070_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_s0",
+        "_n0": "_n0"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_u1": "_u1",
+        "_b0": "_b0"
+      },
+      "shader_options": {
+        "o_enable_texcoord1": "true",
+        "o_texture1_texcoord": "1",
+        "o_texture2_texcoord": "1",
+        "o_texcoord1_mapping": "1",
+        "o_texcoord_toon_spec_mapping": "1",
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "2",
+        "o_metal_color": "200",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2197096204"
+      },
+      "shader_parameters": {
+        "p_user_data": 0,
+        "p_user_data1": 0,
+        "p_const_value3": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt3": "TexSrt[MODE_MAYA (90.0, 90.0) 1.1693705320358276 (0.0, 0.0)]"
+      },
+      "texture_transforms": {
+        "p_tex_srt3": {
+          "mode": "MODE_MAYA",
+          "scaling": [
+            90.0,
+            90.0
+          ],
+          "rotation": 1.1693705320358276,
+          "translation": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Weapon_Sword_070_Broken/Mt_Blade_Hide": {
+      "name": "Mt_Blade_Hide",
+      "textures": [
+        "Weapon_Sword_070_Broken_Alb",
+        "CmnTex_6797e1bee15490f445ecb543a88078c3",
+        "Weapon_Sword_070_Broken_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_s0",
+        "_n0": "_n0"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_b0": "_b0"
+      },
+      "shader_options": {
+        "o_texcoord_toon_spec_srt": "3",
+        "o_material_behave": "2",
+        "o_metal_color": "1",
+        "o_metal_channel": "20",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2395356617"
+      },
+      "shader_parameters": {
+        "p_user_data": 0,
+        "p_user_data1": 0,
+        "p_const_value3": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt3": "TexSrt[MODE_MAYA (150.0, 150.0) 0.6981316804885864 (0.0, 0.0)]"
+      },
+      "texture_transforms": {
+        "p_tex_srt3": {
+          "mode": "MODE_MAYA",
+          "scaling": [
+            150.0,
+            150.0
+          ],
+          "rotation": 0.6981316804885864,
+          "translation": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Weapon_Sword_070_Broken/Mt_Sword_070": {
+      "name": "Mt_Sword_070",
+      "textures": [
+        "Weapon_Sword_070_Broken_Alb",
+        "CmnTex_6797e1bee15490f445ecb543a88078c3",
+        "Weapon_Sword_070_Broken_Spm"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_s0",
+        "_n0": "_n0"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_b0": "_b0"
+      },
+      "shader_options": {
+        "o_texcoord_toon_spec_srt": "<default value>",
+        "o_material_behave": "1",
+        "o_metal_color": "3",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2395356617"
+      },
+      "shader_parameters": {
+        "p_user_data": 0,
+        "p_user_data1": 0,
+        "p_const_value3": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt3": "TexSrt[MODE_MAYA (100.0, 100.0) 0.0 (0.0, 0.0)]"
+      },
+      "texture_transforms": {
+        "p_tex_srt3": {
+          "mode": "MODE_MAYA",
+          "scaling": [
+            100.0,
+            100.0
+          ],
+          "rotation": 0.0,
+          "translation": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "textures": [
+    {
+      "name": "CmnTex_af690aa43e7eca83d165f046ca9ae06f",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/CmnTex_af690aa43e7eca83d165f046ca9ae06f.png",
+      "source": {
+        "path": "work/romfs/TexToGo/CmnTex_af690aa43e7eca83d165f046ca9ae06f.txtg",
+        "sha256": "f20cf6a49591a3c7ccc64b5c2d8dc79d5894cf3c2315d1ed1989cff655bf6132",
+        "bytes": 7091
+      }
+    },
+    {
+      "name": "Weapon_Sheath_070_Alb",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Weapon_Sheath_070_Alb.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sheath_070_Alb.txtg",
+        "sha256": "2af3cb5bbdb56f7f75222a2de806a67ea7e974f37309db6d4ac24eca0390fe2d",
+        "bytes": 7968
+      }
+    },
+    {
+      "name": "Weapon_Sheath_070_Nrm",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/Weapon_Sheath_070_Nrm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sheath_070_Nrm.txtg",
+        "sha256": "1b3a316132ad1a45b02ac210a4bd4f2c381df979fe1d04c33da74c9358335f4c",
+        "bytes": 28102
+      }
+    },
+    {
+      "name": "Weapon_Sheath_070_Spm",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/Weapon_Sheath_070_Spm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sheath_070_Spm.txtg",
+        "sha256": "e0c48ac2b9378bff74acc2ca4930017bf06640c38783a4a1e0b24f6398cbe5e1",
+        "bytes": 7537
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Alb",
+      "width": 512,
+      "height": 512,
+      "array_layers": 1,
+      "mips_in_source": 10,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Weapon_Sword_070_Alb.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Alb.txtg",
+        "sha256": "8c105f39c58ea4391d2ab3f1303fe59182fc4159e49869fc2a8ca781baf67fca",
+        "bytes": 17102
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Intensify_Alb",
+      "width": 512,
+      "height": 512,
+      "array_layers": 1,
+      "mips_in_source": 10,
+      "exported_mip": 0,
+      "format": "0x302",
+      "png": "Textures/Weapon_Sword_070_Intensify_Alb.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Intensify_Alb.txtg",
+        "sha256": "33ebcb808342ca7c6e24b4f5c4f1eb7a81309f1ef9c977edac8edcbf920233bb",
+        "bytes": 17531
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Intensify_Blade_Alb_Gn1",
+      "width": 128,
+      "height": 1024,
+      "array_layers": 1,
+      "mips_in_source": 11,
+      "exported_mip": 0,
+      "format": "0x505",
+      "png": "Textures/Weapon_Sword_070_Intensify_Blade_Alb_Gn1.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Intensify_Blade_Alb_Gn1.txtg",
+        "sha256": "aeef3bde32b78c1bd94902084cdb5d92a81497497dcf6166440ce065ed30c2d1",
+        "bytes": 48987
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Intensify_Blade_Gn0",
+      "width": 32,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x302",
+      "png": "Textures/Weapon_Sword_070_Intensify_Blade_Gn0.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Intensify_Blade_Gn0.txtg",
+        "sha256": "3046f9fc9e4af5266a986cebdc9fb35b646cdf9fe1e1a0923f607762050d6b9f",
+        "bytes": 4300
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Intensify_Blade_Gn1",
+      "width": 128,
+      "height": 1024,
+      "array_layers": 1,
+      "mips_in_source": 11,
+      "exported_mip": 0,
+      "format": "0x505",
+      "png": "Textures/Weapon_Sword_070_Intensify_Blade_Gn1.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Intensify_Blade_Gn1.txtg",
+        "sha256": "eefdb542fe4388e06d1347b8316b1798ff10643703a15d98e4d52870f3ef82f1",
+        "bytes": 6603
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Intensify_Blade_Gn3",
+      "width": 64,
+      "height": 512,
+      "array_layers": 1,
+      "mips_in_source": 10,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/Weapon_Sword_070_Intensify_Blade_Gn3.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Intensify_Blade_Gn3.txtg",
+        "sha256": "5e93a5c79bbe72fe2f9d20e18f56195df5b31db618ec3d19fdcdc916ea7616fb",
+        "bytes": 5908
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Intensify_Blade_Nrm",
+      "width": 128,
+      "height": 1024,
+      "array_layers": 1,
+      "mips_in_source": 11,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/Weapon_Sword_070_Intensify_Blade_Nrm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Intensify_Blade_Nrm.txtg",
+        "sha256": "170b62d4bd73076f6bf707f6cbe1a34131320754924238945bf94f1c7e7141b3",
+        "bytes": 9153
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Intensify_Blade_Spm",
+      "width": 128,
+      "height": 1024,
+      "array_layers": 1,
+      "mips_in_source": 11,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/Weapon_Sword_070_Intensify_Blade_Spm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Intensify_Blade_Spm.txtg",
+        "sha256": "7717b0fc31ce89d5dcfe74233c9faa74dc161633f1a1faaf50afde3bebacab8d",
+        "bytes": 53400
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Intensify_Nrm",
+      "width": 512,
+      "height": 512,
+      "array_layers": 1,
+      "mips_in_source": 10,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/Weapon_Sword_070_Intensify_Nrm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Intensify_Nrm.txtg",
+        "sha256": "bcf9a651b9e71625eb2e2f5fe23884c697b9fbe9cb3fd54d13db56c7d5f5262f",
+        "bytes": 68973
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Intensify_Spm",
+      "width": 512,
+      "height": 512,
+      "array_layers": 1,
+      "mips_in_source": 10,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/Weapon_Sword_070_Intensify_Spm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Intensify_Spm.txtg",
+        "sha256": "ad3ebb0bf92243446bc0d83fd75dbe490d6993c4e456fb821d3f5ee8af8519ef",
+        "bytes": 21871
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Nrm",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/Weapon_Sword_070_Nrm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Nrm.txtg",
+        "sha256": "954eaaaac09b80b30ccdb5ab328a32ea722cf27386ae4fc2926493e912077ff4",
+        "bytes": 28532
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Spm",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/Weapon_Sword_070_Spm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Spm.txtg",
+        "sha256": "4981b531e256816d8bbcfd0f9cddfbc6bf381db0effee65207649074637433f1",
+        "bytes": 10750
+      }
+    },
+    {
+      "name": "CmnTex_6797e1bee15490f445ecb543a88078c3",
+      "width": 512,
+      "height": 512,
+      "array_layers": 1,
+      "mips_in_source": 10,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/CmnTex_6797e1bee15490f445ecb543a88078c3.png",
+      "source": {
+        "path": "work/romfs/TexToGo/CmnTex_6797e1bee15490f445ecb543a88078c3.txtg",
+        "sha256": "651caf4cc51231b85eb60924d27ed1b62882ed61d82ac250acc323db384477a5",
+        "bytes": 91112
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Broken_Alb",
+      "width": 512,
+      "height": 512,
+      "array_layers": 1,
+      "mips_in_source": 10,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Weapon_Sword_070_Broken_Alb.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Broken_Alb.txtg",
+        "sha256": "7f0344e5dd47df28a67083cc71f6865dba8401627f932055d6d3204caff308b1",
+        "bytes": 24959
+      }
+    },
+    {
+      "name": "Weapon_Sword_070_Broken_Spm",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/Weapon_Sword_070_Broken_Spm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Weapon_Sword_070_Broken_Spm.txtg",
+        "sha256": "54496fee9cd4e6f67e9141b77b997dee7df63fd91ca35dc0eb56500c32b1b085",
+        "bytes": 19600
+      }
+    }
+  ],
+  "scale": 1.0,
+  "mapping": "work/research/MasterSwordModel/Mapping.json",
+  "texture_adaptations": [
+    {
+      "source_texture": "Weapon_Sheath_070_Nrm",
+      "png": "Textures/Unity/Weapon_Sheath_070_Nrm_Normal.png",
+      "operation": "BC5 tangent normal: preserve R/G, reconstruct positive Z = sqrt(max(0,1-X*X-Y*Y)); no Y flip."
+    },
+    {
+      "source_texture": "Weapon_Sword_070_Intensify_Blade_Nrm",
+      "png": "Textures/Unity/Weapon_Sword_070_Intensify_Blade_Nrm_Normal.png",
+      "operation": "BC5 tangent normal: preserve R/G, reconstruct positive Z = sqrt(max(0,1-X*X-Y*Y)); no Y flip."
+    },
+    {
+      "source_texture": "Weapon_Sword_070_Intensify_Nrm",
+      "png": "Textures/Unity/Weapon_Sword_070_Intensify_Nrm_Normal.png",
+      "operation": "BC5 tangent normal: preserve R/G, reconstruct positive Z = sqrt(max(0,1-X*X-Y*Y)); no Y flip."
+    },
+    {
+      "source_texture": "Weapon_Sword_070_Nrm",
+      "png": "Textures/Unity/Weapon_Sword_070_Nrm_Normal.png",
+      "operation": "BC5 tangent normal: preserve R/G, reconstruct positive Z = sqrt(max(0,1-X*X-Y*Y)); no Y flip."
+    },
+    {
+      "source_texture": "CmnTex_6797e1bee15490f445ecb543a88078c3",
+      "png": "Textures/Unity/CmnTex_6797e1bee15490f445ecb543a88078c3_Normal.png",
+      "operation": "BC5 tangent normal: preserve R/G, reconstruct positive Z = sqrt(max(0,1-X*X-Y*Y)); no Y flip."
+    }
+  ]
+}

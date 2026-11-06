@@ -1,0 +1,37 @@
+{
+  "name": "Attack02RootMotion",
+  "source_animation": "Sword_Attack_S2",
+  "source_file": "Model/Player_Animation.anim.bfres.zs",
+  "source_frame_count": 20,
+  "source_timebase_fps": 30,
+  "export_frame_count": 40,
+  "export_fps": 60,
+  "duration_seconds": 0.6666666666666666,
+  "loop": false,
+  "unity_loop_pose_correction": false,
+  "animated_bones": 63,
+  "rig_bones": 224,
+  "baked_frame_samples": 41,
+  "in_place": false,
+  "in_place_axes": "none",
+  "root_yaw_removed_for_character_controller": false,
+  "source_root_translation_meters": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_root_yaw_degrees": 0.0,
+  "original_root_motion_fbx": "Link_Attack02_RootMotion.fbx",
+  "max_sampled_bone_movement_meters": 2.0399255764367275,
+  "game_animation_rate": null,
+  "game_animation_rate_source": {
+    "file": "Player.root.asb",
+    "frame_controller_nodes": []
+  },
+  "game_animation_rate_note": "No FrameController attached to this animation leaf; raw export is unscaled. This is not proof that all original runtime playback paths use rate 1. No multiplier is baked into these files.",
+  "combo_order": 2,
+  "variant": "base",
+  "source_timebase_note": "30 source frames/second follows the existing project conversion convention; this is not the 64 Hz logic Tick or a complete original runtime timing reconstruction.",
+  "fbx_sha256": "07075ad00ac67a691550754a9a448273cbcbe33bfac948122d0e694899deb567",
+  "source_samples_sha256": "a1eb2bb70a75bd22262e2326adf254d56a1048da65af9e3f808fa9b493902427"
+}

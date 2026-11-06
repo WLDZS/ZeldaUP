@@ -1,0 +1,3054 @@
+{
+  "source_file": "work/link/animations/Player_Animation.anim.bfres",
+  "source_sha256": "083ee73c73a8f8bf36fdc698a899abab9463d45e16d41d5135b740817c410345",
+  "source_timebase_fps": 30,
+  "export_fps": 60,
+  "clips": [
+    {
+      "name": "A_Pose_Squat_Sword_Wait_Burn",
+      "source": "A_Pose_Squat_Sword_Wait_Burn",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "18bc85aee98e17a918c37864f7093670ceea0abe678be14594d56dfa4698d8e4",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_SwordNoRein_Wait_Horse",
+      "source": "A_Pose_SwordNoRein_Wait_Horse",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 300,
+      "source_sha256": "479a8ea84587712c4bae8f24eb91c3d86e14b63f323c5ec3c692d33f867628c2",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_SwordNoRein_Wait_Horse_24f",
+      "source": "A_Pose_SwordNoRein_Wait_Horse_24f",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "565893b8e2fc7c0795a5301d849463631fa97ad25eb2d7fade413490e2ad6b66",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_SwordNoShield_Build_Wait_forTalk",
+      "source": "A_Pose_SwordNoShield_Build_Wait_forTalk",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 100,
+      "source_sha256": "d0e61f3f892db3e8d49ffa35309b1cd1db59cdf693fbff737bcefdb955dcb909",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_SwordNoShield_Wait",
+      "source": "A_Pose_SwordNoShield_Wait",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "a5012d6e67fcaf1605f515b185f110a193a8a85d80ecb85544a7140dd4d75583",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_SwordNoShield_Wait_forTalk",
+      "source": "A_Pose_SwordNoShield_Wait_forTalk",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 100,
+      "source_sha256": "8b910d81e75a7f9a19318e269e28fcc7a088177abf620814eb41e8f53fe3a385",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_SwordNoShield_Wait_Horse",
+      "source": "A_Pose_SwordNoShield_Wait_Horse",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 100,
+      "source_sha256": "ca363b82cff40266d7619a1fa43d20a066d182a5a8eca3c52c8e15287e90f3bd",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Build_Wait",
+      "source": "A_Pose_Sword_Build_Wait",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 100,
+      "source_sha256": "348c416cdd10a5593bc00c2f6e469b2b1070ff01f859180690d81b1b449a5517",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Cold_Wait",
+      "source": "A_Pose_Sword_Cold_Wait",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "00f733bc42c7bb4323f1e8f6250018db9dcfcf81271cb53b020df17f39ce4d25",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Cold_Wait_Burn",
+      "source": "A_Pose_Sword_Cold_Wait_Burn",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "48df6ccf43b2506bbb7f0bd3e13d102fe5a3c347362e7ed35268ee1a8e457b2c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Hot_Wait",
+      "source": "A_Pose_Sword_Hot_Wait",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "f136f531fc1df2511263bbd07ad5ae8935cfb3df56a91bd599d69ec25e13dca4",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Hot_Wait_Burn",
+      "source": "A_Pose_Sword_Hot_Wait_Burn",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "53db27b09e509a49502338ef5e938dc2f9509e3da685c98954ffbedde7ebee17",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Land",
+      "source": "A_Pose_Sword_Land",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "cfc0d48e2eb82242ccfc0669ef42f7e1ca0e7348765884802ae4e073d0cc5456",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_LockonBattle_Wait_Burn",
+      "source": "A_Pose_Sword_LockonBattle_Wait_Burn",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "8867f404780b8054cb8287046f5e4ae8f9f025ca4b81128ee24a8d6007fdfff1",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Lockon_Wait_Burn",
+      "source": "A_Pose_Sword_Lockon_Wait_Burn",
+      "group": "ReferencePose",
+      "loop": false,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "2bb36e565fe141e48c6f57f07b2becfadee93f8bee0cba660f9a691efba769f2",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Slide",
+      "source": "A_Pose_Sword_Slide",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "af6ba84ed17c10a2cae886084803c0c43e67a7ea90051d6c2129adde3dbb4c59",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Slide_Burn",
+      "source": "A_Pose_Sword_Slide_Burn",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "0734a544e7cdf80988bbaad48d37226f2fc7b5c16a292ea040ce0c8bf0c950ba",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Slide_To_Wait",
+      "source": "A_Pose_Sword_Slide_To_Wait",
+      "group": "ReferencePose",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "64b722f384e2d9cc7743f48cf80dbc9d7758ba743d60daa5b3d33d6609d3660d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Slide_To_Wait_Burn",
+      "source": "A_Pose_Sword_Slide_To_Wait_Burn",
+      "group": "ReferencePose",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "297d65d5cf06b7a59a639d049f593fd5cfca302a3e465129deacbe354d196e6b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Squat_To_Wait",
+      "source": "A_Pose_Sword_Squat_To_Wait",
+      "group": "ReferencePose",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "8c322444303b1afa9dd561f554c3a58f700c71619d9dbbbba7840c896775502a",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Squat_To_Wait_Burn",
+      "source": "A_Pose_Sword_Squat_To_Wait_Burn",
+      "group": "ReferencePose",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "a6299eb885519a42c43fbbc6ab5bd373cad1bbdd538401fc074b69b9bc348f90",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Wait",
+      "source": "A_Pose_Sword_Wait",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 100,
+      "source_sha256": "4f14619e735ae7e56bbb8a31eadbaf70dc66d84f348f787d7a782006af2a2b5b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "A_Pose_Sword_Wait_Burn",
+      "source": "A_Pose_Sword_Wait_Burn",
+      "group": "ReferencePose",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 100,
+      "source_sha256": "23e58bc909d0eef7b13e41d6d78e2c32a015d5c6a66fd8b5a265b6a3c2df6fb5",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Build_SwordNoShield_Get",
+      "source": "Build_SwordNoShield_Get",
+      "group": "BuildPickup",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 38,
+      "source_sha256": "be3fd13d229a2bb0f1065618924b78ad26455e2f016e6dbcda0f96d69accf9ca",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Build_Sword_Get",
+      "source": "Build_Sword_Get",
+      "group": "BuildPickup",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 38,
+      "source_sha256": "f6f9db083816e563434c0f210247d1d9349dfc5092a44c688cbdfef7255ab8a9",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_ShieldSword_On",
+      "source": "Equip_ShieldSword_On",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "55a2d8ccd7593b482c2b68409b4e16e91bf140db896a59bb7c4b64e20ac56011",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_Extinction_Natural",
+      "source": "Equip_Sword_Extinction_Natural",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "f782ac0c53d07c0723017882ed69f410d8823266cc79bbb0740a357628a59248",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_Extinction_Run",
+      "source": "Equip_Sword_Extinction_Run",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "249cff7f607888c07d27e236f431753a3f5bbe8d5920125c2bab6dba264547d4",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_Extinction_Squat",
+      "source": "Equip_Sword_Extinction_Squat",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "61f04b711b753e392f748f7be396564862e0bdf21a2feaaffba8339605224935",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_Off_Lockon",
+      "source": "Equip_Sword_Off_Lockon",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "a45cd8fcabb740c7d901e9935193b2b86d9347f28b3aab84145b15fac7c79e9c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_Off_Natural",
+      "source": "Equip_Sword_Off_Natural",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "5e6a30a3c92ffcc8e731ea92265d03e81fda963accb856a344fc992033036a64",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_Off_Run",
+      "source": "Equip_Sword_Off_Run",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "23920611f475002970550b074887b444f63e3886dd1b10bfb60698724740c65c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_Off_Squat",
+      "source": "Equip_Sword_Off_Squat",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "a55181d2a8fc38ed6b4872a7de0fa5b8ea5b8cddcffbbda91931df8110b9839c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_On_Build",
+      "source": "Equip_Sword_On_Build",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "55d489ba755149634fb408637c9e5169866cf691bbc5b42251dc264c1ff48790",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_On_Lockon",
+      "source": "Equip_Sword_On_Lockon",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "4e64ac4ea98b8e1d816d7fdfde58ee0f2f994b072ea8fab9cd9d41b5ca7d1ea3",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_On_Lockon_Build",
+      "source": "Equip_Sword_On_Lockon_Build",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "44ef1a4030824d052c73822f33d09bb23883753fb7621a4da9a3c5aef00d78ba",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_On_Lockon_NoGuard",
+      "source": "Equip_Sword_On_Lockon_NoGuard",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "6d75e55bcd5e6bf71c6093b060a06813474b5a84a2275bc0556f86e5ab6365a9",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_On_Lockon_NoGuard_Build",
+      "source": "Equip_Sword_On_Lockon_NoGuard_Build",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "7527d90ce100131925a4d995679f74f73cc2f00c7b0a4271d275d02dcebe250d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_On_Natural",
+      "source": "Equip_Sword_On_Natural",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "15fc15bf204c1b55b4b49106a92a011c29c9cda1a5b00441f1bffb19941cfb45",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_On_Run",
+      "source": "Equip_Sword_On_Run",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "b2747ae23a672ed39021a63107a4c89664c7948cf617bae41a09f5b154ddbecf",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_On_Run_Build",
+      "source": "Equip_Sword_On_Run_Build",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "cafcfb5a1695b74be703845b2ac8bb8088ff5b4bd01a3fc0cad001044ef3b3dc",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Equip_Sword_On_Squat",
+      "source": "Equip_Sword_On_Squat",
+      "group": "Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "25bd7405f8b0531782fe43bfca67c5a06b6139075e01229ee472eafc083a5843",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Talk_Weapon_Show_Sword",
+      "source": "Nml_Talk_Weapon_Show_Sword",
+      "group": "TalkWeaponShow",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 160,
+      "source_sha256": "ab2d0c18b6027344591b1cd1833e2175dbac726d91430ff175302c5c0fed2e1b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Wait_Land_Charge_Sword",
+      "source": "Nml_Wait_Land_Charge_Sword",
+      "group": "LandingCharge",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 14,
+      "source_sha256": "cfede5aa04cf4facc1651e92cee5d2e2a4dcfb6eeb856761394bf9877dd7c7dc",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "PauseMenu_Equip_Sword",
+      "source": "PauseMenu_Equip_Sword",
+      "group": "MenuPose",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 96,
+      "source_sha256": "4f6bcfeb527505aae338b760943c28e72607afdf332222cdd66cc76282b8ea99",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "PauseMenu_Equip_SwordNoShield",
+      "source": "PauseMenu_Equip_SwordNoShield",
+      "group": "MenuPose",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 96,
+      "source_sha256": "3573d818330a1d2b69f2f8ba6554b82943b15db79fad9bc2aeb7ee2dac42a639",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SageSkill_Zora_SwordNoShield_Get_Lockon",
+      "source": "SageSkill_Zora_SwordNoShield_Get_Lockon",
+      "group": "SageWaterSkill",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 46,
+      "source_sha256": "bb4dba51fef70c105310ad3d05234561de0f8f32706f1a4bc647234a69b078b4",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SageSkill_Zora_SwordNoShield_Get_Lockon_Build",
+      "source": "SageSkill_Zora_SwordNoShield_Get_Lockon_Build",
+      "group": "SageWaterSkill",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 46,
+      "source_sha256": "f4a556796ab4e4738345faac63df5e4ac86a211c1dbee939c34610f89103ecef",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SageSkill_Zora_SwordNoShield_Get_Nml",
+      "source": "SageSkill_Zora_SwordNoShield_Get_Nml",
+      "group": "SageWaterSkill",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 46,
+      "source_sha256": "1945386410c8a87b5dee71ed43a9b9d30de7c4d6da5172441dd8676b658d678c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SageSkill_Zora_SwordNoShield_Get_Nml_Build",
+      "source": "SageSkill_Zora_SwordNoShield_Get_Nml_Build",
+      "group": "SageWaterSkill",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 46,
+      "source_sha256": "f3b67ff0b81e95d6b2c7387685ad6b04d10f0a94cf7d9a17e40fc1884274fb4e",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SageSkill_Zora_Sword_Get_Lockon",
+      "source": "SageSkill_Zora_Sword_Get_Lockon",
+      "group": "SageWaterSkill",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 46,
+      "source_sha256": "47619a52404fa6b7f52633b6f7f36ff4cec010424adf14c63fd76d1ff7862a32",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SageSkill_Zora_Sword_Get_Lockon_Build",
+      "source": "SageSkill_Zora_Sword_Get_Lockon_Build",
+      "group": "SageWaterSkill",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 46,
+      "source_sha256": "ac7b96c4c24152040aefc02feec2e09e1b02353ce50d23acc99afab068a33533",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SageSkill_Zora_Sword_Get_Nml",
+      "source": "SageSkill_Zora_Sword_Get_Nml",
+      "group": "SageWaterSkill",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 46,
+      "source_sha256": "7752e094116e219e7a1b883623e721939e31b21eb1df33dede92f2d02c31c362",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SageSkill_Zora_Sword_Get_Nml_Build",
+      "source": "SageSkill_Zora_Sword_Get_Nml_Build",
+      "group": "SageWaterSkill",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 46,
+      "source_sha256": "bfbe2b4cbbe234233e1f5cfa1a544d4e33f081a96b9dda60ba5541ed992785b1",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SelfCameraPose_Sword",
+      "source": "SelfCameraPose_Sword",
+      "group": "SelfCameraPose",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 48,
+      "source_sha256": "79f46496d09fe50acdafb52c719e636190e80a813dd0aa38117c8688ece0c96d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SelfCameraPose_SwordNoShield",
+      "source": "SelfCameraPose_SwordNoShield",
+      "group": "SelfCameraPose",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 48,
+      "source_sha256": "7718404fcdceb7a4ad61e16981554de1fc1177309e2092a13cd9136aac105231",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Sword_Build_Wait_Upper",
+      "source": "Squat_Sword_Build_Wait_Upper",
+      "group": "CrouchUpper",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "c175267dd0b90abf66fbb0e3226184295f81fa027e39a4698bac270781de1854",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Sword_Move_Upper",
+      "source": "Squat_Sword_Move_Upper",
+      "group": "CrouchUpper",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "0287154e4bf15d5810665e9899d6e6badd3024d32f6007b2e72f750114d387af",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Sword_Wait_Upper",
+      "source": "Squat_Sword_Wait_Upper",
+      "group": "CrouchUpper",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "a40aa3277317a945b5603a96c862446d82d0a39b8af259670a6943f13bb0469d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SwordNoShield_Attack_Ninja",
+      "source": "SwordNoShield_Attack_Ninja",
+      "group": "Attack/SneakStrike",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 60,
+      "source_sha256": "a295bac785e83c3f5fcef285f5b017253716623b81746fd3cacd7ac6c55abd8b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SwordNoShield_Attack_Ninja_Advance",
+      "source": "SwordNoShield_Attack_Ninja_Advance",
+      "group": "Attack/SneakStrike",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 60,
+      "source_sha256": "75e3632db86d42ddfd9eb996f637a71e612ddb8e07259932222a72a2ed652b05",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SwordNoShield_GuardJust",
+      "source": "SwordNoShield_GuardJust",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 25,
+      "source_sha256": "df0555b4dd6da02b2d8a23b0ebf2123409da69d88bd3868a03f73813f59192df",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SwordNoShield_Guard_Hit",
+      "source": "SwordNoShield_Guard_Hit",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "85684f9028dd6207d9504a91737c6063be9beae090319439bacee85b02e1871d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SwordNoShield_Guard_Hit_Quick",
+      "source": "SwordNoShield_Guard_Hit_Quick",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 7,
+      "source_sha256": "4143d6b52e8ee592a14820f19921584d7dbb5e3376b6d132b3f9e29abfb382cb",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SwordNoShield_Guard_Wait",
+      "source": "SwordNoShield_Guard_Wait",
+      "group": "Guard",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "60db3ce69d274ec9f6f0d33c5fe9ccd9424008a6e57a9dda39680e3bf2dd5a66",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "SwordNoShield_Lockon_Wait",
+      "source": "SwordNoShield_Lockon_Wait",
+      "group": "LockOnIdle",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "1a414bc6b617a885626e0c21e02b34d04220e757b0cc085ccb1da6478b79b579",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Charge",
+      "source": "Sword_Attack_Charge",
+      "group": "Attack/Charged",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 37,
+      "source_sha256": "95f223ae0c7887be85830e6a68516ed61581f05420a3f148316a6d3ede0112d4",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Charge_L",
+      "source": "Sword_Attack_Charge_L",
+      "group": "Attack/Charged",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 37,
+      "source_sha256": "f276a684747bf200411c825eb00e9f0e2129384efae9e38853fb6e628aa719ae",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Charge_Tired",
+      "source": "Sword_Attack_Charge_Tired",
+      "group": "Attack/Charged",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 66,
+      "source_sha256": "f2f14b666aab467acd9d668c5fdbdefa6d6ac139bf6623485125aecc96fba827",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Dash",
+      "source": "Sword_Attack_Dash",
+      "group": "Attack/Dash",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 33,
+      "source_sha256": "86e32826fae7b033df9650873e97a4f687b89c36a4d5068eaf3baa4864496e60",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Fall",
+      "source": "Sword_Attack_Fall",
+      "group": "Attack/Aerial",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "67a03fc4eec69c9d8db6d4789799b87f3cdaa0c5757055376550dc0a381e44b7",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Fall_Ed",
+      "source": "Sword_Attack_Fall_Ed",
+      "group": "Attack/Aerial",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 50,
+      "source_sha256": "0b02e343d24355927befa9f89ae6c644d89214bc6b8bd4a17e3f2a3a4f69ff94",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Fall_Ed_EquipShield",
+      "source": "Sword_Attack_Fall_Ed_EquipShield",
+      "group": "Attack/Aerial",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 50,
+      "source_sha256": "d4bc24e6856881ad3b38b129ca32e5ba3317bc3e6066d54bd8f76c834b86ad38",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Fall_St",
+      "source": "Sword_Attack_Fall_St",
+      "group": "Attack/Aerial",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "78fe03dfeb7a94c4df60a1070ebecaf36379c07439421ccca7a39cba65e0674a",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Horse_L",
+      "source": "Sword_Attack_Horse_L",
+      "group": "Attack/Horse",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "2e7d143a59a0b92e81edc24b7a7b9927e25b89d727bc4395221e697b951a91c3",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Horse_L_D30",
+      "source": "Sword_Attack_Horse_L_D30",
+      "group": "Attack/Horse",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "1815530c8277db9ab581684ad0bd3d997f882b4581b7744fc7459e96cb0715e1",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Horse_L_D60",
+      "source": "Sword_Attack_Horse_L_D60",
+      "group": "Attack/Horse",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "a9b3700bf753b7b704ddd1dfa751aac54e741b901e7398904f82ba7935c43127",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Horse_L_U30",
+      "source": "Sword_Attack_Horse_L_U30",
+      "group": "Attack/Horse",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "c7e1b89574b95a323fe6e0e45ea919cef8c9eec73609949d38c5f88c5480f314",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Horse_L_U60",
+      "source": "Sword_Attack_Horse_L_U60",
+      "group": "Attack/Horse",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "e9a9546b714628a5b3c41af098b58f3e51be72ffecb7c4040a85dd9c7f43c84d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Horse_R",
+      "source": "Sword_Attack_Horse_R",
+      "group": "Attack/Horse",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "e0b39a14e05f943959af7a28f9a9bdc048ef735a2f0af3433fe5615c157db765",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Horse_R_D30",
+      "source": "Sword_Attack_Horse_R_D30",
+      "group": "Attack/Horse",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "ba0efed91349860b4ad8bdf06568e68ea416c8a44f867e4aa5d3d50c9dc0b26e",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Horse_R_D60",
+      "source": "Sword_Attack_Horse_R_D60",
+      "group": "Attack/Horse",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "ce8268882b23440090cc0fce0a5f1dce9f6a083f8060abe2fbb599594d17f36f",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Horse_R_U30",
+      "source": "Sword_Attack_Horse_R_U30",
+      "group": "Attack/Horse",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "e548a47ce683076e036dc43bd2b8f54d8b3f86e2078ef8967d71f58e318ee422",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Horse_R_U60",
+      "source": "Sword_Attack_Horse_R_U60",
+      "group": "Attack/Horse",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "7219f67ae7f1d38a9f453c97a7e2375f49f5cb19b30e9e9cef18b693a9de7941",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Jump_F_Ed",
+      "source": "Sword_Attack_Jump_F_Ed",
+      "group": "Attack/Aerial",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 31,
+      "source_sha256": "5e248ab83278718baa6a1ee974a6c4b2c9baf98fc67d4f2f7edfeb536d1425ed",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Jump_F_St",
+      "source": "Sword_Attack_Jump_F_St",
+      "group": "Attack/Aerial",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 35,
+      "source_sha256": "c796826a931f7d63dd255582b6e675ca8409d13ac63f577cd137e44817a94021",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Jump_Loop",
+      "source": "Sword_Attack_Jump_Loop",
+      "group": "Attack/Aerial",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "8d563013fa113e9d425f71b81329ee09fc9672b822d7392dfe63bf27d9c9a581",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just",
+      "source": "Sword_Attack_Just",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "520729c5cafb685296b0432b497570c5ff5aa1fa0f7c1f7d23a5dd33a9372aa3",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Advance",
+      "source": "Sword_Attack_Just_Advance",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "63497bc23c5a8c344e14ef70493859bcd9eed3d35581e4bab6cfb7294faef6ed",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Rush1",
+      "source": "Sword_Attack_Just_Rush1",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "ef02fb85fd32c85cabe475bf4940401a9ed4cba42a86e6466cfc9f0a63975c69",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Rush1_Advance",
+      "source": "Sword_Attack_Just_Rush1_Advance",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "787116ef61abe6a511b73431ac5869e275818066e92702be7e281131337b3c93",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Rush2",
+      "source": "Sword_Attack_Just_Rush2",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 22,
+      "source_sha256": "cc42bd7573bac5bf689e5291ee53970712293fdcfc1058eec4f24fc41f7db78c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Rush2_Advance",
+      "source": "Sword_Attack_Just_Rush2_Advance",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 22,
+      "source_sha256": "465efa203123efd2728ab8d047352bf2fb6d632f505d39537c0da8c4685d5eb1",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Rush3",
+      "source": "Sword_Attack_Just_Rush3",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 28,
+      "source_sha256": "c523b404bce68cfd4d686a7b78804d7da321f12b97ca65e37929cf4cfe0bb430",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Rush3_Advance",
+      "source": "Sword_Attack_Just_Rush3_Advance",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 28,
+      "source_sha256": "42d306942798423d5d63e7d24b38c1c3298ad2eb9fc541edeb3bf761d401bbff",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Rush4",
+      "source": "Sword_Attack_Just_Rush4",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 22,
+      "source_sha256": "d055895ad89638ec7c05c252f8772bb4699401b2c62f83d217f1035f170c6686",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Rush4_Advance",
+      "source": "Sword_Attack_Just_Rush4_Advance",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 22,
+      "source_sha256": "8f496b79cf22c0229380a672c15b55a45b3ce77e43d885b85cee7d44a12f15a2",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Rush5",
+      "source": "Sword_Attack_Just_Rush5",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 22,
+      "source_sha256": "d4607c1eab0ac00248dbea41932613644a693f32d2c5d7ec4f50294994470c80",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Just_Rush5_Advance",
+      "source": "Sword_Attack_Just_Rush5_Advance",
+      "group": "Attack/FlurryRush",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 22,
+      "source_sha256": "303af17098fa41f357cbc3e98f5b9cf559e710f1e4b32842ac2845f52e63ea21",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Ninja",
+      "source": "Sword_Attack_Ninja",
+      "group": "Attack/SneakStrike",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 60,
+      "source_sha256": "1e8744b58da933f9a2382a8a29d2274eff57235eea690c4058bc8fd1c1bac32d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Ninja_Advance",
+      "source": "Sword_Attack_Ninja_Advance",
+      "group": "Attack/SneakStrike",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 60,
+      "source_sha256": "fb7a8787a215f1512ff4f129847d626562bed106591d6e7cfb4d7b3558870702",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_Rodeo",
+      "source": "Sword_Attack_Rodeo",
+      "group": "Attack/Rodeo",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 34,
+      "source_sha256": "b56b6dc7101ccc976c13a8c3f7d68d4546631c08344feaaee7d79b8bd772a159",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Attack_S1",
+      "source": "Sword_Attack_S1",
+      "group": "Attack/Combo",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 21,
+      "source_sha256": "2028d0729befb2d8b7b03a07a3cdc7994ae6a4527bc9a2d3ff42607e92ec82dd",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Attack01.anim",
+          "inPlaceXZ": true
+        },
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/RootMotion/Attack01RootMotion.anim",
+          "inPlaceXZ": false
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Sword_Attack_S1_Advance",
+      "source": "Sword_Attack_S1_Advance",
+      "group": "Attack/Combo",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 21,
+      "source_sha256": "9501ab5d71f1148cd7757a3d958ad80a62f9625a598d4008f13f9c0a43de343d",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/Attack01Advance.anim",
+          "inPlaceXZ": true
+        },
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/RootMotion/Attack01AdvanceRootMotion.anim",
+          "inPlaceXZ": false
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Sword_Attack_S2",
+      "source": "Sword_Attack_S2",
+      "group": "Attack/Combo",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "78efe5e4bebaf31363baa4faa2ec9d023161befcdff292dea11b5e88dd40681e",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Attack02.anim",
+          "inPlaceXZ": true
+        },
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/RootMotion/Attack02RootMotion.anim",
+          "inPlaceXZ": false
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Sword_Attack_S2_Advance",
+      "source": "Sword_Attack_S2_Advance",
+      "group": "Attack/Combo",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "c5e04bf12cc2100751c166fe475ff94544dd3d0730a2c91fee1ea19be72cd438",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/Attack02Advance.anim",
+          "inPlaceXZ": true
+        },
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/RootMotion/Attack02AdvanceRootMotion.anim",
+          "inPlaceXZ": false
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Sword_Attack_S3",
+      "source": "Sword_Attack_S3",
+      "group": "Attack/Combo",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "3eeb828c3120b5407c1eb3be95a8b1c017e181903df64dffcb391956c7442ca5",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Attack03.anim",
+          "inPlaceXZ": true
+        },
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/RootMotion/Attack03RootMotion.anim",
+          "inPlaceXZ": false
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Sword_Attack_S3_Advance",
+      "source": "Sword_Attack_S3_Advance",
+      "group": "Attack/Combo",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "4a7417df69254fe09ff79729a75461cb9788c5003f0958974ee997de17cab0f9",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/Attack03Advance.anim",
+          "inPlaceXZ": true
+        },
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/RootMotion/Attack03AdvanceRootMotion.anim",
+          "inPlaceXZ": false
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Sword_Attack_SF",
+      "source": "Sword_Attack_SF",
+      "group": "Attack/Combo",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 33,
+      "source_sha256": "be79590cadcdda96b3500786ba50c2bf9bdd6c2da523ccd19d4c311b1692374c",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Attack04.anim",
+          "inPlaceXZ": true
+        },
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/RootMotion/Attack04RootMotion.anim",
+          "inPlaceXZ": false
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Sword_Attack_SF_Advance",
+      "source": "Sword_Attack_SF_Advance",
+      "group": "Attack/Combo",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 33,
+      "source_sha256": "a8229abadaf7dccffe2fed72d4108d00a9ef4decbfd5c7f3aceb1f62b5832f41",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/Attack04Advance.anim",
+          "inPlaceXZ": true
+        },
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/RootMotion/Attack04AdvanceRootMotion.anim",
+          "inPlaceXZ": false
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Sword_Attack_Step_R",
+      "source": "Sword_Attack_Step_R",
+      "group": "Attack/Step",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 22,
+      "source_sha256": "ee201571e317be8f7af6e84dc650a489cef6dc274a70ab800054589b4b552624",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Blunt_Attack_Fall_Ed",
+      "source": "Sword_Blunt_Attack_Fall_Ed",
+      "group": "Attack/Blunt",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 50,
+      "source_sha256": "39ba650e52a289829330d8d4893889819adc16fd9c63f208dfaff462d5ce2276",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Blunt_Attack_Fall_Ed_EquipShield",
+      "source": "Sword_Blunt_Attack_Fall_Ed_EquipShield",
+      "group": "Attack/Blunt",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 50,
+      "source_sha256": "62aa053b28014602c50706c3540776d3baf0a0abd3da806e79360fc54ca09751",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Blunt_Attack_S1",
+      "source": "Sword_Blunt_Attack_S1",
+      "group": "Attack/Blunt",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 21,
+      "source_sha256": "8cc4561bb528da95331b63eb8bd83a48319ff6c486f91ac4f5b4e7cd442b855b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Blunt_Attack_S1_Advance",
+      "source": "Sword_Blunt_Attack_S1_Advance",
+      "group": "Attack/Blunt",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 21,
+      "source_sha256": "852474b4b0bc5b5b06f2392ae662f722ee19068de663a75994bb20f0450f0fb4",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Blunt_Attack_S2",
+      "source": "Sword_Blunt_Attack_S2",
+      "group": "Attack/Blunt",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "2a940f3f9c9e40c6770468e0729c396178e771bd57e58a08fcb5da2750b0cb4a",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Blunt_Attack_S2_Advance",
+      "source": "Sword_Blunt_Attack_S2_Advance",
+      "group": "Attack/Blunt",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "fe36cac1b8fe0d9bec5f30cc2d689c0bc0554c21edba3610d3015ca73e9ea3c8",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Blunt_Attack_S3",
+      "source": "Sword_Blunt_Attack_S3",
+      "group": "Attack/Blunt",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "7fdf18923c0f0d9e8f4e157e41befaf5ab2e075a1a68a03471b6277df984468e",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Blunt_Attack_S3_Advance",
+      "source": "Sword_Blunt_Attack_S3_Advance",
+      "group": "Attack/Blunt",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "a2c09e4fbadc73aefb7acbc3f90e36311a68212d48f7071c681dd5a9598d9b5d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Blunt_Attack_SF",
+      "source": "Sword_Blunt_Attack_SF",
+      "group": "Attack/Blunt",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "ddbbd96c022cd430576e3a0155dbc8a095007dc6f2e0f6bcb94f119ef6873dd8",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Blunt_Attack_SF_Advance",
+      "source": "Sword_Blunt_Attack_SF_Advance",
+      "group": "Attack/Blunt",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "7217f630fd7595f1e94f28330eb2b3ed8b0c4a10ca52119454b0e682715fe027",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Charge",
+      "source": "Sword_Charge",
+      "group": "Charge",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "8a698ba75c4d15415324f34728d888ef22fd91dcd8708b2441bb4f112b97c870",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Charge_Damage_F",
+      "source": "Sword_Charge_Damage_F",
+      "group": "Charge",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "4e9c9d08777573df959435ab937eddeaed20aa8149112bf675d319051a5daba3",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Charge_Damage_L_F",
+      "source": "Sword_Charge_Damage_L_F",
+      "group": "Charge",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "b6db5d4901a34f4d97d1f0164e80e704b779ec0c41af88fd8a0f159c6c90c56b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Charge_Horse",
+      "source": "Sword_Charge_Horse",
+      "group": "Charge",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "d53d56fcc8081a1254b7369d93ca2a6fec8cdf3cbb23f9e78e1ff8e117d95326",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Charge_Horse_Wait",
+      "source": "Sword_Charge_Horse_Wait",
+      "group": "Charge",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 16,
+      "source_sha256": "03d75c0c6b75616313181e7fa1614e7e9609d99271ff1a5a325f8b70b0362889",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Charge_L",
+      "source": "Sword_Charge_L",
+      "group": "Charge",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "4a5b49ecd2f45a90f2490b070c89ea2b1860467ace6e5566b7f57be10d876958",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Charge_S3",
+      "source": "Sword_Charge_S3",
+      "group": "Charge",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "46ae200b4c2aa8637435dd10d285de0d5d4ee3b2c30bfae3ea780cae3ac33a40",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Charge_Wait",
+      "source": "Sword_Charge_Wait",
+      "group": "Charge",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 48,
+      "source_sha256": "67bac0a8e4d7d7632637e7682cd044f035b9ccd3b6f8a4fbebb19488381223c2",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Charge_Wait_L",
+      "source": "Sword_Charge_Wait_L",
+      "group": "Charge",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 48,
+      "source_sha256": "7df484c7c2048bd968dd6c94e738e25c9d2ed96461ed34cc95b0f83b70168c41",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Break",
+      "source": "Sword_Guard_Break",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 42,
+      "source_sha256": "42fe3446620fbda678c4a6e0d3556d1cf06e5a7809baa5b00fe074dbd5bba940",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Break_Burn",
+      "source": "Sword_Guard_Break_Burn",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 42,
+      "source_sha256": "7c83bfb2d3680f15946c80ba8a01a60770196f3a3183ff39dd134efdecb57c6f",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Hit",
+      "source": "Sword_Guard_Hit",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "d276547ac601ab3f4fe89343128a651bd0751bef95833a665e8f3a209e4aee5e",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Hit_Burn",
+      "source": "Sword_Guard_Hit_Burn",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "d96f400a8b1c7c3e99675bb242c7bb41e693f151f36a0b9bd7055ecf01cc63b2",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Hit_Quick",
+      "source": "Sword_Guard_Hit_Quick",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 7,
+      "source_sha256": "340a615100f1d846b643fda151c1a0c1f896f9ac0f791f5292dc92764ed9e33c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Hit_Quick_Burn",
+      "source": "Sword_Guard_Hit_Quick_Burn",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 7,
+      "source_sha256": "3a8b9767264745a3b7a04426ef9be617075408ffff450560ae4c160f165c6c96",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Just",
+      "source": "Sword_Guard_Just",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 25,
+      "source_sha256": "1bad897b5a6ea250381bff39d86d316bce1f29f11074b4aa3de395e5859bf105",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Just_Burn",
+      "source": "Sword_Guard_Just_Burn",
+      "group": "Guard",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 25,
+      "source_sha256": "f20cfcddbf8ebc830c578298f6b1cb028e86b24f0fbc5d9ee7ae2ae79bea5e88",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Wait",
+      "source": "Sword_Guard_Wait",
+      "group": "Guard",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "07c4cb552075490d1d6999d01829ce1b3c32c08e4e3c634d79bf78f5bff693ee",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Wait_Upper_Build",
+      "source": "Sword_Guard_Wait_Upper_Build",
+      "group": "Guard",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "873cd04a689e9013854f48637d954ddf51e52ea2640f9c0066778e31baac1ba0",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Wait_Upper_Build_Angle_L",
+      "source": "Sword_Guard_Wait_Upper_Build_Angle_L",
+      "group": "Guard",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "631029343d3c91143d91bca2478d569ea88a43f9f7e1cde25667858801e68f4e",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Guard_Wait_Upper_Build_Angle_R",
+      "source": "Sword_Guard_Wait_Upper_Build_Angle_R",
+      "group": "Guard",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "374c7c5c15769a16fd7bf76b606b5cf6b29f6ed6116845e82bea4ad348d80715",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Ignite",
+      "source": "Sword_Ignite",
+      "group": "Ignite",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 19,
+      "source_sha256": "ee8b13ff7474358da6b942fd59196f4bfb37766eac0814814cdf73918358f669",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Ignite_Hold",
+      "source": "Sword_Ignite_Hold",
+      "group": "Ignite",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "d30b6e637397e6e96b0c3341d6a8c336b80831505c267b2cc62cd78fc619e321",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Jump_Upper",
+      "source": "Sword_Jump_Upper",
+      "group": "JumpUpper",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 0,
+      "source_sha256": "3434b6451257bdc166619fe5a408937ce78a788f9e8a39a7694c8aeba66cf148",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Lockon_Build_Wait",
+      "source": "Sword_Lockon_Build_Wait",
+      "group": "LockOnIdle",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "98e0d1f85bbfd36ebf8174e2168a98f63031528968d671cf69bbc03d75e375a7",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Lockon_Wait",
+      "source": "Sword_Lockon_Wait",
+      "group": "LockOnIdle",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "919970c7744d49d0f870fc60cbc71eae46de35cca3ba7a98416e8649b9106791",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Move_Run_Upper",
+      "source": "Sword_Move_Run_Upper",
+      "group": "MoveUpper",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "ed3d3cc649859000b7e2effb12d5fb57dfa097d80e3da28c34303312ab1f8fe0",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Move_Run_Upper_Build",
+      "source": "Sword_Move_Run_Upper_Build",
+      "group": "MoveUpper",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "0678fdb84c1cb3f8f93fa63bec21ce6b4c046506dfd8b20ab1e6526432621418",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Throw_Catch",
+      "source": "Sword_Throw_Catch",
+      "group": "Throw",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 27,
+      "source_sha256": "8da10d95d63efcf9cedbcb138d33f962e29227953d3d4a5b4299f372fc73e3b9",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Throw_Charge",
+      "source": "Sword_Throw_Charge",
+      "group": "Throw",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "c8fefaac3843f788494a70dac5f9a27faa633cf91c99e520ae3ac7e48fa049bd",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Throw_Charge_Wait",
+      "source": "Sword_Throw_Charge_Wait",
+      "group": "Throw",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "274d37f021244a328309bb831fb73a6bfff9b27baed8b4e2e3fdbb6f46fe5d40",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Throw_Horse",
+      "source": "Sword_Throw_Horse",
+      "group": "Throw",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 28,
+      "source_sha256": "d2d93c3929a5e760a43812b8bbdff68c85a5ebb1dca77dbe71f1ecd236d9aaf0",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Throw_Throw",
+      "source": "Sword_Throw_Throw",
+      "group": "Throw",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 28,
+      "source_sha256": "62dc3c41966475508ca318648b0b0e03bc4cf7c45fbb140b76b077114f10447d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Tired_Wait",
+      "source": "Sword_Tired_Wait",
+      "group": "Tired",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 44,
+      "source_sha256": "a9ecbd6056c78f1669f0a17b4aecf6104476f02e3bb168e6f05a1a04120ba81b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Tired_Wait_Burn",
+      "source": "Sword_Tired_Wait_Burn",
+      "group": "Tired",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 44,
+      "source_sha256": "1d0d57507683d19c054ab61d5319f703d0e68bb6261479261bac720a07bbef88",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Tired_Wait_Burn_Ed",
+      "source": "Sword_Tired_Wait_Burn_Ed",
+      "group": "Tired",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 70,
+      "source_sha256": "2f638795edc969c109b714a742dcf7e848b106d4013f758e8e43e4510c9852c0",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Tired_Wait_Burn_St",
+      "source": "Sword_Tired_Wait_Burn_St",
+      "group": "Tired",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "d61b4c5c5290181f5f6506ae8a1ddee55aadf8308bdb33b7ebb88fe3a42c9da9",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Tired_Wait_Ed",
+      "source": "Sword_Tired_Wait_Ed",
+      "group": "Tired",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 70,
+      "source_sha256": "dfa6405f24d82cf8003c16667dcd9ed68b70a48000bc47a36edcb22376036f1e",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Sword_Tired_Wait_St",
+      "source": "Sword_Tired_Wait_St",
+      "group": "Tired",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 20,
+      "source_sha256": "ae6342b44e7227b0c994560204133c7f8f39e52298fa63df0b3654b2afcec394",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "TrampolineJump_St_Sword",
+      "source": "TrampolineJump_St_Sword",
+      "group": "TrampolineStart",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 5,
+      "source_sha256": "91b496f92455fce9dea3d65f8deef5c241cdb9a672d752fa67f74872d4655f74",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Charge_Move_B",
+      "source": "Charge_Move_B",
+      "group": "Shared/ChargeMovement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "e7001b7ce4728e6ccc5c7130eecb086acf5ab05a89f8d088ad8f076ed5383b90",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Charge_Move_F",
+      "source": "Charge_Move_F",
+      "group": "Shared/ChargeMovement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "5cd027523b46674bf36cfef7aedd87d27759353ca269f807ae7e40a182d76367",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Charge_Move_L",
+      "source": "Charge_Move_L",
+      "group": "Shared/ChargeMovement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "4cf7111a1fb4f6d3fefd836aad67eddb5a18b1d8372075d5545dcb41da39043c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Charge_Move_N",
+      "source": "Charge_Move_N",
+      "group": "Shared/ChargeMovement",
+      "loop": true,
+      "staticPose": true,
+      "sourceFrameCount": 12,
+      "source_sha256": "4ba6a9bc18cb411b3008e4cbe19a92b049760a9b4adbe5accdae291fde41ca60",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Charge_Move_R",
+      "source": "Charge_Move_R",
+      "group": "Shared/ChargeMovement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "58f524724fea416ed5f2e7cc3fcbe9f9c425188b1879c6da53868dc4e872412d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Move_Upper_Run_Slope_D45",
+      "source": "Move_Upper_Run_Slope_D45",
+      "group": "Shared/SlopeUpper",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "02806cc0d129ca9fdb090a1c74d7904b5c2a073193eb2b4ca6f55281b56d05c5",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Move_Upper_Run_Slope_U45",
+      "source": "Move_Upper_Run_Slope_U45",
+      "group": "Shared/SlopeUpper",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "1a048d68e6c19d28bdccbf1c7c81df90c9e03edebe56eb74623f2f760bb5ef1a",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattleToWait",
+      "source": "Nml_LockonBattleToWait",
+      "group": "Shared/LockOn",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 10,
+      "source_sha256": "4f2d2c3b5b576378e9974713569e6443e82e7aae639858cb1240e9e1d9e06205",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Dash_B",
+      "source": "Nml_LockonBattle_Dash_B",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "1fcbd82749c25933ab93beaaeb88959e50ff3101b7b183c17d47d7e8824d833e",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Dash_F",
+      "source": "Nml_LockonBattle_Dash_F",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "e559d170b1d852405a2e555fe682184c0af541eb60e584009d7c8d3740429337",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Dash_L",
+      "source": "Nml_LockonBattle_Dash_L",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "ecd54651fdd8b19999094cf63fe2d41f6c180ea443244103590d0ca075e43936",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Dash_LB",
+      "source": "Nml_LockonBattle_Dash_LB",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "7bd1d677dfbd9d46ce3cffe3aa3fc32242c74c41cc4dcebd1208871354b2c251",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Dash_R",
+      "source": "Nml_LockonBattle_Dash_R",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "8dd5d855f2564653200058d64310049f251da20b640bb7a9eba08147ee1ef05a",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Dash_RB",
+      "source": "Nml_LockonBattle_Dash_RB",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "bd8d6e2ac7adb01fa56ab8ba499b56d820ca66959c701bedac033e89f91e8ca1",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Run_B",
+      "source": "Nml_LockonBattle_Run_B",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "006573e01ed31c97068a4e8b2e1e93a75da041d763a5642d4d4dcd3285cb246b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Run_F",
+      "source": "Nml_LockonBattle_Run_F",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "1164bcc49c28a82091152d7063396eb446c8f14f838985693c438dfba0da96b7",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Run_L",
+      "source": "Nml_LockonBattle_Run_L",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "5c9b1504b3cd06496461efeb5862c30da800c1772e0e23553f18141acc31365b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Run_R",
+      "source": "Nml_LockonBattle_Run_R",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "92023949d58cd36655dd184e33204322028190901cb0d293d514bc48f6b29394",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Wait",
+      "source": "Nml_LockonBattle_Wait",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 36,
+      "source_sha256": "89146fe4e8409474eabcaf7bd3838b59365bef263ee15a9b7b3ec14892e1a067",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Walk_B",
+      "source": "Nml_LockonBattle_Walk_B",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "3f47395ba99e56d528ea01ec61ccb6eee21e2b691732c9ea186c82188dc8136a",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Walk_F",
+      "source": "Nml_LockonBattle_Walk_F",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "6354df862fb501a49b32084c87d91a92ceed7d5f8164621140c91941d20a098d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Walk_L",
+      "source": "Nml_LockonBattle_Walk_L",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "9ea2c976cdda7061165f094e7f4f59afe6c969333f11732cca1e09bce727731c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonBattle_Walk_R",
+      "source": "Nml_LockonBattle_Walk_R",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "8c43cc654c4d8813def3bddf2162abf0344503e248e60f5b607ba24f478ab1f5",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonMove_Hard_B",
+      "source": "Nml_LockonMove_Hard_B",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "31ba1b9bca8244826e08b44366fb77ceef154e72d584604329bfafc3e143acd3",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonMove_Hard_L",
+      "source": "Nml_LockonMove_Hard_L",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "b26f13a45d14248ec974dc980b01049939aa44a266d4dde48ffbf2fcf8d398c5",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_LockonMove_Hard_R",
+      "source": "Nml_LockonMove_Hard_R",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "b915e1111777b5f21a4dad2ad2eafe2c2ae53a70f8460c24e4a1a6db0df30912",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Jump_B_St",
+      "source": "Nml_Lockon_Jump_B_St",
+      "group": "Shared/LockOn",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 30,
+      "source_sha256": "6f22381176f62981074e155b4f26b1e7ec02149d16e3535d69cf133882f29fd1",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Run_B",
+      "source": "Nml_Lockon_Run_B",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "8257d3fbe43eae7576c86707cf6731cf3579a00af59c15448d2f3738d646a28d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Run_F",
+      "source": "Nml_Lockon_Run_F",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "449b5d47e97f1ff2f5ef4862da232c7dc713d8c11870c351d965be7fd7b743d9",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Run_L",
+      "source": "Nml_Lockon_Run_L",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "25d75b923ca88bc6f58b4d6eb1af6ccabc207a9ded0175b1ade755beaa7a8a9b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Run_R",
+      "source": "Nml_Lockon_Run_R",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "0593b11e1bef61a6f2621563e6a0cfa30a1afe78d24f0cb846c5532d73a20124",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Step_B_St",
+      "source": "Nml_Lockon_Step_B_St",
+      "group": "Shared/LockOn",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 40,
+      "source_sha256": "34274fd111c7bf19ebe5b871338686c19ba6a00458b24e0a1752cfac6644a408",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Step_F_St",
+      "source": "Nml_Lockon_Step_F_St",
+      "group": "Shared/LockOn",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 40,
+      "source_sha256": "5c07116ee62d8b90deba5435761b355f4d207bd0bf5870650cfb18529cc39be7",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Step_L_St",
+      "source": "Nml_Lockon_Step_L_St",
+      "group": "Shared/LockOn",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 40,
+      "source_sha256": "ff56adf769761b33fcf2ca9138ed3b58fbf1cccd6ec0aaea7813ab803fc71ccc",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Step_R_St",
+      "source": "Nml_Lockon_Step_R_St",
+      "group": "Shared/LockOn",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 40,
+      "source_sha256": "ac23eddc476111fb7e516466200e31de1358f23a8f0c9de30da2f5dcb1500475",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Wait",
+      "source": "Nml_Lockon_Wait",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 48,
+      "source_sha256": "e8267700b7217e258dbf1128cc84681805962a8c060ac5d57dd6e41d6ca11752",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Walk_B",
+      "source": "Nml_Lockon_Walk_B",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "2da356ec54a71a5f880f5cf8dd1dff26a8c976ec35be0d29b467f26292cd7ac4",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Walk_F",
+      "source": "Nml_Lockon_Walk_F",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "9b0d036de2590213e95d6a5d3b891f0205e97f062c52714452f7d08194090f82",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Walk_L",
+      "source": "Nml_Lockon_Walk_L",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "d7cc5fea8313b0805d13f400d192a8f169c08258eb1d7fb9c58430337c67563d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Lockon_Walk_R",
+      "source": "Nml_Lockon_Walk_R",
+      "group": "Shared/LockOn",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "8f7edd6376c68a9bb22272ac519fa818a8bcc0aa8b1a599e2d2e58d124448185",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Dash",
+      "source": "Nml_Move_Dash",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "063469af6359517f63f2f5498b8e6b6e7a9d7b46b879d25f0dd7c6128ad08f63",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Sprint/Sprint.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Nml_Move_Dash_Curve_L_180",
+      "source": "Nml_Move_Dash_Curve_L_180",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "4b25b6f3bb01c21a280033b4c47895c2ac935eaf2085a60799596898dc39b33e",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Sprint/SprintTurnLeft.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Nml_Move_Dash_Curve_R_180",
+      "source": "Nml_Move_Dash_Curve_R_180",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "0505c4e520635aba04debb1d5bd45700b998870f6ab5ebe95a6e7240ffef4bff",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Sprint/SprintTurnRight.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Nml_Move_Dash_D45",
+      "source": "Nml_Move_Dash_D45",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "5acf7e44052d394e6a0aa2e267da1ca79fc2dfb4b966a26632d3deb448e57f1c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Dash_U45",
+      "source": "Nml_Move_Dash_U45",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "97c2b8478723ea1ecaf6f27abfc2f5c2eacab97acebe8f33a3468bff1ebb8bd4",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Hard_Curve_L",
+      "source": "Nml_Move_Hard_Curve_L",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "a9d12aaa7aed6b35cb322de915a2b29e87b9d4152c635cd23c1f3936712515cd",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Hard_Curve_R",
+      "source": "Nml_Move_Hard_Curve_R",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "a309f918de003e9d1260b54767671037de79f106cf6dedff7115c6b38b481122",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Hard_F",
+      "source": "Nml_Move_Hard_F",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "b393bda0f883b53b1d5ad8a0a51a141e205840af0ce00b5152b70d99e79c1442",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run",
+      "source": "Nml_Move_Run",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "3aa4a06775a4076df929c28eedaa8256d0259c75ab74158a58e4d0183c462876",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Run.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Nml_Move_Run_Curve_L180",
+      "source": "Nml_Move_Run_Curve_L180",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "2dd990e6b8d48b8a892e81c1de08f68c365f1fd31a19dd960371a430ad1966c0",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/RunTurnLeft.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Nml_Move_Run_Curve_R180",
+      "source": "Nml_Move_Run_Curve_R180",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "867b0e877f92e1edbbfd19cc21b3484b548ea17400ff41926c55b8f4c1b76327",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/RunTurnRight.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Nml_Move_Run_Ed_L",
+      "source": "Nml_Move_Run_Ed_L",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "7d3c7b1fc0a029d8c01a6c2a67794bc96f47fe4f0d4f77164f9cadc7b732d7b5",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_Ed_R",
+      "source": "Nml_Move_Run_Ed_R",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "12b11cd4d30a8a897232c1dfbe96f1e37bb0b0e01b94347f84a87b7db5633cc7",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_Hard",
+      "source": "Nml_Move_Run_Hard",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "52c0b35bbf649cb642f3251a2619835988f7326e091aff0c9071ba01b24a6e1e",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_Slope_D45",
+      "source": "Nml_Move_Run_Slope_D45",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "b54f0d1328bd88213c17ebbaa9ad81a95ee77c4d2ca18a98926f3fa326183054",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_Slope_U45",
+      "source": "Nml_Move_Run_Slope_U45",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "bbb115061c167f598e803f7968dcfa7fda889b8a3d20428c58cbeba3246f64f0",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_St_F_L020",
+      "source": "Nml_Move_Run_St_F_L020",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 9,
+      "source_sha256": "8c9acde90449f9d7f70c1529ec08a0ed75f7b12707e8e8fc336d8f80a6a14db7",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_St_F_R020",
+      "source": "Nml_Move_Run_St_F_R020",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 9,
+      "source_sha256": "3a14e0140a586a9ab379faa5a96f872137102b0e46c11172f1539a2809e4012f",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_St_L020",
+      "source": "Nml_Move_Run_St_L020",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "7c68eb98afd34401eb2786221c4d2350e74426f4f314c91c25b21f63aba15a5c",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_St_L090",
+      "source": "Nml_Move_Run_St_L090",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "18e6ec47a73c32dac5b00e97e611844d6ea42c3df723746c740319ac11550768",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_St_L180",
+      "source": "Nml_Move_Run_St_L180",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "b84643a5f447408eb0c6d4c139ca2c6be88e5c97daa98339fb25265cf6b2fcea",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_St_R0",
+      "source": "Nml_Move_Run_St_R0",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "a1dcc177937216274e57db6dbf9a1baa4ab9a493816987996bf2be3c72903c5d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_St_R020",
+      "source": "Nml_Move_Run_St_R020",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "51774b188bbd050c3d887cd20688c739b66c8bb7555ec829a20de4bcc92d1df3",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_St_R090",
+      "source": "Nml_Move_Run_St_R090",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "41aedc9e7de2fcfd7c64d01a5e7c45965306620a96497b159a8ac56ecbabfcc6",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Run_St_R180",
+      "source": "Nml_Move_Run_St_R180",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "9672a20c773e98812e9f1259c98a38f088ae6f56e8db65db2d03e64c10f646e8",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk",
+      "source": "Nml_Move_Walk",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "e8ec35aa0422c990c578f4b34aadbd48acf9a73a102ec91becdd93c8f54aa596",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Walk.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Nml_Move_Walk_Curve_L180",
+      "source": "Nml_Move_Walk_Curve_L180",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "2f5936fcd163995cc3e8f6aca523ff16e39158521486620722ea1a1fcf97fa5b",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/WalkTurnLeft.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Nml_Move_Walk_Curve_R180",
+      "source": "Nml_Move_Walk_Curve_R180",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "6a8f96b362548f8d1b680c4069dfd20f8de1086ea65b02d0b636793e91a6fba6",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/WalkTurnRight.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Nml_Move_Walk_Ed_L",
+      "source": "Nml_Move_Walk_Ed_L",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "9eb15665dd130a8f6fefc4f880e4cf6b8d5202d7b90e7ce069481121874dc27a",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_Ed_R",
+      "source": "Nml_Move_Walk_Ed_R",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "8312e83314cc996a5b9492c0fd3011eaf9a40726f109dff965e39e9fe28eb43e",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_Hard",
+      "source": "Nml_Move_Walk_Hard",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "410dc614cd108f6054173757709f73e5efbd731aaa8b08dbb8e2a59de4d513bb",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_Slope_D45",
+      "source": "Nml_Move_Walk_Slope_D45",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "d932c8934219760bc4f82552f4ae4b32c5a4893e368d2f2a0ab3b2835513bdde",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_Slope_U45",
+      "source": "Nml_Move_Walk_Slope_U45",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "3dc94457d2410cac56157120311d648023667239510c91088440c92327bc2622",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_St_F_L020",
+      "source": "Nml_Move_Walk_St_F_L020",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 9,
+      "source_sha256": "429774c868e2238be138def05b1ce8a6226a964357b8a2fad88a786e9625207b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_St_F_R020",
+      "source": "Nml_Move_Walk_St_F_R020",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 9,
+      "source_sha256": "97803f42c55c7522b550729384a5948928ce2df819fe87b683f02135e7320bb6",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_St_L020",
+      "source": "Nml_Move_Walk_St_L020",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "01e27c0797d658c3fb2f6920e6db7fc83b49ff31fce763470d0609e2375fc9b3",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_St_L090",
+      "source": "Nml_Move_Walk_St_L090",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "75fd0d806c51e3559d53447556c18a166d595c754b646bac1e86c18ea153997b",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_St_L180",
+      "source": "Nml_Move_Walk_St_L180",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "b267b0af1189bfb6ac4ab6409c38ae7595194f855b4eb255c0eb31d6ca795198",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_St_R0",
+      "source": "Nml_Move_Walk_St_R0",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 9,
+      "source_sha256": "6f9c17944c015d7cc541bf7fe4825e1bcae29559bfffe58210b7b3f3b64f3c58",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_St_R020",
+      "source": "Nml_Move_Walk_St_R020",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "df89d207e147e9af618c67b470345e87c2efa7f8c7592f8c4070f358e5cfd2cc",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_St_R090",
+      "source": "Nml_Move_Walk_St_R090",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "57ae1782cc1d57f64e082c196868e2ba4e0eeaa849a8c875022a56129d8c191f",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Move_Walk_St_R180",
+      "source": "Nml_Move_Walk_St_R180",
+      "group": "Shared/Movement",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 18,
+      "source_sha256": "d65e9165bb6f8f03face8adc8c06370afed1a8005c66fd66cdf6a17614290c10",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Nml_Wait",
+      "source": "Nml_Wait",
+      "group": "Shared/Movement",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 48,
+      "source_sha256": "46f0a0a384991e7d8518647057669118c088998c9a9091bb877cb06cf8c5f952",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Idle.anim",
+          "inPlaceXZ": null
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Squat_Lockon_Move_B",
+      "source": "Squat_Lockon_Move_B",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "af92f3d1c380a55658643dccf21d5d2cc29782433e88e3dc5bd2146e97d70e77",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Lockon_Move_F",
+      "source": "Squat_Lockon_Move_F",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "f73946daa8de4ca2db60e55e77d9aff00892e2eb5ff28515e047e8e4d109196d",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Lockon_Move_L",
+      "source": "Squat_Lockon_Move_L",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "a221304cf31a375bd648643648b483330cf1fe8d7ec94d0d10ca59f9cbdd5773",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Lockon_Move_N",
+      "source": "Squat_Lockon_Move_N",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "b32731bc17e9ea398a00436b98ffefb6c947cf7a999c767c40daa3f55267da91",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Lockon_Move_R",
+      "source": "Squat_Lockon_Move_R",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "725bbba5493a7b049898e967d70f8307ce86a8510326fa804b48f4783969241a",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Move_Run",
+      "source": "Squat_Move_Run",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "05f905f6b3e796f42ef4376c74967463fb237c3e0da9ee41582c55c69ae5b739",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchRun.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Squat_Move_Run_Curve_L",
+      "source": "Squat_Move_Run_Curve_L",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "8e96c6a84878d6e7f16992acdbbf171f0a17e400714fd953dbb4cde983b94655",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Move_Run_Curve_R",
+      "source": "Squat_Move_Run_Curve_R",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "b863230f01eea67a045521ffb8293d48a7b61747fe29748c3edb2dc7294c42eb",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Move_Run_D",
+      "source": "Squat_Move_Run_D",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "8f1d5ac982566645e9a22d5841984806745b533d9cdea0b83d2e8248f09af588",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Move_Run_U",
+      "source": "Squat_Move_Run_U",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "1f40b8a3bcb3ec7712c84fc27d35fc5040262db841c123d6308881e53d300031",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Move_Walk",
+      "source": "Squat_Move_Walk",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "e8abf33af91db0057c672d8bf31a2394f2f79157472fa991c8f4e43f62b16466",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchWalk.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Squat_Move_Walk_Curve_L",
+      "source": "Squat_Move_Walk_Curve_L",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "4329acb8414e37bf427348bd22b872ea667a97b90974149c259622bc04725ff8",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Move_Walk_Curve_R",
+      "source": "Squat_Move_Walk_Curve_R",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "e8962e59e93a6738c7ef5515fbbbcc3645d17af73697a8a0ec18cd07642cd8fd",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Move_Walk_D",
+      "source": "Squat_Move_Walk_D",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "a56451f5dee783fe268813b8cfb65ffa351aa75a40cd7a797045ce5a54859b53",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Move_Walk_U",
+      "source": "Squat_Move_Walk_U",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 24,
+      "source_sha256": "0b3aaed2fd2390b6571ca2557a016740a075bef935ecb67e37ce90d662953fa3",
+      "existingClips": [],
+      "skipExport": false
+    },
+    {
+      "name": "Squat_Wait_FootL",
+      "source": "Squat_Wait_FootL",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 48,
+      "source_sha256": "fd9baae7fd3a3e3e720fe403c7f771694e844a8ab5652c43642caddbf9dadb01",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchIdleLeft.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Squat_Wait_FootR",
+      "source": "Squat_Wait_FootR",
+      "group": "Shared/Crouch",
+      "loop": true,
+      "staticPose": false,
+      "sourceFrameCount": 48,
+      "source_sha256": "b8c381cb0af84c94bdc49ad270fa36a4c3fa022317ea8a26973e7d1390a2bfaa",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchIdleRight.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Squat_Wait_To_Nml_Wait_FootL",
+      "source": "Squat_Wait_To_Nml_Wait_FootL",
+      "group": "Shared/Crouch",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "414f9f78b56d684462d776b6117407f99ffbaf0d5df83f0af333a25a081dc1b0",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchEndLeft.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    },
+    {
+      "name": "Squat_Wait_To_Nml_Wait_FootR",
+      "source": "Squat_Wait_To_Nml_Wait_FootR",
+      "group": "Shared/Crouch",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 12,
+      "source_sha256": "7f397ed7e5e43bdce7a180b22cfb2423b0dc68ac7721916f3f8db2c0aef6c265",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchEndRight.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    }
+  ],
+  "timing_note": "Existing project conversion convention; source AS frame windows/rates remain separate from these complete clips and the 64 Hz logic clock."
+}

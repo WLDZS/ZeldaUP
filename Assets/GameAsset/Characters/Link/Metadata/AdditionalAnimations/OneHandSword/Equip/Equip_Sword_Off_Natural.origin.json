@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Equip_Sword_Off_Natural.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Equip_Sword_Off_NaturalInfo.json",
+    "sourceFbxSha256": "0a2f489f9def1caf29c19871542c3fc89c61af1ff75f8828e0e9b732af405aa1",
+    "sourceInfoSha256": "6ec667886924ca584e1d3e51d0cea6bc5f35bb9ae17856d5c9a5e777bb90a3d3",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_Off_Natural.anim"
+}

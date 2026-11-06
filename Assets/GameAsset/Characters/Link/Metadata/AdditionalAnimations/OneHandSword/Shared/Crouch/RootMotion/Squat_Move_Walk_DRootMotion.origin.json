@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Squat_Move_Walk_D_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Squat_Move_Walk_DRootMotionInfo.json",
+    "sourceFbxSha256": "dacaa3344bca499c546e296584efee064bfee59a9fcb5aa92668ca5398153ee3",
+    "sourceInfoSha256": "73528b7342b2242dc7026d10ee38e19164d6e8411f0fb54379a2c726fbcef788",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Move_Walk_DRootMotion.anim"
+}

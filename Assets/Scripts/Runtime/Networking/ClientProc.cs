@@ -11,6 +11,7 @@ using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
 using Zelda.Simulation.Snapshots;
+using Zelda.Simulation.Skills;
 using Zelda.Simulation.World;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
@@ -29,6 +30,7 @@ public sealed class ClientProc : SystemBaseProc
     // 连接与入口提供的世界配置
     private KcpClient client;
     private IReadOnlyDictionary<string, ActorConfig> actorConfigs;
+    private SkillLibrary skills;
     private string configHash;
 
     // 权威帧队列
@@ -116,11 +118,12 @@ public sealed class ClientProc : SystemBaseProc
     public ClientProc(RootProc root) => this.root = root;
 
     public bool Connect(string address, int port, IReadOnlyDictionary<string, ActorConfig> actorConfigs,
-        string configHash, UnityEngine.Object context)
+        SkillLibrary skills, string configHash, UnityEngine.Object context)
     {
         serverAddress = address;
         serverPort = port;
         this.actorConfigs = actorConfigs;
+        this.skills = skills;
         this.configHash = configHash;
         this.context = context;
         ConnectionStatus = "初始化中";
@@ -214,7 +217,7 @@ public sealed class ClientProc : SystemBaseProc
             ClearWorld();
             PlayerId = joined.PlayerId;
             ConnectionStatus = "等待快照";
-            Root.CreateWorld(actorConfigs, PlayerId);
+            Root.CreateWorld(actorConfigs, PlayerId, skills);
             WorldChanged?.Invoke(World);
             prediction = new ClientPrediction(World, PlayerId);
             prediction.StateChecked += CheckStateHash;
@@ -334,12 +337,13 @@ public sealed class ClientProc : SystemBaseProc
                 World.Frame, ConfirmedFrame, canPredict: World.LocalActorId != 0);
             if (World.LocalActorId == 0) return;
             PlayerMove input = sampledInput ?? new PlayerMove(PlayerId, Fix64.Zero, Fix64.Zero,
-                jumpSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().JumpSequence);
+                jumpSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().JumpSequence,
+                attackSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().AttackSequence);
             previousSteps = prediction.SimulatedFrameCount;
             for (int i = 0; i < steps; i++)
             {
                 if (!prediction.Predict(input)) break;
-                SendInput(World.Frame, input.MoveX, input.MoveZ, input.RunPressed, input.JumpSequence);
+                SendInput(World.Frame, input.MoveX, input.MoveZ, input.RunPressed, input.JumpSequence, input.AttackSequence);
                 Root.ConfirmFrame(World.Frame);
             }
             SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
@@ -412,11 +416,11 @@ public sealed class ClientProc : SystemBaseProc
             $"{serverAddress}:{serverPort}", PlayerId, context);
     }
 
-    private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence)
+    private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence, long attackSequence)
     {
         long sequence = ++inputSequence;
         predictionLead.RecordSent(sequence, frame, PredictionTimeTicks(Time.realtimeSinceStartupAsDouble));
-        Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed, jumpSequence)));
+        Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed, jumpSequence, attackSequence)));
         SentInputCount++;
     }
 

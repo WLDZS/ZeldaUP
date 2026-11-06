@@ -1,0 +1,243 @@
+{
+  "models": [
+    {
+      "name": "MasterSwordOriginal",
+      "source_model": "Weapon_Sword_070",
+      "role": "alternate",
+      "fbx": "MasterSwordOriginal.fbx",
+      "bones": 6,
+      "meshes": [
+        {
+          "name": "Weapon_Sword_070_Blade__Mt_Sword_070_Blade",
+          "vertices": 453,
+          "triangles": 166,
+          "materials": [
+            "Weapon_Sword_070__Mt_Sword_070_Blade"
+          ],
+          "uv_layers": [
+            "_u0",
+            "_u1"
+          ]
+        },
+        {
+          "name": "Weapon_Sword_070__Mt_Sword_070",
+          "vertices": 1486,
+          "triangles": 660,
+          "materials": [
+            "Weapon_Sword_070__Mt_Sword_070"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "bounds_meters_blender_xyz": [
+        [
+          -0.169677734375,
+          0.169921875
+        ],
+        [
+          -1.2099609375,
+          0.22216796875
+        ],
+        [
+          -0.0637817308306694,
+          0.0617981031537056
+        ]
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0,
+      "separate_effect_geometry": false,
+      "fbx_sha256": "5133d2fd949a7739c6a1b9c32a433374558d6d350229a30bf6132fb1d02d0e4b"
+    },
+    {
+      "name": "MasterSword",
+      "source_model": "Weapon_Sword_070_Intensify",
+      "role": "primary",
+      "fbx": "MasterSword.fbx",
+      "bones": 6,
+      "meshes": [
+        {
+          "name": "Weapon_Sword_070_Intensify_Blade__Mt_Sword_070_Blade",
+          "vertices": 334,
+          "triangles": 164,
+          "materials": [
+            "Weapon_Sword_070_Intensify__Mt_Sword_070_Blade"
+          ],
+          "uv_layers": [
+            "_u0",
+            "_u1"
+          ]
+        },
+        {
+          "name": "Weapon_Sword_070_Intensify__Mt_Sword_070",
+          "vertices": 1502,
+          "triangles": 660,
+          "materials": [
+            "Weapon_Sword_070_Intensify__Mt_Sword_070"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "bounds_meters_blender_xyz": [
+        [
+          -0.170166015625,
+          0.1697998046875
+        ],
+        [
+          -1.2099609375,
+          0.22216796875
+        ],
+        [
+          -0.0594787523150444,
+          0.0616455152630806
+        ]
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0,
+      "separate_effect_geometry": false,
+      "fbx_sha256": "e49aa11a1453ccfc6e83e303b693d34b26916272fe85d2d2a37ffe5c14b6c9a4"
+    },
+    {
+      "name": "MasterSwordSheath",
+      "source_model": "Weapon_Sheath_070",
+      "role": "sheath",
+      "fbx": "MasterSwordSheath.fbx",
+      "bones": 1,
+      "meshes": [
+        {
+          "name": "Sheath_070__Mt_Sheath_070",
+          "vertices": 1831,
+          "triangles": 944,
+          "materials": [
+            "Weapon_Sheath_070__Mt_Sheath_070"
+          ],
+          "uv_layers": [
+            "_u0",
+            "_u1"
+          ]
+        }
+      ],
+      "bounds_meters_blender_xyz": [
+        [
+          -0.07720947265625,
+          0.07952880859375
+        ],
+        [
+          -1.244140625,
+          -0.11572265625
+        ],
+        [
+          -0.040161099284887314,
+          0.042236361652612686
+        ]
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0,
+      "separate_effect_geometry": false,
+      "fbx_sha256": "48074a0429abf1248cba979e4a63b5b1ee960699cb0aca75e50fcccb5c0e9e2c"
+    },
+    {
+      "name": "MasterSwordBroken",
+      "source_model": "Weapon_Sword_070_Broken",
+      "role": "broken",
+      "fbx": "MasterSwordBroken.fbx",
+      "bones": 6,
+      "meshes": [
+        {
+          "name": "Weapon_Sword_070_Broken_Blade_1__Mt_Blade_Hide",
+          "vertices": 2081,
+          "triangles": 1439,
+          "referenced_vertices": 1635,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.05548095703125,
+              0.05548095703125
+            ],
+            [
+              -0.65478515625,
+              -0.1514892578125
+            ],
+            [
+              -0.013534528203308582,
+              0.013534585013985634
+            ]
+          ],
+          "materials": [
+            "Weapon_Sword_070_Broken__Mt_Blade_Hide"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        },
+        {
+          "name": "Weapon_Sword_070_Broken__Mt_Sword_070",
+          "vertices": 1856,
+          "triangles": 660,
+          "referenced_vertices": 1284,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.167724609375,
+              0.167724609375
+            ],
+            [
+              -0.197998046875,
+              0.2169189453125
+            ],
+            [
+              -0.0509643480181694,
+              0.0509643629193306
+            ]
+          ],
+          "materials": [
+            "Weapon_Sword_070_Broken__Mt_Sword_070"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "bounds_meters_blender_xyz": [
+        [
+          -0.167724609375,
+          0.167724609375
+        ],
+        [
+          -0.65478515625,
+          0.2169189453125
+        ],
+        [
+          -0.0531005784869194,
+          0.0543823316693306
+        ]
+      ],
+      "triangle_bounds_meters_blender_xyz": [
+        [
+          -0.167724609375,
+          0.167724609375
+        ],
+        [
+          -0.65478515625,
+          0.2169189453125
+        ],
+        [
+          -0.0509643480181694,
+          0.0509643629193306
+        ]
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0,
+      "separate_effect_geometry": false,
+      "fbx_sha256": "380ff60c5a7780d37412ca3e6975d9764cc72ffa3805779c41fd5439208222f3"
+    }
+  ],
+  "coordinate_convention": "Original source to Blender C=RotX(+90deg), matching Link; FBX forward=-Z up=Y; meter scale 1; source origin unchanged.",
+  "attachment": "Parent to animated Weapon_R with local C^-1 before the independently converted model. The Unity equivalent requires the FBX import axis conversion, verified separately.",
+  "scope": "Body/blade are opaque physical meshes; procedural glow and Fuse are shader states, not separate effect geometry. Sheath is exported separately with no attachment inferred."
+}

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Attack_Jump_Loop.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_Attack_Jump_LoopInfo.json",
+    "sourceFbxSha256": "19e87f370b2a2adc97dc8812c20b5e89fd3b0e6ee18ed7cdb92becda2e8acfe1",
+    "sourceInfoSha256": "012e7a054163b198f911b81ef128d67f0e181f92b05f14d99cf064427d9e8f0c",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Aerial/Sword_Attack_Jump_Loop.anim"
+}

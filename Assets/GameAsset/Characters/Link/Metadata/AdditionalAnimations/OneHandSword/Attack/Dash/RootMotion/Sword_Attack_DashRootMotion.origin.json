@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Attack_Dash_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_Attack_DashRootMotionInfo.json",
+    "sourceFbxSha256": "b7842f69ca1dbc32bbc31e433e4e2c11c50ae43f87173c20ec97a5bb0fc33336",
+    "sourceInfoSha256": "98b26152d7d9c8f7f7e454ffa4fe1e645f70d11599c76e6f8b07939ea8c8bc3e",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Dash/RootMotion/Sword_Attack_DashRootMotion.anim"
+}

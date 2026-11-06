@@ -1,0 +1,781 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.IMGUI.Controls;
+using UnityEditor.UIElements;
+using UnityEngine;
+using UnityEngine.UIElements;
+using Zelda.Simulation.Configs;
+using Zelda.Simulation.Math;
+using Zelda.Editor.Configs;
+using GraphLayout = Zelda.Editor.Skills.SkillEditorDraft.GraphLayout;
+
+namespace Zelda.Editor.Skills
+{
+    /// <summary>编辑共享技能定义；草稿、撤销和画布布局不会写入运行时 Skill 实例。</summary>
+    public sealed class SkillEditorWindow : EditorWindow
+    {
+        private const string EditorDirectory = "Assets/Scripts/Editor/Skills/";
+        [SerializeField] private bool graphMode, loaded;
+        [SerializeField] private string filePath = "", search = "";
+        [SerializeField] private string savedJson = "", savedLayout = "", loadedText = "";
+        [SerializeField] private SkillEditorDraft draft;
+        private string key { get => draft.Key; set => draft.Key = value; }
+        private SkillConfigData skill { get => draft.Skill; set => draft.Skill = value; }
+        private SkillGraphConfigData graph { get => draft.Graph; set => draft.Graph = value; }
+        private GraphLayout layout { get => draft.Layout; set => draft.Layout = value; }
+        [SerializeField] private int selectedModule = -1, selectedTransition = -1;
+        [SerializeField] private string selectedNode = "", lastSkillKey = "", lastGraphKey = "";
+        private Dictionary<string, SkillConfigData> skills = new(StringComparer.Ordinal);
+        private Dictionary<string, SkillGraphConfigData> graphs = new(StringComparer.Ordinal);
+        private List<string> visibleSkills = new(), visibleGraphs = new();
+        private CharacterAnimSet[] animationSets = Array.Empty<CharacterAnimSet>();
+        private string libraryError = "";
+        private bool refreshingLists;
+        private ListView skillList, graphList, moduleList;
+        private VisualElement workspace;
+        private ScrollView inspector;
+        private HelpBox validation;
+        private Label configTitle, configKey, timing;
+        private ToolbarToggle skillTab, graphTab;
+        private SkillTimelineView timeline;
+        private SkillGraphView graphView;
+
+        [MenuItem("Tools/Zelda/Skill 配置")]
+        public static void OpenWindow() => GetWindow<SkillEditorWindow>().Show();
+
+        public static void OpenGraph(string graphKey)
+        {
+            var window = GetWindow<SkillEditorWindow>();
+            if (window.ConfirmSwitch()) window.LoadDocument(true, graphKey);
+            window.Show();
+        }
+
+        private void OnEnable()
+        {
+            if (draft == null)
+            {
+                draft = CreateInstance<SkillEditorDraft>(); draft.hideFlags = HideFlags.HideAndDontSave; loaded = false;
+            }
+            titleContent = new GUIContent("Skill 配置");
+            minSize = new Vector2(900, 520);
+            saveChangesMessage = "Skill 配置有未保存的修改。";
+            Undo.undoRedoPerformed += OnUndoRedo;
+            LoadLibrary();
+            if (!loaded)
+            {
+                string first = skills.Keys.OrderBy(value => value, StringComparer.Ordinal).FirstOrDefault();
+                if (first != null) LoadDocument(false, first);
+                else NewDocument(false, confirm: false);
+            }
+        }
+
+        private void OnDisable() => Undo.undoRedoPerformed -= OnUndoRedo;
+        private void OnDestroy()
+        {
+            if (draft == null) return;
+            Undo.ClearUndo(draft); DestroyImmediate(draft);
+        }
+
+        public void CreateGUI()
+        {
+            rootVisualElement.Clear();
+            rootVisualElement.AddToClassList("skill-editor");
+            rootVisualElement.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>(EditorDirectory + "SkillEditorWindow.uss"));
+            rootVisualElement.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>(EditorDirectory + "SkillGraphView.uss"));
+            rootVisualElement.Add(CreateToolbar());
+            var librarySplit = new TwoPaneSplitView(0, 210, TwoPaneSplitViewOrientation.Horizontal) { viewDataKey = "skill-library-split" };
+            librarySplit.AddToClassList("skill-split");
+            librarySplit.Add(CreateLibraryPane());
+            var detailsSplit = new TwoPaneSplitView(1, 300, TwoPaneSplitViewOrientation.Horizontal) { viewDataKey = "skill-details-split" };
+            detailsSplit.AddToClassList("skill-split");
+            workspace = new VisualElement(); workspace.AddToClassList("skill-workspace");
+            inspector = new ScrollView { viewDataKey = "skill-inspector-scroll" }; inspector.AddToClassList("skill-inspector");
+            detailsSplit.Add(workspace); detailsSplit.Add(inspector);
+            librarySplit.Add(detailsSplit); rootVisualElement.Add(librarySplit);
+            validation = new HelpBox("", HelpBoxMessageType.Error); validation.AddToClassList("skill-validation");
+            rootVisualElement.Add(validation);
+            RefreshLists(); RefreshDocument();
+        }
+
+        private Toolbar CreateToolbar()
+        {
+            var toolbar = new Toolbar();
+            toolbar.AddToClassList("skill-topbar");
+            var identity = new VisualElement(); identity.AddToClassList("skill-identity");
+            configTitle = new Label(); configTitle.AddToClassList("skill-title"); identity.Add(configTitle);
+            configKey = new Label(); configKey.AddToClassList("skill-subtitle"); identity.Add(configKey); toolbar.Add(identity);
+            skillTab = new ToolbarToggle { text = "技能内容" };
+            graphTab = new ToolbarToggle { text = "连携图" };
+            skillTab.RegisterValueChangedCallback(_ => SwitchMode(false));
+            graphTab.RegisterValueChangedCallback(_ => SwitchMode(true));
+            toolbar.Add(skillTab); toolbar.Add(graphTab);
+            var save = new ToolbarButton(() => SaveDocument()) { text = "保存" };
+            toolbar.Add(save);
+            var more = new ToolbarMenu { text = "更多" };
+            more.menu.AppendAction("重新载入", _ => ReloadDocument());
+            more.menu.AppendAction("复制为新配置", _ => DuplicateDocument());
+            more.menu.AppendAction("复制 JSON", _ => EditorGUIUtility.systemCopyBuffer = ConfigJson(true));
+            more.menu.AppendAction("显示文件位置", _ => EditorUtility.RevealInFinder(filePath),
+                _ => string.IsNullOrEmpty(filePath) ? DropdownMenuAction.Status.Disabled : DropdownMenuAction.Status.Normal);
+            toolbar.Add(more);
+            return toolbar;
+        }
+
+        private VisualElement CreateLibraryPane()
+        {
+            var pane = new VisualElement(); pane.AddToClassList("skill-library");
+            var filter = new ToolbarSearchField(); filter.SetValueWithoutNotify(search);
+            filter.AddToClassList("skill-search"); filter.tooltip = "搜索名称或 Key";
+            filter.RegisterValueChangedCallback(evt => { search = evt.newValue; RefreshLists(); }); pane.Add(filter);
+            pane.Add(LibraryHeading("技能库", "将技能拖入连携图创建节点；双击打开技能。", "新建技能", () => NewDocument(false)));
+            skillList = new ListView { fixedItemHeight = 40, selectionType = SelectionType.Single };
+            skillList.AddToClassList("skill-library-list");
+            skillList.makeItem = () =>
+            {
+                var item = new VisualElement(); item.AddToClassList("skill-library-item");
+                item.Add(new Label()); item.Add(new Label { name = "key" });
+                item.AddManipulator(new SkillLibraryDrag());
+                return item;
+            };
+            skillList.bindItem = (element, index) =>
+            {
+                string skillKey = visibleSkills[index]; element.userData = skillKey;
+                ((Label)element[0]).text = DisplayName(skills[skillKey].DisplayName, skillKey);
+                ((Label)element[1]).text = skillKey; element.tooltip = skillKey;
+            };
+            skillList.selectionChanged += values =>
+            {
+                if (refreshingLists) return;
+                string value = values.OfType<string>().FirstOrDefault();
+                if (value == null) return;
+                if (graphMode) lastSkillKey = value;
+                else if (value != key)
+                {
+                    if (ConfirmSwitch()) LoadDocument(false, value);
+                    else RefreshLists();
+                }
+            };
+            skillList.itemsChosen += values =>
+            {
+                string value = values.OfType<string>().FirstOrDefault();
+                if (value != null && (graphMode || value != key) && ConfirmSwitch()) LoadDocument(false, value);
+            };
+            pane.Add(skillList);
+            pane.Add(LibraryHeading("连携图", "选择并编辑连携图。", "新建连携图", () => NewDocument(true)));
+            graphList = new ListView { fixedItemHeight = 32, selectionType = SelectionType.Single };
+            graphList.AddToClassList("skill-library-list");
+            graphList.makeItem = () => new Label();
+            graphList.bindItem = (element, index) =>
+            {
+                string graphKey = visibleGraphs[index];
+                ((Label)element).text = DisplayName(graphs[graphKey].DisplayName, graphKey); element.tooltip = graphKey;
+            };
+            graphList.selectionChanged += values =>
+            {
+                if (refreshingLists) return;
+                string value = values.OfType<string>().FirstOrDefault();
+                if (value != null && (!graphMode || value != key))
+                {
+                    if (ConfirmSwitch()) LoadDocument(true, value);
+                    else RefreshLists();
+                }
+            };
+            pane.Add(graphList);
+            return pane;
+        }
+
+        private static VisualElement LibraryHeading(string text, string tooltip, string createLabel, Action create)
+        {
+            var row = new VisualElement(); row.AddToClassList("skill-library-heading");
+            var label = Heading(text); label.tooltip = tooltip; row.Add(label);
+            var add = new Button(create) { text = "+", tooltip = createLabel };
+            add.AddToClassList("skill-add"); row.Add(add); return row;
+        }
+
+        private void RefreshDocument()
+        {
+            if (workspace == null) return;
+            workspace.Clear(); timeline = null; graphView = null; moduleList = null;
+            if (graphMode) CreateGraphWorkspace(); else CreateSkillWorkspace();
+            RefreshInspector(); RefreshHeader();
+        }
+
+        private void CreateSkillWorkspace()
+        {
+            var toolbar = new Toolbar();
+            toolbar.AddToClassList("skill-workbar");
+            var label = new Label("模块"); label.AddToClassList("skill-workbar-title"); toolbar.Add(label);
+            var add = new ToolbarMenu { text = "添加模块" };
+            add.menu.AppendAction("动画", _ => AddModule("Animation"));
+            add.menu.AppendAction("命中", _ => AddModule("Hit"));
+            add.menu.AppendAction("武器姿态", _ => AddModule("Weapon"));
+            add.menu.AppendAction("移动", _ => AddModule("Move"));
+            toolbar.Add(add);
+            toolbar.Add(new ToolbarButton(RemoveModule) { text = "移除", tooltip = "移除选中的模块。" });
+            workspace.Add(toolbar);
+            moduleList = new ListView { fixedItemHeight = 32, reorderable = true, reorderMode = ListViewReorderMode.Simple,
+                tooltip = "拖动列表调整模块执行顺序。" };
+            moduleList.AddToClassList("skill-module-list");
+            moduleList.makeItem = () => new Label();
+            moduleList.bindItem = (element, index) =>
+            {
+                var module = skill.Modules[index];
+                ((Label)element).text = $"{index + 1}. {ModuleName(module.Type)}    [{module.StartTick}, {module.EndTick}) Tick";
+            };
+            moduleList.itemsSource = skill.Modules.ToList();
+            moduleList.selectionChanged += _ => SelectModule(moduleList.selectedIndex);
+            moduleList.itemIndexChanged += (from, to) => Edit("调整模块顺序", () =>
+            {
+                var module = skill.Modules[from]; skill.Modules.RemoveAt(from); skill.Modules.Insert(to, module); selectedModule = to;
+            });
+            workspace.Add(moduleList);
+            selectedModule = skill.Modules.Count == 0 ? -1 : Mathf.Clamp(selectedModule, 0, skill.Modules.Count - 1);
+            moduleList.SetSelectionWithoutNotify(selectedModule < 0 ? Array.Empty<int>() : new[] { selectedModule });
+            var timelineHeader = new VisualElement(); timelineHeader.AddToClassList("skill-timeline-heading");
+            timelineHeader.Add(Heading("时间轴"));
+            timing = new Label(); timing.AddToClassList("skill-timing"); timelineHeader.Add(timing); workspace.Add(timelineHeader);
+            var scroll = new ScrollView(); scroll.AddToClassList("skill-timeline-scroll");
+            timeline = new SkillTimelineView(); timeline.Bind(skill, selectedModule);
+            timeline.ModuleSelected += SelectModule;
+            timeline.WindowChanged += (index, start, end) => Edit("调整技能窗口", () =>
+            {
+                skill.Modules[index].StartTick = start; skill.Modules[index].EndTick = end;
+            });
+            scroll.Add(timeline); workspace.Add(scroll);
+        }
+
+        private void CreateGraphWorkspace()
+        {
+            var toolbar = new Toolbar();
+            toolbar.AddToClassList("skill-workbar");
+            var label = new Label("连携图"); label.AddToClassList("skill-workbar-title"); toolbar.Add(label);
+            toolbar.Add(new ToolbarButton(() => AddNode("", new Vector2(40, 50 + graph.Nodes.Count * 100))) { text = "+ 空闲节点" });
+            toolbar.Add(new ToolbarButton(RemoveSelection) { text = "移除", tooltip = "移除选中的节点或连线。" });
+            toolbar.Add(new ToolbarButton(() => { selectedNode = ""; selectedTransition = -1; RefreshSelection(); }) { text = "图设置" });
+            workspace.Add(toolbar);
+            graphView = new SkillGraphView();
+            graphView.NodeSelected += value => { selectedNode = value; selectedTransition = -1; RefreshSelection(); };
+            graphView.TransitionSelected += (value, index) => { selectedNode = value; selectedTransition = index; RefreshSelection(); };
+            graphView.NodesConnected += ConnectNodes;
+            graphView.NodeMoved += (nodeKey, position) => Edit("移动技能节点", () =>
+            {
+                var entry = layout.Nodes.FirstOrDefault(value => value.Key == nodeKey);
+                if (entry == null) layout.Nodes.Add(new SkillNodeLayout { Key = nodeKey, Position = position });
+                else entry.Position = position;
+                selectedNode = nodeKey; selectedTransition = -1;
+            });
+            graphView.SkillDropped += AddNode;
+            graphView.SkillOpened += skillKey => { if (ConfirmSwitch()) LoadDocument(false, skillKey); };
+            graphView.Bind(graph, layout.Nodes, selectedNode, selectedTransition);
+            workspace.Add(graphView);
+        }
+
+        private void RefreshInspector()
+        {
+            inspector.Clear();
+            if (!graphMode)
+            {
+                AddDefinitionFields();
+                AddInt("时长（Tick）", skill.DurationTicks, value => skill.DurationTicks = value, refreshWorkspace: true);
+                if (selectedModule < 0 || selectedModule >= skill.Modules.Count) return;
+                var module = skill.Modules[selectedModule];
+                inspector.Add(Heading(ModuleName(module.Type)));
+                if (module.Type == "Animation")
+                {
+                    AddChoice("动画", module.AnimationKey, animationSets.SelectMany(set => set.SkillAnimations)
+                        .Select(binding => binding.Key), value => module.AnimationKey = value);
+                    var owner = animationSets.FirstOrDefault(set => set.SkillAnimations.Any(binding => binding.Key == module.AnimationKey));
+                    if (owner != null)
+                        inspector.Add(new Button(() => { Selection.activeObject = owner; EditorGUIUtility.PingObject(owner); }) { text = "查看动画配置" });
+                }
+                else if (module.Type == "Weapon")
+                {
+                    var drawn = new Toggle("持刀") { value = module.WeaponDrawn, tooltip = "模块开始时切换武器姿态。" };
+                    drawn.RegisterValueChangedCallback(evt => Edit("修改武器姿态", () => module.WeaponDrawn = evt.newValue, refresh: false));
+                    inspector.Add(drawn);
+                }
+                else if (module.Type == "Move")
+                {
+                    AddSpeed("起始速度（米/秒）", module.SpeedRaw, value => module.SpeedRaw = value, "模块开始时的移动速度。");
+                    AddSpeed("结束速度（米/秒）", module.EndSpeedRaw, value => module.EndSpeedRaw = value, "模块结束时的移动速度。");
+                    var turn = new Toggle("允许转向") { value = module.AllowTurn, tooltip = "控制模块生效期间是否允许输入改变朝向。" };
+                    turn.RegisterValueChangedCallback(evt => Edit("修改转向", () => module.AllowTurn = evt.newValue, refresh: false));
+                    inspector.Add(turn);
+                }
+                AddInt("开始 Tick", module.StartTick, value => module.StartTick = value, refreshWorkspace: true,
+                    tooltip: "包含此 Tick。每秒 64 Tick。");
+                AddInt("结束 Tick", module.EndTick, value => module.EndTick = value, refreshWorkspace: true,
+                    tooltip: "不包含此 Tick，必须大于开始 Tick。");
+                return;
+            }
+            SkillNodeData node = graph.Nodes.FirstOrDefault(value => value.Key == selectedNode);
+            if (node == null)
+            {
+                AddDefinitionFields();
+                AddChoice("入口节点", graph.EntryNodeKey, IdleKeys(), value => graph.EntryNodeKey = value,
+                    "入口必须为空闲节点。");
+            }
+            else if (selectedTransition >= 0 && selectedTransition < node.Transitions.Count)
+                DrawTransition(node, node.Transitions[selectedTransition]);
+            else DrawNode(node);
+        }
+
+        private void AddDefinitionFields()
+        {
+            inspector.Add(Heading(graphMode ? "连携图" : "技能"));
+            var keyField = new TextField("Key") { isDelayed = true }; keyField.SetValueWithoutNotify(key);
+            keyField.SetEnabled(string.IsNullOrEmpty(filePath));
+            keyField.tooltip = "Key 由文件名确定；已保存配置保持稳定，可通过“复制为新配置”创建新 Key。";
+            keyField.RegisterValueChangedCallback(evt => Edit("修改配置 Key", () => key = evt.newValue, refresh: false));
+            inspector.Add(keyField);
+            AddText("显示名称", graphMode ? graph.DisplayName : skill.DisplayName, value =>
+            {
+                if (graphMode) graph.DisplayName = value; else skill.DisplayName = value;
+            });
+        }
+
+        private void DrawNode(SkillNodeData node)
+        {
+            inspector.Add(Heading("节点"));
+            var nodeKey = new TextField("节点 Key") { value = node.Key, isReadOnly = true }; inspector.Add(nodeKey);
+            AddText("显示名称", node.DisplayName, value => node.DisplayName = value, refresh: true);
+            AddChoice("引用技能", node.SkillKey, new[] { "" }.Concat(skills.Keys), value =>
+            {
+                node.SkillKey = value;
+                node.OnCompletedNodeKey = string.IsNullOrEmpty(value) ? "" : graph.EntryNodeKey;
+                if (string.IsNullOrEmpty(value))
+                    foreach (var edge in node.Transitions) { edge.BufferStartTick = 0; edge.TransitionStartTick = 0; }
+            });
+            if (!string.IsNullOrEmpty(node.SkillKey))
+            {
+                AddChoice("完成后前往", node.OnCompletedNodeKey, IdleKeys(), value => node.OnCompletedNodeKey = value);
+                inspector.Add(new Button(() => { if (ConfirmSwitch()) LoadDocument(false, node.SkillKey); }) { text = "打开引用的技能" });
+            }
+            inspector.Add(Heading("后续转换"));
+            for (int i = 0; i < node.Transitions.Count; i++)
+            {
+                int index = i; var edge = node.Transitions[i];
+                var button = new Button(() => { selectedTransition = index; RefreshSelection(); })
+                    { text = $"{edge.Input} → {edge.ToNodeKey}", tooltip = $"顺序 {i + 1}，优先级 {edge.Priority}" };
+                button.AddToClassList("skill-transition-row"); inspector.Add(button);
+            }
+        }
+
+        private void DrawTransition(SkillNodeData node, SkillTransitionData edge)
+        {
+            inspector.Add(Heading("转换"));
+            var source = new Label(node.Key + " → " + edge.ToNodeKey); source.AddToClassList("skill-subtitle"); inspector.Add(source);
+            AddChoice("目标节点", edge.ToNodeKey, graph.Nodes.Select(value => value.Key), value => edge.ToNodeKey = value);
+            AddText("输入标识", edge.Input, value => edge.Input = value, refresh: true);
+            bool idle = string.IsNullOrEmpty(node.SkillKey);
+            AddInt("缓冲开始", edge.BufferStartTick, value => edge.BufferStartTick = value, enabled: !idle || edge.BufferStartTick != 0,
+                tooltip: "相对来源技能的 Tick；从此时开始接收缓存输入。");
+            AddInt("切换开始", edge.TransitionStartTick, value => edge.TransitionStartTick = value, enabled: !idle || edge.TransitionStartTick != 0,
+                tooltip: "相对来源技能的 Tick；不能早于缓冲开始。");
+            var unbounded = new Toggle("随技能结束") { value = edge.TransitionEndTick == int.MaxValue,
+                tooltip = "启用后不单独限制转换终点，窗口随来源技能结束。" };
+            unbounded.RegisterValueChangedCallback(evt => Edit("修改转换上限", () => edge.TransitionEndTick = evt.newValue
+                ? int.MaxValue : (!idle && skills.TryGetValue(node.SkillKey, out var data) ? data.DurationTicks : Math.Max(1, edge.TransitionStartTick + 1))));
+            inspector.Add(unbounded);
+            if (edge.TransitionEndTick != int.MaxValue) AddInt("切换结束", edge.TransitionEndTick, value => edge.TransitionEndTick = value,
+                tooltip: "相对来源技能的 Tick，不包含此 Tick。");
+            AddText("布尔条件", edge.RequiredBool, value => edge.RequiredBool = value, refresh: true, tooltip: "可留空。设置后需要指定布尔参数满足要求。");
+            if (!string.IsNullOrEmpty(edge.RequiredBool))
+            {
+                var required = new Toggle("要求为 true") { value = edge.RequiredValue };
+                required.RegisterValueChangedCallback(evt => Edit("修改布尔条件", () => edge.RequiredValue = evt.newValue, refresh: false));
+                inspector.Add(required);
+            }
+            AddInt("优先级", edge.Priority, value => edge.Priority = value, tooltip: "值越大越先尝试；相同值按配置顺序。");
+            var order = new VisualElement(); order.AddToClassList("skill-row");
+            var up = new Button(() => MoveTransition(node, -1)) { text = "上移" }; up.SetEnabled(selectedTransition > 0); order.Add(up);
+            var down = new Button(() => MoveTransition(node, 1)) { text = "下移" }; down.SetEnabled(selectedTransition + 1 < node.Transitions.Count); order.Add(down);
+            inspector.Add(order);
+        }
+
+        private void AddText(string label, string value, Action<string> assign, bool refresh = false, string tooltip = "")
+        {
+            var field = new TextField(label) { isDelayed = true, tooltip = tooltip }; field.SetValueWithoutNotify(value ?? "");
+            field.RegisterValueChangedCallback(evt => Edit("修改" + label, () => assign(evt.newValue), refresh)); inspector.Add(field);
+        }
+
+        private void AddInt(string label, int value, Action<int> assign, bool refreshWorkspace = false, bool enabled = true, string tooltip = "")
+        {
+            var field = new IntegerField(label) { isDelayed = true, tooltip = tooltip }; field.SetValueWithoutNotify(value); field.SetEnabled(enabled);
+            field.RegisterValueChangedCallback(evt => Edit("修改" + label, () => assign(evt.newValue), refreshWorkspace)); inspector.Add(field);
+        }
+
+        private void AddSpeed(string label, long raw, Action<long> assign, string tooltip)
+        {
+            var field = new DoubleField(label) { isDelayed = true, formatString = "0.########", tooltip = tooltip };
+            field.SetValueWithoutNotify(Fix64.FromRaw(raw).ToDouble());
+            field.RegisterValueChangedCallback(evt =>
+            {
+                try
+                {
+                    long value = PhysicsConfigGUI.Raw(evt.newValue);
+                    if (value < 0) throw new ArgumentOutOfRangeException(label, "速度不能小于零。");
+                    Edit("修改" + label, () => assign(value), refresh: false);
+                }
+                catch (Exception error) when (error is ArgumentException || error is OverflowException)
+                {
+                    field.SetValueWithoutNotify(evt.previousValue); ShowError(error.Message);
+                }
+            });
+            inspector.Add(field);
+        }
+
+        private void AddChoice(string label, string value, IEnumerable<string> values, Action<string> assign, string tooltip = "")
+        {
+            var choices = values.Append(value ?? "").Distinct(StringComparer.Ordinal).OrderBy(item => item, StringComparer.Ordinal).ToList();
+            var row = new VisualElement { tooltip = tooltip }; row.AddToClassList("skill-choice"); row.Add(new Label(label));
+            var button = new Button { text = string.IsNullOrEmpty(value) ? "（无） ▾" : value + " ▾" };
+            button.clicked += () => new KeyDropdown(label, choices, selected => Edit("修改" + label, () => assign(selected)))
+                .Show(button.worldBound);
+            row.Add(button); inspector.Add(row);
+        }
+
+        private IEnumerable<string> IdleKeys() => graph.Nodes.Where(value => string.IsNullOrEmpty(value.SkillKey)).Select(value => value.Key);
+        private static Label Heading(string text) { var label = new Label(text); label.AddToClassList("skill-heading"); return label; }
+        private static string DisplayName(string name, string fallback) => string.IsNullOrWhiteSpace(name) ? fallback : name;
+
+        private void SelectModule(int index)
+        {
+            selectedModule = index;
+            moduleList?.SetSelectionWithoutNotify(index < 0 ? Array.Empty<int>() : new[] { index });
+            timeline?.Select(index); RefreshInspector();
+        }
+
+        private void RefreshSelection()
+        {
+            graphView?.Bind(graph, layout.Nodes, selectedNode, selectedTransition); RefreshInspector();
+        }
+
+        private void RemoveModule()
+        {
+            if (selectedModule < 0 || selectedModule >= skill.Modules.Count) return;
+            Edit("移除技能模块", () => skill.Modules.RemoveAt(selectedModule));
+        }
+
+        private static string ModuleName(string type) => type == "Animation" ? "动画" : type == "Hit" ? "命中"
+            : type == "Weapon" ? "武器姿态" : type == "Move" ? "移动" : type;
+
+        private void AddModule(string type)
+        {
+            Edit("添加" + ModuleName(type) + "模块", () =>
+            {
+                skill.Modules.Add(new SkillModuleData { Type = type, StartTick = 0,
+                    EndTick = type == "Weapon" ? 1 : Mathf.Max(1, skill.DurationTicks) });
+                selectedModule = skill.Modules.Count - 1;
+            });
+        }
+
+        private void AddNode(string skillKey, Vector2 position)
+        {
+            if (!graphMode) return;
+            if (!string.IsNullOrEmpty(skillKey) && !skills.ContainsKey(skillKey)) { ShowError("技能不存在：" + skillKey); return; }
+            Edit("添加技能节点", () =>
+            {
+                string nodeKey = UniqueKey(string.IsNullOrEmpty(skillKey) ? "idle" : "node", graph.Nodes.Select(value => value.Key));
+                graph.Nodes.Add(new SkillNodeData { Key = nodeKey, SkillKey = skillKey,
+                    OnCompletedNodeKey = string.IsNullOrEmpty(skillKey) ? "" : graph.EntryNodeKey });
+                layout.Nodes.Add(new SkillNodeLayout { Key = nodeKey, Position = position });
+                selectedNode = nodeKey; selectedTransition = -1;
+            });
+        }
+
+        private void ConnectNodes(string from, string to)
+        {
+            var node = graph.Nodes.First(value => value.Key == from);
+            Edit("连接技能节点", () =>
+            {
+                node.Transitions.Add(new SkillTransitionData { ToNodeKey = to, Input = "Attack" });
+                selectedNode = from; selectedTransition = node.Transitions.Count - 1;
+            });
+        }
+
+        private void RemoveSelection()
+        {
+            var node = graph.Nodes.FirstOrDefault(value => value.Key == selectedNode);
+            if (node == null) return;
+            if (selectedTransition >= 0 && selectedTransition < node.Transitions.Count)
+            {
+                Edit("移除转换", () => { node.Transitions.RemoveAt(selectedTransition); selectedTransition = -1; }); return;
+            }
+            if (node.Key == graph.EntryNodeKey || graph.Nodes.Any(value => value.OnCompletedNodeKey == node.Key))
+            { ShowError("该节点仍是入口或技能完成目标，请先修改对应引用。"); return; }
+            Edit("移除技能节点", () =>
+            {
+                graph.Nodes.Remove(node); layout.Nodes.RemoveAll(value => value.Key == node.Key);
+                foreach (var other in graph.Nodes) other.Transitions.RemoveAll(value => value.ToNodeKey == node.Key);
+                selectedNode = ""; selectedTransition = -1;
+            });
+        }
+
+        private void MoveTransition(SkillNodeData node, int offset)
+        {
+            int next = selectedTransition + offset;
+            if (next < 0 || next >= node.Transitions.Count) return;
+            Edit("调整转换顺序", () =>
+            {
+                var edge = node.Transitions[selectedTransition]; node.Transitions.RemoveAt(selectedTransition);
+                node.Transitions.Insert(next, edge); selectedTransition = next;
+            });
+        }
+
+        private void Edit(string undoName, Action change, bool refresh = true)
+        {
+            Undo.RecordObject(draft, undoName); change();
+            if (graphMode && graphView != null)
+            {
+                graphView.Bind(graph, layout.Nodes, selectedNode, selectedTransition);
+                if (refresh) RefreshInspector();
+                RefreshHeader();
+            }
+            else if (refresh) RefreshDocument(); else RefreshHeader();
+        }
+
+        private string ConfigJson(bool pretty = false) => graphMode ? JsonUtility.ToJson(graph, pretty) : JsonUtility.ToJson(skill, pretty);
+        private string LayoutJson() => graphMode ? JsonUtility.ToJson(layout) : "";
+        private string LayoutPreference => "Zelda.SkillLayout." + Application.dataPath + "." + key;
+
+        private void RefreshHeader()
+        {
+            hasUnsavedChanges = ConfigJson() != savedJson || LayoutJson() != savedLayout;
+            if (configTitle == null) return;
+            string name = DisplayName(graphMode ? graph.DisplayName : skill.DisplayName, key);
+            configTitle.text = name + (hasUnsavedChanges ? " *" : ""); configTitle.tooltip = filePath;
+            configKey.text = name == key ? "" : key;
+            configKey.EnableInClassList("skill-hidden", name == key);
+            skillTab.SetValueWithoutNotify(!graphMode); graphTab.SetValueWithoutNotify(graphMode);
+            if (!graphMode && timing != null) timing.text = $"{skill.DurationTicks} Tick · {skill.DurationTicks / 64d:0.###} 秒";
+            ShowError(ValidateDocument());
+        }
+
+        private string ValidateDocument()
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(libraryError)) return libraryError;
+                SkillConfigFiles.ValidateKey(key);
+                var allSkills = new Dictionary<string, SkillConfigData>(skills, StringComparer.Ordinal);
+                var allGraphs = new Dictionary<string, SkillGraphConfigData>(graphs, StringComparer.Ordinal);
+                if (graphMode) allGraphs[key] = graph; else allSkills[key] = skill;
+                SkillConfigFiles.BuildLibrary(allSkills, allGraphs);
+                return "";
+            }
+            catch (Exception error) { return error.Message; }
+        }
+
+        private void ShowError(string error)
+        {
+            if (validation == null) return;
+            validation.text = error; validation.EnableInClassList("skill-hidden", string.IsNullOrEmpty(error));
+        }
+
+        private bool LoadLibrary()
+        {
+            try
+            {
+                var newSkills = SkillConfigFiles.LoadSkills(); var newGraphs = SkillConfigFiles.LoadGraphs();
+                animationSets = AssetDatabase.FindAssets("t:CharacterAnimSet")
+                    .Select(guid => AssetDatabase.LoadAssetAtPath<CharacterAnimSet>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
+                skills = newSkills; graphs = newGraphs; libraryError = "";
+                RefreshLists(); return true;
+            }
+            catch (Exception error)
+            {
+                libraryError = "读取技能库失败：" + error.Message; ShowError(libraryError); return false;
+            }
+        }
+
+        private void RefreshLists()
+        {
+            if (skillList == null) return;
+            bool Match(string entryKey, string name) => entryKey.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0
+                || (name ?? "").IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
+            visibleSkills = skills.Where(pair => Match(pair.Key, pair.Value.DisplayName)).Select(pair => pair.Key).OrderBy(value => value, StringComparer.Ordinal).ToList();
+            visibleGraphs = graphs.Where(pair => Match(pair.Key, pair.Value.DisplayName)).Select(pair => pair.Key).OrderBy(value => value, StringComparer.Ordinal).ToList();
+            refreshingLists = true;
+            try
+            {
+                skillList.itemsSource = visibleSkills; skillList.Rebuild(); graphList.itemsSource = visibleGraphs; graphList.Rebuild();
+                int skillIndex = visibleSkills.IndexOf(graphMode ? lastSkillKey : key), graphIndex = visibleGraphs.IndexOf(graphMode ? key : lastGraphKey);
+                skillList.SetSelectionWithoutNotify(skillIndex < 0 ? Array.Empty<int>() : new[] { skillIndex });
+                graphList.SetSelectionWithoutNotify(graphIndex < 0 ? Array.Empty<int>() : new[] { graphIndex });
+            }
+            finally { refreshingLists = false; }
+        }
+
+        private void SwitchMode(bool value)
+        {
+            if (graphMode == value || !ConfirmSwitch()) { RefreshHeader(); return; }
+            string target = value ? lastGraphKey : lastSkillKey;
+            IEnumerable<string> keys = value ? graphs.Keys : skills.Keys;
+            if (!keys.Contains(target)) target = keys.OrderBy(item => item, StringComparer.Ordinal).FirstOrDefault();
+            if (target == null) NewDocument(value, confirm: false); else LoadDocument(value, target);
+        }
+
+        private void LoadDocument(bool isGraph, string documentKey)
+        {
+            try
+            {
+                SkillConfigFiles.ValidateKey(documentKey);
+                string path = Path.Combine(isGraph ? SkillConfigFiles.GraphsDirectory : SkillConfigFiles.SkillsDirectory, documentKey + ".json");
+                string text = File.ReadAllText(path);
+                SkillConfigData newSkill = isGraph ? null : JsonUtility.FromJson<SkillConfigData>(text);
+                SkillGraphConfigData newGraph = isGraph ? JsonUtility.FromJson<SkillGraphConfigData>(text) : null;
+                if (isGraph ? newGraph?.Nodes == null || newGraph.Nodes.Any(node => node == null || node.Transitions == null || node.Transitions.Any(edge => edge == null))
+                    : newSkill?.Modules == null || newSkill.Modules.Any(module => module == null))
+                    throw new InvalidDataException("配置缺少完整的节点、转换或模块列表。");
+                Undo.ClearUndo(draft); graphMode = isGraph; key = documentKey; filePath = path; loadedText = text;
+                if (isGraph) { graph = newGraph; lastGraphKey = key; } else { skill = newSkill; lastSkillKey = key; }
+                layout = new GraphLayout();
+                if (isGraph && EditorPrefs.HasKey(LayoutPreference)) layout = JsonUtility.FromJson<GraphLayout>(EditorPrefs.GetString(LayoutPreference));
+                if (isGraph) InitializeLayout();
+                selectedModule = 0; selectedNode = ""; selectedTransition = -1; loaded = true;
+                savedJson = ConfigJson(); savedLayout = LayoutJson(); hasUnsavedChanges = false;
+                RefreshLists(); RefreshDocument();
+            }
+            catch (Exception error) { RefreshLists(); ShowError("打开失败：" + error.Message); }
+        }
+
+        private void NewDocument(bool isGraph, bool confirm = true)
+        {
+            if (confirm && !ConfirmSwitch()) return;
+            Undo.ClearUndo(draft); graphMode = isGraph; filePath = ""; loadedText = "";
+            key = UniqueKey(isGraph ? "new_graph" : "new_skill", isGraph ? graphs.Keys : skills.Keys);
+            skill = new SkillConfigData(); graph = new SkillGraphConfigData();
+            graph.Nodes.Add(new SkillNodeData { Key = "idle" }); graph.EntryNodeKey = "idle";
+            layout = new GraphLayout(); selectedModule = -1; selectedNode = ""; selectedTransition = -1; loaded = true;
+            if (isGraph) InitializeLayout();
+            savedJson = ""; savedLayout = ""; RefreshDocument();
+        }
+
+        private void InitializeLayout()
+        {
+            // 为默认布局也保留位置，后续删除前方节点不会重新排列其他节点。
+            layout ??= new GraphLayout(); layout.Nodes ??= new List<SkillNodeLayout>();
+            for (int i = 0; i < graph.Nodes.Count; i++)
+                if (!layout.Nodes.Any(entry => entry != null && entry.Key == graph.Nodes[i].Key))
+                    layout.Nodes.Add(new SkillNodeLayout { Key = graph.Nodes[i].Key, Position = SkillGraphView.DefaultPosition(i) });
+        }
+
+        private void DuplicateDocument()
+        {
+            Undo.ClearUndo(draft); key = UniqueKey(key + "_copy", graphMode ? graphs.Keys : skills.Keys);
+            filePath = ""; loadedText = ""; savedJson = ""; savedLayout = ""; RefreshDocument();
+        }
+
+        private static string UniqueKey(string prefix, IEnumerable<string> keys)
+        {
+            var used = new HashSet<string>(keys, StringComparer.Ordinal); string value = prefix;
+            for (int i = 2; used.Contains(value); i++) value = prefix + "_" + i;
+            return value;
+        }
+
+        private bool SaveDocument()
+        {
+            try
+            {
+                if (!LoadLibrary()) return false;
+                string error = ValidateDocument(); if (!string.IsNullOrEmpty(error)) throw new InvalidDataException(error);
+                string directory = graphMode ? SkillConfigFiles.GraphsDirectory : SkillConfigFiles.SkillsDirectory;
+                string path = Path.Combine(directory, key + ".json");
+                if (string.IsNullOrEmpty(filePath) && File.Exists(path)) throw new IOException("Key 已存在，请给新配置换一个 Key。");
+                if (!string.IsNullOrEmpty(filePath) && (!File.Exists(path) || File.ReadAllText(path) != loadedText))
+                    throw new IOException("文件已被外部修改，请重新载入后编辑，或复制为新配置。");
+                Directory.CreateDirectory(directory);
+                string text = loadedText;
+                // 仅移动画布时不重排原 JSON，保证布局保存不会改变模拟配置指纹。
+                if (string.IsNullOrEmpty(filePath) || ConfigJson() != savedJson)
+                {
+                    text = ConfigJson(true) + "\n";
+                    File.WriteAllText(path, text);
+                }
+                if (graphMode) EditorPrefs.SetString(LayoutPreference, LayoutJson());
+                filePath = path; loadedText = text; savedJson = ConfigJson(); savedLayout = LayoutJson(); hasUnsavedChanges = false;
+                if (graphMode) lastGraphKey = key; else lastSkillKey = key;
+                AssetDatabase.Refresh(); LoadLibrary(); RefreshDocument();
+                return true;
+            }
+            catch (Exception error) { ShowError("保存失败：" + error.Message); return false; }
+        }
+
+        public override void SaveChanges() { if (SaveDocument()) base.SaveChanges(); }
+
+        private bool ConfirmSwitch()
+        {
+            if (!hasUnsavedChanges) return true;
+            int result = EditorUtility.DisplayDialogComplex("保存 Skill 修改？", saveChangesMessage, "保存", "取消", "放弃修改");
+            return result == 2 || (result == 0 && SaveDocument());
+        }
+
+        private void ReloadDocument()
+        {
+            if (!ConfirmSwitch()) return;
+            LoadLibrary();
+            if (!string.IsNullOrEmpty(filePath)) LoadDocument(graphMode, key); else RefreshDocument();
+        }
+
+        private void OnUndoRedo() => RefreshDocument();
+        private void OnProjectChange() { LoadLibrary(); RefreshHeader(); }
+
+        /// <summary>使用编辑器自带的可搜索选择器，引用仍只写入稳定 Key。</summary>
+        private sealed class KeyDropdown : AdvancedDropdown
+        {
+            private readonly string label;
+            private readonly List<string> choices;
+            private readonly Action<string> select;
+            public KeyDropdown(string label, List<string> choices, Action<string> select) : base(new AdvancedDropdownState())
+            {
+                this.label = label; this.choices = choices; this.select = select;
+                minimumSize = new Vector2(280, 240);
+            }
+            protected override AdvancedDropdownItem BuildRoot()
+            {
+                var root = new AdvancedDropdownItem(label);
+                for (int i = 0; i < choices.Count; i++) root.AddChild(new AdvancedDropdownItem(string.IsNullOrEmpty(choices[i]) ? "（无）" : choices[i]) { id = i });
+                return root;
+            }
+            protected override void ItemSelected(AdvancedDropdownItem item) => select(choices[item.id]);
+        }
+
+        private sealed class SkillLibraryDrag : PointerManipulator
+        {
+            private Vector2 start;
+            private bool pressed;
+            protected override void RegisterCallbacksOnTarget()
+            {
+                target.RegisterCallback<PointerDownEvent>(Down);
+                target.RegisterCallback<PointerMoveEvent>(Move);
+                target.RegisterCallback<PointerUpEvent>(Up);
+                target.RegisterCallback<PointerLeaveEvent>(Leave);
+                target.RegisterCallback<DragExitedEvent>(DragExited);
+            }
+            protected override void UnregisterCallbacksFromTarget()
+            {
+                target.UnregisterCallback<PointerDownEvent>(Down);
+                target.UnregisterCallback<PointerMoveEvent>(Move);
+                target.UnregisterCallback<PointerUpEvent>(Up);
+                target.UnregisterCallback<PointerLeaveEvent>(Leave);
+                target.UnregisterCallback<DragExitedEvent>(DragExited);
+            }
+            private void Down(PointerDownEvent evt) { if (evt.button == 0) { pressed = true; start = evt.position; } }
+            private void Up(PointerUpEvent evt) => pressed = false;
+            private void Leave(PointerLeaveEvent evt) { if (evt.pressedButtons == 0) pressed = false; }
+            private void DragExited(DragExitedEvent evt) { pressed = false; DragAndDrop.SetGenericData(SkillGraphView.SkillDragKey, null); }
+            private void Move(PointerMoveEvent evt)
+            {
+                if (!pressed || (evt.pressedButtons & 1) == 0 || Vector2.Distance(start, evt.position) < 5) return;
+                pressed = false;
+                DragAndDrop.PrepareStartDrag(); DragAndDrop.objectReferences = Array.Empty<UnityEngine.Object>();
+                DragAndDrop.SetGenericData(SkillGraphView.SkillDragKey, (string)target.userData);
+                DragAndDrop.StartDrag((string)target.userData); evt.StopPropagation();
+            }
+        }
+    }
+}

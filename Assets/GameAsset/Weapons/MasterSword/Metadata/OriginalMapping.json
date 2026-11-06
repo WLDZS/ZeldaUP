@@ -1,0 +1,735 @@
+{
+  "actor": "Weapon_Sword_070",
+  "recommendedModel": {
+    "project": "Weapon_Sword_070_Intensify",
+    "model": "Weapon_Sword_070_Intensify",
+    "source": "work/romfs/Model/Weapon_Sword_070_Intensify.Weapon_Sword_070_Intensify.bfres.mc",
+    "reason": "Actor ModelInfo points directly to Intensify. A plain Weapon_Sword_070 model file also exists, but filename alone is not the active actor mapping.",
+    "evidence": "work/research/MasterSwordModel/decoded/Weapon_Sword_070/Component/ModelInfo/Weapon_Sword_070.engine__component__ModelInfo.bgyml.json"
+  },
+  "otherModel": "work/romfs/Model/Weapon_Sword_070.Weapon_Sword_070.bfres.mc",
+  "modelStateEvidence": {
+    "asSource": "work/romfs/AS/Weapon_Sword_070.root.asb.zs",
+    "decodedAs": "work/research/MasterSwordModel/Weapon_Sword_070.root.json",
+    "commands": [
+      {
+        "Name": "AttachOff",
+        "Unknown 1": -1.0,
+        "Ignore Same Command": false,
+        "Interpolation Type": 0,
+        "GUID": "0b136ed2-1b1b-49df-8c9f-1b0203ae07cd",
+        "Node Index": 12
+      },
+      {
+        "Name": "AttachOn",
+        "Unknown 1": -1.0,
+        "Ignore Same Command": false,
+        "Interpolation Type": 0,
+        "GUID": "8832e8c8-5b9f-40b8-ad27-60145730bacb",
+        "Node Index": 10
+      },
+      {
+        "Name": "OffTrueForm",
+        "Tags": [
+          "cmd_OffTrueForm"
+        ],
+        "Unknown 1": -1.0,
+        "Ignore Same Command": false,
+        "Interpolation Type": 0,
+        "GUID": "a4d29ffa-b125-4ea5-92d6-a52d3b0a53b0",
+        "Node Index": 0
+      },
+      {
+        "Name": "OnTrueForm",
+        "Tags": [
+          "cmd_OnTrueForm"
+        ],
+        "Unknown 1": -1.0,
+        "Ignore Same Command": false,
+        "Interpolation Type": 0,
+        "GUID": "7746cd7b-0330-46e7-9427-e84d307ba679",
+        "Node Index": 5
+      }
+    ],
+    "animations": [
+      {
+        "node": 1,
+        "Animation": "Weapon_Sword_070_LightOff_fsp",
+        "Is Loop": false,
+        "Frame Controls": [
+          2
+        ]
+      },
+      {
+        "node": 3,
+        "Animation": "Weapon_Sword_070_LightOff_fsp",
+        "Is Loop": false,
+        "Frame Controls": [
+          4
+        ]
+      },
+      {
+        "node": 6,
+        "Animation": "Weapon_Sword_070_LightOn_fsp",
+        "Is Loop": false,
+        "Frame Controls": [
+          7
+        ]
+      },
+      {
+        "node": 8,
+        "Animation": "Weapon_Sword_070_LightOn_fsp",
+        "Is Loop": false,
+        "Frame Controls": [
+          9
+        ]
+      },
+      {
+        "node": 10,
+        "Animation": "Weapon_Sword_070_ScraBuild",
+        "Is Loop": false,
+        "Frame Controls": [
+          11
+        ]
+      },
+      {
+        "node": 12,
+        "Animation": "Weapon_Sword_070_ScraBuild",
+        "Is Loop": false,
+        "Frame Controls": [
+          13
+        ]
+      }
+    ],
+    "ai": "work/research/MasterSwordModel/extra/AI/MasterSwordRoot.root.ainb.json",
+    "aiUpdateNode": "ExecuteMasterSwordUpdateAnim",
+    "aiUpdateInputs": [
+      "EquipmentState",
+      "IsAwakening",
+      "IsHalfAwakening"
+    ],
+    "interpretation": "Observed AS true-form and fusion commands select material animations on this configured model. No model swap is represented in the inspected AS graph; native animation update behavior was not traced."
+  },
+  "rightHandAttachment": {
+    "recommendedBone": "Weapon_R",
+    "sourceBone": {
+      "index": 56,
+      "name": "Weapon_R",
+      "parentIndex": 37,
+      "parent": "Wrist_R",
+      "position": [
+        -0.10689599812030792,
+        -1.643490031710826e-05,
+        -0.02769000083208084
+      ],
+      "rotation": [
+        1.5707963705062866,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotationMode": "4096"
+    },
+    "wristBone": {
+      "index": 37,
+      "name": "Wrist_R",
+      "parentIndex": 34,
+      "parent": "Arm_2_R",
+      "position": [
+        -0.27718400955200195,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotationMode": "4096"
+    },
+    "unrelatedRootBone": {
+      "index": 126,
+      "name": "Weapon_Root",
+      "parentIndex": 0,
+      "parent": "Root",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotationMode": "4096"
+    },
+    "drawTranslationOffset": {
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": 0.0
+    },
+    "drawRotationOffset": {
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": 0.0
+    },
+    "playerEquipScale": 1.0,
+    "evidence": {
+      "skeleton": "work/research/MasterSwordModel/LinkSkeleton.json",
+      "weaponParam": "work/research/MasterSwordCombo/decoded/Component/WeaponParam/Weapon_Sword_070.game__component__WeaponParam.bgyml.json"
+    },
+    "limits": "Weapon_R is the authored hand weapon bone and is animated by the extracted sword attacks. The inspected EquipmentUserParam does not explicitly supply WeaponEquippedBoneName; the native default attachment lookup has not been traced. Recommend this source socket for the preview, do not claim a recovered native call.",
+    "conversionWarning": "Source transforms are Euler XYZ radians in game coordinates. Blender importer changes bone axes; apply existing importer/exporter basis conventions. Do not copy source Euler numbers directly as Unity transform Euler angles.",
+    "attackGripTracks": "work/research/MasterSwordModel/GripTracks.json",
+    "attackGripNote": "All 8 selected attacks contain a constant Weapon_R animation track that changes its authored binding pose; follow the evaluated Weapon_R socket, not the static bind pose or Wrist_R alone.",
+    "attackWeaponR": [
+      {
+        "animation": "Sword_Attack_S1",
+        "name": "Weapon_R",
+        "curveCount": 0,
+        "baseScale": [
+          1,
+          1,
+          1
+        ],
+        "baseRotate": [
+          1.5707963705062866,
+          -7.724814281573344e-07,
+          -0.5235974788665771,
+          1.0
+        ],
+        "baseTranslate": [
+          -0.08189598470926285,
+          -1.6549587599001825e-05,
+          -0.027690056711435318
+        ]
+      },
+      {
+        "animation": "Sword_Attack_S1_Advance",
+        "name": "Weapon_R",
+        "curveCount": 0,
+        "baseScale": [
+          1,
+          1,
+          1
+        ],
+        "baseRotate": [
+          1.5707963705062866,
+          -7.724814281573344e-07,
+          -0.5235974788665771,
+          1.0
+        ],
+        "baseTranslate": [
+          -0.08189598470926285,
+          -1.6549587599001825e-05,
+          -0.027690056711435318
+        ]
+      },
+      {
+        "animation": "Sword_Attack_S2",
+        "name": "Weapon_R",
+        "curveCount": 0,
+        "baseScale": [
+          1,
+          1,
+          1
+        ],
+        "baseRotate": [
+          1.5707964897155762,
+          -2.6531745334068546e-06,
+          -0.5235937237739563,
+          1.0
+        ],
+        "baseTranslate": [
+          -0.08189594000577927,
+          -1.6881042029126547e-05,
+          -0.027690192684531212
+        ]
+      },
+      {
+        "animation": "Sword_Attack_S2_Advance",
+        "name": "Weapon_R",
+        "curveCount": 0,
+        "baseScale": [
+          1,
+          1,
+          1
+        ],
+        "baseRotate": [
+          1.5707964897155762,
+          -2.6531745334068546e-06,
+          -0.5235937237739563,
+          1.0
+        ],
+        "baseTranslate": [
+          -0.08189594000577927,
+          -1.6881042029126547e-05,
+          -0.027690192684531212
+        ]
+      },
+      {
+        "animation": "Sword_Attack_S3",
+        "name": "Weapon_R",
+        "curveCount": 0,
+        "baseScale": [
+          1,
+          1,
+          1
+        ],
+        "baseRotate": [
+          1.5707963705062866,
+          0.0,
+          -0.5235987901687622,
+          1.0
+        ],
+        "baseTranslate": [
+          -0.08189599961042404,
+          -1.643400901230052e-05,
+          -0.027689998969435692
+        ]
+      },
+      {
+        "animation": "Sword_Attack_S3_Advance",
+        "name": "Weapon_R",
+        "curveCount": 0,
+        "baseScale": [
+          1,
+          1,
+          1
+        ],
+        "baseRotate": [
+          1.5707963705062866,
+          0.0,
+          -0.5235987901687622,
+          1.0
+        ],
+        "baseTranslate": [
+          -0.08189599961042404,
+          -1.643400901230052e-05,
+          -0.027689998969435692
+        ]
+      },
+      {
+        "animation": "Sword_Attack_SF",
+        "name": "Weapon_R",
+        "curveCount": 0,
+        "baseScale": [
+          1,
+          1,
+          1
+        ],
+        "baseRotate": [
+          1.5707963705062866,
+          0.0,
+          -0.5235987901687622,
+          1.0
+        ],
+        "baseTranslate": [
+          -0.08189630508422852,
+          -1.6163357940968126e-05,
+          -0.027689900249242783
+        ]
+      },
+      {
+        "animation": "Sword_Attack_SF_Advance",
+        "name": "Weapon_R",
+        "curveCount": 0,
+        "baseScale": [
+          1,
+          1,
+          1
+        ],
+        "baseRotate": [
+          1.5707963705062866,
+          0.0,
+          -0.5235987901687622,
+          1.0
+        ],
+        "baseTranslate": [
+          -0.08189630508422852,
+          -1.6163357940968126e-05,
+          -0.027689900249242783
+        ]
+      }
+    ],
+    "poseBasisValidation": "work/research/MasterSwordModel/GripAxisSamples.json"
+  },
+  "sheath": {
+    "actor": "Weapon_Sheath_070",
+    "modelProject": "Weapon_Sheath_070",
+    "model": "Weapon_Sheath_070",
+    "source": "work/romfs/Model/Weapon_Sheath_070.Weapon_Sheath_070.bfres.mc",
+    "independentActor": true,
+    "sheathTranslationOffset": {
+      "X": 0.20000000298023224,
+      "Y": -0.004999999888241291,
+      "Z": -0.11999999731779099
+    },
+    "sheathRotationOffset": {
+      "X": 180.0,
+      "Y": 120.0,
+      "Z": -2.0
+    },
+    "evidence": "work/research/MasterSwordCombo/decoded/Component/WeaponParam/Weapon_Sword_070.game__component__WeaponParam.bgyml.json",
+    "displayBoundary": "This is a separate scabbard model/actor, not part of the hand-held sword. Weapon equip/sheath state controls its assembly outside the static geometry. The exact native sheath socket and per-state visibility rules have not been recovered; do not invent those from the local offsets alone. The Player config explicitly defines ShieldSheathedBoneName=Pod_A, which is a shield field and is not direct proof of sword sheath binding."
+  },
+  "resourceHashes": [
+    {
+      "path": "work/romfs/Model/Weapon_Sword_070_Intensify.Weapon_Sword_070_Intensify.bfres.mc",
+      "sha256": "d951eb8b4c03749a3029c1c1cf702347f8e2130fc794efc88b662666ba94cd5d",
+      "bytes": 13682
+    },
+    {
+      "path": "work/romfs/Model/Weapon_Sword_070_Broken.Weapon_Sword_070_Broken.bfres.mc",
+      "sha256": "d4369eb0ab3eba7b0e322cbb47db369f6a9a77f13bb592640baf2fddd1e64599",
+      "bytes": 28169
+    },
+    {
+      "path": "work/romfs/Model/Weapon_Sword_070.Weapon_Sword_070.bfres.mc",
+      "sha256": "6897c4c91d2d562e74f0132bc769dfad87d6e84a4c4772c7d66374d41cdfe90b",
+      "bytes": 13862
+    }
+  ],
+  "scope": "Static model extraction and preview attachment evidence; no combat/equipment gameplay system implemented.",
+  "modelSkeletons": [
+    {
+      "source": {
+        "path": "work/master_sword/bfres/Weapon_Sword_070.Weapon_Sword_070.bfres",
+        "sha256": "94441cfcda1767887b603d052b8fc2e9c8c9f8701b0ad4cd986f2b3b7d37fe6a",
+        "bytes": 57344
+      },
+      "model": "Weapon_Sword_070",
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_A",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            1.1521354913711548
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_B",
+          "parent_index": 0,
+          "position": [
+            -0.04313686117529869,
+            0.0,
+            0.9771354794502258
+          ],
+          "rotation": [
+            1.5707963705062866,
+            -1.5707963705062866,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_C",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.5771355032920837
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_W",
+          "parent_index": 0,
+          "position": [
+            -0.04899662360548973,
+            0.0,
+            1.1521354913711548
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_Z",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.160277858376503
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "shapes": [
+        {
+          "name": "Weapon_Sword_070_Blade__Mt_Sword_070_Blade",
+          "material": "Mt_Sword_070_Blade",
+          "lod_count": 2
+        },
+        {
+          "name": "Weapon_Sword_070__Mt_Sword_070",
+          "material": "Mt_Sword_070",
+          "lod_count": 2
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "work/master_sword/bfres/Weapon_Sword_070_Intensify.Weapon_Sword_070_Intensify.bfres",
+        "sha256": "35979767dccace6115fc015773d703ac8e04a0cafe545f99eeb5aa8a8a230cf0",
+        "bytes": 57344
+      },
+      "model": "Weapon_Sword_070_Intensify",
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_A",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            1.107135534286499
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_B",
+          "parent_index": 0,
+          "position": [
+            -0.04313686117529869,
+            0.0,
+            0.9771354794502258
+          ],
+          "rotation": [
+            1.5707963705062866,
+            -1.5707963705062866,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_C",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.014643418602645397,
+            0.30000001192092896
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_W",
+          "parent_index": 0,
+          "position": [
+            -0.04899662360548973,
+            0.0,
+            1.1521354913711548
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Bind_Z",
+          "parent_index": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.16003814339637756
+          ],
+          "rotation": [
+            1.5707963705062866,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "shapes": [
+        {
+          "name": "Weapon_Sword_070_Intensify_Blade__Mt_Sword_070_Blade",
+          "material": "Mt_Sword_070_Blade",
+          "lod_count": 2
+        },
+        {
+          "name": "Weapon_Sword_070_Intensify__Mt_Sword_070",
+          "material": "Mt_Sword_070",
+          "lod_count": 2
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "work/master_sword/bfres/Weapon_Sheath_070.Weapon_Sheath_070.bfres",
+        "sha256": "4a06e98e5917b05e487853eff8429c2dc72ec4841c90c2564550ed7bf71a7388",
+        "bytes": 57344
+      },
+      "model": "Weapon_Sheath_070",
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "shapes": [
+        {
+          "name": "Sheath_070__Mt_Sheath_070",
+          "material": "Mt_Sheath_070",
+          "lod_count": 2
+        }
+      ]
+    }
+  ]
+}

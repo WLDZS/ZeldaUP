@@ -52,6 +52,7 @@ Runtime/：依赖 Unity 的客户端适配与表现代码。
 
 Editor/：仅编辑器使用的工具。
   Configs/    Actor 配置窗口与物理配置编辑。
+  Skills/     Skill 配置窗口、整数 Tick 时间轴、连携图画布与共享 JSON 读取校验。
   Catalogs/   Play/构建前检查共享配置、导出已有场景碰撞并生成 PrefabCatalog。
   Physics/    物理 Inspector、Actor 配置预览与场景碰撞导出。
   Characters/ 角色资源导入与设置。
@@ -95,6 +96,15 @@ Editor/：仅编辑器使用的工具。
   Clips/Jump/InPlace 下十一个播放副本固定 Link_Rig/Root 位置到 Idle 基准，源片段保留；由本次编辑器脚本生成，不在 Play 或构建时重复生成。
   原版来源及时间基准限制见 output/Link/Animations/Additional/README.txt、work/research/OriginalJump/AnimationEvidence.json 与 NativeEvidence.md；本轮适配记录见 work/validation/jump_refine/Summary.json。
 
+玩家普通攻击
+  鼠标左键在非 UI 区域按下，或右侧攻击按钮 onClick，均经 PlayerInputReader → InputProc 增加 AttackSequence。按住不自动连发，点击 UI 不会额外触发鼠标通道；触屏按钮复用既有 moveStick 所属 MobileControls，无需场景新增绑定。
+  协议 v16 把 AttackSequence 传入逐 Tick 玩家命令，PlayerSkillComp 根据武器与上一 Tick 实际速度向动作图提交对应信号。跨无 Tick 画面保留新输入，失焦/暂停/角色更换清理未发送请求；重复沿用和回滚不会额外释放攻击。
+  CharacterAnimSet.SkillAnimations 保存 Key、Controller 状态路径和原始片段，替换片段仍使用 Clips 映射。技能编辑器的动画模块选择 AnimationKey；共享 JSON 不引用 Unity 资源对象。
+  PlayerAnimView 本地读取预测技能和武器姿态；远端读取 ActorViewTimeline 的确认快照，通过独立 SkillComp.ReadSnapshot 解析技能，并以同一确认时间线读取武器姿态和输入。每个技能状态用独立 SkillTime_<key> 参数采样，逐帧只更新相位，状态切换时才进入；回滚直接校正进度，不打断 Controller 的混合。
+  技能结束按接地与移动输入直接退出到 Walk、Idle 或空中状态；持剑上层的右臂、两节脊柱以同一进度恢复权重，不在移动中先绕回 Idle。退出与上层过渡时间由动画 SO 配置，原始数据与映射限制见适配记录。
+  武器表现按模拟的持刀状态切换手部和背部挂点；右臂用独立遮罩，Spine1/2 用同步层映射 0.125/0.25 的源骨组数值，背部挂点仍为项目适配。技能动画使用原地片段，所有技能位移由共享 Move 模块和角色控制器驱动。
+  动作图包含拔刀、移动拔刀、高速收刀、跑攻和四连击；静止收刀时第一次攻击只拔刀，高速收刀时新攻击直接跑攻。该跑攻规则按用户描述适配，尚未通过实机视频确认；来源、映射和待调参数见 work/research/OneHandSword/IntegrationNotes.txt。Hit 目前只记录命中去重，不执行碰撞判伤。
+
 玩家走跑动画
   Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。
   挂在 LinkPlayer.prefab 根对象，Animator 和模型朝向节点引用子物体 Link；CameraTarget 是独立节点。
@@ -103,7 +113,7 @@ Editor/：仅编辑器使用的工具。
   Runtime/View/Animation/PlayerAnimState.cs 保存每个角色独立的起停滞回与转向平滑状态，计算 Speed、PlaybackRate、Turn 与模型朝向。
   Runtime/View/Animation/AnimatorPlayer.cs 为每个角色创建独立 AnimatorOverrideController，一次性批量绑定片段，逐帧只提交参数。
   SO 与基础 Controller 作为只读共享资源；播放进度、当前参数和覆盖控制器属于角色实例。PlayerAnimView 实现 IDisposable，表现集合在销毁实例前显式释放，OnDestroy 也复用同一清理入口。
-  相同 Animator/配置重复 Init 时复用覆盖控制器并刷新片段，重置该角色的表现状态；不逐帧重新覆盖或重播动画。
+  相同 Animator/配置重复 Init 时复用覆盖控制器并刷新片段，重置该角色的表现状态；不逐帧重建覆盖控制器；步态由 Controller 播放，技能动画显式定位到模拟相位。
   这些类型全部属于客户端 Runtime，不装配成 Simulation 组件，也不进入服务器配置指纹。
   Editor/Animation/AnimationImportUtility 为 AdditionalCharacterAssets 处理常量曲线压缩与骨架路径匹配；只有显式执行资源导入时才更新动画资源。
   ActorViews 通过已有 ActorView.Init 流程绑定本地与远端玩家，动画表现由 Runtime 负责。
@@ -118,7 +128,7 @@ Editor/：仅编辑器使用的工具。
   Controller 参数约定：IsMoving(bool)、Speed(float，m/s)、PlaybackRate(float)、Turn(float，左正右负)。
   现有 WalkRunBlend.asset 的 Speed 阈值为 1.575048 / 5.5555515 m/s，与 Player.json 默认走跑速度一致。
   调整逻辑走跑速度时应同步核对混合树阈值，使走跑权重与 PlaybackRate 参考速度插值一致；动画参考速度由动作本身决定。
-  动画按画面时间播放，各客户端循环步态相位可不同；网络停帧时暂保留最后的移动表现，动作逻辑时序留待后续实现。
+  动画按画面时间播放，各客户端循环步态相位可不同；网络停帧时暂保留最后的移动表现，技能动作则按确定性 Tick 相位定位，不沿用自由播放的步态相位。
 
 动画配置使用
   Project 右键 Create > Zelda > 角色动画配置，选择基础 Animator Controller 后自动生成全部片段槽位，包含嵌套混合树中的片段。
@@ -189,11 +199,16 @@ Editor/：仅编辑器使用的工具。
   新机器将两仓库克隆为同一父目录下的 ZeldaUP、LockstepServer，检出配套版本后再打开 Unity；file 本地依赖不锁定服务器 Git 提交。
   共享源码只改 shared 一处并验证两端编译，不复制回 Assets 或 src；客户端设备采集仍位于 Runtime/Input。
   JSON 只维护 LockstepServer/shared/Resources/Configs 一处，由服务器 Git 管理；Unity 通过同一个本地包读取。
+  Actors、Worlds、Skills、SkillGraphs 各组内平铺 .json；GameClient 将四组一起加载并计算指纹，技能库在创建世界时注入。
   shared/Runtime/csc.rsp 与共享 asmdef 同目录，为该程序集的 Unity Editor/Player 编译定义 ZELDA_CLIENT；.NET 服务器不定义此符号。
   共享代码中的客户端绘制声明使用 #if ZELDA_CLIENT，由各端编译器选择；裁剪保留清单仍位于本工程 Assets/Scripts/Runtime/link.xml。
   服务器可独立 dotnet build/dotnet publish；客户端、服务器部署各自构建产物及运行所需资源、配置，不依赖开发机源码或本地包路径。
 
 当前范围
+  Tools/Zelda/Skill 配置：左侧搜索技能与连携图；技能工作区编辑总时长、添加/排序动画、命中、武器姿态与移动模块和拖动 Tick 窗口；连携工作区拖入技能创建节点，连接端口配置输入、窗口、条件和优先级。
+  配置 Key 是文件名，已保存后保持稳定；“复制为新配置”创建另一个 Key。保存写入共享包 Skills/SkillGraphs，完整库校验通过才落盘。当前文件在外部被修改时拒绝覆盖；窗口支持 Undo/Redo 与未保存切换提示。
+  节点位置仅存本机 EditorPrefs，不进入共享 JSON/指纹，布局不会随 Git 分享；只改布局保存不会重排 JSON。修改配置后须重新加载两端，运行中不会热替换 SkillLibrary。
+  Actor 配置的 SkillComp 可选择连携图并跳转编辑。Player 已装配 sword_combo；当前 Hit 仍只管理命中去重，尚未执行真正碰撞与伤害 Effect。
   模拟层已有 Math/Fix64.cs 定点数、Math/FixVector3.cs 三维向量和 Actors 分层类型。
   已接入玩家命令同步、组件状态快照，以及纯定点胶囊角色控制器与静态 Box 碰撞。
   物理使用方式、边界和预览入口见 Simulation/Physics/README.txt。

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Ignite.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_IgniteInfo.json",
+    "sourceFbxSha256": "c88954a81887e4297a3eb1fe9b4b24f86c2c686940f87a8493c0785f6a8bc225",
+    "sourceInfoSha256": "eef4a23d7fa372b1d34bce23d9b30d0b321f6db7772e7048c209eed11d7b3564",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Ignite/Sword_Ignite.anim"
+}

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using Zelda.Simulation.Events;
 
 /// <summary>设备与焦点桥接；由所属输入系统在根的画面阶段读取。</summary>
 [DisallowMultipleComponent]
@@ -15,6 +16,9 @@ public sealed class PlayerInputReader : MonoBehaviour
     private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
     private bool draggingUI;
     private int lookTouchId = -1;
+    private bool paused;
+    private MobileControls mobileControls;
+    private System.IDisposable stoppedSubscription;
 
     // 设备动作
     private InputAction moveAction;
@@ -25,6 +29,15 @@ public sealed class PlayerInputReader : MonoBehaviour
         moveAction.activeControl?.device is Gamepad || moveAction.activeControl?.device is Joystick;
     internal bool RunPressed => runAction.IsPressed();
     internal bool JumpPressed => jumpAction.WasPressedThisFrame();
+    internal bool CanReadInput => isActiveAndEnabled && Application.isFocused && !paused && rootProc.Root.IsRunning;
+    internal bool AttackPressed
+    {
+        get
+        {
+            var mouse = Mouse.current;
+            return mouse != null && mouse.leftButton.wasPressedThisFrame && !IsOverUI(mouse.position.ReadValue());
+        }
+    }
 
     private void OnEnable()
     {
@@ -33,12 +46,15 @@ public sealed class PlayerInputReader : MonoBehaviour
         moveAction = InputSystem.actions.FindAction("Player/Move", throwIfNotFound: true);
         runAction = InputSystem.actions.FindAction("Player/Sprint", throwIfNotFound: true);
         jumpAction = InputSystem.actions.FindAction("Player/Jump", throwIfNotFound: true);
+        mobileControls = moveStick != null ? moveStick.GetComponentInParent<MobileControls>(true) : null;
+        mobileControls?.BindReader(this);
         rootProc.Root.Input.SetReader(this);
+        stoppedSubscription = rootProc.Root.Events.Subscribe<SimulationStopped>(_ => ClearDeviceInput());
     }
 
     internal Vector2 ReadLookInput()
     {
-        if (!Application.isFocused)
+        if (!CanReadInput)
         {
             draggingUI = false;
             lookTouchId = -1;
@@ -101,19 +117,32 @@ public sealed class PlayerInputReader : MonoBehaviour
     {
         draggingUI = false;
         lookTouchId = -1;
+        stoppedSubscription?.Dispose();
+        stoppedSubscription = null;
+        mobileControls?.UnbindReader(this);
+        mobileControls = null;
         if (rootProc != null) rootProc.Root.Input.RemoveReader(this);
     }
 
     private void OnApplicationPause(bool paused)
     {
-        if (paused) lookTouchId = -1;
+        this.paused = paused;
+        if (paused) ClearDeviceInput();
     }
 
     private void OnApplicationFocus(bool hasFocus)
     {
         if (hasFocus) return;
+        ClearDeviceInput();
+    }
+
+    internal void RequestAttack() => rootProc.Root.Input.RequestAttack(this);
+
+    private void ClearDeviceInput()
+    {
         draggingUI = false;
         lookTouchId = -1;
+        mobileControls?.ResetControls();
         rootProc.Root.Input.Blackboard.Clear();
         rootProc.Root.Input.ClearLocalInput();
     }

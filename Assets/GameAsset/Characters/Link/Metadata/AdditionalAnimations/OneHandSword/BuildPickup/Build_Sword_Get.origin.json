@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Build_Sword_Get.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Build_Sword_GetInfo.json",
+    "sourceFbxSha256": "f85b0719cd4e0660d4864faee83bbb04cc7671fdee7b4269b3bc79e3936b52d1",
+    "sourceInfoSha256": "c1256fc0d6a12455c5d8bf82a322ab92712aafb46c1a9743e42b02907729fd08",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/BuildPickup/Build_Sword_Get.anim"
+}

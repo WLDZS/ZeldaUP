@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_SwordNoShield_Attack_Ninja_Advance_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/SwordNoShield_Attack_Ninja_AdvanceRootMotionInfo.json",
+    "sourceFbxSha256": "fb1df2bb3151cd523e55392014c55c09a8788a5d49471e0edab3dbebb202895d",
+    "sourceInfoSha256": "80718fc48eb6b8c70a073b0c7a6421f3fee71ea0910c2822c5929658d0ab6e52",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/SneakStrike/RootMotion/SwordNoShield_Attack_Ninja_AdvanceRootMotion.anim"
+}

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_A_Pose_SwordNoRein_Wait_Horse.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/A_Pose_SwordNoRein_Wait_HorseInfo.json",
+    "sourceFbxSha256": "7dcc5829b8e233ae4ae2a0b23e81ff10513e3b3c323ab7ebebe255c008e0299b",
+    "sourceInfoSha256": "878c088a8fe65faf87a2c4f64af196d62536eb01402c7665ee8d6213d8b6698c",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_SwordNoRein_Wait_Horse.anim"
+}

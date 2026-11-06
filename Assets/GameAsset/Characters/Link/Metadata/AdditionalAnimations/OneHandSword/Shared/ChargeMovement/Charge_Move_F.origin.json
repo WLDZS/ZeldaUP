@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Charge_Move_F.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Charge_Move_FInfo.json",
+    "sourceFbxSha256": "40451465d4e402e445e50149232861328268b50fc7534d3941559b6c927b315d",
+    "sourceInfoSha256": "56b5fef7b8bfd54281dd07f84ee601326a10a6012741879ecbaa6a5c15681a93",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/ChargeMovement/Charge_Move_F.anim"
+}

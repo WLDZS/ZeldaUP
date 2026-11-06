@@ -1,0 +1,287 @@
+{
+  "passed": true,
+  "sourceRootIdentity": true,
+  "sourceRootEvidence": {
+    "name": "Root",
+    "parent_index": -1,
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "sourceModel": "Weapon_Sword_070_Broken",
+  "sourceMetadata": "output/MasterSword/SourceMetadata.json",
+  "prefab": "Assets/GameAsset/Weapons/MasterSword/Prefabs/MasterSwordBroken.prefab",
+  "prefabDefaultTransform": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "modelRootRelativeMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.9999999,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.9999999,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "rootIdentityError": 1.1920929E-07,
+  "bone": "Weapon_R",
+  "localPosition": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "localRotationQuaternion": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "localScale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "prefabRootRotationAlreadyIncludesAttachmentCorrection": false,
+  "coordinateCalibration": "work/validation/master_sword_model/Attachment.json",
+  "maximumReferenceErrorMeters": 5.6937256E-07,
+  "maximumAxisErrorMeters": 1.2131412E-06,
+  "validations": [
+    {
+      "action": "Attack01",
+      "phase": 0.0,
+      "referenceError": 4.500052E-07,
+      "axisError": 9.795176E-07,
+      "points": [
+        {
+          "name": "origin",
+          "expected": [
+            0.5821397,
+            1.2102983,
+            0.6045072
+          ],
+          "actual": [
+            0.5821396,
+            1.2102984,
+            0.6045074
+          ],
+          "error": 2.2302017E-07
+        },
+        {
+          "name": "unitX",
+          "expected": [
+            0.1515232,
+            1.1733779,
+            -0.29727232
+          ],
+          "actual": [
+            0.15152323,
+            1.1733782,
+            -0.2972722
+          ],
+          "error": 3.7814908E-07
+        },
+        {
+          "name": "unitY",
+          "expected": [
+            0.7423495,
+            0.22387628,
+            0.5683901
+          ],
+          "actual": [
+            0.74235004,
+            0.22387677,
+            0.5683894
+          ],
+          "error": 9.795176E-07
+        },
+        {
+          "name": "unitZ",
+          "expected": [
+            1.4703416,
+            1.3703251,
+            0.17382255
+          ],
+          "actual": [
+            1.4703413,
+            1.3703258,
+            0.17382312
+          ],
+          "error": 9.429033E-07
+        }
+      ]
+    },
+    {
+      "action": "Attack01",
+      "phase": 0.5,
+      "referenceError": 5.6937256E-07,
+      "axisError": 1.1573129E-06,
+      "points": [
+        {
+          "name": "origin",
+          "expected": [
+            -1.0680244,
+            0.7851521,
+            0.27890283
+          ],
+          "actual": [
+            -1.0680248,
+            0.7851524,
+            0.27890253
+          ],
+          "error": 5.5275075E-07
+        },
+        {
+          "name": "unitX",
+          "expected": [
+            -0.6098863,
+            0.8749418,
+            1.1632371
+          ],
+          "actual": [
+            -0.6098869,
+            0.8749422,
+            1.163237
+          ],
+          "error": 7.052517E-07
+        },
+        {
+          "name": "unitY",
+          "expected": [
+            -0.92165154,
+            -0.203772,
+            0.30348215
+          ],
+          "actual": [
+            -0.9216527,
+            -0.20377176,
+            0.30348215
+          ],
+          "error": 1.1573129E-06
+        },
+        {
+          "name": "unitZ",
+          "expected": [
+            -1.9447708,
+            0.6669704,
+            0.74510944
+          ],
+          "actual": [
+            -1.9447716,
+            0.66697073,
+            0.7451092
+          ],
+          "error": 9.3865486E-07
+        }
+      ]
+    },
+    {
+      "action": "Attack01",
+      "phase": 1.0,
+      "referenceError": 5.3649353E-07,
+      "axisError": 1.2131412E-06,
+      "points": [
+        {
+          "name": "origin",
+          "expected": [
+            0.43622196,
+            0.6179631,
+            0.024149291
+          ],
+          "actual": [
+            0.43622229,
+            0.6179631,
+            0.024149716
+          ],
+          "error": 5.3649353E-07
+        },
+        {
+          "name": "unitX",
+          "expected": [
+            0.4741498,
+            1.614162,
+            0.102567695
+          ],
+          "actual": [
+            0.47415057,
+            1.614162,
+            0.10256815
+          ],
+          "error": 8.9831263E-07
+        },
+        {
+          "name": "unitY",
+          "expected": [
+            1.3658663,
+            0.61156905,
+            -0.34425268
+          ],
+          "actual": [
+            1.3658671,
+            0.6115687,
+            -0.34425187
+          ],
+          "error": 1.2131412E-06
+        },
+        {
+          "name": "unitZ",
+          "expected": [
+            0.8027223,
+            0.5310892,
+            0.9505024
+          ],
+          "actual": [
+            0.8027227,
+            0.5310892,
+            0.950503
+          ],
+          "error": 7.275674E-07
+        }
+      ]
+    }
+  ]
+}

@@ -15,12 +15,40 @@ public sealed class CharacterAnimSet : ScriptableObject
         public AnimationClip Replacement;
     }
 
+    [Serializable]
+    public struct SkillAnimationBinding
+    {
+        [InspectorName("技能动画 Key")]
+        public string Key;
+        [InspectorName("控制器状态完整路径")]
+        public string State;
+        [InspectorName("控制器原始片段"), Tooltip("与状态中的片段一致；如需替换，请修改上方动画槽位。")]
+        public AnimationClip Clip;
+        [Min(0), InspectorName("控制器层")]
+        public int Layer;
+        [Range(0f, 1f), InspectorName("片段结束进度"), Tooltip("0 使用完整片段；其他值按此比例截取末尾。")]
+        public float ClipEndNormalized;
+    }
+
     [InspectorName("基础动画控制器")]
     [Tooltip("使用 Animator Controller 定义状态、过渡和混合树；在下方替换各槽位的片段。")]
     public RuntimeAnimatorController BaseController;
 
     [InspectorName("动画片段")]
     public ClipBinding[] Clips = Array.Empty<ClipBinding>();
+
+    [InspectorName("技能动画")]
+    [Tooltip("技能逻辑中的 AnimationKey 对应控制器状态；片段替换仍由上方动画槽位处理。")]
+    public SkillAnimationBinding[] SkillAnimations = Array.Empty<SkillAnimationBinding>();
+
+    // 提取的 FadeFrame/FadeIn 数据在 Unity 中的映射，不代表原版唯一的淡出秒数。
+    [Header("技能与持剑过渡")]
+    [Min(0f), InspectorName("技能退出混合时间 (s)")]
+    public float SkillExitBlendTime = 4f / 30f;
+    [Min(0f), InspectorName("持剑待机混合时间 (s)")]
+    public float WeaponWaitBlendTime = 8f / 30f;
+    [Min(0f), InspectorName("持剑移动混合时间 (s)")]
+    public float WeaponMoveBlendTime = 3f / 30f;
 
     [Header("动画参考速度")]
     [Min(0.01f), InspectorName("行走动画参考速度 (m/s)")]
@@ -74,6 +102,14 @@ public sealed class CharacterAnimSet : ScriptableObject
         if (configured.Count != controllerClips.Count)
             throw new InvalidOperationException($"动画配置 {name} 缺少控制器槽位，请同步控制器片段。");
 
+        var skillKeys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (SkillAnimationBinding binding in SkillAnimations ?? Array.Empty<SkillAnimationBinding>())
+            if (string.IsNullOrWhiteSpace(binding.Key) || string.IsNullOrWhiteSpace(binding.State)
+                || binding.Clip == null || !controllerClips.Contains(binding.Clip) || !skillKeys.Add(binding.Key)
+                || binding.Layer < 0 || binding.ClipEndNormalized < 0f || float.IsNaN(binding.ClipEndNormalized)
+                || float.IsInfinity(binding.ClipEndNormalized) || binding.ClipEndNormalized > 1f)
+                throw new InvalidOperationException($"动画配置 {name} 的技能动画 Key、片段、控制器层或结束进度无效。");
+
         if (!Positive(WalkReferenceSpeed) || !Positive(RunReferenceSpeed)
             || !Positive(MinimumPlaybackRate) || !Positive(MaximumPlaybackRate)
             || MaximumPlaybackRate < MinimumPlaybackRate
@@ -82,7 +118,8 @@ public sealed class CharacterAnimSet : ScriptableObject
             || !NonNegative(FacingSmoothTime) || !Positive(MaximumTurnSpeed)
             || !Positive(FullTurnAngle) || FullTurnAngle > 180f
             || !NonNegative(TurnDeadZone) || TurnDeadZone >= FullTurnAngle
-            || !NonNegative(TurnDampingTime))
+            || !NonNegative(TurnDampingTime) || !NonNegative(SkillExitBlendTime)
+            || !NonNegative(WeaponWaitBlendTime) || !NonNegative(WeaponMoveBlendTime))
             throw new InvalidOperationException($"动画配置 {name} 的速度、倍率或转向参数无效。");
     }
 

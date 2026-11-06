@@ -1,0 +1,4573 @@
+{
+  "sourceCount": 263,
+  "singleHandSwordSources": 161,
+  "sharedBaseSources": 102,
+  "newClips": 334,
+  "reusedSourceCount": 24,
+  "timingNote": "Existing project conversion convention; source AS frame windows/rates remain separate from these complete clips and the 64 Hz logic clock.",
+  "sources": [
+    {
+      "source": "A_Pose_Squat_Sword_Wait_Burn",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Squat_Sword_Wait_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "bfd57236b9d1948a8b86731316e80aa2"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_SwordNoRein_Wait_Horse",
+      "group": "ReferencePose",
+      "sourceFrameCount": 300,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_SwordNoRein_Wait_Horse.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "1ca10f4acda9d473a988fa5a6998c1dc"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_SwordNoRein_Wait_Horse_24f",
+      "group": "ReferencePose",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_SwordNoRein_Wait_Horse_24f.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "fdf6e65380414408985808b6114a6a07"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_SwordNoShield_Build_Wait_forTalk",
+      "group": "ReferencePose",
+      "sourceFrameCount": 100,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_SwordNoShield_Build_Wait_forTalk.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "ba789f007cddf40cebc9abe76fc297ba"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_SwordNoShield_Wait",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_SwordNoShield_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "41d84fcd8aaf74a4eab433523d1b14f4"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_SwordNoShield_Wait_forTalk",
+      "group": "ReferencePose",
+      "sourceFrameCount": 100,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_SwordNoShield_Wait_forTalk.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "c256b76cb338a4431abfcd4154f190c8"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_SwordNoShield_Wait_Horse",
+      "group": "ReferencePose",
+      "sourceFrameCount": 100,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_SwordNoShield_Wait_Horse.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "adccc3f5c6ace4247bfd5e790d681c0c"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Build_Wait",
+      "group": "ReferencePose",
+      "sourceFrameCount": 100,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Build_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "f70e8d7db56d74e429c8e5b20c1a80a9"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Cold_Wait",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Cold_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "728bc7ea6d6ef4983b41a43318091adc"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Cold_Wait_Burn",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Cold_Wait_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "c173510472b1242e0a235153b8995530"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Hot_Wait",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Hot_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "078bcbd97616d4a1a891cbbf1c64a1aa"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Hot_Wait_Burn",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Hot_Wait_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "d6794f5d431f84ffa9ababbc4bfea87a"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Land",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Land.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "a17b0efca52714b178255eb1c0e2140b"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_LockonBattle_Wait_Burn",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_LockonBattle_Wait_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "5a465a7e2c9814dc781a60de630498d6"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Lockon_Wait_Burn",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": false,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Lockon_Wait_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "359581c065c36409fb57c8c582c0a34e"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Slide",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Slide.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "550d4232eee4844c69c41c192b83d361"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Slide_Burn",
+      "group": "ReferencePose",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Slide_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "40379b29bc65c4d2383047b1e886a694"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Slide_To_Wait",
+      "group": "ReferencePose",
+      "sourceFrameCount": 12,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Slide_To_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "8722a435120934ddaa4cb4067130cbbd"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Slide_To_Wait_Burn",
+      "group": "ReferencePose",
+      "sourceFrameCount": 12,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Slide_To_Wait_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "dba61b32bb0cc4d05bb877944fc6b130"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Squat_To_Wait",
+      "group": "ReferencePose",
+      "sourceFrameCount": 36,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Squat_To_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "409733cd53b024343be12c9e25ac6795"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Squat_To_Wait_Burn",
+      "group": "ReferencePose",
+      "sourceFrameCount": 36,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Squat_To_Wait_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "977ba42c7c81e43e2a333e8ccf20e6a5"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Wait",
+      "group": "ReferencePose",
+      "sourceFrameCount": 100,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4a8045735a7924e51aabf70e835420be"
+        }
+      ]
+    },
+    {
+      "source": "A_Pose_Sword_Wait_Burn",
+      "group": "ReferencePose",
+      "sourceFrameCount": 100,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Wait_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "3573c7c07a25d4720acaef0093d0520b"
+        }
+      ]
+    },
+    {
+      "source": "Build_SwordNoShield_Get",
+      "group": "BuildPickup",
+      "sourceFrameCount": 38,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/BuildPickup/Build_SwordNoShield_Get.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7e8449371957949f2a136491af32324d"
+        }
+      ]
+    },
+    {
+      "source": "Build_Sword_Get",
+      "group": "BuildPickup",
+      "sourceFrameCount": 38,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/BuildPickup/Build_Sword_Get.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "684ab8bee0acd4730a5899d6f083c8c1"
+        }
+      ]
+    },
+    {
+      "source": "Equip_ShieldSword_On",
+      "group": "Equip",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_ShieldSword_On.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "af3165cfef21040599f304d33bf0a2f3"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_Extinction_Natural",
+      "group": "Equip",
+      "sourceFrameCount": 12,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_Extinction_Natural.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "9a2e826c0d5724227b603da0b6bcfc51"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_Extinction_Run",
+      "group": "Equip",
+      "sourceFrameCount": 12,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_Extinction_Run.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "fac914a2d71e74462bbcb0da042043f7"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_Extinction_Squat",
+      "group": "Equip",
+      "sourceFrameCount": 12,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_Extinction_Squat.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "a089cba95efd04a938e9a826fbf2eb17"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_Off_Lockon",
+      "group": "Equip",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_Off_Lockon.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "b177ff5ee8c6f46299b84e036e553a7d"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_Off_Natural",
+      "group": "Equip",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_Off_Natural.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "52b6023301c1d45cb8bc5b7741cf9761"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_Off_Run",
+      "group": "Equip",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_Off_Run.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "b28fb9cac63434c4d829c94a90e0fad9"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_Off_Squat",
+      "group": "Equip",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_Off_Squat.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "f163959cef5a745a2ba60e81d7ede769"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_On_Build",
+      "group": "Equip",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_On_Build.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "47a02bade69464d22a71d633186f725d"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_On_Lockon",
+      "group": "Equip",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_On_Lockon.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "750647cf0c0c34898b36e43ba75421f4"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_On_Lockon_Build",
+      "group": "Equip",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_On_Lockon_Build.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "f30648372fc9f40da85bd582e736c378"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_On_Lockon_NoGuard",
+      "group": "Equip",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_On_Lockon_NoGuard.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7540656961f0542fa803847fb1981050"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_On_Lockon_NoGuard_Build",
+      "group": "Equip",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_On_Lockon_NoGuard_Build.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "85f6403ffd74543caad879e249e9d3c6"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_On_Natural",
+      "group": "Equip",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_On_Natural.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "73683308a3c2241f982d786bd79c6e5b"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_On_Run",
+      "group": "Equip",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_On_Run.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "d0c77b82fb7844ee99eb6688ef9888eb"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_On_Run_Build",
+      "group": "Equip",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_On_Run_Build.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "1854d99ef54144aa39713a3ddf29b821"
+        }
+      ]
+    },
+    {
+      "source": "Equip_Sword_On_Squat",
+      "group": "Equip",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_On_Squat.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "03d5b8379f9f74cce8036af097ef7cb5"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Talk_Weapon_Show_Sword",
+      "group": "TalkWeaponShow",
+      "sourceFrameCount": 160,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/TalkWeaponShow/Nml_Talk_Weapon_Show_Sword.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "72cabe4eec0d648d987e4f3c44590c80"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Wait_Land_Charge_Sword",
+      "group": "LandingCharge",
+      "sourceFrameCount": 14,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/LandingCharge/Nml_Wait_Land_Charge_Sword.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "697fed0f450674a7ab7a3e90144bd6a6"
+        }
+      ]
+    },
+    {
+      "source": "PauseMenu_Equip_Sword",
+      "group": "MenuPose",
+      "sourceFrameCount": 96,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/MenuPose/PauseMenu_Equip_Sword.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7da3d90a351b4495eb4b68332854d53c"
+        }
+      ]
+    },
+    {
+      "source": "PauseMenu_Equip_SwordNoShield",
+      "group": "MenuPose",
+      "sourceFrameCount": 96,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/MenuPose/PauseMenu_Equip_SwordNoShield.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "2342acc25255d46f983c27e747e086cb"
+        }
+      ]
+    },
+    {
+      "source": "SageSkill_Zora_SwordNoShield_Get_Lockon",
+      "group": "SageWaterSkill",
+      "sourceFrameCount": 46,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SageWaterSkill/SageSkill_Zora_SwordNoShield_Get_Lockon.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "21096a6c22c074417b6fada9416fb22c"
+        }
+      ]
+    },
+    {
+      "source": "SageSkill_Zora_SwordNoShield_Get_Lockon_Build",
+      "group": "SageWaterSkill",
+      "sourceFrameCount": 46,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SageWaterSkill/SageSkill_Zora_SwordNoShield_Get_Lockon_Build.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "79746d9c4bf854e7da8e6716be3d7474"
+        }
+      ]
+    },
+    {
+      "source": "SageSkill_Zora_SwordNoShield_Get_Nml",
+      "group": "SageWaterSkill",
+      "sourceFrameCount": 46,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SageWaterSkill/SageSkill_Zora_SwordNoShield_Get_Nml.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "30c2a15597fef438ca940456fae11eed"
+        }
+      ]
+    },
+    {
+      "source": "SageSkill_Zora_SwordNoShield_Get_Nml_Build",
+      "group": "SageWaterSkill",
+      "sourceFrameCount": 46,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SageWaterSkill/SageSkill_Zora_SwordNoShield_Get_Nml_Build.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "08fbbf681dbb44130b34108fda416b01"
+        }
+      ]
+    },
+    {
+      "source": "SageSkill_Zora_Sword_Get_Lockon",
+      "group": "SageWaterSkill",
+      "sourceFrameCount": 46,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SageWaterSkill/SageSkill_Zora_Sword_Get_Lockon.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "5b50bffb3fb6844049ef250cbba2c71b"
+        }
+      ]
+    },
+    {
+      "source": "SageSkill_Zora_Sword_Get_Lockon_Build",
+      "group": "SageWaterSkill",
+      "sourceFrameCount": 46,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SageWaterSkill/SageSkill_Zora_Sword_Get_Lockon_Build.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "40e3a2b780cfc4b349e33c3d175905ba"
+        }
+      ]
+    },
+    {
+      "source": "SageSkill_Zora_Sword_Get_Nml",
+      "group": "SageWaterSkill",
+      "sourceFrameCount": 46,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SageWaterSkill/SageSkill_Zora_Sword_Get_Nml.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "897e67ca779cf43f28b56f62d2bace7a"
+        }
+      ]
+    },
+    {
+      "source": "SageSkill_Zora_Sword_Get_Nml_Build",
+      "group": "SageWaterSkill",
+      "sourceFrameCount": 46,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SageWaterSkill/SageSkill_Zora_Sword_Get_Nml_Build.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "dcacb7cc6f1a141b2bcca5e874ca287d"
+        }
+      ]
+    },
+    {
+      "source": "SelfCameraPose_Sword",
+      "group": "SelfCameraPose",
+      "sourceFrameCount": 48,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SelfCameraPose/SelfCameraPose_Sword.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "2d263991ccf9143dd86fd8f9a6a81bf5"
+        }
+      ]
+    },
+    {
+      "source": "SelfCameraPose_SwordNoShield",
+      "group": "SelfCameraPose",
+      "sourceFrameCount": 48,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/SelfCameraPose/SelfCameraPose_SwordNoShield.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "fcede8373fbc64fd581941385188da36"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Sword_Build_Wait_Upper",
+      "group": "CrouchUpper",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/CrouchUpper/Squat_Sword_Build_Wait_Upper.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "fc02631204f654137a8931d9b58e50a3"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Sword_Move_Upper",
+      "group": "CrouchUpper",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/CrouchUpper/Squat_Sword_Move_Upper.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6121295834ce94c5298302363647789c"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Sword_Wait_Upper",
+      "group": "CrouchUpper",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/CrouchUpper/Squat_Sword_Wait_Upper.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "1bb461e58448d4db49b13cfa020891b2"
+        }
+      ]
+    },
+    {
+      "source": "SwordNoShield_Attack_Ninja",
+      "group": "Attack/SneakStrike",
+      "sourceFrameCount": 60,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/SneakStrike/SwordNoShield_Attack_Ninja.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "1465767ae923f462ab3454c674978b39"
+        }
+      ]
+    },
+    {
+      "source": "SwordNoShield_Attack_Ninja_Advance",
+      "group": "Attack/SneakStrike",
+      "sourceFrameCount": 60,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/SneakStrike/SwordNoShield_Attack_Ninja_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "764fa5365cf67484bb937081ac9d6093"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/SneakStrike/RootMotion/SwordNoShield_Attack_Ninja_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "cfc74c282e4f4462690e58a3c22e72a8"
+        }
+      ]
+    },
+    {
+      "source": "SwordNoShield_GuardJust",
+      "group": "Guard",
+      "sourceFrameCount": 25,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/SwordNoShield_GuardJust.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "d01ec639bf34d4dfcafef1cc105f0987"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/RootMotion/SwordNoShield_GuardJustRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "99c0feab62b35480b8eb33aecddb0e56"
+        }
+      ]
+    },
+    {
+      "source": "SwordNoShield_Guard_Hit",
+      "group": "Guard",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/SwordNoShield_Guard_Hit.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "92227171fd4194d249a47dfdd086191a"
+        }
+      ]
+    },
+    {
+      "source": "SwordNoShield_Guard_Hit_Quick",
+      "group": "Guard",
+      "sourceFrameCount": 7,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/SwordNoShield_Guard_Hit_Quick.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "97a1ccbe0ab8f43dabedf8b1bdec6e61"
+        }
+      ]
+    },
+    {
+      "source": "SwordNoShield_Guard_Wait",
+      "group": "Guard",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/SwordNoShield_Guard_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "d9cbdbbe3d5d946bd8d277ec8c1b4f13"
+        }
+      ]
+    },
+    {
+      "source": "SwordNoShield_Lockon_Wait",
+      "group": "LockOnIdle",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/LockOnIdle/SwordNoShield_Lockon_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "8e7e9c0dc490c466a85c42b9ce5f62b2"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Charge",
+      "group": "Attack/Charged",
+      "sourceFrameCount": 37,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Charged/Sword_Attack_Charge.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "140cbfe447fad48ba9453f94bca4ad9e"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Charged/RootMotion/Sword_Attack_ChargeRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "4f1c598e06bc241beac51a63720590e9"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Charge_L",
+      "group": "Attack/Charged",
+      "sourceFrameCount": 37,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Charged/Sword_Attack_Charge_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7f3211fb436ae4eca892a4d4cdda4461"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Charged/RootMotion/Sword_Attack_Charge_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "1ed43ec620e23409d8b4d9043815b90b"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Charge_Tired",
+      "group": "Attack/Charged",
+      "sourceFrameCount": 66,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Charged/Sword_Attack_Charge_Tired.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "00a7acdf5616c449eb691f47ebec70cd"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Charged/RootMotion/Sword_Attack_Charge_TiredRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "b6e81e876430a449a9847245b76d0241"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Dash",
+      "group": "Attack/Dash",
+      "sourceFrameCount": 33,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Dash/Sword_Attack_Dash.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "9b505e82f85eb40ae931224dda069ac1"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Dash/RootMotion/Sword_Attack_DashRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "4bf69bff9f3fd45219215b11ff0cb4d0"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Fall",
+      "group": "Attack/Aerial",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Aerial/Sword_Attack_Fall.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "76696d78434844ff5bea7ff27399a365"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Fall_Ed",
+      "group": "Attack/Aerial",
+      "sourceFrameCount": 50,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Aerial/Sword_Attack_Fall_Ed.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4dd8e0bb097e548a0866d79a21706d17"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Fall_Ed_EquipShield",
+      "group": "Attack/Aerial",
+      "sourceFrameCount": 50,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Aerial/Sword_Attack_Fall_Ed_EquipShield.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "5be53089067c341a188cf0e118a656bb"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Fall_St",
+      "group": "Attack/Aerial",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Aerial/Sword_Attack_Fall_St.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4f8646c3fd73847e29005f641d201410"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Horse_L",
+      "group": "Attack/Horse",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Horse/Sword_Attack_Horse_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "b495cbec22bed45bf875e8f973525f5e"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Horse_L_D30",
+      "group": "Attack/Horse",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Horse/Sword_Attack_Horse_L_D30.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "a04403863b5c14eec8ac9258e6c2ded6"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Horse_L_D60",
+      "group": "Attack/Horse",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Horse/Sword_Attack_Horse_L_D60.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "c375b6ecf98b840ec8fd67088b43cc09"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Horse_L_U30",
+      "group": "Attack/Horse",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Horse/Sword_Attack_Horse_L_U30.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "576e711242fb54a2d8ef8859c639a3f0"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Horse_L_U60",
+      "group": "Attack/Horse",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Horse/Sword_Attack_Horse_L_U60.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "1abff62b81edd47b88ba28a2562504d1"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Horse_R",
+      "group": "Attack/Horse",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Horse/Sword_Attack_Horse_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4e3b9617fca7447c1bed694f206ad6c2"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Horse_R_D30",
+      "group": "Attack/Horse",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Horse/Sword_Attack_Horse_R_D30.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "804ac3ca6552b461eb49fae8383e326e"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Horse_R_D60",
+      "group": "Attack/Horse",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Horse/Sword_Attack_Horse_R_D60.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "d04948d619e4f4f55b50e29150af663d"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Horse_R_U30",
+      "group": "Attack/Horse",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Horse/Sword_Attack_Horse_R_U30.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7002f947e9b0e490f95e28e81498b0a2"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Horse_R_U60",
+      "group": "Attack/Horse",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Horse/Sword_Attack_Horse_R_U60.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "578947d25616247348c9b9034b87654c"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Jump_F_Ed",
+      "group": "Attack/Aerial",
+      "sourceFrameCount": 31,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Aerial/Sword_Attack_Jump_F_Ed.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "43c65fe66e37c4a54a1a5b0caacdb58d"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Jump_F_St",
+      "group": "Attack/Aerial",
+      "sourceFrameCount": 35,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Aerial/Sword_Attack_Jump_F_St.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "74e24875cafde48769848a8e28a0f9ab"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Jump_Loop",
+      "group": "Attack/Aerial",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Aerial/Sword_Attack_Jump_Loop.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "faaf71bf5a3c245d6bb056f991bb06eb"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "ccf8c21a35e3e4cdc88171b544552c26"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Advance",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 32,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "193fe2a6c91414871a0d7a37469a6b21"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/RootMotion/Sword_Attack_Just_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "dad7e2f9c58ac4d6d8f9207c616df440"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Rush1",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Rush1.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "210c24d95005a46d4a143b08316ea7c5"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Rush1_Advance",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Rush1_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4151099e7431d4fa494ee5ca67e3c39e"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/RootMotion/Sword_Attack_Just_Rush1_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "e077bcbcf12ca4d8e9069478a023b0d5"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Rush2",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 22,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Rush2.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6d9b108a5676945138928bb57e39dfd6"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Rush2_Advance",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 22,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Rush2_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "369dc1f7047b04b73adc12bd78f60555"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/RootMotion/Sword_Attack_Just_Rush2_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "5e8039f9359ce4b0f9c5c85c653c574f"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Rush3",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 28,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Rush3.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4a3e7f33629bb417f883d7ceb6ca14ca"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Rush3_Advance",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 28,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Rush3_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "28477744673da427c8cbc41659734ce1"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/RootMotion/Sword_Attack_Just_Rush3_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "1ece0e1e496584532bfc0b1d7dae29dc"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Rush4",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 22,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Rush4.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "8db3724f9dc744b0789aadd33e916387"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Rush4_Advance",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 22,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Rush4_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "9d1556ecc13c4450ca9899a8e284ce5f"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/RootMotion/Sword_Attack_Just_Rush4_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "56b58e866099746abbc2c7ec90bf7dbb"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Rush5",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 22,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Rush5.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "38b9fc981978e47cdba4fb183b0105cb"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Just_Rush5_Advance",
+      "group": "Attack/FlurryRush",
+      "sourceFrameCount": 22,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/Sword_Attack_Just_Rush5_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "efd899fa5d14046afa62d9325f2af851"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/RootMotion/Sword_Attack_Just_Rush5_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "215c3ddfb78e84fba8a3234a2e2290e0"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Ninja",
+      "group": "Attack/SneakStrike",
+      "sourceFrameCount": 60,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/SneakStrike/Sword_Attack_Ninja.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "a38e38ca0d1ef4a91828527c865c9261"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Ninja_Advance",
+      "group": "Attack/SneakStrike",
+      "sourceFrameCount": 60,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/SneakStrike/Sword_Attack_Ninja_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6d05ccaa9247f4afa95a2c078dace389"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/SneakStrike/RootMotion/Sword_Attack_Ninja_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "088c77dd4b24541ae8ca6067069cdbd7"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Rodeo",
+      "group": "Attack/Rodeo",
+      "sourceFrameCount": 34,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Rodeo/Sword_Attack_Rodeo.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7a3e2b63d4cb14c2db80f684f27fec73"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_S1",
+      "group": "Attack/Combo",
+      "sourceFrameCount": 21,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Attack01.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "e229dd767ed2c45aa8ebbaeb39d72b44"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/RootMotion/Attack01RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": true,
+          "guid": "db80d9f0ad8ae4cafbc6de78942c8322"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_S1_Advance",
+      "group": "Attack/Combo",
+      "sourceFrameCount": 21,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/Attack01Advance.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "3851703437b6d483e8c63ae3cc4c4d0e"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/RootMotion/Attack01AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": true,
+          "guid": "4c2fe4ed46a2b4fdfa6a1a1fdc8c89d2"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_S2",
+      "group": "Attack/Combo",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Attack02.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "479d8118f4a0e4ddba994e11abd13e3d"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/RootMotion/Attack02RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": true,
+          "guid": "7688fdafc2d444ff6a41b061604299ff"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_S2_Advance",
+      "group": "Attack/Combo",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/Attack02Advance.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "5afe234a9410148b2875a41c1b5d1a31"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/RootMotion/Attack02AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": true,
+          "guid": "ebbc28198850a4c0ab1182f5d32699da"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_S3",
+      "group": "Attack/Combo",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Attack03.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "089858b04505e47b48fa5396b27f4ef4"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/RootMotion/Attack03RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": true,
+          "guid": "5c9e1350651d54f97b318a9f7b3f0e10"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_S3_Advance",
+      "group": "Attack/Combo",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/Attack03Advance.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "581674ab486b64fada6b19003c9a524d"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/RootMotion/Attack03AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": true,
+          "guid": "ee9021c43fc784b7598b044b3662c531"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_SF",
+      "group": "Attack/Combo",
+      "sourceFrameCount": 33,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Attack04.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "ebe9a5a12afd6458c9961e7584744109"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/RootMotion/Attack04RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": true,
+          "guid": "52ae266aa8e7c4884b420dca1f10a0b9"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_SF_Advance",
+      "group": "Attack/Combo",
+      "sourceFrameCount": 33,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/Attack04Advance.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "2fa556a4b1a464db6b586c7b95fcf070"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/RootMotion/Attack04AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": true,
+          "guid": "153cb0aeda5044907910d5c9e2113d23"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Attack_Step_R",
+      "group": "Attack/Step",
+      "sourceFrameCount": 22,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Step/Sword_Attack_Step_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "db37f8eed3764495783424ddde40f492"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Blunt_Attack_Fall_Ed",
+      "group": "Attack/Blunt",
+      "sourceFrameCount": 50,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/Sword_Blunt_Attack_Fall_Ed.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "cb83caa4319c44b84a03a3f1676b880c"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Blunt_Attack_Fall_Ed_EquipShield",
+      "group": "Attack/Blunt",
+      "sourceFrameCount": 50,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/Sword_Blunt_Attack_Fall_Ed_EquipShield.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "9bd8be21d2da64ef3a7d4ffd74f9bdb8"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Blunt_Attack_S1",
+      "group": "Attack/Blunt",
+      "sourceFrameCount": 21,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/Sword_Blunt_Attack_S1.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "c2b3f8d9801224469b01022e694d5e9f"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Blunt_Attack_S1_Advance",
+      "group": "Attack/Blunt",
+      "sourceFrameCount": 21,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/Sword_Blunt_Attack_S1_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "55f993fc4397e482881d0fa8e6ad211a"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/RootMotion/Sword_Blunt_Attack_S1_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "572e525386fd340c6bd60b9f9f6c7b5e"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Blunt_Attack_S2",
+      "group": "Attack/Blunt",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/Sword_Blunt_Attack_S2.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "b9cc4ed6f2c82461f81b87c26a512f15"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Blunt_Attack_S2_Advance",
+      "group": "Attack/Blunt",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/Sword_Blunt_Attack_S2_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "565f45b96bf8d45d08d6170b3c98eae9"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/RootMotion/Sword_Blunt_Attack_S2_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "7f6e7273dc4ad43aea7adc29ba0ac977"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Blunt_Attack_S3",
+      "group": "Attack/Blunt",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/Sword_Blunt_Attack_S3.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7ecf8ff38b0e847c7ba1933032c99eef"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Blunt_Attack_S3_Advance",
+      "group": "Attack/Blunt",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/Sword_Blunt_Attack_S3_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "8288dee47ac984f68b036ef89de4ed3e"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/RootMotion/Sword_Blunt_Attack_S3_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "95766678b8352430fa6dcf408b13852b"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Blunt_Attack_SF",
+      "group": "Attack/Blunt",
+      "sourceFrameCount": 36,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/Sword_Blunt_Attack_SF.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "78e7a04b67e1d474a8943e3a27bbe28e"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Blunt_Attack_SF_Advance",
+      "group": "Attack/Blunt",
+      "sourceFrameCount": 36,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/Sword_Blunt_Attack_SF_Advance.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "b91a741c776554671aefabbd03624df6"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Blunt/RootMotion/Sword_Blunt_Attack_SF_AdvanceRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "492356265d9dd4e9784227b4c68176aa"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Charge",
+      "group": "Charge",
+      "sourceFrameCount": 36,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Charge/Sword_Charge.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "a3f9cb0ff8bd448089be3c995b147626"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Charge_Damage_F",
+      "group": "Charge",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Charge/Sword_Charge_Damage_F.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "b67a4fa8e8efe46adbbf3e8076926eb4"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Charge_Damage_L_F",
+      "group": "Charge",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Charge/Sword_Charge_Damage_L_F.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "30bda726fcfe349ec979fbfa7b4a3fad"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Charge_Horse",
+      "group": "Charge",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Charge/Sword_Charge_Horse.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "40a3894037d0f4140a27c6de0c3cc856"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Charge_Horse_Wait",
+      "group": "Charge",
+      "sourceFrameCount": 16,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Charge/Sword_Charge_Horse_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "88d284babcd4f49d4bc7a5cfdbe12f06"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Charge_L",
+      "group": "Charge",
+      "sourceFrameCount": 36,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Charge/Sword_Charge_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "97e054069a0224e8cb21a1f012423d6a"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Charge_S3",
+      "group": "Charge",
+      "sourceFrameCount": 36,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Charge/Sword_Charge_S3.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "2e60576a407ff4404a40cb39ea8eac7c"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Charge_Wait",
+      "group": "Charge",
+      "sourceFrameCount": 48,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Charge/Sword_Charge_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "a968bdba81b144fbe9cdc3400b72cfc0"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Charge_Wait_L",
+      "group": "Charge",
+      "sourceFrameCount": 48,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Charge/Sword_Charge_Wait_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "abc318e72df6a4fb3a594e002ef4513d"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Break",
+      "group": "Guard",
+      "sourceFrameCount": 42,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Break.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "e9475e17b229142fc90c1ce969cc2e19"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/RootMotion/Sword_Guard_BreakRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "1549f068d3a254147a59ebfb9855b7f4"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Break_Burn",
+      "group": "Guard",
+      "sourceFrameCount": 42,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Break_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "675e96efe4b624637a9ed8b6102d479a"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/RootMotion/Sword_Guard_Break_BurnRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "7517fb9070621470d86a8e8763f08c37"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Hit",
+      "group": "Guard",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Hit.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6c51dcab1eb1e4b0b9926a1a3f4d5fd6"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Hit_Burn",
+      "group": "Guard",
+      "sourceFrameCount": 24,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Hit_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "8a50d7c13a0044e3d91bb4e7c74f5392"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Hit_Quick",
+      "group": "Guard",
+      "sourceFrameCount": 7,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Hit_Quick.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "25910461ae53d403ca4fb9ded405e02a"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Hit_Quick_Burn",
+      "group": "Guard",
+      "sourceFrameCount": 7,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Hit_Quick_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "321e0167c7db74386b0e92944033cf6e"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Just",
+      "group": "Guard",
+      "sourceFrameCount": 25,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Just.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "3eadcd6bc29944a7fb0bed96a27dfad7"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/RootMotion/Sword_Guard_JustRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "416f85d3de8974d71968a7b962c6f75d"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Just_Burn",
+      "group": "Guard",
+      "sourceFrameCount": 25,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Just_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "a044c6bffe76b4013b7cc8add55e16e2"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/RootMotion/Sword_Guard_Just_BurnRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "7d9d4e0376ae24de78297a66402060c0"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Wait",
+      "group": "Guard",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "5bc6dd36472fe45f3945779f986ba4aa"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Wait_Upper_Build",
+      "group": "Guard",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Wait_Upper_Build.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "f7fb9d8926c904fc79be4c504503dacd"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Wait_Upper_Build_Angle_L",
+      "group": "Guard",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Wait_Upper_Build_Angle_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "96507e4da048840cb86573f2f8e36413"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Guard_Wait_Upper_Build_Angle_R",
+      "group": "Guard",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Wait_Upper_Build_Angle_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "c0b31e8d6f75346cc81b587ac96eaab1"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Ignite",
+      "group": "Ignite",
+      "sourceFrameCount": 19,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Ignite/Sword_Ignite.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "e12ce0947f5d9451980122df99c07b57"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Ignite_Hold",
+      "group": "Ignite",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Ignite/Sword_Ignite_Hold.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "a2eb7af89573b4d5fab7dd68041f7a61"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Jump_Upper",
+      "group": "JumpUpper",
+      "sourceFrameCount": 0,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/JumpUpper/Sword_Jump_Upper.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "fa3434aea20594dac8b0953862107425"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Lockon_Build_Wait",
+      "group": "LockOnIdle",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/LockOnIdle/Sword_Lockon_Build_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7183995ad587c4160a95d666ab827e7d"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Lockon_Wait",
+      "group": "LockOnIdle",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/LockOnIdle/Sword_Lockon_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "9a64a0f8f6224439a931e863660299fe"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Move_Run_Upper",
+      "group": "MoveUpper",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/MoveUpper/Sword_Move_Run_Upper.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "286474b201e324c22929d991ffdad59b"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Move_Run_Upper_Build",
+      "group": "MoveUpper",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/MoveUpper/Sword_Move_Run_Upper_Build.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "04d62c05f422d4b88b4072ccdac16b4a"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Throw_Catch",
+      "group": "Throw",
+      "sourceFrameCount": 27,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Throw/Sword_Throw_Catch.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4f179057a0611436aa1a56b97475e4d0"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Throw_Charge",
+      "group": "Throw",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Throw/Sword_Throw_Charge.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "d2f7c3d6ba41849bb8d46193b7e6fac7"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Throw_Charge_Wait",
+      "group": "Throw",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Throw/Sword_Throw_Charge_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "ddd17920076374fd8b6a0afc82abb76d"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Throw_Horse",
+      "group": "Throw",
+      "sourceFrameCount": 28,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Throw/Sword_Throw_Horse.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "adb7051ee7c1a4328ba96f1c347b0de5"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Throw_Throw",
+      "group": "Throw",
+      "sourceFrameCount": 28,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Throw/Sword_Throw_Throw.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "32efb0c53b6c64e0985f17d3bad26783"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Tired_Wait",
+      "group": "Tired",
+      "sourceFrameCount": 44,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Tired/Sword_Tired_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "3cb91dffad3874442901194ee0cc32a6"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Tired_Wait_Burn",
+      "group": "Tired",
+      "sourceFrameCount": 44,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Tired/Sword_Tired_Wait_Burn.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "3479d13a505de49389a90e78a86c5743"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Tired_Wait_Burn_Ed",
+      "group": "Tired",
+      "sourceFrameCount": 70,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Tired/Sword_Tired_Wait_Burn_Ed.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "eff167c96c20240cf99b2a989d8960cd"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Tired_Wait_Burn_St",
+      "group": "Tired",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Tired/Sword_Tired_Wait_Burn_St.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "5b4bbcd70a49a4273b45345c78b8516d"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Tired_Wait_Ed",
+      "group": "Tired",
+      "sourceFrameCount": 70,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Tired/Sword_Tired_Wait_Ed.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "8d9938cb1e2584841812dd96b00e08f3"
+        }
+      ]
+    },
+    {
+      "source": "Sword_Tired_Wait_St",
+      "group": "Tired",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Tired/Sword_Tired_Wait_St.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "0081658be20654e679df602adefbd281"
+        }
+      ]
+    },
+    {
+      "source": "TrampolineJump_St_Sword",
+      "group": "TrampolineStart",
+      "sourceFrameCount": 5,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/TrampolineStart/TrampolineJump_St_Sword.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "697c578ba0138484a9bab8cb1a17479f"
+        }
+      ]
+    },
+    {
+      "source": "Charge_Move_B",
+      "group": "Shared/ChargeMovement",
+      "sourceFrameCount": 12,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/ChargeMovement/Charge_Move_B.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "70cfd5ca6d2194924aa0494c8dba0bfc"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/ChargeMovement/RootMotion/Charge_Move_BRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "a6651a04eb98743e39ab35dc10082ea0"
+        }
+      ]
+    },
+    {
+      "source": "Charge_Move_F",
+      "group": "Shared/ChargeMovement",
+      "sourceFrameCount": 12,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/ChargeMovement/Charge_Move_F.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "964b8fe05a7154372bf3b192531ed69a"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/ChargeMovement/RootMotion/Charge_Move_FRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "13c6efe4d8de94bfdb7efe7fce656f6a"
+        }
+      ]
+    },
+    {
+      "source": "Charge_Move_L",
+      "group": "Shared/ChargeMovement",
+      "sourceFrameCount": 12,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/ChargeMovement/Charge_Move_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6155760bd114344f499ebdbce0f7074e"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/ChargeMovement/RootMotion/Charge_Move_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "b225b2ccf5036421d9a89eed7551bdaa"
+        }
+      ]
+    },
+    {
+      "source": "Charge_Move_N",
+      "group": "Shared/ChargeMovement",
+      "sourceFrameCount": 12,
+      "loop": true,
+      "staticPose": true,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/ChargeMovement/Charge_Move_N.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "1435b09b4246a45359fbeda82bdccbd2"
+        }
+      ]
+    },
+    {
+      "source": "Charge_Move_R",
+      "group": "Shared/ChargeMovement",
+      "sourceFrameCount": 12,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/ChargeMovement/Charge_Move_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "eba94706b51d7444fbcb38396f5d89d6"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/ChargeMovement/RootMotion/Charge_Move_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "031f6f5585fa94f06aadc039331254f5"
+        }
+      ]
+    },
+    {
+      "source": "Move_Upper_Run_Slope_D45",
+      "group": "Shared/SlopeUpper",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/SlopeUpper/Move_Upper_Run_Slope_D45.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "77eed46c000c944ddbfe435183e1cb35"
+        }
+      ]
+    },
+    {
+      "source": "Move_Upper_Run_Slope_U45",
+      "group": "Shared/SlopeUpper",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/SlopeUpper/Move_Upper_Run_Slope_U45.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "b0c24860c6e974a588bc9851d4703b40"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattleToWait",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 10,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattleToWait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7d7c4e1e6ef874a1a8076001bedd1815"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Dash_B",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Dash_B.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "84e6c04c1b864412fa13b6f44b499f39"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Dash_BRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "4347b0d7a979d4e6e83d407af6532dde"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Dash_F",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Dash_F.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "cf97f0aeb3015417588dbccf1a5419ae"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Dash_FRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "e24183a1196d14dd0a63f8b3bafd7e6e"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Dash_L",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Dash_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "693aa064602014023b4a426229a85bb9"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Dash_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "ace67fb4eed624516b360115ec316df3"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Dash_LB",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Dash_LB.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "13ab5e4a6ff14415a957e148132b3a1e"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Dash_LBRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "81acfc41a26e0440388ef66f76413e5d"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Dash_R",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Dash_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "16d2206ee9e424a5696c7ad3c4ee1b18"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Dash_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "87bd1473569f24c679dc29b8963d5ffe"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Dash_RB",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Dash_RB.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "a344517a181324b94afddee2221f2611"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Dash_RBRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "daf085f8d07fd40649c64dd2cd882568"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Run_B",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Run_B.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "02b37fbc1da82401f91ee86519ddf85a"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Run_BRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "dabde8d9c73bc416598133567f1b3961"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Run_F",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Run_F.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7603d2eb2ddad4c35afc433e60bedbea"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Run_FRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "8e5148da5098d4a099b83b94f0b7e0c5"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Run_L",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Run_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "df305485baca44247871f65b536e66ed"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Run_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "6e42ab8e926c64518a636a86349cc290"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Run_R",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Run_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "b12a11e656e764273b65f9e9ef2164d1"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Run_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "2d689a270293d4f36a1004ee9d9a700e"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Wait",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 36,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "3f62afdf83acf44b6a8ffdab10032159"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Walk_B",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Walk_B.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "75f8e452cd0d64ba88a66be0e6dee9f9"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Walk_BRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "01988ff327a204a41bc555e76367f1b5"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Walk_F",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Walk_F.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "aedd57b54780c47f69dfdd917fe6a79e"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Walk_FRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "fb95d32ef225e498d85c404d243be1e0"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Walk_L",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Walk_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "02eaff39cb73d4c5dbc307a8798f3b95"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Walk_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "2add14d2df29c48c39726d202db2cf2e"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonBattle_Walk_R",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Walk_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6c322a8cde89b4a1e9654c3b8a6442ec"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Walk_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "6aa1c8de51b2d4a03b18c2c6a4c9982d"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonMove_Hard_B",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonMove_Hard_B.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "318892637e4ed425f91ebc1f85e3e6b0"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonMove_Hard_BRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "f0d3d5ec3c1d54fdcaa5c2fc1ed88eec"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonMove_Hard_L",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonMove_Hard_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "71e03f6d0567e45b19850dd5478b57fc"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonMove_Hard_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "1659f83fbff1f4ba68eee5e88e9dff45"
+        }
+      ]
+    },
+    {
+      "source": "Nml_LockonMove_Hard_R",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonMove_Hard_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "796638ed0b68e49c48f039a49c6f3821"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonMove_Hard_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "81278301b5ff949af86c2aac1f7a67ee"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Jump_B_St",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 30,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Jump_B_St.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "cee825d60bb8e41c882416f51f1d4dab"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Run_B",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Run_B.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "11b173f1a3a304c6d96daba69b65907b"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_Lockon_Run_BRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "4109124473c5942bb9d58c46e93247c4"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Run_F",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Run_F.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "1ef92f6e3d5194ec89d3adb5e87872a9"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_Lockon_Run_FRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "06df48b2b26294a8bb472fc33bc70d24"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Run_L",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Run_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6bef1e780a6c541a893980ba11fa05c9"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_Lockon_Run_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "553929ba00844455484eeef9b7d459d5"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Run_R",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Run_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "01b251a36ed2346df9c185d8a06946f3"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_Lockon_Run_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "9bfd5ba7c42bf4ce3a80c30d794b13a1"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Step_B_St",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 40,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Step_B_St.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "687f1661e6343409c913765004296228"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Step_F_St",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 40,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Step_F_St.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4ba08be3585ab4896ae84fcfa81e3813"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Step_L_St",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 40,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Step_L_St.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "e771818978a0c461e81ec2b56697fc14"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Step_R_St",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 40,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Step_R_St.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4b2f60d944b8a436e998352f6acfa3f5"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Wait",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 48,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Wait.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "e5c142e1d48aa4b5b834e08ac6a6c9a2"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Walk_B",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Walk_B.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "67531dec4fe5e483cb4bb0c57ad0aa88"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_Lockon_Walk_BRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "6b698e2a7ebe44f9bbae1c045fbd2eb5"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Walk_F",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Walk_F.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "638b9f58b0cdf424585bdc5ddef626f2"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_Lockon_Walk_FRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "288d42d893129467aadddccdc1574b93"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Walk_L",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Walk_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "24e4ff4dbc1184650a790402f907b8de"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_Lockon_Walk_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "1d27c8640b86c413b9d092d5c72b2d78"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Lockon_Walk_R",
+      "group": "Shared/LockOn",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Walk_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "77f41a1a952f6428bba9dabe334a946b"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_Lockon_Walk_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "fbe4357220ae440b78a0ba7c9da10e78"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Dash",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Sprint/Sprint.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "ebe8e9d361fa58ec689a5a6b79ada2c8"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Dash_Curve_L_180",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Sprint/SprintTurnLeft.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "c6bbb235d8287fb828e911595893bf4f"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Dash_Curve_R_180",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Sprint/SprintTurnRight.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "f8f8f75e7bf0f9fc3b394c0b77a24e45"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Dash_D45",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Dash_D45.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "a5897f4c6a29c4483891b7ad05e4cf0e"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Dash_D45RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "7d93cf23e7e224cbfbe6281a5d9da6bf"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Dash_U45",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Dash_U45.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "ad582103525094a64b69ef1dbb103e5a"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Dash_U45RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "b85593d3bb3cc4746bbd2992562a2049"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Hard_Curve_L",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Hard_Curve_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6a22702234bcd43eab37ab4f37f13fad"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Hard_Curve_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "6bfa47861f446471bac12f9cc9a3927d"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Hard_Curve_R",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Hard_Curve_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6f5271faee6e741ccbf22a3484ee72a6"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Hard_Curve_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "4628bce3722c54ae0afd099495d50746"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Hard_F",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Hard_F.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "c1b45f935dab94e20b079aae32afa4a6"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Hard_FRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "62321968f8ddd47a79bc981c8f0f1d1f"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Run.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "b3308308e70d51df1bc50cc64ef09cf3"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_Curve_L180",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/RunTurnLeft.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "259ecdfc2b53dc842810597bd0e07cd6"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_Curve_R180",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/RunTurnRight.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "263f9fa57908207c3bc73a7e9bcd4c42"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_Ed_L",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_Ed_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "9f21f3675e8cc4434af1a3d0779f3c39"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_Ed_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "9120c362e1e904b0d94a787780c49733"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_Ed_R",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_Ed_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "13ea313c0c5ea46f9a923527b499d677"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_Ed_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "575dbf2d2608c42babee6bfe9b4b3d86"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_Hard",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_Hard.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "073383cab963843d784bccc1ecfbcea1"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_HardRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "a1f19e16b058f4e4ba57324c571e19ed"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_Slope_D45",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_Slope_D45.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6c4e9e58404344942b24bff3b90ae376"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_Slope_D45RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "e673fa6439ddf40f1acf57de70e6aa60"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_Slope_U45",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_Slope_U45.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "ad00607cbe91d4e45be8e30c4cd5986c"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_Slope_U45RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "502bc11f072c04183b620b5d2f37c5f4"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_St_F_L020",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 9,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_St_F_L020.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "921334ca09c9f4b678db98e63212ea17"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_St_F_L020RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "8b61f2cb66e674241891d46cdbca0692"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_St_F_R020",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 9,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_St_F_R020.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "32be8fc20892442d0b0e8cd12c1df743"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_St_F_R020RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "7ac724ab8cf6d4234951e973288a836f"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_St_L020",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_St_L020.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "46d428c52bd4e49a198641d66842925e"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_St_L020RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "06edd1fa39e09485fbdad31945f0443f"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_St_L090",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_St_L090.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "82954b9afbbea439ebfb25962cb2edea"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_St_L090RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "adb5e3a71ca5b4b12820595d45988ace"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_St_L180",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_St_L180.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "387c49a7773eb4eca85232a5a3cf8d88"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_St_L180RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "769722d4a84fc4c3188b77017a147a59"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_St_R0",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_St_R0.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "c27f8b3bb19a44901b23025e5c821d05"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_St_R0RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "2731bf19914b74e799e9af0cc3d550f6"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_St_R020",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_St_R020.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "169dcb4a4f8af446896e5723391a1f59"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_St_R020RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "5cd2097f255704d499afa9f04385e25a"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_St_R090",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_St_R090.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "3e8c49b84bd0d46689413b1f591cdaec"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_St_R090RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "b7bb6bc33044d47d7844f784f6efa67f"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Run_St_R180",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Run_St_R180.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "eb91312d9bf544e459cda1a93f85989f"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_St_R180RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "8705e8eee43f14dad874fab980534791"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Walk.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "1e50f235c9f3444bfbe65ff45981b27d"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_Curve_L180",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/WalkTurnLeft.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "3589b36b19dd8cb2893b680d7e7bea48"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_Curve_R180",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/WalkTurnRight.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "005957714617b343d89ec29f01b1b692"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_Ed_L",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_Ed_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "de1c4ad68bfc24758848808ef0f838af"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_Ed_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "4ec8cc82fd93b4802aa845fc412c2373"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_Ed_R",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_Ed_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "0fa758486dee24242a838c918bdecd54"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_Ed_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "c3a1ef122d2b44028a1a181823dbe3a8"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_Hard",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_Hard.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "c8228e3bdecb5431f8b554d2773caa6f"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_HardRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "fd89ff2279ab841a5933be771e976d1d"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_Slope_D45",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_Slope_D45.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "002f28b4e13114e42a5fe93d3da6db97"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_Slope_D45RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "51f098c98da3049a7bf4bee1f24c5c47"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_Slope_U45",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_Slope_U45.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4073f4e841cb84af291df293e4269b42"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_Slope_U45RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "53f03b688ef8a4f3db1526ed7a5e45e8"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_St_F_L020",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 9,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_St_F_L020.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "ab9424d1b3a02489685dc5296bb74a7f"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_St_F_L020RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "17fc0bd77498447f2a6f804efe90f150"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_St_F_R020",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 9,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_St_F_R020.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "4c51598ff66e54bc6bb82569881b2dbb"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_St_F_R020RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "3c4574c4e3d74408e9ecc0d5bb75ba31"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_St_L020",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_St_L020.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "da257d81edbee415ea924ffa00400940"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_St_L020RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "57681d75512764242977727e142a37c7"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_St_L090",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_St_L090.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "d3a2ea66d727c4fb280a401822386798"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_St_L090RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "54064c51af41740f8a6c60d2f53a7a86"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_St_L180",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_St_L180.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "aa33f141a287442638d8e6850da464ae"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_St_L180RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "e10e2742932094631af966263ce66dd1"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_St_R0",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 9,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_St_R0.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "e67059220e6964ec3a029cd2ac72a9d2"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_St_R0RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "abe38923714c041aa930a0ac29f612ca"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_St_R020",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_St_R020.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "77eea539fd0a34fe2835a94166269bf2"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_St_R020RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "4bb3e86ad6fbf485da9131ccfa6ae10d"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_St_R090",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_St_R090.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "2d4b69eef3b2746db8d7bf07384ffa5d"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_St_R090RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "60e279782462c49e3b4008f85efe2572"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Move_Walk_St_R180",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 18,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/Nml_Move_Walk_St_R180.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "db6397e273f5a4818b7cb66341053e5d"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Walk_St_R180RootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "d855e3a696aa64d13839866d3be7723f"
+        }
+      ]
+    },
+    {
+      "source": "Nml_Wait",
+      "group": "Shared/Movement",
+      "sourceFrameCount": 48,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Idle.anim",
+          "inPlaceXZ": null,
+          "reused": true,
+          "guid": "7fe8a009959d6ce5eb3d67478d61f8ae"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Lockon_Move_B",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Lockon_Move_B.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "6907031ca5d174220a32eca3a99c0bcf"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Lockon_Move_BRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "54886edbddefd4131b98f9fffea9a9a6"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Lockon_Move_F",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Lockon_Move_F.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "9e8145e95387b41838ddbd2a12f85784"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Lockon_Move_FRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "6ace2523d13104217828707215427808"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Lockon_Move_L",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Lockon_Move_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "7374cbbfc588649cc92c40ad5ff66956"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Lockon_Move_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "8ac64b52c7bc64131a951af1dcb3d783"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Lockon_Move_N",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Lockon_Move_N.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "d631ae627ebfb42eba98d464630acc23"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Lockon_Move_R",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Lockon_Move_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "481837d1c88bb4ef1b2e023127a662f2"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Lockon_Move_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "493bbba81609243d58682bd77a91f34d"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Move_Run",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchRun.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "4eeb2fc765694e0cdafb1766fd6c53f1"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Move_Run_Curve_L",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Move_Run_Curve_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "08228c307a82241ddb6c6a1d7b54d6a9"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Move_Run_Curve_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "0afd80881cfa94ffdb64ae3331d86c53"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Move_Run_Curve_R",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Move_Run_Curve_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "efa94e0e0860a419dabe113422b3d0d9"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Move_Run_Curve_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "daefa8b49512540339df1e9642c2e72c"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Move_Run_D",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Move_Run_D.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "c748dd0d63737450eb3e2a1aaa0694f7"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Move_Run_DRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "29933b10f161b45109ede302d11cf491"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Move_Run_U",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Move_Run_U.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "88b783ce7aca640a8863630333d24d57"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Move_Run_URootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "bfd5dd3d6f76341278d7edf8e0f87bb1"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Move_Walk",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchWalk.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "52f9cf7f8739ba837bfd20e2b135c80c"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Move_Walk_Curve_L",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Move_Walk_Curve_L.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "25ddfaf4eb3184bb3b5904052e533521"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Move_Walk_Curve_LRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "8a885eece18f442648d005de8cdc12e0"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Move_Walk_Curve_R",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Move_Walk_Curve_R.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "50d355eb257fe4ff2ae57930068df747"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Move_Walk_Curve_RRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "f580774d312104a8281378389da359f9"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Move_Walk_D",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Move_Walk_D.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "f39ed82909e244e23939601159594ac2"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Move_Walk_DRootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "fc1e569ef63c14fdfa1b67a9b473ea6b"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Move_Walk_U",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 24,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/Squat_Move_Walk_U.anim",
+          "inPlaceXZ": true,
+          "reused": false,
+          "guid": "2c523f35fc7ce4c19ad2dcc7e94be641"
+        },
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Crouch/RootMotion/Squat_Move_Walk_URootMotion.anim",
+          "inPlaceXZ": false,
+          "reused": false,
+          "guid": "368ef8b6e600a42e98c294689b14a74a"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Wait_FootL",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 48,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchIdleLeft.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "5c3adfbeac27678c99a5c6075e3dd123"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Wait_FootR",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 48,
+      "loop": true,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchIdleRight.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "68d34946a04495147a7a153735d7b6d9"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Wait_To_Nml_Wait_FootL",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 12,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchEndLeft.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "bc9ec1e84a0a4f2dca364ca344b39110"
+        }
+      ]
+    },
+    {
+      "source": "Squat_Wait_To_Nml_Wait_FootR",
+      "group": "Shared/Crouch",
+      "sourceFrameCount": 12,
+      "loop": false,
+      "staticPose": false,
+      "assets": [
+        {
+          "path": "Assets/GameAsset/Characters/Link/Animations/Clips/Crouch/CrouchEndRight.anim",
+          "inPlaceXZ": true,
+          "reused": true,
+          "guid": "c1658b15ca4f262bdb26b6612a85fa30"
+        }
+      ]
+    }
+  ]
+}

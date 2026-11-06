@@ -1,0 +1,211 @@
+{
+  "bindings": [
+    {
+      "model": "Weapon_Sword_070",
+      "material": "Weapon_Sword_070__Mt_Sword_070",
+      "sourceMaterial": "Mt_Sword_070",
+      "baseColor": "Textures/Weapon_Sword_070_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Sword_070_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Sword_070_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Sword_070_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Opaque source geometry. White tint/no emission and neutral PBR fallback are preview choices. Native SPM channel semantics, procedural blade/Fuse shader and LightOn/LightOff material animation are not reproduced. Source options, parameters and textures remain in SourceMaterials.json/SourceMetadata.json."
+    },
+    {
+      "model": "Weapon_Sword_070",
+      "material": "Weapon_Sword_070__Mt_Sword_070_Blade",
+      "sourceMaterial": "Mt_Sword_070_Blade",
+      "baseColor": "Textures/Weapon_Sword_070_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Sword_070_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Sword_070_Nrm.png",
+      "emissionMap": "Textures/CmnTex_af690aa43e7eca83d165f046ca9ae06f.png",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Sword_070_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Opaque source geometry. White tint/no emission and neutral PBR fallback are preview choices. Native SPM channel semantics, procedural blade/Fuse shader and LightOn/LightOff material animation are not reproduced. Source options, parameters and textures remain in SourceMaterials.json/SourceMetadata.json."
+    },
+    {
+      "model": "Weapon_Sword_070_Intensify",
+      "material": "Weapon_Sword_070_Intensify__Mt_Sword_070",
+      "sourceMaterial": "Mt_Sword_070",
+      "baseColor": "Textures/Weapon_Sword_070_Intensify_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Sword_070_Intensify_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Sword_070_Intensify_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Sword_070_Intensify_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Opaque source geometry. White tint/no emission and neutral PBR fallback are preview choices. Native SPM channel semantics, procedural blade/Fuse shader and LightOn/LightOff material animation are not reproduced. Source options, parameters and textures remain in SourceMaterials.json/SourceMetadata.json."
+    },
+    {
+      "model": "Weapon_Sword_070_Intensify",
+      "material": "Weapon_Sword_070_Intensify__Mt_Sword_070_Blade",
+      "sourceMaterial": "Mt_Sword_070_Blade",
+      "baseColor": "Textures/Weapon_Sword_070_Intensify_Blade_Alb_Gn1.png",
+      "normalMap": "Textures/Unity/Weapon_Sword_070_Intensify_Blade_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Sword_070_Intensify_Blade_Nrm.png",
+      "emissionMap": "Textures/CmnTex_af690aa43e7eca83d165f046ca9ae06f.png",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Sword_070_Intensify_Blade_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {
+        "_gn0": "Textures/Weapon_Sword_070_Intensify_Blade_Gn0.png",
+        "_gn1": "Textures/Weapon_Sword_070_Intensify_Blade_Gn3.png",
+        "_gn2": "Textures/Weapon_Sword_070_Intensify_Blade_Gn1.png"
+      },
+      "notes": "Opaque source geometry. White tint/no emission and neutral PBR fallback are preview choices. Native SPM channel semantics, procedural blade/Fuse shader and LightOn/LightOff material animation are not reproduced. Source options, parameters and textures remain in SourceMaterials.json/SourceMetadata.json."
+    },
+    {
+      "model": "Weapon_Sheath_070",
+      "material": "Weapon_Sheath_070__Mt_Sheath_070",
+      "sourceMaterial": "Mt_Sheath_070",
+      "baseColor": "Textures/Weapon_Sheath_070_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Sheath_070_Nrm_Normal.png",
+      "normalUv": 1,
+      "sourceNormalMap": "Textures/Weapon_Sheath_070_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Sheath_070_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Opaque source geometry. White tint/no emission and neutral PBR fallback are preview choices. Native SPM channel semantics, procedural blade/Fuse shader and LightOn/LightOff material animation are not reproduced. Source options, parameters and textures remain in SourceMaterials.json/SourceMetadata.json."
+    },
+    {
+      "model": "Weapon_Sword_070_Broken",
+      "material": "Weapon_Sword_070_Broken__Mt_Blade_Hide",
+      "sourceMaterial": "Mt_Blade_Hide",
+      "baseColor": "Textures/Weapon_Sword_070_Broken_Alb.png",
+      "normalMap": "Textures/Unity/CmnTex_6797e1bee15490f445ecb543a88078c3_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/CmnTex_6797e1bee15490f445ecb543a88078c3.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Sword_070_Broken_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Opaque source geometry. White tint/no emission and neutral PBR fallback are preview choices. Native SPM channel semantics, procedural blade/Fuse shader and LightOn/LightOff material animation are not reproduced. Source options, parameters and textures remain in SourceMaterials.json/SourceMetadata.json."
+    },
+    {
+      "model": "Weapon_Sword_070_Broken",
+      "material": "Weapon_Sword_070_Broken__Mt_Sword_070",
+      "sourceMaterial": "Mt_Sword_070",
+      "baseColor": "Textures/Weapon_Sword_070_Broken_Alb.png",
+      "normalMap": "Textures/Unity/CmnTex_6797e1bee15490f445ecb543a88078c3_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/CmnTex_6797e1bee15490f445ecb543a88078c3.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Sword_070_Broken_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Opaque source geometry. White tint/no emission and neutral PBR fallback are preview choices. Native SPM channel semantics, procedural blade/Fuse shader and LightOn/LightOff material animation are not reproduced. Source options, parameters and textures remain in SourceMaterials.json/SourceMetadata.json."
+    }
+  ]
+}

@@ -1,0 +1,1400 @@
+{
+  "weapon": {
+    "actor": "Weapon_Sword_070",
+    "weaponType": "SmallSword",
+    "subType": [
+      "MasterSword",
+      "DefeatMiasma"
+    ],
+    "evidence": "work/research/MasterSwordCombo/decoded/Component/WeaponParam/Weapon_Sword_070.game__component__WeaponParam.bgyml.json"
+  },
+  "sources": {
+    "bfres": "work/link/animations/Player_Animation.anim.bfres",
+    "bfresSha256": "083ee73c73a8f8bf36fdc698a899abab9463d45e16d41d5135b740817c410345",
+    "asDecoded": "work/research/OriginalLocomotion/Player.root.json",
+    "asDecodedSha256": "28cb218837185cd34f911a952bd08f8a5484bcfa9147b97e158d77b3799b2d15",
+    "rawArchiveIndex": "work/research/MasterSwordCombo/ArchiveIndex.json"
+  },
+  "clips": [
+    {
+      "name": "Sword_Attack_S1",
+      "sourceFrameCount": 21,
+      "loop": false,
+      "animatedBones": 63,
+      "rotationMode": "EULER_XYZ",
+      "comboOrder": 1,
+      "variant": "base",
+      "asCommand": "CutS1",
+      "asCommandNode": 1012,
+      "asSelectorPath": [
+        1012,
+        1018,
+        1027
+      ],
+      "asNode": 1009,
+      "asDistanceBlendNode": 1027,
+      "asEventNodes": [
+        1010
+      ],
+      "asFrameControlNodes": [
+        1011
+      ],
+      "asAnimationRate": 1.149999976158142,
+      "asAnimationRateNote": "Explicit leaf FrameController multiplier; preserve separately from raw animation samples.",
+      "asSyncControls": [
+        {
+          "GUID": "86d9ac68-47c0-44b5-ad6e-8989bf229ab8",
+          "Fade In Frame": 0.0,
+          "Unknown": 0
+        },
+        {
+          "GUID": "57ca629f-77f6-4fb6-af55-9619f7694830",
+          "Sync Start Frame": 17.0,
+          "Normalized Sync Start Frame": -1.0,
+          "Unknown": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Sword_Attack_S1_Advance",
+      "sourceFrameCount": 21,
+      "loop": false,
+      "animatedBones": 63,
+      "rotationMode": "EULER_XYZ",
+      "comboOrder": 1,
+      "variant": "advance",
+      "asCommand": "CutS1",
+      "asCommandNode": 1012,
+      "asSelectorPath": [
+        1012,
+        1018,
+        1027
+      ],
+      "asNode": 1028,
+      "asDistanceBlendNode": 1027,
+      "asEventNodes": [
+        1010
+      ],
+      "asFrameControlNodes": [
+        1011
+      ],
+      "asAnimationRate": 1.149999976158142,
+      "asAnimationRateNote": "Explicit leaf FrameController multiplier; preserve separately from raw animation samples.",
+      "asSyncControls": [
+        {
+          "GUID": "b48bc885-77d9-4994-b16d-6d79237acbfe",
+          "Fade In Frame": 0.0,
+          "Unknown": 0
+        },
+        {
+          "GUID": "72667f2c-f16a-4a51-8bd7-26720f660525",
+          "Sync Start Frame": 17.0,
+          "Normalized Sync Start Frame": -1.0,
+          "Unknown": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Sword_Attack_S2",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "animatedBones": 63,
+      "rotationMode": "EULER_XYZ",
+      "comboOrder": 2,
+      "variant": "base",
+      "asCommand": "CutS2",
+      "asCommandNode": 2509,
+      "asSelectorPath": [
+        2509,
+        2514,
+        2520
+      ],
+      "asNode": 2512,
+      "asDistanceBlendNode": 2520,
+      "asEventNodes": [
+        2513
+      ],
+      "asFrameControlNodes": [],
+      "asAnimationRate": null,
+      "asAnimationRateNote": "No FrameController attached to this animation leaf; raw export is unscaled. This is not proof that all original runtime playback paths use rate 1.",
+      "asSyncControls": [
+        {
+          "GUID": "8653db9f-04df-4263-9a63-a16ce0b4c5ba",
+          "Fade In Frame": 0.0,
+          "Unknown": 0
+        },
+        {
+          "GUID": "e074cec5-0283-47de-b950-cd8afbad8f5c",
+          "Sync Start Frame": 15.0,
+          "Normalized Sync Start Frame": -1.0,
+          "Unknown": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Sword_Attack_S2_Advance",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "animatedBones": 63,
+      "rotationMode": "EULER_XYZ",
+      "comboOrder": 2,
+      "variant": "advance",
+      "asCommand": "CutS2",
+      "asCommandNode": 2509,
+      "asSelectorPath": [
+        2509,
+        2514,
+        2520
+      ],
+      "asNode": 2522,
+      "asDistanceBlendNode": 2520,
+      "asEventNodes": [
+        2513
+      ],
+      "asFrameControlNodes": [],
+      "asAnimationRate": null,
+      "asAnimationRateNote": "No FrameController attached to this animation leaf; raw export is unscaled. This is not proof that all original runtime playback paths use rate 1.",
+      "asSyncControls": [
+        {
+          "GUID": "1e9c0c0b-4351-4fb9-b129-c6e86c6f3e85",
+          "Fade In Frame": 0.0,
+          "Unknown": 0
+        },
+        {
+          "GUID": "7fb61e55-fa35-45e5-9321-114a2951f9ef",
+          "Sync Start Frame": 15.0,
+          "Normalized Sync Start Frame": -1.0,
+          "Unknown": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Sword_Attack_S3",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "animatedBones": 63,
+      "rotationMode": "EULER_XYZ",
+      "comboOrder": 3,
+      "variant": "base",
+      "asCommand": "CutS3",
+      "asCommandNode": 2527,
+      "asSelectorPath": [
+        2527,
+        2532,
+        2537
+      ],
+      "asNode": 2529,
+      "asDistanceBlendNode": 2537,
+      "asEventNodes": [
+        2531
+      ],
+      "asFrameControlNodes": [],
+      "asAnimationRate": null,
+      "asAnimationRateNote": "No FrameController attached to this animation leaf; raw export is unscaled. This is not proof that all original runtime playback paths use rate 1.",
+      "asSyncControls": [
+        {
+          "GUID": "c4c3bd2a-5c86-4d86-bf3b-71b58f190b12",
+          "Fade In Frame": 0.0,
+          "Unknown": 0
+        },
+        {
+          "GUID": "0a5c86b8-19ec-4a0c-8845-9dd1bbec6a7e",
+          "Sync Start Frame": 14.0,
+          "Normalized Sync Start Frame": -1.0,
+          "Unknown": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Sword_Attack_S3_Advance",
+      "sourceFrameCount": 20,
+      "loop": false,
+      "animatedBones": 63,
+      "rotationMode": "EULER_XYZ",
+      "comboOrder": 3,
+      "variant": "advance",
+      "asCommand": "CutS3",
+      "asCommandNode": 2527,
+      "asSelectorPath": [
+        2527,
+        2532,
+        2537
+      ],
+      "asNode": 2540,
+      "asDistanceBlendNode": 2537,
+      "asEventNodes": [
+        2531
+      ],
+      "asFrameControlNodes": [],
+      "asAnimationRate": null,
+      "asAnimationRateNote": "No FrameController attached to this animation leaf; raw export is unscaled. This is not proof that all original runtime playback paths use rate 1.",
+      "asSyncControls": [
+        {
+          "GUID": "3cf00e15-7270-4508-8fb8-7c962f24fa83",
+          "Fade In Frame": 0.0,
+          "Unknown": 0
+        },
+        {
+          "GUID": "720f7ed5-5766-448e-ae0a-6c6e68a0c0c8",
+          "Sync Start Frame": 14.0,
+          "Normalized Sync Start Frame": -1.0,
+          "Unknown": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Sword_Attack_SF",
+      "sourceFrameCount": 33,
+      "loop": false,
+      "animatedBones": 63,
+      "rotationMode": "EULER_XYZ",
+      "comboOrder": 4,
+      "variant": "base",
+      "asCommand": "CutSF",
+      "asCommandNode": 2553,
+      "asSelectorPath": [
+        2553,
+        2558,
+        2567
+      ],
+      "asNode": 2561,
+      "asDistanceBlendNode": 2567,
+      "asEventNodes": [
+        2562
+      ],
+      "asFrameControlNodes": [],
+      "asAnimationRate": null,
+      "asAnimationRateNote": "No FrameController attached to this animation leaf; raw export is unscaled. This is not proof that all original runtime playback paths use rate 1.",
+      "asSyncControls": [
+        {
+          "GUID": "52887b26-1769-4b41-bd77-87c0844d6153",
+          "Fade In Frame": 0.0,
+          "Unknown": 0
+        },
+        {
+          "GUID": "3f94bbd6-2733-4f09-ac50-68f787c261cf",
+          "Sync Start Frame": 30.0,
+          "Normalized Sync Start Frame": -1.0,
+          "Unknown": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Sword_Attack_SF_Advance",
+      "sourceFrameCount": 33,
+      "loop": false,
+      "animatedBones": 63,
+      "rotationMode": "EULER_XYZ",
+      "comboOrder": 4,
+      "variant": "advance",
+      "asCommand": "CutSF",
+      "asCommandNode": 2553,
+      "asSelectorPath": [
+        2553,
+        2558,
+        2567
+      ],
+      "asNode": 2568,
+      "asDistanceBlendNode": 2567,
+      "asEventNodes": [
+        2562
+      ],
+      "asFrameControlNodes": [],
+      "asAnimationRate": null,
+      "asAnimationRateNote": "No FrameController attached to this animation leaf; raw export is unscaled. This is not proof that all original runtime playback paths use rate 1.",
+      "asSyncControls": [
+        {
+          "GUID": "ed801776-fa82-4f3c-9649-d907a60ca4b5",
+          "Fade In Frame": 0.0,
+          "Unknown": 0
+        },
+        {
+          "GUID": "e9cdeaaa-2600-41c6-9174-dfe73ed58762",
+          "Sync Start Frame": 30.0,
+          "Normalized Sync Start Frame": -1.0,
+          "Unknown": 0.0
+        }
+      ]
+    }
+  ],
+  "advanceVariant": {
+    "parameter": "DistanceToAttackTarget",
+    "parameterType": "float",
+    "blackboardIndex": 39,
+    "baseRange": [
+      0,
+      3.700000047683716
+    ],
+    "advanceRange": [
+      2.5,
+      999
+    ],
+    "note": "Each ordinary stage blends between base and Advance using distance to target. Advance is an approach variant of the same stage, not another combo stage."
+  },
+  "sourceFrameTiming": {
+    "nativeClockRateVerified": false,
+    "projectExportConvention": {
+      "sourceFramesPerSecond": 30,
+      "sampleFramesPerSecond": 60
+    },
+    "note": "The existing project converter uses 30 source frames/s and samples at 60 samples/s. FSKA frame counts above are direct source metadata. Do not present source clock rate as independently recovered native timing."
+  },
+  "scope": {
+    "ordinaryStages": [
+      "CutS1",
+      "CutS2",
+      "CutS3",
+      "CutSF"
+    ],
+    "sequenceEvidence": "AS command names and matching animation families. Native ExecutePlayerBasicAttack and SelectorPlayerSchedulerBasicAttack govern scheduling; their native implementations were not recovered. This mapping does not claim exact input/cancel timing.",
+    "cutS4": "AS command CutS4 (node 2549) selects Spear_Attack_S2 / Build_Spear_Attack_S2; it is not a fourth Sword_Attack_S4 clip.",
+    "noShield": "Catalog contains no SwordNoShield_Attack_S1/S2/S3/SF. SwordNoShield_Attack_Ninja and its Advance variant are separate sneak-strike material and excluded.",
+    "recovery": "No separate Sword_Attack_S1/S2/S3/SF End/Ed clip exists in the supplied catalog family. Export the complete source clips; state transitions and return-to-idle blending are separate runtime concerns.",
+    "excluded": [
+      "charged attack",
+      "jump/slam attack",
+      "dashing attack",
+      "flurry rush",
+      "sneak strike",
+      "Sword_Attack_Step_R lateral variation",
+      "two-handed sword",
+      "spear"
+    ],
+    "syncFrameWarning": "Sync Start Frame is source AS sync metadata, not automatically a clip crop/start point. Event windows are raw AS metadata; do not equate them directly to simulation ticks."
+  },
+  "evidence": {
+    "selectedCommands": [
+      {
+        "Name": "CutS1",
+        "Unknown 1": 5.0,
+        "Ignore Same Command": false,
+        "Interpolation Type": 0,
+        "GUID": "86fbcea2-e14e-458c-9b4b-8961e2da2bb9",
+        "Node Index": 1012
+      },
+      {
+        "Name": "CutS2",
+        "Unknown 1": 5.0,
+        "Ignore Same Command": false,
+        "Interpolation Type": 0,
+        "GUID": "84251d06-0cb0-4cf5-b8b1-df8412d9a5bc",
+        "Node Index": 2509
+      },
+      {
+        "Name": "CutS3",
+        "Unknown 1": 5.0,
+        "Ignore Same Command": false,
+        "Interpolation Type": 0,
+        "GUID": "bb2658ac-8e18-4c6b-be73-82d82a24943d",
+        "Node Index": 2527
+      },
+      {
+        "Name": "CutSF",
+        "Unknown 1": 5.0,
+        "Ignore Same Command": false,
+        "Interpolation Type": 0,
+        "GUID": "5185e149-79bb-4c1a-87fa-682ad3bf42b0",
+        "Node Index": 2553
+      }
+    ],
+    "selectedNodes": [
+      {
+        "Node Index": 1009,
+        "Node Type": "SkeletalAnimation",
+        "No State Transition": true,
+        "GUID": "e3554c5d-6798-43fc-828d-260de89fd24a",
+        "Sync Controls": [
+          {
+            "GUID": "86d9ac68-47c0-44b5-ad6e-8989bf229ab8",
+            "Fade In Frame": 0.0,
+            "Unknown": 0
+          },
+          {
+            "GUID": "57ca629f-77f6-4fb6-af55-9619f7694830",
+            "Sync Start Frame": 17.0,
+            "Normalized Sync Start Frame": -1.0,
+            "Unknown": 0.0
+          }
+        ],
+        "Body": {
+          "Animation": "Sword_Attack_S1",
+          "Unknown 1": 0,
+          "Unknown 2": 0,
+          "Unknown 3": false,
+          "Unknown 4": 0.0,
+          "Events": [
+            1010
+          ],
+          "Frame Controls": [
+            1011
+          ]
+        }
+      },
+      {
+        "Node Index": 1010,
+        "Node Type": "Event",
+        "No State Transition": true,
+        "GUID": "12a19f89-8cd0-48cc-b72c-e2d164649329",
+        "Body": {
+          "Event": {
+            "Trigger Events": [
+              {
+                "Name": "PlayerFace",
+                "Unknown": 0,
+                "Hash": "0x9041f74a",
+                "Start Frame": 0.0,
+                "Parameters": [
+                  1
+                ]
+              },
+              {
+                "Name": "AtSound",
+                "Unknown": 0,
+                "Hash": "0xe2d37e96",
+                "Start Frame": -1.0,
+                "Parameters": [
+                  2,
+                  0
+                ]
+              }
+            ],
+            "Hold Events": [
+              {
+                "Name": "AtCollision",
+                "Unknown": 0,
+                "Hash": "0x07655691",
+                "Start Frame": 0.0,
+                "End Frame": 4.0,
+                "Parameters": [
+                  4,
+                  13
+                ]
+              },
+              {
+                "Name": "SwordCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 8.0,
+                "End Frame": 21.0,
+                "Parameters": []
+              },
+              {
+                "Name": "JumpCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 0.0,
+                "End Frame": 21.0,
+                "Parameters": []
+              },
+              {
+                "Name": "WeaponBlur",
+                "Unknown": 0,
+                "Hash": "0xdc0c4fba",
+                "Start Frame": 0.0,
+                "End Frame": 5.0,
+                "Parameters": [
+                  0
+                ]
+              },
+              {
+                "Name": "AcceptInput",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 0.0,
+                "End Frame": -1.0,
+                "Parameters": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Node Index": 1011,
+        "Node Type": "FrameController",
+        "No State Transition": true,
+        "GUID": "68f8959a-fb42-4ba7-8a83-a60a882a20fc",
+        "Body": {
+          "Animation Rate": 1.149999976158142,
+          "Start Frame": 0.0,
+          "End Frame": -1.0,
+          "Loop Flags": 0,
+          "Loop Cancel Flag": false,
+          "Unknown 2": false,
+          "Loop Num": -1,
+          "Max Random Loop Num": -1,
+          "Is Not Use Random Bonus Loop": false,
+          "Animation Freeze Point": -1.0,
+          "Animation Freeze Frame": -1.0,
+          "Loop Duration": -1.0,
+          "Is Include Initial Loop": false,
+          "Unknown 10": -1.0,
+          "Unknown 11": false,
+          "Unknown 12": 0,
+          "Unknown 13": 0
+        }
+      },
+      {
+        "Node Index": 1012,
+        "Node Type": "IntSelector",
+        "No State Transition": true,
+        "Tags": [
+          "CutS1"
+        ],
+        "GUID": "7c5ae1d8-cdcc-4e61-8f38-08db0bae914d",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 1,
+            "Type": "int",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Is Sync": false,
+          "Force Run": false,
+          "Child Nodes": [
+            {
+              "Condition": 3,
+              "Node Index": 1039
+            },
+            {
+              "Condition": 2,
+              "Node Index": 1029
+            },
+            {
+              "Default": 0,
+              "Node Index": 1018
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 1018,
+        "Node Type": "BoolSelector",
+        "No State Transition": true,
+        "GUID": "71abaecd-19af-4aa0-b8c7-b27d46007d83",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 3,
+            "Type": "bool",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Is Sync": false,
+          "Force Run": false,
+          "Child Nodes": [
+            {
+              "Condition True": 1025
+            },
+            {
+              "Condition False": 1027
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 1027,
+        "Node Type": "OneDimensionalBlender",
+        "No State Transition": true,
+        "GUID": "a1af66f2-efe5-4839-be64-1627fb4e223c",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 39,
+            "Type": "float",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Lerp Mode": 0,
+          "Child Nodes": [
+            {
+              "Condition Min": 0.0,
+              "Condition Max": 3.700000047683716,
+              "Node Index": 1009
+            },
+            {
+              "Condition Min": 2.5,
+              "Condition Max": 999.0,
+              "Node Index": 1028
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 1028,
+        "Node Type": "SkeletalAnimation",
+        "No State Transition": true,
+        "GUID": "73b07e23-55a6-49d4-b300-f1cc42593e5d",
+        "Sync Controls": [
+          {
+            "GUID": "b48bc885-77d9-4994-b16d-6d79237acbfe",
+            "Fade In Frame": 0.0,
+            "Unknown": 0
+          },
+          {
+            "GUID": "72667f2c-f16a-4a51-8bd7-26720f660525",
+            "Sync Start Frame": 17.0,
+            "Normalized Sync Start Frame": -1.0,
+            "Unknown": 0.0
+          }
+        ],
+        "Body": {
+          "Animation": "Sword_Attack_S1_Advance",
+          "Unknown 1": 0,
+          "Unknown 2": 0,
+          "Unknown 3": false,
+          "Unknown 4": 0.0,
+          "Events": [
+            1010
+          ],
+          "Frame Controls": [
+            1011
+          ]
+        }
+      },
+      {
+        "Node Index": 2509,
+        "Node Type": "IntSelector",
+        "No State Transition": true,
+        "Tags": [
+          "CutS2"
+        ],
+        "GUID": "2aec2e10-21bd-429d-b367-f41653c15436",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 1,
+            "Type": "int",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Is Sync": false,
+          "Force Run": false,
+          "Child Nodes": [
+            {
+              "Condition": 3,
+              "Node Index": 2523
+            },
+            {
+              "Default": 0,
+              "Node Index": 2514
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 2512,
+        "Node Type": "SkeletalAnimation",
+        "No State Transition": true,
+        "GUID": "1a784ab7-46b5-4253-9987-8bc4816dad94",
+        "Sync Controls": [
+          {
+            "GUID": "8653db9f-04df-4263-9a63-a16ce0b4c5ba",
+            "Fade In Frame": 0.0,
+            "Unknown": 0
+          },
+          {
+            "GUID": "e074cec5-0283-47de-b950-cd8afbad8f5c",
+            "Sync Start Frame": 15.0,
+            "Normalized Sync Start Frame": -1.0,
+            "Unknown": 0.0
+          }
+        ],
+        "Body": {
+          "Animation": "Sword_Attack_S2",
+          "Unknown 1": 0,
+          "Unknown 2": 0,
+          "Unknown 3": false,
+          "Unknown 4": 0.0,
+          "Events": [
+            2513
+          ]
+        }
+      },
+      {
+        "Node Index": 2513,
+        "Node Type": "Event",
+        "No State Transition": true,
+        "GUID": "4aa51c76-0c9a-459f-8314-e9d268b7de27",
+        "Body": {
+          "Event": {
+            "Trigger Events": [
+              {
+                "Name": "AtSound",
+                "Unknown": 0,
+                "Hash": "0xcc18cb20",
+                "Start Frame": 0.0,
+                "Parameters": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "Name": "PlayerFace",
+                "Unknown": 0,
+                "Hash": "0x9041f74a",
+                "Start Frame": 0.0,
+                "Parameters": [
+                  1
+                ]
+              }
+            ],
+            "Hold Events": [
+              {
+                "Name": "AtCollision",
+                "Unknown": 0,
+                "Hash": "0x8a191d4c",
+                "Start Frame": 0.0,
+                "End Frame": 4.0,
+                "Parameters": [
+                  5,
+                  14
+                ]
+              },
+              {
+                "Name": "AnmSeqCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 16.0,
+                "End Frame": 20.0,
+                "Parameters": []
+              },
+              {
+                "Name": "SwordCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 8.0,
+                "End Frame": 20.0,
+                "Parameters": []
+              },
+              {
+                "Name": "JumpCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 0.0,
+                "End Frame": 20.0,
+                "Parameters": []
+              },
+              {
+                "Name": "WeaponBlur",
+                "Unknown": 0,
+                "Hash": "0xdc0c4fba",
+                "Start Frame": 0.0,
+                "End Frame": 5.0,
+                "Parameters": [
+                  0
+                ]
+              },
+              {
+                "Name": "AcceptInput",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 0.0,
+                "End Frame": -1.0,
+                "Parameters": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Node Index": 2514,
+        "Node Type": "BoolSelector",
+        "No State Transition": true,
+        "GUID": "ebf1a9b7-242c-41dd-922e-2508201a5306",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 3,
+            "Type": "bool",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Is Sync": false,
+          "Force Run": false,
+          "Child Nodes": [
+            {
+              "Condition True": 2519
+            },
+            {
+              "Condition False": 2520
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 2520,
+        "Node Type": "OneDimensionalBlender",
+        "No State Transition": true,
+        "GUID": "35a0bb61-ea6f-4dab-9192-854214ccc261",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 39,
+            "Type": "float",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Lerp Mode": 0,
+          "Child Nodes": [
+            {
+              "Condition Min": 0.0,
+              "Condition Max": 3.700000047683716,
+              "Node Index": 2512
+            },
+            {
+              "Condition Min": 2.5,
+              "Condition Max": 999.0,
+              "Node Index": 2522
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 2522,
+        "Node Type": "SkeletalAnimation",
+        "No State Transition": true,
+        "GUID": "f4a30b1f-c643-4f6c-9369-a66cc2336c18",
+        "Sync Controls": [
+          {
+            "GUID": "1e9c0c0b-4351-4fb9-b129-c6e86c6f3e85",
+            "Fade In Frame": 0.0,
+            "Unknown": 0
+          },
+          {
+            "GUID": "7fb61e55-fa35-45e5-9321-114a2951f9ef",
+            "Sync Start Frame": 15.0,
+            "Normalized Sync Start Frame": -1.0,
+            "Unknown": 0.0
+          }
+        ],
+        "Body": {
+          "Animation": "Sword_Attack_S2_Advance",
+          "Unknown 1": 0,
+          "Unknown 2": 0,
+          "Unknown 3": false,
+          "Unknown 4": 0.0,
+          "Events": [
+            2513
+          ]
+        }
+      },
+      {
+        "Node Index": 2527,
+        "Node Type": "IntSelector",
+        "No State Transition": true,
+        "Tags": [
+          "CutS3"
+        ],
+        "GUID": "c345cbc8-b13c-4701-9fdd-2abf6290be2d",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 1,
+            "Type": "int",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Is Sync": false,
+          "Force Run": false,
+          "Child Nodes": [
+            {
+              "Condition": 3,
+              "Node Index": 2541
+            },
+            {
+              "Default": 0,
+              "Node Index": 2532
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 2529,
+        "Node Type": "SkeletalAnimation",
+        "No State Transition": true,
+        "GUID": "c31f41ca-94fa-4edf-acac-c2f19672c46a",
+        "Sync Controls": [
+          {
+            "GUID": "c4c3bd2a-5c86-4d86-bf3b-71b58f190b12",
+            "Fade In Frame": 0.0,
+            "Unknown": 0
+          },
+          {
+            "GUID": "0a5c86b8-19ec-4a0c-8845-9dd1bbec6a7e",
+            "Sync Start Frame": 14.0,
+            "Normalized Sync Start Frame": -1.0,
+            "Unknown": 0.0
+          }
+        ],
+        "Body": {
+          "Animation": "Sword_Attack_S3",
+          "Unknown 1": 0,
+          "Unknown 2": 0,
+          "Unknown 3": false,
+          "Unknown 4": 0.0,
+          "Events": [
+            2531
+          ]
+        }
+      },
+      {
+        "Node Index": 2531,
+        "Node Type": "Event",
+        "No State Transition": true,
+        "GUID": "07d2ab00-2d89-4bc4-a77d-7b7c03e6e1dc",
+        "Body": {
+          "Event": {
+            "Trigger Events": [
+              {
+                "Name": "AtSound",
+                "Unknown": 0,
+                "Hash": "0x522e512d",
+                "Start Frame": 0.0,
+                "Parameters": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "Name": "PlayerFace",
+                "Unknown": 0,
+                "Hash": "0x9041f74a",
+                "Start Frame": 0.0,
+                "Parameters": [
+                  1
+                ]
+              }
+            ],
+            "Hold Events": [
+              {
+                "Name": "AtCollision",
+                "Unknown": 0,
+                "Hash": "0x4ae638d3",
+                "Start Frame": 0.0,
+                "End Frame": 4.0,
+                "Parameters": [
+                  4,
+                  14
+                ]
+              },
+              {
+                "Name": "AcceptInput",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 0.0,
+                "End Frame": 21.0,
+                "Parameters": []
+              },
+              {
+                "Name": "AnmSeqCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 16.0,
+                "End Frame": 21.0,
+                "Parameters": []
+              },
+              {
+                "Name": "SwordCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 8.0,
+                "End Frame": 21.0,
+                "Parameters": []
+              },
+              {
+                "Name": "JumpCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 0.0,
+                "End Frame": 21.0,
+                "Parameters": []
+              },
+              {
+                "Name": "WeaponBlur",
+                "Unknown": 0,
+                "Hash": "0xdc0c4fba",
+                "Start Frame": 0.0,
+                "End Frame": 4.0,
+                "Parameters": [
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Node Index": 2532,
+        "Node Type": "BoolSelector",
+        "No State Transition": true,
+        "GUID": "69839dca-f05e-479f-9bd6-828439128e4b",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 3,
+            "Type": "bool",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Is Sync": false,
+          "Force Run": false,
+          "Child Nodes": [
+            {
+              "Condition True": 2536
+            },
+            {
+              "Condition False": 2537
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 2537,
+        "Node Type": "OneDimensionalBlender",
+        "No State Transition": true,
+        "GUID": "9473834b-3ebb-4e09-b541-f3e2c9cc3926",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 39,
+            "Type": "float",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Lerp Mode": 0,
+          "Child Nodes": [
+            {
+              "Condition Min": 0.0,
+              "Condition Max": 3.700000047683716,
+              "Node Index": 2529
+            },
+            {
+              "Condition Min": 2.5,
+              "Condition Max": 999.0,
+              "Node Index": 2540
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 2540,
+        "Node Type": "SkeletalAnimation",
+        "No State Transition": true,
+        "GUID": "ace5ebfa-dddc-4b6e-b6d4-167e256302e4",
+        "Sync Controls": [
+          {
+            "GUID": "3cf00e15-7270-4508-8fb8-7c962f24fa83",
+            "Fade In Frame": 0.0,
+            "Unknown": 0
+          },
+          {
+            "GUID": "720f7ed5-5766-448e-ae0a-6c6e68a0c0c8",
+            "Sync Start Frame": 14.0,
+            "Normalized Sync Start Frame": -1.0,
+            "Unknown": 0.0
+          }
+        ],
+        "Body": {
+          "Animation": "Sword_Attack_S3_Advance",
+          "Unknown 1": 0,
+          "Unknown 2": 0,
+          "Unknown 3": false,
+          "Unknown 4": 0.0,
+          "Events": [
+            2531
+          ]
+        }
+      },
+      {
+        "Node Index": 2553,
+        "Node Type": "IntSelector",
+        "No State Transition": true,
+        "GUID": "7943c93e-9697-48e1-bf3f-56ea342078ee",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 1,
+            "Type": "int",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Is Sync": false,
+          "Force Run": false,
+          "Child Nodes": [
+            {
+              "Condition": 3,
+              "Node Index": 2581
+            },
+            {
+              "Condition": 2,
+              "Node Index": 2572
+            },
+            {
+              "Default": 0,
+              "Node Index": 2558
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 2558,
+        "Node Type": "BoolSelector",
+        "No State Transition": true,
+        "GUID": "38ea0b58-b53e-4ca0-aca1-9de70128049f",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 3,
+            "Type": "bool",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Is Sync": false,
+          "Force Run": false,
+          "Child Nodes": [
+            {
+              "Condition True": 2571
+            },
+            {
+              "Condition False": 2567
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 2561,
+        "Node Type": "SkeletalAnimation",
+        "No State Transition": true,
+        "GUID": "de9e8294-d929-4224-9eb8-b3aaabc80556",
+        "Sync Controls": [
+          {
+            "GUID": "52887b26-1769-4b41-bd77-87c0844d6153",
+            "Fade In Frame": 0.0,
+            "Unknown": 0
+          },
+          {
+            "GUID": "3f94bbd6-2733-4f09-ac50-68f787c261cf",
+            "Sync Start Frame": 30.0,
+            "Normalized Sync Start Frame": -1.0,
+            "Unknown": 0.0
+          }
+        ],
+        "Body": {
+          "Animation": "Sword_Attack_SF",
+          "Unknown 1": 0,
+          "Unknown 2": 0,
+          "Unknown 3": false,
+          "Unknown 4": 0.0,
+          "Events": [
+            2562
+          ]
+        }
+      },
+      {
+        "Node Index": 2562,
+        "Node Type": "Event",
+        "No State Transition": true,
+        "GUID": "54133628-e0b3-4e73-8ade-14cb892aec67",
+        "Body": {
+          "Event": {
+            "Trigger Events": [
+              {
+                "Name": "AtSound",
+                "Unknown": 0,
+                "Hash": "0xf7ad9bf4",
+                "Start Frame": 9.0,
+                "Parameters": [
+                  3,
+                  0
+                ]
+              },
+              {
+                "Name": "PlayerFace",
+                "Unknown": 0,
+                "Hash": "0xdf8e99f0",
+                "Start Frame": 9.0,
+                "Parameters": [
+                  23
+                ]
+              },
+              {
+                "Name": "PlayerFace",
+                "Unknown": 0,
+                "Hash": "0xbf9bc240",
+                "Start Frame": 0.0,
+                "Parameters": [
+                  17
+                ]
+              }
+            ],
+            "Hold Events": [
+              {
+                "Name": "AtCollision",
+                "Unknown": 0,
+                "Hash": "0xca64823b",
+                "Start Frame": 9.0,
+                "End Frame": 12.0,
+                "Parameters": [
+                  5,
+                  15
+                ]
+              },
+              {
+                "Name": "AnmSeqCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 20.0,
+                "End Frame": -1.0,
+                "Parameters": []
+              },
+              {
+                "Name": "JumpCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 0.0,
+                "End Frame": 60.0,
+                "Parameters": []
+              },
+              {
+                "Name": "WeaponBlur",
+                "Unknown": 0,
+                "Hash": "0xdc0c4fba",
+                "Start Frame": 8.0,
+                "End Frame": 15.0,
+                "Parameters": [
+                  0
+                ]
+              },
+              {
+                "Name": "SwordCancel",
+                "Unknown": 0,
+                "Hash": "0x0ce942fa",
+                "Start Frame": 30.0,
+                "End Frame": 36.0,
+                "Parameters": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Node Index": 2567,
+        "Node Type": "OneDimensionalBlender",
+        "No State Transition": true,
+        "GUID": "7d119ef7-442a-4554-b8bf-0ce7d3f342ea",
+        "Body": {
+          "Parameter": {
+            "Blackboard Index": 39,
+            "Type": "float",
+            "Select Flag": "NoSelectOnUpdate"
+          },
+          "Lerp Mode": 0,
+          "Child Nodes": [
+            {
+              "Condition Min": 0.0,
+              "Condition Max": 3.700000047683716,
+              "Node Index": 2561
+            },
+            {
+              "Condition Min": 2.5,
+              "Condition Max": 999.0,
+              "Node Index": 2568
+            }
+          ]
+        }
+      },
+      {
+        "Node Index": 2568,
+        "Node Type": "SkeletalAnimation",
+        "No State Transition": true,
+        "GUID": "84da5090-0ac9-424c-9f5f-64f064cbc449",
+        "Sync Controls": [
+          {
+            "GUID": "ed801776-fa82-4f3c-9649-d907a60ca4b5",
+            "Fade In Frame": 0.0,
+            "Unknown": 0
+          },
+          {
+            "GUID": "e9cdeaaa-2600-41c6-9174-dfe73ed58762",
+            "Sync Start Frame": 30.0,
+            "Normalized Sync Start Frame": -1.0,
+            "Unknown": 0.0
+          }
+        ],
+        "Body": {
+          "Animation": "Sword_Attack_SF_Advance",
+          "Unknown 1": 0,
+          "Unknown 2": 0,
+          "Unknown 3": false,
+          "Unknown 4": 0.0,
+          "Events": [
+            2562
+          ]
+        }
+      }
+    ],
+    "selectedBlackboard": {
+      "WeaponType": {
+        "Name": "WeaponType",
+        "Init Value": 0
+      },
+      "WeaponBlunt": {
+        "Name": "WeaponBlunt",
+        "Init Value": false
+      },
+      "DistanceToAttackTarget": {
+        "Name": "DistanceToAttackTarget",
+        "Init Value": 0.0
+      }
+    },
+    "catalogSwordAttackSFamily": [
+      {
+        "name": "Sword_Attack_S1",
+        "frames": 21,
+        "loop": false,
+        "bones": 63
+      },
+      {
+        "name": "Sword_Attack_S1_Advance",
+        "frames": 21,
+        "loop": false,
+        "bones": 63
+      },
+      {
+        "name": "Sword_Attack_S2",
+        "frames": 20,
+        "loop": false,
+        "bones": 63
+      },
+      {
+        "name": "Sword_Attack_S2_Advance",
+        "frames": 20,
+        "loop": false,
+        "bones": 63
+      },
+      {
+        "name": "Sword_Attack_S3",
+        "frames": 20,
+        "loop": false,
+        "bones": 63
+      },
+      {
+        "name": "Sword_Attack_S3_Advance",
+        "frames": 20,
+        "loop": false,
+        "bones": 63
+      },
+      {
+        "name": "Sword_Attack_SF",
+        "frames": 33,
+        "loop": false,
+        "bones": 63
+      },
+      {
+        "name": "Sword_Attack_SF_Advance",
+        "frames": 33,
+        "loop": false,
+        "bones": 63
+      },
+      {
+        "name": "Sword_Attack_Step_R",
+        "frames": 22,
+        "loop": false,
+        "bones": 63
+      }
+    ],
+    "catalogNoShieldAttack": [
+      {
+        "name": "SwordNoShield_Attack_Ninja",
+        "frames": 60,
+        "loop": false,
+        "bones": 63
+      },
+      {
+        "name": "SwordNoShield_Attack_Ninja_Advance",
+        "frames": 60,
+        "loop": false,
+        "bones": 63
+      }
+    ]
+  }
+}

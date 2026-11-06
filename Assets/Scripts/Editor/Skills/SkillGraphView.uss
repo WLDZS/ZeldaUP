@@ -1,0 +1,89 @@
+.skill-graph-view {
+    flex-grow: 1;
+    min-height: 260px;
+}
+
+.skill-graph-scroll {
+    flex-grow: 1;
+}
+
+.skill-graph-canvas {
+    --graph-text-color: var(--unity-colors-default-text);
+    --graph-selection-color: var(--unity-colors-input_field-border-focus);
+    --graph-disabled-color: var(--unity-colors-label-text-disabled);
+    --graph-warning-color: var(--unity-colors-warning-text);
+    color: var(--unity-colors-default-text);
+}
+
+.skill-graph-node {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 180px;
+    height: 82px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+}
+
+.skill-graph-node.selected {
+    border-left-color: var(--unity-colors-input_field-border-focus);
+    border-right-color: var(--unity-colors-input_field-border-focus);
+    border-top-color: var(--unity-colors-input_field-border-focus);
+    border-bottom-color: var(--unity-colors-input_field-border-focus);
+}
+
+.skill-graph-node-title {
+    height: 25px;
+    padding-left: 7px;
+    padding-right: 7px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.skill-graph-node-content {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+}
+
+.skill-graph-node-name {
+    flex-grow: 1;
+    overflow: hidden;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.skill-graph-port {
+    width: 20px;
+    height: 24px;
+    -unity-text-align: middle-center;
+}
+
+.skill-graph-port.connecting {
+    background-color: var(--unity-colors-highlight-background);
+}
+
+.skill-graph-edge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 92px;
+    height: 21px;
+    min-height: 21px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}

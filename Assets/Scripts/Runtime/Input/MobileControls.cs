@@ -11,7 +11,7 @@ public sealed class MobileControls : MonoBehaviour
     [SerializeField, InspectorName("移动摇杆")]
     private MobileJoystick moveStick;
 
-    [SerializeField, InspectorName("攻击按钮（功能待接入）")]
+    [SerializeField, InspectorName("攻击按钮")]
     private UnityEngine.UI.Button attackButton;
 
     [SerializeField, InspectorName("编辑器预览")]
@@ -20,6 +20,7 @@ public sealed class MobileControls : MonoBehaviour
 
     private Rect lastSafeArea;
     private Vector2Int lastScreenSize;
+    private PlayerInputReader reader;
 
     private void Awake()
     {
@@ -35,6 +36,17 @@ public sealed class MobileControls : MonoBehaviour
             || Screen.width != lastScreenSize.x || Screen.height != lastScreenSize.y)
             ApplySafeArea();
     }
+
+    private void OnEnable() => attackButton.onClick.AddListener(Attack);
+
+    internal void BindReader(PlayerInputReader value) => reader = value;
+
+    internal void UnbindReader(PlayerInputReader value)
+    {
+        if (reader == value) reader = null;
+    }
+
+    private void Attack() => reader?.RequestAttack();
 
     private void ApplySafeArea()
     {
@@ -58,10 +70,11 @@ public sealed class MobileControls : MonoBehaviour
 
     private void OnDisable()
     {
+        attackButton.onClick.RemoveListener(Attack);
         ResetControls();
     }
 
-    private void ResetControls()
+    internal void ResetControls()
     {
         // 切到后台时可能收不到松手事件，主动归零，避免返回后继续移动。
         moveStick.ResetInput();

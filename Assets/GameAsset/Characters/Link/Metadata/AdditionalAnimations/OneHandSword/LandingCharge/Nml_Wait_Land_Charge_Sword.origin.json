@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Nml_Wait_Land_Charge_Sword.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Nml_Wait_Land_Charge_SwordInfo.json",
+    "sourceFbxSha256": "64679c8547ad6b6bd8d952c94749d795b4c0f4f70fd07429039ea022c14903e0",
+    "sourceInfoSha256": "ac7601ecaf2900d6fc726981cdec94f84b293b5981b0e3bff78dc36b0a685e86",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/LandingCharge/Nml_Wait_Land_Charge_Sword.anim"
+}

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_A_Pose_Sword_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/A_Pose_Sword_WaitInfo.json",
+    "sourceFbxSha256": "478a76446824c2810305c423a1bc6fe78730ead9d7b2ebb7d6cf52298e98b9c7",
+    "sourceInfoSha256": "1a218caf56c5d0ecae434666e8d03c6b887ee1952a6b5fae90253062ea88ac05",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Wait.anim"
+}

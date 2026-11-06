@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Nml_LockonBattle_Walk_L_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Nml_LockonBattle_Walk_LRootMotionInfo.json",
+    "sourceFbxSha256": "5541f2f1050b6855c1652a803fa732eadee42932a7803b69c228aeb83e83fd42",
+    "sourceInfoSha256": "f10c03876bf90e8a2010c2ff9a454c8d4b8bb313132321d757bd4e3ad70d7c84",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/RootMotion/Nml_LockonBattle_Walk_LRootMotion.anim"
+}

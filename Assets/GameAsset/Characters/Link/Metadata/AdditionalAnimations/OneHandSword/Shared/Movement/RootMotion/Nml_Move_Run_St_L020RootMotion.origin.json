@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Nml_Move_Run_St_L020_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Nml_Move_Run_St_L020RootMotionInfo.json",
+    "sourceFbxSha256": "5b55f5db018f646240e71670e94cf8c652401096b0472e92c45aaa215c1ad0be",
+    "sourceInfoSha256": "281e4cb890fb812ef41bad0b93d416799aa755e67d74906fe47c106fd85d72a3",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/Movement/RootMotion/Nml_Move_Run_St_L020RootMotion.anim"
+}

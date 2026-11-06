@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Attack_Charge_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_Attack_ChargeRootMotionInfo.json",
+    "sourceFbxSha256": "f7680e3630aa8e9c7b76655dd08aa39bd91513eda59449b0ecaccbd33cd773ed",
+    "sourceInfoSha256": "49c466a8372cfbbf0e7a2f037de097bf19924aebc664fa9d96066aa09ccd92c9",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/Charged/RootMotion/Sword_Attack_ChargeRootMotion.anim"
+}

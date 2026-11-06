@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_PauseMenu_Equip_SwordNoShield.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/PauseMenu_Equip_SwordNoShieldInfo.json",
+    "sourceFbxSha256": "c77f46a0fa97d3b078e1ba4f61bb41ddccdfe814cb9002299b730a7e89dc9008",
+    "sourceInfoSha256": "261becc8a387df9eb7335607037e40c646c678eb457f879f04607029e107d6f1",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/MenuPose/PauseMenu_Equip_SwordNoShield.anim"
+}

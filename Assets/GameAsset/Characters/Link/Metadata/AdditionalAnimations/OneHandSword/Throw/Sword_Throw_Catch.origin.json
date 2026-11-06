@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Throw_Catch.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_Throw_CatchInfo.json",
+    "sourceFbxSha256": "66ce7cd6aae221dbce5098fa85932d6c8d81c398489f120b7423312491010a96",
+    "sourceInfoSha256": "bb1b3b19b67348535849510d21f74d2148da3014002184269098f7e98df6fdc6",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Throw/Sword_Throw_Catch.anim"
+}

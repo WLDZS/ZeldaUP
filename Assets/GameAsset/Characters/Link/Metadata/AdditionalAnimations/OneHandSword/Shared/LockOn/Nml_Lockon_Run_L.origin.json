@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Nml_Lockon_Run_L.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Nml_Lockon_Run_LInfo.json",
+    "sourceFbxSha256": "7ef66e571d74e8ad7c7528a0b0cec2dd58546a766a0aafb88f99d4c61ef6b57a",
+    "sourceInfoSha256": "27398f908b48b0d78e4c12859438fb9cd356e6b351df78dffe8cfe492b42a813",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_Lockon_Run_L.anim"
+}

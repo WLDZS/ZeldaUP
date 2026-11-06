@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Nml_LockonBattle_Dash_R.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Nml_LockonBattle_Dash_RInfo.json",
+    "sourceFbxSha256": "d75f59b8d3f82e3fc3a3659e0db46ae2ea3e4f36e41ac9eaf01766394b2a5573",
+    "sourceInfoSha256": "183f7c240eb572c4f73ee9ea6671744cd8bdb39afd7667db987ac8802e0dbf11",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Shared/LockOn/Nml_LockonBattle_Dash_R.anim"
+}

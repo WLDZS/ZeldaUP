@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Equip_Sword_On_Lockon.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Equip_Sword_On_LockonInfo.json",
+    "sourceFbxSha256": "6008eb8af808968a611e5295c2f39f16abeeed26cb5e729c4975c7362774cfab",
+    "sourceInfoSha256": "62050616a96848b8645a7332adcd24bb8a94751c135ef764b8c007cc89ab01ef",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_Sword_On_Lockon.anim"
+}

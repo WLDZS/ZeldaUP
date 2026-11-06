@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_SwordNoShield_Guard_Hit.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/SwordNoShield_Guard_HitInfo.json",
+    "sourceFbxSha256": "735f56de3ee49711e252f805f1b72eb1b6973edec17264edf6dfb8dac7ec0273",
+    "sourceInfoSha256": "1485b0de89ee970efd2cb1fe4936dccb4a34da8b3cd4f2f4ab62adebf91e312b",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/SwordNoShield_Guard_Hit.anim"
+}

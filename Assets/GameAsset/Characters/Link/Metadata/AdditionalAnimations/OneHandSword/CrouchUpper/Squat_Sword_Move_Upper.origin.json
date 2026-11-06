@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Squat_Sword_Move_Upper.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Squat_Sword_Move_UpperInfo.json",
+    "sourceFbxSha256": "ec435a7e409d825569da99fec2feadd33eb4430166eaaa62c291933a49cd91e5",
+    "sourceInfoSha256": "a2c1733ffdea641c399a1cdf185181546ebb6304e55586576a38f6bcef7623c3",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/CrouchUpper/Squat_Sword_Move_Upper.anim"
+}

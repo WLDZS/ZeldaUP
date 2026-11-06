@@ -1,8 +1,11 @@
 using System;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;
+using Zelda.Editor.Skills;
+using Zelda.Simulation.Configs;
 
 namespace Zelda.Editor.Catalogs
 {
@@ -37,16 +40,30 @@ namespace Zelda.Editor.Catalogs
         public static void PrepareConfigs()
         {
             Physics.ScenePhysicsExporter.ExportLoadedScenes();
-            // Resources 只提供资源名；固定两组平铺 JSON，才能无损还原指纹使用的相对路径。
+            ValidateConfigs();
+            PrefabCatalogBuilder.Build();
+        }
+
+        /// <summary>只读检查配置目录、技能定义及 Actor 引用，不导出场景或生成资产。</summary>
+        public static void ValidateConfigs()
+        {
+            // Resources 只提供资源名；固定分组和扁平目录，才能无损还原指纹使用的相对路径。
             foreach (string file in Directory.GetFiles(ConfigDirectory, "*", SearchOption.AllDirectories))
             {
                 if (Path.GetExtension(file) == ".meta") continue;
                 string relativePath = Path.GetRelativePath(ConfigDirectory, file).Replace('\\', '/');
                 string group = Path.GetDirectoryName(relativePath);
-                if ((group != "Actors" && group != "Worlds") || Path.GetExtension(file) != ".json")
-                    throw new InvalidDataException($"配置只支持 Actors/*.json 和 Worlds/*.json，不允许子目录或其他文件：{relativePath}");
+                if ((group != "Actors" && group != "Worlds" && group != "Skills" && group != "SkillGraphs")
+                    || Path.GetExtension(file) != ".json")
+                    throw new InvalidDataException($"配置只支持 Actors、Worlds、Skills、SkillGraphs 的平铺 JSON，不允许子目录或其他文件：{relativePath}");
             }
-            PrefabCatalogBuilder.Build();
+            var library = SkillConfigFiles.BuildLibrary(SkillConfigFiles.LoadSkills(), SkillConfigFiles.LoadGraphs());
+            string actorDirectory = Path.Combine(ConfigDirectory, "Actors");
+            var actors = Directory.Exists(actorDirectory)
+                ? Directory.GetFiles(actorDirectory, "*.json", SearchOption.TopDirectoryOnly)
+                    .Select(file => JsonUtility.FromJson<ActorConfig>(File.ReadAllText(file)))
+                : Enumerable.Empty<ActorConfig>();
+            SkillConfigFiles.ValidateActorGraphs(actors, library);
         }
     }
 }

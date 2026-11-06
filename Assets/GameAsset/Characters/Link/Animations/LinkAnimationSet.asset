@@ -14,6 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimationSet
   BaseController: {fileID: 9100000, guid: 83e7154c4a3586877a6dd4bbad4e673b, type: 2}
   Clips:
+  - Original: {fileID: 7400000, guid: 4a8045735a7924e51aabf70e835420be, type: 2}
+    Replacement: {fileID: 7400000, guid: 4a8045735a7924e51aabf70e835420be, type: 2}
+  - Original: {fileID: 7400000, guid: e229dd767ed2c45aa8ebbaeb39d72b44, type: 2}
+    Replacement: {fileID: 7400000, guid: e229dd767ed2c45aa8ebbaeb39d72b44, type: 2}
+  - Original: {fileID: 7400000, guid: 479d8118f4a0e4ddba994e11abd13e3d, type: 2}
+    Replacement: {fileID: 7400000, guid: 479d8118f4a0e4ddba994e11abd13e3d, type: 2}
+  - Original: {fileID: 7400000, guid: 089858b04505e47b48fa5396b27f4ef4, type: 2}
+    Replacement: {fileID: 7400000, guid: 089858b04505e47b48fa5396b27f4ef4, type: 2}
+  - Original: {fileID: 7400000, guid: ebe9a5a12afd6458c9961e7584744109, type: 2}
+    Replacement: {fileID: 7400000, guid: ebe9a5a12afd6458c9961e7584744109, type: 2}
+  - Original: {fileID: 7400000, guid: b28fb9cac63434c4d829c94a90e0fad9, type: 2}
+    Replacement: {fileID: 7400000, guid: b28fb9cac63434c4d829c94a90e0fad9, type: 2}
+  - Original: {fileID: 7400000, guid: 73683308a3c2241f982d786bd79c6e5b, type: 2}
+    Replacement: {fileID: 7400000, guid: 73683308a3c2241f982d786bd79c6e5b, type: 2}
+  - Original: {fileID: 7400000, guid: d0c77b82fb7844ee99eb6688ef9888eb, type: 2}
+    Replacement: {fileID: 7400000, guid: d0c77b82fb7844ee99eb6688ef9888eb, type: 2}
   - Original: {fileID: 7400000, guid: 2eee6b87126214e569b730290629fe18, type: 2}
     Replacement: {fileID: 7400000, guid: 2eee6b87126214e569b730290629fe18, type: 2}
   - Original: {fileID: 7400000, guid: b8efbd1d961214ee886e66fa9cfaeb45, type: 2}
@@ -44,12 +60,60 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 259ecdfc2b53dc842810597bd0e07cd6, type: 2}
   - Original: {fileID: 7400000, guid: 263f9fa57908207c3bc73a7e9bcd4c42, type: 2}
     Replacement: {fileID: 7400000, guid: 263f9fa57908207c3bc73a7e9bcd4c42, type: 2}
+  - Original: {fileID: 7400000, guid: 9b505e82f85eb40ae931224dda069ac1, type: 2}
+    Replacement: {fileID: 7400000, guid: 9b505e82f85eb40ae931224dda069ac1, type: 2}
+  - Original: {fileID: 7400000, guid: 286474b201e324c22929d991ffdad59b, type: 2}
+    Replacement: {fileID: 7400000, guid: 286474b201e324c22929d991ffdad59b, type: 2}
   - Original: {fileID: 7400000, guid: 1e50f235c9f3444bfbe65ff45981b27d, type: 2}
     Replacement: {fileID: 7400000, guid: 1e50f235c9f3444bfbe65ff45981b27d, type: 2}
   - Original: {fileID: 7400000, guid: 3589b36b19dd8cb2893b680d7e7bea48, type: 2}
     Replacement: {fileID: 7400000, guid: 3589b36b19dd8cb2893b680d7e7bea48, type: 2}
   - Original: {fileID: 7400000, guid: 005957714617b343d89ec29f01b1b692, type: 2}
     Replacement: {fileID: 7400000, guid: 005957714617b343d89ec29f01b1b692, type: 2}
+  SkillAnimations:
+  - Key: sword_attack_01
+    State: Base Layer.Skill_sword_attack_01
+    Clip: {fileID: 7400000, guid: e229dd767ed2c45aa8ebbaeb39d72b44, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+  - Key: sword_attack_02
+    State: Base Layer.Skill_sword_attack_02
+    Clip: {fileID: 7400000, guid: 479d8118f4a0e4ddba994e11abd13e3d, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+  - Key: sword_attack_03
+    State: Base Layer.Skill_sword_attack_03
+    Clip: {fileID: 7400000, guid: 089858b04505e47b48fa5396b27f4ef4, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+  - Key: sword_attack_04
+    State: Base Layer.Skill_sword_attack_04
+    Clip: {fileID: 7400000, guid: ebe9a5a12afd6458c9961e7584744109, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+  - Key: sword_attack_run
+    State: Base Layer.Skill_sword_attack_run
+    Clip: {fileID: 7400000, guid: 9b505e82f85eb40ae931224dda069ac1, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+  - Key: sword_draw
+    State: Base Layer.Skill_sword_draw
+    Clip: {fileID: 7400000, guid: 73683308a3c2241f982d786bd79c6e5b, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+  - Key: sword_draw_run
+    State: WeaponUpper.Skill_sword_draw_run
+    Clip: {fileID: 7400000, guid: d0c77b82fb7844ee99eb6688ef9888eb, type: 2}
+    Layer: 1
+    ClipEndNormalized: 0.375
+  - Key: sword_sheath_run
+    State: WeaponUpper.Skill_sword_sheath_run
+    Clip: {fileID: 7400000, guid: b28fb9cac63434c4d829c94a90e0fad9, type: 2}
+    Layer: 1
+    ClipEndNormalized: 0.5416667
+  SkillExitBlendTime: 0.13333334
+  WeaponWaitBlendTime: 0.26666668
+  WeaponMoveBlendTime: 0.1
   WalkReferenceSpeed: 1.7500533
   RunReferenceSpeed: 3.7037008
   MinimumPlaybackRate: 0.08

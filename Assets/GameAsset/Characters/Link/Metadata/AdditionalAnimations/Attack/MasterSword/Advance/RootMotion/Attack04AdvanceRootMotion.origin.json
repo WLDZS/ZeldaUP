@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/MasterSword/Link_Attack04Advance_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/MasterSword/Attack04AdvanceRootMotionInfo.json",
+    "sourceFbxSha256": "97219a4f4c3dd5c81eacdd26c33a252a79b6325947a8039addcf1eaeb01d6bda",
+    "sourceInfoSha256": "7784bce630d595f4eb421f489830a8b805f3ebaa141ba1f8c308ac6745a7e5bf",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/Attack/MasterSword/Advance/RootMotion/Attack04AdvanceRootMotion.anim"
+}

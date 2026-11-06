@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Guard_Just_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_Guard_JustRootMotionInfo.json",
+    "sourceFbxSha256": "33c8eed00f125432ef5d4d6013dcb865d06821c4a369f35c49c95fcc59ec954f",
+    "sourceInfoSha256": "911828f82e74abd7a0ea963fb3bd3d4136c8ec9df474bb8d9358e8ec30553cb9",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/RootMotion/Sword_Guard_JustRootMotion.anim"
+}

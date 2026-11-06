@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Guard_Hit_Burn.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_Guard_Hit_BurnInfo.json",
+    "sourceFbxSha256": "9dcc5d66959e3eb4858d0e57e9fdd0325897f012ff51a882eaf2ecc1e90cbd6e",
+    "sourceInfoSha256": "3130e6a273668e9b4ea0acad8dc25b533e5c5cd7ea0ef23bf91855a1e4e55c76",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Guard/Sword_Guard_Hit_Burn.anim"
+}

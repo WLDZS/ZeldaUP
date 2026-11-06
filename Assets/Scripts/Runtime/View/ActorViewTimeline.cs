@@ -15,15 +15,24 @@ public sealed class ActorViewTimeline
         public readonly Vector3 Velocity;
         public readonly Vector3 MoveDirection;
         public readonly bool IsGrounded;
+        public readonly byte[] SkillSnapshot;
+        public readonly float SkillTickFraction;
+        public readonly bool WeaponDrawn;
+        public readonly bool RunPressed;
 
         public State(Vector3 position, Quaternion rotation, Vector3 velocity,
-            Vector3 moveDirection, bool isGrounded)
+            Vector3 moveDirection, bool isGrounded, byte[] skillSnapshot = null, float skillTickFraction = 0f,
+            bool weaponDrawn = false, bool runPressed = false)
         {
             Position = position;
             Rotation = rotation;
             Velocity = velocity;
             MoveDirection = moveDirection;
             IsGrounded = isGrounded;
+            SkillSnapshot = skillSnapshot;
+            SkillTickFraction = skillTickFraction;
+            WeaponDrawn = weaponDrawn;
+            RunPressed = runPressed;
         }
     }
 
@@ -44,6 +53,7 @@ public sealed class ActorViewTimeline
     private readonly PlayerMoveComp movementState = new PlayerMoveComp();
     private readonly InputStateComp inputState = new InputStateComp();
     private readonly CharacterControllerComp controllerState = new CharacterControllerComp();
+    private readonly WeaponComp weaponState = new WeaponComp();
 
     // 播放游标与当前状态
     private Sample previous;
@@ -62,6 +72,9 @@ public sealed class ActorViewTimeline
         Vector3 position = Vector3.zero, velocity = Vector3.zero, direction = Vector3.zero;
         Quaternion rotation = Quaternion.identity;
         bool grounded = true;
+        bool weaponDrawn = false;
+        bool runPressed = false;
+        byte[] skillSnapshot = null;
         foreach (CompSnapshot component in snapshot.Components)
         {
             switch (component.Type)
@@ -80,15 +93,25 @@ public sealed class ActorViewTimeline
                 case nameof(InputStateComp):
                     Read(inputState, component.Data);
                     direction = new Vector3(inputState.MoveX.ToFloat(), 0f, inputState.MoveZ.ToFloat());
+                    runPressed = inputState.RunPressed;
                     break;
                 case nameof(CharacterControllerComp):
                     Read(controllerState, component.Data);
                     grounded = controllerState.IsGrounded;
                     break;
+                case nameof(SkillComp):
+                    // 延迟交给独立的 SkillComp 读取，继续使用共享快照格式，不窥探字段偏移。
+                    skillSnapshot = component.Data;
+                    break;
+                case nameof(WeaponComp):
+                    Read(weaponState, component.Data);
+                    weaponDrawn = weaponState.IsDrawn;
+                    break;
             }
         }
 
-        var sample = new Sample(frame, new State(position, rotation, velocity, direction, grounded));
+        var sample = new Sample(frame, new State(position, rotation, velocity, direction, grounded, skillSnapshot,
+            weaponDrawn: weaponDrawn, runPressed: runPressed));
         latestFrame = frame;
         if (!initialized)
         {
@@ -132,7 +155,9 @@ public sealed class ActorViewTimeline
         Current = new State(Vector3.Lerp(previous.State.Position, next.State.Position, fraction),
             Quaternion.Slerp(previous.State.Rotation, next.State.Rotation, fraction),
             Vector3.Lerp(previous.State.Velocity, next.State.Velocity, fraction),
-            previous.State.MoveDirection, previous.State.IsGrounded);
+            previous.State.MoveDirection, previous.State.IsGrounded, previous.State.SkillSnapshot,
+            (float)System.Math.Min(1d, System.Math.Max(0d, cursor - previous.Frame)), previous.State.WeaponDrawn,
+            previous.State.RunPressed);
     }
 
     private static void Read(ISnapshotComp component, byte[] data)

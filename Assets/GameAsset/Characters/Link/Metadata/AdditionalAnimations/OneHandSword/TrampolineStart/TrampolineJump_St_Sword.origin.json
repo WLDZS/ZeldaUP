@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_TrampolineJump_St_Sword.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/TrampolineJump_St_SwordInfo.json",
+    "sourceFbxSha256": "ca5877b25a90b46153ef9b9993a08f5284f14e81cdfdbc02e40b6382e01ad792",
+    "sourceInfoSha256": "d29bcf500b301586843ab094cd45d761004643f81ca4cb1a91fbcdf3b8d3f970",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/TrampolineStart/TrampolineJump_St_Sword.anim"
+}

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_A_Pose_Sword_Slide.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/A_Pose_Sword_SlideInfo.json",
+    "sourceFbxSha256": "6663f1099b9f650eee03fb333a121ab86e927f6f0149970a0b103211dd74a7dd",
+    "sourceInfoSha256": "8b475dc3783569b4a1681c792b0a785492b5711758f3ff28b92cf499d9e54911",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/ReferencePose/A_Pose_Sword_Slide.anim"
+}

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Link_Sword_Attack_Just_Rush1_Advance_RootMotion.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/OneHandSword/Sword_Attack_Just_Rush1_AdvanceRootMotionInfo.json",
+    "sourceFbxSha256": "9fa39c10288222607d2de9571558091824b072aec9ee4d088fe57baa50b47450",
+    "sourceInfoSha256": "6052a2c90a5cf039aa70e223b9bd10e8b9e845b4967c282337667a9ccb7486cd",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Attack/FlurryRush/RootMotion/Sword_Attack_Just_Rush1_AdvanceRootMotion.anim"
+}

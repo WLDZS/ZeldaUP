@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Zelda.Simulation.Configs;
+using Zelda.Simulation.Skills;
 
 /// <summary>场景中的连接入口：加载配置并连接所属客户端根的常驻网络系统。</summary>
 [DisallowMultipleComponent]
@@ -23,17 +24,24 @@ public sealed class GameClient : MonoBehaviour
         {
             var configs = new Dictionary<string, string>(StringComparer.Ordinal);
             var actorConfigs = new Dictionary<string, ActorConfig>(StringComparer.Ordinal);
-            foreach (string group in new[] { "Actors", "Worlds" })
+            var skillConfigs = new List<SkillConfig>();
+            var skillGraphs = new List<SkillGraphConfig>();
+            foreach (string group in new[] { "Actors", "Worlds", "Skills", "SkillGraphs" })
             {
                 foreach (TextAsset asset in Resources.LoadAll<TextAsset>("Configs/" + group))
                 {
                     string key = group + "/" + asset.name + ".json";
                     configs.Add(key, asset.text);
                     if (group == "Actors") actorConfigs.Add(key, JsonUtility.FromJson<ActorConfig>(asset.text));
+                    else if (group == "Skills")
+                        skillConfigs.Add(JsonUtility.FromJson<SkillConfigData>(asset.text).ToConfig(asset.name));
+                    else if (group == "SkillGraphs")
+                        skillGraphs.Add(JsonUtility.FromJson<SkillGraphConfigData>(asset.text).ToConfig(asset.name));
                 }
             }
+            var skills = new SkillLibrary(skillConfigs, skillGraphs);
             string configHash = ConfigFingerprint.Compute(configs);
-            if (!Proc.Connect(serverAddress, serverPort, actorConfigs, configHash, this)) enabled = false;
+            if (!Proc.Connect(serverAddress, serverPort, actorConfigs, skills, configHash, this)) enabled = false;
         }
         catch (System.Exception error)
         {

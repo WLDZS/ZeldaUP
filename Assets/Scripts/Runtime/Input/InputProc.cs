@@ -18,6 +18,8 @@ public sealed class InputProc : SystemBaseProc
     private InputStateComp inputState;
     private long playerId;
     private long jumpSequence;
+    private long attackSequence;
+    private int clearedFrame = -1;
 
     internal void SetReader(PlayerInputReader value)
     {
@@ -43,7 +45,7 @@ public sealed class InputProc : SystemBaseProc
     {
         InputStateComp nextInput = actor?.Components.Get<InputStateComp>();
         if (actor == null) id = 0;
-        // 同一个逻辑实例重复通知不丢弃尚未发送的跳跃；真正换角色才重新对齐。
+        // 同一个逻辑实例重复通知不丢弃尚未发送的输入；真正换角色才重新对齐。
         if (ReferenceEquals(inputState, nextInput) && playerId == id) return;
         inputState = nextInput;
         playerId = id;
@@ -54,12 +56,15 @@ public sealed class InputProc : SystemBaseProc
     public PlayerMove? CollectMoveInput(Vector3 movementForward)
     {
         if (reader == null || inputState == null) return null;
-        if (!Application.isFocused)
+        if (!reader.CanReadInput)
         {
             ClearLocalInput();
-            return new PlayerMove(playerId, Fix64.Zero, Fix64.Zero, jumpSequence: jumpSequence);
+            return new PlayerMove(playerId, Fix64.Zero, Fix64.Zero, jumpSequence: jumpSequence, attackSequence: attackSequence);
         }
-        return CreateMove(reader.MoveInput, reader.RunPressed || reader.MoveUsesAnalog, movementForward, reader.JumpPressed);
+        bool acceptEdges = Time.frameCount != clearedFrame;
+        if (acceptEdges && reader.AttackPressed) RequestAttack(reader);
+        return CreateMove(reader.MoveInput, reader.RunPressed || reader.MoveUsesAnalog, movementForward,
+            acceptEdges && reader.JumpPressed);
     }
 
     private PlayerMove CreateMove(Vector2 move, bool runPressed, Vector3 cameraForward, bool jumpPressed)
@@ -71,13 +76,26 @@ public sealed class InputProc : SystemBaseProc
         Vector3 direction = right * move.x + forward * move.y;
         var fixedDirection = new FixVector3(Fix64.FromFloat(Mathf.Clamp(direction.x, -1f, 1f)), Fix64.Zero,
             Fix64.FromFloat(Mathf.Clamp(direction.z, -1f, 1f)));
-        // 原位快照恢复可能推进模拟序号；没有新 Tick 时仍保留已采集的跳跃。
+        // 原位快照恢复可能推进模拟序号；没有新 Tick 时仍保留已采集的按下请求。
         jumpSequence = System.Math.Max(jumpSequence, inputState.JumpSequence);
+        attackSequence = System.Math.Max(attackSequence, inputState.AttackSequence);
         if (jumpPressed) jumpSequence = checked(jumpSequence + 1);
-        return new PlayerMove(playerId, fixedDirection.X, fixedDirection.Z, runPressed, jumpSequence);
+        return new PlayerMove(playerId, fixedDirection.X, fixedDirection.Z, runPressed, jumpSequence, attackSequence);
     }
 
-    public void ClearLocalInput() => jumpSequence = inputState?.JumpSequence ?? 0;
+    /// <summary>鼠标和触屏按钮共用的攻击入口；非当前读入器或未绑定玩家时丢弃。</summary>
+    internal void RequestAttack(PlayerInputReader source)
+    {
+        if (reader != source || inputState == null || !source.CanReadInput || Time.frameCount == clearedFrame) return;
+        attackSequence = checked(System.Math.Max(attackSequence, inputState.AttackSequence) + 1);
+    }
+
+    public void ClearLocalInput()
+    {
+        jumpSequence = inputState?.JumpSequence ?? 0;
+        attackSequence = inputState?.AttackSequence ?? 0;
+        clearedFrame = Time.frameCount;
+    }
 
     protected override void Destroy()
     {
