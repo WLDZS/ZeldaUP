@@ -61,13 +61,12 @@ public sealed class InputProc : SystemBaseProc
             ClearLocalInput();
             return new PlayerMove(playerId, Fix64.Zero, Fix64.Zero, jumpSequence: jumpSequence, attackSequence: attackSequence);
         }
-        bool acceptEdges = Time.frameCount != clearedFrame;
-        if (acceptEdges && reader.AttackPressed) RequestAttack(reader);
-        return CreateMove(reader.MoveInput, reader.RunPressed || reader.MoveUsesAnalog, movementForward,
-            acceptEdges && reader.JumpPressed);
+        if (reader.AttackPressed) RequestAttack(reader);
+        if (reader.JumpPressed) RequestJump(reader);
+        return CreateMove(reader.MoveInput, reader.RunPressed || reader.MoveUsesAnalog, movementForward);
     }
 
-    private PlayerMove CreateMove(Vector2 move, bool runPressed, Vector3 cameraForward, bool jumpPressed)
+    private PlayerMove CreateMove(Vector2 move, bool runPressed, Vector3 cameraForward)
     {
         // 模拟摇杆的完整范围对应跑步速度；键盘仍以 Shift 选择走跑。
         move = Vector2.ClampMagnitude(move, 1f);
@@ -79,8 +78,14 @@ public sealed class InputProc : SystemBaseProc
         // 原位快照恢复可能推进模拟序号；没有新 Tick 时仍保留已采集的按下请求。
         jumpSequence = System.Math.Max(jumpSequence, inputState.JumpSequence);
         attackSequence = System.Math.Max(attackSequence, inputState.AttackSequence);
-        if (jumpPressed) jumpSequence = checked(jumpSequence + 1);
         return new PlayerMove(playerId, fixedDirection.X, fixedDirection.Z, runPressed, jumpSequence, attackSequence);
+    }
+
+    /// <summary>键盘、手柄和触屏按钮共用的跳跃入口；序号保留到后续逻辑帧消费。</summary>
+    internal void RequestJump(PlayerInputReader source)
+    {
+        if (reader != source || inputState == null || !source.CanReadInput || Time.frameCount == clearedFrame) return;
+        jumpSequence = checked(System.Math.Max(jumpSequence, inputState.JumpSequence) + 1);
     }
 
     /// <summary>鼠标和触屏按钮共用的攻击入口；非当前读入器或未绑定玩家时丢弃。</summary>

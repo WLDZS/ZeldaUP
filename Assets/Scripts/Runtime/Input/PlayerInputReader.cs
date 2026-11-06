@@ -138,6 +138,8 @@ public sealed class PlayerInputReader : MonoBehaviour
 
     internal void RequestAttack() => rootProc.Root.Input.RequestAttack(this);
 
+    internal void RequestJump() => rootProc.Root.Input.RequestJump(this);
+
     private void ClearDeviceInput()
     {
         draggingUI = false;
