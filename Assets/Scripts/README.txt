@@ -102,7 +102,7 @@ Editor/：仅编辑器使用的工具。
   CharacterAnimSet.SkillAnimations 保存 Key、Controller 状态路径和原始片段，替换片段仍使用 Clips 映射。技能编辑器的动画模块选择 AnimationKey；共享 JSON 不引用 Unity 资源对象。
   PlayerAnimView 本地读取预测技能和武器姿态；远端读取 ActorViewTimeline 的确认快照，通过独立 SkillComp.ReadSnapshot 解析技能，并以同一确认时间线读取武器姿态和输入。每个技能状态用独立 SkillTime_<key> 参数采样，逐帧只更新相位，状态切换时才进入；回滚直接校正进度，不打断 Controller 的混合。
   技能结束按接地与移动输入直接退出到 Walk、Idle 或空中状态；持剑上层的右臂、两节脊柱以同一进度恢复权重，不在移动中先绕回 Idle。退出与上层过渡时间由动画 SO 配置，原始数据与映射限制见适配记录。
-  武器表现按模拟的持刀状态切换手部和背部挂点；右臂用独立遮罩，Spine1/2 用同步层映射 0.125/0.25 的源骨组数值，背部挂点仍为项目适配。技能动画使用原地片段，所有技能位移由共享 Move 模块和角色控制器驱动。
+  武器表现按模拟的持刀状态切换手部和背部挂点；右臂用独立遮罩，Spine1/2 用同步层映射 0.125/0.25 的源骨组数值。大师剑常规背部挂点使用原版 Pod_A 与 Sword_070 收刀偏移，转换后 Unity 局部位置为 (-0.2,-0.005,-0.12)，旋转为 Rz(2)·Ry(-120)·Rx(180)，缩放为 1；Tools/Zelda/配置 Link 单手剑表现会更新现有挂点，蹲伏、骑乘等额外偏移尚未适配。技能动画使用原地片段，所有技能位移由共享 Move 模块和角色控制器驱动。
   动作图包含拔刀、移动拔刀、高速收刀、跑攻和四连击；静止收刀时第一次攻击只拔刀，高速收刀时新攻击直接跑攻。该跑攻规则按用户描述适配，尚未通过实机视频确认；来源、映射和待调参数见 work/research/OneHandSword/IntegrationNotes.txt。Hit 目前只记录命中去重，不执行碰撞判伤。
 
 玩家走跑动画
@@ -149,13 +149,14 @@ Editor/：仅编辑器使用的工具。
   场景保留一份 CameraRig 和 PlayerInputReader；玩家预制体不负责创建相机或采集鼠标视角输入。
 
 手机操作面板
-  GameAsset/UI/Mobile/MobileControls.prefab 保存左下白色摇杆和右下白色攻击按钮，sandBox001 沿用同一预制体实例。
+  GameAsset/UI/Mobile/MobileControls.prefab 保存左下白色摇杆、右下攻击按钮和攻击键左上方带向上箭头的跳跃按钮，sandBox001 沿用同一预制体实例。
   场景中的 EventSystem 使用 InputSystemUIInputModule，绑定已有 InputSystem_Actions 的 UI 动作。
   MobileJoystick 替换旧 OnScreenStick 测试控件，固定圆形触摸范围内由一个 pointerId 独占拖动；松手回中，其他手指不能抢占。
   PlayerInputReader 直接读取摇杆的原始二维幅度，避免虚拟 Gamepad 的默认死区再次处理；InputProc 按镜头方向转换为定点世界输入。
   共享 PlayerMoveComp 保留模长，当前线性目标速度为“幅度 × RunSpeed”，超过单位长度时限幅；小幅推杆走路，大幅推杆跑步。
   线性映射及以 WalkSpeed 为走跑分界是本项目适配值，尚未证实为原版曲线。松手归零后仍按现有减速度停止。
-  键盘仍为 WASD 走路、Shift 跑步、空格跳跃。攻击按钮只提供按压反馈，onClick 暂无战斗绑定，不触发跳跃。
+  键盘仍为 WASD 走路、Shift 跑步、空格跳跃。大按钮沿用现有攻击入口；较小的箭头按钮按下立即请求跳跃，按住、抬手和其他手指不会重复触发。
+  跳跃按钮使用 MobilePressButton 保留按压反馈与触点归属；MobileControls 绑定事件，经 PlayerInputReader 转交 InputProc.RequestJump，与键盘/手柄共用 JumpSequence，不新增协议或模拟状态。
   PlayerInputReader 只领取从 UI 外开始的镜头触点，滑动位移按屏幕高度换算到 1080 参考像素，沿用 CameraRig 灵敏度及俯仰限制。
   摇杆、按钮及视角使用不同触点；从控件开始的触摸拖出后也不接管镜头。触点结束、取消、失焦及切后台均释放。
   Runtime/Input/MobileControls.cs 负责手机显示、安全区域适配，以及失焦/切后台时归零并释放按钮反馈。
@@ -199,14 +200,15 @@ Editor/：仅编辑器使用的工具。
   新机器将两仓库克隆为同一父目录下的 ZeldaUP、LockstepServer，检出配套版本后再打开 Unity；file 本地依赖不锁定服务器 Git 提交。
   共享源码只改 shared 一处并验证两端编译，不复制回 Assets 或 src；客户端设备采集仍位于 Runtime/Input。
   JSON 只维护 LockstepServer/shared/Resources/Configs 一处，由服务器 Git 管理；Unity 通过同一个本地包读取。
-  Actors、Worlds、Skills、SkillGraphs 各组内平铺 .json；GameClient 将四组一起加载并计算指纹，技能库在创建世界时注入。
+  Actors、Worlds、Skills、SkillGraphs、HitDetectors 各组内平铺 .json；GameClient 将五组一起加载并计算指纹，技能库在创建世界时注入。
   shared/Runtime/csc.rsp 与共享 asmdef 同目录，为该程序集的 Unity Editor/Player 编译定义 ZELDA_CLIENT；.NET 服务器不定义此符号。
   共享代码中的客户端绘制声明使用 #if ZELDA_CLIENT，由各端编译器选择；裁剪保留清单仍位于本工程 Assets/Scripts/Runtime/link.xml。
   服务器可独立 dotnet build/dotnet publish；客户端、服务器部署各自构建产物及运行所需资源、配置，不依赖开发机源码或本地包路径。
 
 当前范围
-  Tools/Zelda/Skill 配置：左侧搜索技能与连携图；技能工作区编辑总时长、添加/排序动画、命中、武器姿态与移动模块和拖动 Tick 窗口；连携工作区拖入技能创建节点，连接端口配置输入、窗口、条件和优先级。
-  配置 Key 是文件名，已保存后保持稳定；“复制为新配置”创建另一个 Key。保存写入共享包 Skills/SkillGraphs，完整库校验通过才落盘。当前文件在外部被修改时拒绝覆盖；窗口支持 Undo/Redo 与未保存切换提示。
+  Tools/Zelda/Skill 配置：左侧搜索技能与连携图；技能工作区编辑总时长、添加/排序动画、命中、武器姿态与移动模块和拖动 Tick 窗口；连携工作区拖入技能创建节点，连接端口配置输入、窗口、条件和优先级。连携图以网格为背景，中键自由平移，滚轮围绕鼠标位置缩放；视图变换不修改节点位置，也不会标记配置未保存。节点可配置头尾，单节点可同时是头和尾；“整理链条”按头节点分行，可撤销，“框选全部”仅调整视角。每条转换有独立输出端口，拖动已有端口会重连。节点底部“完成”下拉框及右侧“完成后前往”可选择空闲或技能节点，也可拖动完成端口设置目标；指向技能时自动启动新的执行并显示完成连线，指向空闲时保留紧凑引用。跨链入口选中来源时显示完成连线，输入转换选中时显示对应连线；头尾和独立链归属规则同样约束完成路径。
+  配置 Key 是文件名，已保存后保持稳定；“复制为新配置”创建另一个 Key。保存写入共享包 Skills/SkillGraphs/HitDetectors，完整库校验通过才落盘。当前文件在外部被修改时拒绝覆盖；窗口支持 Undo/Redo 与未保存切换提示。
+  技能 Hit 模块选择可复用检测器；检测器窗口编辑模型挂点、局部变换及 Box/Sphere/Capsule 形状。Skill 与检测器窗口通过 PreviewRenderUtility 内嵌预览模型和范围，可旋转、平移、缩放和框选，无需切换 SceneView 舞台。当前仅配置与预览，尚未烘焙逻辑轨迹或执行碰撞查询。主 Skill 窗口可选择预览模型 Prefab 与 CharacterAnimSet，按 64 Tick 播放、暂停、逐 Tick，或拖动主时间轴游标；未保存的检测器字段修改即时刷新预览。模型、动画选择和游标仅属于编辑器状态，不写共享技能 JSON。Move 预览复用 MoveModuleConfig.GetSpeed，沿初始朝向积分，不模拟地形或输入转向；运行时不读取 Unity 骨骼。
   节点位置仅存本机 EditorPrefs，不进入共享 JSON/指纹，布局不会随 Git 分享；只改布局保存不会重排 JSON。修改配置后须重新加载两端，运行中不会热替换 SkillLibrary。
   Actor 配置的 SkillComp 可选择连携图并跳转编辑。Player 已装配 sword_combo；当前 Hit 仍只管理命中去重，尚未执行真正碰撞与伤害 Effect。
   模拟层已有 Math/Fix64.cs 定点数、Math/FixVector3.cs 三维向量和 Actors 分层类型。
@@ -369,12 +371,12 @@ Actor 配置面板
   同类型不能重复添加，保存时检查组件依赖；编辑中的未保存修改在切换或关闭窗口时提示。
   参数、组件增删与拖拽排序支持 Undo/Redo；排序后选中项和参数区跟随该组件，保存时按当前顺序写入 JSON 的 Components 数组。
   列表使用组件引用的副本承接原生拖拽，回调先记录 Undo 再调整配置顺序；撤销后同步刷新列表、参数与校验提示。
-  选择带模型或碰撞体的有效配置时自动进入独立 Actor 预览舞台；顶栏“场景预览”可关闭或重新打开。
-  ActorConfigPreviewStage 复用 Scene 视图与 CheckerGrid.mat 棋盘地面，不创建持久化预览场景资产。
+  选择带模型或碰撞体的有效配置时在右侧参数下方显示内嵌预览；顶栏“预览”可关闭或重新打开，预览分栏可拖动调整大小。
+  ActorConfigPreview 与技能、检测器预览共用 ModelPreviewViewport，统一使用 PreviewRenderUtility 渲染及 CheckerGrid.mat 棋盘地面，不切换 Scene 视图或创建持久化预览资产。
   模型按 PrefabKey 读取预制体的可见网格和材质，以静态姿态显示，不运行预制体上的游戏脚本。
-  碰撞体线框与模型叠加；选中盒碰撞体或胶囊组件后，可用 Scene 手柄调整中心、尺寸、旋转、半径和高度。
+  碰撞体线框与模型叠加；选中盒碰撞体或胶囊组件后，可在预览内拖动手柄调整中心、尺寸、旋转、半径和高度。Alt+左键旋转视角，中键平移，滚轮缩放；其他组件预览可直接左键旋转。
   手柄与窗口字段修改同一份配置草稿，共用 Undo/Redo；通过窗口保存写入 JSON。纯逻辑或无效配置不打开空预览。
-  配置切换复用预览场景；退出舞台、关闭窗口、进入 Play 或脚本重载时释放临时场景与蒙皮烘焙网格。
+  配置切换复用预览资源；关闭预览、关闭窗口、进入 Play 或脚本重载时释放临时场景与蒙皮烘焙网格。
   选中 Player 的“移动”组件可编辑“速度（米/秒）”；保存后对新创建的 Actor 生效。
   添加“预制体”（G）组件后，右侧使用 Unity 对象选择框，可点击圆圈选择或从 Project 拖入预制体，选择 None 可清空。
   面板将资源 GUID 保存为 PrefabKey，重新打开时还原对象引用；保留 .meta 的移动、重命名不影响标识。
