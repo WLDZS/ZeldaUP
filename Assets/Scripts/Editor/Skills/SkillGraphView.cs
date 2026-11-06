@@ -18,43 +18,54 @@ namespace Zelda.Editor.Skills
     internal sealed class SkillGraphView : VisualElement
     {
         public const string SkillDragKey = "Zelda.SkillKey";
-        private const float NodeWidth = 180f;
-        private const float NodeHeight = 82f;
-        private const float PortY = 53f;
-        private const float EdgeLabelWidth = 92f;
+        private const float NodeWidth = 260f;
+        private const float HeaderHeight = 30f, InfoHeight = 26f, RowHeight = 28f;
+        private const float InputY = 1f + HeaderHeight + InfoHeight + RowHeight / 2f;
+        private const float TransitionY = 1f + HeaderHeight + InfoHeight + RowHeight * 1.5f;
         private static readonly CustomStyleProperty<Color> SelectionColor = new CustomStyleProperty<Color>("--graph-selection-color");
         private static readonly CustomStyleProperty<Color> TextColor = new CustomStyleProperty<Color>("--graph-text-color");
-        private static readonly CustomStyleProperty<Color> DisabledColor = new CustomStyleProperty<Color>("--graph-disabled-color");
         private static readonly CustomStyleProperty<Color> WarningColor = new CustomStyleProperty<Color>("--graph-warning-color");
+        private static readonly CustomStyleProperty<Color> GridColor = new CustomStyleProperty<Color>("--graph-grid-color");
 
         public event Action<string> NodeSelected;
         public event Action<string, int> TransitionSelected;
         public event Action<string, string> NodesConnected;
+        public event Action<string, int, string> TransitionReconnected;
+        public event Action<string, Rect> CompletionTargetRequested;
+        public event Action<string, string> CompletionReconnected;
         public event Action<string, Vector2> NodeMoved;
         public event Action<string, Vector2> SkillDropped;
         public event Action<string> SkillOpened;
 
-        private readonly VisualElement canvas;
+        private readonly VisualElement viewport, canvas;
+        private Vector2 pan;
+        private float zoom = 1f;
+        private bool frameAllPending;
         private readonly Dictionary<string, Vector2> positions = new Dictionary<string, Vector2>(StringComparer.Ordinal);
         private readonly Dictionary<string, VisualElement> nodes = new Dictionary<string, VisualElement>(StringComparer.Ordinal);
         private readonly Dictionary<string, VisualElement> inputs = new Dictionary<string, VisualElement>(StringComparer.Ordinal);
-        private readonly Dictionary<string, VisualElement> outputs = new Dictionary<string, VisualElement>(StringComparer.Ordinal);
+        private readonly Dictionary<string, float> heights = new Dictionary<string, float>(StringComparer.Ordinal);
+        private readonly HashSet<string> heads = new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<string> skillNodes = new HashSet<string>(StringComparer.Ordinal);
         private readonly List<Edge> edges = new List<Edge>();
         private string selectedNodeKey;
         private int selectedTransitionIndex = -1;
-        private string connectionSource;
+        private string connectionSource, entryNodeKey;
+        private int connectionIndex = -1;
+        private float connectionStartY;
+        private VisualElement connectionPort;
         private Vector2 connectionEnd;
         private bool connectionDragging;
         private float duplicateRight, duplicateBottom;
-        private Color selectionColor, textColor, disabledColor, warningColor;
+        private Color selectionColor, textColor, warningColor, gridColor;
 
         private sealed class Edge
         {
             public string Source;
             public string Target;
             public int Index;
+            public float SourceY;
             public bool Completion;
-            public Button Label;
         }
 
         private readonly struct Curve
@@ -80,30 +91,121 @@ namespace Zelda.Editor.Skills
         public SkillGraphView()
         {
             AddToClassList("skill-graph-view");
-            var scroll = new ScrollView(ScrollViewMode.VerticalAndHorizontal);
-            scroll.AddToClassList("skill-graph-scroll");
-            canvas = new VisualElement { name = "skill-graph-canvas" };
+            viewport = new VisualElement { name = "skill-graph-viewport", tooltip = "中键平移 · 滚轮缩放 · 左键拖动节点或连线" };
+            viewport.AddToClassList("skill-graph-viewport");
+            viewport.AddManipulator(new PanManipulator(this));
+            viewport.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                if (frameAllPending) FrameAll();
+            });
+            viewport.generateVisualContent += DrawGrid;
+            viewport.RegisterCallback<CustomStyleResolvedEvent>(evt =>
+            {
+                evt.customStyle.TryGetValue(GridColor, out gridColor);
+                viewport.MarkDirtyRepaint();
+            });
+            viewport.RegisterCallback<WheelEvent>(OnWheel, TrickleDown.TrickleDown);
+            viewport.RegisterCallback<PointerDownEvent>(OnCanvasPointerDown);
+            viewport.RegisterCallback<DragUpdatedEvent>(OnDragUpdated);
+            viewport.RegisterCallback<DragPerformEvent>(OnDragPerform);
+            canvas = new VisualElement { name = "skill-graph-canvas", usageHints = UsageHints.DynamicTransform };
             canvas.AddToClassList("skill-graph-canvas");
             canvas.generateVisualContent += DrawEdges;
             canvas.RegisterCallback<CustomStyleResolvedEvent>(OnCustomStyleResolved);
-            canvas.RegisterCallback<PointerDownEvent>(OnCanvasPointerDown);
-            canvas.RegisterCallback<DragUpdatedEvent>(OnDragUpdated);
-            canvas.RegisterCallback<DragPerformEvent>(OnDragPerform);
-            scroll.Add(canvas);
-            Add(scroll);
+            canvas.style.transformOrigin = new TransformOrigin(Length.Percent(0), Length.Percent(0), 0);
+            viewport.Add(canvas);
+            Add(viewport);
             ResizeCanvas();
+            UpdateViewTransform();
+        }
+
+        internal void FrameAll()
+        {
+            if (positions.Count == 0) return;
+            Vector2 size = viewport.contentRect.size;
+            if (!float.IsFinite(size.x) || !float.IsFinite(size.y) || size.x < 1f || size.y < 1f)
+            {
+                frameAllPending = true;
+                return;
+            }
+            frameAllPending = false;
+            Vector2 min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+            Vector2 max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+            foreach (var pair in positions)
+            {
+                min = Vector2.Min(min, pair.Value);
+                max = Vector2.Max(max, pair.Value + new Vector2(NodeWidth, heights[pair.Key]));
+            }
+            Vector2 extent = max - min;
+            zoom = Mathf.Clamp(Mathf.Min((size.x - 80f) / Mathf.Max(1f, extent.x),
+                (size.y - 80f) / Mathf.Max(1f, extent.y)), .25f, 1f);
+            pan = size * .5f - (min + max) * .5f * zoom;
+            UpdateViewTransform();
+        }
+
+        private void OnWheel(WheelEvent evt)
+        {
+            if (panel.GetCapturingElement(PointerId.mousePointerId) != null) return;
+            float next = Mathf.Clamp(zoom * Mathf.Exp(-evt.delta.y * .08f), .25f, 2f);
+            if (next != zoom)
+            {
+                Vector2 mouse = viewport.WorldToLocal(evt.mousePosition);
+                pan = mouse - (mouse - pan) * (next / zoom);
+                zoom = next;
+                UpdateViewTransform();
+            }
+            evt.StopPropagation();
+        }
+
+        private void UpdateViewTransform()
+        {
+            canvas.style.translate = new Translate(pan.x, pan.y);
+            canvas.style.scale = new Scale(new Vector3(zoom, zoom, 1));
+            canvas.MarkDirtyRepaint();
+            viewport.MarkDirtyRepaint();
+        }
+
+        private void DrawGrid(MeshGenerationContext context)
+        {
+            Vector2 size = viewport.contentRect.size;
+            if (size.x < 1 || size.y < 1) return;
+            float spacing = 20f * zoom;
+            while (spacing < 12f) spacing *= 5f;
+            Color minor = gridColor; minor.a *= .06f;
+            Color major = gridColor; major.a *= .12f;
+            DrawGridLines(context.painter2D, size, spacing, minor);
+            DrawGridLines(context.painter2D, size, spacing * 5f, major);
+        }
+
+        private void DrawGridLines(Painter2D painter, Vector2 size, float spacing, Color color)
+        {
+            painter.lineWidth = 1f;
+            painter.strokeColor = color;
+            painter.BeginPath();
+            for (float x = Mathf.Repeat(pan.x, spacing); x < size.x; x += spacing)
+            {
+                painter.MoveTo(new Vector2(x, 0)); painter.LineTo(new Vector2(x, size.y));
+            }
+            for (float y = Mathf.Repeat(pan.y, spacing); y < size.y; y += spacing)
+            {
+                painter.MoveTo(new Vector2(0, y)); painter.LineTo(new Vector2(size.x, y));
+            }
+            painter.Stroke();
         }
 
         public void Bind(SkillGraphConfigData graph, IReadOnlyList<SkillNodeLayout> layouts,
             string selectedNodeKey, int selectedTransitionIndex = -1)
         {
+            this.entryNodeKey = graph?.EntryNodeKey;
             this.selectedNodeKey = selectedNodeKey;
             this.selectedTransitionIndex = selectedTransitionIndex;
             canvas.Clear();
             positions.Clear();
             nodes.Clear();
             inputs.Clear();
-            outputs.Clear();
+            heights.Clear();
+            heads.Clear();
+            skillNodes.Clear();
             edges.Clear();
             duplicateRight = duplicateBottom = 0f;
 
@@ -121,6 +223,9 @@ namespace Zelda.Editor.Skills
                         foreach (SkillNodeLayout layout in layouts)
                             if (layout != null && layout.Key == key) { position = layout.Position; break; }
                     positions.Add(key, position);
+                    heights.Add(key, GetNodeSize(node).y);
+                    if (node.IsHead) heads.Add(key);
+                    if (!string.IsNullOrEmpty(node.SkillKey)) skillNodes.Add(key);
                 }
 
                 var visited = new HashSet<string>(StringComparer.Ordinal);
@@ -133,11 +238,14 @@ namespace Zelda.Editor.Skills
                         for (int i = 0; i < node.Transitions.Count; i++)
                         {
                             SkillTransitionData transition = node.Transitions[i];
-                            if (transition == null) continue;
-                            AddEdge(source, transition.ToNodeKey ?? "", i, false, transition.Input);
+                            if (transition != null)
+                                edges.Add(new Edge { Source = source, Target = transition.ToNodeKey ?? "", Index = i,
+                                    SourceY = TransitionY + i * RowHeight });
                         }
-                    if (!string.IsNullOrEmpty(node.OnCompletedNodeKey))
-                        AddEdge(source, node.OnCompletedNodeKey, -1, true, null);
+                    if (!string.IsNullOrEmpty(node.OnCompletedNodeKey)
+                        && (skillNodes.Contains(node.OnCompletedNodeKey) || !positions.ContainsKey(node.OnCompletedNodeKey)))
+                        edges.Add(new Edge { Source = source, Target = node.OnCompletedNodeKey, Index = -2,
+                            Completion = true, SourceY = TransitionY + ((node.Transitions?.Count ?? 0) + 1) * RowHeight });
                 }
 
                 var displayed = new HashSet<string>(StringComparer.Ordinal);
@@ -155,20 +263,27 @@ namespace Zelda.Editor.Skills
             }
 
             if (connectionSource != null && !positions.ContainsKey(connectionSource)) ClearConnection();
-            UpdateEdgeLabels();
             ResizeCanvas();
             canvas.MarkDirtyRepaint();
         }
 
-        internal static Vector2 DefaultPosition(int index) => new Vector2(60f + index * 300f, 120f);
+        internal static Vector2 DefaultPosition(int index) => new Vector2(60f + index * 380f, 120f);
+
+        internal static Vector2 GetNodeSize(SkillNodeData node) => new Vector2(NodeWidth,
+            2f + HeaderHeight + InfoHeight + RowHeight * (2 + (node?.Transitions?.Count ?? 0)
+                + (HasCompletion(node) ? 1 : 0)));
+
+        private static bool HasCompletion(SkillNodeData node) => node != null
+            && (!string.IsNullOrEmpty(node.SkillKey) || !string.IsNullOrEmpty(node.OnCompletedNodeKey));
 
         private void AddDuplicateNode(SkillNodeData node, Vector2 position)
         {
             duplicateRight = Mathf.Max(duplicateRight, position.x + NodeWidth);
-            duplicateBottom = Mathf.Max(duplicateBottom, position.y + NodeHeight);
+            duplicateBottom = Mathf.Max(duplicateBottom, position.y + GetNodeSize(node).y);
             var element = new Box { tooltip = "节点 Key 重复：" + node.Key + "。请先修正配置。" };
             element.AddToClassList("skill-graph-node");
             element.AddToClassList("duplicate");
+            element.style.height = GetNodeSize(node).y;
             element.style.translate = new Translate(position.x, position.y);
             var title = new Label("重复的节点 Key");
             title.AddToClassList("skill-graph-node-title");
@@ -186,34 +301,68 @@ namespace Zelda.Editor.Skills
             element.AddToClassList("skill-graph-node");
             if (selectedNodeKey == key && selectedTransitionIndex < 0) element.AddToClassList("selected");
             element.style.translate = new Translate(positions[key].x, positions[key].y);
-
+            element.style.height = GetNodeSize(node).y;
             string title = string.IsNullOrEmpty(node.DisplayName) ? key : node.DisplayName;
             if (entryNodeKey == key) title += " · 入口";
-            var header = new Label(title);
-            header.AddToClassList("skill-graph-node-title");
+            var header = new VisualElement(); header.AddToClassList("skill-graph-node-header");
+            var titleLabel = new Label(title) { pickingMode = PickingMode.Ignore };
+            titleLabel.AddToClassList("skill-graph-node-title"); header.Add(titleLabel);
+            if (node.IsHead) { var badge = new Label("头") { tooltip = "连段起始节点", pickingMode = PickingMode.Ignore }; badge.AddToClassList("skill-graph-node-badge"); header.Add(badge); }
+            if (node.IsTail) { var badge = new Label("尾") { tooltip = "连段结束节点", pickingMode = PickingMode.Ignore }; badge.AddToClassList("skill-graph-node-badge"); header.Add(badge); }
             element.Add(header);
-            var content = new VisualElement();
-            content.AddToClassList("skill-graph-node-content");
-            var input = new Label("●") { tooltip = "输入端口：连接一条转换线" };
-            input.AddToClassList("skill-graph-port");
-            input.AddManipulator(new PortManipulator(this, key, false));
-            var body = new Label(string.IsNullOrEmpty(node.SkillKey) ? key + " · 空闲" : key + "\n" + node.SkillKey);
-            body.AddToClassList("skill-graph-node-name");
-            body.pickingMode = PickingMode.Ignore;
-            var output = new Label("●") { tooltip = "输出端口：拖到目标或依次点击两个端口" };
-            output.AddToClassList("skill-graph-port");
-            if (connectionSource == key) output.AddToClassList("connecting");
-            output.AddManipulator(new PortManipulator(this, key, true));
-            content.Add(input);
-            content.Add(body);
-            content.Add(output);
-            element.Add(content);
-            element.AddManipulator(new NodeManipulator(this, key, node.SkillKey));
-
-            nodes.Add(key, element);
-            inputs.Add(key, input);
-            outputs.Add(key, output);
-            canvas.Add(element);
+            var info = new Label(string.IsNullOrEmpty(node.SkillKey) ? key + " · 空闲" : node.SkillKey);
+            info.AddToClassList("skill-graph-node-info"); info.pickingMode = PickingMode.Ignore; element.Add(info);
+            var inputRow = new VisualElement(); inputRow.AddToClassList("skill-graph-row");
+            var input = new Label("●") { tooltip = "输入端口：连接转换" };
+            input.AddToClassList("skill-graph-port"); input.AddManipulator(new PortManipulator(this, key, false, -1, InputY));
+            inputRow.Add(input);
+            var inputText = new Label("输入"); inputText.AddToClassList("skill-graph-row-text"); inputText.pickingMode = PickingMode.Ignore;
+            inputRow.Add(inputText); element.Add(inputRow);
+            if (node.Transitions != null)
+                for (int i = 0; i < node.Transitions.Count; i++)
+                {
+                    int index = i;
+                    var transition = node.Transitions[i];
+                    string target = transition?.ToNodeKey ?? "";
+                    bool missing = string.IsNullOrWhiteSpace(target) || !positions.ContainsKey(target);
+                    var row = new VisualElement(); row.AddToClassList("skill-graph-row");
+                    string name = string.IsNullOrEmpty(transition?.Input) ? "未设置输入" : transition.Input;
+                    var button = new Button(() => TransitionSelected?.Invoke(key, index))
+                    { text = name + " → " + (missing ? "缺失: " : "") + (string.IsNullOrEmpty(target) ? "未设置" : target),
+                        tooltip = "点击编辑转换，拖动右侧端口重连目标" };
+                    button.AddToClassList("skill-graph-transition");
+                    if (missing) button.AddToClassList("missing");
+                    if (selectedNodeKey == key && selectedTransitionIndex == index) button.AddToClassList("selected");
+                    row.Add(button);
+                    var port = new Label("●") { tooltip = "拖到输入端口重连此转换" };
+                    port.AddToClassList("skill-graph-port");
+                    port.AddManipulator(new PortManipulator(this, key, true, index, TransitionY + index * RowHeight));
+                    row.Add(port); element.Add(row);
+                }
+            var addRow = new VisualElement(); addRow.AddToClassList("skill-graph-row");
+            var addText = new Label("新建转换"); addText.AddToClassList("skill-graph-row-text"); addText.pickingMode = PickingMode.Ignore;
+            addRow.Add(addText);
+            var output = new Label("●") { tooltip = "拖到输入端口新建转换" }; output.AddToClassList("skill-graph-port");
+            output.AddManipulator(new PortManipulator(this, key, true, -1, TransitionY + (node.Transitions?.Count ?? 0) * RowHeight));
+            addRow.Add(output); element.Add(addRow);
+            if (HasCompletion(node))
+            {
+                string target = node.OnCompletedNodeKey ?? "";
+                bool missing = !string.IsNullOrEmpty(target) && !positions.ContainsKey(target);
+                var row = new VisualElement(); row.AddToClassList("skill-graph-row");
+                var complete = new Button();
+                complete.text = "完成 → " + (missing ? "缺失: " : "") + (string.IsNullOrEmpty(target) ? "无" : target) + " ▾";
+                complete.tooltip = "选择完成目标，或拖动右侧端口重连";
+                complete.clicked += () => CompletionTargetRequested?.Invoke(key, complete.worldBound);
+                complete.AddToClassList("skill-graph-completion"); if (missing) complete.AddToClassList("missing");
+                row.Add(complete);
+                var port = new Label("●") { tooltip = "拖到输入端口设置完成目标" };
+                port.AddToClassList("skill-graph-port");
+                port.AddManipulator(new PortManipulator(this, key, true, -2, TransitionY + ((node.Transitions?.Count ?? 0) + 1) * RowHeight));
+                row.Add(port); element.Add(row);
+            }
+            header.AddManipulator(new NodeManipulator(this, key, node.SkillKey, element));
+            nodes.Add(key, element); inputs.Add(key, input); canvas.Add(element);
         }
 
         private void OnCustomStyleResolved(CustomStyleResolvedEvent evt)
@@ -221,39 +370,8 @@ namespace Zelda.Editor.Skills
             Color fallback = canvas.resolvedStyle.color;
             textColor = evt.customStyle.TryGetValue(TextColor, out Color text) ? text : fallback;
             selectionColor = evt.customStyle.TryGetValue(SelectionColor, out Color selection) ? selection : fallback;
-            disabledColor = evt.customStyle.TryGetValue(DisabledColor, out Color disabled) ? disabled : fallback;
             warningColor = evt.customStyle.TryGetValue(WarningColor, out Color warning) ? warning : fallback;
             canvas.MarkDirtyRepaint();
-        }
-
-        private void AddEdge(string source, string target, int index, bool completion, string input)
-        {
-            var edge = new Edge { Source = source, Target = target, Index = index, Completion = completion };
-            edges.Add(edge);
-            // Completion is a separate rule; selecting the curve opens its source node.
-            if (completion) return;
-            bool missing = string.IsNullOrWhiteSpace(target) || !positions.ContainsKey(target);
-            bool selected = source == selectedNodeKey && index == selectedTransitionIndex;
-            string label = string.IsNullOrEmpty(input) ? "输入未设置" : input;
-            edge.Label = new Button(() => TransitionSelected?.Invoke(source, index))
-            {
-                text = (missing ? "缺失 · " : selected ? "● " : "") + label,
-                tooltip = source + " → " + (string.IsNullOrEmpty(target) ? "（未设置）" : target)
-                    + (missing ? "（目标节点不存在，点击编辑转换规则）" : "（点击编辑转换规则）"),
-                usageHints = UsageHints.DynamicTransform
-            };
-            edge.Label.AddToClassList("skill-graph-edge");
-            canvas.Add(edge.Label);
-        }
-
-        private void UpdateEdgeLabels()
-        {
-            foreach (Edge edge in edges)
-            {
-                if (edge.Label == null) continue;
-                Vector2 midpoint = GetCurve(edge).At(0.5f);
-                edge.Label.style.translate = new Translate(midpoint.x - EdgeLabelWidth * 0.5f, midpoint.y - 10f);
-            }
         }
 
         private Curve GetCurve(Edge edge)
@@ -263,18 +381,10 @@ namespace Zelda.Editor.Skills
             bool targetExists = !string.IsNullOrWhiteSpace(edge.Target) && positions.TryGetValue(edge.Target, out target);
             if (!targetExists) target = source + new Vector2(270f, 0f);
 
-            if (edge.Completion)
-            {
-                Vector2 start = source + new Vector2(NodeWidth / 2f, NodeHeight);
-                Vector2 end = target + new Vector2(NodeWidth / 2f, NodeHeight);
-                float bottom = Mathf.Max(start.y, end.y) + 70f + Mathf.Abs(start.x - end.x) * 0.08f;
-                return new Curve(start, new Vector2(start.x, bottom), new Vector2(end.x, bottom), end);
-            }
-
-            Vector2 from = source + new Vector2(NodeWidth, PortY);
-            Vector2 to = target + new Vector2(0f, PortY);
-            // Separate labels for parallel edges (the Bézier midpoint moves 3/4 of this distance).
-            float lane = edge.Index * 36f;
+            Vector2 from = source + new Vector2(NodeWidth - 11f, edge.SourceY);
+            Vector2 to = target + new Vector2(11f, InputY);
+            // Separate parallel curves while keeping each endpoint on its port.
+            float lane = edge.Completion ? 0f : edge.Index * 36f;
             if (edge.Source == edge.Target)
                 return new Curve(from, from + new Vector2(90f, 120f + lane),
                     to + new Vector2(-90f, 120f + lane), to);
@@ -287,16 +397,21 @@ namespace Zelda.Editor.Skills
             return new Curve(from, new Vector2(from.x + 85f, bend), new Vector2(to.x - 85f, bend), to);
         }
 
+        private bool IsEdgeVisible(Edge edge) =>
+            (edge.Source != entryNodeKey && !heads.Contains(edge.Target))
+            || (edge.Source == selectedNodeKey && (edge.Completion ? selectedTransitionIndex < 0 : edge.Index == selectedTransitionIndex));
+
         private void DrawEdges(MeshGenerationContext context)
         {
             Painter2D painter = context.painter2D;
             foreach (Edge edge in edges)
             {
+                bool selected = edge.Source == selectedNodeKey && (edge.Completion ? selectedTransitionIndex < 0 : edge.Index == selectedTransitionIndex);
+                if (!IsEdgeVisible(edge)) continue;
                 Curve curve = GetCurve(edge);
-                bool selected = !edge.Completion && edge.Source == selectedNodeKey && edge.Index == selectedTransitionIndex;
                 bool missing = string.IsNullOrWhiteSpace(edge.Target) || !positions.ContainsKey(edge.Target);
-                painter.lineWidth = selected ? 3f : edge.Completion ? 1.5f : 2f;
-                painter.strokeColor = missing ? warningColor : edge.Completion ? disabledColor : selected ? selectionColor : textColor;
+                painter.lineWidth = (selected ? 3f : 2f) / zoom;
+                painter.strokeColor = missing ? warningColor : selected ? selectionColor : textColor;
                 painter.BeginPath();
                 painter.MoveTo(curve.Start);
                 painter.BezierCurveTo(curve.Control1, curve.Control2, curve.End);
@@ -306,8 +421,8 @@ namespace Zelda.Editor.Skills
                 if (direction.sqrMagnitude > 0.001f)
                 {
                     direction.Normalize();
-                    Vector2 back = tip - direction * 9f;
-                    Vector2 side = new Vector2(-direction.y, direction.x) * 4f;
+                    Vector2 back = tip - direction * (9f / zoom);
+                    Vector2 side = new Vector2(-direction.y, direction.x) * (4f / zoom);
                     painter.BeginPath();
                     painter.MoveTo(back + side);
                     painter.LineTo(tip);
@@ -318,8 +433,8 @@ namespace Zelda.Editor.Skills
 
             if (connectionSource != null && connectionDragging && positions.TryGetValue(connectionSource, out Vector2 position))
             {
-                Vector2 start = position + new Vector2(NodeWidth, PortY);
-                painter.lineWidth = 2f;
+                Vector2 start = position + new Vector2(NodeWidth - 11f, connectionStartY);
+                painter.lineWidth = 2f / zoom;
                 painter.strokeColor = selectionColor;
                 painter.BeginPath();
                 painter.MoveTo(start);
@@ -330,12 +445,13 @@ namespace Zelda.Editor.Skills
 
         private void OnCanvasPointerDown(PointerDownEvent evt)
         {
-            if (evt.button != 0 || evt.target != canvas) return;
+            if (evt.button != 0 || (evt.target != canvas && evt.target != viewport)) return;
             Vector2 point = canvas.WorldToLocal(evt.position);
             Edge closest = null;
-            float closestDistance = 9f;
+            float closestDistance = 9f / zoom;
             foreach (Edge edge in edges)
             {
+                if (!IsEdgeVisible(edge)) continue;
                 Curve curve = GetCurve(edge);
                 Vector2 previous = curve.Start;
                 for (int i = 1; i <= 24; i++)
@@ -378,7 +494,7 @@ namespace Zelda.Editor.Skills
             Vector2 point = canvas.WorldToLocal(evt.mousePosition);
             DragAndDrop.AcceptDrag();
             DragAndDrop.SetGenericData(SkillDragKey, null);
-            SkillDropped?.Invoke(key, new Vector2(Mathf.Max(0f, point.x - NodeWidth / 2f), Mathf.Max(0f, point.y - NodeHeight / 2f)));
+            SkillDropped?.Invoke(key, new Vector2(Mathf.Max(0f, point.x - NodeWidth / 2f), Mathf.Max(0f, point.y - InputY)));
             evt.StopPropagation();
         }
 
@@ -386,7 +502,6 @@ namespace Zelda.Editor.Skills
         {
             positions[key] = position;
             if (nodes.TryGetValue(key, out VisualElement element)) element.style.translate = new Translate(position.x, position.y);
-            UpdateEdgeLabels();
             ResizeCanvas();
             canvas.MarkDirtyRepaint();
         }
@@ -395,22 +510,26 @@ namespace Zelda.Editor.Skills
         {
             float width = Mathf.Max(1440f, duplicateRight + 240f);
             float height = Mathf.Max(760f, duplicateBottom + 240f);
-            foreach (Vector2 position in positions.Values)
+            foreach (var pair in positions)
             {
+                string key = pair.Key; Vector2 position = pair.Value;
                 width = Mathf.Max(width, position.x + NodeWidth + 240f);
-                height = Mathf.Max(height, position.y + NodeHeight + 240f);
+                height = Mathf.Max(height, position.y + (heights.TryGetValue(key, out float nodeHeight) ? nodeHeight : 114f) + 240f);
             }
             canvas.style.width = width;
             canvas.style.height = height;
         }
 
-        private void StartConnection(string key, Vector2 worldPosition)
+        private void StartConnection(string key, int index, float portY, VisualElement port, Vector2 worldPosition)
         {
             ClearConnection();
             connectionSource = key;
+            connectionIndex = index;
+            connectionStartY = portY;
+            connectionPort = port;
             connectionEnd = canvas.WorldToLocal(worldPosition);
             connectionDragging = true;
-            if (outputs.TryGetValue(key, out VisualElement output)) output.AddToClassList("connecting");
+            port.AddToClassList("connecting");
             canvas.MarkDirtyRepaint();
         }
 
@@ -422,12 +541,14 @@ namespace Zelda.Editor.Skills
 
         private void FinishConnection(Vector2 worldPosition, bool dragged)
         {
-            string source = connectionSource;
+            string source = connectionSource; int index = connectionIndex;
             foreach (var input in inputs)
                 if (input.Value.worldBound.Contains(worldPosition))
                 {
                     ClearConnection();
-                    NodesConnected?.Invoke(source, input.Key);
+                    if (index == -2) CompletionReconnected?.Invoke(source, input.Key);
+                    else if (index < 0) NodesConnected?.Invoke(source, input.Key);
+                    else TransitionReconnected?.Invoke(source, index, input.Key);
                     return;
                 }
             connectionDragging = false;
@@ -438,32 +559,102 @@ namespace Zelda.Editor.Skills
         private void ConnectInput(string key)
         {
             if (connectionSource == null) return;
-            string source = connectionSource;
+            string source = connectionSource; int index = connectionIndex;
             ClearConnection();
-            NodesConnected?.Invoke(source, key);
+            if (index == -2) CompletionReconnected?.Invoke(source, key);
+            else if (index < 0) NodesConnected?.Invoke(source, key);
+            else TransitionReconnected?.Invoke(source, index, key);
         }
 
         private void ClearConnection()
         {
-            if (connectionSource != null && outputs.TryGetValue(connectionSource, out VisualElement output))
-                output.RemoveFromClassList("connecting");
+            connectionPort?.RemoveFromClassList("connecting");
+            connectionPort = null;
             connectionSource = null;
+            connectionIndex = -1;
             connectionDragging = false;
             canvas.MarkDirtyRepaint();
+        }
+
+        private sealed class PanManipulator : PointerManipulator
+        {
+            private readonly SkillGraphView view;
+            private Vector2 pointerStart, panStart;
+            private int pointerId;
+            private bool active;
+
+            public PanManipulator(SkillGraphView view) => this.view = view;
+
+            protected override void RegisterCallbacksOnTarget()
+            {
+                target.RegisterCallback<PointerDownEvent>(Down, TrickleDown.TrickleDown);
+                target.RegisterCallback<PointerMoveEvent>(Move, TrickleDown.TrickleDown);
+                target.RegisterCallback<PointerUpEvent>(Up, TrickleDown.TrickleDown);
+                target.RegisterCallback<PointerCaptureOutEvent>(CaptureOut);
+                target.RegisterCallback<DetachFromPanelEvent>(Detach);
+            }
+
+            protected override void UnregisterCallbacksFromTarget()
+            {
+                Cancel();
+                target.UnregisterCallback<PointerDownEvent>(Down, TrickleDown.TrickleDown);
+                target.UnregisterCallback<PointerMoveEvent>(Move, TrickleDown.TrickleDown);
+                target.UnregisterCallback<PointerUpEvent>(Up, TrickleDown.TrickleDown);
+                target.UnregisterCallback<PointerCaptureOutEvent>(CaptureOut);
+                target.UnregisterCallback<DetachFromPanelEvent>(Detach);
+            }
+
+            private void Down(PointerDownEvent evt)
+            {
+                if (active || evt.button != 2 || evt.pressedButtons != (1 << 2)) return;
+                active = true;
+                pointerId = evt.pointerId;
+                pointerStart = evt.position;
+                panStart = view.pan;
+                target.CapturePointer(pointerId);
+                evt.StopPropagation();
+            }
+
+            private void Move(PointerMoveEvent evt)
+            {
+                if (!active || !target.HasPointerCapture(evt.pointerId)) return;
+                view.pan = panStart + ((Vector2)evt.position - pointerStart);
+                view.UpdateViewTransform();
+                evt.StopPropagation();
+            }
+
+            private void Up(PointerUpEvent evt)
+            {
+                if (!active || evt.button != 2 || evt.pointerId != pointerId) return;
+                Cancel();
+                evt.StopPropagation();
+            }
+
+            private void Cancel()
+            {
+                if (!active) return;
+                active = false;
+                if (target.HasPointerCapture(pointerId)) target.ReleasePointer(pointerId);
+            }
+
+            private void CaptureOut(PointerCaptureOutEvent evt) => active = false;
+            private void Detach(DetachFromPanelEvent evt) => Cancel();
         }
 
         private sealed class NodeManipulator : PointerManipulator
         {
             private readonly SkillGraphView view;
             private readonly string key, skillKey;
+            private readonly VisualElement node;
             private Vector2 pointerStart, nodeStart;
             private bool active, moved;
 
-            public NodeManipulator(SkillGraphView view, string key, string skillKey)
+            public NodeManipulator(SkillGraphView view, string key, string skillKey, VisualElement node)
             {
                 this.view = view;
                 this.key = key;
                 this.skillKey = skillKey;
+                this.node = node;
             }
 
             protected override void RegisterCallbacksOnTarget()
@@ -484,7 +675,7 @@ namespace Zelda.Editor.Skills
 
             private void Down(PointerDownEvent evt)
             {
-                if (evt.button != 0 || active) return;
+                if (evt.button != 0 || active || evt.target is Button) return;
                 if (evt.clickCount == 2 && !string.IsNullOrEmpty(skillKey))
                 {
                     view.ClearConnection();
@@ -497,7 +688,7 @@ namespace Zelda.Editor.Skills
                 active = true;
                 moved = false;
                 target.CapturePointer(evt.pointerId);
-                target.BringToFront();
+                node.BringToFront();
                 evt.StopPropagation();
             }
 
@@ -506,7 +697,7 @@ namespace Zelda.Editor.Skills
                 if (!active || !target.HasPointerCapture(evt.pointerId)) return;
                 Vector2 delta = (Vector2)evt.position - pointerStart;
                 if (delta.sqrMagnitude > 9f) moved = true;
-                if (moved) view.SetNodePosition(key, new Vector2(Mathf.Max(0f, nodeStart.x + delta.x), Mathf.Max(0f, nodeStart.y + delta.y)));
+                if (moved) view.SetNodePosition(key, new Vector2(Mathf.Max(0f, nodeStart.x + delta.x / view.zoom), Mathf.Max(0f, nodeStart.y + delta.y / view.zoom)));
                 evt.StopPropagation();
             }
 
@@ -526,7 +717,7 @@ namespace Zelda.Editor.Skills
                 if (!active) return;
                 active = false;
                 // A parent callback can rebuild the canvas while this old node is being detached.
-                if (view.nodes.TryGetValue(key, out VisualElement current) && ReferenceEquals(current, target))
+                if (view.nodes.TryGetValue(key, out VisualElement current) && ReferenceEquals(current, node))
                     view.SetNodePosition(key, nodeStart);
             }
         }
@@ -536,14 +727,18 @@ namespace Zelda.Editor.Skills
             private readonly SkillGraphView view;
             private readonly string key;
             private readonly bool output;
+            private readonly int index;
+            private readonly float portY;
             private Vector2 start;
             private bool active;
 
-            public PortManipulator(SkillGraphView view, string key, bool output)
+            public PortManipulator(SkillGraphView view, string key, bool output, int index, float portY)
             {
                 this.view = view;
                 this.key = key;
                 this.output = output;
+                this.index = index;
+                this.portY = portY;
             }
 
             protected override void RegisterCallbacksOnTarget()
@@ -574,7 +769,7 @@ namespace Zelda.Editor.Skills
                 start = evt.position;
                 active = true;
                 target.CapturePointer(evt.pointerId);
-                view.StartConnection(key, start);
+                view.StartConnection(key, index, portY, target, start);
                 evt.StopPropagation();
             }
 

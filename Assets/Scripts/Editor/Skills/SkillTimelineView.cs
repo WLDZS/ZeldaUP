@@ -18,14 +18,17 @@ namespace Zelda.Editor.Skills
         private int duration = 1, selected = -1;
         private int dragged = -1, pointerId, originalStart, originalEnd, previewStart, previewEnd, dragMode;
         private float pointerStart;
+        private int playhead;
+        private bool scrubbing;
 
         public event Action<int> ModuleSelected;
         public event Action<int, int, int> WindowChanged;
+        public event Action<int> TickSelected;
 
         public SkillTimelineView()
         {
             AddToClassList("skill-timeline");
-            tooltip = "拖动条带平移窗口，拖动两端调整起止；时间吸附到整数 Tick。";
+            tooltip = "拖动标尺预览技能；拖动条带或两端调整窗口，时间吸附到整数 Tick。";
             generateVisualContent += Draw;
             RegisterCallback<CustomStyleResolvedEvent>(evt =>
             {
@@ -37,7 +40,7 @@ namespace Zelda.Editor.Skills
             RegisterCallback<PointerDownEvent>(OnPointerDown);
             RegisterCallback<PointerMoveEvent>(OnPointerMove);
             RegisterCallback<PointerUpEvent>(OnPointerUp);
-            RegisterCallback<PointerCaptureOutEvent>(_ => { dragged = -1; MarkDirtyRepaint(); });
+            RegisterCallback<PointerCaptureOutEvent>(_ => { dragged = -1; scrubbing = false; MarkDirtyRepaint(); });
         }
 
         public void Bind(SkillConfigData config, int selectedIndex)
@@ -51,6 +54,12 @@ namespace Zelda.Editor.Skills
         }
 
         public void Select(int index) { selected = index; MarkDirtyRepaint(); }
+        public void SetPlayhead(int tick) { playhead = Mathf.Clamp(tick, 0, duration); MarkDirtyRepaint(); }
+        private void Scrub(float x)
+        {
+            SetPlayhead(Mathf.RoundToInt((x - LabelWidth) / TrackWidth * duration));
+            TickSelected?.Invoke(playhead);
+        }
         private float TrackWidth => Mathf.Max(1, contentRect.width - LabelWidth - 12);
         private float X(int tick) => LabelWidth + (float)tick / duration * TrackWidth;
 
@@ -86,11 +95,20 @@ namespace Zelda.Editor.Skills
                 painter.LineTo(new Vector2(Mathf.Max(left + 2, right), y + 27));
                 painter.LineTo(new Vector2(left, y + 27)); painter.ClosePath(); painter.Fill();
             }
+            painter.strokeColor = selectionColor;
+            painter.lineWidth = 2;
+            painter.BeginPath(); painter.MoveTo(new Vector2(X(playhead), 0));
+            painter.LineTo(new Vector2(X(playhead), contentRect.height)); painter.Stroke();
         }
 
         private void OnPointerDown(PointerDownEvent evt)
         {
             if (evt.button != 0) return;
+            if (evt.localPosition.y < RulerHeight && evt.localPosition.x >= LabelWidth)
+            {
+                scrubbing = true; pointerId = evt.pointerId;
+                this.CapturePointer(pointerId); Scrub(evt.localPosition.x); evt.StopPropagation(); return;
+            }
             int index = Mathf.FloorToInt((evt.localPosition.y - RulerHeight) / RowHeight);
             if (index < 0 || index >= modules.Count) return;
             selected = index;
@@ -109,6 +127,7 @@ namespace Zelda.Editor.Skills
 
         private void OnPointerMove(PointerMoveEvent evt)
         {
+            if (scrubbing && evt.pointerId == pointerId) { Scrub(evt.localPosition.x); evt.StopPropagation(); return; }
             if (dragged < 0 || evt.pointerId != pointerId) return;
             int delta = Mathf.RoundToInt((evt.localPosition.x - pointerStart) / TrackWidth * duration);
             if (dragMode < 0) previewStart = Mathf.Clamp(originalStart + delta, 0, originalEnd - 1);
@@ -124,6 +143,10 @@ namespace Zelda.Editor.Skills
 
         private void OnPointerUp(PointerUpEvent evt)
         {
+            if (scrubbing && evt.pointerId == pointerId)
+            {
+                Scrub(evt.localPosition.x); scrubbing = false; this.ReleasePointer(pointerId); evt.StopPropagation(); return;
+            }
             if (dragged < 0 || evt.pointerId != pointerId) return;
             int index = dragged, start = previewStart, end = previewEnd;
             dragged = -1;

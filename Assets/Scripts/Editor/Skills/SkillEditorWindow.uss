@@ -5,22 +5,27 @@
 .skill-subtitle { opacity: 0.7; margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; }
 .skill-identity > .skill-subtitle { margin-left: 6px; margin-bottom: 0; }
 .skill-split { flex-grow: 1; min-height: 0; }
-.skill-library { min-width: 170px; padding: 4px; }
-.skill-search { margin: 0 0 6px; min-width: 0; }
+.skill-library { min-width: 170px; padding: 4px; overflow: hidden; }
+.skill-search { margin: 0 0 6px; min-width: 0; width: 100%; max-width: 100%; flex-shrink: 1; }
 .skill-search .unity-search-field-base__text-field { min-width: 0; }
 .skill-library-heading { flex-direction: row; align-items: center; margin: 6px 0 4px; }
 .skill-library-heading > .skill-heading { flex-grow: 1; margin: 0; }
 .skill-add { min-width: 22px; }
 .skill-library-list { flex-grow: 1; min-height: 80px; }
-.skill-library-item { padding-left: 6px; justify-content: center; }
+.skill-library-item { justify-content: center; }
 .skill-library-item #key { opacity: 0.7; }
-.skill-library-list .unity-collection-view__item > .unity-label { padding-left: 6px; -unity-text-align: middle-left; }
+.skill-library-item > .unity-label { overflow: hidden; text-overflow: ellipsis; }
 .skill-workspace { flex-grow: 1; min-width: 260px; min-height: 0; }
+.skill-preview-target { margin: 4px 6px; }
+.skill-preview-target .unity-base-field__label { min-width: 90px; }
+.skill-preview-pane { min-height: 210px; }
+.skill-content-pane { flex-grow: 1; min-height: 200px; }
+.skill-preview-viewport { flex-grow: 1; min-height: 140px; overflow: hidden; }
+.skill-preview-status { flex-grow: 1; flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; -unity-text-align: middle-right; }
 .skill-workbar { flex-shrink: 0; }
 .skill-workbar-title { flex-grow: 1; padding-left: 4px; }
-.skill-module-list { height: 128px; min-height: 60px; }
-.skill-module-list .unity-label { padding-left: 6px; -unity-text-align: middle-left; }
-.skill-timeline-heading { flex-direction: row; align-items: center; padding: 6px 8px; margin-top: 6px; }
+.skill-module-list { height: 96px; min-height: 32px; flex-shrink: 1; }
+.skill-timeline-heading { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 6px 8px; margin-top: 6px; flex-shrink: 0; }
 .skill-timeline-heading > .skill-heading { flex-grow: 1; margin: 0; }
 .skill-timing { opacity: 0.7; }
 .skill-timeline-scroll { flex-grow: 1; min-height: 100px; margin: 0 6px 6px; }

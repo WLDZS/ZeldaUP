@@ -3,14 +3,20 @@
     min-height: 260px;
 }
 
-.skill-graph-scroll {
+.skill-graph-viewport {
+    --graph-grid-color: var(--unity-colors-default-text);
     flex-grow: 1;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--unity-colors-window-background);
 }
 
 .skill-graph-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
     --graph-text-color: var(--unity-colors-default-text);
     --graph-selection-color: var(--unity-colors-input_field-border-focus);
-    --graph-disabled-color: var(--unity-colors-label-text-disabled);
     --graph-warning-color: var(--unity-colors-warning-text);
     color: var(--unity-colors-default-text);
 }
@@ -19,55 +25,81 @@
     position: absolute;
     left: 0;
     top: 0;
-    width: 180px;
-    height: 82px;
-    margin-left: 0;
-    margin-right: 0;
-    margin-top: 0;
-    margin-bottom: 0;
-    padding-left: 0;
-    padding-right: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    border-left-width: 1px;
-    border-right-width: 1px;
-    border-top-width: 1px;
-    border-bottom-width: 1px;
+    width: 260px;
+    margin: 0;
+    padding: 0;
+    border-width: 1px;
+    border-color: var(--unity-colors-window-border);
+    background-color: var(--unity-colors-window-background);
+    border-radius: 5px;
 }
 
 .skill-graph-node.selected {
-    border-left-color: var(--unity-colors-input_field-border-focus);
-    border-right-color: var(--unity-colors-input_field-border-focus);
-    border-top-color: var(--unity-colors-input_field-border-focus);
-    border-bottom-color: var(--unity-colors-input_field-border-focus);
+    border-color: var(--unity-colors-input_field-border-focus);
+}
+
+.skill-graph-node-header {
+    height: 30px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    background-color: var(--unity-colors-button-background);
 }
 
 .skill-graph-node-title {
-    height: 25px;
-    padding-left: 7px;
-    padding-right: 7px;
+    margin: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    height: 30px;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 14px;
     -unity-font-style: bold;
     -unity-text-align: middle-left;
     overflow: hidden;
     white-space: nowrap;
 }
 
-.skill-graph-node-content {
-    flex-grow: 1;
+.skill-graph-node-badge {
+    margin: 0 5px 0 0;
+    padding: 1px 4px;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: var(--unity-colors-input_field-border-focus);
+    color: var(--unity-colors-default-text);
+    -unity-font-style: bold;
+}
+
+.skill-graph-node-info {
+    margin: 0;
+    height: 26px;
+    flex-shrink: 0;
+    padding-left: 8px;
+    -unity-text-align: middle-left;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.skill-graph-row {
+    height: 28px;
+    flex-shrink: 0;
     flex-direction: row;
     align-items: center;
 }
 
-.skill-graph-node-name {
+.skill-graph-row-text {
+    margin: 0;
     flex-grow: 1;
-    overflow: hidden;
-    white-space: normal;
-    -unity-text-align: middle-center;
+    padding-left: 8px;
+    -unity-text-align: middle-left;
 }
 
 .skill-graph-port {
+    margin: 0;
     width: 20px;
-    height: 24px;
+    height: 28px;
+    flex-shrink: 0;
     -unity-text-align: middle-center;
 }
 
@@ -75,15 +107,26 @@
     background-color: var(--unity-colors-highlight-background);
 }
 
-.skill-graph-edge {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 92px;
-    height: 21px;
-    min-height: 21px;
-    margin-left: 0;
-    margin-right: 0;
-    margin-top: 0;
-    margin-bottom: 0;
+.skill-graph-transition, .skill-graph-completion {
+    flex-grow: 1;
+    height: 24px;
+    min-height: 0;
+    margin: 0;
+    -unity-text-align: middle-left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.skill-graph-completion {
+    flex-grow: 1;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.skill-graph-transition.selected {
+    border-color: var(--unity-colors-input_field-border-focus);
+}
+
+.skill-graph-transition.missing, .skill-graph-completion.missing, .skill-graph-node.duplicate {
+    color: var(--unity-colors-warning-text);
 }

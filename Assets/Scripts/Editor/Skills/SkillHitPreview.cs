@@ -1,0 +1,232 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using Zelda.Editor.Preview;
+using Zelda.Simulation.Configs;
+using Zelda.Simulation.Math;
+
+namespace Zelda.Editor.Skills
+{
+    /// <summary>在独立预览场景采样动画和绘制检测器。</summary>
+    internal sealed class SkillHitPreview : IDisposable
+    {
+        private readonly ModelPreviewViewport viewport = new ModelPreviewViewport();
+        private PreviewRenderUtility preview => viewport.Renderer;
+        private bool disposed;
+        private readonly Dictionary<string, Transform> anchors = new(StringComparer.Ordinal);
+        private GameObject model, sourcePrefab;
+        private Transform[] bones = Array.Empty<Transform>();
+        private Vector3[] positions, scales;
+        private Quaternion[] rotations;
+        private Animator animator;
+        private CharacterAnimSet animSet;
+        private CharacterAnimSet previewAnimationSet;
+        private Transform weapon, hand, sheath, weaponParent;
+        private SkillConfigData skill;
+        private HitDetectorData detector;
+        private string detectorKey;
+        private int tick;
+        private bool validShape;
+        public string Status { get; private set; } = "";
+        public bool IsHitActive => detector != null && skill?.Modules?.Any(m => m.Type == "Hit"
+            && m.DetectorKey == detectorKey && tick >= m.StartTick && tick < m.EndTick) == true;
+        public Vector3? AnchorWorldPosition => detector != null && anchors.TryGetValue(detector.AnchorPath ?? "", out Transform anchor)
+            ? anchor.position : (Vector3?)null;
+        public Matrix4x4? DetectorWorldMatrix => validShape && detector != null && anchors.TryGetValue(detector.AnchorPath ?? "", out Transform anchor)
+            ? anchor.localToWorldMatrix * Matrix4x4.TRS(
+                new Vector3(F(detector.PositionXRaw), F(detector.PositionYRaw), F(detector.PositionZRaw)),
+                new Quaternion(F(detector.RotationXRaw), F(detector.RotationYRaw), F(detector.RotationZRaw), F(detector.RotationWRaw)).normalized, Vector3.one)
+            : (Matrix4x4?)null;
+        public float? NormalizedPhase { get; private set; }
+        public void Refresh(GameObject prefab, string skillKey, SkillConfigData skill,
+            string detectorKey, HitDetectorData detector, int tick, CharacterAnimSet animationSet = null)
+        {
+            bool changed = sourcePrefab != prefab;
+            sourcePrefab = prefab; this.skill = skill; this.detectorKey = detectorKey;
+            previewAnimationSet = animationSet;
+            this.detector = detector; this.tick = Mathf.Clamp(tick, 0, Mathf.Max(0, skill?.DurationTicks ?? tick));
+            if (disposed) return;
+            if (changed) BuildModel();
+            Sample();
+            if (changed) FrameModel();
+        }
+
+        public string[] GetAnchorPaths() => anchors.Keys.OrderBy(path => path, StringComparer.Ordinal).ToArray();
+
+        public void FrameModel()
+        {
+            Bounds bounds = new Bounds(Vector3.up, Vector3.one * 2f);
+            if (model != null)
+            {
+                var renderers = model.GetComponentsInChildren<Renderer>(true);
+                if (renderers.Length > 0)
+                {
+                    bounds = renderers[0].bounds;
+                    foreach (var renderer in renderers.Skip(1)) bounds.Encapsulate(renderer.bounds);
+                }
+            }
+            viewport.Frame(bounds);
+        }
+
+        public void Dispose()
+        {
+            if (disposed) return;
+            disposed = true;
+            if (model != null) UnityEngine.Object.DestroyImmediate(model);
+            model = null;
+            viewport.Dispose();
+        }
+
+        private void BuildModel()
+        {
+            if (model != null) UnityEngine.Object.DestroyImmediate(model);
+            model = null; animator = null; animSet = null; weapon = hand = sheath = weaponParent = null;
+            anchors.Clear(); bones = Array.Empty<Transform>();
+            if (sourcePrefab == null) return;
+            model = preview.InstantiatePrefabInScene(sourcePrefab);
+            PrefabUtility.UnpackPrefabInstance(model, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            model.hideFlags = HideFlags.DontSave;
+            foreach (MonoBehaviour behaviour in model.GetComponentsInChildren<MonoBehaviour>(true)) behaviour.enabled = false;
+            foreach (Animator item in model.GetComponentsInChildren<Animator>(true)) item.enabled = false;
+            foreach (Cloth cloth in model.GetComponentsInChildren<Cloth>(true)) cloth.enabled = false;
+            var view = model.GetComponent<PlayerAnimView>();
+            if (view != null)
+            {
+                var so = new SerializedObject(view);
+                animator = so.FindProperty("animator").objectReferenceValue as Animator;
+                animSet = so.FindProperty("animationSet").objectReferenceValue as CharacterAnimSet;
+                weapon = so.FindProperty("weapon").objectReferenceValue as Transform;
+                hand = so.FindProperty("handSocket").objectReferenceValue as Transform;
+                sheath = so.FindProperty("sheathSocket").objectReferenceValue as Transform;
+                weaponParent = weapon != null ? weapon.parent : null;
+            }
+            if (animator == null) animator = model.GetComponentInChildren<Animator>(true);
+            bones = model.GetComponentsInChildren<Transform>(true);
+            positions = bones.Select(t => t.localPosition).ToArray();
+            rotations = bones.Select(t => t.localRotation).ToArray();
+            scales = bones.Select(t => t.localScale).ToArray();
+            foreach (Transform bone in bones)
+            {
+                string path = AnimationUtility.CalculateTransformPath(bone, model.transform);
+                anchors.Add(path, bone);
+            }
+        }
+
+        private void Sample()
+        {
+            Status = ""; NormalizedPhase = null;
+            validShape = false;
+            if (model == null) { Status = "请选择角色预制体。"; return; }
+            if (skill != null)
+            {
+                try { skill.ToConfig("preview"); }
+                catch (ArgumentException error) { Status = error.Message; return; }
+            }
+            if (detector != null)
+            {
+                try { detector.ToConfig(string.IsNullOrEmpty(detectorKey) ? "preview" : detectorKey); validShape = true; }
+                catch (ArgumentException error) { Status = error.Message; return; }
+            }
+            if (weapon != null && weaponParent != null) weapon.SetParent(weaponParent, false);
+            for (int i = 0; i < bones.Length; i++)
+            {
+                bones[i].localPosition = positions[i]; bones[i].localRotation = rotations[i]; bones[i].localScale = scales[i];
+            }
+            var active = skill?.Modules?.Where(m => m.Type == "Animation" && tick >= m.StartTick && tick < m.EndTick).ToArray()
+                ?? Array.Empty<SkillModuleData>();
+            // 时间轴终点显示片段末姿势，Hit 窗口仍遵守半开区间。
+            if (active.Length == 0 && skill != null && tick == skill.DurationTicks)
+                active = skill.Modules.Where(m => m.Type == "Animation" && m.EndTick == tick).ToArray();
+            if (active.Length > 1) Status = "多个动画同时生效；当前预览不能还原混合。";
+            else if (active.Length == 1)
+            {
+                var module = active[0];
+                CharacterAnimSet selectedSet = previewAnimationSet != null ? previewAnimationSet : animSet;
+                CharacterAnimSet.SkillAnimationBinding? binding = selectedSet?.SkillAnimations?.FirstOrDefault(b => b.Key == module.AnimationKey);
+                if (animator == null || !binding.HasValue || binding.Value.Clip == null) Status = "动画绑定或片段不存在。";
+                else if (binding.Value.Layer != 0) Status = "上身动画需要底层动作上下文；当前预览不能还原混合。";
+                else
+                {
+                    var b = binding.Value; AnimationClip clip = b.Clip;
+                    foreach (var slot in selectedSet.Clips ?? Array.Empty<CharacterAnimSet.ClipBinding>())
+                        if (slot.Original == clip && slot.Replacement != null) { clip = slot.Replacement; break; }
+                    float phase = (float)(tick - module.StartTick) / (module.EndTick - module.StartTick);
+                    float end = b.ClipEndNormalized <= 0 ? 1f : b.ClipEndNormalized;
+                    NormalizedPhase = Mathf.Clamp01(phase) * end;
+                    clip.SampleAnimation(animator.gameObject, NormalizedPhase.Value * clip.length);
+                }
+            }
+            // 按模块配置顺序与运行时一致，后一个活动 Move 覆盖前一个当 Tick 指令。
+            if (skill?.Modules != null)
+            {
+                var moves = skill.Modules.Where(m => m.Type == "Move")
+                    .Select(m => new MoveModuleConfig(m.StartTick, m.EndTick, Fix64.FromRaw(m.SpeedRaw),
+                        Fix64.FromRaw(m.EndSpeedRaw), m.AllowTurn)).ToArray();
+                Fix64 distance = Fix64.Zero;
+                Fix64 step = Fix64.FromRatio(1, 64);
+                int last = Math.Min(tick, skill.DurationTicks - 1);
+                for (int t = 0; t <= last; t++)
+                {
+                    Fix64 speed = Fix64.Zero;
+                    foreach (var move in moves)
+                        if (t >= move.StartTick && t < move.EndTick) speed = move.GetSpeed(t - move.StartTick);
+                    distance += speed * step;
+                }
+                Vector3 forward = Vector3.ProjectOnPlane(model.transform.forward, Vector3.up).normalized;
+                model.transform.position += forward * distance.ToFloat();
+            }
+            var weaponModule = skill?.Modules?.Where(m => m.Type == "Weapon" && m.StartTick <= tick)
+                .OrderBy(m => m.StartTick).LastOrDefault();
+            if (weapon != null && hand != null && sheath != null)
+            {
+                bool drawn = weaponModule != null ? weaponModule.WeaponDrawn
+                    : skill?.Modules?.Any(m => m.Type == "Hit") == true;
+                weapon.SetParent(drawn ? hand : sheath, false);
+                weapon.localPosition = Vector3.zero; weapon.localRotation = Quaternion.identity; weapon.localScale = Vector3.one;
+            }
+            if (detector != null && !anchors.ContainsKey(detector.AnchorPath ?? ""))
+                Status = "挂点不存在：" + detector.AnchorPath;
+        }
+
+        public void Draw(Rect rect) => viewport.Draw(rect, DrawDetector);
+
+        private void DrawDetector()
+        {
+            if (!validShape || detector == null || model == null || !DetectorWorldMatrix.HasValue) return;
+            using (new Handles.DrawingScope(IsHitActive ? Handles.selectedColor : Handles.secondaryColor, DetectorWorldMatrix.Value))
+            {
+                if (detector.Shape == HitDetectorShape.Box)
+                    Handles.DrawWireCube(Vector3.zero, new Vector3(F(detector.SizeXRaw), F(detector.SizeYRaw), F(detector.SizeZRaw)));
+                else if (detector.Shape == HitDetectorShape.Sphere) DrawSphere(F(detector.RadiusRaw));
+                else if (detector.Shape == HitDetectorShape.Capsule) DrawCapsule(F(detector.RadiusRaw), F(detector.HeightRaw), detector.Axis);
+            }
+        }
+
+        private static float F(long raw) => Fix64.FromRaw(raw).ToFloat();
+        private static void DrawSphere(float radius)
+        {
+            Handles.DrawWireDisc(Vector3.zero, Vector3.right, radius);
+            Handles.DrawWireDisc(Vector3.zero, Vector3.up, radius);
+            Handles.DrawWireDisc(Vector3.zero, Vector3.forward, radius);
+        }
+        private static void DrawCapsule(float radius, float height, int axis)
+        {
+            Vector3 direction = axis == 0 ? Vector3.right : axis == 2 ? Vector3.forward : Vector3.up;
+            Vector3 side = axis == 0 ? Vector3.up : Vector3.right;
+            Vector3 cross = Vector3.Cross(direction, side);
+            float half = Mathf.Max(0, height * .5f - radius);
+            Vector3 top = direction * half, bottom = -top;
+            Handles.DrawWireDisc(top, direction, radius); Handles.DrawWireDisc(bottom, direction, radius);
+            foreach (Vector3 v in new[] { side, cross })
+            {
+                Handles.DrawLine(top + v * radius, bottom + v * radius);
+                Handles.DrawLine(top - v * radius, bottom - v * radius);
+                Vector3 normal = Vector3.Cross(v, direction);
+                Handles.DrawWireArc(top, normal, v, 180, radius);
+                Handles.DrawWireArc(bottom, normal, -v, 180, radius);
+            }
+        }
+    }
+}
