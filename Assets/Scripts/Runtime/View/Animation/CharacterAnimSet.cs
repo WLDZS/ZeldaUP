@@ -28,6 +28,21 @@ public sealed class CharacterAnimSet : ScriptableObject
         public int Layer;
         [Range(0f, 1f), InspectorName("片段结束进度"), Tooltip("0 使用完整片段；其他值按此比例截取末尾。")]
         public float ClipEndNormalized;
+        [InspectorName("移动时状态路径"), Tooltip("可选：移动时使用同一技能相位播放的状态。")]
+        public string MovingState;
+        [Min(0), InspectorName("移动时控制器层")]
+        public int MovingLayer;
+    }
+
+    [Serializable]
+    public struct WeaponLayerWeight
+    {
+        [InspectorName("控制器层名称")]
+        public string Layer;
+        [Range(0f, 1f), InspectorName("持武器权重")]
+        public float HoldWeight;
+        [Range(0f, 1f), InspectorName("技能权重")]
+        public float SkillWeight;
     }
 
     [InspectorName("基础动画控制器")]
@@ -42,12 +57,22 @@ public sealed class CharacterAnimSet : ScriptableObject
     public SkillAnimationBinding[] SkillAnimations = Array.Empty<SkillAnimationBinding>();
 
     // 提取的 FadeFrame/FadeIn 数据在 Unity 中的映射，不代表原版唯一的淡出秒数。
-    [Header("技能与持剑过渡")]
+    [Header("技能与武器姿态")]
+    [InspectorName("武器主层"), Tooltip("为空时不使用武器姿态叠加。")]
+    public string WeaponLayer = "";
+    [InspectorName("空姿态状态完整路径")]
+    public string WeaponEmptyState = "";
+    [InspectorName("持武器待机状态完整路径")]
+    public string WeaponIdleState = "";
+    [InspectorName("持武器移动状态完整路径")]
+    public string WeaponMovingState = "";
+    [InspectorName("武器叠加层权重")]
+    public WeaponLayerWeight[] WeaponLayerWeights = Array.Empty<WeaponLayerWeight>();
     [Min(0f), InspectorName("技能退出混合时间 (s)")]
     public float SkillExitBlendTime = 4f / 30f;
-    [Min(0f), InspectorName("持剑待机混合时间 (s)")]
+    [Min(0f), InspectorName("持武器待机混合时间 (s)")]
     public float WeaponWaitBlendTime = 8f / 30f;
-    [Min(0f), InspectorName("持剑移动混合时间 (s)")]
+    [Min(0f), InspectorName("持武器移动混合时间 (s)")]
     public float WeaponMoveBlendTime = 3f / 30f;
 
     [Header("动画参考速度")]
@@ -104,11 +129,31 @@ public sealed class CharacterAnimSet : ScriptableObject
 
         var skillKeys = new HashSet<string>(StringComparer.Ordinal);
         foreach (SkillAnimationBinding binding in SkillAnimations ?? Array.Empty<SkillAnimationBinding>())
+        {
             if (string.IsNullOrWhiteSpace(binding.Key) || string.IsNullOrWhiteSpace(binding.State)
                 || binding.Clip == null || !controllerClips.Contains(binding.Clip) || !skillKeys.Add(binding.Key)
                 || binding.Layer < 0 || binding.ClipEndNormalized < 0f || float.IsNaN(binding.ClipEndNormalized)
                 || float.IsInfinity(binding.ClipEndNormalized) || binding.ClipEndNormalized > 1f)
                 throw new InvalidOperationException($"动画配置 {name} 的技能动画 Key、片段、控制器层或结束进度无效。");
+
+            if (!string.IsNullOrEmpty(binding.MovingState) && (string.IsNullOrWhiteSpace(binding.MovingState) || binding.MovingLayer < 0))
+                throw new InvalidOperationException($"动画配置 {name} 的移动技能状态或层无效。");
+        }
+
+        var weaponLayers = new HashSet<string>(StringComparer.Ordinal);
+        foreach (WeaponLayerWeight layer in WeaponLayerWeights ?? Array.Empty<WeaponLayerWeight>())
+            if (string.IsNullOrWhiteSpace(layer.Layer) || !weaponLayers.Add(layer.Layer)
+                || !UnitWeight(layer.HoldWeight) || !UnitWeight(layer.SkillWeight))
+                throw new InvalidOperationException($"动画配置 {name} 的武器层名称或权重无效。");
+        if (!string.IsNullOrEmpty(WeaponLayer))
+        {
+            if (string.IsNullOrWhiteSpace(WeaponLayer) || !weaponLayers.Contains(WeaponLayer)
+                || string.IsNullOrWhiteSpace(WeaponEmptyState) || string.IsNullOrWhiteSpace(WeaponIdleState)
+                || string.IsNullOrWhiteSpace(WeaponMovingState))
+                throw new InvalidOperationException($"动画配置 {name} 的武器主层或状态不完整。");
+        }
+        else if (weaponLayers.Count != 0)
+            throw new InvalidOperationException($"动画配置 {name} 未指定武器主层。");
 
         if (!Positive(WalkReferenceSpeed) || !Positive(RunReferenceSpeed)
             || !Positive(MinimumPlaybackRate) || !Positive(MaximumPlaybackRate)
@@ -126,6 +171,7 @@ public sealed class CharacterAnimSet : ScriptableObject
     /// <summary>只在绑定或重新绑定时创建映射；按片段对象匹配，不依赖片段名称。</summary>
     public List<KeyValuePair<AnimationClip, AnimationClip>> CreateOverrides()
     {
+        Validate();
         var result = new List<KeyValuePair<AnimationClip, AnimationClip>>(Clips.Length);
         foreach (ClipBinding binding in Clips)
             result.Add(new KeyValuePair<AnimationClip, AnimationClip>(binding.Original,
@@ -135,4 +181,5 @@ public sealed class CharacterAnimSet : ScriptableObject
 
     private static bool NonNegative(float value) => !float.IsNaN(value) && !float.IsInfinity(value) && value >= 0f;
     private static bool Positive(float value) => NonNegative(value) && value > 0f;
+    private static bool UnitWeight(float value) => NonNegative(value) && value <= 1f;
 }

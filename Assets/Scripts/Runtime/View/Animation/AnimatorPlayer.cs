@@ -26,9 +26,6 @@ public sealed class AnimatorPlayer : IDisposable
     private static readonly int SkillResumeMovingId = Animator.StringToHash("SkillResumeMoving");
     private static readonly int WeaponDrawnId = Animator.StringToHash("WeaponDrawn");
     private static readonly int WeaponMoveAmountId = Animator.StringToHash("WeaponMoveAmount");
-    private static readonly int UpperEmptyId = Animator.StringToHash("WeaponUpper.Empty");
-    private static readonly int UpperIdleId = Animator.StringToHash("WeaponUpper.HoldIdle");
-    private static readonly int UpperRunId = Animator.StringToHash("WeaponUpper.HoldRun");
 
     // 角色绑定与覆盖控制器
     private readonly Animator animator;
@@ -38,11 +35,19 @@ public sealed class AnimatorPlayer : IDisposable
     private readonly Transform leftToe, rightToe;
     private readonly Dictionary<string, SkillPlayback> skillStates = new Dictionary<string, SkillPlayback>(StringComparer.Ordinal);
     private readonly int upperLayer;
-    private readonly int spine1Layer, spine2Layer;
+    private readonly int upperEmptyId, upperIdleId, upperRunId;
+    private readonly WeaponLayerState[] weaponLayers;
+
+    private sealed class WeaponLayerState
+    {
+        public int Index;
+        public float Hold, Skill, Weight, From, Target;
+    }
 
     private readonly struct SkillPlayback
     {
         public readonly int State, Layer, Phase;
+        public readonly int MovingState, MovingLayer;
         public readonly float ClipEnd;
 
         public SkillPlayback(CharacterAnimSet.SkillAnimationBinding binding)
@@ -51,6 +56,14 @@ public sealed class AnimatorPlayer : IDisposable
             Phase = Animator.StringToHash("SkillTime_" + binding.Key);
             Layer = binding.Layer;
             ClipEnd = binding.ClipEndNormalized <= 0f ? 1f : binding.ClipEndNormalized;
+            MovingState = string.IsNullOrEmpty(binding.MovingState) ? 0 : Animator.StringToHash(binding.MovingState);
+            MovingLayer = binding.MovingLayer;
+        }
+
+        public SkillPlayback(SkillPlayback source, int state, int layer)
+        {
+            State = state; Layer = layer; Phase = source.Phase; ClipEnd = source.ClipEnd;
+            MovingState = source.MovingState; MovingLayer = source.MovingLayer;
         }
     }
 
@@ -61,7 +74,6 @@ public sealed class AnimatorPlayer : IDisposable
     private bool weaponDrawn, upperSkillActive;
     private bool resumeMoving, isMoving, wasFullBody, hadSkill;
     private int lastSkillState, lastSkillLayer;
-    private Vector3 upperWeight, upperWeightFrom, upperWeightTarget;
     private float upperWeightElapsed, upperWeightDuration;
     private bool disposed;
 
@@ -87,19 +99,38 @@ public sealed class AnimatorPlayer : IDisposable
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
             animator.updateMode = AnimatorUpdateMode.Normal;
-            upperLayer = animator.GetLayerIndex("WeaponUpper");
-            spine1Layer = animator.GetLayerIndex("WeaponSpine1");
-            spine2Layer = animator.GetLayerIndex("WeaponSpine2");
+            upperLayer = string.IsNullOrEmpty(settings.WeaponLayer) ? -1 : animator.GetLayerIndex(settings.WeaponLayer);
+            var configuredLayers = settings.WeaponLayerWeights ?? Array.Empty<CharacterAnimSet.WeaponLayerWeight>();
+            weaponLayers = new WeaponLayerState[configuredLayers.Length];
+            if (!string.IsNullOrEmpty(settings.WeaponLayer) && upperLayer <= 0)
+                throw new InvalidOperationException($"武器动画层不存在或为基础层：{settings.WeaponLayer}。");
+            for (int i = 0; i < configuredLayers.Length; i++)
+            {
+                var binding = configuredLayers[i];
+                int index = animator.GetLayerIndex(binding.Layer);
+                if (index <= 0)
+                    throw new InvalidOperationException($"武器动画层不存在或为基础层：{binding.Layer}。");
+                weaponLayers[i] = new WeaponLayerState { Index = index, Hold = binding.HoldWeight, Skill = binding.SkillWeight };
+            }
+            upperEmptyId = Animator.StringToHash(settings.WeaponEmptyState ?? "");
+            upperIdleId = Animator.StringToHash(settings.WeaponIdleState ?? "");
+            upperRunId = Animator.StringToHash(settings.WeaponMovingState ?? "");
+            if (upperLayer >= 0 && (!animator.HasState(upperLayer, upperEmptyId) || !animator.HasState(upperLayer, upperIdleId)
+                || !animator.HasState(upperLayer, upperRunId)))
+                throw new InvalidOperationException("武器主层的空姿态、待机或移动状态不存在。");
             var floatParameters = new HashSet<int>();
             foreach (AnimatorControllerParameter parameter in animator.parameters)
                 if (parameter.type == AnimatorControllerParameterType.Float) floatParameters.Add(parameter.nameHash);
             foreach (var pair in skillStates)
             {
-                if (pair.Value.Layer < 0 || pair.Value.Layer >= animator.layerCount
+                if (pair.Value.Layer >= animator.layerCount
                     || !animator.HasState(pair.Value.Layer, pair.Value.State))
                     throw new InvalidOperationException($"技能动画 {pair.Key} 的控制器层或状态不存在。");
                 if (!floatParameters.Contains(pair.Value.Phase))
                     throw new InvalidOperationException($"技能动画 {pair.Key} 缺少 Float 类型的独立相位参数。");
+                if (pair.Value.MovingState != 0 && (pair.Value.MovingLayer >= animator.layerCount
+                    || !animator.HasState(pair.Value.MovingLayer, pair.Value.MovingState)))
+                    throw new InvalidOperationException($"技能动画 {pair.Key} 的移动状态或控制器层不存在。");
             }
         }
         catch
@@ -166,8 +197,13 @@ public sealed class AnimatorPlayer : IDisposable
     {
         SkillPlayback playback = default;
         bool active = !string.IsNullOrEmpty(key) && skillStates.TryGetValue(key, out playback);
+        if (active && resumeMoving && playback.MovingState != 0)
+            playback = new SkillPlayback(playback, playback.MovingState, playback.MovingLayer);
         bool fullBody = active && playback.Layer == 0;
-        bool upper = active && upperLayer >= 0 && playback.Layer == upperLayer;
+        bool upper = false;
+        if (active && !fullBody)
+            foreach (WeaponLayerState layer in weaponLayers)
+                if (playback.Layer == layer.Index) { upper = true; break; }
         if (wasFullBody && !fullBody) animator.ResetTrigger(JumpId);
         wasFullBody = fullBody;
         if (skillStates.Count > 0) animator.SetBool(SkillActiveId, fullBody);
@@ -176,30 +212,35 @@ public sealed class AnimatorPlayer : IDisposable
             float duration = resumeMoving ? settings.WeaponMoveBlendTime : settings.WeaponWaitBlendTime;
             if (upperSkillActive && !upper)
             {
-                int destination = !fullBody && weaponDrawn ? (isMoving ? UpperRunId : UpperIdleId) : UpperEmptyId;
+                int destination = !fullBody && weaponDrawn ? (isMoving ? upperRunId : upperIdleId) : upperEmptyId;
                 if (snap || duration <= 0f) animator.Play(destination, upperLayer, 0f);
                 else animator.CrossFadeInFixedTime(destination, duration, upperLayer);
             }
             upperSkillActive = upper;
-            // 原版右臂组的脊柱权重映射到独立同步层，是 Unity 中的近似实现。
-            Vector3 target = fullBody ? Vector3.zero : upper ? Vector3.one
-                : weaponDrawn ? new Vector3(1f, 0.125f, 0.25f) : Vector3.zero;
-            if (target != upperWeightTarget)
+            bool changed = false;
+            foreach (WeaponLayerState layer in weaponLayers)
             {
-                upperWeightFrom = upperWeight;
-                upperWeightTarget = target;
+                float target = fullBody ? 0f : upper ? layer.Skill : weaponDrawn ? layer.Hold : 0f;
+                if (target != layer.Target) changed = true;
+            }
+            if (changed)
+            {
+                foreach (WeaponLayerState layer in weaponLayers)
+                {
+                    layer.From = layer.Weight;
+                    layer.Target = fullBody ? 0f : upper ? layer.Skill : weaponDrawn ? layer.Hold : 0f;
+                }
                 upperWeightElapsed = 0f;
                 upperWeightDuration = duration;
             }
-            if (snap || fullBody || upperWeightDuration <= 0f) upperWeight = target;
-            else
-            {
+            if (!snap && !fullBody && upperWeightDuration > 0f)
                 upperWeightElapsed += Mathf.Max(0f, deltaTime);
-                upperWeight = Vector3.Lerp(upperWeightFrom, target, upperWeightElapsed / upperWeightDuration);
+            foreach (WeaponLayerState layer in weaponLayers)
+            {
+                layer.Weight = snap || fullBody || upperWeightDuration <= 0f ? layer.Target
+                    : Mathf.Lerp(layer.From, layer.Target, upperWeightElapsed / upperWeightDuration);
+                animator.SetLayerWeight(layer.Index, layer.Weight);
             }
-            animator.SetLayerWeight(upperLayer, upperWeight.x);
-            if (spine1Layer >= 0) animator.SetLayerWeight(spine1Layer, upperWeight.y);
-            if (spine2Layer >= 0) animator.SetLayerWeight(spine2Layer, upperWeight.z);
         }
         if (active)
         {

@@ -76,41 +76,71 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: e229dd767ed2c45aa8ebbaeb39d72b44, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    MovingState: 
+    MovingLayer: 0
   - Key: sword_attack_02
     State: Base Layer.Skill_sword_attack_02
     Clip: {fileID: 7400000, guid: 479d8118f4a0e4ddba994e11abd13e3d, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    MovingState: 
+    MovingLayer: 0
   - Key: sword_attack_03
     State: Base Layer.Skill_sword_attack_03
     Clip: {fileID: 7400000, guid: 089858b04505e47b48fa5396b27f4ef4, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    MovingState: 
+    MovingLayer: 0
   - Key: sword_attack_04
     State: Base Layer.Skill_sword_attack_04
     Clip: {fileID: 7400000, guid: ebe9a5a12afd6458c9961e7584744109, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    MovingState: 
+    MovingLayer: 0
   - Key: sword_attack_run
     State: Base Layer.Skill_sword_attack_run
     Clip: {fileID: 7400000, guid: 9b505e82f85eb40ae931224dda069ac1, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    MovingState: 
+    MovingLayer: 0
   - Key: sword_draw
     State: Base Layer.Skill_sword_draw
     Clip: {fileID: 7400000, guid: 73683308a3c2241f982d786bd79c6e5b, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    MovingState: WeaponUpper.Skill_sword_draw_moving
+    MovingLayer: 1
   - Key: sword_draw_run
     State: WeaponUpper.Skill_sword_draw_run
     Clip: {fileID: 7400000, guid: d0c77b82fb7844ee99eb6688ef9888eb, type: 2}
     Layer: 1
     ClipEndNormalized: 0.375
+    MovingState: 
+    MovingLayer: 0
   - Key: sword_sheath_run
     State: WeaponUpper.Skill_sword_sheath_run
     Clip: {fileID: 7400000, guid: b28fb9cac63434c4d829c94a90e0fad9, type: 2}
     Layer: 1
     ClipEndNormalized: 0.5416667
+    MovingState: 
+    MovingLayer: 0
+  WeaponLayer: WeaponUpper
+  WeaponEmptyState: WeaponUpper.Empty
+  WeaponIdleState: WeaponUpper.HoldIdle
+  WeaponMovingState: WeaponUpper.HoldRun
+  WeaponLayerWeights:
+  - Layer: WeaponUpper
+    HoldWeight: 1
+    SkillWeight: 1
+  - Layer: WeaponSpine1
+    HoldWeight: 0.125
+    SkillWeight: 1
+  - Layer: WeaponSpine2
+    HoldWeight: 0.25
+    SkillWeight: 1
   SkillExitBlendTime: 0.13333334
   WeaponWaitBlendTime: 0.26666668
   WeaponMoveBlendTime: 0.1
