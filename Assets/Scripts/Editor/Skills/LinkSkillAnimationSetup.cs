@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Zelda.Editor.Skills
 {
-    /// <summary>为 Link 配置单手剑动画、上身层和项目使用的收刀挂点；可重复执行。</summary>
+    /// <summary>为 Link 配置单手剑动画、上身层和原版收刀挂点；可重复执行。</summary>
     public static class LinkSkillAnimationSetup
     {
         private const string AnimationSetPath = "Assets/GameAsset/Characters/Link/Animations/LinkAnimationSet.asset";
@@ -46,7 +46,6 @@ namespace Zelda.Editor.Skills
         {
             var settings = Required<CharacterAnimSet>(AnimationSetPath);
             var controller = Required<AnimatorController>(ControllerPath);
-            var playerPrefab = Required<GameObject>(PlayerPrefabPath);
             var sword = Required<GameObject>(SwordPrefabPath);
             var sheath = Required<GameObject>(SheathPrefabPath);
             var naturalDraw = Required<AnimationClip>($"{SwordFolder}/Equip/Equip_Sword_On_Natural.anim");
@@ -91,10 +90,11 @@ namespace Zelda.Editor.Skills
                 var animator = root.GetComponentInChildren<Animator>(true);
                 if (view == null || animator == null) throw new InvalidOperationException("LinkPlayer 必须包含 PlayerAnimView 和 Animator。");
                 Transform spine = animator.transform.Find("Link_Rig/Root/Skl_Root/Spine_1/Spine_2");
+                Transform back = FindUnique(animator.transform, "Pod_A");
                 Transform hand = FindUnique(animator.transform, "Weapon_R");
                 Transform arm = FindUnique(animator.transform, "Clavicle_R");
-                if (spine == null || hand == null || arm == null)
-                    throw new InvalidOperationException("LinkPlayer 缺少 Spine_2、Clavicle_R 或 Weapon_R 骨骼。");
+                if (spine == null || back == null || hand == null || arm == null)
+                    throw new InvalidOperationException("LinkPlayer 缺少 Spine_2、Pod_A、Clavicle_R 或 Weapon_R 骨骼。");
                 var serializedView = new SerializedObject(view);
                 if (serializedView.FindProperty("visualRoot").objectReferenceValue == null
                     || serializedView.FindProperty("leftToe").objectReferenceValue == null
@@ -103,17 +103,15 @@ namespace Zelda.Editor.Skills
 
                 Transform weapon = FindInstance(root.transform, sword);
                 Transform sheathInstance = FindInstance(root.transform, sheath);
-                Transform socket = spine.Find(SheathSocketName);
-                if (socket == null)
-                {
-                    // 首帧握持位置仅作为本项目初值；原版剑鞘挂点尚未被证实。
-                    Matrix4x4 pose = SampleSheathPose(playerPrefab, root.scene, naturalDraw);
-                    socket = new GameObject(SheathSocketName).transform;
-                    socket.SetParent(spine, false);
-                    socket.localPosition = pose.GetColumn(3);
-                    socket.localRotation = pose.rotation;
-                    socket.localScale = pose.lossyScale;
-                }
+                Transform socket = FindUnique(animator.transform, SheathSocketName);
+                if (socket == null) socket = new GameObject(SheathSocketName).transform;
+                socket.SetParent(back, false);
+                // 原版 Sword_070: T(0.2,-0.005,-0.12) * Rz(-2) * Ry(120) * Rx(180)。
+                // 原资源到 Unity 镜像 X，局部变换为 H*M*H，不能直接复制原版欧拉角。
+                socket.localPosition = new Vector3(-0.2f, -0.005f, -0.12f);
+                socket.localRotation = Quaternion.AngleAxis(2f, Vector3.forward)
+                    * Quaternion.AngleAxis(-120f, Vector3.up) * Quaternion.AngleAxis(180f, Vector3.right);
+                socket.localScale = Vector3.one;
                 var mask = ConfigureMask(animator.transform, socket, weapon, sheathInstance, MaskPath, "Link_WeaponUpper",
                     item => item == arm || item.IsChildOf(arm));
                 var spine1Mask = ConfigureMask(animator.transform, socket, weapon, sheathInstance, Spine1MaskPath, "Link_WeaponSpine1",
@@ -202,8 +200,8 @@ namespace Zelda.Editor.Skills
                 EditorUtility.SetDirty(settings);
                 PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefabPath);
                 AssetDatabase.SaveAssetIfDirty(settings);
-                Debug.Log($"收刀挂点为项目适配：位置 {socket.localPosition}，旋转 {socket.localRotation.eulerAngles}，缩放 {socket.localScale}。", settings);
-                Debug.Log("已配置 Link 单手剑动画、上身层及项目自定收刀挂点。", settings);
+                Debug.Log($"原版 Pod_A 收刀挂点：位置 {socket.localPosition}，旋转 {socket.localRotation.eulerAngles}，缩放 {socket.localScale}。", settings);
+                Debug.Log("已配置 Link 单手剑动画、上身层及原版收刀挂点。", settings);
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
         }
@@ -420,23 +418,6 @@ namespace Zelda.Editor.Skills
                 .Where(value => PrefabUtility.GetCorrespondingObjectFromSource(value.gameObject) == asset).ToArray();
             if (matches.Length > 1) throw new InvalidOperationException("预制体中存在重复武器对象：" + asset.name);
             return matches.Length == 0 ? null : matches[0];
-        }
-
-        private static Matrix4x4 SampleSheathPose(GameObject playerPrefab, UnityEngine.SceneManagement.Scene previewScene, AnimationClip drawClip)
-        {
-            GameObject sample = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab, previewScene);
-            try
-            {
-                Animator animator = sample.GetComponentInChildren<Animator>(true);
-                if (animator == null) throw new InvalidOperationException("拔刀姿态采样缺少 Animator。");
-                animator.enabled = false;
-                drawClip.SampleAnimation(animator.gameObject, 0f);
-                Transform spine = animator.transform.Find("Link_Rig/Root/Skl_Root/Spine_1/Spine_2");
-                Transform hand = FindUnique(animator.transform, "Weapon_R");
-                if (spine == null || hand == null) throw new InvalidOperationException("拔刀姿态采样缺少挂点骨骼。");
-                return spine.worldToLocalMatrix * hand.localToWorldMatrix;
-            }
-            finally { UnityEngine.Object.DestroyImmediate(sample); }
         }
 
         private static void PlaceAtSocket(Transform instance, Transform socket)
