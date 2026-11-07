@@ -76,10 +76,13 @@ Editor/：仅编辑器使用的工具。
   这是逐帧跟随平滑，没有额外的位置队列；同一 Update 补算多帧时，以最新逻辑位置为目标。
   Init 与重新启用时立即对齐；传送等需要跳过平滑的情况可调用 SnapToLogic()。
   尚未绑定 Actor 时不更新；显示结果不写回模拟层，不改变固定步长，不处理旋转和缩放。
-  本地玩家与非玩家 Actor 跟随当前预测状态；远端玩家的位置、朝向、速度、接地与动画输入共同读取 ActorViewTimeline 的确认历史。普通回滚原位恢复组件，不重建存活 Actor/View，不调用 SnapToLogic。
-  ClientProc 通过 StateConfirmed 提供哈希相符的确认快照；ActorViews 将远端玩家状态交给时间线，由根每个画面推进一次。远端保留 2 Tick（31.25ms）插值，不在同帧回放时跳到预测头；本地不增加此缓冲。
+  本地玩家与非玩家 Actor 跟随当前预测状态；远端玩家的位置、朝向、速度、接地与动画输入共同读取 ActorViewTimeline 的表现状态。常态使用确认历史；本地预测命中的目标临时使用受击预测。普通回滚原位恢复组件，不重建存活 Actor/View，不调用 SnapToLogic。
+  ClientProc 通过 StateConfirmed 提供哈希相符的确认快照；ActorViews 将远端玩家状态交给时间线，由根每个画面推进一次。远端普通移动保留 2 Tick（31.25ms）确认插值；本地玩家不增加此缓冲。
   时间线复用共享组件的 ReadSnapshot 解析器，不手写状态字节偏移，不登记额外 Actor；浮点仅用于表现。常态按原速播放，积压超过 8 帧时以 1.05 倍追赶，最多缓存 64 个未来样本。完整快照恢复会清空旧时间线，以新基准重新开始。
   远端 PositionView 直接采用时间线已经插值的位置，不再叠加本地 0.04 秒的位置平滑。
+  本地来源的未确认命中成功施加受击后，ActorViews 在画面阶段读取最终预测快照，临时显示目标的受击动画、朝向和击飞轨迹；回滚中间状态不直接触发播放。HitReactionComp 的命中帧、来源与模块编号随快照恢复，用于接续同一次反应。
+  确认命中继续当前受击，不立即退回落后的确认历史。受击及起身结束后，保留结束帧状态，等确认播放游标追到该帧再接回；否认或改变命中则按重演结果纠正。覆盖期间与退出时采用 0.04 秒位置平滑，完整快照恢复清空覆盖。其他客户端仍按各自确认历史显示。
+  客户端碰撞预测仍用预测世界的目标形状；此显示策略不改变判定参考时间，只有本地实际预测命中后才提供即时受击。服务端命中补偿仍为8Tick。
   权威确认长时间没有前进时，最多保留 9999 Tick（约156.23秒）未确认预测；达到上限暂停新增预测，网络与恢复继续处理。
   ActorViews 创建玩家表现对象后，遍历其 ActorView 调用 Init(actor)。
   玩家预制体根对象使用 PlayerView，并由 RequireComponent 保证存在 PositionView。
@@ -446,7 +449,7 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 20；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence 与 ViewFrame，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
+  当前协议版本 21；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence 与 ViewFrame，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
@@ -524,8 +527,8 @@ Unity 联机入口
   快照 K 替换旧基准，K 之后已发送输入保留原身份并本地重放，不重新上报；服务器保留已接收的未来输入。
   SimulationWorld.RestoreSnapshot 对同 ActorId/ConfigKey 原位恢复，保留 Actor 实例与表现绑定；InputProc 的本地计数独立于世界状态，真实增删仍由 world.Procs 管理。
   恢复/重放期间模拟事件照常发布，ActorViews 暂缓表现增删，结束后 Reconcile 最终对象集合。
-  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v20要求客户端、服务器程序及完整 Configs 目录一起更新。
-  命中补偿最大8Tick（125ms）。ClientRoot 将 ActorViews 的最早有效远端整数播放帧接入 ClientProc.CollectViewFrame，每画面与输入一起采集并固定到新目标帧；没有观察参考时不给补偿，重演不重新采集。服务端只保存9槽判定形状历史，不保存完整世界历史；权威帧携带包含空结果的命中决策，客户端按相同Tick重演去重和受击后校验哈希。输入/技能快照保存固定补偿偏移，远端技能动画继续读取同一共享快照格式。
+  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v21要求客户端、服务器程序及完整 Configs 目录一起更新。
+  命中补偿最大8Tick（125ms）。ClientRoot 将 ActorViews 的最早有效远端实际显示整数帧（普通移动为确认游标，受击覆盖为预测或保留帧）接入 ClientProc.CollectViewFrame，每画面与输入一起采集并固定到新目标帧；没有观察参考时不给补偿，重演不重新采集。服务端只保存9槽判定形状历史，不保存完整世界历史；权威帧携带包含空结果的命中决策，客户端按相同Tick重演去重和受击后校验哈希。输入/技能快照保存固定补偿偏移，远端技能动画继续读取同一共享快照格式。
 
 编译与行为检查
   工作区根目录执行 dotnet build LockstepServer/LockstepServer.csproj --no-restore；Unity 改动检查 ZeldaUP 工程编译。

@@ -15,6 +15,8 @@ public sealed class ActorViews : SystemBaseProc
     // 世界资源与本地玩家通知
     private SimulationWorld world;
     private PrefabCatalog prefabs;
+    private readonly Func<long, WorldSnapshot> readPrediction;
+    private long confirmedFrame;
     public override int UpdateOrder => 100;
     public event Action<PlayerView> LocalPlayerViewChanged;
     public string LastError { get; private set; } = "";
@@ -30,7 +32,9 @@ public sealed class ActorViews : SystemBaseProc
 
     public PlayerView LocalPlayerView { get; private set; }
 
-    /// <summary>当前远端播放时间线的最早整数帧；没有有效远端样本时为 0。</summary>
+    public ActorViews(Func<long, WorldSnapshot> readPrediction) { this.readPrediction = readPrediction; }
+
+    /// <summary>当前远端实际显示的最早整数帧；没有有效远端样本时为 0。</summary>
     public long ReferenceFrame
     {
         get
@@ -119,6 +123,7 @@ public sealed class ActorViews : SystemBaseProc
         if (world == null) return;
         try
         {
+            confirmedFrame = snapshot.Frame;
             foreach (var player in snapshot.Players)
             {
                 if (player.ActorId == world.LocalActorId) continue;
@@ -140,7 +145,23 @@ public sealed class ActorViews : SystemBaseProc
     {
         try
         {
-            foreach (var timeline in timelines.Values) timeline.Advance((float)elapsed.TotalSeconds);
+            WorldSnapshot prediction = null;
+            foreach (var entry in timelines)
+            {
+                var timeline = entry.Value;
+                if (!world.Procs.TryGet(entry.Key, out var proc) || !(proc is ActorBase actor)) continue;
+                var reaction = actor.Components.Get<HitReactionComp>();
+                if (timeline.IsPredictingReaction || (reaction != null && world.LocalActorId != 0
+                    && reaction.SourceActorId == world.LocalActorId && reaction.ReactionFrame > confirmedFrame))
+                {
+                    prediction ??= readPrediction(world.Frame);
+                    var current = prediction?.Actors.FirstOrDefault(value => value.ActorId == entry.Key);
+                    var end = reaction != null && reaction.EndFrame > 0
+                        ? readPrediction(reaction.EndFrame)?.Actors.FirstOrDefault(value => value.ActorId == entry.Key) : null;
+                    timeline.UpdatePrediction(world.Frame, confirmedFrame, world.LocalActorId, current, end);
+                }
+                timeline.Advance((float)elapsed.TotalSeconds);
+            }
         }
         catch (Exception error) { ReportError(error); }
     }
@@ -151,6 +172,7 @@ public sealed class ActorViews : SystemBaseProc
         try
         {
             timelines.Clear();
+            confirmedFrame = 0;
             foreach (var view in views.Values)
                 foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
                     component.Timeline = null;
@@ -214,6 +236,7 @@ public sealed class ActorViews : SystemBaseProc
         foreach (var view in views.Values) DestroyView(view.Instance);
         views.Clear();
         timelines.Clear();
+        confirmedFrame = 0;
         failedActors.Clear();
     }
 

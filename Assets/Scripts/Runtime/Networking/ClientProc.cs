@@ -70,6 +70,8 @@ public sealed class ClientProc : SystemBaseProc
     /// <summary>与操作命令一起采集远端角色实际播放的整数帧，0 表示没有观察参考。</summary>
     public event Func<long> CollectViewFrame;
 
+    internal WorldSnapshot GetPredictedSnapshot(long frame) => prediction?.GetSnapshot(frame);
+
     // 预测、恢复与输入到达统计
     public long ConfirmedFrame => prediction?.ConfirmedFrame ?? 0;
     public int PredictionDepth => prediction == null ? 0 : (int)(prediction.PredictedFrame - prediction.ConfirmedFrame);

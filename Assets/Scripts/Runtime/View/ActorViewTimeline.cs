@@ -5,9 +5,19 @@ using Zelda.Simulation.Components;
 using Zelda.Simulation.Math;
 using Zelda.Simulation.Snapshots;
 
-/// <summary>按确认帧播放远端角色的表现状态，不修改预测世界。</summary>
+/// <summary>远端常态播放确认历史；本地预测命中暂时覆盖受击表现，不修改模拟。</summary>
 public sealed class ActorViewTimeline
 {
+    public readonly struct Reaction
+    {
+        public readonly long Frame, SourceActorId, EndFrame;
+        public readonly int ModuleIndex;
+        public Reaction(long frame, long sourceActorId, int moduleIndex, long endFrame)
+        { Frame = frame; SourceActorId = sourceActorId; ModuleIndex = moduleIndex; EndFrame = endFrame; }
+        public bool SameHit(Reaction other) => Frame == other.Frame && SourceActorId == other.SourceActorId
+            && ModuleIndex == other.ModuleIndex;
+    }
+
     public readonly struct State
     {
         public readonly Vector3 Position;
@@ -19,10 +29,11 @@ public sealed class ActorViewTimeline
         public readonly float SkillTickFraction;
         public readonly bool WeaponDrawn;
         public readonly bool RunPressed;
+        public readonly Reaction Reaction;
 
         public State(Vector3 position, Quaternion rotation, Vector3 velocity,
             Vector3 moveDirection, bool isGrounded, byte[] skillSnapshot = null, float skillTickFraction = 0f,
-            bool weaponDrawn = false, bool runPressed = false)
+            bool weaponDrawn = false, bool runPressed = false, Reaction reaction = default)
         {
             Position = position;
             Rotation = rotation;
@@ -33,6 +44,7 @@ public sealed class ActorViewTimeline
             SkillTickFraction = skillTickFraction;
             WeaponDrawn = weaponDrawn;
             RunPressed = runPressed;
+            Reaction = reaction;
         }
     }
 
@@ -54,15 +66,23 @@ public sealed class ActorViewTimeline
     private readonly InputStateComp inputState = new InputStateComp();
     private readonly CharacterControllerComp controllerState = new CharacterControllerComp();
     private readonly WeaponComp weaponState = new WeaponComp();
+    private readonly HitReactionComp reactionState = new HitReactionComp();
 
     // 播放游标与当前状态
     private Sample previous;
     private long latestFrame;
     private double cursor;
     private bool initialized;
+    private State confirmedState, predictedState;
+    private Reaction predictedReaction;
+    private long predictionFrame, heldEndFrame;
+    private bool wasPredicting;
+    private Vector3 correctionOffset;
 
     public State Current { get; private set; }
-    public long ReferenceFrame => initialized ? (long)System.Math.Floor(cursor) : 0;
+    public bool IsPredictingReaction { get; private set; }
+    public long ReferenceFrame => IsPredictingReaction ? predictionFrame
+        : initialized ? (long)System.Math.Floor(cursor) : 0;
 
     public ActorViewTimeline(int tickRate) { this.tickRate = tickRate; }
 
@@ -70,12 +90,75 @@ public sealed class ActorViewTimeline
     {
         if (initialized && frame <= latestFrame) return;
 
+        var sample = new Sample(frame, ReadState(snapshot));
+        latestFrame = frame;
+        if (!initialized)
+        {
+            initialized = true;
+            previous = sample;
+            cursor = frame;
+            Current = confirmedState = sample.State;
+            return;
+        }
+
+        future.Enqueue(sample);
+        while (future.Count > 64)
+        {
+            previous = future.Dequeue();
+            if (cursor < previous.Frame)
+            {
+                cursor = previous.Frame;
+                confirmedState = previous.State;
+            }
+        }
+    }
+
+    /// <summary>每画面只读取重演后的最终状态；同一次命中不会因确认或重演重新开始。</summary>
+    public void UpdatePrediction(long frame, long confirmedFrame, long localActorId,
+        ActorSnapshot snapshot, ActorSnapshot endSnapshot = null)
+    {
+        if (snapshot == null)
+        {
+            IsPredictingReaction = false;
+            return;
+        }
+        State state = ReadState(snapshot);
+        Reaction reaction = state.Reaction;
+        bool sameHit = IsPredictingReaction && reaction.SameHit(predictedReaction);
+        if (!sameHit)
+        {
+            // 已确认的旧受击由时间线播放；回滚修正命中时间时，仍可接续未确认的本地受击。
+            IsPredictingReaction = localActorId != 0 && reaction.SourceActorId == localActorId
+                && reaction.Frame > confirmedFrame;
+            if (!IsPredictingReaction) return;
+            heldEndFrame = 0;
+        }
+        predictedReaction = reaction;
+        if (reaction.EndFrame == 0)
+        {
+            heldEndFrame = 0;
+            predictionFrame = frame;
+            predictedState = state;
+        }
+        else if (endSnapshot != null)
+        {
+            // 固定在受击（包括起身）结束帧，等待确认历史追到同一点再交回。
+            heldEndFrame = predictionFrame = reaction.EndFrame;
+            predictedState = ReadState(endSnapshot);
+        }
+        else if (heldEndFrame != reaction.EndFrame)
+            IsPredictingReaction = false; // 完整历史已不可用时回到确认表现。
+    }
+
+    private State ReadState(ActorSnapshot snapshot)
+    {
         Vector3 position = Vector3.zero, velocity = Vector3.zero, direction = Vector3.zero;
         Quaternion rotation = Quaternion.identity;
         bool grounded = true, launched = false;
         bool weaponDrawn = false;
         bool runPressed = false;
         byte[] skillSnapshot = null;
+        Reaction reaction = default;
         foreach (CompSnapshot component in snapshot.Components)
         {
             switch (component.Type)
@@ -109,31 +192,16 @@ public sealed class ActorViewTimeline
                     Read(weaponState, component.Data);
                     weaponDrawn = weaponState.IsDrawn;
                     break;
+                case nameof(HitReactionComp):
+                    Read(reactionState, component.Data);
+                    reaction = new Reaction(reactionState.ReactionFrame, reactionState.SourceActorId,
+                        reactionState.ModuleIndex, reactionState.EndFrame);
+                    break;
             }
         }
 
-        var sample = new Sample(frame, new State(position, rotation, velocity, direction, grounded && !launched, skillSnapshot,
-            weaponDrawn: weaponDrawn, runPressed: runPressed));
-        latestFrame = frame;
-        if (!initialized)
-        {
-            initialized = true;
-            previous = sample;
-            cursor = frame;
-            Current = sample.State;
-            return;
-        }
-
-        future.Enqueue(sample);
-        while (future.Count > 64)
-        {
-            previous = future.Dequeue();
-            if (cursor < previous.Frame)
-            {
-                cursor = previous.Frame;
-                Current = previous.State;
-            }
-        }
+        return new State(position, rotation, velocity, direction, grounded && !launched, skillSnapshot,
+            weaponDrawn: weaponDrawn, runPressed: runPressed, reaction: reaction);
     }
 
     public void Advance(float deltaTime)
@@ -147,19 +215,36 @@ public sealed class ActorViewTimeline
             previous = future.Dequeue();
 
         if (future.Count == 0)
+            confirmedState = previous.State;
+        else
         {
-            Current = previous.State;
-            return;
+            Sample next = future.Peek();
+            float fraction = (float)((cursor - previous.Frame) / (next.Frame - previous.Frame));
+            confirmedState = new State(Vector3.Lerp(previous.State.Position, next.State.Position, fraction),
+                Quaternion.Slerp(previous.State.Rotation, next.State.Rotation, fraction),
+                Vector3.Lerp(previous.State.Velocity, next.State.Velocity, fraction),
+                previous.State.MoveDirection, previous.State.IsGrounded, previous.State.SkillSnapshot,
+                (float)System.Math.Min(1d, System.Math.Max(0d, cursor - previous.Frame)), previous.State.WeaponDrawn,
+                previous.State.RunPressed, previous.State.Reaction);
         }
 
-        Sample next = future.Peek();
-        float fraction = (float)((cursor - previous.Frame) / (next.Frame - previous.Frame));
-        Current = new State(Vector3.Lerp(previous.State.Position, next.State.Position, fraction),
-            Quaternion.Slerp(previous.State.Rotation, next.State.Rotation, fraction),
-            Vector3.Lerp(previous.State.Velocity, next.State.Velocity, fraction),
-            previous.State.MoveDirection, previous.State.IsGrounded, previous.State.SkillSnapshot,
-            (float)System.Math.Min(1d, System.Math.Max(0d, cursor - previous.Frame)), previous.State.WeaponDrawn,
-            previous.State.RunPressed);
+        if (IsPredictingReaction && heldEndFrame > 0 && cursor >= heldEndFrame)
+            IsPredictingReaction = false;
+        State targetState = IsPredictingReaction ? predictedState : confirmedState;
+        float decay = Mathf.Exp(-System.Math.Max(0f, deltaTime) / 0.04f);
+        Vector3 position;
+        if (IsPredictingReaction)
+            position = Vector3.Lerp(Current.Position, targetState.Position, 1f - decay);
+        else
+        {
+            if (wasPredicting) correctionOffset = Current.Position - targetState.Position;
+            correctionOffset *= decay;
+            position = targetState.Position + correctionOffset;
+        }
+        wasPredicting = IsPredictingReaction;
+        Current = new State(position, targetState.Rotation, targetState.Velocity, targetState.MoveDirection,
+            targetState.IsGrounded, targetState.SkillSnapshot, targetState.SkillTickFraction,
+            targetState.WeaponDrawn, targetState.RunPressed, targetState.Reaction);
     }
 
     private static void Read(ISnapshotComp component, byte[] data)

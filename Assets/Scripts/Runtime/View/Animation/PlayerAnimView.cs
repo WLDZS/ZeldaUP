@@ -47,7 +47,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     private WeaponComp _weaponState;
     private bool _weaponConfigured;
 
-    // 远端使用独立组件解析确认快照，绝不推进此组件或读取预测头的技能进度。
+    // 独立组件解析时间线选出的确认/受击预测快照，只读取，不推进技能。
     private SkillComp _confirmedSkill;
     private byte[] _confirmedSkillSnapshot;
 
