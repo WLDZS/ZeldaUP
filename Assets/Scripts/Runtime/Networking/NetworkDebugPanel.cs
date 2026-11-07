@@ -21,6 +21,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
     private const double SampleInterval = 0.5;
     private const float Width = 420f;
     private const float RowHeight = 22f;
+    private const float GroupHeight = 28f;
     private static readonly string[] labels =
     {
         "连接", "服务器", "画面", "最慢画面帧", "网络往返 RTT",
@@ -32,15 +33,26 @@ public sealed class NetworkDebugPanel : MonoBehaviour
         "目标深度 / 抖动", "到达余量 / 迟到"
     };
     private readonly string[] values = new string[labels.Length];
+    private readonly (string Title, int[] Rows, bool Expanded)[] groups =
+    {
+        ("连接与延迟", new[] { 0, 1, 4 }, true),
+        ("时钟与性能", new[] { 2, 3, 5, 10, 17 }, false),
+        ("网络收发", new[] { 6, 7, 8, 9, 11, 12, 13, 14 }, false),
+        ("预测与回滚", new[] { 21, 24, 25, 22, 23 }, true),
+        ("状态校验", new[] { 15, 16, 20, 18, 19 }, false)
+    };
 
     // 客户端与界面缓存
     private ClientProc gameClient;
+    private InputProc input;
     private GUIStyle labelStyle;
     private GUIStyle valueStyle;
     private GUIStyle titleStyle;
     private GUIStyle noteStyle;
     private GUIStyle hashStyle;
+    private GUIStyle groupStyle;
     private GUILayoutOption labelWidth;
+    private Vector2 scrollPosition;
     private string errorText = "";
 
     // 本轮采样与耗时峰值
@@ -59,7 +71,9 @@ public sealed class NetworkDebugPanel : MonoBehaviour
 
     private void OnEnable()
     {
-        gameClient = GetComponent<GameClient>().Proc;
+        var client = GetComponent<GameClient>();
+        gameClient = client.Proc;
+        input = client.Root.Input;
         // 样式只创建一次，不在 OnGUI 每次重绘时创建。
         labelStyle = new GUIStyle
         {
@@ -77,7 +91,15 @@ public sealed class NetworkDebugPanel : MonoBehaviour
         };
         noteStyle = new GUIStyle(labelStyle) { fontSize = 12, fixedHeight = 0, wordWrap = true };
         hashStyle = new GUIStyle(valueStyle) { fontSize = 12 };
+        groupStyle = new GUIStyle(labelStyle)
+        {
+            fontStyle = FontStyle.Bold, fixedHeight = GroupHeight,
+            padding = new RectOffset(4, 4, 0, 0),
+            normal = { textColor = new Color(0.62f, 0.79f, 0.96f) },
+            hover = { textColor = Color.white }, active = { textColor = Color.white }
+        };
         labelWidth = GUILayout.Width(140f);
+        input.PointerOverOverlay = ContainsScreenPoint;
         for (int i = 0; i < values.Length; i++) values[i] = "—";
         sampleStarted = Time.realtimeSinceStartupAsDouble;
         renderFrames = 0;
@@ -85,6 +107,12 @@ public sealed class NetworkDebugPanel : MonoBehaviour
         maxSimulationMilliseconds = 0;
         maxReconciliationMilliseconds = 0;
         SaveCounters();
+    }
+
+    private void OnDisable()
+    {
+        if (input.PointerOverOverlay == ContainsScreenPoint)
+            input.PointerOverOverlay = null;
     }
 
     private void Update()
@@ -170,31 +198,65 @@ public sealed class NetworkDebugPanel : MonoBehaviour
         int previousDepth = GUI.depth;
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
         GUI.depth = -100;
-        float height = 28f + labels.Length * RowHeight + 64f + (errorText.Length > 0 ? 64f : 0f);
-        var bounds = new Rect(position.x, position.y, Width, height);
+        Rect bounds = GetBounds();
         GUI.color = new Color(0.06f, 0.07f, 0.09f, 0.94f);
         GUI.DrawTexture(bounds, Texture2D.whiteTexture);
         GUI.color = Color.white;
 
         GUILayout.BeginArea(new Rect(bounds.x + 12f, bounds.y + 8f, bounds.width - 24f, bounds.height - 16f));
         GUILayout.Label("联机调试   ·   F3 显示 / 隐藏", titleStyle);
-        for (int i = 0; i < labels.Length; i++)
+        scrollPosition = GUILayout.BeginScrollView(scrollPosition, false, false,
+            GUIStyle.none, GUI.skin.verticalScrollbar);
+        for (int group = 0; group < groups.Length; group++)
         {
-            GUILayout.BeginHorizontal();
-            GUILayout.Label(labels[i], labelStyle, labelWidth);
-            if (i == 15 && gameClient.HasDesync) GUI.color = new Color(1f, 0.45f, 0.35f);
-            GUILayout.Label(values[i], i == 18 || i == 19 ? hashStyle : valueStyle);
+            GUILayout.Space(6f);
+            bool expanded = groups[group].Expanded;
+            bool validation = group == groups.Length - 1;
+            string title = (expanded ? "▼  " : "▶  ") + groups[group].Title;
+            if (validation)
+            {
+                title += "  ·  " + values[15];
+                if (gameClient.HasDesync) GUI.color = new Color(1f, 0.45f, 0.35f);
+            }
+            if (GUILayout.Button(title, groupStyle)) groups[group].Expanded = !expanded;
             GUI.color = Color.white;
-            GUILayout.EndHorizontal();
+            // 本次事件沿用布局时的展开状态，下次 Layout 再应用折叠，避免控件数量突变。
+            if (!expanded) continue;
+            foreach (int row in groups[group].Rows)
+            {
+                GUILayout.BeginHorizontal();
+                GUILayout.Label(labels[row], labelStyle, labelWidth);
+                if (row == 15 && gameClient.HasDesync) GUI.color = new Color(1f, 0.45f, 0.35f);
+                GUILayout.Label(values[row], row == 18 || row == 19 ? hashStyle : valueStyle);
+                GUI.color = Color.white;
+                GUILayout.EndHorizontal();
+            }
         }
         GUILayout.Space(6f);
         GUILayout.Label("更新耗时含收帧、协调、采样与预测；协调含回放和哈希。预测错误正常纠正，失步仅指权威重放后哈希不同。", noteStyle);
         if (errorText.Length > 0)
             GUILayout.Label("最近错误：" + errorText, noteStyle);
+        GUILayout.EndScrollView();
         GUILayout.EndArea();
 
         GUI.depth = previousDepth;
         GUI.color = previousColor;
         GUI.matrix = previousMatrix;
     }
+
+    private Rect GetBounds()
+    {
+        int rows = 0;
+        foreach (var group in groups)
+            if (group.Expanded) rows += group.Rows.Length;
+        float height = 28f + groups.Length * (GroupHeight + 6f) + rows * RowHeight + 64f
+            + (errorText.Length > 0 ? 64f : 0f);
+        return new Rect(position.x, position.y,
+            Mathf.Min(Width, Mathf.Max(1f, Screen.width / scale - position.x - 12f)),
+            Mathf.Min(height, Mathf.Max(1f, Screen.height / scale - position.y - 12f)));
+    }
+
+    private bool ContainsScreenPoint(Vector2 point)
+        => isActiveAndEnabled && visible
+            && GetBounds().Contains(new Vector2(point.x / scale, (Screen.height - point.y) / scale));
 }

@@ -12,6 +12,8 @@ public sealed class InputProc : SystemBaseProc
     // 设备与相机输入
     private PlayerInputReader reader;
     public InputBlackboard Blackboard { get; } = new InputBlackboard();
+    // OnGUI 覆盖层不参与 EventSystem 射线，提供同一根内的指针区域判断。
+    internal Func<Vector2, bool> PointerOverOverlay { get; set; }
     public override int UpdateOrder => -100;
 
     // 本地玩家绑定与待发送输入
@@ -104,6 +106,7 @@ public sealed class InputProc : SystemBaseProc
 
     protected override void Destroy()
     {
+        PointerOverOverlay = null;
         reader = null;
         BindPlayer(null, 0);
         Blackboard.Clear();

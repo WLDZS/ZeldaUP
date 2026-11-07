@@ -105,6 +105,7 @@ public sealed class PlayerInputReader : MonoBehaviour
 
     private bool IsOverUI(Vector2 position)
     {
+        if (rootProc.Root.Input.PointerOverOverlay?.Invoke(position) == true) return true;
         var events = EventSystem.current;
         if (events == null) return false;
         events.RaycastAll(new PointerEventData(events) { position = position }, uiHits);
