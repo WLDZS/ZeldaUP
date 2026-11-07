@@ -1489,11 +1489,13 @@ MonoBehaviour:
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
-          GravityRaw: 42133629173
+          GravityRaw: 124554051584
           JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -1523,6 +1525,10 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
     - Type: PlayerComp
       Movement:
         SpeedRaw: 21474836480
@@ -1533,11 +1539,13 @@ MonoBehaviour:
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
-          GravityRaw: 42133629173
+          GravityRaw: 124554051584
           JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -1567,50 +1575,10 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-    - Type: PlayerMoveComp
-      Movement:
-        SpeedRaw: 21474836480
-      Player:
-        Movement:
-          WalkSpeedRaw: 6764779649
-          RunSpeedRaw: 23860912003
-          AccelerationRaw: 51539607552
-          BrakingRaw: 77309411328
-          ReversalAccelerationRaw: 94489280512
-          GravityRaw: 42133629173
-          JumpHeightRaw: 2491081031
-          TerminalFallSpeedRaw: 214748364800
-      Prefab:
-        PrefabKey: 
-      BoxCollider:
-        Enabled: 1
-        Categories: 1
-        CenterXRaw: 0
-        CenterYRaw: 0
-        CenterZRaw: 0
-        SizeXRaw: 4294967296
-        SizeYRaw: 4294967296
-        SizeZRaw: 4294967296
-        RotationXRaw: 0
-        RotationYRaw: 0
-        RotationZRaw: 0
-        RotationWRaw: 4294967296
-      CapsuleCollider:
-        Categories: 1
-        CenterXRaw: 0
-        CenterYRaw: 4294967296
-        CenterZRaw: 0
-        RadiusRaw: 1288490188
-        HeightRaw: 8589934592
-      CharacterController:
-        CollisionMask: 1
-        SkinWidthRaw: 85899345
-        StepOffsetRaw: 1073741824
-        SlopeLimitCosRaw: 3037000500
-        GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
-      PlayerSkills:
-        AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
     - Type: InputStateComp
       Movement:
         SpeedRaw: 21474836480
@@ -1621,11 +1589,13 @@ MonoBehaviour:
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
-          GravityRaw: 42133629173
+          GravityRaw: 124554051584
           JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -1655,6 +1625,10 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
     - Type: PrefabComp
       Movement:
         SpeedRaw: 21474836480
@@ -1665,11 +1639,13 @@ MonoBehaviour:
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
-          GravityRaw: 42133629173
+          GravityRaw: 124554051584
           JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 96bc0ab73801a4ba2aa47ff0c3338028
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -1699,50 +1675,10 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-    - Type: CapsuleColliderComp
-      Movement:
-        SpeedRaw: 21474836480
-      Player:
-        Movement:
-          WalkSpeedRaw: 6764779649
-          RunSpeedRaw: 23860912003
-          AccelerationRaw: 51539607552
-          BrakingRaw: 77309411328
-          ReversalAccelerationRaw: 94489280512
-          GravityRaw: 42133629173
-          JumpHeightRaw: 2491081031
-          TerminalFallSpeedRaw: 214748364800
-      Prefab:
-        PrefabKey: 
-      BoxCollider:
-        Enabled: 1
-        Categories: 1
-        CenterXRaw: 0
-        CenterYRaw: 0
-        CenterZRaw: 0
-        SizeXRaw: 4294967296
-        SizeYRaw: 4294967296
-        SizeZRaw: 4294967296
-        RotationXRaw: 0
-        RotationYRaw: 0
-        RotationZRaw: 0
-        RotationWRaw: 4294967296
-      CapsuleCollider:
-        Categories: 2
-        CenterXRaw: 0
-        CenterYRaw: 3865470566
-        CenterZRaw: 0
-        RadiusRaw: 1288490188
-        HeightRaw: 7730941132
-      CharacterController:
-        CollisionMask: 1
-        SkinWidthRaw: 85899345
-        StepOffsetRaw: 1073741824
-        SlopeLimitCosRaw: 3037000500
-        GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
-      PlayerSkills:
-        AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
     - Type: CharacterControllerComp
       Movement:
         SpeedRaw: 21474836480
@@ -1753,11 +1689,13 @@ MonoBehaviour:
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
-          GravityRaw: 42133629173
+          GravityRaw: 124554051584
           JumpHeightRaw: 2491081031
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -1787,6 +1725,367 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
+    - Type: CapsuleColliderComp
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 124554051584
+          JumpHeightRaw: 2491081031
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      Hurtbox:
+        Bodies: []
+      BoxCollider:
+        Enabled: 1
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 1
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
+    - Type: WeaponComp
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 124554051584
+          JumpHeightRaw: 2491081031
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      Hurtbox:
+        Bodies: []
+      BoxCollider:
+        Enabled: 1
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
+    - Type: PlayerSkillComp
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 124554051584
+          JumpHeightRaw: 2491081031
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      Hurtbox:
+        Bodies: []
+      BoxCollider:
+        Enabled: 1
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
+    - Type: SkillComp
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 124554051584
+          JumpHeightRaw: 2491081031
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      Hurtbox:
+        Bodies: []
+      BoxCollider:
+        Enabled: 1
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: sword_combo
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
+    - Type: PlayerMoveComp
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 124554051584
+          JumpHeightRaw: 2491081031
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      Hurtbox:
+        Bodies: []
+      BoxCollider:
+        Enabled: 1
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 1
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
+    - Type: HitReactionComp
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 124554051584
+          JumpHeightRaw: 2491081031
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      Hurtbox:
+        Bodies: []
+      BoxCollider:
+        Enabled: 1
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: hit_light
+        LaunchNodeKey: hit_launch
+        FaceSource: 1
+    - Type: HurtboxComp
+      Movement:
+        SpeedRaw: 21474836480
+      Player:
+        Movement:
+          WalkSpeedRaw: 6764779649
+          RunSpeedRaw: 23860912003
+          AccelerationRaw: 51539607552
+          BrakingRaw: 77309411328
+          ReversalAccelerationRaw: 94489280512
+          GravityRaw: 124554051584
+          JumpHeightRaw: 2491081031
+          TerminalFallSpeedRaw: 214748364800
+      Prefab:
+        PrefabKey: 
+      Hurtbox:
+        Bodies:
+        - Name: Body_Tgt
+          ShapeKey: player_body
+          AnchorPath: Link/Link_Rig/Root/Skl_Root/Spine_1
+          FollowPosition: 1
+          FollowRotation: 1
+          Categories: 2
+          Enabled: 1
+      BoxCollider:
+        Enabled: 1
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 4294967296
+        SizeYRaw: 4294967296
+        SizeZRaw: 4294967296
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 4294967295
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
+      HitReaction:
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 1
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!114 &9157769597431774030

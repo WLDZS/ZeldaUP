@@ -42,6 +42,10 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 760e6db5276cb49e7ac5fbb069fc9444, type: 2}
   - Original: {fileID: 7400000, guid: 077bf6349f22a4f03b0a0a114ae15bc1, type: 2}
     Replacement: {fileID: 7400000, guid: 077bf6349f22a4f03b0a0a114ae15bc1, type: 2}
+  - Original: {fileID: 7400000, guid: 63705f86f3dd245268f08e034351ab90, type: 2}
+    Replacement: {fileID: 7400000, guid: 63705f86f3dd245268f08e034351ab90, type: 2}
+  - Original: {fileID: 7400000, guid: 53cefaec2d9dd4e61851e1e767a40ea3, type: 2}
+    Replacement: {fileID: 7400000, guid: 53cefaec2d9dd4e61851e1e767a40ea3, type: 2}
   - Original: {fileID: 7400000, guid: 982dbffa13f254c0d96ab23e3bbc285c, type: 2}
     Replacement: {fileID: 7400000, guid: 982dbffa13f254c0d96ab23e3bbc285c, type: 2}
   - Original: {fileID: 7400000, guid: b3308308e70d51df1bc50cc64ef09cf3, type: 2}
@@ -78,6 +82,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: e229dd767ed2c45aa8ebbaeb39d72b44, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    EntryBlendTime: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_attack_02
@@ -85,6 +90,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 479d8118f4a0e4ddba994e11abd13e3d, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    EntryBlendTime: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_attack_03
@@ -92,6 +98,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 089858b04505e47b48fa5396b27f4ef4, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    EntryBlendTime: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_attack_04
@@ -99,6 +106,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: ebe9a5a12afd6458c9961e7584744109, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    EntryBlendTime: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_attack_run
@@ -106,6 +114,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 9b505e82f85eb40ae931224dda069ac1, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    EntryBlendTime: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_draw
@@ -113,6 +122,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 73683308a3c2241f982d786bd79c6e5b, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    EntryBlendTime: 0
     MovingState: WeaponUpper.Skill_sword_draw_moving
     MovingLayer: 1
   - Key: sword_draw_run
@@ -120,6 +130,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: d0c77b82fb7844ee99eb6688ef9888eb, type: 2}
     Layer: 1
     ClipEndNormalized: 0.375
+    EntryBlendTime: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_sheath_run
@@ -127,6 +138,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: b28fb9cac63434c4d829c94a90e0fad9, type: 2}
     Layer: 1
     ClipEndNormalized: 0.5416667
+    EntryBlendTime: 0
     MovingState: 
     MovingLayer: 0
   - Key: damage_small_front
@@ -134,6 +146,23 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 982dbffa13f254c0d96ab23e3bbc285c, type: 2}
     Layer: 0
     ClipEndNormalized: 1
+    EntryBlendTime: 0
+    MovingState: 
+    MovingLayer: 0
+  - Key: damage_large_front
+    State: Base Layer.Skill_damage_large_front
+    Clip: {fileID: 7400000, guid: 63705f86f3dd245268f08e034351ab90, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.08
+    MovingState: 
+    MovingLayer: 0
+  - Key: damage_getup_front
+    State: Base Layer.Skill_damage_getup_front
+    Clip: {fileID: 7400000, guid: 53cefaec2d9dd4e61851e1e767a40ea3, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.12
     MovingState: 
     MovingLayer: 0
   WeaponLayer: WeaponUpper
