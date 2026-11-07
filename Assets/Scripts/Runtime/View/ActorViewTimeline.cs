@@ -62,6 +62,7 @@ public sealed class ActorViewTimeline
     private bool initialized;
 
     public State Current { get; private set; }
+    public long ReferenceFrame => initialized ? (long)System.Math.Floor(cursor) : 0;
 
     public ActorViewTimeline(int tickRate) { this.tickRate = tickRate; }
 

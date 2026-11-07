@@ -169,13 +169,15 @@ namespace Zelda.Editor.Configs
         private void DrawOverlay()
         {
             if (owner == null) return;
+            string selected = owner.SelectedComponentType;
             CompareFunction previous = Handles.zTest;
             try
             {
                 Handles.zTest = CompareFunction.Always;
-                DrawHurtboxes();
+                if (selected == nameof(HurtboxComp)) DrawHurtboxes();
                 foreach (CompConfig component in owner.Config.Components)
                 {
+                    if (component.Type != selected) continue;
                     if (component.Type == nameof(BoxColliderComp))
                     {
                         var value = component.BoxCollider ?? new BoxColliderConfig();
@@ -188,13 +190,16 @@ namespace Zelda.Editor.Configs
                     {
                         var shape = (component.CapsuleCollider ?? new CapsuleColliderConfig()).CreateShape(FixVector3.Zero);
                         DrawCapsule(shape, Color.yellow);
-                        var controller = owner.Config.Components.FirstOrDefault(c => c.Type == nameof(CharacterControllerComp));
-                        if (controller != null)
-                            DrawCapsule(shape.Inflated((controller.CharacterController ?? new CharacterControllerConfig()).SkinWidth),
+                    }
+                    else if (component.Type == nameof(CharacterControllerComp))
+                    {
+                        var capsule = owner.Config.Components.FirstOrDefault(c => c.Type == nameof(CapsuleColliderComp));
+                        if (capsule != null)
+                            DrawCapsule((capsule.CapsuleCollider ?? new CapsuleColliderConfig()).CreateShape(FixVector3.Zero)
+                                .Inflated((component.CharacterController ?? new CharacterControllerConfig()).SkinWidth),
                                 new Color(.3f, .9f, .6f, .7f));
                     }
                 }
-                string selected = owner.SelectedComponentType;
                 if (selected != nameof(BoxColliderComp) && selected != nameof(CapsuleColliderComp)) return;
                 var copy = JsonUtility.FromJson<ActorConfig>(JsonUtility.ToJson(owner.Config));
                 if (PhysicsPreviewEditor.DrawHandles(copy, Vector3.zero, boxHandle, selected)) owner.ApplyPreviewConfig(copy);

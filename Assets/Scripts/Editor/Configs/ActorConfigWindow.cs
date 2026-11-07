@@ -27,6 +27,7 @@ namespace Zelda.Editor.Configs
             public readonly string Type;
             public readonly string Label;
             public readonly string Description;
+            public readonly ActorCompGroup Group;
             public readonly string[] Dependencies;
             public readonly MemberInfo[] Members;
             private readonly Type componentType;
@@ -43,6 +44,7 @@ namespace Zelda.Editor.Configs
                 Type = componentType.Name;
                 Label = metadata.Label;
                 Description = metadata.Description;
+                Group = metadata.Group;
                 Dependencies = metadata.Dependencies.Select(type => type.Name).ToArray();
                 var fields = componentType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
                     .Where(field => !field.IsDefined(typeof(System.Runtime.CompilerServices.CompilerGeneratedAttribute), false))
@@ -56,7 +58,7 @@ namespace Zelda.Editor.Configs
         }
 
         // 每次脚本重载后建立一次缓存；不在界面刷新时反射扫描。
-        // 排序只影响添加菜单，Actor 的装配顺序仍由配置列表决定。
+        // 添加菜单按簇分类；簇顺序由枚举决定，配置列表仅决定同簇组件的顺序。
         [NoAutoStaticsCleanup]
         private static readonly ComponentOption[] Options = TypeCache.GetTypesWithAttribute<ActorCompAttribute>()
             .Where(type => type.IsClass && !type.IsAbstract && !type.ContainsGenericParameters
@@ -64,6 +66,9 @@ namespace Zelda.Editor.Configs
             .Select(type => new ComponentOption(type, type.GetCustomAttribute<ActorCompAttribute>(false)))
             .OrderBy(option => option.Type, StringComparer.Ordinal)
             .ToArray();
+
+        [NoAutoStaticsCleanup]
+        private static readonly ActorCompGroup[] Groups = (ActorCompGroup[])Enum.GetValues(typeof(ActorCompGroup));
 
         [SerializeField] private ActorConfig _config = new();
         [SerializeField] private string _filePath = "";
@@ -76,7 +81,9 @@ namespace Zelda.Editor.Configs
         private Label configTitle;
         private ToolbarMenu actorType;
         private ToolbarButton saveButton, removeButton;
-        private ListView actorList, componentList;
+        private ListView actorList;
+        private readonly Dictionary<ActorCompGroup, ListView> componentLists = new();
+        private bool refreshingComponents;
         private VisualElement inspector;
         private VisualElement dependencies;
         private HelpBox validationMessage;
@@ -221,41 +228,98 @@ namespace Zelda.Editor.Configs
         private VisualElement CreateComponentPane()
         {
             var pane = CreatePane("组件", "actor-config-components");
-            componentList = new ListView
+            var scroll = new ScrollView { name = "components", viewDataKey = "actor-config-component-scroll" };
+            scroll.AddToClassList("actor-config-component-scroll");
+            componentLists.Clear();
+            foreach (ActorCompGroup group in Groups)
             {
-                name = "components", fixedItemHeight = 32, selectionType = SelectionType.Single,
-                reorderable = true, reorderMode = ListViewReorderMode.Simple
-            };
-            componentList.AddToClassList("actor-config-list");
-            componentList.AddToClassList("editor-button-list");
-            componentList.makeItem = CreateListItem;
-            componentList.bindItem = (element, index) =>
-            {
-                var option = Options.First(o => o.Type == _config.Components[index].Type);
-                ((Label)element[0]).text = $"{index}: {option.Label}";
-                element.tooltip = option.Description + "\n" + option.Type;
-            };
-            componentList.selectionChanged += _ =>
-            {
-                _selectedComponent = componentList.selectedIndex;
-                UpdateComponentActions();
-                RefreshInspector();
-                if (SelectedComponentType == nameof(PrefabComp) || PhysicsConfigGUI.IsPhysics(SelectedComponentType))
-                    RefreshPreview(open: true);
-            };
-            componentList.itemIndexChanged += MoveComponent;
-            pane.Add(componentList);
+                var foldout = new Foldout
+                {
+                    text = GroupLabel(group), value = true,
+                    viewDataKey = "actor-config-component-group-" + group
+                };
+                foldout.AddToClassList("actor-config-component-group");
+                var list = new ListView
+                {
+                    name = "components-" + group, fixedItemHeight = 32,
+                    selectionType = SelectionType.Single, reorderable = true,
+                    reorderMode = ListViewReorderMode.Simple
+                };
+                list.AddToClassList("actor-config-group-list");
+                list.AddToClassList("editor-button-list");
+                list.makeItem = CreateListItem;
+                list.bindItem = (element, index) =>
+                {
+                    int configIndex = ((List<int>)list.itemsSource)[index];
+                    var option = Options.First(o => o.Type == _config.Components[configIndex].Type);
+                    ((Label)element[0]).text = $"{configIndex}: {option.Label}";
+                    element.tooltip = option.Description + "\n" + option.Type;
+                };
+                list.selectionChanged += _ =>
+                {
+                    if (refreshingComponents) return;
+                    _selectedComponent = list.selectedIndex < 0 ? -1 : ((List<int>)list.itemsSource)[list.selectedIndex];
+                    foreach (var other in componentLists.Values)
+                        if (other != list) other.SetSelectionWithoutNotify(Array.Empty<int>());
+                    UpdateComponentActions();
+                    RefreshInspector();
+                    if (SelectedComponentType == nameof(PrefabComp) || PhysicsConfigGUI.IsPhysics(SelectedComponentType)
+                        || SelectedComponentType == nameof(HurtboxComp))
+                        RefreshPreview(open: true);
+                    else previewViewport?.MarkDirtyRepaint();
+                };
+                list.itemIndexChanged += (from, to) => MoveComponent(group, from, to);
+                componentLists.Add(group, list);
+                foldout.Add(list);
+                scroll.Add(foldout);
+            }
+            pane.Add(scroll);
             var footer = new Toolbar();
             removeButton = new ToolbarButton(RemoveComponent) { text = "−", tooltip = "移除组件", name = "remove" };
             footer.Add(removeButton);
             footer.Add(new ToolbarSpacer { flex = true });
             var add = new ToolbarMenu { text = "添加", name = "addComponent" };
-            foreach (ComponentOption option in Options)
-                add.menu.AppendAction(option.Label, _ => AddComponent(option),
-                    _ => _config.Components.Any(c => c.Type == option.Type) ? DropdownMenuAction.Status.Disabled : DropdownMenuAction.Status.Normal);
+            foreach (ActorCompGroup group in Groups)
+                foreach (ComponentOption option in Options.Where(option => option.Group == group))
+                    add.menu.AppendAction(GroupLabel(group) + "/" + option.Label, _ => AddComponent(option),
+                        _ => _config.Components.Any(c => c.Type == option.Type) ? DropdownMenuAction.Status.Disabled : DropdownMenuAction.Status.Normal);
             footer.Add(add);
             pane.Add(footer);
             return pane;
+        }
+
+        private static string GroupLabel(ActorCompGroup group) => group switch
+        {
+            ActorCompGroup.Basic => "基础数据",
+            ActorCompGroup.InputAndAction => "输入与动作",
+            ActorCompGroup.Skills => "技能执行",
+            ActorCompGroup.MovementAndPhysics => "移动与物理",
+            ActorCompGroup.Combat => "战斗交互",
+            _ => group.ToString()
+        };
+
+        private List<int> ComponentIndices(ActorCompGroup group) => Enumerable.Range(0, _config.Components.Count)
+            .Where(index => Options.First(option => option.Type == _config.Components[index].Type).Group == group).ToList();
+
+        private void RefreshComponentLists()
+        {
+            refreshingComponents = true;
+            try
+            {
+                foreach (var entry in componentLists)
+                {
+                    var indices = ComponentIndices(entry.Key);
+                    var list = entry.Value;
+                    list.itemsSource = indices;
+                    // 每簇完整展开内容，由外层 ScrollView 统一滚动。
+                    list.style.height = indices.Count * list.fixedItemHeight;
+                    list.Rebuild();
+                    int selected = indices.IndexOf(_selectedComponent);
+                    list.SetSelectionWithoutNotify(selected < 0 ? Array.Empty<int>() : new[] { selected });
+                    list.GetFirstAncestorOfType<Foldout>().text = GroupLabel(entry.Key) + "（" + indices.Count + "）";
+                }
+            }
+            finally { refreshingComponents = false; }
         }
 
         private VisualElement CreateInspectorPane()
@@ -666,8 +730,7 @@ namespace Zelda.Editor.Configs
             ShowError(Validate(_config));
             if (rebuildInspector)
             {
-                componentList.itemsSource = _config.Components.ToList(); componentList.Rebuild();
-                componentList.SetSelectionWithoutNotify(_selectedComponent < 0 ? Array.Empty<int>() : new[] { _selectedComponent });
+                RefreshComponentLists();
                 RefreshInspector();
             }
             UpdateComponentActions();
@@ -693,16 +756,21 @@ namespace Zelda.Editor.Configs
                 CharacterController = option.Type == nameof(CharacterControllerComp) ? new CharacterControllerConfig() : null
             });
             _selectedComponent = _config.Components.Count - 1; Changed(true);
+            componentLists[option.Group].GetFirstAncestorOfType<Foldout>().value = true;
             RefreshPreview(open: true);
         }
 
-        private void MoveComponent(int from, int to)
+        private void MoveComponent(ActorCompGroup group, int from, int to)
         {
+            if (from == to) return;
+            var indices = ComponentIndices(group);
+            var components = indices.Select(index => _config.Components[index]).ToList();
             Undo.RecordObject(this, "调整组件顺序");
-            CompConfig component = _config.Components[from];
-            _config.Components.RemoveAt(from);
-            _config.Components.Insert(to, component);
-            _selectedComponent = to; Changed(true);
+            CompConfig component = components[from];
+            components.RemoveAt(from);
+            components.Insert(to, component);
+            for (int i = 0; i < indices.Count; i++) _config.Components[indices[i]] = components[i];
+            _selectedComponent = indices[to]; Changed(true);
         }
 
         private void RemoveComponent()

@@ -67,6 +67,9 @@ public sealed class ClientProc : SystemBaseProc
     /// <summary>相机已更新、预测尚未推进时向本地输入源取一条操作命令。</summary>
     public event Func<PlayerMove?> CollectInput;
 
+    /// <summary>与操作命令一起采集远端角色实际播放的整数帧，0 表示没有观察参考。</summary>
+    public event Func<long> CollectViewFrame;
+
     // 预测、恢复与输入到达统计
     public long ConfirmedFrame => prediction?.ConfirmedFrame ?? 0;
     public int PredictionDepth => prediction == null ? 0 : (int)(prediction.PredictedFrame - prediction.ConfirmedFrame);
@@ -336,6 +339,7 @@ public sealed class ClientProc : SystemBaseProc
                 return;
             }
             PlayerMove? sampledInput = CollectInput?.Invoke();
+            long sampledViewFrame = CollectViewFrame?.Invoke() ?? 0;
             int steps = predictionLead.GetPredictionSteps(Root, PredictionTimeTicks(Time.realtimeSinceStartupAsDouble),
                 World.Frame, ConfirmedFrame, canPredict: World.LocalActorId != 0);
             if (World.LocalActorId == 0) return;
@@ -345,8 +349,19 @@ public sealed class ClientProc : SystemBaseProc
             previousSteps = prediction.SimulatedFrameCount;
             for (int i = 0; i < steps; i++)
             {
-                if (!prediction.Predict(input)) break;
-                SendInput(World.Frame, input.MoveX, input.MoveZ, input.RunPressed, input.JumpSequence, input.AttackSequence);
+                long targetFrame = World.Frame + 1;
+                long viewFrame = sampledViewFrame > 0 && sampledViewFrame <= targetFrame ? sampledViewFrame : 0;
+                var priorInput = World.GetActor(World.LocalActorId).Components.Get<InputStateComp>();
+                // 同一次攻击保留已固定的偏移，普通移动样本不因播放游标变化而改变模拟输入。
+                byte lagTicks = priorInput.LagCompensationTicks;
+                if (input.AttackSequence > priorInput.AttackSequence)
+                    lagTicks = viewFrame == 0 ? (byte)0
+                        : (byte)System.Math.Min(HitSystem.MaxCompensationTicks, targetFrame - viewFrame);
+                var fixedInput = new PlayerMove(input.PlayerId, input.MoveX, input.MoveZ, input.RunPressed,
+                    input.JumpSequence, input.AttackSequence, lagTicks);
+                if (!prediction.Predict(fixedInput)) break;
+                SendInput(World.Frame, fixedInput.MoveX, fixedInput.MoveZ, fixedInput.RunPressed,
+                    fixedInput.JumpSequence, fixedInput.AttackSequence, viewFrame);
                 Root.ConfirmFrame(World.Frame);
             }
             SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
@@ -419,11 +434,11 @@ public sealed class ClientProc : SystemBaseProc
             $"{serverAddress}:{serverPort}", PlayerId, context);
     }
 
-    private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence, long attackSequence)
+    private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence, long attackSequence, long viewFrame)
     {
         long sequence = ++inputSequence;
         predictionLead.RecordSent(sequence, frame, PredictionTimeTicks(Time.realtimeSinceStartupAsDouble));
-        Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed, jumpSequence, attackSequence)));
+        Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed, jumpSequence, attackSequence, viewFrame)));
         SentInputCount++;
     }
 

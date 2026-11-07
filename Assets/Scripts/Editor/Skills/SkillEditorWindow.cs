@@ -7,6 +7,7 @@ using UnityEditor.IMGUI.Controls;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Unity.Scripting.LifecycleManagement;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Math;
@@ -20,6 +21,8 @@ namespace Zelda.Editor.Skills
     public sealed class SkillEditorWindow : EditorWindow
     {
         private const string EditorDirectory = "Assets/Scripts/Editor/Skills/";
+        [NoAutoStaticsCleanup]
+        internal static readonly SkillModuleGroup[] ModuleGroups = (SkillModuleGroup[])Enum.GetValues(typeof(SkillModuleGroup));
         [SerializeField] private bool graphMode, loaded;
         [SerializeField] private string filePath = "", search = "";
         [SerializeField] private string savedJson = "", savedLayout = "", loadedText = "";
@@ -37,7 +40,9 @@ namespace Zelda.Editor.Skills
         private CharacterAnimSet[] animationSets = Array.Empty<CharacterAnimSet>();
         private string libraryError = "";
         private bool refreshingLists;
-        private ListView skillList, graphList, moduleList;
+        private ListView skillList, graphList;
+        private readonly List<(ListView View, int[] Indices)> moduleLists = new();
+        private readonly HashSet<SkillModuleGroup> collapsedModuleGroups = new();
         private VisualElement workspace;
         private ScrollView inspector;
         private HelpBox validation;
@@ -52,8 +57,8 @@ namespace Zelda.Editor.Skills
         [SerializeField] private HitDetectorEditorWindow detectorEditor;
         private SkillHitPreview skillPreview;
         private IMGUIContainer previewViewport;
-        private HitDetectorData detectorDraft;
-        private string detectorDraftKey;
+        [NonSerialized] private HitDetectorData detectorDraft;
+        [NonSerialized] private string detectorDraftKey;
         private Label previewStatus;
         private IntegerField previewTickField;
         private Button previewPlayButton;
@@ -82,6 +87,8 @@ namespace Zelda.Editor.Skills
             Undo.undoRedoPerformed += OnUndoRedo;
             EditorApplication.update += UpdatePreviewClock;
             LoadLibrary();
+            detectorDraft = null;
+            detectorDraftKey = null;
             if (detectorEditor != null)
             {
                 detectorEditor.Saved += OnDetectorsSaved;
@@ -253,7 +260,7 @@ namespace Zelda.Editor.Skills
         private void RefreshDocument()
         {
             if (workspace == null) return;
-            workspace.Clear(); timeline = null; graphView = null; moduleList = null;
+            workspace.Clear(); timeline = null; graphView = null; moduleLists.Clear();
             if (graphMode) CloseSkillPreview();
             if (graphMode) CreateGraphWorkspace(); else CreateSkillWorkspace();
             RefreshInspector(); RefreshHeader();
@@ -317,41 +324,26 @@ namespace Zelda.Editor.Skills
             toolbar.AddToClassList("skill-workbar");
             var label = new Label("模块"); label.AddToClassList("skill-workbar-title"); toolbar.Add(label);
             var add = new ToolbarMenu { text = "添加模块" };
-            add.menu.AppendAction("动画", _ => AddModule("Animation"));
-            add.menu.AppendAction("命中", _ => AddModule("Hit"));
-            add.menu.AppendAction("武器姿态", _ => AddModule("Weapon"));
-            add.menu.AppendAction("移动", _ => AddModule("Move"));
+            foreach (string type in new[] { "Animation", "Weapon", "Hit", "Move" })
+            {
+                string moduleType = type;
+                var group = new SkillModuleData { Type = type }.GetGroup();
+                add.menu.AppendAction(ModuleGroupName(group) + "/" + ModuleName(type), _ => AddModule(moduleType));
+            }
             toolbar.Add(add);
             toolbar.Add(new ToolbarButton(RemoveModule) { text = "移除", tooltip = "移除选中的模块。" });
             content.Add(toolbar);
-            moduleList = new ListView { fixedItemHeight = 32, reorderable = true, reorderMode = ListViewReorderMode.Simple,
-                tooltip = "拖动列表调整模块执行顺序。" };
-            moduleList.AddToClassList("skill-module-list");
-            moduleList.AddToClassList("editor-button-list");
-            moduleList.makeItem = CreateLabelListItem;
-            moduleList.bindItem = (element, index) =>
-            {
-                var module = skill.Modules[index];
-                ((Label)element[0]).text = $"{index + 1}. {ModuleName(module.Type)}    [{module.StartTick}, {module.EndTick}) Tick";
-            };
-            moduleList.itemsSource = skill.Modules.ToList();
-            moduleList.selectionChanged += _ => SelectModule(moduleList.selectedIndex);
-            moduleList.itemIndexChanged += (from, to) => Edit("调整模块顺序", () =>
-            {
-                var module = skill.Modules[from]; skill.Modules.RemoveAt(from); skill.Modules.Insert(to, module); selectedModule = to;
-            });
-            content.Add(moduleList);
             selectedModule = skill.Modules.Count == 0 ? -1 : Mathf.Clamp(selectedModule, 0, skill.Modules.Count - 1);
-            moduleList.SetSelectionWithoutNotify(selectedModule < 0 ? Array.Empty<int>() : new[] { selectedModule });
+            var scroll = new ScrollView(); scroll.AddToClassList("skill-timeline-scroll"); content.Add(scroll);
+            CreateModuleGroups(scroll);
             var timelineHeader = new VisualElement(); timelineHeader.AddToClassList("skill-timeline-heading");
             timelineHeader.Add(Heading("时间轴"));
-            timing = new Label(); timing.AddToClassList("skill-timing"); timelineHeader.Add(timing); content.Add(timelineHeader);
+            timing = new Label(); timing.AddToClassList("skill-timing"); timelineHeader.Add(timing); scroll.Add(timelineHeader);
             previewTick = Mathf.Clamp(previewTick, 0, Mathf.Max(1, skill.DurationTicks));
             var playhead = new IntegerField("预览 Tick") { value = previewTick };
             previewTickField = playhead;
             playhead.RegisterValueChangedCallback(evt => SetPreviewTick(evt.newValue));
             timelineHeader.Add(playhead);
-            var scroll = new ScrollView(); scroll.AddToClassList("skill-timeline-scroll");
             timeline = new SkillTimelineView(); timeline.Bind(skill, selectedModule);
             timeline.SetPlayhead(previewTick);
             timeline.TickSelected += tick => { playhead.SetValueWithoutNotify(tick); SetPreviewTick(tick); };
@@ -360,7 +352,59 @@ namespace Zelda.Editor.Skills
             {
                 skill.Modules[index].StartTick = start; skill.Modules[index].EndTick = end;
             });
-            scroll.Add(timeline); content.Add(scroll);
+            scroll.Add(timeline);
+        }
+
+        private void CreateModuleGroups(VisualElement parent)
+        {
+            foreach (SkillModuleGroup group in ModuleGroups)
+            {
+                int[] indices = Enumerable.Range(0, skill.Modules.Count).Where(index => skill.Modules[index].GetGroup() == group).ToArray();
+                if (indices.Length == 0) continue;
+                var items = indices.Select(index => skill.Modules[index]).ToList();
+                var foldout = new Foldout
+                {
+                    text = $"{ModuleGroupName(group)}（{indices.Length}）", value = !collapsedModuleGroups.Contains(group),
+                    viewDataKey = "skill-module-group-" + group, tooltip = "簇按固定顺序执行，只能调整簇内模块顺序。"
+                };
+                foldout.AddToClassList("skill-module-group");
+                foldout.RegisterValueChangedCallback(evt =>
+                {
+                    if (evt.newValue) collapsedModuleGroups.Remove(group); else collapsedModuleGroups.Add(group);
+                });
+                var list = new ListView(items, 32, CreateLabelListItem, (element, index) =>
+                {
+                    var module = items[index];
+                    ((Label)element[0]).text = $"{index + 1}. {ModuleName(module.Type)}    [{module.StartTick}, {module.EndTick}) Tick";
+                })
+                {
+                    name = "module-list-" + group, selectionType = SelectionType.Single,
+                    reorderable = true, reorderMode = ListViewReorderMode.Simple
+                };
+                list.AddToClassList("skill-module-list"); list.AddToClassList("editor-button-list");
+                list.style.height = items.Count * 32;
+                list.selectionChanged += selection =>
+                {
+                    var module = selection.OfType<SkillModuleData>().FirstOrDefault();
+                    if (module != null) SelectModule(skill.Modules.IndexOf(module));
+                };
+                list.itemIndexChanged += (from, to) => MoveModule(indices, items, from, to);
+                int selected = Array.IndexOf(indices, selectedModule);
+                list.SetSelectionWithoutNotify(selected < 0 ? Array.Empty<int>() : new[] { selected });
+                moduleLists.Add((list, indices));
+                foldout.Add(list); parent.Add(foldout);
+            }
+        }
+
+        private void MoveModule(int[] indices, IReadOnlyList<SkillModuleData> reordered, int from, int to)
+        {
+            selectedModule = indices[from];
+            Undo.RecordObject(this, "调整同簇模块顺序");
+            Edit("调整同簇模块顺序", () =>
+            {
+                for (int i = 0; i < indices.Length; i++) skill.Modules[indices[i]] = reordered[i];
+                selectedModule = indices[to];
+            });
         }
 
         private void CreateGraphWorkspace()
@@ -677,7 +721,8 @@ namespace Zelda.Editor.Skills
             var module = selectedModule >= 0 && selectedModule < skill.Modules.Count && skill.Modules[selectedModule].Type == "Hit"
                 ? skill.Modules[selectedModule] : skill.Modules.FirstOrDefault(m => m.Type == "Hit");
             string detectorKey = module?.DetectorKey ?? "";
-            if (detectorKey == detectorDraftKey && detectorDraft != null) return (detectorKey, detectorDraft);
+            if (detectorEditor != null && detectorEditor.SelectedKey == detectorKey
+                && detectorKey == detectorDraftKey && detectorDraft != null) return (detectorKey, detectorDraft);
             detectors.TryGetValue(detectorKey, out var data); return (detectorKey, data);
         }
 
@@ -725,7 +770,12 @@ namespace Zelda.Editor.Skills
         private void SelectModule(int index)
         {
             selectedModule = index;
-            moduleList?.SetSelectionWithoutNotify(index < 0 ? Array.Empty<int>() : new[] { index });
+            var selected = index < 0 ? null : skill.Modules[index];
+            foreach (var list in moduleLists)
+            {
+                int local = selected == null ? -1 : list.View.itemsSource.IndexOf(selected);
+                list.View.SetSelectionWithoutNotify(local < 0 ? Array.Empty<int>() : new[] { local });
+            }
             timeline?.Select(index); RefreshInspector(); RefreshSkillPreview();
         }
 
@@ -740,7 +790,14 @@ namespace Zelda.Editor.Skills
             Edit("移除技能模块", () => skill.Modules.RemoveAt(selectedModule));
         }
 
-        private static string ModuleName(string type) => type == "Animation" ? "动画" : type == "Hit" ? "命中"
+        internal static string ModuleGroupName(SkillModuleGroup group) => group switch
+        {
+            SkillModuleGroup.Presentation => "动作表现", SkillModuleGroup.State => "状态控制",
+            SkillModuleGroup.HitAndEffect => "命中与效果", SkillModuleGroup.Movement => "位移",
+            _ => throw new ArgumentOutOfRangeException(nameof(group))
+        };
+
+        internal static string ModuleName(string type) => type == "Animation" ? "动画" : type == "Hit" ? "命中"
             : type == "Weapon" ? "武器姿态" : type == "Move" ? "移动" : type;
 
         private void AddModule(string type)

@@ -30,6 +30,21 @@ public sealed class ActorViews : SystemBaseProc
 
     public PlayerView LocalPlayerView { get; private set; }
 
+    /// <summary>当前远端播放时间线的最早整数帧；没有有效远端样本时为 0。</summary>
+    public long ReferenceFrame
+    {
+        get
+        {
+            long frame = 0;
+            foreach (ActorViewTimeline timeline in timelines.Values)
+            {
+                long value = timeline.ReferenceFrame;
+                if (value > 0 && (frame == 0 || value < frame)) frame = value;
+            }
+            return frame;
+        }
+    }
+
     public void BindWorld(SimulationWorld value)
     {
         ClearWorld();

@@ -9,12 +9,14 @@ namespace Zelda.Editor.Skills
     /// <summary>编辑整数 Tick 窗口；拖动期间只预览，释放时由窗口记录一次 Undo。</summary>
     internal sealed class SkillTimelineView : VisualElement
     {
-        private const float LabelWidth = 85, RowHeight = 36, RulerHeight = 28;
+        private const float LabelWidth = 120, RowHeight = 28, GroupHeight = 18, RulerHeight = 28;
         private static readonly CustomStyleProperty<Color> SelectionColor = new("--timeline-selection");
         private static readonly CustomStyleProperty<Color> ModuleColor = new("--timeline-module");
         private static readonly CustomStyleProperty<Color> GridColor = new("--timeline-grid");
         private Color selectionColor, moduleColor, gridColor;
         private IReadOnlyList<SkillModuleData> modules = Array.Empty<SkillModuleData>();
+        private readonly List<(SkillModuleGroup Group, int ModuleIndex, float Y, int Ordinal)> rows = new();
+        private readonly VisualElement trackLabels = new() { name = "timelineLabels", pickingMode = PickingMode.Ignore };
         private int duration = 1, selected = -1;
         private int dragged = -1, pointerId, originalStart, originalEnd, previewStart, previewEnd, dragMode;
         private float pointerStart;
@@ -28,6 +30,9 @@ namespace Zelda.Editor.Skills
         public SkillTimelineView()
         {
             AddToClassList("skill-timeline");
+            trackLabels.AddToClassList("skill-timeline-labels");
+            trackLabels.style.width = LabelWidth;
+            Add(trackLabels);
             tooltip = "拖动标尺预览技能；拖动条带或两端调整窗口，时间吸附到整数 Tick。";
             generateVisualContent += Draw;
             RegisterCallback<CustomStyleResolvedEvent>(evt =>
@@ -48,8 +53,29 @@ namespace Zelda.Editor.Skills
             modules = config.Modules;
             duration = Mathf.Max(1, config.DurationTicks);
             selected = selectedIndex;
-            // 行数决定自绘画布高度；视觉样式仍由 USS 管理。
-            style.height = RulerHeight + Mathf.Max(1, modules.Count) * RowHeight;
+            rows.Clear();
+            float y = RulerHeight;
+            foreach (SkillModuleGroup group in SkillEditorWindow.ModuleGroups)
+            {
+                int ordinal = 0;
+                for (int i = 0; i < modules.Count; i++)
+                {
+                    if (modules[i].GetGroup() != group) continue;
+                    if (ordinal == 0) { rows.Add((group, -1, y, 0)); y += GroupHeight; }
+                    rows.Add((group, i, y, ++ordinal)); y += RowHeight;
+                }
+            }
+            style.height = Mathf.Max(RulerHeight + RowHeight, y);
+            trackLabels.Clear();
+            foreach (var row in rows)
+            {
+                var label = new Label(row.ModuleIndex < 0 ? SkillEditorWindow.ModuleGroupName(row.Group)
+                    : SkillEditorWindow.ModuleName(modules[row.ModuleIndex].Type)) { pickingMode = PickingMode.Ignore };
+                label.AddToClassList("skill-timeline-track-label");
+                label.style.top = row.Y;
+                label.style.height = row.ModuleIndex < 0 ? GroupHeight : RowHeight;
+                trackLabels.Add(label);
+            }
             MarkDirtyRepaint();
         }
 
@@ -68,32 +94,51 @@ namespace Zelda.Editor.Skills
             if (contentRect.width <= LabelWidth || contentRect.height < 1) return;
             var painter = context.painter2D;
             Color text = resolvedStyle.color;
-            float fontSize = resolvedStyle.fontSize;
-            int step = Mathf.Max(1, Mathf.CeilToInt(duration / Mathf.Max(1, TrackWidth / 55)));
+            float fontSize = Mathf.Max(12, resolvedStyle.fontSize);
+            float drawFontSize = fontSize * scaledPixelsPerPoint;
+            float tickSpacing = Mathf.Max(48, duration.ToString().Length * fontSize * .6f + 16);
+            int step = Mathf.Max(1, Mathf.CeilToInt(duration / Mathf.Max(1, TrackWidth / tickSpacing)));
             painter.lineWidth = 1;
-            for (int tick = 0; tick <= duration; tick += step)
+            void DrawTick(int tick, bool label)
             {
                 float x = X(tick);
                 painter.strokeColor = gridColor;
                 painter.BeginPath(); painter.MoveTo(new Vector2(x, RulerHeight - 4));
                 painter.LineTo(new Vector2(x, contentRect.height)); painter.Stroke();
-                context.DrawText(tick.ToString(), new Vector2(x - 3, 4), fontSize, text, null);
-                if (duration - tick < step) break;
+                if (!label) return;
+                string value = tick.ToString();
+                float width = value.Length * fontSize * .6f;
+                float left = Mathf.Clamp(x - width * .5f, LabelWidth, Mathf.Max(LabelWidth, contentRect.width - width));
+                context.DrawText(value, new Vector2(left, (RulerHeight - fontSize) * .5f), drawFontSize, text, null);
             }
-            context.DrawText("Tick", new Vector2(8, 4), fontSize, text, null);
-            for (int i = 0; i < modules.Count; i++)
+            for (int tick = 0; tick < duration; tick += step)
             {
+                DrawTick(tick, tick == 0 || X(duration) - X(tick) >= tickSpacing);
+                if (duration - tick <= step) break;
+            }
+            DrawTick(duration, true);
+            context.DrawText("Tick", new Vector2(8, (RulerHeight - fontSize) * .5f), drawFontSize, text, null);
+            foreach (var row in rows)
+            {
+                float y = row.Y;
+                int i = row.ModuleIndex;
+                if (i < 0)
+                {
+                    painter.strokeColor = gridColor;
+                    painter.BeginPath(); painter.MoveTo(new Vector2(0, y + GroupHeight - 1));
+                    painter.LineTo(new Vector2(contentRect.width, y + GroupHeight - 1)); painter.Stroke();
+                    continue;
+                }
                 var module = modules[i];
                 int start = dragged == i ? previewStart : module.StartTick;
                 int end = dragged == i ? previewEnd : module.EndTick;
-                float y = RulerHeight + i * RowHeight;
-                context.DrawText(module.Type + " " + (i + 1), new Vector2(8, y + 7), fontSize, text, null);
                 float left = X(Mathf.Clamp(start, 0, duration)), right = X(Mathf.Clamp(end, 0, duration));
+                float barHeight = RowHeight - 8, top = y + (RowHeight - barHeight) * .5f;
                 painter.fillColor = i == selected ? selectionColor : moduleColor;
-                painter.BeginPath(); painter.MoveTo(new Vector2(left, y + 5));
-                painter.LineTo(new Vector2(Mathf.Max(left + 2, right), y + 5));
-                painter.LineTo(new Vector2(Mathf.Max(left + 2, right), y + 27));
-                painter.LineTo(new Vector2(left, y + 27)); painter.ClosePath(); painter.Fill();
+                painter.BeginPath(); painter.MoveTo(new Vector2(left, top));
+                painter.LineTo(new Vector2(Mathf.Max(left + 2, right), top));
+                painter.LineTo(new Vector2(Mathf.Max(left + 2, right), top + barHeight));
+                painter.LineTo(new Vector2(left, top + barHeight)); painter.ClosePath(); painter.Fill();
             }
             painter.strokeColor = selectionColor;
             painter.lineWidth = 2;
@@ -109,7 +154,10 @@ namespace Zelda.Editor.Skills
                 scrubbing = true; pointerId = evt.pointerId;
                 this.CapturePointer(pointerId); Scrub(evt.localPosition.x); evt.StopPropagation(); return;
             }
-            int index = Mathf.FloorToInt((evt.localPosition.y - RulerHeight) / RowHeight);
+            int index = -1;
+            foreach (var row in rows)
+                if (row.ModuleIndex >= 0 && evt.localPosition.y >= row.Y && evt.localPosition.y < row.Y + RowHeight)
+                { index = row.ModuleIndex; break; }
             if (index < 0 || index >= modules.Count) return;
             selected = index;
             ModuleSelected?.Invoke(index);

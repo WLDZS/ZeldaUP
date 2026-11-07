@@ -207,6 +207,8 @@ Editor/：仅编辑器使用的工具。
   服务器可独立 dotnet build/dotnet publish；客户端、服务器部署各自构建产物及运行所需资源、配置，不依赖开发机源码或本地包路径。
 
 当前范围
+  组件与技能模块均按类型声明的固定簇执行。技能模块按动作表现、状态控制、命中与效果、位移分簇，列表和时间轴使用同一顺序，只有簇内允许重排。界面行号与原配置模块索引分别映射，Hit 轨迹和快照继续使用原配置索引，加载配置不自动排序或写盘。
+  时间轴使用紧凑轨道与 12px 逻辑字号；中文簇名、轨道名使用原生 Label 保留字体回退，标尺数字自绘时按面板像素比例处理。检测器编辑草稿只在对应窗口存活且 Key 匹配时覆盖预览，不序列化临时缓存。
   Tools/Zelda/Skill 配置：左侧搜索技能与连携图；技能工作区编辑总时长、添加/排序动画、命中、武器姿态与移动模块和拖动 Tick 窗口；连携工作区拖入技能创建节点，连接端口配置输入、窗口、条件和优先级。连携图以网格为背景，中键自由平移，滚轮围绕鼠标位置缩放；视图变换不修改节点位置，也不会标记配置未保存。节点可配置头尾，单节点可同时是头和尾；“整理链条”按头节点分行，可撤销，“框选全部”仅调整视角。每条转换有独立输出端口，拖动已有端口会重连。节点底部“完成”下拉框及右侧“完成后前往”可选择空闲或技能节点，也可拖动完成端口设置目标；指向技能时自动启动新的执行并显示完成连线，指向空闲时保留紧凑引用。跨链入口选中来源时显示完成连线，输入转换选中时显示对应连线；头尾和独立链归属规则同样约束完成路径。
   配置 Key 是文件名，已保存后保持稳定；“复制为新配置”创建另一个 Key。保存写入共享包 Skills/SkillGraphs/HitDetectors，完整库校验通过才落盘。当前文件在外部被修改时拒绝覆盖；窗口支持 Undo/Redo 与未保存切换提示。
   技能 Hit 模块选择可复用检测器；检测器窗口编辑模型挂点、局部变换及 Box/Sphere/Capsule 形状。Skill 与检测器窗口通过 PreviewRenderUtility 内嵌预览模型和范围，可旋转、平移、缩放和框选，无需切换 SceneView 舞台。“烘焙命中轨迹”将预览配置对应角色的已保存技能逐 Tick 采样到共享 HitTracks/*.json；进入 Play/构建前检查来源签名，模型、动画、技能或检测器变化需重新烘焙。
@@ -366,7 +368,7 @@ Actor 配置
   CompConfig.Prefab 使用 PrefabConfig，保存 PrefabKey 字符串；工厂将它写入 PrefabComp。
   PrefabComp 是通用组件，两端均可装配；它只保存资源标识，Unity 表现层负责查找预制体、实例化和绑定 ActorView。
   Player.json 已装配 PrefabComp，PrefabKey 指向 LinkPlayer.prefab；服务器仓库保留相同 JSON。
-  配置列表保存组件装配顺序；ActorMgr 按 ClassName 调用创建委托，CompFactory 创建组件。
+  配置列表保存组件的簇内顺序；ActorMgr 按 ClassName 调用创建委托，CompFactory 按类型声明的固定簇顺序稳定装配，同簇沿用配置顺序。
   客户端和服务器按同一组件列表装配；设备输入、摄像机和动画等客户端逻辑由 Runtime 独立管理。
   组件标识作为 JSON 契约维护，改名时需同步现有配置与工厂映射。
 
@@ -374,13 +376,13 @@ Actor 配置面板
   Unity 菜单 Tools/Zelda/Actor 配置，界面由 Editor/Configs/ActorConfigWindow.cs 的 CreateGUI 创建。
   使用 UI Toolkit 原生编辑器控件，继承编辑器主题；同目录 ActorConfigWindow.uss 负责布局、间距与分栏尺寸。
   使用可拖动的三栏布局：左侧配置文件列表，中间组件列表，右侧选中组件的参数区；列表采用原生选中样式。
-  左侧支持搜索和切换配置；底部新建/打开，组件区底部添加/移除；拖动整行组件调整顺序，使用原生插入位置提示。
+  左侧支持搜索和切换配置；组件按基础数据、输入与动作、技能执行、移动与物理、战斗交互分为固定顺序的折叠簇，仅允许簇内拖动。各簇共用外层滚动区域，新增菜单同样按簇归类。
   右上角保存；更多菜单提供另存为、复制 JSON 和显示文件位置。类名与路径放在悬停提示中。
   默认保存目录 LockstepServer/shared/Resources/Configs/Actors；Player.json 是通过面板保存的玩家配置示例。
   顶栏“Actor 类型”选择已注册的 ClassName；Player 是配置文件名，GameActor 是实例类名。
   同类型不能重复添加，保存时检查组件依赖；编辑中的未保存修改在切换或关闭窗口时提示。
   参数、组件增删与拖拽排序支持 Undo/Redo；排序后选中项和参数区跟随该组件，保存时按当前顺序写入 JSON 的 Components 数组。
-  列表使用组件引用的副本承接原生拖拽，回调先记录 Undo 再调整配置顺序；撤销后同步刷新列表、参数与校验提示。
+  每簇列表保存原配置槽位索引，原生拖拽后先记录 Undo，再只改写该簇槽位；撤销后同步刷新列表、参数与校验提示。预览辅助线按当前选中组件绘制：碰撞体显示自身，角色控制器显示绿色求解边界，受击体显示受击范围，其余组件只显示模型。
   选择带模型或碰撞体的有效配置时在右侧参数下方显示内嵌预览；顶栏“预览”可关闭或重新打开，预览分栏可拖动调整大小。
   ActorConfigPreview 与技能、检测器预览共用 ModelPreviewViewport，统一使用 PreviewRenderUtility 渲染及 CheckerGrid.mat 棋盘地面，不切换 Scene 视图或创建持久化预览资产。
   模型按 PrefabKey 读取预制体的可见网格和材质，以静态姿态显示，不运行预制体上的游戏脚本。
@@ -395,10 +397,10 @@ Actor 配置面板
   自动生成 Assets/Resources/ActorPrefabs.asset；表与引用的预制体随客户端打包，无需手动维护这张表。
   Runtime/View/PrefabCatalog.cs 用资源标识查找预制体；运行时不使用 AssetDatabase，服务器只保存相同标识。
   新组件实现 IActorComp（通常继承 GameCompBase），并在类上添加 [ActorComp("显示名称")]。
-  Components/Attribute/ActorCompAttribute.cs 是两端共用的纯 C# 特性，声明显示名称、Description 与 Dependencies。
+  Components/Attribute/ActorCompAttribute.cs 是两端共用的纯 C# 特性，声明显示名称、Description、Dependencies 与 Group。簇顺序由 ActorCompGroup 固定，类型归属由特性声明。
   依赖使用 Dependencies = new[] { typeof(TransformComp) } 声明，可声明多个依赖。
   面板用 TypeCache 自动发现带特性的具体组件，脚本重载时缓存一次；不再手工登记 Options。
-  添加菜单按类型名排序，不改变 JSON 中的装配顺序；特性不负责创建实例、绑定依赖或拓扑排序。
+  添加菜单先按簇再按类型名排序；加载不重写 JSON 列表，运行时固定按簇执行。特性不负责创建实例、绑定依赖或拓扑排序。
   右侧以 Inspector 字段行展示组件的公开/私有实例字段，以及有公开 getter 的非索引实例属性。
   隐藏编译器生成的属性后备字段，Position、Velocity、MoveX/MoveZ 以属性名称显示一次。
   当前窗口编辑配置模板，没有绑定运行中的 Actor；字段和属性只读展示类型及绑定提示，不调用 getter、不保存到 JSON。
@@ -426,7 +428,7 @@ Actor 管理与创建委托
   每次仍构造新的组件对象；原生的按槽组件布局未在本步复刻。
   新组件放入已登记程序集并添加 ActorComp 特性即可，无需修改逐组件创建清单。
   有配置的组件实现 IConfigurableComp.ApplyConfig，直接读取 CompConfig；移动组件在此读取定点速度。
-  装配前检查组件依赖；装配顺序以配置为准，全部装配后统一 Init/PostInit。
+  装配前检查组件依赖；固定簇顺序保证动作决策、技能执行、移动求解的先后，同簇按配置顺序，全部装配后统一 Init/PostInit。
   Simulation 程序集由 ActorMgr 构造时登记；需要其他组件程序集时显式调用 RegisterAssembly，同一程序集可重复登记。
   Runtime/link.xml 保留模拟组件的反射信息，避免构建裁剪移除仅通过配置引用的类型。
   注册和创建均在单线程使用，不在帧更新中动态扫描程序集。
@@ -444,7 +446,7 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 15；MoveInput 保留二维幅度并包含 Sequence、TargetFrame 和 JumpSequence，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
+  当前协议版本 20；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence 与 ViewFrame，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
@@ -522,7 +524,8 @@ Unity 联机入口
   快照 K 替换旧基准，K 之后已发送输入保留原身份并本地重放，不重新上报；服务器保留已接收的未来输入。
   SimulationWorld.RestoreSnapshot 对同 ActorId/ConfigKey 原位恢复，保留 Actor 实例与表现绑定；InputProc 的本地计数独立于世界状态，真实增删仍由 world.Procs 管理。
   恢复/重放期间模拟事件照常发布，ActorViews 暂缓表现增删，结束后 Reconcile 最终对象集合。
-  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v15要求客户端、服务器程序及完整 Configs 目录一起更新；握手拒绝不支持幅度输入的旧端。
+  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v20要求客户端、服务器程序及完整 Configs 目录一起更新。
+  命中补偿最大8Tick（125ms）。ClientRoot 将 ActorViews 的最早有效远端整数播放帧接入 ClientProc.CollectViewFrame，每画面与输入一起采集并固定到新目标帧；没有观察参考时不给补偿，重演不重新采集。服务端只保存9槽判定形状历史，不保存完整世界历史；权威帧携带包含空结果的命中决策，客户端按相同Tick重演去重和受击后校验哈希。输入/技能快照保存固定补偿偏移，远端技能动画继续读取同一共享快照格式。
 
 编译与行为检查
   工作区根目录执行 dotnet build LockstepServer/LockstepServer.csproj --no-restore；Unity 改动检查 ZeldaUP 工程编译。

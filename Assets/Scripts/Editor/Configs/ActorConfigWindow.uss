@@ -28,6 +28,30 @@
     min-width: 190px;
 }
 
+.actor-config-component-scroll {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.actor-config-component-group {
+    flex-shrink: 0;
+    margin: 2px 0;
+}
+
+.actor-config-component-group > .unity-foldout__toggle {
+    min-height: 24px;
+    -unity-font-style: bold;
+}
+
+.actor-config-component-group > .unity-foldout__content {
+    margin-left: 0;
+}
+
+.actor-config-group-list {
+    flex-shrink: 0;
+    min-height: 0;
+}
+
 .actor-config-inspector {
     min-width: 250px;
 }

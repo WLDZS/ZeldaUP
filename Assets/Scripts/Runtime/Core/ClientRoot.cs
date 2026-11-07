@@ -15,6 +15,7 @@ public sealed class ClientRoot : RootProc
         Client = Add(new ClientProc(this));
         Views = Add(new ActorViews());
         Client.CollectInput += () => Input.CollectMoveInput(Camera.MovementForward);
+        Client.CollectViewFrame += () => Views.ReferenceFrame;
         Client.LocalActorChanged += actor => Input.BindPlayer(actor, Client.PlayerId);
         Client.WorldChanged += Views.BindWorld;
         Client.SnapshotRestoring += Views.ResetTimeline;

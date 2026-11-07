@@ -24,17 +24,32 @@
 .skill-preview-status { flex-grow: 1; flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; -unity-text-align: middle-right; }
 .skill-workbar { flex-shrink: 0; }
 .skill-workbar-title { flex-grow: 1; padding-left: 4px; }
-.skill-module-list { height: 96px; min-height: 32px; flex-shrink: 1; }
-.skill-timeline-heading { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 6px 8px; margin-top: 6px; flex-shrink: 0; }
+.skill-module-group { margin-top: 4px; flex-shrink: 0; }
+.skill-module-list { min-height: 32px; flex-shrink: 0; }
+.skill-timeline-heading { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 4px 8px; margin-top: 4px; flex-shrink: 0; }
 .skill-timeline-heading > .skill-heading { flex-grow: 1; margin: 0; }
 .skill-timing { opacity: 0.7; }
-.skill-timeline-scroll { flex-grow: 1; min-height: 100px; margin: 0 6px 6px; }
+.skill-timeline-scroll { flex-grow: 1; min-height: 0; margin: 0 6px 6px; }
 .skill-timeline {
     --timeline-selection: var(--unity-colors-highlight-background);
     --timeline-module: var(--unity-colors-button-background);
     --timeline-grid: var(--unity-colors-default-border);
+    font-size: 12px;
     min-width: 260px;
     flex-shrink: 0;
+}
+.skill-timeline-labels { position: absolute; left: 0; top: 0; bottom: 0; }
+.skill-timeline-track-label {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .skill-inspector { min-width: 270px; padding: 4px 8px 8px; }
 .skill-heading { margin-top: 10px; margin-bottom: 6px; }
