@@ -52,11 +52,13 @@ namespace Zelda.Editor.Catalogs
             {
                 if (Path.GetExtension(file) == ".meta") continue;
                 string relativePath = Path.GetRelativePath(ConfigDirectory, file).Replace('\\', '/');
+                if (relativePath == PhysicsLayerConfig.FileName) continue;
                 string group = Path.GetDirectoryName(relativePath);
                 if ((group != "Actors" && group != "Worlds" && group != "Skills" && group != "SkillGraphs" && group != "HitDetectors")
                     || Path.GetExtension(file) != ".json")
-                    throw new InvalidDataException($"配置只支持 Actors、Worlds、Skills、SkillGraphs、HitDetectors 的平铺 JSON，不允许子目录或其他文件：{relativePath}");
+                    throw new InvalidDataException($"配置只支持交互层配置及 Actors、Worlds、Skills、SkillGraphs、HitDetectors 的平铺 JSON，不允许子目录或其他文件：{relativePath}");
             }
+            JsonUtility.FromJson<PhysicsLayerConfig>(File.ReadAllText(Path.Combine(ConfigDirectory, PhysicsLayerConfig.FileName))).Validate();
             var library = SkillConfigFiles.BuildLibrary(SkillConfigFiles.LoadSkills(), SkillConfigFiles.LoadGraphs());
             string actorDirectory = Path.Combine(ConfigDirectory, "Actors");
             var actors = Directory.Exists(actorDirectory)

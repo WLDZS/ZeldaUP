@@ -4,6 +4,7 @@ using UnityEngine;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
+using Zelda.Editor.Physics;
 
 namespace Zelda.Editor.Configs
 {
@@ -28,7 +29,7 @@ namespace Zelda.Editor.Configs
                     Vector3 oldCenter = Vector(value.CenterXRaw, value.CenterYRaw, value.CenterZRaw);
                     Vector3 oldSize = Vector(value.SizeXRaw, value.SizeYRaw, value.SizeZRaw);
                     value.Enabled = EditorGUILayout.Toggle("启用碰撞", value.Enabled);
-                    value.Layer = EditorGUILayout.IntSlider("碰撞层", value.Layer, 0, 31);
+                    value.Categories = PhysicsLayerSettings.DrawMaskField("所属交互层", value.Categories);
                     var center = EditorGUILayout.Vector3Field("中心（米）", oldCenter);
                     var size = EditorGUILayout.Vector3Field("尺寸（米）", oldSize);
                     var q = new Quaternion((float)Value(value.RotationXRaw), (float)Value(value.RotationYRaw),
@@ -44,6 +45,7 @@ namespace Zelda.Editor.Configs
                 else if (component.Type == nameof(CapsuleColliderComp))
                 {
                     var value = (component.CapsuleCollider ?? new CapsuleColliderConfig()).Clone();
+                    value.Categories = PhysicsLayerSettings.DrawMaskField("所属交互层", value.Categories);
                     Vector3 oldCenter = Vector(value.CenterXRaw, value.CenterYRaw, value.CenterZRaw);
                     var center = EditorGUILayout.Vector3Field("中心（米）", oldCenter);
                     double radius = EditorGUILayout.DoubleField("半径（米）", Value(value.RadiusRaw));
@@ -63,14 +65,14 @@ namespace Zelda.Editor.Configs
                     double step = EditorGUILayout.DoubleField("台阶高度（米）", Value(value.StepOffsetRaw));
                     double slope = EditorGUILayout.Slider("坡度上限（度）", (float)oldSlope, 0, 89);
                     double probe = EditorGUILayout.DoubleField("贴地距离（米）", Value(value.GroundProbeDistanceRaw));
-                    int mask = EditorGUILayout.IntField(new GUIContent("碰撞掩码", "按位选择 0–31 层；-1 表示全部。"), unchecked((int)value.CollisionMask));
+                    uint mask = PhysicsLayerSettings.DrawMaskField("阻挡交互层", value.CollisionMask);
                     bool changed = EditorGUI.EndChangeCheck();
                     if (!changed) return false;
                     if (skin != Value(value.SkinWidthRaw)) value.SkinWidthRaw = Raw(skin);
                     if (step != Value(value.StepOffsetRaw)) value.StepOffsetRaw = Raw(step);
                     if (slope != oldSlope) value.SlopeLimitCosRaw = Raw(System.Math.Cos(slope * System.Math.PI / 180));
                     if (probe != Value(value.GroundProbeDistanceRaw)) value.GroundProbeDistanceRaw = Raw(probe);
-                    value.CollisionMask = unchecked((uint)mask); value.Validate();
+                    value.CollisionMask = mask; value.Validate();
                     beforeChange(); component.CharacterController = value;
                 }
                 return true;

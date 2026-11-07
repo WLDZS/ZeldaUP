@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Skills;
@@ -27,6 +28,10 @@ public sealed class GameClient : MonoBehaviour
             var skillConfigs = new List<SkillConfig>();
             var skillGraphs = new List<SkillGraphConfig>();
             var hitDetectors = new List<HitDetectorConfig>();
+            var layers = Resources.Load<TextAsset>("Configs/" + Path.GetFileNameWithoutExtension(PhysicsLayerConfig.FileName));
+            if (layers == null) throw new InvalidDataException("缺少交互层配置：" + PhysicsLayerConfig.FileName);
+            JsonUtility.FromJson<PhysicsLayerConfig>(layers.text).Validate();
+            configs.Add(PhysicsLayerConfig.FileName, layers.text);
             foreach (string group in new[] { "Actors", "Worlds", "Skills", "SkillGraphs", "HitDetectors" })
             {
                 foreach (TextAsset asset in Resources.LoadAll<TextAsset>("Configs/" + group))

@@ -10,6 +10,7 @@ using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zelda.Editor.Skills;
+using Zelda.Editor.Physics;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
@@ -460,7 +461,8 @@ namespace Zelda.Editor.Configs
                     Undo.RecordObject(this, "修改盒碰撞体"); component.BoxCollider = copy;
                 }
                 AddField(inspector, new Toggle("启用碰撞"), box.Enabled, value => Edit(copy => copy.Enabled = value));
-                AddField(inspector, new SliderInt("碰撞层", 0, 31) { showInputField = true }, box.Layer, value => Edit(copy => copy.Layer = value));
+                AddField(inspector, PhysicsLayerSettings.CreateMaskField("所属交互层", box.Categories),
+                    unchecked((int)box.Categories), value => Edit(copy => copy.Categories = unchecked((uint)value)));
                 AddField(inspector, new Vector3Field("中心（米）"), PhysicsConfigGUI.Vector(box.CenterXRaw, box.CenterYRaw, box.CenterZRaw),
                     value => Edit(copy => SetVector(value, ref copy.CenterXRaw, ref copy.CenterYRaw, ref copy.CenterZRaw)));
                 AddField(inspector, new Vector3Field("尺寸（米）"), PhysicsConfigGUI.Vector(box.SizeXRaw, box.SizeYRaw, box.SizeZRaw),
@@ -479,6 +481,8 @@ namespace Zelda.Editor.Configs
                     change(copy); copy.Validate();
                     Undo.RecordObject(this, "修改胶囊碰撞体"); component.CapsuleCollider = copy;
                 }
+                AddField(inspector, PhysicsLayerSettings.CreateMaskField("所属交互层", capsule.Categories),
+                    unchecked((int)capsule.Categories), value => Edit(copy => copy.Categories = unchecked((uint)value)));
                 AddField(inspector, new Vector3Field("中心（米）"), PhysicsConfigGUI.Vector(capsule.CenterXRaw, capsule.CenterYRaw, capsule.CenterZRaw),
                     value => Edit(copy => SetVector(value, ref copy.CenterXRaw, ref copy.CenterYRaw, ref copy.CenterZRaw)));
                 AddDouble(inspector, "半径（米）", capsule.RadiusRaw, raw => Edit(copy => copy.RadiusRaw = raw));
@@ -499,7 +503,7 @@ namespace Zelda.Editor.Configs
                 AddField(inspector, new Slider("坡度上限（度）", 0, 89) { showInputField = true }, slope,
                     value => Edit(copy => copy.SlopeLimitCosRaw = PhysicsConfigGUI.Raw(Math.Cos(value * Math.PI / 180))));
                 AddDouble(inspector, "贴地距离（米）", controller.GroundProbeDistanceRaw, raw => Edit(copy => copy.GroundProbeDistanceRaw = raw));
-                AddField(inspector, new IntegerField("碰撞掩码") { tooltip = "按位选择 0–31 层；-1 表示全部。" },
+                AddField(inspector, PhysicsLayerSettings.CreateMaskField("阻挡交互层", controller.CollisionMask),
                     unchecked((int)controller.CollisionMask), value => Edit(copy => copy.CollisionMask = unchecked((uint)value)));
             }
         }

@@ -1496,7 +1496,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -1508,13 +1508,14 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
@@ -1539,7 +1540,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -1551,13 +1552,14 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
@@ -1582,7 +1584,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -1594,13 +1596,14 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
@@ -1625,7 +1628,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -1637,13 +1640,14 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
@@ -1668,7 +1672,7 @@ MonoBehaviour:
         PrefabKey: 96bc0ab73801a4ba2aa47ff0c3338028
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -1680,13 +1684,14 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
@@ -1711,7 +1716,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -1723,13 +1728,14 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 2
         CenterXRaw: 0
         CenterYRaw: 3865470566
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 7730941132
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
@@ -1754,7 +1760,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -1766,13 +1772,14 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500

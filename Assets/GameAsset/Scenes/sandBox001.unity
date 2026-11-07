@@ -623,7 +623,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -635,17 +635,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -663,7 +667,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -675,17 +679,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &103689531
@@ -1649,7 +1657,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -1661,17 +1669,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -1689,7 +1701,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 2159343360
         CenterZRaw: 10837651456
@@ -1701,17 +1713,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4265215488
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &488154530
@@ -1838,7 +1854,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -1850,17 +1866,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -1878,7 +1898,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -1890,17 +1910,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &612268904
@@ -2027,7 +2051,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -2039,17 +2063,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2067,7 +2095,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -2079,17 +2107,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &619087064
@@ -2399,7 +2431,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -2411,17 +2443,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2439,7 +2475,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -2451,17 +2487,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &703231438
@@ -2758,7 +2798,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -2770,17 +2810,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2798,7 +2842,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -2810,17 +2854,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &793727867
@@ -2947,7 +2995,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -2959,17 +3007,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2987,7 +3039,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -2999,17 +3051,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &869283510
@@ -3136,7 +3192,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -3148,17 +3204,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3176,7 +3236,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -3188,17 +3248,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!114 &877504727
@@ -3339,7 +3403,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -3351,17 +3415,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3379,7 +3447,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -3391,17 +3459,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!114 &1005013758
@@ -3753,7 +3825,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -3765,17 +3837,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3793,7 +3869,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -3805,17 +3881,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1314006654
@@ -3942,7 +4022,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -3954,17 +4034,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3982,7 +4066,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -3994,17 +4078,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1399499981
@@ -4512,7 +4600,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -4524,17 +4612,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -4552,7 +4644,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -4564,17 +4656,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1457741343
@@ -4701,7 +4797,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -4713,17 +4809,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -4741,7 +4841,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -4753,17 +4853,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1521493276
@@ -5200,7 +5304,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -5212,17 +5316,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -5240,7 +5348,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -5252,17 +5360,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!114 &1647660415
@@ -5630,7 +5742,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -5642,17 +5754,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -5670,7 +5786,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -5682,17 +5798,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1819187044
@@ -6185,7 +6305,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -6197,17 +6317,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -6225,7 +6349,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -6237,17 +6361,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1881248598
@@ -6557,7 +6685,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -6569,17 +6697,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -6597,7 +6729,7 @@ MonoBehaviour:
         PrefabKey: 
       BoxCollider:
         Enabled: 1
-        Layer: 0
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 0
         CenterZRaw: 0
@@ -6609,17 +6741,21 @@ MonoBehaviour:
         RotationZRaw: 0
         RotationWRaw: 4294967296
       CapsuleCollider:
+        Categories: 1
         CenterXRaw: 0
         CenterYRaw: 4294967296
         CenterZRaw: 0
         RadiusRaw: 1288490188
         HeightRaw: 8589934592
       CharacterController:
-        CollisionMask: 4294967295
+        CollisionMask: 1
         SkinWidthRaw: 85899345
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
+      SkillGraphKey: 
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &2091806827

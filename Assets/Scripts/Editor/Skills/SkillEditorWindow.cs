@@ -10,6 +10,7 @@ using UnityEngine.UIElements;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
 using Zelda.Editor.Configs;
+using Zelda.Editor.Physics;
 using GraphLayout = Zelda.Editor.Skills.SkillEditorDraft.GraphLayout;
 
 namespace Zelda.Editor.Skills
@@ -416,6 +417,8 @@ namespace Zelda.Editor.Skills
                 {
                     AddChoice("检测器", module.DetectorKey, detectors.Keys,
                         value => module.DetectorKey = value, "引用可复用的形状与挂点配置；时间窗口在下方设置。");
+                    inspector.Add(PhysicsLayerSettings.CreateMaskField("检测目标层", module.TargetMask,
+                        value => Edit("修改检测目标层", () => module.TargetMask = value, refresh: false)));
                     inspector.Add(new Button(() => OpenDetector(module.DetectorKey)) { text = "编辑检测器" });
                 }
                 if (module.Type == "Animation")
