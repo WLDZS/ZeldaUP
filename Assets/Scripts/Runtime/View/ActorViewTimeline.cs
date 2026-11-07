@@ -30,10 +30,11 @@ public sealed class ActorViewTimeline
         public readonly bool WeaponDrawn;
         public readonly bool RunPressed;
         public readonly Reaction Reaction;
+        public readonly long LastDamageFrame;
 
         public State(Vector3 position, Quaternion rotation, Vector3 velocity,
             Vector3 moveDirection, bool isGrounded, byte[] skillSnapshot = null, float skillTickFraction = 0f,
-            bool weaponDrawn = false, bool runPressed = false, Reaction reaction = default)
+            bool weaponDrawn = false, bool runPressed = false, Reaction reaction = default, long lastDamageFrame = 0)
         {
             Position = position;
             Rotation = rotation;
@@ -45,6 +46,7 @@ public sealed class ActorViewTimeline
             WeaponDrawn = weaponDrawn;
             RunPressed = runPressed;
             Reaction = reaction;
+            LastDamageFrame = lastDamageFrame;
         }
     }
 
@@ -66,7 +68,7 @@ public sealed class ActorViewTimeline
     private readonly InputStateComp inputState = new InputStateComp();
     private readonly CharacterControllerComp controllerState = new CharacterControllerComp();
     private readonly WeaponComp weaponState = new WeaponComp();
-    private readonly HitReactionComp reactionState = new HitReactionComp();
+    private readonly CombatStateComp reactionState = new CombatStateComp();
 
     // 播放游标与当前状态
     private Sample previous;
@@ -187,6 +189,7 @@ public sealed class ActorViewTimeline
         bool runPressed = false;
         byte[] skillSnapshot = null;
         Reaction reaction = default;
+        long damageFrame = 0;
         foreach (CompSnapshot component in snapshot.Components)
         {
             switch (component.Type)
@@ -220,16 +223,17 @@ public sealed class ActorViewTimeline
                     Read(weaponState, component.Data);
                     weaponDrawn = weaponState.IsDrawn;
                     break;
-                case nameof(HitReactionComp):
+                case nameof(CombatStateComp):
                     Read(reactionState, component.Data);
                     reaction = new Reaction(reactionState.ReactionFrame, reactionState.SourceActorId,
                         reactionState.ModuleIndex, reactionState.EndFrame);
+                    damageFrame = reactionState.LastDamageFrame;
                     break;
             }
         }
 
         return new State(position, rotation, velocity, direction, grounded && !launched, skillSnapshot,
-            weaponDrawn: weaponDrawn, runPressed: runPressed, reaction: reaction);
+            weaponDrawn: weaponDrawn, runPressed: runPressed, reaction: reaction, lastDamageFrame: damageFrame);
     }
 
     public void Advance(float deltaTime)
@@ -258,7 +262,7 @@ public sealed class ActorViewTimeline
                 Vector3.Lerp(previous.State.Velocity, next.State.Velocity, fraction),
                 previous.State.MoveDirection, previous.State.IsGrounded, previous.State.SkillSnapshot,
                 (float)System.Math.Min(1d, System.Math.Max(0d, cursor - previous.Frame)), previous.State.WeaponDrawn,
-                previous.State.RunPressed, previous.State.Reaction);
+                previous.State.RunPressed, previous.State.Reaction, previous.State.LastDamageFrame);
         }
 
         if (IsPredictingReaction && heldEndFrame > 0 && cursor >= heldEndFrame)
@@ -277,7 +281,7 @@ public sealed class ActorViewTimeline
         wasPredicting = IsPredictingReaction;
         Current = new State(position, targetState.Rotation, targetState.Velocity, targetState.MoveDirection,
             targetState.IsGrounded, targetState.SkillSnapshot, targetState.SkillTickFraction,
-            targetState.WeaponDrawn, targetState.RunPressed, targetState.Reaction);
+            targetState.WeaponDrawn, targetState.RunPressed, targetState.Reaction, targetState.LastDamageFrame);
     }
 
     private static void Read(ISnapshotComp component, byte[] data)

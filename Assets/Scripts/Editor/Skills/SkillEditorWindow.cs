@@ -491,6 +491,8 @@ namespace Zelda.Editor.Skills
                 inspector.Add(Heading(ModuleName(module.Type)));
                 if (module.Type == "Hit")
                 {
+                    AddNonNegative("伤害", module.DamageRaw, value => module.DamageRaw = value,
+                        "每次有效命中结算的生命伤害；同一命中模块对同一目标只结算一次，设为零时仅施加受击反应。");
                     AddChoice("检测器", module.DetectorKey, detectors.Keys,
                         value => module.DetectorKey = value, "引用可复用的形状与挂点配置；时间窗口在下方设置。");
                     inspector.Add(PhysicsLayerSettings.CreateMaskField("检测目标层", module.TargetMask,
@@ -502,8 +504,8 @@ namespace Zelda.Editor.Skills
                     inspector.Add(reaction);
                     if (module.Reaction == HitReactionKind.Launch)
                     {
-                        AddSpeed("击退速度（米/秒）", module.KnockbackSpeedRaw, value => module.KnockbackSpeedRaw = value, "沿远离攻击来源的水平方向击退。");
-                        AddSpeed("向上速度（米/秒）", module.LaunchSpeedRaw, value => module.LaunchSpeedRaw = value, "击飞开始时的竖直速度。");
+                        AddNonNegative("击退速度（米/秒）", module.KnockbackSpeedRaw, value => module.KnockbackSpeedRaw = value, "沿远离攻击来源的水平方向击退。");
+                        AddNonNegative("向上速度（米/秒）", module.LaunchSpeedRaw, value => module.LaunchSpeedRaw = value, "击飞开始时的竖直速度。");
                     }
                     inspector.Add(new Button(() => OpenDetector(module.DetectorKey)) { text = "编辑检测器" });
                 }
@@ -523,8 +525,8 @@ namespace Zelda.Editor.Skills
                 }
                 else if (module.Type == "Move")
                 {
-                    AddSpeed("起始速度（米/秒）", module.SpeedRaw, value => module.SpeedRaw = value, "模块开始时的移动速度。");
-                    AddSpeed("结束速度（米/秒）", module.EndSpeedRaw, value => module.EndSpeedRaw = value, "模块结束时的移动速度。");
+                    AddNonNegative("起始速度（米/秒）", module.SpeedRaw, value => module.SpeedRaw = value, "模块开始时的移动速度。");
+                    AddNonNegative("结束速度（米/秒）", module.EndSpeedRaw, value => module.EndSpeedRaw = value, "模块结束时的移动速度。");
                     var turn = new Toggle("允许转向") { value = module.AllowTurn, tooltip = "控制模块生效期间是否允许输入改变朝向。" };
                     turn.RegisterValueChangedCallback(evt => Edit("修改转向", () => module.AllowTurn = evt.newValue, refresh: false));
                     inspector.Add(turn);
@@ -641,7 +643,7 @@ namespace Zelda.Editor.Skills
             field.RegisterValueChangedCallback(evt => Edit("修改" + label, () => assign(evt.newValue), refreshWorkspace)); inspector.Add(field);
         }
 
-        private void AddSpeed(string label, long raw, Action<long> assign, string tooltip)
+        private void AddNonNegative(string label, long raw, Action<long> assign, string tooltip)
         {
             var field = new DoubleField(label) { isDelayed = true, formatString = "0.########", tooltip = tooltip };
             field.SetValueWithoutNotify(Fix64.FromRaw(raw).ToDouble());
@@ -650,7 +652,7 @@ namespace Zelda.Editor.Skills
                 try
                 {
                     long value = PhysicsConfigGUI.Raw(evt.newValue);
-                    if (value < 0) throw new ArgumentOutOfRangeException(label, "速度不能小于零。");
+                    if (value < 0) throw new ArgumentOutOfRangeException(label, label + "不能小于零。");
                     Edit("修改" + label, () => assign(value), refresh: false);
                 }
                 catch (Exception error) when (error is ArgumentException || error is OverflowException)

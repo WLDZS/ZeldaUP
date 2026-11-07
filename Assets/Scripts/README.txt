@@ -81,7 +81,7 @@ Editor/：仅编辑器使用的工具。
   ClientProc 通过 StateConfirmed 提供哈希相符的确认快照；ActorViews 将远端玩家状态交给时间线，由根每个画面推进一次。远端普通移动保留 2 Tick（31.25ms）确认插值；本地玩家不增加此缓冲。
   时间线复用共享组件的 ReadSnapshot 解析器，不手写状态字节偏移，不登记额外 Actor；浮点仅用于表现。常态按原速播放，积压超过 8 帧时以 1.05 倍追赶，最多缓存 64 个未来样本。完整快照恢复会清空旧时间线，以新基准重新开始。
   远端 PositionView 直接采用时间线已经插值的位置，不再叠加本地 0.04 秒的位置平滑。
-  本地来源的未确认命中成功施加受击后，ActorViews 在画面阶段读取最终预测快照，临时显示目标的受击动画、朝向和击飞轨迹；回滚中间状态不直接触发播放。HitReactionComp 的命中帧、来源与模块编号随快照恢复，用于接续同一次反应。
+  本地来源的未确认命中成功施加受击后，ActorViews 在画面阶段读取最终预测快照，临时显示目标的受击动画、朝向和击飞轨迹；回滚中间状态不直接触发播放。CombatStateComp 的命中帧、来源与模块编号随快照恢复，用于接续同一次反应。
   确认命中继续当前受击，不立即退回落后的确认历史。受击及起身结束后，保留结束帧状态，等确认播放游标追到该帧再接回；否认或改变命中则按重演结果纠正。覆盖期间与退出时采用 0.04 秒位置平滑，完整快照恢复清空覆盖。其他客户端仍按各自确认历史显示。
   客户端碰撞预测仍用预测世界的目标形状；此显示策略不改变判定参考时间，只有本地实际预测命中后才提供即时受击。服务端命中补偿仍为8Tick。
   本地角色另保留确认时间线，仅供技能动画补播。高延迟下，权威受击可能在一次重演中已经结束；尚未在画面显示过的命中按确认快照播放受击动画，位置、朝向、移动与普通技能仍用预测状态，不再次调用受击或击飞。已显示的预测受击按命中帧、来源和模块去重；首次快照与完整恢复的旧受击不补播。
@@ -220,7 +220,7 @@ Editor/：仅编辑器使用的工具。
   两个窗口显式选择 SkillPreviewProfile，包含 Actor 配置、模型 Prefab、CharacterAnimSet 和可选武器对象/持武器/收纳挂点路径与初始姿态；通过 Assets/Create/Zelda/技能预览配置 创建，现有角色配置位于 Assets/Editor/SkillPreviewProfiles。预览不默认查找 Player.json、不读取 PlayerAnimView 私有字段，也不因存在 Hit 模块就猜测持武器状态；Weapon 模块覆盖配置中的初始姿态。通用模型无需玩家脚本。
   主 Skill 窗口按 64 Tick 播放、暂停、逐 Tick，或拖动主时间轴游标；未保存的检测器字段修改即时刷新预览。预览配置属于 Unity 编辑器资源，不进入共享 JSON/配置指纹；游标和选中的预览配置属于窗口状态。Move 预览复用 MoveModuleConfig.GetSpeed，沿初始朝向积分，不模拟地形或输入转向；运行时不读取 Unity 骨骼。
   节点位置仅存本机 EditorPrefs，不进入共享 JSON/指纹，布局不会随 Git 分享；只改布局保存不会重排 JSON。修改配置后须重新加载两端，运行中不会热替换 SkillLibrary。
-  Actor 配置的 SkillComp 可选择连携图并跳转编辑，HitReactionComp 可选择受击入口节点。Player 已装配 sword_combo，普通受击为 48 Tick 的 hit_light，进度由 SkillComp 快照保存；当前不包含生命值、伤害数值或击退系统。
+  Actor 配置的 SkillComp 可选择连携图并跳转编辑，CombatStateComp 可配置生命、体力及受击入口节点。Player 已装配 sword_combo，普通受击为 48 Tick 的 hit_light，进度由 SkillComp 快照保存；生命、体力、伤害和击飞均由共享逻辑处理。
   模拟层已有 Math/Fix64.cs 定点数、Math/FixVector3.cs 三维向量和 Actors 分层类型。
   已接入玩家命令同步、组件状态快照，以及纯定点胶囊角色控制器与静态 Box 碰撞。
   物理使用方式、边界和预览入口见 Simulation/Physics/README.txt。
@@ -228,6 +228,10 @@ Editor/：仅编辑器使用的工具。
   Edit > Project Settings > Zelda > Physics Layers 编辑32位交互层名称，保存至共享 PhysicsLayers.json。Actor 的 Box/Capsule“所属交互层”、控制器“阻挡交互层”和技能 Hit“检测目标层”均为原生掩码多选。名称与位编号来自配置，清空名称保留该位；没有角色特定分支。
   当前 Physic 为位0、AttackAble为位1；玩家移动胶囊属于 Physic，独立 HurtboxComp 属于 AttackAble。Hit 已执行重叠查询与受击技能打断。受击体始终是传感器，即使勾选 Physic 也不产生实体阻挡。
   Hit 的“受击类型”可选择普通受击或击飞；击飞时配置水平、向上初速度。Actor 的受击组件配置普通入口、击飞入口及是否面向来源。技能“结束后等待接地”在时间轴结束后保持最后逻辑采样姿态，实际接地后才进入配置的完成目标。
+  CombatStateComp 统一生命、体力与受击：Player 默认生命100、体力100，体力每秒恢复20，成功消耗后等待64Tick；Hit 模块使用 DamageRaw 配置伤害，现有五种攻击均为10。ApplyDamage、Heal、TrySpendStamina 供共享逻辑调用；当前值、恢复帧、LastDamageFrame 进入快照。IsDead 由生命值推导，死亡动作、移除、复活和具体动作体力成本尚未配置。
+  每次有效新增命中先独立结算伤害，再选择本Tick的受击反应；正在击飞而拒绝普通硬直时仍可受到伤害。同一Tick伤害可多次结算，闪色合并一次。
+  ActorViews 为装配 CombatStateComp 的表现实例在运行时补齐 HitFlashView，不改预制体。闪色默认淡红、0.12秒，通过 MaterialPropertyBlock 调整每个材质槽的 _BaseColor（或 _Color），结束、禁用与销毁时恢复颜色，不创建材质副本或修改共享材质。
+  闪色按有效伤害帧去重，远端读取画面所选时间线，本地还登记确认伤害以补足深回滚中漏过的受伤。完整快照屏蔽基准旧记录，但保留快照之后仍要重演的已显示伤害身份。闪色不重施硬直或击飞，不写回模拟。
   当前第四击使用击飞 → 起身 → 空闲链，复用确定性重力与角色控制器，没有布娃娃。大受击和起身分别使用 Nml_Damage_L_F（32 Tick）、Nml_Damage_L_F_Standup（96 Tick）；根运动关闭，位移只来自共享模拟。初始击退/向上速度为 5/8 米每秒，是本项目的可调近似值，不是已验证的原版常数。
   CharacterAnimSet 的技能绑定可配置进入混合时间，用于击飞到起身的姿态衔接；回滚定位直接恢复相位。远端动画沿确认快照播放，等待接地时保持与共享 AnchorTracks 相同的最后采样点，不读取客户端物理骨骼。
   Actor 配置添加“受击体”组件后，可编辑多个名称、形状引用、骨骼路径、位置/旋转跟随、类别和启用；“物理形状库”独立保存 Box/Sphere/Capsule 的局部变换与尺寸。Player 的 Body_Tgt 绑定 Spine_1，使用原版躯干胶囊的尺寸配置。
@@ -451,7 +455,7 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 21；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence 与 ViewFrame，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
+  当前协议版本 22；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence 与 ViewFrame，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
@@ -529,7 +533,7 @@ Unity 联机入口
   快照 K 替换旧基准，K 之后已发送输入保留原身份并本地重放，不重新上报；服务器保留已接收的未来输入。
   SimulationWorld.RestoreSnapshot 对同 ActorId/ConfigKey 原位恢复，保留 Actor 实例与表现绑定；InputProc 的本地计数独立于世界状态，真实增删仍由 world.Procs 管理。
   恢复/重放期间模拟事件照常发布，ActorViews 暂缓表现增删，结束后 Reconcile 最终对象集合。
-  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v21要求客户端、服务器程序及完整 Configs 目录一起更新。
+  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v22要求客户端、服务器程序及完整 Configs 目录一起更新。
   命中补偿最大8Tick（125ms）。ClientRoot 将 ActorViews 的最早有效远端实际显示整数帧（普通移动为确认游标，受击覆盖为预测或保留帧）接入 ClientProc.CollectViewFrame，每画面与输入一起采集并固定到新目标帧；没有观察参考时不给补偿，重演不重新采集。服务端只保存9槽判定形状历史，不保存完整世界历史；权威帧携带包含空结果的命中决策，客户端按相同Tick重演去重和受击后校验哈希。输入/技能快照保存固定补偿偏移，远端技能动画继续读取同一共享快照格式。
 
 编译与行为检查

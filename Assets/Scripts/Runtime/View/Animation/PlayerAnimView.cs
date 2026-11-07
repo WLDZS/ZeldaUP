@@ -44,7 +44,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     private InputStateComp _input;
     private TransformComp _logicTransform;
     private SkillComp _skill;
-    private HitReactionComp _hitReaction;
+    private CombatStateComp _combatState;
     private WeaponComp _weaponState;
     private bool _weaponConfigured;
 
@@ -66,7 +66,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         _input = actor.Components.Get<InputStateComp>();
         _logicTransform = actor.Components.Get<TransformComp>();
         _skill = actor.Components.Get<SkillComp>();
-        _hitReaction = actor.Components.Get<HitReactionComp>();
+        _combatState = actor.Components.Get<CombatStateComp>();
         _weaponState = actor.Components.Get<WeaponComp>();
         // 旧预制体三个引用都未配置时沿用旧表现；只配置一部分属于装配错误。
         _weaponConfigured = weapon != null || handSocket != null || sheathSocket != null;
@@ -163,8 +163,8 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         }
         else if (ConfirmedReactions != null)
         {
-            var reaction = _hitReaction == null ? default : new ActorViewTimeline.Reaction(_hitReaction.ReactionFrame,
-                _hitReaction.SourceActorId, _hitReaction.ModuleIndex, _hitReaction.EndFrame);
+            var reaction = _combatState == null ? default : new ActorViewTimeline.Reaction(_combatState.ReactionFrame,
+                _combatState.SourceActorId, _combatState.ModuleIndex, _combatState.EndFrame);
             var confirmed = ConfirmedReactions.SelectLocalReaction(reaction);
             if (confirmed.HasValue)
             {
@@ -205,7 +205,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     {
         _state = null;
         _skill = null;
-        _hitReaction = null;
+        _combatState = null;
         _weaponState = null;
         _weaponConfigured = false;
         _confirmedSkill = null;

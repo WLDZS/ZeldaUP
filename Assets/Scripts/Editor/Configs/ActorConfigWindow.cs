@@ -395,7 +395,7 @@ namespace Zelda.Editor.Configs
             else if (component.Type == nameof(PlayerSkillComp)) AddPlayerSkillConfig(component);
             else if (component.Type == nameof(PrefabComp)) AddPrefabConfig(component);
             else if (component.Type == nameof(SkillComp)) AddSkillConfig(component);
-            else if (component.Type == nameof(HitReactionComp)) AddHitReactionConfig(component);
+            else if (component.Type == nameof(CombatStateComp)) AddCombatStateConfig(component);
             else if (component.Type == nameof(HurtboxComp)) AddHurtboxConfig(component);
             else if (PhysicsConfigGUI.IsPhysics(component.Type)) AddPhysicsConfig(component);
             AddRuntimeMembers(option);
@@ -453,34 +453,45 @@ namespace Zelda.Editor.Configs
             inspector.Add(new Button(() => { Edit(c => c.Bodies.Add(new HurtboxBindingData())); Changed(true); RefreshInspector(); }) { text = "添加受击体" });
         }
 
-        private void AddHitReactionConfig(CompConfig component)
+        private void AddCombatStateConfig(CompConfig component)
         {
+            var config = component.CombatState ?? new CombatStateConfig();
             string graphKey = _config.Components.FirstOrDefault(c => c.Type == nameof(SkillComp))?.SkillGraphKey;
             var graphs = SkillConfigFiles.LoadGraphs();
             var choices = new List<string> { "" };
             if (!string.IsNullOrEmpty(graphKey) && graphs.TryGetValue(graphKey, out var graph))
                 choices.AddRange(graph.Nodes.Where(n => n.IsHead && !string.IsNullOrEmpty(n.SkillKey)).Select(n => n.Key));
 
-            void Edit(Action<HitReactionConfig> apply)
+            void Edit(Action<CombatStateConfig> apply)
             {
-                Undo.RecordObject(this, "修改受击配置");
-                var config = component.HitReaction ?? new HitReactionConfig();
-                apply(config);
-                component.HitReaction = config;
+                var copy = JsonUtility.FromJson<CombatStateConfig>(JsonUtility.ToJson(component.CombatState ?? new CombatStateConfig()));
+                apply(copy); copy.Validate();
+                Undo.RecordObject(this, "修改战斗状态配置");
+                component.CombatState = copy;
             }
-            void AddNode(string label, string selected, Action<HitReactionConfig, string> apply, string tooltip = "")
+            void AddNode(string label, string selected, Action<CombatStateConfig, string> apply, string tooltip = "")
             {
                 var nodeChoices = new List<string>(choices);
                 if (!nodeChoices.Contains(selected)) nodeChoices.Add(selected);
                 AddField(inspector, new PopupField<string>(label, nodeChoices, nodeChoices.IndexOf(selected)) { tooltip = tooltip },
-                    selected, value => Edit(config => apply(config, value)));
+                    selected, value => Edit(copy => apply(copy, value)));
             }
 
-            AddNode("受击入口节点", component.HitReaction?.NodeKey ?? "", (config, value) => config.NodeKey = value);
-            AddNode("击飞入口节点", component.HitReaction?.LaunchNodeKey ?? "", (config, value) => config.LaunchNodeKey = value,
+            AddSection(inspector, "生命与体力");
+            AddDouble(inspector, "最大生命", config.MaxHealthRaw, raw => Edit(value => value.MaxHealthRaw = raw));
+            AddDouble(inspector, "最大体力", config.MaxStaminaRaw, raw => Edit(value => value.MaxStaminaRaw = raw),
+                "设为零时不提供可消耗体力。");
+            AddDouble(inspector, "体力恢复（点/秒）", config.StaminaRecoveryPerSecondRaw,
+                raw => Edit(value => value.StaminaRecoveryPerSecondRaw = raw));
+            AddField(inspector, new IntegerField("恢复等待（Tick）") { isDelayed = true,
+                tooltip = "最近一次消耗体力后，等待多少Tick开始恢复；每秒64Tick。" },
+                config.StaminaRecoveryDelayTicks, value => Edit(copy => copy.StaminaRecoveryDelayTicks = value));
+            AddSection(inspector, "受击反应");
+            AddNode("受击入口节点", config.NodeKey, (value, selected) => value.NodeKey = selected);
+            AddNode("击飞入口节点", config.LaunchNodeKey, (value, selected) => value.LaunchNodeKey = selected,
                 "选择等待接地完成的技能入口；为空时使用普通受击。");
-            AddField(inspector, new Toggle("面向攻击来源"), component.HitReaction?.FaceSource ?? true,
-                value => Edit(config => config.FaceSource = value));
+            AddField(inspector, new Toggle("面向攻击来源"), config.FaceSource,
+                value => Edit(copy => copy.FaceSource = value));
         }
 
         private void AddMovementConfig(CompConfig component)
@@ -753,7 +764,8 @@ namespace Zelda.Editor.Configs
                 Prefab = option.Type == nameof(PrefabComp) ? new PrefabConfig() : null,
                 BoxCollider = option.Type == nameof(BoxColliderComp) ? new BoxColliderConfig() : null,
                 CapsuleCollider = option.Type == nameof(CapsuleColliderComp) ? new CapsuleColliderConfig() : null,
-                CharacterController = option.Type == nameof(CharacterControllerComp) ? new CharacterControllerConfig() : null
+                CharacterController = option.Type == nameof(CharacterControllerComp) ? new CharacterControllerConfig() : null,
+                CombatState = option.Type == nameof(CombatStateComp) ? new CombatStateConfig() : null
             });
             _selectedComponent = _config.Components.Count - 1; Changed(true);
             componentLists[option.Group].GetFirstAncestorOfType<Foldout>().value = true;
@@ -942,6 +954,11 @@ namespace Zelda.Editor.Configs
                 if (component.Type == nameof(PlayerComp))
                 {
                     try { (component.Player ?? new PlayerConfig()).Movement.Validate(); }
+                    catch (ArgumentException exception) { return exception.Message; }
+                }
+                if (component.Type == nameof(CombatStateComp))
+                {
+                    try { (component.CombatState ?? new CombatStateConfig()).Validate(); }
                     catch (ArgumentException exception) { return exception.Message; }
                 }
                 if (component.Type == nameof(SkillComp) && !string.IsNullOrEmpty(component.SkillGraphKey))

@@ -79,6 +79,8 @@ public sealed class ActorViews : SystemBaseProc
             views.Add(message.Actor.Id, (message.Actor, instance));
             registered = true;
             instance.name = $"Actor {message.Actor.Id}";
+            if (message.Actor.Components.Get<CombatStateComp>() != null && instance.GetComponent<HitFlashView>() == null)
+                instance.AddComponent<HitFlashView>();
             timelines.TryGetValue(message.Actor.Id, out var timeline);
             foreach (ActorView view in instance.GetComponentsInChildren<ActorView>(true))
             {
@@ -137,6 +139,9 @@ public sealed class ActorViews : SystemBaseProc
                 }
                 timeline.Push(snapshot.Frame, snapshot.Actors.First(actor => actor.ActorId == player.ActorId));
             }
+            foreach (ActorSnapshot actor in snapshot.Actors)
+                if (views.TryGetValue(actor.ActorId, out var view))
+                    view.Instance.GetComponent<HitFlashView>()?.RecordConfirmed(snapshot.Frame, actor);
         }
         catch (Exception error) { ReportError(error); }
     }
@@ -155,7 +160,7 @@ public sealed class ActorViews : SystemBaseProc
                     continue;
                 }
                 if (!world.Procs.TryGet(entry.Key, out var proc) || !(proc is ActorBase actor)) continue;
-                var reaction = actor.Components.Get<HitReactionComp>();
+                var reaction = actor.Components.Get<CombatStateComp>();
                 if (timeline.IsPredictingReaction || (reaction != null && world.LocalActorId != 0
                     && reaction.SourceActorId == world.LocalActorId && reaction.ReactionFrame > confirmedFrame))
                 {
@@ -180,7 +185,10 @@ public sealed class ActorViews : SystemBaseProc
             confirmedFrame = 0;
             foreach (var view in views.Values)
                 foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
+                {
                     BindTimeline(component, view.Actor.Id, null);
+                    if (component is HitFlashView flash) flash.ResetHistory();
+                }
         }
         catch (Exception error) { ReportError(error); }
     }
