@@ -42,6 +42,8 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 760e6db5276cb49e7ac5fbb069fc9444, type: 2}
   - Original: {fileID: 7400000, guid: 077bf6349f22a4f03b0a0a114ae15bc1, type: 2}
     Replacement: {fileID: 7400000, guid: 077bf6349f22a4f03b0a0a114ae15bc1, type: 2}
+  - Original: {fileID: 7400000, guid: 982dbffa13f254c0d96ab23e3bbc285c, type: 2}
+    Replacement: {fileID: 7400000, guid: 982dbffa13f254c0d96ab23e3bbc285c, type: 2}
   - Original: {fileID: 7400000, guid: b3308308e70d51df1bc50cc64ef09cf3, type: 2}
     Replacement: {fileID: 7400000, guid: b3308308e70d51df1bc50cc64ef09cf3, type: 2}
   - Original: {fileID: 7400000, guid: e7f02cbccb9ea4376a5df8f13af707eb, type: 2}
@@ -125,6 +127,13 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: b28fb9cac63434c4d829c94a90e0fad9, type: 2}
     Layer: 1
     ClipEndNormalized: 0.5416667
+    MovingState: 
+    MovingLayer: 0
+  - Key: damage_small_front
+    State: Base Layer.Skill_damage_small_front
+    Clip: {fileID: 7400000, guid: 982dbffa13f254c0d96ab23e3bbc285c, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
     MovingState: 
     MovingLayer: 0
   WeaponLayer: WeaponUpper

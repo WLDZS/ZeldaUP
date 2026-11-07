@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/Damage/Link_Nml_Damage_S_F.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/Damage/Nml_Damage_S_FInfo.json",
+    "sourceFbxSha256": "95d6ee9f3d9a57313896c305cda79065cd6365720dacf3bcb456bb4194b8bc02",
+    "sourceInfoSha256": "e6249fa98edd12bad4c4bbd975036a345747c22291e8ffbc97715ad5533a30b4",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/Damage/Small/Nml_Damage_S_F.anim"
+}

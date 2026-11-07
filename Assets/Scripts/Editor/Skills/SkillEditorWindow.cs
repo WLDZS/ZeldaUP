@@ -150,6 +150,12 @@ namespace Zelda.Editor.Skills
             var save = new ToolbarButton(() => SaveDocument()) { text = "保存" };
             toolbar.Add(save);
             toolbar.Add(new ToolbarButton(() => OpenDetector("")) { text = "检测器库" });
+            toolbar.Add(new ToolbarButton(() =>
+            {
+                if (!SaveDocument()) return;
+                try { ShowNotification(new GUIContent(SkillHitTrackBaker.Bake(previewProfile))); }
+                catch (Exception error) { ShowError("烘焙失败：" + error.Message); }
+            }) { text = "烘焙命中轨迹", tooltip = "保存当前文档，将预览配置对应角色的已保存技能/检测器烘焙为共享判定数据。" });
             var more = new ToolbarMenu { text = "更多" };
             more.menu.AppendAction("重新载入", _ => ReloadDocument());
             more.menu.AppendAction("复制为新配置", _ => DuplicateDocument());

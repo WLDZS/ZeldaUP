@@ -16,13 +16,16 @@ namespace Zelda.Editor.Skills
         public static string SkillsDirectory => Path.Combine(ConfigBuildProcessor.ConfigDirectory, "Skills");
         public static string GraphsDirectory => Path.Combine(ConfigBuildProcessor.ConfigDirectory, "SkillGraphs");
         public static string DetectorsDirectory => Path.Combine(ConfigBuildProcessor.ConfigDirectory, "HitDetectors");
+        public static string TracksDirectory => Path.Combine(ConfigBuildProcessor.ConfigDirectory, "HitTracks");
 
         public static Dictionary<string, SkillConfigData> LoadSkills() => Load<SkillConfigData>(SkillsDirectory);
         public static Dictionary<string, SkillGraphConfigData> LoadGraphs() => Load<SkillGraphConfigData>(GraphsDirectory);
         public static Dictionary<string, HitDetectorData> LoadDetectors() => Load<HitDetectorData>(DetectorsDirectory);
+        public static Dictionary<string, HitTrackSetData> LoadTracks() => Load<HitTrackSetData>(TracksDirectory);
 
         public static SkillLibrary BuildLibrary(IDictionary<string, SkillConfigData> skills,
-            IDictionary<string, SkillGraphConfigData> graphs, IDictionary<string, HitDetectorData> detectors = null)
+            IDictionary<string, SkillGraphConfigData> graphs, IDictionary<string, HitDetectorData> detectors = null,
+            bool includeTracks = false)
         {
             detectors ??= LoadDetectors();
             foreach (string key in skills.Keys) ValidateKey(key);
@@ -31,7 +34,8 @@ namespace Zelda.Editor.Skills
             return new SkillLibrary(
                 skills.OrderBy(item => item.Key, StringComparer.Ordinal).Select(item => item.Value.ToConfig(item.Key)),
                 graphs.OrderBy(item => item.Key, StringComparer.Ordinal).Select(item => item.Value.ToConfig(item.Key)),
-                detectors.OrderBy(item => item.Key, StringComparer.Ordinal).Select(item => item.Value.ToConfig(item.Key)));
+                detectors.OrderBy(item => item.Key, StringComparer.Ordinal).Select(item => item.Value.ToConfig(item.Key)),
+                includeTracks ? LoadTracks().Values : null);
         }
 
         public static void ValidateActorGraphs(IEnumerable<ActorConfig> actors, SkillLibrary library)

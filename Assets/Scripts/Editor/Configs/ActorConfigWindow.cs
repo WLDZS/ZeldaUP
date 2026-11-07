@@ -330,6 +330,7 @@ namespace Zelda.Editor.Configs
             else if (component.Type == nameof(PlayerSkillComp)) AddPlayerSkillConfig(component);
             else if (component.Type == nameof(PrefabComp)) AddPrefabConfig(component);
             else if (component.Type == nameof(SkillComp)) AddSkillConfig(component);
+            else if (component.Type == nameof(HitReactionComp)) AddHitReactionConfig(component);
             else if (PhysicsConfigGUI.IsPhysics(component.Type)) AddPhysicsConfig(component);
             AddRuntimeMembers(option);
             AddSection(dependencies, "依赖组件");
@@ -349,6 +350,22 @@ namespace Zelda.Editor.Configs
                 var status = new Label(added ? "已添加" : "缺失"); status.AddToClassList("actor-config-dependency-status"); row.Add(status);
                 dependencies.Add(row);
             }
+        }
+
+        private void AddHitReactionConfig(CompConfig component)
+        {
+            string graphKey = _config.Components.FirstOrDefault(c => c.Type == nameof(SkillComp))?.SkillGraphKey;
+            var graphs = SkillConfigFiles.LoadGraphs();
+            var choices = new List<string> { "" };
+            if (!string.IsNullOrEmpty(graphKey) && graphs.TryGetValue(graphKey, out var graph))
+                choices.AddRange(graph.Nodes.Where(n => n.IsHead && !string.IsNullOrEmpty(n.SkillKey)).Select(n => n.Key));
+            string selected = component.HitReaction?.NodeKey ?? "";
+            if (!choices.Contains(selected)) choices.Add(selected);
+            AddField(inspector, new PopupField<string>("受击入口节点", choices, choices.IndexOf(selected)), selected, value =>
+            {
+                Undo.RecordObject(this, "修改受击入口");
+                component.HitReaction = new HitReactionConfig { NodeKey = value };
+            });
         }
 
         private void AddMovementConfig(CompConfig component)

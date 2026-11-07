@@ -104,7 +104,7 @@ Editor/：仅编辑器使用的工具。
   技能结束按接地与移动输入直接退出到 Walk、Idle 或空中状态；持剑上层的右臂、两节脊柱以同一进度恢复权重，不在移动中先绕回 Idle。退出与上层过渡时间由动画 SO 配置，原始数据与映射限制见适配记录。
   武器表现按模拟的持刀状态切换预制体中配置的手部和收纳挂点。CharacterAnimSet 配置武器主层、空/待机/移动状态路径和各层的持武器/技能权重；Controller 配置遮罩、同步来源与转换，不限制固定层名、层数或角色骨骼。Link 的右臂与两节脊柱当前分别使用 1/0.125/0.25 的持武器权重，参数保存在角色 SO；大师剑原版收刀偏移保存在预制体挂点。通用编辑器不再提供角色专用的一键重建脚本。技能动画使用原地片段，所有技能位移由共享 Move 模块和角色控制器驱动。
   静止拔刀未配置 Move 锁速模块，因此可直接响应移动与转向；该技能动画绑定通过 MovingState/MovingLayer 配置移动时的状态与层，继续使用同一个技能相位，停下后也不重启拔刀。
-  动作图包含拔刀、移动拔刀、高速收刀、跑攻和四连击；静止收刀时第一次攻击只拔刀，高速收刀时新攻击直接跑攻。该跑攻规则按用户描述适配，尚未通过实机视频确认；来源、映射和待调参数见 work/research/OneHandSword/IntegrationNotes.txt。Hit 目前只记录命中去重，不执行碰撞判伤。
+  动作图包含拔刀、移动拔刀、高速收刀、跑攻、四连击和普通受击；静止收刀时第一次攻击只拔刀，高速收刀时新攻击直接跑攻。该跑攻规则按用户描述适配，尚未通过实机视频确认；来源、映射和待调参数见 work/research/OneHandSword/IntegrationNotes.txt。Hit 执行共享重叠检测并触发配置的受击 Skill。
 
 玩家走跑动画
   Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。
@@ -201,7 +201,7 @@ Editor/：仅编辑器使用的工具。
   新机器将两仓库克隆为同一父目录下的 ZeldaUP、LockstepServer，检出配套版本后再打开 Unity；file 本地依赖不锁定服务器 Git 提交。
   共享源码只改 shared 一处并验证两端编译，不复制回 Assets 或 src；客户端设备采集仍位于 Runtime/Input。
   JSON 只维护 LockstepServer/shared/Resources/Configs 一处，由服务器 Git 管理；Unity 通过同一个本地包读取。
-  Actors、Worlds、Skills、SkillGraphs、HitDetectors 各组内平铺 .json；GameClient 将五组一起加载并计算指纹，技能库在创建世界时注入。
+  Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks 各组内平铺 .json；GameClient 将六组及根目录 PhysicsLayers.json 一起加载并计算指纹，技能库在创建世界时注入。
   shared/Runtime/csc.rsp 与共享 asmdef 同目录，为该程序集的 Unity Editor/Player 编译定义 ZELDA_CLIENT；.NET 服务器不定义此符号。
   共享代码中的客户端绘制声明使用 #if ZELDA_CLIENT，由各端编译器选择；裁剪保留清单仍位于本工程 Assets/Scripts/Runtime/link.xml。
   服务器可独立 dotnet build/dotnet publish；客户端、服务器部署各自构建产物及运行所需资源、配置，不依赖开发机源码或本地包路径。
@@ -209,15 +209,17 @@ Editor/：仅编辑器使用的工具。
 当前范围
   Tools/Zelda/Skill 配置：左侧搜索技能与连携图；技能工作区编辑总时长、添加/排序动画、命中、武器姿态与移动模块和拖动 Tick 窗口；连携工作区拖入技能创建节点，连接端口配置输入、窗口、条件和优先级。连携图以网格为背景，中键自由平移，滚轮围绕鼠标位置缩放；视图变换不修改节点位置，也不会标记配置未保存。节点可配置头尾，单节点可同时是头和尾；“整理链条”按头节点分行，可撤销，“框选全部”仅调整视角。每条转换有独立输出端口，拖动已有端口会重连。节点底部“完成”下拉框及右侧“完成后前往”可选择空闲或技能节点，也可拖动完成端口设置目标；指向技能时自动启动新的执行并显示完成连线，指向空闲时保留紧凑引用。跨链入口选中来源时显示完成连线，输入转换选中时显示对应连线；头尾和独立链归属规则同样约束完成路径。
   配置 Key 是文件名，已保存后保持稳定；“复制为新配置”创建另一个 Key。保存写入共享包 Skills/SkillGraphs/HitDetectors，完整库校验通过才落盘。当前文件在外部被修改时拒绝覆盖；窗口支持 Undo/Redo 与未保存切换提示。
-  技能 Hit 模块选择可复用检测器；检测器窗口编辑模型挂点、局部变换及 Box/Sphere/Capsule 形状。Skill 与检测器窗口通过 PreviewRenderUtility 内嵌预览模型和范围，可旋转、平移、缩放和框选，无需切换 SceneView 舞台。当前仅配置与预览，尚未烘焙逻辑轨迹或执行碰撞查询。
-  两个窗口显式选择 SkillPreviewProfile，包含模型 Prefab、CharacterAnimSet 和可选武器对象/持武器/收纳挂点路径与初始姿态；通过 Assets/Create/Zelda/技能预览配置 创建，现有角色配置位于 Assets/Editor/SkillPreviewProfiles。预览不默认查找 Player.json、不读取 PlayerAnimView 私有字段，也不因存在 Hit 模块就猜测持武器状态；Weapon 模块覆盖配置中的初始姿态。通用模型无需玩家脚本。
+  技能 Hit 模块选择可复用检测器；检测器窗口编辑模型挂点、局部变换及 Box/Sphere/Capsule 形状。Skill 与检测器窗口通过 PreviewRenderUtility 内嵌预览模型和范围，可旋转、平移、缩放和框选，无需切换 SceneView 舞台。“烘焙命中轨迹”将预览配置对应角色的已保存技能逐 Tick 采样到共享 HitTracks/*.json；进入 Play/构建前检查来源签名，模型、动画、技能或检测器变化需重新烘焙。
+  两个窗口显式选择 SkillPreviewProfile，包含 Actor 配置、模型 Prefab、CharacterAnimSet 和可选武器对象/持武器/收纳挂点路径与初始姿态；通过 Assets/Create/Zelda/技能预览配置 创建，现有角色配置位于 Assets/Editor/SkillPreviewProfiles。预览不默认查找 Player.json、不读取 PlayerAnimView 私有字段，也不因存在 Hit 模块就猜测持武器状态；Weapon 模块覆盖配置中的初始姿态。通用模型无需玩家脚本。
   主 Skill 窗口按 64 Tick 播放、暂停、逐 Tick，或拖动主时间轴游标；未保存的检测器字段修改即时刷新预览。预览配置属于 Unity 编辑器资源，不进入共享 JSON/配置指纹；游标和选中的预览配置属于窗口状态。Move 预览复用 MoveModuleConfig.GetSpeed，沿初始朝向积分，不模拟地形或输入转向；运行时不读取 Unity 骨骼。
   节点位置仅存本机 EditorPrefs，不进入共享 JSON/指纹，布局不会随 Git 分享；只改布局保存不会重排 JSON。修改配置后须重新加载两端，运行中不会热替换 SkillLibrary。
-  Actor 配置的 SkillComp 可选择连携图并跳转编辑。Player 已装配 sword_combo；当前 Hit 仍只管理命中去重，尚未执行真正碰撞与伤害 Effect。
+  Actor 配置的 SkillComp 可选择连携图并跳转编辑，HitReactionComp 可选择受击入口节点。Player 已装配 sword_combo，普通受击为 48 Tick 的 hit_light，进度由 SkillComp 快照保存；当前不包含生命值、伤害数值或击退系统。
   模拟层已有 Math/Fix64.cs 定点数、Math/FixVector3.cs 三维向量和 Actors 分层类型。
   已接入玩家命令同步、组件状态快照，以及纯定点胶囊角色控制器与静态 Box 碰撞。
   物理使用方式、边界和预览入口见 Simulation/Physics/README.txt。
-  SimulationWorld 按稳定 ActorId 顺序将当前启用的 BoxColliderComp 转为 PhysicsBox(ActorId, Shape, Layer)，通过枚举函数提供给 PhysicsWorld；物理查询不直接依赖世界、Actor 或组件类型。
+  SimulationWorld 持有 PhysicsCore，PhysicsCore 持有 PhysicsWorld。世界按稳定 ActorId 顺序将盒体和胶囊体转为 ColliderData(ActorId, Categories, Shape)，通过枚举函数提供数据；PhysicsWorld 筛选候选，PhysicsCore 统一重叠检测及移动求解，两者均不直接依赖世界、Actor 或组件类型。移动求解仍只处理盒体障碍。
+  Edit > Project Settings > Zelda > Physics Layers 编辑32位交互层名称，保存至共享 PhysicsLayers.json。Actor 的 Box/Capsule“所属交互层”、控制器“阻挡交互层”和技能 Hit“检测目标层”均为原生掩码多选。名称与位编号来自配置，清空名称保留该位；没有角色特定分支。
+  当前 Physic 为位0、AttackAble为位1；场景与预制体的嵌入配置已通过Editor API迁移，场景盒子保持阻挡，玩家胶囊标记可作为攻击候选。协议17携带类别快照；Hit的TargetMask目前只提供配置，实际命中查询与伤害仍待接入。
   每次 Move 同步重读碰撞数据，不长期缓存碰撞场景；创建、移除、快照恢复和预览热更新在下一次 Move 生效，不新增编号或快照状态。
 
 Fix64 数值规则
@@ -443,9 +445,9 @@ Actor 管理与创建委托
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
   JSON 源文件只放在 LockstepServer/shared/Resources/Configs；服务器 build/publish 将 JSON 完整复制到输出 Configs，先清除旧文件。
   Unity 将其识别为 Packages/com.zelda.shared/Resources/Configs 内的资源，并随客户端打包，无需配置清单。
-  GameClient.OnEnable 用 Resources.LoadAll<TextAsset> 分别读取 Configs/Actors、Configs/Worlds，以分组和文件名还原 Actors/Player.json 等键。
-  两组内只允许平铺的小写 .json 扩展名文件，不支持子目录；同组名称必须唯一。ConfigBuildProcessor 在进入 Play 和构建前检查该约定、导出已有场景碰撞并更新 PrefabCatalog。
-  每次连接前反序列化 Actors 配置，并将两组原始 JSON 与相对键交给共享指纹算法。
+  GameClient.OnEnable 用 Resources.LoadAll<TextAsset> 读取 Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks 六组，并用 Resources.Load 读取 PhysicsLayers.json，以分组和文件名还原相对键。
+  各组内只允许平铺的小写 .json 扩展名文件，不支持子目录；根目录另允许 PhysicsLayers.json。ConfigBuildProcessor 在进入 Play 和构建前检查目录、层名配置、导出已有场景碰撞并更新 PrefabCatalog。
+  每次连接前反序列化配置，并将全部原始 JSON 与相对键交给共享指纹算法。
   GameClient 将 Actor 配置只读字典与指纹传入 ClientProc.Connect；ClientProc 按服务器下发的 ConfigKey 创建世界对象，不加载资源或计算配置指纹。
   配置读取失败时 GameClient 停用自身，并通过 ClientProc 保留初始化失败状态与错误信息，调试面板仍可显示原因。
   服务器 ConfigFingerprint.Compute(目录) 读取磁盘 JSON；两端最终都调用 Compute(相对路径与内容集合)。

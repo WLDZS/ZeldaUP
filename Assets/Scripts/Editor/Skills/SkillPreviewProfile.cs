@@ -19,6 +19,8 @@ namespace Zelda.Editor.Skills
     [CreateAssetMenu(menuName = "Zelda/技能预览配置", fileName = "SkillPreviewProfile")]
     public sealed class SkillPreviewProfile : ScriptableObject
     {
+        [InspectorName("角色配置"), Tooltip("用于将动画命中轨迹烘焙到对应 Actor；选择共享 Actors 目录中的 JSON。")]
+        public TextAsset ActorConfig;
         [InspectorName("模型预制体")]
         public GameObject Prefab;
         [InspectorName("动画配置")]

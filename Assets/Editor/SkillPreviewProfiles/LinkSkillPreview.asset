@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24dc41d655bcd4634a24bf953af4e4cc, type: 3}
   m_Name: LinkSkillPreview
   m_EditorClassIdentifier: Assembly-CSharp-Editor::Zelda.Editor.Skills.SkillPreviewProfile
+  ActorConfig: {fileID: 4900000, guid: 3621dbe4466174f48bfdd88e893fdb61, type: 3}
   Prefab: {fileID: 4928633374776575341, guid: 96bc0ab73801a4ba2aa47ff0c3338028, type: 3}
   AnimationSet: {fileID: 11400000, guid: 2fecc3daf121c43b3b1835df90b84f1f, type: 2}
   Weapons:

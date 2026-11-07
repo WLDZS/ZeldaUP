@@ -40,6 +40,10 @@ namespace Zelda.Editor.Skills
                 new Vector3(F(detector.PositionXRaw), F(detector.PositionYRaw), F(detector.PositionZRaw)),
                 new Quaternion(F(detector.RotationXRaw), F(detector.RotationYRaw), F(detector.RotationZRaw), F(detector.RotationWRaw)).normalized, Vector3.one)
             : (Matrix4x4?)null;
+        // 去掉预览中的角色位移/朝向，保留模型缩放，供共享模拟使用米制局部轨迹。
+        public Matrix4x4? DetectorActorMatrix => DetectorWorldMatrix.HasValue
+            ? Matrix4x4.TRS(model.transform.position, model.transform.rotation, Vector3.one).inverse * DetectorWorldMatrix.Value
+            : (Matrix4x4?)null;
         public float? NormalizedPhase { get; private set; }
         public void Refresh(SkillPreviewProfile profile, string skillKey, SkillConfigData skill,
             string detectorKey, HitDetectorData detector, int tick)

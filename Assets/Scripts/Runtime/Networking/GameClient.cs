@@ -28,11 +28,12 @@ public sealed class GameClient : MonoBehaviour
             var skillConfigs = new List<SkillConfig>();
             var skillGraphs = new List<SkillGraphConfig>();
             var hitDetectors = new List<HitDetectorConfig>();
+            var hitTracks = new List<HitTrackSetData>();
             var layers = Resources.Load<TextAsset>("Configs/" + Path.GetFileNameWithoutExtension(PhysicsLayerConfig.FileName));
             if (layers == null) throw new InvalidDataException("缺少交互层配置：" + PhysicsLayerConfig.FileName);
             JsonUtility.FromJson<PhysicsLayerConfig>(layers.text).Validate();
             configs.Add(PhysicsLayerConfig.FileName, layers.text);
-            foreach (string group in new[] { "Actors", "Worlds", "Skills", "SkillGraphs", "HitDetectors" })
+            foreach (string group in new[] { "Actors", "Worlds", "Skills", "SkillGraphs", "HitDetectors", "HitTracks" })
             {
                 foreach (TextAsset asset in Resources.LoadAll<TextAsset>("Configs/" + group))
                 {
@@ -45,9 +46,11 @@ public sealed class GameClient : MonoBehaviour
                         skillGraphs.Add(JsonUtility.FromJson<SkillGraphConfigData>(asset.text).ToConfig(asset.name));
                     else if (group == "HitDetectors")
                         hitDetectors.Add(JsonUtility.FromJson<HitDetectorData>(asset.text).ToConfig(asset.name));
+                    else if (group == "HitTracks")
+                        hitTracks.Add(JsonUtility.FromJson<HitTrackSetData>(asset.text));
                 }
             }
-            var skills = new SkillLibrary(skillConfigs, skillGraphs, hitDetectors);
+            var skills = new SkillLibrary(skillConfigs, skillGraphs, hitDetectors, hitTracks);
             string configHash = ConfigFingerprint.Compute(configs);
             if (!Proc.Connect(serverAddress, serverPort, actorConfigs, skills, configHash, this)) enabled = false;
         }
