@@ -5,7 +5,11 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;
 using Zelda.Editor.Skills;
+using Zelda.Editor.Configs;
+using Zelda.Core;
 using Zelda.Simulation.Configs;
+using Zelda.Simulation.Physics;
+using Zelda.Simulation.Snapshots;
 
 namespace Zelda.Editor.Catalogs
 {
@@ -54,19 +58,28 @@ namespace Zelda.Editor.Catalogs
                 string relativePath = Path.GetRelativePath(ConfigDirectory, file).Replace('\\', '/');
                 if (relativePath == PhysicsLayerConfig.FileName) continue;
                 string group = Path.GetDirectoryName(relativePath);
-                if ((group != "Actors" && group != "Worlds" && group != "Skills" && group != "SkillGraphs" && group != "HitDetectors" && group != "HitTracks")
+                if ((group != "Actors" && group != "Worlds" && group != "Skills" && group != "SkillGraphs" && group != "HitDetectors" && group != "HitTracks"
+                    && group != "PhysicsShapes" && group != "AnchorTracks")
                     || Path.GetExtension(file) != ".json")
-                    throw new InvalidDataException($"配置只支持交互层配置及 Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks 的平铺 JSON，不允许子目录或其他文件：{relativePath}");
+                    throw new InvalidDataException($"配置只支持交互层配置及 Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks 的平铺 JSON，不允许子目录或其他文件：{relativePath}");
             }
             JsonUtility.FromJson<PhysicsLayerConfig>(File.ReadAllText(Path.Combine(ConfigDirectory, PhysicsLayerConfig.FileName))).Validate();
             var library = SkillConfigFiles.BuildLibrary(SkillConfigFiles.LoadSkills(), SkillConfigFiles.LoadGraphs(), includeTracks: true);
             string actorDirectory = Path.Combine(ConfigDirectory, "Actors");
-            var actors = Directory.Exists(actorDirectory)
+            var actors = (Directory.Exists(actorDirectory)
                 ? Directory.GetFiles(actorDirectory, "*.json", SearchOption.TopDirectoryOnly)
-                    .Select(file => JsonUtility.FromJson<ActorConfig>(File.ReadAllText(file)))
-                : Enumerable.Empty<ActorConfig>();
-            SkillConfigFiles.ValidateActorGraphs(actors, library);
+                : Array.Empty<string>()).ToDictionary(file => "Actors/" + Path.GetFileName(file),
+                    file => JsonUtility.FromJson<ActorConfig>(File.ReadAllText(file)), StringComparer.Ordinal);
+            SkillConfigFiles.ValidateActorGraphs(actors.Values, library);
             SkillHitTrackBaker.ValidateProfiles();
+            string anchorsDirectory = Path.Combine(ConfigDirectory, "AnchorTracks");
+            var anchors = Directory.Exists(anchorsDirectory)
+                ? Directory.GetFiles(anchorsDirectory, "*.json").Select(file => JsonUtility.FromJson<AnchorTrackSetData>(File.ReadAllText(file)))
+                : Enumerable.Empty<AnchorTrackSetData>();
+            var physics = new PhysicsConfigLibrary(PhysicsConfigFiles.LoadShapes(), anchors);
+            using var root = new RootProc();
+            var world = root.CreateWorld(actors, skills: library, physicsConfigs: physics);
+            world.SpawnActors(actors.Keys.Select(key => new ActorSnapshot(world.Procs.AllocateId(), key)).ToArray());
         }
     }
 }

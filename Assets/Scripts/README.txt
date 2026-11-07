@@ -201,7 +201,7 @@ Editor/：仅编辑器使用的工具。
   新机器将两仓库克隆为同一父目录下的 ZeldaUP、LockstepServer，检出配套版本后再打开 Unity；file 本地依赖不锁定服务器 Git 提交。
   共享源码只改 shared 一处并验证两端编译，不复制回 Assets 或 src；客户端设备采集仍位于 Runtime/Input。
   JSON 只维护 LockstepServer/shared/Resources/Configs 一处，由服务器 Git 管理；Unity 通过同一个本地包读取。
-  Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks 各组内平铺 .json；GameClient 将六组及根目录 PhysicsLayers.json 一起加载并计算指纹，技能库在创建世界时注入。
+  Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks 各组内平铺 .json；GameClient 将八组及根目录 PhysicsLayers.json 一起加载并计算指纹，技能库和物理配置库在创建世界时注入。
   shared/Runtime/csc.rsp 与共享 asmdef 同目录，为该程序集的 Unity Editor/Player 编译定义 ZELDA_CLIENT；.NET 服务器不定义此符号。
   共享代码中的客户端绘制声明使用 #if ZELDA_CLIENT，由各端编译器选择；裁剪保留清单仍位于本工程 Assets/Scripts/Runtime/link.xml。
   服务器可独立 dotnet build/dotnet publish；客户端、服务器部署各自构建产物及运行所需资源、配置，不依赖开发机源码或本地包路径。
@@ -219,7 +219,12 @@ Editor/：仅编辑器使用的工具。
   物理使用方式、边界和预览入口见 Simulation/Physics/README.txt。
   SimulationWorld 持有 PhysicsCore，PhysicsCore 持有 PhysicsWorld。世界按稳定 ActorId 顺序将盒体和胶囊体转为 ColliderData(ActorId, Categories, Shape)，通过枚举函数提供数据；PhysicsWorld 筛选候选，PhysicsCore 统一重叠检测及移动求解，两者均不直接依赖世界、Actor 或组件类型。移动求解仍只处理盒体障碍。
   Edit > Project Settings > Zelda > Physics Layers 编辑32位交互层名称，保存至共享 PhysicsLayers.json。Actor 的 Box/Capsule“所属交互层”、控制器“阻挡交互层”和技能 Hit“检测目标层”均为原生掩码多选。名称与位编号来自配置，清空名称保留该位；没有角色特定分支。
-  当前 Physic 为位0、AttackAble为位1；场景与预制体的嵌入配置已通过Editor API迁移，场景盒子保持阻挡，玩家胶囊标记可作为攻击候选。协议17携带类别快照；Hit的TargetMask目前只提供配置，实际命中查询与伤害仍待接入。
+  当前 Physic 为位0、AttackAble为位1；玩家移动胶囊属于 Physic，独立 HurtboxComp 属于 AttackAble。Hit 已执行重叠查询与受击技能打断。受击体始终是传感器，即使勾选 Physic 也不产生实体阻挡。
+  Hit 的“受击类型”可选择普通受击或击飞；击飞时配置水平、向上初速度。Actor 的受击组件配置普通入口、击飞入口及是否面向来源。技能“结束后等待接地”在时间轴结束后保持最后逻辑采样姿态，实际接地后才进入配置的完成目标。
+  当前第四击使用击飞 → 起身 → 空闲链，复用确定性重力与角色控制器，没有布娃娃。大受击和起身分别使用 Nml_Damage_L_F（32 Tick）、Nml_Damage_L_F_Standup（96 Tick）；根运动关闭，位移只来自共享模拟。初始击退/向上速度为 5/8 米每秒，是本项目的可调近似值，不是已验证的原版常数。
+  CharacterAnimSet 的技能绑定可配置进入混合时间，用于击飞到起身的姿态衔接；回滚定位直接恢复相位。远端动画沿确认快照播放，等待接地时保持与共享 AnchorTracks 相同的最后采样点，不读取客户端物理骨骼。
+  Actor 配置添加“受击体”组件后，可编辑多个名称、形状引用、骨骼路径、位置/旋转跟随、类别和启用；“物理形状库”独立保存 Box/Sphere/Capsule 的局部变换与尺寸。Player 的 Body_Tgt 绑定 Spine_1，使用原版躯干胶囊的尺寸配置。
+  Actor 预览优先使用关联 SkillPreviewProfile 的参考动画；Skill 配置勾选“受击范围”可随时间轴检查范围。统一“烘焙命中轨迹”同时生成 HitTracks 与 AnchorTracks；参考动画、角色、形状、动作变化后重新烘焙，进入 Play/构建前检查来源签名。上身技能以显式参考动画作固定底层，按配置 AvatarMask/权重采样；普通走跑仍只使用固定参考挂点姿态，不宣称与运行时混合动画逐帧一致。
   每次 Move 同步重读碰撞数据，不长期缓存碰撞场景；创建、移除、快照恢复和预览热更新在下一次 Move 生效，不新增编号或快照状态。
 
 Fix64 数值规则
@@ -445,7 +450,7 @@ Actor 管理与创建委托
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
   JSON 源文件只放在 LockstepServer/shared/Resources/Configs；服务器 build/publish 将 JSON 完整复制到输出 Configs，先清除旧文件。
   Unity 将其识别为 Packages/com.zelda.shared/Resources/Configs 内的资源，并随客户端打包，无需配置清单。
-  GameClient.OnEnable 用 Resources.LoadAll<TextAsset> 读取 Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks 六组，并用 Resources.Load 读取 PhysicsLayers.json，以分组和文件名还原相对键。
+  GameClient.OnEnable 用 Resources.LoadAll<TextAsset> 读取 Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks 八组，并用 Resources.Load 读取 PhysicsLayers.json，以分组和文件名还原相对键。
   各组内只允许平铺的小写 .json 扩展名文件，不支持子目录；根目录另允许 PhysicsLayers.json。ConfigBuildProcessor 在进入 Play 和构建前检查目录、层名配置、导出已有场景碰撞并更新 PrefabCatalog。
   每次连接前反序列化配置，并将全部原始 JSON 与相对键交给共享指纹算法。
   GameClient 将 Actor 配置只读字典与指纹传入 ClientProc.Connect；ClientProc 按服务器下发的 ConfigKey 创建世界对象，不加载资源或计算配置指纹。

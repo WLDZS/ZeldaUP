@@ -4,6 +4,7 @@ using System.IO;
 using UnityEngine;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Skills;
+using Zelda.Simulation.Physics;
 
 /// <summary>场景中的连接入口：加载配置并连接所属客户端根的常驻网络系统。</summary>
 [DisallowMultipleComponent]
@@ -29,11 +30,13 @@ public sealed class GameClient : MonoBehaviour
             var skillGraphs = new List<SkillGraphConfig>();
             var hitDetectors = new List<HitDetectorConfig>();
             var hitTracks = new List<HitTrackSetData>();
+            var shapes = new Dictionary<string, PhysicsShapeData>(StringComparer.Ordinal);
+            var anchors = new List<AnchorTrackSetData>();
             var layers = Resources.Load<TextAsset>("Configs/" + Path.GetFileNameWithoutExtension(PhysicsLayerConfig.FileName));
             if (layers == null) throw new InvalidDataException("缺少交互层配置：" + PhysicsLayerConfig.FileName);
             JsonUtility.FromJson<PhysicsLayerConfig>(layers.text).Validate();
             configs.Add(PhysicsLayerConfig.FileName, layers.text);
-            foreach (string group in new[] { "Actors", "Worlds", "Skills", "SkillGraphs", "HitDetectors", "HitTracks" })
+            foreach (string group in new[] { "Actors", "Worlds", "Skills", "SkillGraphs", "HitDetectors", "HitTracks", "PhysicsShapes", "AnchorTracks" })
             {
                 foreach (TextAsset asset in Resources.LoadAll<TextAsset>("Configs/" + group))
                 {
@@ -48,11 +51,16 @@ public sealed class GameClient : MonoBehaviour
                         hitDetectors.Add(JsonUtility.FromJson<HitDetectorData>(asset.text).ToConfig(asset.name));
                     else if (group == "HitTracks")
                         hitTracks.Add(JsonUtility.FromJson<HitTrackSetData>(asset.text));
+                    else if (group == "PhysicsShapes")
+                        shapes.Add(asset.name, JsonUtility.FromJson<PhysicsShapeData>(asset.text));
+                    else if (group == "AnchorTracks")
+                        anchors.Add(JsonUtility.FromJson<AnchorTrackSetData>(asset.text));
                 }
             }
             var skills = new SkillLibrary(skillConfigs, skillGraphs, hitDetectors, hitTracks);
+            var physics = new PhysicsConfigLibrary(shapes, anchors);
             string configHash = ConfigFingerprint.Compute(configs);
-            if (!Proc.Connect(serverAddress, serverPort, actorConfigs, skills, configHash, this)) enabled = false;
+            if (!Proc.Connect(serverAddress, serverPort, actorConfigs, skills, configHash, this, physics)) enabled = false;
         }
         catch (System.Exception error)
         {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
@@ -8,6 +9,7 @@ using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Zelda.Editor.Physics;
 using Zelda.Editor.Preview;
+using Zelda.Editor.Skills;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
@@ -24,6 +26,7 @@ namespace Zelda.Editor.Configs
         private GameObject model, prefab;
         private Bounds bounds;
         private string configName;
+        private string referenceStatus = "";
         private bool disposed;
         public string Status { get; private set; } = "";
 
@@ -39,7 +42,8 @@ namespace Zelda.Editor.Configs
                 if (string.IsNullOrEmpty(path)) path = key;
                 var asset = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 bool reframe = configName != owner.ConfigName || asset != prefab || reloadModel;
-                if (asset != prefab || reloadModel) BuildModel(asset);
+                if (asset != prefab || reloadModel || configName != owner.ConfigName) BuildModel(asset);
+                Status = referenceStatus;
 
                 bool hasBounds = false;
                 bounds = default;
@@ -94,37 +98,59 @@ namespace Zelda.Editor.Configs
             ClearMeshes();
             prefab = asset;
             if (asset == null) return;
-            model = CreateObject("模型 · " + asset.name);
-            model.transform.localScale = asset.transform.localScale;
-            var transforms = new Dictionary<Transform, Transform> { { asset.transform, model.transform } };
-            Transform CopyTransform(Transform source)
+            var matches = AssetDatabase.FindAssets("t:SkillPreviewProfile")
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<SkillPreviewProfile>)
+                .Where(p => p != null && p.ActorConfig != null && !string.IsNullOrEmpty(owner.ConfigPath)
+                    && Path.GetFullPath(FileUtil.GetPhysicalPath(AssetDatabase.GetAssetPath(p.ActorConfig))) == Path.GetFullPath(owner.ConfigPath)) .ToArray();
+            referenceStatus = matches.Length > 1 ? "多个预览配置关联此 Actor，显示预制体静态姿态。"
+                : matches.Length == 0 ? "未关联预览配置，显示预制体静态姿态。" : "";
+            SkillPreviewProfile profile = matches.Length == 1 ? matches[0] : null;
+            if (profile != null && profile.Prefab != asset)
+            { referenceStatus = "预览配置模型与 Actor 模型不一致，显示预制体静态姿态。"; profile = null; }
+            if (profile != null && profile.ReferenceClip == null)
+                referenceStatus = "预览配置没有参考动画，显示预制体静态姿态。";
+            var source = (GameObject)PrefabUtility.InstantiatePrefab(asset, viewport.Renderer.camera.scene);
+            try
             {
-                if (transforms.TryGetValue(source, out Transform target)) return target;
-                target = CreateObject(source.name).transform;
-                target.SetParent(CopyTransform(source.parent), false);
-                target.localPosition = source.localPosition;
-                target.localRotation = source.localRotation;
-                target.localScale = source.localScale;
-                transforms.Add(source, target);
-                return target;
-            }
-            foreach (Renderer renderer in asset.GetComponentsInChildren<Renderer>())
-            {
-                if (!renderer.enabled) continue;
-                Mesh mesh;
-                if (renderer is SkinnedMeshRenderer skinned)
+                foreach (var behaviour in source.GetComponentsInChildren<MonoBehaviour>(true)) behaviour.enabled = false;
+                foreach (var item in source.GetComponentsInChildren<Animator>(true)) item.enabled = false;
+                foreach (var cloth in source.GetComponentsInChildren<Cloth>(true)) cloth.enabled = false;
+                if (profile != null && profile.ReferenceClip != null)
                 {
-                    mesh = new Mesh { name = "预览 · " + renderer.name, hideFlags = HideFlags.HideAndDontSave };
-                    ownedMeshes.Add(mesh);
-                    skinned.BakeMesh(mesh);
+                    var animator = source.GetComponentInChildren<Animator>(true);
+                    if (animator == null) referenceStatus = "预览模型没有 Animator，显示预制体静态姿态。";
+                    else profile.ReferenceClip.SampleAnimation(animator.gameObject, Mathf.Clamp01(profile.ReferencePhase) * profile.ReferenceClip.length);
                 }
-                else if (renderer is MeshRenderer && renderer.TryGetComponent(out MeshFilter filter)) mesh = filter.sharedMesh;
-                else continue;
-                if (mesh == null) continue;
-                var target = CopyTransform(renderer.transform).gameObject;
-                target.AddComponent<MeshFilter>().sharedMesh = mesh;
-                target.AddComponent<MeshRenderer>().sharedMaterials = renderer.sharedMaterials;
+                model = CreateObject("模型 · " + asset.name);
+                model.transform.localScale = source.transform.localScale;
+                var transforms = new Dictionary<Transform, Transform> { { source.transform, model.transform } };
+                Transform CopyTransform(Transform original)
+                {
+                    if (transforms.TryGetValue(original, out Transform target)) return target;
+                    target = CreateObject(original.name).transform;
+                    target.SetParent(CopyTransform(original.parent), false);
+                    target.localPosition = original.localPosition; target.localRotation = original.localRotation; target.localScale = original.localScale;
+                    transforms.Add(original, target); return target;
+                }
+                foreach (Transform bone in source.GetComponentsInChildren<Transform>(true)) CopyTransform(bone);
+                foreach (Renderer renderer in source.GetComponentsInChildren<Renderer>())
+                {
+                    if (!renderer.enabled) continue;
+                    Mesh mesh;
+                    if (renderer is SkinnedMeshRenderer skinned)
+                    {
+                        mesh = new Mesh { name = "预览 · " + renderer.name, hideFlags = HideFlags.HideAndDontSave };
+                        ownedMeshes.Add(mesh); skinned.BakeMesh(mesh);
+                    }
+                    else if (renderer is MeshRenderer && renderer.TryGetComponent(out MeshFilter filter)) mesh = filter.sharedMesh;
+                    else continue;
+                    if (mesh == null) continue;
+                    var target = CopyTransform(renderer.transform).gameObject;
+                    target.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    target.AddComponent<MeshRenderer>().sharedMaterials = renderer.sharedMaterials;
+                }
             }
+            finally { UnityEngine.Object.DestroyImmediate(source); }
         }
 
         private GameObject CreateObject(string name)
@@ -147,6 +173,7 @@ namespace Zelda.Editor.Configs
             try
             {
                 Handles.zTest = CompareFunction.Always;
+                DrawHurtboxes();
                 foreach (CompConfig component in owner.Config.Components)
                 {
                     if (component.Type == nameof(BoxColliderComp))
@@ -177,6 +204,27 @@ namespace Zelda.Editor.Configs
                 Status = error.Message;
             }
             finally { Handles.zTest = previous; }
+        }
+
+        private void DrawHurtboxes()
+        {
+            if (model == null) return;
+            var shapes = PhysicsConfigFiles.LoadShapes();
+            foreach (var component in owner.Config.Components)
+            {
+                if (component.Type != nameof(HurtboxComp) || component.Hurtbox?.Bodies == null) continue;
+                foreach (var body in component.Hurtbox.Bodies)
+                {
+                    if (!shapes.TryGetValue(body.ShapeKey ?? "", out var shape)) continue;
+                    Transform anchor = string.IsNullOrEmpty(body.AnchorPath) ? model.transform : model.transform.Find(body.AnchorPath);
+                    if (anchor == null) continue;
+                    Matrix4x4 actor = Matrix4x4.TRS(model.transform.position, model.transform.rotation, Vector3.one);
+                    Matrix4x4 localAnchor = actor.inverse * anchor.localToWorldMatrix;
+                    Matrix4x4 world = actor * PhysicsShapeDrawing.Matrix(localAnchor, body.FollowPosition, body.FollowRotation, shape);
+                    using (new Handles.DrawingScope(body.Enabled ? Handles.selectedColor : Handles.secondaryColor, world))
+                        PhysicsShapeDrawing.Draw(shape);
+                }
+            }
         }
 
         private static void DrawCapsule(CapsuleShape shape, Color color)

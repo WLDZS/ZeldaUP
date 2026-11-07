@@ -25,6 +25,10 @@ namespace Zelda.Editor.Skills
         public GameObject Prefab;
         [InspectorName("动画配置")]
         public CharacterAnimSet AnimationSet;
+        [InspectorName("参考动画"), Tooltip("无技能时受击体使用此动画固定姿态；不会跟随待机或行走动画。")]
+        public AnimationClip ReferenceClip;
+        [InspectorName("参考动画相位"), Range(0f, 1f)]
+        public float ReferencePhase;
         [InspectorName("预览武器挂载"), Tooltip("路径均相对于模型预制体根节点；未配置时保留预制体原始挂载。")]
         public PreviewWeaponBinding[] Weapons = Array.Empty<PreviewWeaponBinding>();
     }

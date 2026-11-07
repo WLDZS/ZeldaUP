@@ -71,7 +71,7 @@ public sealed class ActorViewTimeline
 
         Vector3 position = Vector3.zero, velocity = Vector3.zero, direction = Vector3.zero;
         Quaternion rotation = Quaternion.identity;
-        bool grounded = true;
+        bool grounded = true, launched = false;
         bool weaponDrawn = false;
         bool runPressed = false;
         byte[] skillSnapshot = null;
@@ -89,6 +89,7 @@ public sealed class ActorViewTimeline
                 case nameof(PlayerMoveComp):
                     Read(movementState, component.Data);
                     velocity = ToVector(movementState.Velocity);
+                    launched = movementState.IsLaunched;
                     break;
                 case nameof(InputStateComp):
                     Read(inputState, component.Data);
@@ -110,7 +111,7 @@ public sealed class ActorViewTimeline
             }
         }
 
-        var sample = new Sample(frame, new State(position, rotation, velocity, direction, grounded, skillSnapshot,
+        var sample = new Sample(frame, new State(position, rotation, velocity, direction, grounded && !launched, skillSnapshot,
             weaponDrawn: weaponDrawn, runPressed: runPressed));
         latestFrame = frame;
         if (!initialized)

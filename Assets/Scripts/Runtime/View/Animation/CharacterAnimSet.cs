@@ -28,6 +28,8 @@ public sealed class CharacterAnimSet : ScriptableObject
         public int Layer;
         [Range(0f, 1f), InspectorName("片段结束进度"), Tooltip("0 使用完整片段；其他值按此比例截取末尾。")]
         public float ClipEndNormalized;
+        [Min(0f), InspectorName("进入混合时间 (s)"), Tooltip("从其他技能状态进入时使用；零为直接切换。回滚定位仍直接恢复相位。")]
+        public float EntryBlendTime;
         [InspectorName("移动时状态路径"), Tooltip("可选：移动时使用同一技能相位播放的状态。")]
         public string MovingState;
         [Min(0), InspectorName("移动时控制器层")]
@@ -133,7 +135,8 @@ public sealed class CharacterAnimSet : ScriptableObject
             if (string.IsNullOrWhiteSpace(binding.Key) || string.IsNullOrWhiteSpace(binding.State)
                 || binding.Clip == null || !controllerClips.Contains(binding.Clip) || !skillKeys.Add(binding.Key)
                 || binding.Layer < 0 || binding.ClipEndNormalized < 0f || float.IsNaN(binding.ClipEndNormalized)
-                || float.IsInfinity(binding.ClipEndNormalized) || binding.ClipEndNormalized > 1f)
+                || float.IsInfinity(binding.ClipEndNormalized) || binding.ClipEndNormalized > 1f
+                || !NonNegative(binding.EntryBlendTime))
                 throw new InvalidOperationException($"动画配置 {name} 的技能动画 Key、片段、控制器层或结束进度无效。");
 
             if (!string.IsNullOrEmpty(binding.MovingState) && (string.IsNullOrWhiteSpace(binding.MovingState) || binding.MovingLayer < 0))

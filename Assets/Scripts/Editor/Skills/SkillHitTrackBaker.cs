@@ -6,6 +6,7 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 using Zelda.Editor.Catalogs;
+using Zelda.Editor.Configs;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
@@ -22,6 +23,7 @@ namespace Zelda.Editor.Skills
             var skills = SkillsFor(profile);
             var detectors = SkillConfigFiles.LoadDetectors();
             var output = new HitTrackSetData { ActorConfigKey = actorKey, SourceHash = SourceHash(profile) };
+            var anchors = AnchorTrackBaker.Build(profile, output.SourceHash);
             using (var preview = new SkillHitPreview())
             {
                 foreach (var entry in skills)
@@ -52,7 +54,8 @@ namespace Zelda.Editor.Skills
             string path = Path.Combine(SkillConfigFiles.TracksDirectory, Path.GetFileNameWithoutExtension(actorKey) + ".json");
             File.WriteAllText(path, JsonUtility.ToJson(output, true) + "\n");
             AssetDatabase.ImportAsset(ConfigBuildProcessor.AssetDirectory + "/HitTracks/" + Path.GetFileName(path));
-            return $"已烘焙 {output.Tracks.Count} 条命中轨迹：{actorKey}";
+            AnchorTrackBaker.Save(anchors);
+            return $"已烘焙 {output.Tracks.Count} 条命中轨迹及 {anchors.Tracks.Count} 条挂点轨迹：{actorKey}";
         }
 
         public static void ValidateProfiles()
@@ -68,10 +71,13 @@ namespace Zelda.Editor.Skills
                 if (!seen.Add(key)) throw new InvalidDataException($"角色 {key} 配置了多个轨迹来源，请只保留一份。 ");
                 if (!tracks.TryGetValue(key, out var baked) || baked.SourceHash != SourceHash(profile))
                     throw new InvalidDataException($"{profile.name} 命中轨迹尚未烘焙或已过期，请在 Skill 配置面板点击“烘焙命中轨迹”。");
+                string anchorPath = Path.Combine(AnchorTrackBaker.DirectoryPath, Path.GetFileNameWithoutExtension(key) + ".json");
+                if (!File.Exists(anchorPath) || JsonUtility.FromJson<AnchorTrackSetData>(File.ReadAllText(anchorPath))?.SourceHash != baked.SourceHash)
+                    throw new InvalidDataException($"{profile.name} 受击挂点轨迹尚未烘焙或已过期，请重新烘焙判定轨迹。");
             }
         }
 
-        private static string ActorKey(SkillPreviewProfile profile)
+        internal static string ActorKey(SkillPreviewProfile profile)
         {
             if (profile == null || profile.ActorConfig == null || profile.Prefab == null || profile.AnimationSet == null)
                 throw new InvalidDataException("预览配置需要指定角色配置、模型和动画配置。");
@@ -82,26 +88,33 @@ namespace Zelda.Editor.Skills
             return "Actors/" + Path.GetFileName(path);
         }
 
-        private static SortedDictionary<string, SkillConfigData> SkillsFor(SkillPreviewProfile profile)
+        internal static SortedDictionary<string, SkillConfigData> SkillsFor(SkillPreviewProfile profile)
         {
             ActorKey(profile);
             var actor = JsonUtility.FromJson<ActorConfig>(profile.ActorConfig.text);
-            var skillComp = actor.Components.Single(c => c.Type == nameof(SkillComp));
+            var skillComp = actor.Components.SingleOrDefault(c => c.Type == nameof(SkillComp));
+            var result = new SortedDictionary<string, SkillConfigData>(StringComparer.Ordinal);
+            if (skillComp == null) return result;
+            if (string.IsNullOrEmpty(skillComp.SkillGraphKey))
+                throw new InvalidDataException("技能轨迹烘焙需要为 SkillComp 指定连携图。");
             var graph = SkillConfigFiles.LoadGraphs()[skillComp.SkillGraphKey];
             var skills = SkillConfigFiles.LoadSkills();
-            var result = new SortedDictionary<string, SkillConfigData>(StringComparer.Ordinal);
             foreach (string key in graph.Nodes.Where(n => !string.IsNullOrEmpty(n.SkillKey)).Select(n => n.SkillKey).Distinct())
                 result.Add(key, skills[key]);
             return result;
         }
 
-        private static string SourceHash(SkillPreviewProfile profile)
+        internal static string SourceHash(SkillPreviewProfile profile)
         {
             var text = new StringBuilder();
             text.Append(profile.ActorConfig.text);
             foreach (UnityEngine.Object asset in new UnityEngine.Object[] { profile, profile.Prefab, profile.AnimationSet })
                 text.Append(AssetDatabase.GetAssetDependencyHash(AssetDatabase.GetAssetPath(asset)));
             var detectors = SkillConfigFiles.LoadDetectors();
+            var shapes = PhysicsConfigFiles.LoadShapes();
+            var actor = JsonUtility.FromJson<ActorConfig>(profile.ActorConfig.text);
+            foreach (var body in actor.Components.Where(c => c.Type == nameof(HurtboxComp)).SelectMany(c => c.Hurtbox.Bodies))
+                text.Append(body.ShapeKey).Append(JsonUtility.ToJson(shapes[body.ShapeKey]));
             foreach (var skill in SkillsFor(profile))
             {
                 text.Append(skill.Key).Append(JsonUtility.ToJson(skill.Value));
@@ -111,7 +124,7 @@ namespace Zelda.Editor.Skills
             return Hash128.Compute(text.ToString()).ToString();
         }
 
-        private static HitPoseData Quantize(Matrix4x4 matrix)
+        internal static LocalPoseData Quantize(Matrix4x4 matrix)
         {
             Vector3 x = matrix.GetColumn(0), y = matrix.GetColumn(1), z = matrix.GetColumn(2);
             float scale = x.magnitude;
@@ -124,7 +137,7 @@ namespace Zelda.Editor.Skills
                 throw new InvalidDataException("命中挂点包含非均匀缩放、剪切或镜像，无法按当前形状精确烘焙。");
             Vector3 position = matrix.GetColumn(3);
             Quaternion rotation = Quaternion.LookRotation(z, y);
-            return new HitPoseData
+            return new LocalPoseData
             {
                 PositionXRaw = Raw(position.x), PositionYRaw = Raw(position.y), PositionZRaw = Raw(position.z),
                 RotationXRaw = Raw(rotation.x), RotationYRaw = Raw(rotation.y), RotationZRaw = Raw(rotation.z), RotationWRaw = Raw(rotation.w),

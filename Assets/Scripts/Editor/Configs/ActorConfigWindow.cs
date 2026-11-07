@@ -89,6 +89,7 @@ namespace Zelda.Editor.Configs
         private bool? previewVisible;
 
         internal ActorConfig Config => _config;
+        internal string ConfigPath => _filePath;
         internal string ConfigName => string.IsNullOrEmpty(_filePath) ? "新建 Actor" : Path.GetFileNameWithoutExtension(_filePath);
         internal string SelectedComponentType => _selectedComponent >= 0 ? _config.Components[_selectedComponent].Type : "";
 
@@ -331,6 +332,7 @@ namespace Zelda.Editor.Configs
             else if (component.Type == nameof(PrefabComp)) AddPrefabConfig(component);
             else if (component.Type == nameof(SkillComp)) AddSkillConfig(component);
             else if (component.Type == nameof(HitReactionComp)) AddHitReactionConfig(component);
+            else if (component.Type == nameof(HurtboxComp)) AddHurtboxConfig(component);
             else if (PhysicsConfigGUI.IsPhysics(component.Type)) AddPhysicsConfig(component);
             AddRuntimeMembers(option);
             AddSection(dependencies, "依赖组件");
@@ -352,6 +354,41 @@ namespace Zelda.Editor.Configs
             }
         }
 
+        private void AddHurtboxConfig(CompConfig component)
+        {
+            var config = component.Hurtbox ?? new HurtboxConfig();
+            void Edit(Action<HurtboxConfig> change)
+            {
+                var copy = JsonUtility.FromJson<HurtboxConfig>(JsonUtility.ToJson(component.Hurtbox ?? new HurtboxConfig()));
+                change(copy); Undo.RecordObject(this, "修改受击体"); component.Hurtbox = copy;
+            }
+            var shapes = PhysicsConfigFiles.LoadShapes();
+            string prefabKey = _config.Components.FirstOrDefault(c => c.Type == nameof(PrefabComp))?.Prefab?.PrefabKey ?? "";
+            string path = AssetDatabase.GUIDToAssetPath(prefabKey); if (string.IsNullOrEmpty(path)) path = prefabKey;
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            var anchors = new List<string> { "" };
+            if (prefab != null) anchors.AddRange(prefab.GetComponentsInChildren<Transform>(true).Where(t => t != prefab.transform).Select(t => AnimationUtility.CalculateTransformPath(t, prefab.transform)));
+            for (int i = 0; i < config.Bodies.Count; i++)
+            {
+                int index = i; var body = config.Bodies[i];
+                var fold = new Foldout { text = string.IsNullOrEmpty(body.Name) ? "受击体 " + (i + 1) : body.Name, value = true };
+                inspector.Add(fold);
+                AddField(fold, new TextField("名称") { isDelayed = true }, body.Name, v => Edit(c => c.Bodies[index].Name = v));
+                var keys = new List<string> { "" }; keys.AddRange(shapes.Keys.OrderBy(x => x, StringComparer.Ordinal));
+                if (!keys.Contains(body.ShapeKey)) keys.Add(body.ShapeKey);
+                AddField(fold, new PopupField<string>("形状", keys, keys.IndexOf(body.ShapeKey)), body.ShapeKey, v => Edit(c => c.Bodies[index].ShapeKey = v));
+                fold.Add(new Button(() => PhysicsShapeEditorWindow.Open(body.ShapeKey)) { text = "编辑形状库" });
+                var paths = new List<string>(anchors); if (!paths.Contains(body.AnchorPath)) paths.Add(body.AnchorPath);
+                AddField(fold, new PopupField<string>("骨骼挂点", paths, paths.IndexOf(body.AnchorPath)), body.AnchorPath, v => Edit(c => c.Bodies[index].AnchorPath = v));
+                AddField(fold, new Toggle("跟随位置"), body.FollowPosition, v => Edit(c => c.Bodies[index].FollowPosition = v));
+                AddField(fold, new Toggle("跟随旋转"), body.FollowRotation, v => Edit(c => c.Bodies[index].FollowRotation = v));
+                AddField(fold, PhysicsLayerSettings.CreateMaskField("所属交互层", body.Categories), unchecked((int)body.Categories), v => Edit(c => c.Bodies[index].Categories = unchecked((uint)v)));
+                AddField(fold, new Toggle("启用"), body.Enabled, v => Edit(c => c.Bodies[index].Enabled = v));
+                fold.Add(new Button(() => { Edit(c => c.Bodies.RemoveAt(index)); Changed(true); RefreshInspector(); }) { text = "移除受击体" });
+            }
+            inspector.Add(new Button(() => { Edit(c => c.Bodies.Add(new HurtboxBindingData())); Changed(true); RefreshInspector(); }) { text = "添加受击体" });
+        }
+
         private void AddHitReactionConfig(CompConfig component)
         {
             string graphKey = _config.Components.FirstOrDefault(c => c.Type == nameof(SkillComp))?.SkillGraphKey;
@@ -359,13 +396,27 @@ namespace Zelda.Editor.Configs
             var choices = new List<string> { "" };
             if (!string.IsNullOrEmpty(graphKey) && graphs.TryGetValue(graphKey, out var graph))
                 choices.AddRange(graph.Nodes.Where(n => n.IsHead && !string.IsNullOrEmpty(n.SkillKey)).Select(n => n.Key));
-            string selected = component.HitReaction?.NodeKey ?? "";
-            if (!choices.Contains(selected)) choices.Add(selected);
-            AddField(inspector, new PopupField<string>("受击入口节点", choices, choices.IndexOf(selected)), selected, value =>
+
+            void Edit(Action<HitReactionConfig> apply)
             {
-                Undo.RecordObject(this, "修改受击入口");
-                component.HitReaction = new HitReactionConfig { NodeKey = value };
-            });
+                Undo.RecordObject(this, "修改受击配置");
+                var config = component.HitReaction ?? new HitReactionConfig();
+                apply(config);
+                component.HitReaction = config;
+            }
+            void AddNode(string label, string selected, Action<HitReactionConfig, string> apply, string tooltip = "")
+            {
+                var nodeChoices = new List<string>(choices);
+                if (!nodeChoices.Contains(selected)) nodeChoices.Add(selected);
+                AddField(inspector, new PopupField<string>(label, nodeChoices, nodeChoices.IndexOf(selected)) { tooltip = tooltip },
+                    selected, value => Edit(config => apply(config, value)));
+            }
+
+            AddNode("受击入口节点", component.HitReaction?.NodeKey ?? "", (config, value) => config.NodeKey = value);
+            AddNode("击飞入口节点", component.HitReaction?.LaunchNodeKey ?? "", (config, value) => config.LaunchNodeKey = value,
+                "选择等待接地完成的技能入口；为空时使用普通受击。");
+            AddField(inspector, new Toggle("面向攻击来源"), component.HitReaction?.FaceSource ?? true,
+                value => Edit(config => config.FaceSource = value));
         }
 
         private void AddMovementConfig(CompConfig component)
@@ -807,6 +858,17 @@ namespace Zelda.Editor.Configs
             foreach (CompConfig component in config.Components)
             {
                 ComponentOption option = Options.First(o => o.Type == component.Type);
+                if (component.Type == nameof(HurtboxComp))
+                {
+                    var shapes = PhysicsConfigFiles.LoadShapes();
+                    var names = new HashSet<string>(StringComparer.Ordinal);
+                    foreach (var body in component.Hurtbox?.Bodies ?? new List<HurtboxBindingData>())
+                    {
+                        if (body == null || string.IsNullOrWhiteSpace(body.Name) || !names.Add(body.Name)) return "受击体名称不能为空或重复。";
+                        if (!shapes.TryGetValue(body.ShapeKey ?? "", out var shape)) return "受击形状不存在：" + body.ShapeKey;
+                        try { _ = shape.ToShape(); } catch (Exception e) when (e is ArgumentException || e is OverflowException) { return e.Message; }
+                    }
+                }
                 if (component.Type == nameof(MoveComp) && component.Movement?.SpeedRaw < 0)
                     return "移动速度不能小于零。";
                 if (component.Type == nameof(PlayerComp))

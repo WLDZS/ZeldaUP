@@ -8,6 +8,7 @@ using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zelda.Simulation.Configs;
+using Zelda.Simulation.Components;
 using Zelda.Simulation.Math;
 using Zelda.Editor.Configs;
 using Zelda.Editor.Physics;
@@ -46,6 +47,8 @@ namespace Zelda.Editor.Skills
         private SkillGraphView graphView;
         [SerializeField] private int previewTick;
         [SerializeField] private SkillPreviewProfile previewProfile;
+        [SerializeField] private bool showHurtboxes;
+        [SerializeField] private string previewHurtbox = "";
         [SerializeField] private HitDetectorEditorWindow detectorEditor;
         private SkillHitPreview skillPreview;
         private IMGUIContainer previewViewport;
@@ -155,7 +158,7 @@ namespace Zelda.Editor.Skills
                 if (!SaveDocument()) return;
                 try { ShowNotification(new GUIContent(SkillHitTrackBaker.Bake(previewProfile))); }
                 catch (Exception error) { ShowError("烘焙失败：" + error.Message); }
-            }) { text = "烘焙命中轨迹", tooltip = "保存当前文档，将预览配置对应角色的已保存技能/检测器烘焙为共享判定数据。" });
+            }) { text = "烘焙判定轨迹", tooltip = "保存当前文档，烘焙命中检测器与受击体挂点轨迹。" });
             var more = new ToolbarMenu { text = "更多" };
             more.menu.AppendAction("重新载入", _ => ReloadDocument());
             more.menu.AppendAction("复制为新配置", _ => DuplicateDocument());
@@ -272,7 +275,7 @@ namespace Zelda.Editor.Skills
             {
                 previewProfile = evt.newValue as SkillPreviewProfile;
                 if (detectorEditor != null) detectorEditor.SetPreviewTarget(previewProfile);
-                RefreshSkillPreview();
+                RefreshDocument();
             });
             target.Add(profile);
             previewPane.Add(target);
@@ -287,7 +290,23 @@ namespace Zelda.Editor.Skills
             controls.Add(new ToolbarButton(() => SetPreviewTick(previewTick - 1)) { text = "‹", tooltip = "上一 Tick" });
             controls.Add(new ToolbarButton(() => SetPreviewTick(previewTick + 1)) { text = "›", tooltip = "下一 Tick" });
             controls.Add(new ToolbarButton(() => { skillPreview.FrameModel(); previewViewport.MarkDirtyRepaint(); }) { text = "框选", tooltip = "框选模型，重置预览视角" });
-            previewStatus = new Label(); previewStatus.AddToClassList("skill-preview-status"); controls.Add(previewStatus);
+            var hurtboxes = new ToolbarToggle { text = "受击范围", value = showHurtboxes, tooltip = "显示当前角色受击体。无技能时使用固定参考姿态；技能按主绑定采样，上身动作使用固定参考底层，不还原走跑混合。" };
+            hurtboxes.RegisterValueChangedCallback(evt => { showHurtboxes = evt.newValue; RefreshSkillPreview(); });
+            controls.Add(hurtboxes);
+            var hurtboxMenu = new ToolbarMenu { text = string.IsNullOrEmpty(previewHurtbox) ? "全部受击体" : previewHurtbox };
+            hurtboxMenu.menu.AppendAction("全部受击体", _ => { previewHurtbox = ""; hurtboxMenu.text = "全部受击体"; RefreshSkillPreview(); });
+            if (previewProfile != null && previewProfile.ActorConfig != null)
+            {
+                var actor = JsonUtility.FromJson<ActorConfig>(previewProfile.ActorConfig.text);
+                foreach (var body in actor.Components.Where(c => c.Type == nameof(HurtboxComp)).SelectMany(c => c.Hurtbox.Bodies))
+                {
+                    string name = body.Name;
+                    hurtboxMenu.menu.AppendAction(name, _ => { previewHurtbox = name; hurtboxMenu.text = name; RefreshSkillPreview(); });
+                }
+            }
+            controls.Add(hurtboxMenu);
+            previewStatus = new Label { tooltip = "主状态预览使用技能的主动画绑定；MovingState 移动变体和运行时走跑混合不参与此时间轴。" };
+            previewStatus.AddToClassList("skill-preview-status"); controls.Add(previewStatus);
             previewPane.Add(controls);
             previewViewport = new IMGUIContainer(() => skillPreview?.Draw(previewViewport.contentRect))
             {
@@ -416,6 +435,13 @@ namespace Zelda.Editor.Skills
             {
                 AddDefinitionFields();
                 AddInt("时长（Tick）", skill.DurationTicks, value => skill.DurationTicks = value, refreshWorkspace: true);
+                var waitForGrounded = new Toggle("结束后等待接地")
+                {
+                    value = skill.WaitForGrounded,
+                    tooltip = "时间轴结束后保持末姿态，接地后再进入完成目标。"
+                };
+                waitForGrounded.RegisterValueChangedCallback(evt => Edit("修改接地等待", () => skill.WaitForGrounded = evt.newValue, refresh: false));
+                inspector.Add(waitForGrounded);
                 if (selectedModule < 0 || selectedModule >= skill.Modules.Count) return;
                 var module = skill.Modules[selectedModule];
                 inspector.Add(Heading(ModuleName(module.Type)));
@@ -425,6 +451,16 @@ namespace Zelda.Editor.Skills
                         value => module.DetectorKey = value, "引用可复用的形状与挂点配置；时间窗口在下方设置。");
                     inspector.Add(PhysicsLayerSettings.CreateMaskField("检测目标层", module.TargetMask,
                         value => Edit("修改检测目标层", () => module.TargetMask = value, refresh: false)));
+                    var reactions = new List<string> { "普通受击", "击飞" };
+                    var reaction = new PopupField<string>("受击类型", reactions, module.Reaction == HitReactionKind.Launch ? 1 : 0);
+                    reaction.RegisterValueChangedCallback(evt => Edit("修改受击类型",
+                        () => module.Reaction = evt.newValue == reactions[1] ? HitReactionKind.Launch : HitReactionKind.Normal));
+                    inspector.Add(reaction);
+                    if (module.Reaction == HitReactionKind.Launch)
+                    {
+                        AddSpeed("击退速度（米/秒）", module.KnockbackSpeedRaw, value => module.KnockbackSpeedRaw = value, "沿远离攻击来源的水平方向击退。");
+                        AddSpeed("向上速度（米/秒）", module.LaunchSpeedRaw, value => module.LaunchSpeedRaw = value, "击飞开始时的竖直速度。");
+                    }
                     inspector.Add(new Button(() => OpenDetector(module.DetectorKey)) { text = "编辑检测器" });
                 }
                 if (module.Type == "Animation")
@@ -649,10 +685,15 @@ namespace Zelda.Editor.Skills
         {
             if (graphMode || skillPreview == null) return;
             var detector = PreviewDetector();
+            skillPreview.SetHurtboxes(showHurtboxes, previewHurtbox);
             skillPreview.Refresh(previewProfile, key, skill, detector.Key, detector.Data, previewTick);
             if (previewStatus != null) previewStatus.text = string.IsNullOrEmpty(skillPreview.Status)
                 ? detector.Data == null && skill.Modules.Any(m => m.Type == "Hit") ? "请选择命中检测器"
                     : $"{previewTick} Tick · {(skillPreview.IsHitActive ? "Hit 生效" : "Hit 未生效")}" : skillPreview.Status;
+            if (previewStatus != null && string.IsNullOrEmpty(skillPreview.Status)
+                && previewProfile?.AnimationSet?.SkillAnimations?.Any(binding => !string.IsNullOrEmpty(binding.MovingState)
+                    && skill.Modules.Any(module => module.Type == "Animation" && module.AnimationKey == binding.Key)) == true)
+                previewStatus.text += " · 主状态预览";
             previewViewport?.MarkDirtyRepaint();
         }
 

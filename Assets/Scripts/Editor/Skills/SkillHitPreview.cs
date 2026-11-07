@@ -2,10 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 using Zelda.Editor.Preview;
+using Zelda.Editor.Configs;
 using Zelda.Simulation.Configs;
+using Zelda.Simulation.Components;
 using Zelda.Simulation.Math;
+using Zelda.Simulation.Physics;
 
 namespace Zelda.Editor.Skills
 {
@@ -24,12 +30,18 @@ namespace Zelda.Editor.Skills
         private SkillPreviewProfile profile;
         private string profileContent;
         private string bindingError;
+        private string hurtboxError;
         private readonly List<(Transform Object, Transform Parent, Transform Drawn, Transform Stored, bool InitiallyDrawn)> weapons = new();
         private SkillConfigData skill;
         private HitDetectorData detector;
         private string detectorKey;
         private int tick;
         private bool validShape;
+        private bool showHurtboxes;
+        private string selectedHurtbox = "";
+        private readonly List<(HurtboxBindingData Binding, PhysicsShapeData Shape)> hurtboxes = new();
+        public void SetHurtboxes(bool visible, string selected = "") { showHurtboxes = visible; selectedHurtbox = selected ?? ""; }
+        public string[] GetHurtboxNames() => hurtboxes.Select(x => x.Binding.Name).ToArray();
         public string Status { get; private set; } = "";
         public bool IsHitActive => detector != null && skill?.Modules?.Any(m => m.Type == "Hit"
             && m.DetectorKey == detectorKey && tick >= m.StartTick && tick < m.EndTick) == true;
@@ -44,6 +56,9 @@ namespace Zelda.Editor.Skills
         public Matrix4x4? DetectorActorMatrix => DetectorWorldMatrix.HasValue
             ? Matrix4x4.TRS(model.transform.position, model.transform.rotation, Vector3.one).inverse * DetectorWorldMatrix.Value
             : (Matrix4x4?)null;
+        public Matrix4x4? GetAnchorActorMatrix(string path) => model != null && anchors.TryGetValue(path ?? "", out var anchor)
+            ? Matrix4x4.TRS(model.transform.position, model.transform.rotation, Vector3.one).inverse * anchor.localToWorldMatrix
+            : (Matrix4x4?)null;
         public float? NormalizedPhase { get; private set; }
         public void Refresh(SkillPreviewProfile profile, string skillKey, SkillConfigData skill,
             string detectorKey, HitDetectorData detector, int tick)
@@ -55,6 +70,19 @@ namespace Zelda.Editor.Skills
             this.detector = detector; this.tick = Mathf.Clamp(tick, 0, Mathf.Max(0, skill?.DurationTicks ?? tick));
             if (disposed) return;
             if (changed) BuildModel();
+            hurtboxes.Clear();
+            hurtboxError = "";
+            if (showHurtboxes && profile != null && profile.ActorConfig != null)
+            {
+                try
+                {
+                    var actor = JsonUtility.FromJson<ActorConfig>(profile.ActorConfig.text);
+                    var shapes = PhysicsConfigFiles.LoadShapes();
+                    foreach (var body in actor.Components.Where(c => c.Type == nameof(HurtboxComp)).SelectMany(c => c.Hurtbox.Bodies))
+                        if (body.Enabled) hurtboxes.Add((body, shapes[body.ShapeKey]));
+                }
+                catch (Exception error) { hurtboxError = "受击体配置无效：" + error.Message; }
+            }
             Sample();
             if (changed) FrameModel();
         }
@@ -98,6 +126,7 @@ namespace Zelda.Editor.Skills
             foreach (Animator item in model.GetComponentsInChildren<Animator>(true)) item.enabled = false;
             foreach (Cloth cloth in model.GetComponentsInChildren<Cloth>(true)) cloth.enabled = false;
             animator = model.GetComponentInChildren<Animator>(true);
+            if (animator != null) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             bones = model.GetComponentsInChildren<Transform>(true);
             positions = bones.Select(t => t.localPosition).ToArray();
             rotations = bones.Select(t => t.localRotation).ToArray();
@@ -126,6 +155,7 @@ namespace Zelda.Editor.Skills
             validShape = false;
             if (model == null) { Status = "请选择包含模型的预览配置。"; return; }
             if (!string.IsNullOrEmpty(bindingError)) { Status = bindingError; return; }
+            if (!string.IsNullOrEmpty(hurtboxError)) { Status = hurtboxError; return; }
             if (skill != null)
             {
                 try { skill.ToConfig("preview"); }
@@ -143,6 +173,8 @@ namespace Zelda.Editor.Skills
             }
             var active = skill?.Modules?.Where(m => m.Type == "Animation" && tick >= m.StartTick && tick < m.EndTick).ToArray()
                 ?? Array.Empty<SkillModuleData>();
+            if (profile.ReferenceClip != null && animator != null)
+                profile.ReferenceClip.SampleAnimation(animator.gameObject, Mathf.Clamp01(profile.ReferencePhase) * profile.ReferenceClip.length);
             // 时间轴终点显示片段末姿势，Hit 窗口仍遵守半开区间。
             if (active.Length == 0 && skill != null && tick == skill.DurationTicks)
                 active = skill.Modules.Where(m => m.Type == "Animation" && m.EndTick == tick).ToArray();
@@ -153,16 +185,17 @@ namespace Zelda.Editor.Skills
                 CharacterAnimSet selectedSet = profile.AnimationSet;
                 CharacterAnimSet.SkillAnimationBinding? binding = selectedSet?.SkillAnimations?.FirstOrDefault(b => b.Key == module.AnimationKey);
                 if (animator == null || !binding.HasValue || binding.Value.Clip == null) Status = "动画绑定或片段不存在。";
-                else if (binding.Value.Layer != 0) Status = "上身动画需要底层动作上下文；当前预览不能还原混合。";
                 else
                 {
                     var b = binding.Value; AnimationClip clip = b.Clip;
                     foreach (var slot in selectedSet.Clips ?? Array.Empty<CharacterAnimSet.ClipBinding>())
                         if (slot.Original == clip && slot.Replacement != null) { clip = slot.Replacement; break; }
-                    float phase = (float)(tick - module.StartTick) / (module.EndTick - module.StartTick);
+                    int sampleTick = skill.WaitForGrounded ? Math.Min(tick, skill.DurationTicks - 1) : tick;
+                    float phase = (float)(sampleTick - module.StartTick) / (module.EndTick - module.StartTick);
                     float end = b.ClipEndNormalized <= 0 ? 1f : b.ClipEndNormalized;
                     NormalizedPhase = Mathf.Clamp01(phase) * end;
-                    clip.SampleAnimation(animator.gameObject, NormalizedPhase.Value * clip.length);
+                    if (b.Layer == 0) clip.SampleAnimation(animator.gameObject, NormalizedPhase.Value * clip.length);
+                    else SampleUpperBody(selectedSet, b.Layer, clip, NormalizedPhase.Value * clip.length);
                 }
             }
             // 按模块配置顺序与运行时一致，后一个活动 Move 覆盖前一个当 Tick 指令。
@@ -194,9 +227,69 @@ namespace Zelda.Editor.Skills
             }
             if (detector != null && !anchors.ContainsKey(detector.AnchorPath ?? ""))
                 Status = "挂点不存在：" + detector.AnchorPath;
+            foreach (var item in hurtboxes)
+                if (!anchors.ContainsKey(item.Binding.AnchorPath ?? "")) Status = "受击挂点不存在：" + item.Binding.AnchorPath;
         }
 
-        public void Draw(Rect rect) => viewport.Draw(rect, DrawDetector);
+        private void SampleUpperBody(CharacterAnimSet set, int skillLayer, AnimationClip clip, float time)
+        {
+            if (profile.ReferenceClip == null) { Status = "上身动画需要配置参考动画作为固定底层。"; return; }
+            var controller = set.BaseController as AnimatorController;
+            if (controller == null || skillLayer >= controller.layers.Length)
+            { Status = "上身动画的控制器或层不存在。"; return; }
+            var layers = controller.layers;
+            var matching = new List<int>();
+            for (int i = 1; i < layers.Length; i++)
+                if (i == skillLayer || layers[i].syncedLayerIndex == skillLayer) matching.Add(i);
+            if (matching.Any(i => layers[i].avatarMask == null))
+            { Status = "上身动画层缺少 Avatar Mask，无法烘焙。"; return; }
+            var graph = PlayableGraph.Create("SkillPreviewUpperBody");
+            try
+            {
+                graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                var mixer = AnimationLayerMixerPlayable.Create(graph, matching.Count + 1);
+                var reference = AnimationClipPlayable.Create(graph, profile.ReferenceClip);
+                reference.SetTime(Mathf.Clamp01(profile.ReferencePhase) * profile.ReferenceClip.length);
+                reference.SetSpeed(0);
+                graph.Connect(reference, 0, mixer, 0);
+                mixer.SetInputWeight(0, 1);
+                for (int i = 0; i < matching.Count; i++)
+                {
+                    int index = matching[i];
+                    var upper = AnimationClipPlayable.Create(graph, clip);
+                    upper.SetTime(time); upper.SetSpeed(0);
+                    graph.Connect(upper, 0, mixer, i + 1);
+                    var configured = (set.WeaponLayerWeights ?? Array.Empty<CharacterAnimSet.WeaponLayerWeight>())
+                        .Where(w => w.Layer == layers[index].name).ToArray();
+                    float weight = configured.Length > 0 ? configured[0].SkillWeight : layers[index].defaultWeight;
+                    mixer.SetInputWeight(i + 1, weight);
+                    mixer.SetLayerMaskFromAvatarMask((uint)(i + 1), layers[index].avatarMask);
+                    mixer.SetLayerAdditive((uint)(i + 1), layers[index].blendingMode == AnimatorLayerBlendingMode.Additive);
+                }
+                var output = AnimationPlayableOutput.Create(graph, "SkillPreview", animator);
+                output.SetSourcePlayable(mixer);
+                animator.enabled = true;
+                graph.Play(); graph.Evaluate(0f);
+            }
+            finally { graph.Destroy(); animator.enabled = false; }
+        }
+
+        public void Draw(Rect rect) => viewport.Draw(rect, () => { DrawDetector(); DrawHurtboxes(); });
+
+        private void DrawHurtboxes()
+        {
+            if (!showHurtboxes || model == null || !string.IsNullOrEmpty(Status)) return;
+            foreach (var item in hurtboxes)
+            {
+                if (!string.IsNullOrEmpty(selectedHurtbox) && item.Binding.Name != selectedHurtbox) continue;
+                Matrix4x4? sampled = string.IsNullOrEmpty(item.Binding.AnchorPath) ? Matrix4x4.identity : GetAnchorActorMatrix(item.Binding.AnchorPath);
+                if (!sampled.HasValue) continue;
+                Matrix4x4 local = PhysicsShapeDrawing.Matrix(sampled.Value, item.Binding.FollowPosition, item.Binding.FollowRotation, item.Shape);
+                Matrix4x4 world = Matrix4x4.TRS(model.transform.position, model.transform.rotation, Vector3.one) * local;
+                using (new Handles.DrawingScope(Handles.selectedColor, world))
+                    PhysicsShapeDrawing.Draw(item.Shape);
+            }
+        }
 
         private void DrawDetector()
         {

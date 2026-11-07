@@ -48,7 +48,7 @@ public sealed class AnimatorPlayer : IDisposable
     {
         public readonly int State, Layer, Phase;
         public readonly int MovingState, MovingLayer;
-        public readonly float ClipEnd;
+        public readonly float ClipEnd, EntryBlendTime;
 
         public SkillPlayback(CharacterAnimSet.SkillAnimationBinding binding)
         {
@@ -56,6 +56,7 @@ public sealed class AnimatorPlayer : IDisposable
             Phase = Animator.StringToHash("SkillTime_" + binding.Key);
             Layer = binding.Layer;
             ClipEnd = binding.ClipEndNormalized <= 0f ? 1f : binding.ClipEndNormalized;
+            EntryBlendTime = binding.EntryBlendTime;
             MovingState = string.IsNullOrEmpty(binding.MovingState) ? 0 : Animator.StringToHash(binding.MovingState);
             MovingLayer = binding.MovingLayer;
         }
@@ -63,6 +64,7 @@ public sealed class AnimatorPlayer : IDisposable
         public SkillPlayback(SkillPlayback source, int state, int layer)
         {
             State = state; Layer = layer; Phase = source.Phase; ClipEnd = source.ClipEnd;
+            EntryBlendTime = source.EntryBlendTime;
             MovingState = source.MovingState; MovingLayer = source.MovingLayer;
         }
     }
@@ -248,7 +250,11 @@ public sealed class AnimatorPlayer : IDisposable
             float phase = Mathf.Clamp01(normalizedTime) * playback.ClipEnd;
             animator.SetFloat(playback.Phase, phase);
             if (snap || !hadSkill || lastSkillState != playback.State || lastSkillLayer != playback.Layer)
-                animator.Play(playback.State, playback.Layer, phase);
+            {
+                if (!snap && hadSkill && lastSkillLayer == playback.Layer && playback.EntryBlendTime > 0f)
+                    animator.CrossFadeInFixedTime(playback.State, playback.EntryBlendTime, playback.Layer);
+                else animator.Play(playback.State, playback.Layer, phase);
+            }
             hadSkill = true;
             lastSkillState = playback.State;
             lastSkillLayer = playback.Layer;
