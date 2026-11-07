@@ -30,7 +30,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
         "KCP 待发 / 待确认", "KCP 待取 / 缓冲",
         "帧校验", "校验帧 / 次数", "权威协调耗时峰值", "本地世界哈希", "服务器世界哈希", "失步帧数",
         "确认帧 / 预测深度", "回滚次数 / 最近深度", "快照恢复请求",
-        "目标深度 / 抖动", "到达余量 / 迟到"
+        "目标深度 / 抖动", "到达余量 / 迟到", "反馈样本 / 距今"
     };
     private readonly string[] values = new string[labels.Length];
     private readonly (string Title, int[] Rows, bool Expanded)[] groups =
@@ -38,7 +38,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
         ("连接与延迟", new[] { 0, 1, 4 }, true),
         ("时钟与性能", new[] { 2, 3, 5, 10, 17 }, false),
         ("网络收发", new[] { 6, 7, 8, 9, 11, 12, 13, 14 }, false),
-        ("预测与回滚", new[] { 21, 24, 25, 22, 23 }, true),
+        ("预测与回滚", new[] { 21, 24, 25, 26, 22, 23 }, true),
         ("状态校验", new[] { 15, 16, 20, 18, 19 }, false)
     };
 
@@ -175,7 +175,10 @@ public sealed class NetworkDebugPanel : MonoBehaviour
         values[23] = gameClient.SnapshotRequestCount + (gameClient.IsRecovering ? " · 恢复中" : "");
         values[24] = gameClient.IsJoined ? $"{gameClient.TargetPredictionDepth} / {gameClient.ArrivalJitterFrames} Tick" : "—";
         values[25] = gameClient.InputFeedbackCount > 0
-            ? $"{gameClient.LastInputArrivalLead:+0;-0;0} Tick / {gameClient.LateInputCount} / {gameClient.InputFeedbackCount}" : "等待反馈";
+            ? (gameClient.HasFreshInputFeedback ? "" : "旧反馈 · ")
+                + $"{gameClient.LastInputArrivalLead:+0;-0;0} Tick / {gameClient.LateInputCount} / {gameClient.InputFeedbackCount}" : "等待反馈";
+        values[26] = gameClient.InputFeedbackCount == 0 ? "等待反馈"
+            : $"{gameClient.InputFeedbackSampleCount} 份 / {gameClient.InputFeedbackAgeSeconds * 1000:F0} ms";
         errorText = gameClient.LastError.Replace('\n', ' ').Replace('\r', ' ');
         if (errorText.Length > 100) errorText = errorText.Substring(0, 100) + "…";
     }

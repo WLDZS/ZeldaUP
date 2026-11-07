@@ -84,6 +84,11 @@ public sealed class ClientProc : SystemBaseProc
     public long LastInputArrivalLead => predictionLead?.LastArrivalLeadFrames ?? 0;
     public long InputFeedbackCount => predictionLead?.FeedbackCount ?? 0;
     public long LateInputCount => predictionLead?.LateInputCount ?? 0;
+    public int InputFeedbackSampleCount => predictionLead?.SampleCount ?? 0;
+    public double InputFeedbackAgeSeconds => InputFeedbackCount == 0 ? -1
+        : Math.Max(0, Time.realtimeSinceStartupAsDouble - predictionLead.LastFeedbackTimeTicks / (double)TimeSpan.TicksPerSecond);
+    public bool HasFreshInputFeedback => predictionLead?.HasFreshFeedback(
+        PredictionTimeTicks(Time.realtimeSinceStartupAsDouble)) ?? false;
 
     // 调试面板只读取这些统计，不参与协议或模拟状态。
     public string ServerAddress => serverAddress;
@@ -265,7 +270,7 @@ public sealed class ClientProc : SystemBaseProc
         }
         else if (MessageCodec.TryDecode(data, out InputArrivalFeedback feedback) && hasSnapshot)
         {
-            predictionLead.Observe(feedback.Sequence, feedback.TargetFrame, feedback.ServerFrame,
+            predictionLead.Observe(feedback.Sequence, feedback.TargetFrame, feedback.ServerFrame, feedback.SentAtTicks,
                 PredictionTimeTicks(Time.realtimeSinceStartupAsDouble));
         }
         else if (MessageCodec.TryDecode(data, out FrameCommands frame) && hasSnapshot)
@@ -439,8 +444,9 @@ public sealed class ClientProc : SystemBaseProc
     private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence, long attackSequence, long viewFrame)
     {
         long sequence = ++inputSequence;
-        predictionLead.RecordSent(sequence, frame, PredictionTimeTicks(Time.realtimeSinceStartupAsDouble));
-        Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed, jumpSequence, attackSequence, viewFrame)));
+        long sentAtTicks = PredictionTimeTicks(Time.realtimeSinceStartupAsDouble);
+        predictionLead.RecordSent(sequence, frame, sentAtTicks);
+        Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed, jumpSequence, attackSequence, viewFrame, sentAtTicks)));
         SentInputCount++;
     }
 

@@ -455,7 +455,7 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 22；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence 与 ViewFrame，类型 8 InputArrivalFeedback 回传序号、目标帧和收到时服务端帧号（25 字节），仅用于计时控制，不是采用确认。
+  当前协议版本 23；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence、ViewFrame 与 SentAtTicks（共66字节），类型 8 InputArrivalFeedback 回传序号、目标帧、收到时服务端帧号及原发送时刻（共33字节），仅用于计时控制，不是采用确认。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
@@ -518,7 +518,7 @@ Unity 联机入口
   常态新增预测由客户端本地 64 Tick/s 时钟推进；收包与 RTT 变化不直接决定这一轮要追到哪一帧。
   客户端与服务器的 KCP 发送窗均为 128 段，接收窗沿用默认 128 段；避免高延迟下启动预测填满默认 32 段发送窗，导致后续有效输入排队迟到。
   首次加入从最新收帧、RTT和2Tick安全余量预热；首个KCP RTT样本前使用实际加入往返耗时，无测量才退回100ms。普通快照保留自适应统计，权威越过预测头时向前重建基准。
-  PredictionLeadController匹配128槽真实发送记录，迟到输入也采样；样本按原发送时刻保留2秒，以ServerFrame-发送时本地时钟帧+2归一化，防止调高后的旧反馈重复推高目标。近期P99决定所需偏移，P99-P50表示抖动。
+  PredictionLeadController直接使用回传发送时刻，不保存逐条发送匹配缓存；迟到输入也采样，128份统计样本从反馈收到起保留2秒，以ServerFrame-发送时本地时钟帧+2归一化，防止调高后的旧反馈重复推高目标。近期P99决定所需偏移，P99-P50表示抖动，单次迟到尖峰也按其归一化需求立即调高。面板显示有效反馈样本数与距今时间，反馈过期时明确标记旧值。
   校准周期、调速幅度、追赶阈值及快增决策统一由该控制器的ResetClock/GetPredictionSteps负责；RootProc只累计/消费预算并登记已完成Tick。ClientProc传入100ns时间、世界帧进度和运行状态，执行输入采集、预测及网络上报，不另存一份校准状态。
   目标恶化时立即补齐100%缺口，本轮就给RootProc建立有界预算；稳定后每500ms消除当前偏移与近期P99所需偏移差值的50%，按整数向下取均值，要求调参后新发送的反馈，无新反馈不自行减小。常态时钟每秒最多校准一次且需要有效新样本，一Tick死区，误差按一秒64Tick换算为调度速率比例，最多加速5%或减速25%，大幅落后达到8Tick则向前重建预算。缩小实际超前距离时暂时少运行一些Tick，不倒退世界或改写已固定输入。
   每轮最多新增8Tick，始终P-C<=9999；触顶/等待恢复清积压，冻结期间不积欠账。反馈触发的快增也只消费可用窗口，不修改、重发旧输入，模拟步长始终1/64秒。
@@ -533,7 +533,7 @@ Unity 联机入口
   快照 K 替换旧基准，K 之后已发送输入保留原身份并本地重放，不重新上报；服务器保留已接收的未来输入。
   SimulationWorld.RestoreSnapshot 对同 ActorId/ConfigKey 原位恢复，保留 Actor 实例与表现绑定；InputProc 的本地计数独立于世界状态，真实增删仍由 world.Procs 管理。
   恢复/重放期间模拟事件照常发布，ActorViews 暂缓表现增删，结束后 Reconcile 最终对象集合。
-  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v22要求客户端、服务器程序及完整 Configs 目录一起更新。
+  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v23要求客户端与服务器程序配套更新。
   命中补偿最大8Tick（125ms）。ClientRoot 将 ActorViews 的最早有效远端实际显示整数帧（普通移动为确认游标，受击覆盖为预测或保留帧）接入 ClientProc.CollectViewFrame，每画面与输入一起采集并固定到新目标帧；没有观察参考时不给补偿，重演不重新采集。服务端只保存9槽判定形状历史，不保存完整世界历史；权威帧携带包含空结果的命中决策，客户端按相同Tick重演去重和受击后校验哈希。输入/技能快照保存固定补偿偏移，远端技能动画继续读取同一共享快照格式。
 
 编译与行为检查
