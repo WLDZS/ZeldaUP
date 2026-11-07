@@ -78,6 +78,10 @@ public sealed class ActorViewTimeline
     private long predictionFrame, heldEndFrame;
     private bool wasPredicting;
     private Vector3 correctionOffset;
+    private long baselineFrame;
+    private Reaction playingLocalReaction;
+    private readonly HashSet<(long Frame, long Source, int Module)> displayedLocalReactions
+        = new HashSet<(long, long, int)>();
 
     public State Current { get; private set; }
     public bool IsPredictingReaction { get; private set; }
@@ -95,6 +99,7 @@ public sealed class ActorViewTimeline
         if (!initialized)
         {
             initialized = true;
+            baselineFrame = frame;
             previous = sample;
             cursor = frame;
             Current = confirmedState = sample.State;
@@ -111,6 +116,29 @@ public sealed class ActorViewTimeline
                 confirmedState = previous.State;
             }
         }
+    }
+
+    /// <summary>本地仍优先显示预测技能；只补播确认历史中从未显示过的受击。</summary>
+    public State? SelectLocalReaction(Reaction prediction)
+    {
+        if (prediction.Frame > 0 && prediction.EndFrame == 0)
+        {
+            displayedLocalReactions.Add((prediction.Frame, prediction.SourceActorId, prediction.ModuleIndex));
+            playingLocalReaction = default;
+            return null;
+        }
+
+        Reaction reaction = confirmedState.Reaction;
+        if (!initialized || reaction.Frame <= baselineFrame || reaction.EndFrame != 0
+            || confirmedState.SkillSnapshot == null)
+        {
+            playingLocalReaction = default;
+            return null;
+        }
+        var key = (reaction.Frame, reaction.SourceActorId, reaction.ModuleIndex);
+        if (!playingLocalReaction.SameHit(reaction) && !displayedLocalReactions.Add(key)) return null;
+        playingLocalReaction = reaction;
+        return confirmedState;
     }
 
     /// <summary>每画面只读取重演后的最终状态；同一次命中不会因确认或重演重新开始。</summary>
@@ -213,6 +241,11 @@ public sealed class ActorViewTimeline
         cursor = System.Math.Min(target, cursor + System.Math.Max(0f, deltaTime) * tickRate * rate);
         while (future.Count > 0 && future.Peek().Frame <= cursor)
             previous = future.Dequeue();
+        // 播放游标越过且已不再使用的身份可释放，未确认的预测身份仍保留供去重。
+        Reaction currentReaction = previous.State.Reaction;
+        displayedLocalReactions.RemoveWhere(value => value.Frame < previous.Frame
+            && (value.Frame != currentReaction.Frame || value.Source != currentReaction.SourceActorId
+                || value.Module != currentReaction.ModuleIndex));
 
         if (future.Count == 0)
             confirmedState = previous.State;

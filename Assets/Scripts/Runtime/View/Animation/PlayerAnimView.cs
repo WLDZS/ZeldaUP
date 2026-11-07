@@ -44,12 +44,16 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     private InputStateComp _input;
     private TransformComp _logicTransform;
     private SkillComp _skill;
+    private HitReactionComp _hitReaction;
     private WeaponComp _weaponState;
     private bool _weaponConfigured;
 
     // 独立组件解析时间线选出的确认/受击预测快照，只读取，不推进技能。
     private SkillComp _confirmedSkill;
     private byte[] _confirmedSkillSnapshot;
+
+    /// <summary>本地只从此时间线补播漏过的权威受击；移动、朝向和普通技能仍读预测头。</summary>
+    public ActorViewTimeline ConfirmedReactions { get; internal set; }
 
     // 角色独立的播放状态
     private PlayerAnimState _state;
@@ -62,6 +66,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         _input = actor.Components.Get<InputStateComp>();
         _logicTransform = actor.Components.Get<TransformComp>();
         _skill = actor.Components.Get<SkillComp>();
+        _hitReaction = actor.Components.Get<HitReactionComp>();
         _weaponState = actor.Components.Get<WeaponComp>();
         // 旧预制体三个引用都未配置时沿用旧表现；只配置一部分属于装配错误。
         _weaponConfigured = weapon != null || handSocket != null || sheathSocket != null;
@@ -146,24 +151,37 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     {
         SkillComp source = _skill;
         float fraction = 0f;
+        byte[] snapshot = null;
         // 远端尚未建立确认时间线时先保持移动表现，不能短暂显示预测头中的攻击。
         if (Timeline == null && (Actor.World.LocalActorId == 0 || Actor.Id != Actor.World.LocalActorId))
             source = null;
         if (Timeline != null)
         {
-            byte[] snapshot = Timeline.Current.SkillSnapshot;
+            snapshot = Timeline.Current.SkillSnapshot;
             source = snapshot == null ? null : _confirmedSkill;
             fraction = Timeline.Current.SkillTickFraction;
-            if (source != null && !ReferenceEquals(snapshot, _confirmedSkillSnapshot))
+        }
+        else if (ConfirmedReactions != null)
+        {
+            var reaction = _hitReaction == null ? default : new ActorViewTimeline.Reaction(_hitReaction.ReactionFrame,
+                _hitReaction.SourceActorId, _hitReaction.ModuleIndex, _hitReaction.EndFrame);
+            var confirmed = ConfirmedReactions.SelectLocalReaction(reaction);
+            if (confirmed.HasValue)
             {
-                using (var stream = new MemoryStream(snapshot, false))
-                using (var reader = new BinaryReader(stream))
-                {
-                    source.ReadSnapshot(reader);
-                    if (stream.Position != stream.Length) throw new InvalidDataException("技能表现快照长度不匹配。");
-                }
-                _confirmedSkillSnapshot = snapshot;
+                snapshot = confirmed.Value.SkillSnapshot;
+                fraction = confirmed.Value.SkillTickFraction;
+                source = _confirmedSkill;
             }
+        }
+        if (snapshot != null && !ReferenceEquals(snapshot, _confirmedSkillSnapshot))
+        {
+            using (var stream = new MemoryStream(snapshot, false))
+            using (var reader = new BinaryReader(stream))
+            {
+                source.ReadSnapshot(reader);
+                if (stream.Position != stream.Length) throw new InvalidDataException("技能表现快照长度不匹配。");
+            }
+            _confirmedSkillSnapshot = snapshot;
         }
 
         if (source?.CurrentSkill is Skill skill)
@@ -187,10 +205,12 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     {
         _state = null;
         _skill = null;
+        _hitReaction = null;
         _weaponState = null;
         _weaponConfigured = false;
         _confirmedSkill = null;
         _confirmedSkillSnapshot = null;
+        ConfirmedReactions = null;
         _animationPlayer?.Dispose();
         _animationPlayer = null;
     }

@@ -40,9 +40,10 @@ public sealed class ActorViews : SystemBaseProc
         get
         {
             long frame = 0;
-            foreach (ActorViewTimeline timeline in timelines.Values)
+            foreach (var entry in timelines)
             {
-                long value = timeline.ReferenceFrame;
+                if (entry.Key == world.LocalActorId) continue;
+                long value = entry.Value.ReferenceFrame;
                 if (value > 0 && (frame == 0 || value < frame)) frame = value;
             }
             return frame;
@@ -81,7 +82,7 @@ public sealed class ActorViews : SystemBaseProc
             timelines.TryGetValue(message.Actor.Id, out var timeline);
             foreach (ActorView view in instance.GetComponentsInChildren<ActorView>(true))
             {
-                view.Timeline = timeline;
+                BindTimeline(view, message.Actor.Id, timeline);
                 view.Init(message.Actor);
             }
             if (message.Actor.Id == world.LocalActorId) SetLocalPlayerView(instance.GetComponent<PlayerView>());
@@ -126,14 +127,13 @@ public sealed class ActorViews : SystemBaseProc
             confirmedFrame = snapshot.Frame;
             foreach (var player in snapshot.Players)
             {
-                if (player.ActorId == world.LocalActorId) continue;
                 if (!timelines.TryGetValue(player.ActorId, out var timeline))
                 {
                     timeline = new ActorViewTimeline(snapshot.TickRate);
                     timelines.Add(player.ActorId, timeline);
                     if (views.TryGetValue(player.ActorId, out var view))
                         foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
-                            component.Timeline = timeline;
+                            BindTimeline(component, player.ActorId, timeline);
                 }
                 timeline.Push(snapshot.Frame, snapshot.Actors.First(actor => actor.ActorId == player.ActorId));
             }
@@ -149,6 +149,11 @@ public sealed class ActorViews : SystemBaseProc
             foreach (var entry in timelines)
             {
                 var timeline = entry.Value;
+                if (entry.Key == world.LocalActorId)
+                {
+                    timeline.Advance((float)elapsed.TotalSeconds);
+                    continue;
+                }
                 if (!world.Procs.TryGet(entry.Key, out var proc) || !(proc is ActorBase actor)) continue;
                 var reaction = actor.Components.Get<HitReactionComp>();
                 if (timeline.IsPredictingReaction || (reaction != null && world.LocalActorId != 0
@@ -175,9 +180,16 @@ public sealed class ActorViews : SystemBaseProc
             confirmedFrame = 0;
             foreach (var view in views.Values)
                 foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
-                    component.Timeline = null;
+                    BindTimeline(component, view.Actor.Id, null);
         }
         catch (Exception error) { ReportError(error); }
+    }
+
+    private void BindTimeline(ActorView view, long actorId, ActorViewTimeline timeline)
+    {
+        bool local = actorId == world.LocalActorId;
+        view.Timeline = local ? null : timeline;
+        if (view is PlayerAnimView animation) animation.ConfirmedReactions = local ? timeline : null;
     }
 
     /// <summary>恢复/重放完成后按最终对象集合协调；普通状态回滚保留 Actor、View 和动画播放。</summary>
