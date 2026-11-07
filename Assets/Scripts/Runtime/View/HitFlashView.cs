@@ -58,10 +58,11 @@ public sealed class HitFlashView : ActorView, IDisposable
         private bool Mark(long frame) => frame > baseline && displayed.Add(frame);
     }
 
-    [SerializeField, ColorUsage(false), InspectorName("受伤闪色")]
-    private Color flashColor = new Color(1f, 0.2f, 0.2f, 1f);
+    // 原版 PlayerGameParam：DamageColor 的 A 为强度，24 个 30Hz 时间单位淡出。
+    [SerializeField, ColorUsage(true), InspectorName("受伤闪色（A 为强度）")]
+    private Color flashColor = new Color(1f, 0.15f, 0.1f, 0.5f);
     [SerializeField, Min(0.01f), InspectorName("闪色时长（秒）")]
-    private float duration = 0.12f;
+    private float duration = 0.8f;
 
     private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
     private static readonly int LegacyColor = Shader.PropertyToID("_Color");
@@ -129,7 +130,7 @@ public sealed class HitFlashView : ActorView, IDisposable
             return;
         }
 
-        float amount = Mathf.Clamp01(remaining / duration);
+        float amount = flashColor.a * Mathf.Clamp01(remaining / duration);
         foreach (var entry in colors)
         {
             if (entry.Renderer == null) continue;
