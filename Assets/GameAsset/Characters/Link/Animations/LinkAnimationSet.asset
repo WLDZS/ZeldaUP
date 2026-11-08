@@ -288,7 +288,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 014fa8429b7e147ef885f7d03ea7e96d, type: 2}
     Layer: 0
     ClipEndNormalized: 1
-    EntryBlendTime: 0.08
+    EntryBlendTime: 0.033333335
     Loop: 0
     MovingState: 
     MovingLayer: 0
@@ -301,7 +301,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 747bef03dce2d45d9be462ec46eaeab0, type: 2}
     Layer: 0
     ClipEndNormalized: 1
-    EntryBlendTime: 0.08
+    EntryBlendTime: 0
     Loop: 0
     MovingState: 
     MovingLayer: 0
@@ -314,7 +314,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: ce054dab6092646078792d9421211dbe, type: 2}
     Layer: 0
     ClipEndNormalized: 1
-    EntryBlendTime: 0.08
+    EntryBlendTime: 0
     Loop: 1
     MovingState: 
     MovingLayer: 0
@@ -327,7 +327,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 6a41e4964f3df44ea9918394915380c8, type: 2}
     Layer: 0
     ClipEndNormalized: 1
-    EntryBlendTime: 0.08
+    EntryBlendTime: 0
     Loop: 0
     MovingState: 
     MovingLayer: 0

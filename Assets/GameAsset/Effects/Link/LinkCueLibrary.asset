@@ -673,3 +673,52 @@ MonoBehaviour:
     Pitch: 1
     MinDistance: 1
     MaxDistance: 30
+  - Key: weapon.sword.jump.swing
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 29c39c504016a40919fb0ec70a68a50b, type: 3}
+    - {fileID: 8300000, guid: f071907329c294c66ac04f3d1e2163a3, type: 3}
+    - {fileID: 8300000, guid: dd42e00c0e56f43379c1c0a5e88a5e89, type: 3}
+    - {fileID: 8300000, guid: 74a2a01b083394bb9b11c75edeb4c51a, type: 3}
+    AudioChannel: 
+    Socket: Weapon
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    TrailLifetime: 0.12
+    Volume: 0.8
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: voice.attack.jump
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 3a208984178be475b8fb4d9aa4fe31a3, type: 3}
+    - {fileID: 8300000, guid: 746bc475d3b9a44fcbcf2019a0a49a23, type: 3}
+    - {fileID: 8300000, guid: e132f77a81ae84d838fbf3ae284e87dd, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20

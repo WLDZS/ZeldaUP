@@ -135,7 +135,12 @@ Editor/：仅编辑器使用的工具。
   特效与声音经 CueLibrary 绑定，Pitch 和 LocalScale 分别控制声音音高与预制体缩放乘数；旋斩配置换算后，最终圈尺寸为原映射的 2 / 3 / 4 / 4.5，避免和预制体已有缩放重复相乘。
   蓄力/旋斩按已核实的30归一化粒子步/秒和默认单位比例1重建；Life12为0.4秒，删除原先60步/秒与0.25缩放假设。旋斩网格换轴时，尺寸与寿命缩放同步转换Y/Z；材质曲线保留原关键帧并钳制两端，不补入0时刻常量。
   CueBinding.BasisSocket将位置挂点与变换基底分开，IgnoreAnchorScale对应去除来源缩放。旋斩取Spine_1位置、Model朝向，局部偏移不乘事件圈尺寸；升级提示保留Weapon_R完整变换。CuePlayer.Place同时用于运行时和技能预览，新空间绑定沿原Playback.Update跟随，未新增角色专用播放系统。
-  新攻击使用普通大师剑基值30、原版攻击类型倍率1.0；旧四连段伤害保持原配置。击退速度沿用当前项目映射，未将原版物理Impulse当作m/s。新流程及移动证据见work/research/SwordChargeParity_20261108/Findings.txt与Effects/Findings.md；跳劈专属竖直控制仍未知，沿用现有重力。
+  新攻击使用普通大师剑基值30、原版攻击类型倍率1.0；旧四连段伤害保持原配置。击退速度沿用当前项目映射，未将原版物理Impulse当作m/s。蓄力流程及特效证据见work/research/SwordChargeParity_20261108/Findings.txt与VfxClosure.txt。
+  空中跳劈起手由Move.JumpHeight配置额外上抬：原值约0.98米，按sqrt(2*g*h)重置Y速度，不与原下落速度相加。PreserveVelocity保留空中惯性，非后退且速度达到配置阈值时在入场采用约4.8米/秒；原地不会被推出。所有位移继续经共享重力与CCT求解，原地动画不写回根运动。
+  起手最早20Tick后考虑下劈；持续按住时还等待LandingPredicted。该参数用Actor配置的预测时间4/30秒和半径0.3米，从Actor/root沿预测位移扫球，复用控制器阻挡层和已有胶囊-盒体扫掠。原生筛选索引0x26尚未命名；当前查询范围对应项目已支持的非传感器盒体，不声称所有原碰撞类型等价。起手保持末姿态，不重复进入或重置上抬；下劈与循环才接受接地切落地。
+  落地自然收招保留62Tick；47Tick后输入幅度超过配置的0.05可经图转Idle，由Locomotion接续移动。原生先记取消窗口再在后续update接受移动，项目64Tick换算不宣称严格同帧。起手动画淡入1/30秒，下劈、循环、落地按原AS设置为0，保留原片段与末端。
+  跳劈专用挥剑声在Dive第0Tick由Audio模块触发，绑定原Finish Metal四种尺寸资源；PV015三个人声变体绑定voice.attack.jump并在起手入口播放，资源映射已核，入口时点仍为项目适配。刀光窗口同时核对AsNode与Animation_Player两层真实BAEV，不以旧AS内嵌事件替代。原生调用链、默认重力29的范围和剩余限制见work/research/SwordJumpParity_20261108/Findings.txt与ActualBAEV.json。
+  第四击绑定Attack04.anim，源为Sword_Attack_SF；原版CutSF还按DistanceToAttackTarget混合Sword_Attack_SF_Advance。当前只用基础版，未因素材核对自动新增目标距离或推进混合系统。对照见work/research/SwordJumpParity_20261108/Attack04Check.json。
 
 玩家走跑动画
   Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。
@@ -520,7 +525,7 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 28；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence、AttackHeld、ViewFrame 与 SentAtTicks（共67字节），类型 8 InputArrivalFeedback 回传序号、目标帧、收到时服务端帧号及原发送时刻（共33字节），仅用于计时控制，不是采用确认。客户端与服务器须配套更新。
+  当前协议版本 29；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence、AttackHeld、ViewFrame 与 SentAtTicks（共67字节），类型 8 InputArrivalFeedback 回传序号、目标帧、收到时服务端帧号及原发送时刻（共33字节），仅用于计时控制，不是采用确认。客户端与服务器须配套更新。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
