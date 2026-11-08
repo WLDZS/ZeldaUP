@@ -68,6 +68,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     public event Func<long> CollectViewFrame;
 
     internal WorldSnapshot GetPredictedSnapshot(long frame) => prediction?.GetSnapshot(frame);
+    internal IReadOnlyList<SkillCue> GetPresentationCues(long frame) => prediction?.GetCues(frame);
 
     // 预测、恢复与输入到达统计
     public long ConfirmedFrame => prediction?.ConfirmedFrame ?? 0;

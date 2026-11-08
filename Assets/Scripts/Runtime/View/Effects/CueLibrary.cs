@@ -1,0 +1,39 @@
+using System;
+using UnityEngine;
+
+/// <summary>客户端共享的表现资源绑定；技能配置只保存 Key。</summary>
+[CreateAssetMenu(menuName = "Zelda/表现资源库", fileName = "CueLibrary")]
+public sealed class CueLibrary : ScriptableObject
+{
+    public CueBinding[] Entries = Array.Empty<CueBinding>();
+
+    public CueBinding Find(string key)
+    {
+        foreach (CueBinding entry in Entries)
+            if (entry != null && entry.Key == key) return entry;
+        return null;
+    }
+}
+
+[Serializable]
+public sealed class CueBinding
+{
+    public string Key;
+    public GameObject Prefab;
+    public AudioClip[] AudioClips = Array.Empty<AudioClip>();
+    public string Socket;
+    public Vector3 LocalPosition;
+    public Vector3 LocalEuler;
+    public bool Follow;
+    public bool LocalParticles;
+    [Range(0f, 1f)] public float Volume = 1f;
+    [Min(0.01f)] public float MinDistance = 1f;
+    [Min(0.01f)] public float MaxDistance = 30f;
+}
+
+[Serializable]
+public struct CueSocketBinding
+{
+    public string Key;
+    public Transform Transform;
+}

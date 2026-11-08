@@ -1,0 +1,161 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using Zelda.Simulation.Actors;
+using Zelda.Simulation.Components;
+using Zelda.Simulation.Skills;
+
+[Serializable]
+public struct MovementStepBinding
+{
+    [Tooltip("Animator 基础层状态的完整路径。")]
+    public string State;
+    [Range(0f, 1f), Tooltip("一个动画循环内的触发相位，范围为 [0, 1)。")]
+    public float Phase;
+    [Min(0f), Tooltip("包含此水平速度，单位为米/秒。")]
+    public float MinSpeed;
+    [Min(0f), Tooltip("不包含此水平速度，单位为米/秒；零表示不限制上限。")]
+    public float MaxSpeed;
+    public string AudioKey;
+    public string VfxKey;
+}
+
+/// <summary>按显示中的移动状态和动画相位播放本地步伐、起跳与落地提示。</summary>
+[DisallowMultipleComponent]
+[RequireComponent(typeof(ActorCueView))]
+[DefaultExecutionOrder(210)]
+public sealed class MovementCueView : ActorView, IDisposable
+{
+    [SerializeField] private Animator animator;
+    [SerializeField] private MovementStepBinding[] steps = Array.Empty<MovementStepBinding>();
+    [SerializeField] private string jumpAudioKey = "";
+    [SerializeField] private string landAudioKey = "";
+
+    private readonly CuePlayer player = new CuePlayer();
+    private ActorCueView cues;
+    private PlayerMoveComp movement;
+    private int[] stateHashes = Array.Empty<int>();
+    private bool ready, hasGrounded, wasGrounded, hasAnimation;
+    private int previousState;
+    private float previousTime;
+
+    public void Configure(Animator animator, MovementStepBinding[] steps, string jumpAudioKey, string landAudioKey)
+    {
+        this.animator = animator;
+        this.steps = steps ?? Array.Empty<MovementStepBinding>();
+        this.jumpAudioKey = jumpAudioKey;
+        this.landAudioKey = landAudioKey;
+        ResetPlayback();
+        if (ready) ValidateConfiguration();
+    }
+
+    public override void Init(ActorBase actor)
+    {
+        ready = false;
+        cues = GetComponent<ActorCueView>();
+        movement = actor.Components.Get<PlayerMoveComp>();
+        ValidateConfiguration();
+        ResetPlayback();
+        base.Init(actor);
+        ready = true;
+    }
+
+    private void ValidateConfiguration()
+    {
+        if (animator == null || animator.runtimeAnimatorController == null || cues.Library == null || movement == null)
+            throw new InvalidOperationException("移动提示需要 Animator、表现资源库和 PlayerMoveComp。");
+        stateHashes = new int[steps.Length];
+        for (int i = 0; i < steps.Length; i++)
+        {
+            MovementStepBinding step = steps[i];
+            if (string.IsNullOrWhiteSpace(step.State) || !animator.HasState(0, Animator.StringToHash(step.State)))
+                throw new InvalidOperationException("移动提示的基础层状态不存在：" + step.State);
+            if (float.IsNaN(step.Phase) || step.Phase < 0f || step.Phase >= 1f)
+                throw new InvalidOperationException("移动步伐相位必须在 [0, 1) 内。");
+            if (!float.IsFinite(step.MinSpeed) || !float.IsFinite(step.MaxSpeed) || step.MinSpeed < 0f
+                || (step.MaxSpeed != 0f && step.MaxSpeed <= step.MinSpeed))
+                throw new InvalidOperationException("移动步伐速度下限须非负，上限须大于下限；零表示无上限。");
+            stateHashes[i] = Animator.StringToHash(step.State);
+            ValidateCue(step.AudioKey, SkillCueKind.Audio);
+            ValidateCue(step.VfxKey, SkillCueKind.Vfx);
+        }
+        ValidateCue(jumpAudioKey, SkillCueKind.Audio);
+        ValidateCue(landAudioKey, SkillCueKind.Audio);
+    }
+
+    private void ValidateCue(string key, SkillCueKind kind)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+        CueBinding binding = cues.Library.Find(key);
+        bool valid = binding != null && (kind == SkillCueKind.Vfx ? binding.Prefab != null
+            : binding.AudioClips != null && binding.AudioClips.Any(clip => clip != null));
+        if (!valid) throw new InvalidOperationException("移动提示的资源未绑定：" + key);
+    }
+
+    private void LateUpdate()
+    {
+        if (!ready) return;
+        player.Update();
+        if (Timeline == null && Actor.Id != Actor.World.LocalActorId) { ResetBaseline(); return; }
+        if (!animator.isActiveAndEnabled) { ResetBaseline(); return; }
+        var velocity = Timeline != null ? Timeline.Current.Velocity
+            : new Vector3(movement.Velocity.X.ToFloat(), movement.Velocity.Y.ToFloat(), movement.Velocity.Z.ToFloat());
+        bool grounded = Timeline != null ? Timeline.Current.IsGrounded : movement.IsGrounded;
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        float previous = previousTime;
+        bool sameState = hasAnimation && previousState == state.fullPathHash;
+        bool rewound = sameState && state.normalizedTime < previous;
+        if (rewound) hasGrounded = false;
+        if (hasGrounded)
+        {
+            if (wasGrounded && !grounded && velocity.y > 0f) Play(jumpAudioKey, SkillCueKind.Audio);
+            else if (!wasGrounded && grounded) Play(landAudioKey, SkillCueKind.Audio);
+        }
+        hasGrounded = true;
+        wasGrounded = grounded;
+
+        previousState = state.fullPathHash;
+        previousTime = state.normalizedTime;
+        hasAnimation = true;
+        float speed = Mathf.Sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
+        // 跳帧超过一个循环时只建立新基线，避免恢复显示后补播历史脚步。
+        if (!sameState || rewound || previousTime - previous > 1f
+            || !grounded || speed <= .01f) return;
+        if (animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).fullPathHash != state.fullPathHash) return;
+        for (int i = 0; i < steps.Length; i++)
+        {
+            if (stateHashes[i] != state.fullPathHash) continue;
+            MovementStepBinding step = steps[i];
+            if (speed < step.MinSpeed || (step.MaxSpeed != 0f && speed >= step.MaxSpeed)) continue;
+            float crossing = Mathf.Floor(previous - step.Phase) + 1f + step.Phase;
+            if (crossing > previousTime) continue;
+            Play(step.AudioKey, SkillCueKind.Audio);
+            Play(step.VfxKey, SkillCueKind.Vfx);
+        }
+    }
+
+    private void Play(string key, SkillCueKind kind)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+        CueBinding binding = cues.Library.Find(key);
+        player.Play(binding, kind, cues.ResolveSocket(binding.Socket));
+    }
+
+    private void ResetBaseline() { hasGrounded = false; hasAnimation = false; }
+
+    internal void ResetPlayback()
+    {
+        player.Dispose();
+        ResetBaseline();
+    }
+
+    private void OnDisable() => ResetPlayback();
+
+    public void Dispose()
+    {
+        ready = false;
+        ResetPlayback();
+    }
+
+    private void OnDestroy() => Dispose();
+}

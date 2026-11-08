@@ -1394,6 +1394,8 @@ GameObject:
   - component: {fileID: 9157769597431774030}
   - component: {fileID: 3986368951094853622}
   - component: {fileID: 6101208633782390179}
+  - component: {fileID: 1683710066964275156}
+  - component: {fileID: 8804502943888268301}
   m_Layer: 0
   m_Name: LinkPlayer
   m_TagString: Player
@@ -3983,6 +3985,70 @@ MonoBehaviour:
   corpsePrefab: {fileID: 7353117470024263890, guid: eb42dff60a5d6404893a9cdaaf988e6f, type: 3}
   visualRoot: {fileID: 8100487220113653283}
   lifetime: 10
+--- !u!114 &1683710066964275156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4928633374776575341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 775424e2ffd0e4d8c926f93f7a37d71a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActorCueView
+  library: {fileID: 11400000, guid: 77612149b9a1e40c0b2ac0a7c8afc326, type: 2}
+  sockets:
+  - Key: Root
+    Transform: {fileID: 954717201689146113}
+  - Key: Weapon
+    Transform: {fileID: 4447287413492474688}
+  - Key: Body
+    Transform: {fileID: 6965687153930282934}
+  - Key: LeftFoot
+    Transform: {fileID: 1698134089661982897}
+  - Key: RightFoot
+    Transform: {fileID: 5346096737061883980}
+--- !u!114 &8804502943888268301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4928633374776575341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0259b00c73f04cf0bb2a1b46d9d31bf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovementCueView
+  animator: {fileID: 2777202415060575321}
+  steps:
+  - State: Base Layer.Walk
+    Phase: 0.1875
+    MinSpeed: 0
+    MaxSpeed: 3
+    AudioKey: movement.walk.right
+    VfxKey: 
+  - State: Base Layer.Walk
+    Phase: 0.6875
+    MinSpeed: 0
+    MaxSpeed: 3
+    AudioKey: movement.walk.left
+    VfxKey: 
+  - State: Base Layer.Walk
+    Phase: 0.29166666
+    MinSpeed: 3
+    MaxSpeed: 0
+    AudioKey: movement.run.right
+    VfxKey: 
+  - State: Base Layer.Walk
+    Phase: 0.7916667
+    MinSpeed: 3
+    MaxSpeed: 0
+    AudioKey: movement.run.left
+    VfxKey: 
+  jumpAudioKey: movement.jump
+  landAudioKey: movement.land
 --- !u!1 &5136619634215773363
 GameObject:
   m_ObjectHideFlags: 0
@@ -7664,6 +7730,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8532527841476551062, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
   m_PrefabInstance: {fileID: 6999422310721722400}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1698134089661982897 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8552910139232596113, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+  m_PrefabInstance: {fileID: 6999422310721722400}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1989949746036045825 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8844868740909129761, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
@@ -7787,6 +7858,11 @@ Transform:
 --- !u!4 &5261117600497668118 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2891820122915932214, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
+  m_PrefabInstance: {fileID: 6999422310721722400}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5346096737061883980 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3104061141915125868, guid: adf556e964a664c5688abddb5529f0ca, type: 3}
   m_PrefabInstance: {fileID: 6999422310721722400}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &5444641797914130824 stripped
