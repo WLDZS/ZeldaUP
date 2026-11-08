@@ -24,7 +24,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 6031f143688374a609663be0297c29c1, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2803875b7969a437f965cd88be5f0a30, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _CurveMap:
@@ -41,10 +41,42 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AlphaMode: 2
+    - _AlphaThreshold: 0
+    - _ColorMode: 2
+    - _ColorScale: 5
     - _DstBlend: 1
+    - _SoftParticleDistance: 0
+    - _SourceLife: 40
+    - _SrcBlend: 5
     - _TextureCount: 1
     - _UseColor1: 1
     - _ZTest: 4
-    m_Colors: []
+    - _ZWrite: 0
+    m_Colors:
+    - _Uv0Frames: {r: 2, g: 0, b: 0, a: 0}
+    - _Uv0Grid: {r: 1, g: 1, b: 1, a: 1}
+    - _Uv0Pattern: {r: 2, g: 0, b: 1, a: 0}
+    - _Uv0Random: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv0Rotation: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv0Transform: {r: 1, g: 1, b: 0, a: 0}
+    - _Uv0Velocity: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv0Wrap: {r: 2, g: 2, b: 0, a: 0}
+    - _Uv1Frames: {r: 2, g: 0, b: 0, a: 0}
+    - _Uv1Grid: {r: 1, g: 1, b: 1, a: 1}
+    - _Uv1Pattern: {r: 2, g: 0, b: 1, a: 0}
+    - _Uv1Random: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv1Rotation: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv1Transform: {r: 1, g: 1, b: 0, a: 0}
+    - _Uv1Velocity: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv1Wrap: {r: 2, g: 2, b: 0, a: 0}
+    - _Uv2Frames: {r: 2, g: 0, b: 0, a: 0}
+    - _Uv2Grid: {r: 1, g: 1, b: 1, a: 1}
+    - _Uv2Pattern: {r: 2, g: 0, b: 1, a: 0}
+    - _Uv2Random: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv2Rotation: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv2Transform: {r: 1, g: 1, b: 0, a: 0}
+    - _Uv2Velocity: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv2Wrap: {r: 2, g: 2, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

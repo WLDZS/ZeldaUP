@@ -37,7 +37,15 @@ public static class LinkImpactEffectSetup
         {
             ulong id = (ulong)entry["guid"];
             if (!summary["textureIds"].Any(value => (ulong)value == id)) continue;
-            string path = Target + "/Textures/Masks/" + (string)entry["name"] + Path.GetExtension((string)entry["mask"]);
+            string path = Target + "/Textures/Original/" + (string)entry["name"] + Path.GetExtension((string)entry["original"]);
+            // 本命中集的原 TXTG 为 BC4/BC5 UNORM；RGB参与原片元公式，不能使用白RGB遮罩或sRGB采样。
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer != null && (importer.sRGBTexture || importer.alphaIsTransparency))
+            {
+                importer.sRGBTexture = false;
+                importer.alphaIsTransparency = false;
+                importer.SaveAndReimport();
+            }
             textures.Add(id, AssetDatabase.LoadAssetAtPath<Texture2D>(path)
                 ?? throw new InvalidOperationException("请先导入原始命中纹理：" + path));
         }
@@ -76,7 +84,7 @@ public static class LinkImpactEffectSetup
         {
             prefab = PrefabPath, emitters = layers.Length, textures = textures.Count,
             sourceStepsPerSecond = SourceStepsPerSecond, unitsToMeters = UnitsToMeters,
-            limitations = "VFXB clock, billboard/shape enums, random ranges and NVN texture combiner are Unity adaptations; Light keeps original IsParticleDraw=0."
+            limitations = "VFXB clock, billboard/shape enums, random ranges and UV loop-random scheduling remain Unity adaptations; fragment formulas use decoded source shader variants, and Light keeps original IsParticleDraw=0."
         };
     }
 
@@ -147,23 +155,27 @@ public static class LinkImpactEffectSetup
         size.z = new ParticleSystem.MinMaxCurve(1f, Curve(animation, "ScaleAnim", "NumScaleKeys", "Z", 1f));
 
         var custom = particles.customData;
-        custom.enabled = true;
-        custom.SetMode(ParticleSystemCustomData.Custom1, ParticleSystemCustomDataMode.Vector);
-        custom.SetVectorComponentCount(ParticleSystemCustomData.Custom1, 1);
-        custom.SetVector(ParticleSystemCustomData.Custom1, 0, new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0f, 1f, 1f)));
+        custom.enabled = false;
         var renderer = particles.GetComponent<ParticleSystemRenderer>();
         renderer.sharedMaterial = material;
         int billboard = (int)particle["BillboardType"];
-        renderer.renderMode = billboard == 5 ? ParticleSystemRenderMode.Stretch : ParticleSystemRenderMode.Billboard;
+        bool velocityStretch = billboard == 5 && (int)scale["EnableAddScaleY"] != 0;
+        // Unity的旧Stretch在速度为零时会坍缩；未启用速度拉伸的源层保留自身尺寸和旋转。
+        renderer.renderMode = velocityStretch ? ParticleSystemRenderMode.Stretch : ParticleSystemRenderMode.Billboard;
         renderer.alignment = billboard == 3 ? ParticleSystemRenderSpace.Local : ParticleSystemRenderSpace.View;
         renderer.lengthScale = 1f;
-        renderer.velocityScale = (int)scale["EnableAddScaleY"] != 0 ? 1f / SourceStepsPerSecond : 0f;
+        renderer.velocityScale = velocityStretch ? 1f / SourceStepsPerSecond : 0f;
+        // 原顶点使用 (corner + Center/2) * size；Unity pivot同样按完整粒子尺寸偏移。
+        renderer.pivot = new Vector3(Number(animation, "CenterX") * .5f, Number(animation, "CenterY") * .5f, 0f);
         renderer.sortingOrder = order;
         renderer.shadowCastingMode = ShadowCastingMode.Off;
         renderer.receiveShadows = false;
         renderer.enabled = (int)info["IsParticleDraw"] != 0;
         renderer.SetActiveVertexStreams(new List<ParticleSystemVertexStream>
-        { ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Color, ParticleSystemVertexStream.UV, ParticleSystemVertexStream.Custom1X });
+        {
+            ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Color,
+            ParticleSystemVertexStream.UV, ParticleSystemVertexStream.AgePercent, ParticleSystemVertexStream.StableRandomX
+        });
     }
 
     private static UnityEngine.Material Material(Shader shader, string name, JObject data, Dictionary<ulong, Texture2D> textures)
@@ -176,27 +188,94 @@ public static class LinkImpactEffectSetup
             AssetDatabase.CreateAsset(material, path);
         }
         material.shader = shader;
-        int textureCount = 0;
         string[] names = { "_BaseMap", "_DetailMap", "_GlowMap" };
         for (int i = 0; i < names.Length; i++)
         {
             ulong id = (ulong)data["Sampler" + i]["TextureID"];
             bool exists = textures.TryGetValue(id, out Texture2D texture);
             material.SetTexture(names[i], exists ? texture : Texture2D.whiteTexture);
-            if (exists) textureCount++;
+            ConfigureUv(material, data, i);
         }
-        material.SetFloat("_TextureCount", textureCount);
-        JToken color = data["ParticleColor"];
-        bool secondColor = Number(color, "Color1R") != 1f || Number(color, "Color1G") != 1f || Number(color, "Color1B") != 1f
-            || (int)data["EmitterStatic"]["NumColor1Keys"] > 0;
-        material.SetFloat("_UseColor1", secondColor ? 1f : 0f);
-        material.SetFloat("_DstBlend", (int)data["RenderState"]["BlendType"] == 0 ? (float)BlendMode.OneMinusSrcAlpha : (float)BlendMode.One);
-        material.SetFloat("_ZTest", (bool)data["RenderState"]["IsDepthTest"] ? (float)CompareFunction.LessEqual : (float)CompareFunction.Always);
+        int sourceShader = (int)data["ShaderReferences"]["ShaderIndex"];
+        // 按该版本已解码的片元程序选择公式；编号只属于这个原资源转换器。
+        (int colorMode, int alphaMode) = sourceShader switch
+        {
+            1461 => (0, 0),
+            1462 => (1, 1),
+            1463 => (2, 0),
+            1464 => (2, 3),
+            1465 => (4, 4),
+            1318 => (3, 5),
+            1466 => (2, 2),
+            1467 => (1, 0),
+            1316 => (2, 0),
+            1468 => (2, 2),
+            756 => (0, 0), // Light的IsParticleDraw=0，不执行可见片元。
+            _ => throw new InvalidOperationException("尚未解码的普通剑命中着色程序：" + sourceShader)
+        };
+        material.SetFloat("_ColorMode", colorMode);
+        material.SetFloat("_AlphaMode", alphaMode);
+        material.SetFloat("_ColorScale", Number(data["EmitterStatic"], "ColorScale"));
+        material.SetFloat("_SourceLife", Number(data["ParticleData"], "Life"));
+        material.SetFloat("_SoftParticleDistance", sourceShader == 1461 || sourceShader == 1462 || sourceShader == 1467
+            ? Number(data["EmitterStatic"], "SoftPartcileDist") * UnitsToMeters : 0f);
+        JToken state = data["RenderState"];
+        bool blend = (bool)state["IsBlendEnable"];
+        material.SetFloat("_SrcBlend", (float)(blend ? BlendMode.SrcAlpha : BlendMode.One));
+        material.SetFloat("_DstBlend", (float)(!blend ? BlendMode.Zero
+            : (int)state["BlendType"] == 0 ? BlendMode.OneMinusSrcAlpha : BlendMode.One));
+        material.SetFloat("_ZTest", (bool)state["IsDepthTest"] ? (float)CompareFunction.LessEqual : (float)CompareFunction.Always);
+        material.SetFloat("_ZWrite", (bool)state["IsDepthMask"] ? 1f : 0f);
+        material.SetFloat("_AlphaThreshold", Number(data["EmitterStatic"], "AlphaThreshold"));
         material.SetTexture("_CurveMap", ColorCurves(name, data));
         EditorUtility.SetDirty(material);
         AssetDatabase.SaveAssetIfDirty(material);
         return material;
     }
+
+    private static void ConfigureUv(UnityEngine.Material material, JObject data, int slot)
+    {
+        JToken animation = data["TextureAnim" + slot], sampler = data["Sampler" + slot];
+        JToken scroll = data["EmitterStatic"]["TexScrollAnim" + slot];
+        JToken pattern = data["EmitterStatic"]["TexPatternAnim" + slot];
+        bool scale = (bool)animation["IsScale"], move = (bool)animation["IsScroll"], rotate = (bool)animation["IsRotate"];
+        string prefix = "_Uv" + slot;
+        material.SetVector(prefix + "Transform", new Vector4(
+            scale ? Number(scroll, "ScaleX") : 1f, scale ? Number(scroll, "ScaleY") : 1f,
+            move ? Number(scroll, "ScrollX") : 0f, move ? Number(scroll, "ScrollY") : 0f));
+        material.SetVector(prefix + "Velocity", new Vector4(
+            scale ? Number(scroll, "ScaleAddX") : 0f, scale ? Number(scroll, "ScaleAddY") : 0f,
+            move ? Number(scroll, "ScrollAddX") : 0f, move ? Number(scroll, "ScrollAddY") : 0f));
+        material.SetVector(prefix + "Random", new Vector4(
+            scale ? Number(scroll, "ScaleRandomX") : 0f, scale ? Number(scroll, "ScaleRandomY") : 0f,
+            move ? Number(scroll, "ScrollRandomX") : 0f, move ? Number(scroll, "ScrollRandomY") : 0f));
+        material.SetVector(prefix + "Rotation", rotate
+            ? new Vector4(Number(scroll, "Rotation"), Number(scroll, "RotationAdd"), Number(scroll, "RotationRandom"), 0f)
+            : Vector4.zero);
+        material.SetVector(prefix + "Wrap", new Vector4(Wrap(sampler, "WrapU"), Wrap(sampler, "WrapV"), 0f, 0f));
+        int repeat = (int)animation["Repeat"];
+        // 原顶点程序使用Repeat倍数/UVDiv；例如Spike的2/2=1，不能把整张尖峰再切半。
+        material.SetVector(prefix + "Grid", new Vector4(Number(scroll, "UVDivX"), Number(scroll, "UVDivY"),
+            (repeat & 1) != 0 ? 2f : 1f, (repeat & 2) != 0 ? 2f : 1f));
+        material.SetVector(prefix + "Pattern", new Vector4(Number(pattern, "Num"), (int)animation["PatternAnimType"],
+            Number(pattern, "Frequency"), (int)animation["IsPatAnimLoopRandom"]));
+        int count = Mathf.Max(1, Mathf.RoundToInt(Number(pattern, "Num")));
+        int[] frames = pattern["Table"].Take(count).Select(value => (int)value).ToArray();
+        bool identity = frames.SequenceEqual(Enumerable.Range(0, count));
+        if ((int)animation["PatternAnimType"] != 0 && !identity && frames.Any(value => value != 0))
+            throw new InvalidOperationException("普通剑命中尚未支持此纹理帧表：" + slot);
+        material.SetVector(prefix + "Frames", new Vector4(count, identity ? 1f : 0f,
+            (int)animation["InvRandU"], (int)animation["InvRandV"]));
+    }
+
+    private static float Wrap(JToken sampler, string axis)
+        => (string)sampler[axis] switch
+        {
+            "ClampEdge" => 0f,
+            "Repeat" => 1f,
+            "Mirror" => 2f,
+            _ => throw new InvalidOperationException("普通剑命中尚未支持此纹理寻址模式：" + sampler[axis])
+        };
 
     private static Texture2D ColorCurves(string name, JObject data)
     {
@@ -214,10 +293,10 @@ public static class LinkImpactEffectSetup
         for (int row = 0; row < 2; row++)
         {
             string source = "Color" + row, alpha = "Alpha" + row;
-            var r = Curve(animation, source, "Num" + source + "Keys", "X", Number(color, source + "R"));
-            var g = Curve(animation, source, "Num" + source + "Keys", "Y", Number(color, source + "G"));
-            var b = Curve(animation, source, "Num" + source + "Keys", "Z", Number(color, source + "B"));
-            var a = Curve(animation, alpha, "Num" + alpha + "Keys", "X", Number(color, alpha));
+            var r = ColorCurve(animation, color, source, "X", Number(color, source + "R"));
+            var g = ColorCurve(animation, color, source, "Y", Number(color, source + "G"));
+            var b = ColorCurve(animation, color, source, "Z", Number(color, source + "B"));
+            var a = ColorCurve(animation, color, alpha, "X", Number(color, alpha));
             for (int i = 0; i < CurveSamples; i++)
             {
                 float t = i / (CurveSamples - 1f);
@@ -229,6 +308,16 @@ public static class LinkImpactEffectSetup
         EditorUtility.SetDirty(texture);
         AssetDatabase.SaveAssetIfDirty(texture);
         return texture;
+    }
+
+    private static AnimationCurve ColorCurve(JToken animation, JToken color, string name, string axis, float initial)
+    {
+        switch ((string)color[name + "Type"])
+        {
+            case "Constant": return AnimationCurve.Constant(0f, 1f, initial);
+            case "Animated8Key": return Curve(animation, name, "Num" + name + "Keys", axis, initial);
+            default: throw new InvalidOperationException("普通剑命中尚未支持此颜色模式：" + name + "=" + color[name + "Type"]);
+        }
     }
 
     private static AnimationCurve Curve(JToken animation, string name, string countName, string axis, float initial)
