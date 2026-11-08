@@ -55,23 +55,7 @@ public static class LinkEffectAssetBuilder
             ImportTexture(source, entry.mask, path, true);
             textures.Add(entry.name, (entry, AssetDatabase.LoadAssetAtPath<Texture2D>(path)));
         }
-        var clips = new Dictionary<string, AudioClip>();
-        foreach (AudioPlan entry in plan.audio)
-        {
-            string path = Target + "/Audio/" + entry.group + "/" + entry.name + ".wav";
-            Copy(source, entry.wav, path);
-            var importer = (AudioImporter)AssetImporter.GetAtPath(path);
-            importer.forceToMono = true;
-            importer.loadInBackground = false;
-            AudioImporterSampleSettings settings = importer.defaultSampleSettings;
-            settings.preloadAudioData = true;
-            settings.loadType = AudioClipLoadType.DecompressOnLoad;
-            settings.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
-            settings.compressionFormat = AudioCompressionFormat.PCM;
-            importer.defaultSampleSettings = settings;
-            importer.SaveAndReimport();
-            clips.Add(entry.name, AssetDatabase.LoadAssetAtPath<AudioClip>(path));
-        }
+        var clips = ImportAudio(source, plan.audio, Target + "/Audio", true);
 
         Mesh slash = BuildSlashMesh();
         var paths = new List<string>();
@@ -113,6 +97,7 @@ public static class LinkEffectAssetBuilder
             }
         }
         finally { EditorSceneManager.ClosePreviewScene(preview); }
+        LinkImpactEffectSetup.Build();
         Copy(source, "Catalog.json", Target + "/Metadata/Catalog.json");
         Copy(source, "UnityImportPlan.json", Target + "/Metadata/UnityImportPlan.json");
         Copy(source, "ExtractionAudit.json", Target + "/Metadata/ExtractionAudit.json");
@@ -121,6 +106,46 @@ public static class LinkEffectAssetBuilder
         Copy(source, "README.txt", Target + "/README.txt");
         Debug.Log($"Link 特效导入完成：{paths.Count} 个可播放预制体、{clips.Count} 条音频。");
         return new { textures = textures.Count, audio = clips.Count, prefabs = paths, output = Target };
+    }
+
+    [MenuItem("Tools/Zelda/音频/导入 Link 人声")]
+    private static void ImportVoiceFromMenu() => ImportVoice();
+
+    public static object ImportVoice()
+    {
+        string source = Path.GetFullPath(Path.Combine(Application.dataPath, "../../output/Link/Voice"));
+        const string target = "Assets/GameAsset/Characters/Link/Audio/Voice";
+        var plan = JsonUtility.FromJson<Plan>(File.ReadAllText(Path.Combine(source, "UnityImportPlan.json")));
+        var clips = ImportAudio(source, plan.audio, target, false);
+        foreach (string name in new[] { "Catalog.json", "UnityImportPlan.json", "ExtractionAudit.json" })
+            Copy(source, name, target + "/Metadata/" + name);
+        foreach (string name in new[] { "VoiceMapping.json", "VoiceFindings.txt", "VoiceSourceAudit.json" })
+            Copy(source, "Metadata/" + name, target + "/Metadata/" + name);
+        Copy(source, "README.txt", target + "/README.txt");
+        Debug.Log($"Link 人声导入完成：{clips.Count} 条音频。");
+        return new { audio = clips.Count, output = target };
+    }
+
+    private static Dictionary<string, AudioClip> ImportAudio(string source, AudioPlan[] entries, string target, bool mono)
+    {
+        var clips = new Dictionary<string, AudioClip>();
+        foreach (AudioPlan entry in entries)
+        {
+            string path = target + "/" + entry.group + "/" + entry.name + ".wav";
+            Copy(source, entry.wav, path);
+            var importer = (AudioImporter)AssetImporter.GetAtPath(path);
+            importer.forceToMono = mono;
+            importer.loadInBackground = false;
+            AudioImporterSampleSettings settings = importer.defaultSampleSettings;
+            settings.preloadAudioData = true;
+            settings.loadType = AudioClipLoadType.DecompressOnLoad;
+            settings.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
+            settings.compressionFormat = AudioCompressionFormat.PCM;
+            importer.defaultSampleSettings = settings;
+            importer.SaveAndReimport();
+            clips.Add(entry.name, AssetDatabase.LoadAssetAtPath<AudioClip>(path));
+        }
+        return clips;
     }
 
     private static void ConfigureParticles(ParticleSystem particles, EffectPlan entry, TexturePlan texture,
