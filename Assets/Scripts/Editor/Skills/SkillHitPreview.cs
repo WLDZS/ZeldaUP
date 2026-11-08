@@ -25,7 +25,14 @@ namespace Zelda.Editor.Skills
         private GameObject model, sourcePrefab;
         private ActorCueView cueView;
         private bool showEffects;
-        private readonly Dictionary<int, (string Key, GameObject Instance, ParticleSystem[] Particles)> effects = new();
+        private sealed class PreviewEffect
+        {
+            public string Key;
+            public GameObject Prefab, Instance;
+            public ParticleSystem[] Particles;
+            public RibbonTrail Trail;
+        }
+        private readonly Dictionary<int, PreviewEffect> effects = new();
         private Transform[] bones = Array.Empty<Transform>();
         private Vector3[] positions, scales;
         private Quaternion[] rotations;
@@ -160,7 +167,10 @@ namespace Zelda.Editor.Skills
         private void ClearEffects()
         {
             foreach (var effect in effects.Values)
-                if (effect.Instance != null) UnityEngine.Object.DestroyImmediate(effect.Instance);
+            {
+                if (effect.Trail != null) effect.Trail.Dispose();
+                else if (effect.Instance != null) UnityEngine.Object.DestroyImmediate(effect.Instance);
+            }
             effects.Clear();
         }
 
@@ -171,22 +181,43 @@ namespace Zelda.Editor.Skills
             for (int index = 0; index < skill.Modules.Count; index++)
             {
                 var module = skill.Modules[index];
-                if (module.Type != "Vfx" || tick < module.StartTick || (module.Loop && tick >= module.EndTick)) continue;
+                if (module.Type != "Vfx" || tick < module.StartTick) continue;
                 var binding = cueView.Library.Find(module.CueKey);
                 if (binding?.Prefab == null) continue;
-                if (!effects.TryGetValue(index, out var effect) || effect.Key != module.CueKey)
+                bool ribbon = !string.IsNullOrEmpty(binding.TrailStartSocket) && !string.IsNullOrEmpty(binding.TrailEndSocket);
+                if (ribbon ? tick >= module.EndTick + Mathf.CeilToInt(binding.TrailLifetime * 64f)
+                    : module.Loop && tick >= module.EndTick) continue;
+                if (!effects.TryGetValue(index, out var effect) || effect.Key != module.CueKey
+                    || effect.Prefab != binding.Prefab || ribbon != (effect.Trail != null))
                 {
-                    if (effect.Instance != null) UnityEngine.Object.DestroyImmediate(effect.Instance);
-                    var instance = preview.InstantiatePrefabInScene(binding.Prefab);
-                    instance.hideFlags = HideFlags.DontSave;
-                    foreach (MonoBehaviour behaviour in instance.GetComponentsInChildren<MonoBehaviour>(true)) behaviour.enabled = false;
-                    foreach (AudioSource audio in instance.GetComponentsInChildren<AudioSource>(true))
-                    { audio.Stop(); audio.playOnAwake = false; audio.mute = true; }
-                    effect = (module.CueKey, instance, instance.GetComponentsInChildren<ParticleSystem>(true));
+                    if (effect?.Trail != null) effect.Trail.Dispose();
+                    else if (effect?.Instance != null) UnityEngine.Object.DestroyImmediate(effect.Instance);
+                    effect = new PreviewEffect { Key = module.CueKey, Prefab = binding.Prefab };
+                    if (ribbon)
+                    {
+                        var source = binding.Prefab.GetComponentInChildren<ParticleSystem>(true);
+                        effect.Trail = new RibbonTrail(model.transform, source.GetComponent<ParticleSystemRenderer>().sharedMaterial,
+                            source.main.startColor.Evaluate(.5f), binding.TrailLifetime);
+                        effect.Instance = effect.Trail.Instance;
+                    }
+                    else
+                    {
+                        effect.Instance = preview.InstantiatePrefabInScene(binding.Prefab);
+                        effect.Instance.hideFlags = HideFlags.DontSave;
+                        foreach (MonoBehaviour behaviour in effect.Instance.GetComponentsInChildren<MonoBehaviour>(true)) behaviour.enabled = false;
+                        foreach (AudioSource audio in effect.Instance.GetComponentsInChildren<AudioSource>(true))
+                        { audio.Stop(); audio.playOnAwake = false; audio.mute = true; }
+                        effect.Particles = effect.Instance.GetComponentsInChildren<ParticleSystem>(true);
+                    }
                     effects[index] = effect;
                 }
-                Transform anchor = cueView.ResolveSocket(binding.Socket);
                 effect.Instance.SetActive(true);
+                if (ribbon)
+                {
+                    SampleTrail(effect, binding, module);
+                    continue;
+                }
+                Transform anchor = cueView.ResolveSocket(binding.Socket);
                 effect.Instance.transform.SetParent(binding.Follow ? anchor : null, false);
                 if (binding.Follow)
                 {
@@ -206,6 +237,28 @@ namespace Zelda.Editor.Skills
                     particle.Simulate((tick - module.StartTick + 1f) / 64f, false, true, false);
                 }
             }
+        }
+
+        private void SampleTrail(PreviewEffect effect, CueBinding binding, SkillModuleData module)
+        {
+            // 每次从窗口内重建最近的历史，拖动、倒放和切换技能都不复用旧姿态。
+            effect.Trail.Reset();
+            int displayTick = tick;
+            int first = Math.Max(module.StartTick, tick - Mathf.CeilToInt(binding.TrailLifetime * 64f) - 1);
+            int last = Math.Min(tick, module.EndTick - 1);
+            try
+            {
+                for (int sample = first; sample <= last; sample++)
+                {
+                    tick = sample;
+                    Sample();
+                    effect.Trail.Sample(sample / 64f, cueView.ResolveSocket(binding.TrailStartSocket).position,
+                        cueView.ResolveSocket(binding.TrailEndSocket).position);
+                }
+                if (displayTick >= module.EndTick) effect.Trail.Finish(module.EndTick / 64f);
+                effect.Trail.Evaluate(displayTick / 64f);
+            }
+            finally { tick = displayTick; Sample(); }
         }
 
         private void Sample()

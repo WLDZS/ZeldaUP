@@ -25,6 +25,7 @@ public sealed class ActorViewTimeline
         public readonly Vector3 Velocity;
         public readonly Vector3 MoveDirection;
         public readonly bool IsGrounded;
+        public readonly bool IsLaunched;
         public readonly byte[] SkillSnapshot;
         public readonly float SkillTickFraction;
         public readonly bool WeaponDrawn;
@@ -38,13 +39,15 @@ public sealed class ActorViewTimeline
         public State(Vector3 position, Quaternion rotation, Vector3 velocity,
             Vector3 moveDirection, bool isGrounded, byte[] skillSnapshot = null, float skillTickFraction = 0f,
             bool weaponDrawn = false, bool runPressed = false, Reaction reaction = default, long lastDamageFrame = 0,
-            float health = 0f, float maxHealth = 0f, bool isLowHealth = false, bool isInvulnerable = false)
+            float health = 0f, float maxHealth = 0f, bool isLowHealth = false, bool isInvulnerable = false,
+            bool isLaunched = false)
         {
             Position = position;
             Rotation = rotation;
             Velocity = velocity;
             MoveDirection = moveDirection;
             IsGrounded = isGrounded;
+            IsLaunched = isLaunched;
             SkillSnapshot = skillSnapshot;
             SkillTickFraction = skillTickFraction;
             WeaponDrawn = weaponDrawn;
@@ -249,7 +252,7 @@ public sealed class ActorViewTimeline
         return new State(position, rotation, velocity, direction, grounded && !launched, skillSnapshot,
             weaponDrawn: weaponDrawn, runPressed: runPressed, reaction: reaction, lastDamageFrame: damageFrame,
             health: health.ToFloat(), maxHealth: maxHealth.ToFloat(),
-            isLowHealth: CombatStateComp.IsHealthLow(health, maxHealth), isInvulnerable: invulnerable);
+            isLowHealth: CombatStateComp.IsHealthLow(health, maxHealth), isInvulnerable: invulnerable, isLaunched: launched);
     }
 
     public void Advance(float deltaTime)
@@ -279,7 +282,8 @@ public sealed class ActorViewTimeline
                 previous.State.MoveDirection, previous.State.IsGrounded, previous.State.SkillSnapshot,
                 (float)System.Math.Min(1d, System.Math.Max(0d, cursor - previous.Frame)), previous.State.WeaponDrawn,
                 previous.State.RunPressed, previous.State.Reaction, previous.State.LastDamageFrame,
-                previous.State.Health, previous.State.MaxHealth, previous.State.IsLowHealth, previous.State.IsInvulnerable);
+                previous.State.Health, previous.State.MaxHealth, previous.State.IsLowHealth, previous.State.IsInvulnerable,
+                previous.State.IsLaunched);
         }
 
         if (IsPredictingReaction && heldEndFrame > 0 && cursor >= heldEndFrame)
@@ -299,7 +303,7 @@ public sealed class ActorViewTimeline
         Current = new State(position, targetState.Rotation, targetState.Velocity, targetState.MoveDirection,
             targetState.IsGrounded, targetState.SkillSnapshot, targetState.SkillTickFraction,
             targetState.WeaponDrawn, targetState.RunPressed, targetState.Reaction, targetState.LastDamageFrame,
-            targetState.Health, targetState.MaxHealth, targetState.IsLowHealth, targetState.IsInvulnerable);
+            targetState.Health, targetState.MaxHealth, targetState.IsLowHealth, targetState.IsInvulnerable, targetState.IsLaunched);
     }
 
     private static void Read(ISnapshotComp component, byte[] data)

@@ -53,9 +53,10 @@ Runtime/：依赖 Unity 的客户端适配与表现代码。
   View/       ActorView、PositionView、PlayerView 与 ActorViews；ActorViewTimeline 保存远端玩家确认状态的播放缓冲，Animation/ 保存动画绑定、配置和播放状态。
                  ClothPoseDriver 按配置曲线修正肩袖及身体辅助骨；ClothProxyDriver 把 MagicCloth 代理网格的模拟结果写回衣骨。
                  Effects/CueLibrary 保存 Key 到粒子预制体、音频变体、挂点及局部偏移的绑定；ActorCueView 在动画求值后播放技能提示。
-                 CuePlayer 管理本地播放实例；ParticleEffectPlayer 保留预制体独立声画播放，技能分开配置声画时关闭内嵌音频，避免叠音。
+                 CuePlayer 管理本地播放实例与可配置AudioChannel；同角色Voice声道互斥，武器和脚步仍可叠音。ParticleEffectPlayer 保留预制体独立声画播放，技能分开配置声画时关闭内嵌音频，避免叠音。
                  SkillCuePlayback 复制确认帧提示并按显示游标播放；本人挥刀可预测，实际命中提示等待确认。回滚取消失效实例，完整快照不补播旧声音；循环按当前显示技能窗口恢复。
-                 MovementCueView 按配置的 Animator 状态、循环相位和速度区间播放脚步，并根据显示接地状态播放起跳、落地；不反向修改共享模拟。
+                 MovementCueView 按配置的 Animator 状态、循环相位和速度区间播放脚步，并根据显示接地状态播放起跳、落地；起跳可按速度追加人声，统一复用所属ActorCueView播放器，不反向修改共享模拟。
+                 RibbonTrail 由可配置的两端挂点与采样时间生成世界空间尾迹；编辑器重采样复用同一网格实现。命中提示的位置与朝向来源分别配置，使用共享接触信息与查询参考旋转，不从目标Body骨骼推测。
   UI/         CombatHud 绑定所属 ClientRoot，读取本人及远端表现时间线中的生命状态；HealthBar 负责显示与 DOTween 动画。
 
 Editor/：仅编辑器使用的工具。
@@ -66,8 +67,9 @@ Editor/：仅编辑器使用的工具。
   Characters/ 角色资源导入与设置。
   Animation/  动画配置 Inspector 与动画导入工具。
   Effects/    LinkEffectAssetBuilder 通过菜单 Tools/Zelda/特效/导入 Link 特效与音效，将 output/Link/Effects 的离线资源导入 Assets/GameAsset/Effects/Link。
+                 菜单 Tools/Zelda/音频/导入 Link 人声，将 output/Link/Voice 的340条完整人声/口哨及动作来源索引导入 Assets/GameAsset/Characters/Link/Audio/Voice；保留原声道，供现有CueLibrary配置，不自动改变技能触发。
                  Prefabs/Attack、Movement 保存42个独立预制体，其中40个配置音效；同目录保存276条完整音效、97组纹理及材质、元数据。
-                 当前素材未自动挂接角色技能；仅显式执行时生成，进入 Play 或构建不会自动重新提取或重建。提取说明见 output/Link/Effects/README.txt。
+                 当前角色的声画与人声由CueLibrary、角色预制体和共享技能JSON绑定；普通剑命中通过LinkImpactEffectSetup按原12层记录重建。资源仅显式执行导入/重建时生成，进入Play或构建不会重新提取。提取说明见output/Link/Effects/README.txt。
   Networking/ 弱网模拟设置窗口。
 
 依赖方向

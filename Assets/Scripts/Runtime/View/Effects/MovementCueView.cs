@@ -20,6 +20,15 @@ public struct MovementStepBinding
     public string VfxKey;
 }
 
+[Serializable]
+public struct MovementTakeoffCue
+{
+    [Min(0f)] public float MinSpeed;
+    [Min(0f), Tooltip("不包含此水平速度，单位为米/秒；零表示不限制上限。")]
+    public float MaxSpeed;
+    public string AudioKey;
+}
+
 /// <summary>按显示中的移动状态和动画相位播放本地步伐、起跳与落地提示。</summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(ActorCueView))]
@@ -30,8 +39,8 @@ public sealed class MovementCueView : ActorView, IDisposable
     [SerializeField] private MovementStepBinding[] steps = Array.Empty<MovementStepBinding>();
     [SerializeField] private string jumpAudioKey = "";
     [SerializeField] private string landAudioKey = "";
+    [SerializeField] private MovementTakeoffCue[] takeoffCues = Array.Empty<MovementTakeoffCue>();
 
-    private readonly CuePlayer player = new CuePlayer();
     private ActorCueView cues;
     private PlayerMoveComp movement;
     private int[] stateHashes = Array.Empty<int>();
@@ -45,6 +54,13 @@ public sealed class MovementCueView : ActorView, IDisposable
         this.steps = steps ?? Array.Empty<MovementStepBinding>();
         this.jumpAudioKey = jumpAudioKey;
         this.landAudioKey = landAudioKey;
+        ResetPlayback();
+        if (ready) ValidateConfiguration();
+    }
+
+    public void ConfigureTakeoffCues(MovementTakeoffCue[] bindings)
+    {
+        takeoffCues = bindings ?? Array.Empty<MovementTakeoffCue>();
         ResetPlayback();
         if (ready) ValidateConfiguration();
     }
@@ -81,6 +97,13 @@ public sealed class MovementCueView : ActorView, IDisposable
         }
         ValidateCue(jumpAudioKey, SkillCueKind.Audio);
         ValidateCue(landAudioKey, SkillCueKind.Audio);
+        foreach (MovementTakeoffCue cue in takeoffCues)
+        {
+            if (!float.IsFinite(cue.MinSpeed) || !float.IsFinite(cue.MaxSpeed) || cue.MinSpeed < 0f
+                || (cue.MaxSpeed != 0f && cue.MaxSpeed <= cue.MinSpeed))
+                throw new InvalidOperationException("起跳提示速度下限须非负，上限须大于下限；零表示无上限。");
+            ValidateCue(cue.AudioKey, SkillCueKind.Audio);
+        }
     }
 
     private void ValidateCue(string key, SkillCueKind kind)
@@ -95,20 +118,27 @@ public sealed class MovementCueView : ActorView, IDisposable
     private void LateUpdate()
     {
         if (!ready) return;
-        player.Update();
         if (Timeline == null && Actor.Id != Actor.World.LocalActorId) { ResetBaseline(); return; }
         if (!animator.isActiveAndEnabled) { ResetBaseline(); return; }
         var velocity = Timeline != null ? Timeline.Current.Velocity
             : new Vector3(movement.Velocity.X.ToFloat(), movement.Velocity.Y.ToFloat(), movement.Velocity.Z.ToFloat());
         bool grounded = Timeline != null ? Timeline.Current.IsGrounded : movement.IsGrounded;
+        bool launched = Timeline != null ? Timeline.Current.IsLaunched : movement.IsLaunched;
         AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
         float previous = previousTime;
         bool sameState = hasAnimation && previousState == state.fullPathHash;
         bool rewound = sameState && state.normalizedTime < previous;
+        float speed = Mathf.Sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
         if (rewound) hasGrounded = false;
         if (hasGrounded)
         {
-            if (wasGrounded && !grounded && velocity.y > 0f) Play(jumpAudioKey, SkillCueKind.Audio);
+            if (wasGrounded && !grounded && !launched && velocity.y > 0f)
+            {
+                Play(jumpAudioKey, SkillCueKind.Audio);
+                foreach (MovementTakeoffCue cue in takeoffCues)
+                    if (speed >= cue.MinSpeed && (cue.MaxSpeed == 0f || speed < cue.MaxSpeed))
+                        Play(cue.AudioKey, SkillCueKind.Audio);
+            }
             else if (!wasGrounded && grounded) Play(landAudioKey, SkillCueKind.Audio);
         }
         hasGrounded = true;
@@ -117,7 +147,6 @@ public sealed class MovementCueView : ActorView, IDisposable
         previousState = state.fullPathHash;
         previousTime = state.normalizedTime;
         hasAnimation = true;
-        float speed = Mathf.Sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
         // 跳帧超过一个循环时只建立新基线，避免恢复显示后补播历史脚步。
         if (!sameState || rewound || previousTime - previous > 1f
             || !grounded || speed <= .01f) return;
@@ -136,16 +165,13 @@ public sealed class MovementCueView : ActorView, IDisposable
 
     private void Play(string key, SkillCueKind kind)
     {
-        if (string.IsNullOrEmpty(key)) return;
-        CueBinding binding = cues.Library.Find(key);
-        player.Play(binding, kind, cues.ResolveSocket(binding.Socket));
+        cues.PlayLocal(key, kind);
     }
 
     private void ResetBaseline() { hasGrounded = false; hasAnimation = false; }
 
     internal void ResetPlayback()
     {
-        player.Dispose();
         ResetBaseline();
     }
 

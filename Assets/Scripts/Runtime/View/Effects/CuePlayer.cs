@@ -12,16 +12,27 @@ public sealed class CuePlayer : IDisposable
         private GameObject instance;
         private readonly ParticleSystem[] particles;
         private readonly AudioSource audio;
-        private readonly bool loop;
+        private bool loop;
+        private readonly RibbonTrail ribbon;
+        private readonly Transform trailStart, trailEnd;
+        private readonly float finishTime;
+        internal string AudioChannel { get; set; }
 
         internal Playback(GameObject instance, ParticleSystem[] particles, AudioSource audio, bool loop)
         { this.instance = instance; this.particles = particles; this.audio = audio; this.loop = loop; }
+
+        internal Playback(RibbonTrail ribbon, Transform start, Transform end, bool loop, float finishTime)
+        {
+            this.ribbon = ribbon; trailStart = start; trailEnd = end; this.loop = loop; this.finishTime = finishTime;
+            instance = ribbon.Instance; particles = Array.Empty<ParticleSystem>();
+        }
 
         public bool IsFinished
         {
             get
             {
                 if (instance == null) return true;
+                if (ribbon != null) return ribbon.IsFinished;
                 if (loop) return false;
                 if (audio != null && audio.isPlaying) return false;
                 foreach (ParticleSystem particle in particles)
@@ -33,6 +44,7 @@ public sealed class CuePlayer : IDisposable
         public void Stop()
         {
             if (instance == null) return;
+            if (ribbon != null) { ribbon.Dispose(); instance = null; return; }
             if (audio != null) audio.Stop();
             foreach (ParticleSystem particle in particles)
                 if (particle != null) particle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -40,13 +52,53 @@ public sealed class CuePlayer : IDisposable
             else UnityEngine.Object.DestroyImmediate(instance);
             instance = null;
         }
+
+        /// <summary>结束正常窗口的发射，已有粒子或尾迹继续自然消退。</summary>
+        public void Finish()
+        {
+            loop = false;
+            if (ribbon != null) { ribbon.Finish(Time.time); return; }
+            if (audio != null && audio.loop) audio.Stop();
+            foreach (ParticleSystem particle in particles)
+                if (particle != null) particle.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+
+        internal void Update(float time)
+        {
+            if (ribbon == null || instance == null) return;
+            if (trailStart == null || trailEnd == null) { Stop(); return; }
+            if (!loop && time >= finishTime) ribbon.Finish(time);
+            ribbon.Sample(time, trailStart.position, trailEnd.position);
+            ribbon.Evaluate(time);
+        }
     }
 
     private readonly List<Playback> playing = new List<Playback>();
+    private readonly Dictionary<string, Playback> audioChannels = new Dictionary<string, Playback>(StringComparer.Ordinal);
 
     public Playback Play(CueBinding binding, SkillCueKind kind, Transform anchor, bool loop = false)
+        => Play(binding, kind, anchor, null, null, null, loop);
+
+    public Playback Play(CueBinding binding, SkillCueKind kind, Transform anchor,
+        Func<string, Transform> resolveSocket, Vector3? hitPosition, Vector3? hitNormal, bool loop = false)
     {
         if (binding == null || anchor == null) return null;
+        if (kind == SkillCueKind.Vfx && !string.IsNullOrEmpty(binding.TrailStartSocket)
+            && !string.IsNullOrEmpty(binding.TrailEndSocket))
+        {
+            Transform start = resolveSocket?.Invoke(binding.TrailStartSocket);
+            Transform end = resolveSocket?.Invoke(binding.TrailEndSocket);
+            if (start == null || end == null || binding.Prefab == null) return null;
+            var sourceRenderer = binding.Prefab.GetComponentInChildren<ParticleSystemRenderer>(true);
+            var sourceParticles = binding.Prefab.GetComponentInChildren<ParticleSystem>(true);
+            if (sourceRenderer == null || sourceParticles == null) return null;
+            var ribbon = new RibbonTrail(anchor, sourceRenderer.sharedMaterial,
+                sourceParticles.main.startColor.Evaluate(0.5f), binding.TrailLifetime);
+            ribbon.Sample(Time.time, start.position, end.position);
+            var trailPlayback = new Playback(ribbon, start, end, loop, Time.time + binding.TrailLifetime);
+            playing.Add(trailPlayback);
+            return trailPlayback;
+        }
         GameObject instance;
         ParticleSystem[] particles = Array.Empty<ParticleSystem>();
         AudioSource audio = null;
@@ -70,6 +122,8 @@ public sealed class CuePlayer : IDisposable
         {
             AudioClip clip = SelectClip(binding.AudioClips);
             if (clip == null) return null;
+            if (!string.IsNullOrEmpty(binding.AudioChannel) && audioChannels.TryGetValue(binding.AudioChannel, out Playback previous))
+                previous.Stop();
             instance = new GameObject("Cue " + binding.Key);
             audio = instance.AddComponent<AudioSource>();
             audio.playOnAwake = false;
@@ -82,26 +136,42 @@ public sealed class CuePlayer : IDisposable
             audio.maxDistance = Mathf.Max(audio.minDistance, binding.MaxDistance);
         }
         instance.hideFlags = HideFlags.DontSave;
+        Quaternion basis = binding.RotationSource == CueRotationSource.World ? Quaternion.identity
+            : binding.RotationSource == CueRotationSource.HitNormal && hitNormal.HasValue
+                ? FaceNormal(hitNormal.Value) : anchor.rotation;
+        Quaternion rotation = basis * Quaternion.Euler(binding.LocalEuler);
+        Vector3 position = binding.PositionSource == CuePositionSource.HitPoint && hitPosition.HasValue
+            ? hitPosition.Value + basis * binding.LocalPosition : anchor.TransformPoint(binding.LocalPosition);
         if (binding.Follow)
         {
             instance.transform.SetParent(anchor, false);
-            instance.transform.localPosition = binding.LocalPosition;
-            instance.transform.localRotation = Quaternion.Euler(binding.LocalEuler);
         }
         else
         {
             // 非跟随实例仍归属挂点的场景，预览时不会泄漏到编辑中的场景。
             SceneManager.MoveGameObjectToScene(instance, anchor.gameObject.scene);
-            instance.transform.SetPositionAndRotation(anchor.TransformPoint(binding.LocalPosition),
-                anchor.rotation * Quaternion.Euler(binding.LocalEuler));
         }
+        instance.transform.SetPositionAndRotation(position, rotation);
         foreach (ParticleEffectPlayer effect in instance.GetComponentsInChildren<ParticleEffectPlayer>(true))
             effect.Play(false);
         foreach (ParticleSystem particle in particles) particle.Play(false);
         if (audio != null) audio.Play();
         var playback = new Playback(instance, particles, audio, loop);
+        if (kind == SkillCueKind.Audio && !string.IsNullOrEmpty(binding.AudioChannel))
+        {
+            playback.AudioChannel = binding.AudioChannel;
+            audioChannels[binding.AudioChannel] = playback;
+        }
         playing.Add(playback);
         return playback;
+    }
+
+    private static Quaternion FaceNormal(Vector3 normal)
+    {
+        if (normal.sqrMagnitude < 0.00000001f) return Quaternion.identity;
+        normal.Normalize();
+        Vector3 up = Mathf.Abs(Vector3.Dot(normal, Vector3.up)) > 0.99f ? Vector3.forward : Vector3.up;
+        return Quaternion.LookRotation(normal, up);
     }
 
     private static AudioClip SelectClip(AudioClip[] clips)
@@ -116,16 +186,24 @@ public sealed class CuePlayer : IDisposable
     public void Update()
     {
         for (int i = playing.Count - 1; i >= 0; i--)
+        {
+            playing[i].Update(Time.time);
             if (playing[i].IsFinished)
             {
+                Playback finished = playing[i];
+                if (!string.IsNullOrEmpty(finished.AudioChannel)
+                    && audioChannels.TryGetValue(finished.AudioChannel, out Playback current) && ReferenceEquals(current, finished))
+                    audioChannels.Remove(finished.AudioChannel);
                 playing[i].Stop();
                 playing.RemoveAt(i);
             }
+        }
     }
 
     public void Dispose()
     {
         foreach (Playback playback in playing) playback.Stop();
         playing.Clear();
+        audioChannels.Clear();
     }
 }

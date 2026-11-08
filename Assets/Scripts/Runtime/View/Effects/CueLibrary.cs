@@ -21,15 +21,24 @@ public sealed class CueBinding
     public string Key;
     public GameObject Prefab;
     public AudioClip[] AudioClips = Array.Empty<AudioClip>();
+    public string AudioChannel = "";
     public string Socket;
+    public CuePositionSource PositionSource;
+    public CueRotationSource RotationSource;
     public Vector3 LocalPosition;
     public Vector3 LocalEuler;
     public bool Follow;
     public bool LocalParticles;
+    public string TrailStartSocket;
+    public string TrailEndSocket;
+    [Min(0.01f)] public float TrailLifetime = 0.12f;
     [Range(0f, 1f)] public float Volume = 1f;
     [Min(0.01f)] public float MinDistance = 1f;
     [Min(0.01f)] public float MaxDistance = 30f;
 }
+
+public enum CuePositionSource { Socket, HitPoint }
+public enum CueRotationSource { Socket, HitNormal, World }
 
 [Serializable]
 public struct CueSocketBinding
