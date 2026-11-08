@@ -23,6 +23,9 @@ namespace DG.Tweening
     /// - DOTWEEN_TMP ► TextMesh Pro
     /// - DOTWEEN_TK2D ► 2D Toolkit
     /// </summary>
+#if UNITY_6000_6_OR_NEWER
+	[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
 	public static class DOTweenModuleUtils
     {
 #pragma warning disable UDR0001

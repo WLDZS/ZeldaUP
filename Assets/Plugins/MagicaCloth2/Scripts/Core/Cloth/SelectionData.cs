@@ -63,7 +63,8 @@ namespace MagicaCloth2
             if (vmesh != null && vmesh.VertexCount > 0)
             {
                 // vmesh座標をコンポーネント空間に変換して格納する
-                using var posArray = new NativeArray<float3>(vmesh.localPositions.GetNativeArray(), Allocator.TempJob);
+                // Async builds can outlive TempJob's four-frame limit.
+                using var posArray = new NativeArray<float3>(vmesh.localPositions.GetNativeArray(), Allocator.Persistent);
                 var job = new TransformPositionJob()
                 {
                     transformMatrix = transformMatrix,

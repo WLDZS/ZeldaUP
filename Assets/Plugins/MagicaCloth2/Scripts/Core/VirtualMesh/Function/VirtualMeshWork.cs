@@ -28,7 +28,8 @@ namespace MagicaCloth2
 
                 averageVertexDistance.Value = 0;
                 maxVertexDistance.Value = 0;
-                using var averageCount = new NativeReference<int>(Allocator.TempJob);
+                // Async imports can outlive TempJob's four-frame limit.
+                using var averageCount = new NativeReference<int>(Allocator.Persistent);
 
                 // triangle
                 if (TriangleCount > 0)

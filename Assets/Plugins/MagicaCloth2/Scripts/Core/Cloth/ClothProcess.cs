@@ -1131,14 +1131,15 @@ namespace MagicaCloth2
 
                 // セレクションデータバッファ作成
                 int vcnt = renderMesh.VertexCount;
-                using var positionList = new NativeArray<float3>(vcnt, Allocator.TempJob);
-                using var attributeList = new NativeArray<VertexAttribute>(vcnt, Allocator.TempJob);
+                // Async builds can outlive TempJob's four-frame limit.
+                using var positionList = new NativeArray<float3>(vcnt, Allocator.Persistent);
+                using var attributeList = new NativeArray<VertexAttribute>(vcnt, Allocator.Persistent);
 
                 // レンダーメッシュのUV値からペイントマップをフェッチしてセレクションデータを作成
                 // 座標はクロス空間に変換する
                 var toM = MathUtility.Transform(renderMesh.initLocalToWorld, clothTransformRecord.worldToLocalMatrix);
                 int2 xySize = new int2(paintMapData.paintMapWidth, paintMapData.paintMapHeight);
-                using var paintData = new NativeArray<Color32>(paintMapData.paintData, Allocator.TempJob);
+                using var paintData = new NativeArray<Color32>(paintMapData.paintData, Allocator.Persistent);
 
                 // Burstにより属性マップからセレクションデータを設定
                 var job = new GenerateSelectionJob()
@@ -1327,7 +1328,8 @@ namespace MagicaCloth2
             {
                 // セレクションデータバッファ作成
                 int vcnt = renderMesh.VertexCount;
-                using var positionList = new NativeArray<float3>(vcnt, Allocator.TempJob);
+                // Async builds can outlive TempJob's four-frame limit.
+                using var positionList = new NativeArray<float3>(vcnt, Allocator.Persistent);
                 //using var attributeList = new NativeArray<VertexAttribute>(vcnt, Allocator.TempJob);
 
                 // 頂点座標をクロス空間に変換する

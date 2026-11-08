@@ -413,7 +413,8 @@ namespace MagicaCloth2
         {
             localCenterPosition = new NativeReference<float3>(0, Allocator.Persistent);
 
-            using var fixedList = new NativeList<ushort>(VertexCount / 20 + 1, Allocator.TempJob);
+            // Async builds can outlive TempJob's four-frame limit.
+            using var fixedList = new NativeList<ushort>(VertexCount / 20 + 1, Allocator.Persistent);
             var job = new ProxyCreateFixedListAndAABBJob()
             {
                 vcnt = VertexCount,

@@ -560,12 +560,14 @@ Unity 联机入口
   按改动范围在当前场景检查输入、相机、动画、碰撞或联机行为，并恢复临时调整的编辑器状态。
 
 DOTween 编辑器兼容
+  DOTween 模块初始化、DOTweenAnimation 编辑器事件、预览管理器与 GUI 缓存的五个类型在 Unity 6.6+ 显式标注 NoAutoStaticsCleanup，保留插件现有初始化、订阅和清理流程，避免 Unity 静态生命周期分析重复报告 UAL0010/UAL0013。
   DOTween 1.3.045 在 Unity 7000.0.0a12/CoreCLR 下修正了 Editor/DOTweenEditor.dll 的两处旧 API：EditorUtils.IsValidBuildTargetGroup 中 ModuleManager 的反射程序集名由 UnityEditor.dll 改为 UnityEditor.CoreModule；GetAssemblyFilePath 改为 Path.GetFullPath(assembly.Location)，避免 CodeBase 返回 CoreLib 路径。分别解决自动 Setup 空引用和找不到插件/模块目录；其余编辑器逻辑和运行库保持原样。
   导入包中6份版本1的 DLL PluginImporter 元数据已通过 AssetDatabase.ForceReserializeAssets 升级并保留 GUID，避免 Unity 7 报低于最低支持版本。
   修补件使用新 MVID，供 Unity 重建回调 token 缓存；旧 DOTweenEditor.dll.mdb 与修补件不匹配，已移出 Assets，原 DLL、符号及验证工具备份在工作区 work/research/DOTweenImportAudit。
   升级或重新导入插件会覆盖该 DLL，届时检查新版是否已修复；不能只靠普通 C# 编译通过判断兼容，需验证编辑器 Setup 不再报错。
 
 Link 衣袖表现
+  MagicaCloth 异步网格构建可能跨越多帧；该构建链的临时原生缓冲区使用 Persistent 并由原有 using 及时释放，避免 TempJob 超过四帧寿命。同步编辑器入口仍保留各自原有分配方式；重新导入插件时需检查这些源码修补是否仍被保留。
   LinkPlayer.prefab 使用身体辅助骨修正、衣袖辅助骨修正和 MagicCloth 代理模拟；都属于 Unity 表现，不进入共享模拟、快照或网络协议。
   Animator 与位置 LateUpdate 完成后，ClothProxyDriver 在 MagicCloth.OnPreSimulation 恢复 17 根目标骨的绑定姿态，再调用 ClothPoseDriver 求值 8 个辅助姿态；模拟结束后按三角形绑定写回 8 根衣骨，避免上帧输出累积到下帧输入。
   BackCloth、ShoulderCloth、Sleeve、Sleeve_D 四组代理分别为 5/5/15/5 个粒子；拓扑、固定点、输入蒙皮权重和骨骼映射取自原版资源。Assets/GameAsset/Characters/Link/Cloth 下保存四个代理 Mesh；辅助曲线和绑定保存在预制体内，运行时不读取研究目录或 JSON。

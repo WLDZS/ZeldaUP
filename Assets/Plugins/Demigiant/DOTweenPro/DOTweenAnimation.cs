@@ -18,6 +18,9 @@ namespace DG.Tweening
     /// <summary>
     /// Attach this to a GameObject to create a tween
     /// </summary>
+#if UNITY_6000_6_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     [AddComponentMenu("DOTween/DOTween Animation")]
     public class DOTweenAnimation : ABSAnimationComponent
     {

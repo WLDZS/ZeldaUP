@@ -131,6 +131,7 @@ namespace MagicaCloth2
         /// <param name="transformIndices"></param>
         void ImportMeshType(RenderSetupData rsetup, int[] transformIndices, int uvChannel)
         {
+            // Async builds can outlive TempJob's four-frame limit; using still releases these buffers.
             // root bone
             skinRootIndex = transformIndices[rsetup.skinRootBoneIndex];
 
@@ -156,7 +157,7 @@ namespace MagicaCloth2
             if (meshData.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.Tangent))
             {
                 // 接線情報がメッシュに存在する
-                using var tangents = new NativeArray<Vector4>(vcnt, Allocator.TempJob);
+                using var tangents = new NativeArray<Vector4>(vcnt, Allocator.Persistent);
                 meshData.GetTangents(tangents);
                 // tangent変換(Vector4->float3)
                 localTangents.CopyFromWithTypeChangeStride(tangents);
@@ -198,7 +199,7 @@ namespace MagicaCloth2
             referenceIndices.AddRange(vcnt);
 
             // bone weights
-            using var startBoneWeightIndices = new NativeArray<int>(vcnt, Allocator.TempJob);
+            using var startBoneWeightIndices = new NativeArray<int>(vcnt, Allocator.Persistent);
 
             // 参照インデックスに連番を振る
             JobUtility.SerialNumberRun(referenceIndices.GetNativeArray(), vcnt);
