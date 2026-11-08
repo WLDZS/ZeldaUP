@@ -23,6 +23,9 @@ namespace Zelda.Editor.Skills
         private bool disposed;
         private readonly Dictionary<string, Transform> anchors = new(StringComparer.Ordinal);
         private GameObject model, sourcePrefab;
+        private ActorCueView cueView;
+        private bool showEffects;
+        private readonly Dictionary<int, (string Key, GameObject Instance, ParticleSystem[] Particles)> effects = new();
         private Transform[] bones = Array.Empty<Transform>();
         private Vector3[] positions, scales;
         private Quaternion[] rotations;
@@ -61,12 +64,13 @@ namespace Zelda.Editor.Skills
             : (Matrix4x4?)null;
         public float? NormalizedPhase { get; private set; }
         public void Refresh(SkillPreviewProfile profile, string skillKey, SkillConfigData skill,
-            string detectorKey, HitDetectorData detector, int tick)
+            string detectorKey, HitDetectorData detector, int tick, bool showEffects = false)
         {
             string content = profile != null ? JsonUtility.ToJson(profile) : "";
             bool changed = this.profile != profile || profileContent != content || sourcePrefab != (profile != null ? profile.Prefab : null);
             this.profile = profile; profileContent = content; sourcePrefab = profile != null ? profile.Prefab : null;
             this.skill = skill; this.detectorKey = detectorKey;
+            this.showEffects = showEffects;
             this.detector = detector; this.tick = Mathf.Clamp(tick, 0, Mathf.Max(0, skill?.DurationTicks ?? tick));
             if (disposed) return;
             if (changed) BuildModel();
@@ -84,6 +88,7 @@ namespace Zelda.Editor.Skills
                 catch (Exception error) { hurtboxError = "受击体配置无效：" + error.Message; }
             }
             Sample();
+            SampleEffects();
             if (changed) FrameModel();
         }
 
@@ -108,6 +113,7 @@ namespace Zelda.Editor.Skills
         {
             if (disposed) return;
             disposed = true;
+            ClearEffects();
             if (model != null) UnityEngine.Object.DestroyImmediate(model);
             model = null;
             viewport.Dispose();
@@ -115,6 +121,7 @@ namespace Zelda.Editor.Skills
 
         private void BuildModel()
         {
+            ClearEffects();
             if (model != null) UnityEngine.Object.DestroyImmediate(model);
             model = null; animator = null; bindingError = ""; weapons.Clear();
             anchors.Clear(); bones = Array.Empty<Transform>();
@@ -123,6 +130,7 @@ namespace Zelda.Editor.Skills
             PrefabUtility.UnpackPrefabInstance(model, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             model.hideFlags = HideFlags.DontSave;
             foreach (MonoBehaviour behaviour in model.GetComponentsInChildren<MonoBehaviour>(true)) behaviour.enabled = false;
+            cueView = model.GetComponentInChildren<ActorCueView>(true);
             foreach (Animator item in model.GetComponentsInChildren<Animator>(true)) item.enabled = false;
             foreach (Cloth cloth in model.GetComponentsInChildren<Cloth>(true)) cloth.enabled = false;
             animator = model.GetComponentInChildren<Animator>(true);
@@ -146,6 +154,57 @@ namespace Zelda.Editor.Skills
                     bindingError = "预览配置的武器对象或挂点不存在。"; continue;
                 }
                 weapons.Add((item, item.parent, drawn, stored, binding.InitiallyDrawn));
+            }
+        }
+
+        private void ClearEffects()
+        {
+            foreach (var effect in effects.Values)
+                if (effect.Instance != null) UnityEngine.Object.DestroyImmediate(effect.Instance);
+            effects.Clear();
+        }
+
+        private void SampleEffects()
+        {
+            foreach (var effect in effects.Values) effect.Instance.SetActive(false);
+            if (!showEffects || cueView == null || cueView.Library == null || skill == null || !string.IsNullOrEmpty(Status)) return;
+            for (int index = 0; index < skill.Modules.Count; index++)
+            {
+                var module = skill.Modules[index];
+                if (module.Type != "Vfx" || tick < module.StartTick || (module.Loop && tick >= module.EndTick)) continue;
+                var binding = cueView.Library.Find(module.CueKey);
+                if (binding?.Prefab == null) continue;
+                if (!effects.TryGetValue(index, out var effect) || effect.Key != module.CueKey)
+                {
+                    if (effect.Instance != null) UnityEngine.Object.DestroyImmediate(effect.Instance);
+                    var instance = preview.InstantiatePrefabInScene(binding.Prefab);
+                    instance.hideFlags = HideFlags.DontSave;
+                    foreach (MonoBehaviour behaviour in instance.GetComponentsInChildren<MonoBehaviour>(true)) behaviour.enabled = false;
+                    foreach (AudioSource audio in instance.GetComponentsInChildren<AudioSource>(true))
+                    { audio.Stop(); audio.playOnAwake = false; audio.mute = true; }
+                    effect = (module.CueKey, instance, instance.GetComponentsInChildren<ParticleSystem>(true));
+                    effects[index] = effect;
+                }
+                Transform anchor = cueView.ResolveSocket(binding.Socket);
+                effect.Instance.SetActive(true);
+                effect.Instance.transform.SetParent(binding.Follow ? anchor : null, false);
+                if (binding.Follow)
+                {
+                    effect.Instance.transform.localPosition = binding.LocalPosition;
+                    effect.Instance.transform.localRotation = Quaternion.Euler(binding.LocalEuler);
+                }
+                else effect.Instance.transform.SetPositionAndRotation(anchor.TransformPoint(binding.LocalPosition),
+                    anchor.rotation * Quaternion.Euler(binding.LocalEuler));
+                foreach (ParticleSystem particle in effect.Particles)
+                {
+                    particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    var main = particle.main;
+                    main.loop = module.Loop;
+                    if (binding.LocalParticles) main.simulationSpace = ParticleSystemSimulationSpace.Local;
+                    particle.useAutoRandomSeed = false;
+                    particle.randomSeed = 1;
+                    particle.Simulate((tick - module.StartTick + 1f) / 64f, false, true, false);
+                }
             }
         }
 

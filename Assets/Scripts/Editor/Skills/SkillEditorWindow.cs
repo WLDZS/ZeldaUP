@@ -324,7 +324,7 @@ namespace Zelda.Editor.Skills
             toolbar.AddToClassList("skill-workbar");
             var label = new Label("模块"); label.AddToClassList("skill-workbar-title"); toolbar.Add(label);
             var add = new ToolbarMenu { text = "添加模块" };
-            foreach (string type in new[] { "Animation", "Weapon", "Hit", "Move" })
+            foreach (string type in new[] { "Animation", "Vfx", "Audio", "Weapon", "Hit", "Move" })
             {
                 string moduleType = type;
                 var group = new SkillModuleData { Type = type }.GetGroup();
@@ -507,6 +507,10 @@ namespace Zelda.Editor.Skills
                         AddNonNegative("击退速度（米/秒）", module.KnockbackSpeedRaw, value => module.KnockbackSpeedRaw = value, "沿远离攻击来源的水平方向击退。");
                         AddNonNegative("向上速度（米/秒）", module.LaunchSpeedRaw, value => module.LaunchSpeedRaw = value, "击飞开始时的竖直速度。");
                     }
+                    var cues = GetPreviewCueLibrary();
+                    AddCueChoice("命中特效", module.ImpactVfxKey, cues, false, value => module.ImpactVfxKey = value, optional: true);
+                    AddCueChoice("命中音效", module.ImpactAudioKey, cues, true, value => module.ImpactAudioKey = value, optional: true);
+                    AddCueLibraryHint(cues);
                     inspector.Add(new Button(() => OpenDetector(module.DetectorKey)) { text = "编辑检测器" });
                 }
                 if (module.Type == "Animation")
@@ -516,6 +520,26 @@ namespace Zelda.Editor.Skills
                     var owner = animationSets.FirstOrDefault(set => set.SkillAnimations.Any(binding => binding.Key == module.AnimationKey));
                     if (owner != null)
                         inspector.Add(new Button(() => { Selection.activeObject = owner; EditorGUIUtility.PingObject(owner); }) { text = "查看动画配置" });
+                }
+                else if (module.Type == "Vfx" || module.Type == "Audio")
+                {
+                    var cues = GetPreviewCueLibrary();
+                    AddCueChoice("资源 Key", module.CueKey, cues, module.Type == "Audio", value => module.CueKey = value);
+                    var loop = new Toggle("循环播放")
+                    {
+                        value = module.Loop,
+                        tooltip = "循环时持续整个模块窗口，窗口结束或技能中断时停止；关闭时只在开始 Tick 触发一次。"
+                    };
+                    loop.RegisterValueChangedCallback(evt => Edit("修改循环播放", () => module.Loop = evt.newValue));
+                    inspector.Add(loop);
+                    var confirmed = new Toggle("等待权威确认")
+                    {
+                        value = module.ConfirmedOnly,
+                        tooltip = "启用后等待服务器确认再播放；关闭时可随本地预测立即播放。"
+                    };
+                    confirmed.RegisterValueChangedCallback(evt => Edit("修改播放确认", () => module.ConfirmedOnly = evt.newValue, refresh: false));
+                    inspector.Add(confirmed);
+                    AddCueLibraryHint(cues);
                 }
                 else if (module.Type == "Weapon")
                 {
@@ -673,6 +697,27 @@ namespace Zelda.Editor.Skills
             row.Add(button); inspector.Add(row);
         }
 
+        private CueLibrary GetPreviewCueLibrary() => previewProfile != null && previewProfile.Prefab != null
+            ? previewProfile.Prefab.GetComponentInChildren<ActorCueView>(true)?.Library : null;
+
+        private void AddCueChoice(string label, string value, CueLibrary library, bool audio, Action<string> assign, bool optional = false)
+        {
+            const string hint = "资源 Key 在角色 View 的提示库中绑定；技能配置只保存 Key。";
+            if (library == null) { AddText(label, value, assign, tooltip: hint); return; }
+            var keys = library.Entries.Where(entry => entry != null && (audio
+                    ? entry.AudioClips != null && entry.AudioClips.Any(clip => clip != null) : entry.Prefab != null))
+                .Select(entry => entry.Key).Where(entryKey => !string.IsNullOrWhiteSpace(entryKey)).ToArray();
+            AddChoice(label, value, optional ? keys.Prepend("") : keys, assign, hint);
+            if (!string.IsNullOrEmpty(value) && !keys.Contains(value, StringComparer.Ordinal))
+                inspector.Add(new HelpBox(label + "未在当前预览模型的提示库中绑定。", HelpBoxMessageType.Warning));
+        }
+
+        private void AddCueLibraryHint(CueLibrary library)
+        {
+            if (library == null)
+                inspector.Add(new HelpBox("预览模型未绑定提示库；资源 Key 需在角色 View 中绑定。", HelpBoxMessageType.Info));
+        }
+
         private IEnumerable<string> IdleKeys() => graph.Nodes.Where(value => string.IsNullOrEmpty(value.SkillKey)).Select(value => value.Key);
         private static Label Heading(string text) { var label = new Label(text); label.AddToClassList("skill-heading"); return label; }
 
@@ -733,7 +778,7 @@ namespace Zelda.Editor.Skills
             if (graphMode || skillPreview == null) return;
             var detector = PreviewDetector();
             skillPreview.SetHurtboxes(showHurtboxes, previewHurtbox);
-            skillPreview.Refresh(previewProfile, key, skill, detector.Key, detector.Data, previewTick);
+            skillPreview.Refresh(previewProfile, key, skill, detector.Key, detector.Data, previewTick, showEffects: true);
             if (previewStatus != null) previewStatus.text = string.IsNullOrEmpty(skillPreview.Status)
                 ? detector.Data == null && skill.Modules.Any(m => m.Type == "Hit") ? "请选择命中检测器"
                     : $"{previewTick} Tick · {(skillPreview.IsHitActive ? "Hit 生效" : "Hit 未生效")}" : skillPreview.Status;
@@ -800,6 +845,7 @@ namespace Zelda.Editor.Skills
         };
 
         internal static string ModuleName(string type) => type == "Animation" ? "动画" : type == "Hit" ? "命中"
+            : type == "Vfx" ? "特效" : type == "Audio" ? "音效"
             : type == "Weapon" ? "武器姿态" : type == "Move" ? "移动" : type;
 
         private void AddModule(string type)
@@ -807,7 +853,7 @@ namespace Zelda.Editor.Skills
             Edit("添加" + ModuleName(type) + "模块", () =>
             {
                 skill.Modules.Add(new SkillModuleData { Type = type, StartTick = 0,
-                    EndTick = type == "Weapon" ? 1 : Mathf.Max(1, skill.DurationTicks) });
+                    EndTick = type == "Weapon" || type == "Vfx" || type == "Audio" ? 1 : Mathf.Max(1, skill.DurationTicks) });
                 selectedModule = skill.Modules.Count - 1;
             });
         }

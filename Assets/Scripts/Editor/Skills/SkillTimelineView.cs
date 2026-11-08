@@ -69,8 +69,11 @@ namespace Zelda.Editor.Skills
             trackLabels.Clear();
             foreach (var row in rows)
             {
-                var label = new Label(row.ModuleIndex < 0 ? SkillEditorWindow.ModuleGroupName(row.Group)
-                    : SkillEditorWindow.ModuleName(modules[row.ModuleIndex].Type)) { pickingMode = PickingMode.Ignore };
+                var module = row.ModuleIndex < 0 ? null : modules[row.ModuleIndex];
+                string title = module == null ? SkillEditorWindow.ModuleGroupName(row.Group) : SkillEditorWindow.ModuleName(module.Type);
+                if (module != null && (module.Type == "Vfx" || module.Type == "Audio") && !string.IsNullOrEmpty(module.CueKey))
+                    title += " · " + module.CueKey;
+                var label = new Label(title) { pickingMode = PickingMode.Ignore };
                 label.AddToClassList("skill-timeline-track-label");
                 label.style.top = row.Y;
                 label.style.height = row.ModuleIndex < 0 ? GroupHeight : RowHeight;
@@ -134,7 +137,13 @@ namespace Zelda.Editor.Skills
                 int end = dragged == i ? previewEnd : module.EndTick;
                 float left = X(Mathf.Clamp(start, 0, duration)), right = X(Mathf.Clamp(end, 0, duration));
                 float barHeight = RowHeight - 8, top = y + (RowHeight - barHeight) * .5f;
-                painter.fillColor = i == selected ? selectionColor : moduleColor;
+                Color color = module.Type switch
+                {
+                    "Vfx" => Color.Lerp(moduleColor, selectionColor, .6f),
+                    "Audio" => Color.Lerp(moduleColor, selectionColor, .3f),
+                    _ => moduleColor
+                };
+                painter.fillColor = i == selected ? selectionColor : color;
                 painter.BeginPath(); painter.MoveTo(new Vector2(left, top));
                 painter.LineTo(new Vector2(Mathf.Max(left + 2, right), top));
                 painter.LineTo(new Vector2(Mathf.Max(left + 2, right), top + barHeight));
