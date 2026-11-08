@@ -1,0 +1,52 @@
+Link 人声调用映射核查
+
+源：work/romfs/SLink2/slink2.Product.100.bslnk.zs；Player 用户CRC=0x9fb57f53，文件偏移=5005064。
+完整顶层入口159组：155个PV根，3个口哨根，1个Dm_PV_ExitDragonMemory根。全部374条RuntimeAssetName=PV*叶记录对应336个唯一PV音频；再加3个口哨，共339个表内唯一音频名。
+PV叶GroupName分布：PlayerVoice 308、DemoDefault 54、Player 7、SystemDefault 5。不能只筛PlayerVoice，否则漏过场、冷热喘息和系统组人声。
+所有顶层组、每叶GroupName、原始条件、偏移、GUID及RuntimeAssetName数组保留在 VoiceMapping.json/topLevelGroups。
+
+动作到资源的已确认路径（AS Command → 实际BAEV Voice → SLink叶）：
+FaceCut [AS 1452] → PV004_00, PV004_01, PV004_02, PV004_03, PV002_00, PV002_01, PV002_02, PV000_00, PV000_01, PV000_02, PV000_03, PV000_04 → PV004_00, PV004_01, PV004_02, PV004_03, PV002_00, PV002_01, PV002_02, PV000_00, PV000_01, PV000_02, PV000_03, PV000_04
+VoiceCutSF [AS 2585] → PV005_00, PV005_01, PV003_00, PV003_01, PV001_00, PV001_01, PV001_02 → PV005_00, PV005_01, PV003_00, PV003_01, PV001_00, PV001_01, PV001_02
+FaceChargeAttack [AS 2476] → PV012_00, PV012_01, PV012_02, PV012_03, PV010, PV007 → PV012_00, PV012_01, PV012_02, PV012_03, PV010_00, PV010_01, PV010_02, PV007_00, PV007_01, PV007_02
+FaceChargeAttackF [AS 2505] → PV013 → PV013_00, PV013_01, PV013_02
+VoiceCutJump [AS 3812] → PV017, PV016, PV015 → PV017_00, PV017_01, PV016_00, PV016_01, PV015_01, PV015_02, PV015_03
+VoiceCutFall [AS 3879] → PV018 → PV018_00, PV018_01
+VoiceJump [AS 1629] → PV405, PV406 → PV405_00, PV405_01, PV405_02, PV406_00, PV406_01, PV406_02
+VoiceJumpLowGravity [AS 8522] → PV840 → PV840_00, PV840_01, PV840_02
+VoiceStep [AS 1971] → PV102_00, PV102_01, PV102_02, PV102_03 → PV102_00, PV102_01, PV102_02, PV102_03
+VoiceBackFlip [AS 2235] → PV103 → PV103_00, PV103_01, PV103_02, PV103_03
+FaceDamageS [AS 5013] → PV303, PV300 → PV303_00, PV303_01, PV300_00, PV300_01, PV300_02, PV300_03
+FaceDamageM [AS 1478] → PV301 → PV301_00, PV301_01, PV301_02, PV301_03
+FaceDamageL [AS 5351] → PV302, PV303 → PV302_00, PV302_01, PV302_02, PV302_03, PV303_00, PV303_01
+FaceDamageLStand [AS 3293] → PV316 → PV316_00, PV316_01
+FaceDamageShock [AS 6112] → PV306 → PV306_00, PV306_01
+VoiceLandDamage [AS 4810] → PV317 → PV317_00, PV317_01
+Dead [AS 6810] → PV314 → PV314_00, PV314_01
+DeadRagdoll [AS 6032] → PV313 → PV313_00, PV313_01
+HorseDead [AS 8164] → PV313 → PV313_00, PV313_01
+VoiceSwimDead [AS 6027] → PV315 → PV315_00, PV315_01
+VoiceWaitTired [AS 6377] → PV403_00, PV403_01 → 无完全同名SLink调用键；只确认同名RuntimeAssetName存在：PV403_00, PV403_01
+VoiceWaitCold [AS 6307] → PV600 → 无完全同名SLink调用键
+VoiceWaitHot [AS 6316] → PV601 → 无完全同名SLink调用键
+
+关键分支：
+FaceCut 的 WeaponType IntSelector：原始条件3→PV004_00..03；条件2→PV002_00..02；Default 0分支→PV000_00..04。此处不擅自赋予WeaponType数值枚举名称。
+VoiceCutSF：WeaponType条件3→PV005_00..01；条件2→PV003_00..01；Default 0分支→PV001_00..02。
+VoiceJump：LinearVelXZ原始区间0..3→PV405，3..9999及Default→PV406；Stamina true/false改变面部动画分支，不改变这两支Voice键。区间端点归属未运行验证。
+FaceDamageS：DamageTypeFire=true→PV303，false→PV300。FaceDamageM→PV301。FaceDamageL：DamageTypeFire=true→PV302，false→PV303。
+VoiceWaitTired：原AS RandomSelector两个权重均1的分支→BAEV PV403_00或PV403_01；当前SLink调用键实际为PV403_00_和PV403_01_（多一个末尾下划线），RuntimeAssetName同名。不能未经运行证实就补造调用别名。
+Dead：Nml_Die与Nml_Die_Run实际Voice均→PV314。其他死亡姿态有独立命令，不能把所有死亡归入同一键。
+
+SLink选择条件：大多数PV根为Random或Random2（类型1/2），子叶条件前8字节分别为容器类型和float权重；完整raw调用表、偏移、GUID及8字节解析都已保留。Random2不是Sequence，未推断其历史去重规则。
+conditionHex是旧reader输出的32字节look-ahead，只有头8字节属于此处随机条件，后续可能是邻记录，不能全当成分支字段。
+
+必须保留RuntimeAssetName而不能直接用调用键当文件名：
+PV429_02_Demo→PV429_02；PV728_00→PV307_01；PV602/PV602_00→PV102_03；PV611子叶→PV612_00/01；PV323子叶→PV302_00..03；Dm_PV_ExitDragonMemory→PV300_03。
+PV429_AS_00→@Blank，是静音分支，不对应WAV。
+CallHorse→Player_CallHorseFingerWhistle；ComeHere→Player_CallHorseFingerWhistleShort；StayHere→Player_CallHorseFingerWhistleStop。
+
+实际BAEV中仅与RuntimeAssetName同名但无完全同名SLink调用键：PV403_00, PV403_01。
+实际BAEV中当前SLink表完全找不到的Voice键：PV011_0, PV429, PV600, PV601。这些原值已保留，不补造别名。
+
+边界：静态资源与调用图证据；未运行原版、未试听、未把原始帧转换为64 Tick。voice.<rootKey>平铺绑定是可调用素材库，不代表恢复原版所有动作分支或触发时序。

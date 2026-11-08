@@ -1,0 +1,18 @@
+{
+  "bankMembers": 337,
+  "playerVoiceCalls": 378,
+  "playerVoiceAssets": 339,
+  "voiceGroups": 159,
+  "audio": 340,
+  "sourceStorage": {
+    "Stream": 258,
+    "BARS": 82
+  },
+  "channels": {
+    "1": 339,
+    "2": 1
+  },
+  "totalDuration": 197.33358333333334,
+  "missingReferencedAssets": [],
+  "failures": []
+}
