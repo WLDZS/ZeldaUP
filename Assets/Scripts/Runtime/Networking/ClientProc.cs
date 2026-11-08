@@ -17,12 +17,11 @@ using Zelda.Simulation.Physics;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
 /// <summary>KCP 连接、按帧输入上报，以及客户端预测、权威协调和快照恢复的运行适配。</summary>
-public sealed class ClientProc : SystemBaseProc
+public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
 {
     private const int MaxPendingFrameCount = 64;
 
-    // 所属根、连接配置与日志上下文
-    private readonly RootProc root;
+    // 连接配置与日志上下文
     private string serverAddress = string.Empty;
     private int serverPort;
     private UnityEngine.Object context;
@@ -53,12 +52,10 @@ public sealed class ClientProc : SystemBaseProc
     // 当前会话与模拟上下文
     public long PlayerId { get; private set; }
     public bool IsJoined => hasSnapshot;
-    public RootProc Root => root;
     public SimulationWorld World => Root.World;
 
     // 逻辑世界通知与本地玩家绑定；不依赖场景表现是否创建成功。
     private ActorBase localActor;
-    public event Action<SimulationWorld> WorldChanged;
     public event Action SnapshotRestoring;
     public event Action SimulationReconciled;
     public event Action<WorldSnapshot> StateConfirmed;
@@ -126,8 +123,6 @@ public sealed class ClientProc : SystemBaseProc
     public long SentInputCount { get; private set; }
     public long ReceivedBytes { get; private set; }
     public long SentBytes { get; private set; }
-
-    public ClientProc(RootProc root) => this.root = root;
 
     public bool Connect(string address, int port, IReadOnlyDictionary<string, ActorConfig> actorConfigs,
         SkillLibrary skills, string configHash, UnityEngine.Object context, PhysicsConfigLibrary physicsConfigs = null)
@@ -231,7 +226,6 @@ public sealed class ClientProc : SystemBaseProc
             PlayerId = joined.PlayerId;
             ConnectionStatus = "等待快照";
             Root.CreateWorld(actorConfigs, PlayerId, skills, physicsConfigs);
-            WorldChanged?.Invoke(World);
             prediction = new ClientPrediction(World, PlayerId);
             prediction.StateChecked += CheckStateHash;
         }
@@ -300,7 +294,7 @@ public sealed class ClientProc : SystemBaseProc
         }
     }
 
-    protected override void Update(TimeSpan elapsed)
+    public void Update(TimeSpan elapsed)
     {
         SimulationMilliseconds = 0;
         ReconciliationMilliseconds = 0;
@@ -406,7 +400,7 @@ public sealed class ClientProc : SystemBaseProc
         predictionLead.ResetClock(Root, nowTicks, World.Frame, ConfirmedFrame);
     }
 
-    protected override void LateUpdate(TimeSpan elapsed)
+    public void LateUpdate(TimeSpan elapsed)
     {
         // 本帧采样和新预测输入无需等到下一次画面 Update 才交给 KCP。
         client?.TickOutgoing();
@@ -481,18 +475,21 @@ public sealed class ClientProc : SystemBaseProc
             predictionLead = null;
             PlayerId = 0;
             UpdateLocalActor();
-            WorldChanged?.Invoke(null);
         }
     }
 
     public void Disconnect()
     {
-        bool hadClient = client != null;
-        client?.Disconnect();
+        if (IsDestroyed) return;
+        var connection = client;
         client = null;
-        ClearWorld();
-        if (hadClient) ConnectionStatus = "已停止";
-        context = null;
+        try { connection?.Disconnect(); }
+        finally
+        {
+            ClearWorld();
+            if (connection != null) ConnectionStatus = "已停止";
+            context = null;
+        }
     }
 
     protected override void Destroy() => Disconnect();

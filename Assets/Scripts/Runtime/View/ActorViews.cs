@@ -11,7 +11,7 @@ using Zelda.Simulation.Snapshots;
 using Zelda.Simulation.World;
 
 /// <summary>客户端根持有的表现系统；拥有当前世界的 View、确认时间线和相机目标通知。</summary>
-public sealed class ActorViews : SystemBaseProc
+public sealed class ActorViews : SystemBaseProc, IFrameUpdate
 {
     // 世界资源与本地玩家通知
     private SimulationWorld world;
@@ -162,7 +162,7 @@ public sealed class ActorViews : SystemBaseProc
         catch (Exception error) { ReportError(error); }
     }
 
-    protected override void Update(TimeSpan elapsed)
+    public void Update(TimeSpan elapsed)
     {
         try
         {

@@ -7,7 +7,7 @@ using Zelda.Simulation.Components;
 using Zelda.Simulation.Math;
 
 /// <summary>本地输入系统：保存设备来源、角色绑定与待发送命令；不写入模拟状态。</summary>
-public sealed class InputProc : SystemBaseProc
+public sealed class InputProc : SystemBaseProc, IFrameUpdate
 {
     // 设备与相机输入
     private PlayerInputReader reader;
@@ -38,7 +38,7 @@ public sealed class InputProc : SystemBaseProc
         Blackboard.Clear();
     }
 
-    protected override void Update(TimeSpan elapsed)
+    public void Update(TimeSpan elapsed)
     {
         Blackboard.SetLookInput(reader == null ? Vector2.zero : reader.ReadLookInput());
     }

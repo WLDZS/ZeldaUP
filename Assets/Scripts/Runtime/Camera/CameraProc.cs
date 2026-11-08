@@ -7,7 +7,7 @@ using UnityEngine;
 /// 相机管理器：读取输入黑板，控制跟随目标的视角。
 /// 相机位置、阻尼和避障由 Cinemachine 计算。
 /// </summary>
-public sealed class CameraProc : SystemBaseProc
+public sealed class CameraProc : SystemBaseProc, IFrameUpdate
 {
     private readonly InputProc input;
     public override int UpdateOrder => -50;
@@ -62,7 +62,7 @@ public sealed class CameraProc : SystemBaseProc
     }
 
     /// <summary>每帧在输入读取之后、Cinemachine 更新之前调用一次。</summary>
-    protected override void Update(TimeSpan elapsed)
+    public void Update(TimeSpan elapsed)
     {
         if (VirtualCamera == null) return;
         // LookInput 已经是本帧鼠标位移或换算后的触摸位移，不乘 deltaTime。

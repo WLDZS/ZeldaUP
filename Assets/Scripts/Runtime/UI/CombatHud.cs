@@ -58,7 +58,7 @@ public sealed class CombatHud : MonoBehaviour
     private void Connect()
     {
         if (subscribed) return;
-        root.Client.WorldChanged += WorldChanged;
+        root.WorldChanged += WorldChanged;
         root.Client.SnapshotRestoring += ClearHud;
         subscribed = true;
         ClearHud();
@@ -67,7 +67,7 @@ public sealed class CombatHud : MonoBehaviour
     private void Disconnect()
     {
         if (!subscribed) return;
-        root.Client.WorldChanged -= WorldChanged;
+        root.WorldChanged -= WorldChanged;
         root.Client.SnapshotRestoring -= ClearHud;
         subscribed = false;
     }
@@ -90,7 +90,7 @@ public sealed class CombatHud : MonoBehaviour
     private void LateUpdate()
     {
         if (root == null) return;
-        SimulationWorld current = root.Client.World;
+        SimulationWorld current = root.World;
         if (!ReferenceEquals(world, current))
         {
             ClearHud();
