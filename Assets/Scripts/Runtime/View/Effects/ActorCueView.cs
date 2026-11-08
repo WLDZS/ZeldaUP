@@ -142,8 +142,10 @@ public sealed class ActorCueView : ActorView, IDisposable
         if (current != null && library != null)
             for (int i = 0; i < current.Config.Modules.Count; i++)
                 if (current.Config.Modules[i] is CueModuleConfig cue && cue.Loop
-                    && current.ElapsedTicks > cue.StartTick && current.ElapsedTicks < cue.EndTick
-                    && (!cue.ConfirmedOnly || cursor - current.ElapsedTicks + 1 + cue.StartTick <= ConfirmedFrame))
+                    && current.ElapsedTicks > cue.StartTick && (current.ElapsedTicks < cue.EndTick
+                        || (current.Config.WaitForGrounded && current.ElapsedTicks == current.Config.DurationTicks
+                            && cue.EndTick == current.Config.DurationTicks))
+                    && (!cue.ConfirmedOnly || current.StartFrame + cue.StartTick <= ConfirmedFrame))
                 {
                     desiredLoops.Add(i);
                     if (loops.ContainsKey(i)) continue;

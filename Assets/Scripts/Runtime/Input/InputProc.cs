@@ -21,6 +21,7 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
     private long playerId;
     private long jumpSequence;
     private long attackSequence;
+    private bool blockHeldAttack;
     private int clearedFrame = -1;
 
     internal void SetReader(PlayerInputReader value)
@@ -65,10 +66,13 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         }
         if (reader.AttackPressed) RequestAttack(reader);
         if (reader.JumpPressed) RequestJump(reader);
-        return CreateMove(reader.MoveInput, reader.RunPressed || reader.MoveUsesAnalog, movementForward);
+        bool attackHeld = reader.AttackHeld;
+        if (!attackHeld) blockHeldAttack = false;
+        return CreateMove(reader.MoveInput, reader.RunPressed || reader.MoveUsesAnalog, movementForward,
+            attackHeld && !blockHeldAttack);
     }
 
-    private PlayerMove CreateMove(Vector2 move, bool runPressed, Vector3 cameraForward)
+    private PlayerMove CreateMove(Vector2 move, bool runPressed, Vector3 cameraForward, bool attackHeld)
     {
         // 模拟摇杆的完整范围对应跑步速度；键盘仍以 Shift 选择走跑。
         move = Vector2.ClampMagnitude(move, 1f);
@@ -80,7 +84,8 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         // 原位快照恢复可能推进模拟序号；没有新 Tick 时仍保留已采集的按下请求。
         jumpSequence = System.Math.Max(jumpSequence, inputState.JumpSequence);
         attackSequence = System.Math.Max(attackSequence, inputState.AttackSequence);
-        return new PlayerMove(playerId, fixedDirection.X, fixedDirection.Z, runPressed, jumpSequence, attackSequence);
+        return new PlayerMove(playerId, fixedDirection.X, fixedDirection.Z, runPressed, jumpSequence, attackSequence,
+            attackHeld: attackHeld);
     }
 
     /// <summary>键盘、手柄和触屏按钮共用的跳跃入口；序号保留到后续逻辑帧消费。</summary>
@@ -95,12 +100,15 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
     {
         if (reader != source || inputState == null || !source.CanReadInput || Time.frameCount == clearedFrame) return;
         attackSequence = checked(System.Math.Max(attackSequence, inputState.AttackSequence) + 1);
+        blockHeldAttack = false;
     }
 
     public void ClearLocalInput()
     {
         jumpSequence = inputState?.JumpSequence ?? 0;
         attackSequence = inputState?.AttackSequence ?? 0;
+        // 换角色或清理输入后，仍按住的旧触点必须先松手，不能继承为新角色的蓄力。
+        blockHeldAttack = true;
         clearedFrame = Time.frameCount;
     }
 

@@ -1114,8 +1114,8 @@ GameObject:
   - component: {fileID: 767251287231141182}
   - component: {fileID: 7938262464149341842}
   - component: {fileID: 2406750473330649530}
-  - component: {fileID: 7857588682084600995}
   - component: {fileID: 1617993225505857086}
+  - component: {fileID: 7376233004761352652}
   m_Layer: 5
   m_Name: AttackButton
   m_TagString: Untagged
@@ -1182,7 +1182,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &7857588682084600995
+--- !u!114 &1617993225505857086
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1191,9 +1191,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 5761700820556942805}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: f657e0cfc2c9540279dffec183409df6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::TouchControlFeedback
+  visual: {fileID: 4337194998874461257}
+  visibility: {fileID: 2225277836611761178}
+  idleOpacity: 0.4
+  pressedScale: 0.96
+  pressDuration: 0.08
+  releaseDuration: 0.22
+--- !u!114 &7376233004761352652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5761700820556942805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b4b77eabfa2845298ebbba5c7c269ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MobilePressButton
   m_Navigation:
     m_Mode: 0
     m_WrapAround: 0
@@ -1226,24 +1244,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1617993225505857086
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5761700820556942805}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f657e0cfc2c9540279dffec183409df6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TouchControlFeedback
-  visual: {fileID: 4337194998874461257}
-  visibility: {fileID: 2225277836611761178}
-  idleOpacity: 0.4
-  pressedScale: 0.96
-  pressDuration: 0.08
-  releaseDuration: 0.22
 --- !u!1 &5923462249252922182
 GameObject:
   m_ObjectHideFlags: 0
@@ -1515,7 +1515,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MobileControls
   safeArea: {fileID: 4659952189840514075}
   moveStick: {fileID: 3544057788592831193}
-  attackButton: {fileID: 7857588682084600995}
+  attackButton: {fileID: 7376233004761352652}
   jumpButton: {fileID: 3946452500577992381}
   feedbacks:
   - {fileID: 1617993225505857086}

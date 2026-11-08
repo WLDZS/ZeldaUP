@@ -30,6 +30,8 @@ public sealed class CharacterAnimSet : ScriptableObject
         public float ClipEndNormalized;
         [Min(0f), InspectorName("进入混合时间 (s)"), Tooltip("从其他技能状态进入时使用；零为直接切换。回滚定位仍直接恢复相位。")]
         public float EntryBlendTime;
+        [InspectorName("循环播放"), Tooltip("按实际片段长度和结束进度循环；时间轴结束后保持技能时仍沿逻辑帧推进。")]
+        public bool Loop;
         [InspectorName("移动时状态路径"), Tooltip("可选：移动时使用同一技能相位播放的状态。")]
         public string MovingState;
         [Min(0), InspectorName("移动时控制器层")]
@@ -141,6 +143,8 @@ public sealed class CharacterAnimSet : ScriptableObject
 
             if (!string.IsNullOrEmpty(binding.MovingState) && (string.IsNullOrWhiteSpace(binding.MovingState) || binding.MovingLayer < 0))
                 throw new InvalidOperationException($"动画配置 {name} 的移动技能状态或层无效。");
+            if (binding.Loop && (Array.Find(Clips, slot => slot.Original == binding.Clip).Replacement ?? binding.Clip).length <= 0f)
+                throw new InvalidOperationException($"动画配置 {name} 的循环技能片段长度必须大于零。");
         }
 
         var weaponLayers = new HashSet<string>(StringComparer.Ordinal);

@@ -517,6 +517,11 @@ namespace Zelda.Editor.Skills
                 {
                     AddChoice("动画", module.AnimationKey, animationSets.SelectMany(set => set.SkillAnimations)
                         .Select(binding => binding.Key), value => module.AnimationKey = value);
+                    AddInt("循环周期 (Tick)", module.AnimationLoopTicks, value => module.AnimationLoopTicks = value, refreshWorkspace: true,
+                        tooltip: "0 为单次；正值表示共享姿态与动画按此周期循环，周期必须由当前窗口完整覆盖。每秒64 Tick。");
+                    if (module.AnimationLoopTicks > 0)
+                        AddInt("循环起始 Tick", module.AnimationLoopOffsetTicks, value => module.AnimationLoopOffsetTicks = value,
+                            tooltip: "从循环中的指定相位开始采样，必须小于循环周期；用于阶段切换时保持动作连续。");
                     var owner = animationSets.FirstOrDefault(set => set.SkillAnimations.Any(binding => binding.Key == module.AnimationKey));
                     if (owner != null)
                         inspector.Add(new Button(() => { Selection.activeObject = owner; EditorGUIUtility.PingObject(owner); }) { text = "查看动画配置" });
@@ -618,7 +623,7 @@ namespace Zelda.Editor.Skills
             {
                 int index = i; var edge = node.Transitions[i];
                 var button = new Button(() => { selectedTransition = index; RefreshSelection(); })
-                    { text = $"{edge.Input} → {edge.ToNodeKey}", tooltip = $"顺序 {i + 1}，优先级 {edge.Priority}" };
+                    { text = $"{(edge.Automatic ? "自动" : edge.Input)} → {edge.ToNodeKey}", tooltip = $"顺序 {i + 1}，优先级 {edge.Priority}" };
                 button.AddToClassList("skill-transition-row"); inspector.Add(button);
             }
         }
@@ -628,10 +633,14 @@ namespace Zelda.Editor.Skills
             inspector.Add(Heading("转换"));
             var source = new Label(node.Key + " → " + edge.ToNodeKey); source.AddToClassList("skill-subtitle"); inspector.Add(source);
             AddChoice("目标节点", edge.ToNodeKey, graph.Nodes.Select(value => value.Key), value => edge.ToNodeKey = value);
-            AddText("输入标识", edge.Input, value => edge.Input = value, refresh: true);
+            var automatic = new Toggle("自动转换") { value = edge.Automatic, tooltip = "窗口内条件满足时自动转换，不需要新的输入。" };
+            automatic.RegisterValueChangedCallback(evt => Edit("修改转换触发", () => edge.Automatic = evt.newValue));
+            inspector.Add(automatic);
+            if (!edge.Automatic) AddText("输入标识", edge.Input, value => edge.Input = value, refresh: true);
             bool idle = string.IsNullOrEmpty(node.SkillKey);
-            AddInt("缓冲开始", edge.BufferStartTick, value => edge.BufferStartTick = value, enabled: !idle || edge.BufferStartTick != 0,
-                tooltip: "相对来源技能的 Tick；从此时开始接收缓存输入。");
+            if (!edge.Automatic)
+                AddInt("缓冲开始", edge.BufferStartTick, value => edge.BufferStartTick = value, enabled: !idle || edge.BufferStartTick != 0,
+                    tooltip: "相对来源技能的 Tick；从此时开始接收缓存输入。");
             AddInt("切换开始", edge.TransitionStartTick, value => edge.TransitionStartTick = value, enabled: !idle || edge.TransitionStartTick != 0,
                 tooltip: "相对来源技能的 Tick；不能早于缓冲开始。");
             var unbounded = new Toggle("随技能结束") { value = edge.TransitionEndTick == int.MaxValue,

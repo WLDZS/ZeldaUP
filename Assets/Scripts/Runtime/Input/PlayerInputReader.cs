@@ -15,6 +15,8 @@ public sealed class PlayerInputReader : MonoBehaviour
     // UI 拖拽屏蔽
     private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
     private bool draggingUI;
+    private bool mouseAttackHeld;
+    private bool mouseAttackBlocked;
     private int lookTouchId = -1;
     private bool paused;
     private MobileControls mobileControls;
@@ -30,19 +32,22 @@ public sealed class PlayerInputReader : MonoBehaviour
         moveAction.activeControl?.device is Gamepad || moveAction.activeControl?.device is Joystick;
     internal bool RunPressed => runAction.IsPressed();
     internal bool JumpPressed => jumpAction.WasPressedThisFrame();
+    internal bool AttackHeld => mouseAttackHeld || (mobileControls != null && mobileControls.AttackHeld);
     internal bool CanReadInput => isActiveAndEnabled && Application.isFocused && !paused && rootProc.Root.IsRunning;
     internal bool AttackPressed
     {
         get
         {
             var mouse = Mouse.current;
-            return mouse != null && mouse.leftButton.wasPressedThisFrame && !IsOverUI(mouse.position.ReadValue());
+            return mouse != null && mouse.leftButton.wasPressedThisFrame && mouseAttackHeld;
         }
     }
 
     private void OnEnable()
     {
         draggingUI = false;
+        mouseAttackHeld = false;
+        mouseAttackBlocked = Mouse.current?.leftButton.isPressed == true;
         lookTouchId = -1;
         moveAction = InputSystem.actions.FindAction("Player/Move", throwIfNotFound: true);
         runAction = InputSystem.actions.FindAction("Player/Sprint", throwIfNotFound: true);
@@ -58,6 +63,7 @@ public sealed class PlayerInputReader : MonoBehaviour
         if (!CanReadInput)
         {
             draggingUI = false;
+            mouseAttackHeld = false;
             lookTouchId = -1;
             return Vector2.zero;
         }
@@ -96,10 +102,18 @@ public sealed class PlayerInputReader : MonoBehaviour
         if (mouse != null)
         {
             if (mouse.leftButton.wasPressedThisFrame)
+            {
                 draggingUI = IsOverUI(mouse.position.ReadValue());
+                mouseAttackHeld = !draggingUI && !mouseAttackBlocked;
+            }
             if (!mouse.leftButton.isPressed)
+            {
                 draggingUI = false;
+                mouseAttackHeld = false;
+                mouseAttackBlocked = false;
+            }
         }
+        else mouseAttackHeld = false;
         // 从 UI 开始的鼠标拖拽不转动镜头，拖出摇杆区域后仍保持屏蔽，直到松手。
         return mouse != null && !draggingUI ? mouse.delta.ReadValue() : Vector2.zero;
     }
@@ -118,6 +132,7 @@ public sealed class PlayerInputReader : MonoBehaviour
     private void OnDisable()
     {
         draggingUI = false;
+        mouseAttackHeld = false;
         lookTouchId = -1;
         stoppedSubscription?.Dispose();
         stoppedSubscription = null;
@@ -145,6 +160,9 @@ public sealed class PlayerInputReader : MonoBehaviour
     private void ClearDeviceInput()
     {
         draggingUI = false;
+        mouseAttackHeld = false;
+        // 焦点恢复时设备同步可能产生按下边沿；旧长按必须先松开再接受。
+        mouseAttackBlocked = true;
         lookTouchId = -1;
         mobileControls?.ResetControls();
         rootProc.Root.Input.Blackboard.Clear();

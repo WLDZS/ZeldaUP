@@ -30,6 +30,7 @@ public sealed class MobileControls : MonoBehaviour
     private Rect lastSafeArea;
     private Vector2Int lastScreenSize;
     private PlayerInputReader reader;
+    internal bool AttackHeld => attackButton is MobilePressButton button && button.IsHeld;
 
     private void Awake()
     {
@@ -104,6 +105,7 @@ public sealed class MobileControls : MonoBehaviour
         // 切到后台时可能收不到松手事件，主动归零，避免返回后继续移动。
         moveStick.ResetInput();
         jumpButton.ResetPress();
+        if (attackButton is MobilePressButton button) button.ResetPress();
         var pointer = new PointerEventData(EventSystem.current);
         attackButton.OnPointerUp(pointer);
         attackButton.OnPointerExit(pointer);

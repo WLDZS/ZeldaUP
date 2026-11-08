@@ -303,7 +303,10 @@ namespace Zelda.Editor.Skills
                     foreach (var slot in selectedSet.Clips ?? Array.Empty<CharacterAnimSet.ClipBinding>())
                         if (slot.Original == clip && slot.Replacement != null) { clip = slot.Replacement; break; }
                     int sampleTick = skill.WaitForGrounded ? Math.Min(tick, skill.DurationTicks - 1) : tick;
-                    float phase = (float)(sampleTick - module.StartTick) / (module.EndTick - module.StartTick);
+                    int localTick = sampleTick - module.StartTick;
+                    float phase = module.AnimationLoopTicks > 0
+                        ? (float)((module.AnimationLoopOffsetTicks + localTick) % module.AnimationLoopTicks) / module.AnimationLoopTicks
+                        : (float)localTick / (module.EndTick - module.StartTick);
                     float end = b.ClipEndNormalized <= 0 ? 1f : b.ClipEndNormalized;
                     NormalizedPhase = Mathf.Clamp01(phase) * end;
                     if (b.Layer == 0) clip.SampleAnimation(animator.gameObject, NormalizedPhase.Value * clip.length);
@@ -323,7 +326,8 @@ namespace Zelda.Editor.Skills
                 {
                     Fix64 speed = Fix64.Zero;
                     foreach (var move in moves)
-                        if (t >= move.StartTick && t < move.EndTick) speed = move.GetSpeed(t - move.StartTick);
+                        if (t >= move.StartTick && t < move.EndTick)
+                            speed = move.GetSpeed(t - move.StartTick);
                     distance += speed * step;
                 }
                 Vector3 forward = Vector3.ProjectOnPlane(model.transform.forward, Vector3.up).normalized;

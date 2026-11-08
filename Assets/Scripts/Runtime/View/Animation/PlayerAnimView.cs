@@ -197,7 +197,11 @@ public sealed class PlayerAnimView : ActorView, IDisposable
                     // 保持最后一个逻辑采样点，与受击挂点轨迹的 elapsed - 1 索引一致。
                     float phase = skill.ElapsedTicks == skill.Config.DurationTicks ? (duration - 1f) / duration
                         : animation.IsPlaying ? (animation.ElapsedTicks - 1f + fraction) / duration : 0f;
-                    _animationPlayer.ApplySkill(animation.Config.AnimationKey, phase, deltaTime, snap);
+                    // 循环进度来自共享模块快照，与命中挂点使用同一个周期。
+                    float loopPhase = animation.Config.LoopTicks > 0
+                        ? (animation.Config.LoopOffsetTicks + Mathf.Max(0f, animation.ElapsedTicks - 1f + fraction))
+                            / animation.Config.LoopTicks : -1f;
+                    _animationPlayer.ApplySkill(animation.Config.AnimationKey, phase, deltaTime, snap, loopPhase);
                     return;
                 }
         _animationPlayer.ApplySkill(null, 0f, deltaTime, snap);

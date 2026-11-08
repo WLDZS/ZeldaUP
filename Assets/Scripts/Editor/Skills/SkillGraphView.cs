@@ -326,7 +326,7 @@ namespace Zelda.Editor.Skills
                     string target = transition?.ToNodeKey ?? "";
                     bool missing = string.IsNullOrWhiteSpace(target) || !positions.ContainsKey(target);
                     var row = new VisualElement(); row.AddToClassList("skill-graph-row");
-                    string name = string.IsNullOrEmpty(transition?.Input) ? "未设置输入" : transition.Input;
+                    string name = transition?.Automatic == true ? "自动" : string.IsNullOrEmpty(transition?.Input) ? "未设置输入" : transition.Input;
                     var button = new Button(() => TransitionSelected?.Invoke(key, index))
                     { text = name + " → " + (missing ? "缺失: " : "") + (string.IsNullOrEmpty(target) ? "未设置" : target),
                         tooltip = "点击编辑转换，拖动右侧端口重连目标" };

@@ -76,6 +76,20 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 3589b36b19dd8cb2893b680d7e7bea48, type: 2}
   - Original: {fileID: 7400000, guid: 005957714617b343d89ec29f01b1b692, type: 2}
     Replacement: {fileID: 7400000, guid: 005957714617b343d89ec29f01b1b692, type: 2}
+  - Original: {fileID: 7400000, guid: 834838603d3bb42cda2002754ab281da, type: 2}
+    Replacement: {fileID: 7400000, guid: 834838603d3bb42cda2002754ab281da, type: 2}
+  - Original: {fileID: 7400000, guid: 31943ef2ad7a3422585bb8557247e36b, type: 2}
+    Replacement: {fileID: 7400000, guid: 31943ef2ad7a3422585bb8557247e36b, type: 2}
+  - Original: {fileID: 7400000, guid: 2930fe3a194d34e11af2d024bef14bef, type: 2}
+    Replacement: {fileID: 7400000, guid: 2930fe3a194d34e11af2d024bef14bef, type: 2}
+  - Original: {fileID: 7400000, guid: 747bef03dce2d45d9be462ec46eaeab0, type: 2}
+    Replacement: {fileID: 7400000, guid: 747bef03dce2d45d9be462ec46eaeab0, type: 2}
+  - Original: {fileID: 7400000, guid: 6a41e4964f3df44ea9918394915380c8, type: 2}
+    Replacement: {fileID: 7400000, guid: 6a41e4964f3df44ea9918394915380c8, type: 2}
+  - Original: {fileID: 7400000, guid: ce054dab6092646078792d9421211dbe, type: 2}
+    Replacement: {fileID: 7400000, guid: ce054dab6092646078792d9421211dbe, type: 2}
+  - Original: {fileID: 7400000, guid: 014fa8429b7e147ef885f7d03ea7e96d, type: 2}
+    Replacement: {fileID: 7400000, guid: 014fa8429b7e147ef885f7d03ea7e96d, type: 2}
   SkillAnimations:
   - Key: sword_attack_01
     State: Base Layer.Skill_sword_attack_01
@@ -83,6 +97,7 @@ MonoBehaviour:
     Layer: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
+    Loop: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_attack_02
@@ -91,6 +106,7 @@ MonoBehaviour:
     Layer: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
+    Loop: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_attack_03
@@ -99,6 +115,7 @@ MonoBehaviour:
     Layer: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
+    Loop: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_attack_04
@@ -107,6 +124,7 @@ MonoBehaviour:
     Layer: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
+    Loop: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_attack_run
@@ -115,6 +133,7 @@ MonoBehaviour:
     Layer: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
+    Loop: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_draw
@@ -123,6 +142,7 @@ MonoBehaviour:
     Layer: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
+    Loop: 0
     MovingState: WeaponUpper.Skill_sword_draw_moving
     MovingLayer: 1
   - Key: sword_draw_run
@@ -131,6 +151,7 @@ MonoBehaviour:
     Layer: 1
     ClipEndNormalized: 0.375
     EntryBlendTime: 0
+    Loop: 0
     MovingState: 
     MovingLayer: 0
   - Key: sword_sheath_run
@@ -139,6 +160,7 @@ MonoBehaviour:
     Layer: 1
     ClipEndNormalized: 0.5416667
     EntryBlendTime: 0
+    Loop: 0
     MovingState: 
     MovingLayer: 0
   - Key: damage_small_front
@@ -147,6 +169,7 @@ MonoBehaviour:
     Layer: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
+    Loop: 0
     MovingState: 
     MovingLayer: 0
   - Key: damage_large_front
@@ -155,6 +178,7 @@ MonoBehaviour:
     Layer: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.08
+    Loop: 0
     MovingState: 
     MovingLayer: 0
   - Key: damage_getup_front
@@ -163,6 +187,70 @@ MonoBehaviour:
     Layer: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.12
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+  - Key: sword_charge_start
+    State: Base Layer.Skill_sword_charge_start
+    Clip: {fileID: 7400000, guid: 31943ef2ad7a3422585bb8557247e36b, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.08
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+  - Key: sword_charge_wait
+    State: Base Layer.Skill_sword_charge_wait
+    Clip: {fileID: 7400000, guid: 2930fe3a194d34e11af2d024bef14bef, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.08
+    Loop: 1
+    MovingState: 
+    MovingLayer: 0
+  - Key: sword_charge_release
+    State: Base Layer.Skill_sword_charge_release
+    Clip: {fileID: 7400000, guid: 834838603d3bb42cda2002754ab281da, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.08
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+  - Key: sword_jump_start
+    State: Base Layer.Skill_sword_jump_start
+    Clip: {fileID: 7400000, guid: 014fa8429b7e147ef885f7d03ea7e96d, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.08
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+  - Key: sword_jump_dive
+    State: Base Layer.Skill_sword_jump_dive
+    Clip: {fileID: 7400000, guid: 747bef03dce2d45d9be462ec46eaeab0, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.08
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+  - Key: sword_jump_loop
+    State: Base Layer.Skill_sword_jump_loop
+    Clip: {fileID: 7400000, guid: ce054dab6092646078792d9421211dbe, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.08
+    Loop: 1
+    MovingState: 
+    MovingLayer: 0
+  - Key: sword_jump_land
+    State: Base Layer.Skill_sword_jump_land
+    Clip: {fileID: 7400000, guid: 6a41e4964f3df44ea9918394915380c8, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.08
+    Loop: 0
     MovingState: 
     MovingLayer: 0
   WeaponLayer: WeaponUpper

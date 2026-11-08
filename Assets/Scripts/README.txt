@@ -54,6 +54,7 @@ Runtime/：依赖 Unity 的客户端适配与表现代码。
                  ClothPoseDriver 按配置曲线修正肩袖及身体辅助骨；ClothProxyDriver 把 MagicCloth 代理网格的模拟结果写回衣骨。
                  Effects/CueLibrary 保存 Key 到粒子预制体、音频变体、挂点及局部偏移的绑定；ActorCueView 在动画求值后播放技能提示。
                  CuePlayer 管理本地播放实例与可配置AudioChannel；同角色Voice声道互斥，武器和脚步仍可叠音。ParticleEffectPlayer 保留预制体独立声画播放，技能分开配置声画时关闭内嵌音频，避免叠音。
+                 ParticleEmitterSpace 只为带发射器旋转曲线的粒子提供当前局部SRT，使已经烘入世界空间的网格顶点围绕自身旋转；不写回模拟。
                  SkillCuePlayback 复制确认帧提示并按显示游标播放；本人挥刀可预测，实际命中提示等待确认。回滚取消失效实例，完整快照不补播旧声音；循环按当前显示技能窗口恢复。
                  MovementCueView 按配置的 Animator 状态、循环相位和速度区间播放脚步，并根据显示接地状态播放起跳、落地；起跳可按速度追加人声，统一复用所属ActorCueView播放器，不反向修改共享模拟。
                  RibbonTrail 由可配置的两端挂点与采样时间生成世界空间尾迹；编辑器重采样复用同一网格实现。命中提示的位置与朝向来源分别配置，使用共享接触信息与查询参考旋转，不从目标Body骨骼推测。
@@ -68,8 +69,10 @@ Editor/：仅编辑器使用的工具。
   Animation/  动画配置 Inspector 与动画导入工具。
   Effects/    LinkEffectAssetBuilder 通过菜单 Tools/Zelda/特效/导入 Link 特效与音效，将 output/Link/Effects 的离线资源导入 Assets/GameAsset/Effects/Link。
                  菜单 Tools/Zelda/音频/导入 Link 人声，将 output/Link/Voice 的340条完整人声/口哨及动作来源索引导入 Assets/GameAsset/Characters/Link/Audio/Voice；保留原声道，供现有CueLibrary配置，不自动改变技能触发。
-                 Prefabs/Attack、Movement 保存42个独立预制体，其中40个配置音效；同目录保存276条完整音效、97组纹理及材质、元数据。
-                 当前角色的声画与人声由CueLibrary、角色预制体和共享技能JSON绑定；普通剑命中通过LinkImpactEffectSetup按原12层记录重建。资源仅显式执行导入/重建时生成，进入Play或构建不会重新提取。提取说明见output/Link/Effects/README.txt。
+                 Prefabs/Attack、Movement 保存45个独立预制体，其中43个配置音效；同目录保存280条完整音效、97组纹理及材质、元数据。
+                 Tools/Zelda/特效/重建蓄力与旋斩单独更新SwordChargeLevel1/2/3和SwordChargedSpin，保留GUID；移植原网格、顶点色、UV1、离散帧表及发射器曲线，原单位标定与CPU矩阵组合仍为明确适配。开始/保持阶段的原生粒子或材质链尚未确认，不自动改技能。
+                 当前角色的声画与人声由CueLibrary、角色预制体和共享技能JSON绑定；普通剑命中通过LinkImpactEffectSetup按原12层记录重建，并按源ShaderIndex配置已解码的颜色/透明度公式、原RGBA纹理、UV、颜色倍率与中心偏移。原图以线性数据导入并关闭透明边缘RGB膨胀；未启用速度拉伸的层保留自身quad，避免静止时退化。
+                 资源仅显式执行导入/重建时生成，进入Play或构建不会重新提取。Tools/Zelda/特效/重建普通剑命中更新Effects/Link/Materials/Impact与Prefabs/Attack/HitSpark，保留资源GUID；原时钟、尺寸标定及部分随机/几何模式仍为适配。提取说明见output/Link/Effects/README.txt。
   Networking/ 弱网模拟设置窗口。
 
 依赖方向
@@ -114,7 +117,7 @@ Editor/：仅编辑器使用的工具。
   原版来源及时间基准限制见 output/Link/Animations/Additional/README.txt、work/research/OriginalJump/AnimationEvidence.json 与 NativeEvidence.md；本轮适配记录见 work/validation/jump_refine/Summary.json。
 
 玩家普通攻击
-  鼠标左键在非 UI 区域按下，或右侧攻击按钮 onClick，均经 PlayerInputReader → InputProc 增加 AttackSequence。按住不自动连发，点击 UI 不会额外触发鼠标通道；触屏按钮复用既有 moveStick 所属 MobileControls，无需场景新增绑定。
+  鼠标左键在非 UI 区域按下，或右侧 MobilePressButton 攻击按钮按下，均经 PlayerInputReader → InputProc 增加 AttackSequence。AttackHeld 独立传递持续按压，不自动重复增加序号；点击其他 UI 不会触发鼠标攻击。失焦、暂停和角色切换后必须先松开旧长按。
   协议 v16 把 AttackSequence 传入逐 Tick 玩家命令，PlayerSkillComp 根据武器与上一 Tick 实际速度向动作图提交对应信号。跨无 Tick 画面保留新输入，失焦/暂停/角色更换清理未发送请求；重复沿用和回滚不会额外释放攻击。
   CharacterAnimSet.SkillAnimations 保存 Key、Controller 状态路径和原始片段，替换片段仍使用 Clips 映射。技能编辑器的动画模块选择 AnimationKey；共享 JSON 不引用 Unity 资源对象。
   PlayerAnimView 本地读取预测技能和武器姿态；远端读取 ActorViewTimeline 的确认快照，通过独立 SkillComp.ReadSnapshot 解析技能，并以同一确认时间线读取武器姿态和输入。每个技能状态用独立 SkillTime_<key> 参数采样，逐帧只更新相位，状态切换时才进入；回滚直接校正进度，不打断 Controller 的混合。
@@ -122,6 +125,13 @@ Editor/：仅编辑器使用的工具。
   武器表现按模拟的持刀状态切换预制体中配置的手部和收纳挂点。CharacterAnimSet 配置武器主层、空/待机/移动状态路径和各层的持武器/技能权重；Controller 配置遮罩、同步来源与转换，不限制固定层名、层数或角色骨骼。Link 的右臂与两节脊柱当前分别使用 1/0.125/0.25 的持武器权重，参数保存在角色 SO；大师剑原版收刀偏移保存在预制体挂点。通用编辑器不再提供角色专用的一键重建脚本。技能动画使用原地片段，所有技能位移由共享 Move 模块和角色控制器驱动。
   静止拔刀未配置 Move 锁速模块，因此可直接响应移动与转向；该技能动画绑定通过 MovingState/MovingLayer 配置移动时的状态与层，继续使用同一个技能相位，停下后也不重启拔刀。
   动作图包含拔刀、移动拔刀、高速收刀、跑攻、四连击和普通受击；静止收刀时第一次攻击只拔刀，高速收刀时新攻击直接跑攻。该跑攻规则按用户描述适配，尚未通过实机视频确认；来源、映射和待调参数见 work/research/OneHandSword/IntegrationNotes.txt。Hit 执行共享重叠检测并触发配置的受击 Skill。
+
+大师剑蓄力与跳跃攻击
+  长按攻击在动作图允许的阶段转入蓄力，松开后按当前等级释放；空中按攻击进入准备、下劈、空中循环、落地链。按压状态与自动转换条件均由共享模拟处理，不从 View 回写动作状态。原有短按和缓存连段优先于进入蓄力。
+  三个蓄力提示在有效起计点及其后 64 / 192 Tick 触发，来自原版常规速率 0 / 1 / 3 秒；不是从鼠标按下无条件起算。原版 AS 输出位的精确起计门控尚未恢复，当前入口复用既有动作接受窗口。跳劈额外竖直控制仍未知，沿用现有重力，不配置猜测的悬停或下落速度。
+  七个新增片段位于 Clips/Attack/MasterSword/Special，根位置固定，无 Unity AnimationEvent；全部位移仍由共享移动求解。CharacterAnimSet 的 Loop 绑定与共享 AnimationLoopTicks 配套，循环播放及烘焙判定使用同一模拟相位；AnimationLoopOffsetTicks 指定曲线的起始采样点，让阶段切换后的等待动作保持连续，不增加运行态或快照字段。
+  特效与声音经 CueLibrary 绑定，Pitch 和 LocalScale 分别控制声音音高与预制体缩放乘数；旋斩配置换算后，最终圈尺寸为原映射的 2 / 3 / 4 / 4.5，避免和预制体已有缩放重复相乘。
+  新攻击使用普通大师剑基值 30、原版攻击类型倍率 1.0；旧四连段伤害保持原配置。击退速度沿用当前项目映射，未将原版物理 Impulse 当作 m/s。普通/加速蓄力、装备修正及特殊竖直控制的证据边界见 work/research/SwordSpecial_20261108/Findings.txt。
 
 玩家走跑动画
   Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。
@@ -506,7 +516,7 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 23；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence、ViewFrame 与 SentAtTicks（共66字节），类型 8 InputArrivalFeedback 回传序号、目标帧、收到时服务端帧号及原发送时刻（共33字节），仅用于计时控制，不是采用确认。
+  当前协议版本 27；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence、AttackHeld、ViewFrame 与 SentAtTicks（共67字节），类型 8 InputArrivalFeedback 回传序号、目标帧、收到时服务端帧号及原发送时刻（共33字节），仅用于计时控制，不是采用确认。客户端与服务器须配套更新。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。

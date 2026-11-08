@@ -49,6 +49,7 @@ public sealed class AnimatorPlayer : IDisposable
         public readonly int State, Layer, Phase;
         public readonly int MovingState, MovingLayer;
         public readonly float ClipEnd, EntryBlendTime;
+        public readonly bool Loop;
 
         public SkillPlayback(CharacterAnimSet.SkillAnimationBinding binding)
         {
@@ -57,6 +58,7 @@ public sealed class AnimatorPlayer : IDisposable
             Layer = binding.Layer;
             ClipEnd = binding.ClipEndNormalized <= 0f ? 1f : binding.ClipEndNormalized;
             EntryBlendTime = binding.EntryBlendTime;
+            Loop = binding.Loop;
             MovingState = string.IsNullOrEmpty(binding.MovingState) ? 0 : Animator.StringToHash(binding.MovingState);
             MovingLayer = binding.MovingLayer;
         }
@@ -65,6 +67,7 @@ public sealed class AnimatorPlayer : IDisposable
         {
             State = state; Layer = layer; Phase = source.Phase; ClipEnd = source.ClipEnd;
             EntryBlendTime = source.EntryBlendTime;
+            Loop = source.Loop;
             MovingState = source.MovingState; MovingLayer = source.MovingLayer;
         }
     }
@@ -195,7 +198,7 @@ public sealed class AnimatorPlayer : IDisposable
     }
 
     /// <summary>各状态使用独立相位，回滚可定位进度，同时允许离开的状态完成混合。</summary>
-    public void ApplySkill(string key, float normalizedTime, float deltaTime, bool snap)
+    public void ApplySkill(string key, float normalizedTime, float deltaTime, bool snap, float loopNormalizedTime = -1f)
     {
         SkillPlayback playback = default;
         bool active = !string.IsNullOrEmpty(key) && skillStates.TryGetValue(key, out playback);
@@ -248,6 +251,11 @@ public sealed class AnimatorPlayer : IDisposable
         {
             missingSkillKey = null;
             float phase = Mathf.Clamp01(normalizedTime) * playback.ClipEnd;
+            if (playback.Loop)
+            {
+                float time = loopNormalizedTime >= 0f ? loopNormalizedTime : normalizedTime;
+                phase = Mathf.Repeat(time, 1f) * playback.ClipEnd;
+            }
             animator.SetFloat(playback.Phase, phase);
             if (snap || !hadSkill || lastSkillState != playback.State || lastSkillLayer != playback.Layer)
             {

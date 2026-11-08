@@ -4089,6 +4089,10 @@ MonoBehaviour:
     Transform: {fileID: 3401887183612016327}
   - Key: Voice
     Transform: {fileID: 2202735890682520990}
+  - Key: Weapon_R
+    Transform: {fileID: 4447287413492474688}
+  - Key: Spine_1
+    Transform: {fileID: 6965687153930282934}
 --- !u!114 &8804502943888268301
 MonoBehaviour:
   m_ObjectHideFlags: 0

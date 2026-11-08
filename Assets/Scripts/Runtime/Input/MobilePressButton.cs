@@ -1,9 +1,10 @@
 using UnityEngine.EventSystems;
 
-/// <summary>触屏动作键：按下即触发，同一触点松手前只触发一次。</summary>
+/// <summary>触屏动作键：按下即触发，并保存所属触点的持有状态。</summary>
 public sealed class MobilePressButton : UnityEngine.UI.Button
 {
     private int? pointerId;
+    public bool IsHeld => pointerId.HasValue;
 
     public override void OnPointerDown(PointerEventData eventData)
     {
