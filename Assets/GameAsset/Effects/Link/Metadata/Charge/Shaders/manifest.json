@@ -1,0 +1,250 @@
+{
+  "source": "/Users/my/Projects/Zelda/output/Link/Effects/Sources/Particles/static.ptcl",
+  "sourceSha256": "db983c370fc7576618f47c8c1f8ab09989c67a6c913512d017767fb6de59a658",
+  "bnshOffset": "0xb5b000",
+  "bnshBytes": 20031872,
+  "bnshSha256": "b508ddd677eafaecd0c2f5bb5330714b0b66b4717dba8f92e28cbc392ce31a47",
+  "variationCount": 1515,
+  "stages": [
+    {
+      "index": 736,
+      "stage": "vert",
+      "bytes": 5120,
+      "sha256": "a78a48d9a0ae9e3a71586eeedb242911973968dee1cb2588a234b0c584ad6517",
+      "controlSha256": "a2677aaa3335eba2ba02ac6aec0508e7585718e44a18cd6d5be3efdd74282b11",
+      "reflection": {
+        "samplers": [
+          "sysCustomShaderTextureSampler9"
+        ],
+        "members": [],
+        "inputs": [
+          "sysLocalPosAttr",
+          "sysLocalVecAttr",
+          "sysPosAttr",
+          "sysRandomAttr",
+          "sysScaleAttr",
+          "sysTexCoordAttr",
+          "sysVertexColor0Attr"
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "index": 736,
+      "stage": "frag",
+      "bytes": 1024,
+      "sha256": "da4bf97da49b7c2375da7f30a489e394a9d122b242ccf217489c793d0efae4f1",
+      "controlSha256": "378621e3facf84d905ed2166b183054e0e6a92118cce69dd42d714f745d83c0f",
+      "reflection": {
+        "samplers": [
+          "sysDepthBufferTexture",
+          "sysTextureSampler0"
+        ],
+        "members": [],
+        "inputs": [],
+        "outputs": [
+          "sysOutputColor0"
+        ]
+      }
+    },
+    {
+      "index": 737,
+      "stage": "vert",
+      "bytes": 5632,
+      "sha256": "294f6c4bf5b38a62b84e8c7fc46305ef98985156ca07089b660684d2158ba010",
+      "controlSha256": "284f22c9fa2b7e17f1ef70ce24f1bbb02f79d113a633e0b718788e66cd0bb3d8",
+      "reflection": {
+        "samplers": [
+          "sysCustomShaderTextureSampler9"
+        ],
+        "members": [],
+        "inputs": [
+          "sysLocalPosAttr",
+          "sysLocalVecAttr",
+          "sysPosAttr",
+          "sysRandomAttr",
+          "sysScaleAttr",
+          "sysTexCoordAttr",
+          "sysVertexColor0Attr"
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "index": 737,
+      "stage": "frag",
+      "bytes": 1024,
+      "sha256": "c128d4edba66dcf123ca92376b9a13c1fc15afe844471023737a547daa35cd52",
+      "controlSha256": "23400a5ea6234f9eaaadf7df781fc030c14b14f0b26a948abe9618e5b3f34c97",
+      "reflection": {
+        "samplers": [
+          "sysDepthBufferTexture",
+          "sysTextureSampler0",
+          "sysTextureSampler1",
+          "sysTextureSampler2"
+        ],
+        "members": [],
+        "inputs": [],
+        "outputs": [
+          "sysOutputColor0"
+        ]
+      }
+    },
+    {
+      "index": 1202,
+      "stage": "vert",
+      "bytes": 8704,
+      "sha256": "645a7c07620555f39b7e7524f23aad7d0019f3c0d230a3fb8f909d0623ad9688",
+      "controlSha256": "22a90492d998372e403b49ea8c7662314952e6e5d7176d2f038a459812ab30fc",
+      "reflection": {
+        "samplers": [
+          "sysDepthBufferTexture"
+        ],
+        "members": [],
+        "inputs": [
+          "sysInitRotateAttr",
+          "sysLocalPosAttr",
+          "sysLocalVecAttr",
+          "sysPosAttr",
+          "sysRandomAttr",
+          "sysScaleAttr",
+          "sysTexCoordAttr"
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "index": 1202,
+      "stage": "frag",
+      "bytes": 768,
+      "sha256": "f7e427721a31ff4c9c8ec60c0bceb1f5dfe789d425749b167a7b4d35a39e27ea",
+      "controlSha256": "ff92a8f2b2cc5c41ac73244d1d1808bf7be9db03c287039e882d00d7827b1d14",
+      "reflection": {
+        "samplers": [
+          "sysTextureSampler0"
+        ],
+        "members": [],
+        "inputs": [],
+        "outputs": [
+          "sysOutputColor0"
+        ]
+      }
+    },
+    {
+      "index": 1203,
+      "stage": "vert",
+      "bytes": 7680,
+      "sha256": "d91f0e40909226244a3051bf96e64babf53db523b9d1d241601ecd893ff9b4c4",
+      "controlSha256": "2882345f49ff022778324e3373807a2cb54d02f02e6f734e6e097e4d9c1aee88",
+      "reflection": {
+        "samplers": [
+          "sysDepthBufferTexture"
+        ],
+        "members": [],
+        "inputs": [
+          "sysLocalPosAttr",
+          "sysLocalVecAttr",
+          "sysRandomAttr",
+          "sysScaleAttr",
+          "gl_VertexID"
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "index": 1203,
+      "stage": "frag",
+      "bytes": 768,
+      "sha256": "0f0b15cd42c2918a2d642a762a28a305f037eb84fb21389ef511c65bcfee0de2",
+      "controlSha256": "799c992323385c85cb8b4e9feb615041a129f90b8da2a13c54f3d8b07b53338e",
+      "reflection": {
+        "samplers": [
+          "sysTextureSampler0"
+        ],
+        "members": [],
+        "inputs": [],
+        "outputs": [
+          "sysOutputColor0"
+        ]
+      }
+    },
+    {
+      "index": 1204,
+      "stage": "vert",
+      "bytes": 7680,
+      "sha256": "d73c1ce8bee6d4a7e65badf39f0d786a557f474958a6baecd4a4da8883666abb",
+      "controlSha256": "20b12b676afa26a208a21a309551dde5a353cfbb418b3c70c2283a2c8709b393",
+      "reflection": {
+        "samplers": [],
+        "members": [],
+        "inputs": [
+          "sysLocalPosAttr",
+          "sysLocalVecAttr",
+          "sysPosAttr",
+          "sysRandomAttr",
+          "sysScaleAttr",
+          "sysTexCoordAttr"
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "index": 1204,
+      "stage": "frag",
+      "bytes": 768,
+      "sha256": "a83a47ffcf603396796979feefbabd91e84fac62a56953f03c7433aae281ac91",
+      "controlSha256": "99706cb4d3db3f546c4317ebe1582e4d859bc3409258275349e063ea94e6ca44",
+      "reflection": {
+        "samplers": [
+          "sysTextureSampler0"
+        ],
+        "members": [],
+        "inputs": [],
+        "outputs": [
+          "sysOutputColor0"
+        ]
+      }
+    },
+    {
+      "index": 1205,
+      "stage": "vert",
+      "bytes": 3072,
+      "sha256": "5e4ccd11e313f07188716fe8e8005959668afc38f1a566c338361911039060f2",
+      "controlSha256": "5838736b6180f3a23ee09f1968e04f217d003ae30b8f4fc6b6f62b4ec949b740",
+      "reflection": {
+        "samplers": [
+          "sysCustomShaderTextureSampler9"
+        ],
+        "members": [],
+        "inputs": [
+          "sysLocalPosAttr",
+          "sysLocalVecAttr",
+          "sysRandomAttr",
+          "sysScaleAttr",
+          "gl_VertexID"
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "index": 1205,
+      "stage": "frag",
+      "bytes": 512,
+      "sha256": "fe1deb0c064a650bad3c13d5816732d8e3e903cc64a7767c7c0fc28b52413dbf",
+      "controlSha256": "b7c8ba0b5e3b048a219e7090c000bb9b5fff8573a8936c36ca335f9bbf190200",
+      "reflection": {
+        "samplers": [],
+        "members": [],
+        "inputs": [],
+        "outputs": [
+          "sysOutputColor0"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "GLSL recovered with bundled Ryujinx translator, not original shader source.",
+    "BNSH index and byte hashes retained; runtime uniforms/inputs still require mapping.",
+    "No game execution or Unity changes."
+  ]
+}

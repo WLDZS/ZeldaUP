@@ -1,0 +1,4345 @@
+{
+  "sources": [
+    {
+      "path": "work/research/LinkEffects/ELinkSelectedUsers.json",
+      "sha256": "54d665076f7788e311bcb77db0ceddc35ec12abc3ac48b71fef040f3ec67798e"
+    },
+    {
+      "path": "work/research/LinkEffects/SLinkSelectedUsers.json",
+      "sha256": "aead5e33e4213c0fde575a03f8f648be5bb37a9d42f500f988c91a58cf256fdc"
+    },
+    {
+      "path": "work/research/OriginalLocomotion/Player.root.json",
+      "sha256": "28cb218837185cd34f911a952bd08f8a5484bcfa9147b97e158d77b3799b2d15"
+    },
+    {
+      "path": "work/research/LinkAnimationParameters/events/AsNode_Player.root.mapping.json",
+      "sha256": "c6c801f4339d7344989f1c75f4f5b3459cd46eb221f852dc875a16b8aabaad01"
+    },
+    {
+      "path": "work/research/LinkAnimationParameters/events/AsNode_Player.root.structure.json",
+      "sha256": "3dcb4175925b873a2b572683176276d21c1275ca416fcf456d3ed17c298a9a5f"
+    },
+    {
+      "path": "work/research/LinkEffects/FormatProbe/StaticSectionTree.json",
+      "sha256": "a736ebd7630649a620fa5fd37432b6c4f256ba7f0c95242a78e54f717d9e6cbf"
+    },
+    {
+      "path": "output/Link/Effects/Catalog.json",
+      "sha256": "60181e81b11868bb62e70696c41f1566b9bfac1dc6f9a46de5ae98b6109be0ff"
+    },
+    {
+      "path": "output/Link/Effects/UnityImportPlan.json",
+      "sha256": "e80853149ca53d0f689d699e44c26177b127566487ba22cf873c22312a6dc523"
+    }
+  ],
+  "effectCallGraphs": [
+    {
+      "user": "Player",
+      "rootIndex": 132,
+      "rootKey": "ChargeLvUp",
+      "callGraph": [
+        {
+          "index": 132,
+          "key": "ChargeLvUp",
+          "guid": "0x0061767b",
+          "keyHash": "0x445e7adb",
+          "assetIndex": 61,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1842016,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "ChargeLvUp",
+            "RuntimeAssetName": "ChargeLvUp",
+            "Bone": "Weapon_R",
+            "PositionZ": 0.10000000149011612,
+            "BitFlag": 2
+          }
+        }
+      ]
+    },
+    {
+      "user": "Player",
+      "rootIndex": 143,
+      "rootKey": "Kaitengiri_1",
+      "callGraph": [
+        {
+          "index": 143,
+          "key": "Kaitengiri_1",
+          "guid": "0x5d49639d",
+          "keyHash": "0x035f4baa",
+          "assetIndex": 65,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1842544,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Kaitengiri_1",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 2.0,
+            "PositionY": 0.30000001192092896,
+            "BitFlag": 3
+          }
+        }
+      ]
+    },
+    {
+      "user": "Player",
+      "rootIndex": 144,
+      "rootKey": "Kaitengiri_2",
+      "callGraph": [
+        {
+          "index": 144,
+          "key": "Kaitengiri_2",
+          "guid": "0x3911b465",
+          "keyHash": "0x9a561a10",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1842592,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 3,
+          "blendByProperty": false,
+          "childStart": 438,
+          "childEnd": 439
+        },
+        {
+          "index": 438,
+          "key": "回転切り_小",
+          "guid": "0xb4305b67",
+          "keyHash": "0x3bb91f0e",
+          "assetIndex": 300,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 144,
+          "fileOffset": 1856704,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "回転切り_小",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 2.0,
+            "PositionY": 0.30000001192092896,
+            "BitFlag": 3
+          }
+        },
+        {
+          "index": 439,
+          "key": "回転切り_中",
+          "guid": "0xe0f9d422",
+          "keyHash": "0x27c2bed5",
+          "assetIndex": 301,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 144,
+          "fileOffset": 1856752,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "回転切り_中",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 3.0,
+            "PositionY": 0.30000001192092896,
+            "BitFlag": 3
+          }
+        }
+      ]
+    },
+    {
+      "user": "Player",
+      "rootIndex": 145,
+      "rootKey": "Kaitengiri_3",
+      "callGraph": [
+        {
+          "index": 145,
+          "key": "Kaitengiri_3",
+          "guid": "0x7f61dc55",
+          "keyHash": "0xed512a86",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1842640,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 3,
+          "blendByProperty": false,
+          "childStart": 440,
+          "childEnd": 442
+        },
+        {
+          "index": 440,
+          "key": "回転切り_小",
+          "guid": "0x566c3b39",
+          "keyHash": "0x3bb91f0e",
+          "assetIndex": 302,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 145,
+          "fileOffset": 1856800,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "回転切り_小",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 2.0,
+            "PositionY": 0.30000001192092896,
+            "BitFlag": 3
+          }
+        },
+        {
+          "index": 441,
+          "key": "回転切り_中",
+          "guid": "0xb44ca73f",
+          "keyHash": "0x27c2bed5",
+          "assetIndex": 303,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 145,
+          "fileOffset": 1856848,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "回転切り_中",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 4.0,
+            "PositionY": 0.30000001192092896,
+            "BitFlag": 3
+          }
+        },
+        {
+          "index": 442,
+          "key": "回転切り_大",
+          "guid": "0x71f57b47",
+          "keyHash": "0x20a260a1",
+          "assetIndex": 304,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 145,
+          "fileOffset": 1856896,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "回転切り_大",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 4.5,
+            "PositionY": 0.30000001192092896,
+            "BitFlag": 3
+          }
+        }
+      ]
+    },
+    {
+      "user": "Player",
+      "rootIndex": 140,
+      "rootKey": "Kaitengiri_1_L",
+      "callGraph": [
+        {
+          "index": 140,
+          "key": "Kaitengiri_1_L",
+          "guid": "0xa8ed29d6",
+          "keyHash": "0xb67691fb",
+          "assetIndex": 64,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1842400,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Kaitengiri_1_L",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Delay": 3.0,
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 2.0,
+            "PositionY": 0.30000001192092896,
+            "RotationY": -1.5707963705062866,
+            "RotationZ": 3.1415927410125732,
+            "BitFlag": 3
+          }
+        }
+      ]
+    },
+    {
+      "user": "Player",
+      "rootIndex": 141,
+      "rootKey": "Kaitengiri_2_L",
+      "callGraph": [
+        {
+          "index": 141,
+          "key": "Kaitengiri_2_L",
+          "guid": "0x6c101da5",
+          "keyHash": "0xb4302fa2",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1842448,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 3,
+          "blendByProperty": false,
+          "childStart": 433,
+          "childEnd": 434
+        },
+        {
+          "index": 433,
+          "key": "回転切り_小",
+          "guid": "0x6840de7b",
+          "keyHash": "0x3bb91f0e",
+          "assetIndex": 295,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 141,
+          "fileOffset": 1856464,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "回転切り_小",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Delay": 3.0,
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 2.0,
+            "PositionY": 0.30000001192092896,
+            "RotationY": -1.5707963705062866,
+            "RotationZ": 3.1415927410125732,
+            "BitFlag": 3
+          }
+        },
+        {
+          "index": 434,
+          "key": "回転切り_中",
+          "guid": "0x8e58783a",
+          "keyHash": "0x27c2bed5",
+          "assetIndex": 296,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 141,
+          "fileOffset": 1856512,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "回転切り_中",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Delay": 3.0,
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 3.0,
+            "PositionY": 0.30000001192092896,
+            "RotationY": -1.5707963705062866,
+            "RotationZ": 3.1415927410125732,
+            "BitFlag": 3
+          }
+        }
+      ]
+    },
+    {
+      "user": "Player",
+      "rootIndex": 142,
+      "rootKey": "Kaitengiri_3_L",
+      "callGraph": [
+        {
+          "index": 142,
+          "key": "Kaitengiri_3_L",
+          "guid": "0x38fb1332",
+          "keyHash": "0xb5f24595",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1842496,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 3,
+          "blendByProperty": false,
+          "childStart": 435,
+          "childEnd": 437
+        },
+        {
+          "index": 435,
+          "key": "回転切り_小",
+          "guid": "0xefeb0849",
+          "keyHash": "0x3bb91f0e",
+          "assetIndex": 297,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 142,
+          "fileOffset": 1856560,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "回転切り_小",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Delay": 3.0,
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 2.0,
+            "PositionY": 0.30000001192092896,
+            "RotationY": -1.5707963705062866,
+            "RotationZ": 3.1415927410125732,
+            "BitFlag": 3
+          }
+        },
+        {
+          "index": 436,
+          "key": "回転切り_中",
+          "guid": "0xb0e83012",
+          "keyHash": "0x27c2bed5",
+          "assetIndex": 298,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 142,
+          "fileOffset": 1856608,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "回転切り_中",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Delay": 3.0,
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 4.0,
+            "PositionY": 0.30000001192092896,
+            "RotationY": -1.5707963705062866,
+            "RotationZ": 3.1415927410125732,
+            "BitFlag": 3
+          }
+        },
+        {
+          "index": 437,
+          "key": "回転切り_大",
+          "guid": "0x7046d429",
+          "keyHash": "0x20a260a1",
+          "assetIndex": 299,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 142,
+          "fileOffset": 1856656,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "回転切り_大",
+            "RuntimeAssetName": "Ply_RotationCut",
+            "Delay": 3.0,
+            "Matrix": 2,
+            "RotateSource": 1,
+            "Bone": "Spine_1",
+            "Scale": 4.5,
+            "PositionY": 0.30000001192092896,
+            "RotationY": -1.5707963705062866,
+            "RotationZ": 3.1415927410125732,
+            "BitFlag": 3
+          }
+        }
+      ]
+    }
+  ],
+  "audioCallGraphs": [
+    {
+      "user": "Player",
+      "rootIndex": 164,
+      "rootKey": "ChargeLv1",
+      "callGraph": [
+        {
+          "index": 164,
+          "key": "ChargeLv1",
+          "guid": "0x317cf51c",
+          "keyHash": "0x1fe27d7b",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 5016800,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 3,
+          "blendByProperty": false,
+          "childStart": 764,
+          "childEnd": 764
+        },
+        {
+          "index": 764,
+          "key": "Charge_Lv1",
+          "guid": "0x875a769f",
+          "keyHash": "0x907ce48b",
+          "assetIndex": 476,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 164,
+          "fileOffset": 5045600,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Charge_Lv1",
+            "RuntimeAssetName": "NSword_Charge_Lv1",
+            "GroupName": "Actor",
+            "BitFlag": 9
+          }
+        }
+      ]
+    },
+    {
+      "user": "Player",
+      "rootIndex": 165,
+      "rootKey": "ChargeLv2",
+      "callGraph": [
+        {
+          "index": 165,
+          "key": "ChargeLv2",
+          "guid": "0x4e6eb70f",
+          "keyHash": "0x86eb2cc1",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 5016848,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 3,
+          "blendByProperty": false,
+          "childStart": 765,
+          "childEnd": 765
+        },
+        {
+          "index": 765,
+          "key": "Charge_Lv2",
+          "guid": "0x2896eafb",
+          "keyHash": "0x0975b531",
+          "assetIndex": 477,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 165,
+          "fileOffset": 5045648,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Charge_Lv2",
+            "RuntimeAssetName": "NSword_Charge_Lv1",
+            "GroupName": "Actor",
+            "Pitch": 1.0499999523162842,
+            "BitFlag": 9
+          }
+        }
+      ]
+    },
+    {
+      "user": "Player",
+      "rootIndex": 166,
+      "rootKey": "ChargeLv3",
+      "callGraph": [
+        {
+          "index": 166,
+          "key": "ChargeLv3",
+          "guid": "0x3b5958e1",
+          "keyHash": "0xf1ec1c57",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 5016896,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 3,
+          "blendByProperty": false,
+          "childStart": 766,
+          "childEnd": 766
+        },
+        {
+          "index": 766,
+          "key": "Charge_Lv3",
+          "guid": "0x49dd1bf2",
+          "keyHash": "0x7e7285a7",
+          "assetIndex": 478,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 166,
+          "fileOffset": 5045696,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Charge_Lv3",
+            "RuntimeAssetName": "NSword_Charge_Lv1",
+            "GroupName": "Actor",
+            "Pitch": 1.1200000047683716,
+            "BitFlag": 9
+          }
+        }
+      ]
+    },
+    {
+      "user": "Weapon_Sword_070",
+      "rootIndex": 0,
+      "rootKey": "AttackSwing",
+      "selection": "Only original charge attack branches plus ancestors, preserving all three length and material variants. Grid property semantics not reimplemented.",
+      "callGraph": [
+        {
+          "index": 0,
+          "key": "AttackSwing",
+          "guid": "0xf920d82a",
+          "keyHash": "0x0c75a67f",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 5357572,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 0,
+          "blendByProperty": false,
+          "childStart": 25,
+          "childEnd": 27,
+          "switchProperty": "装備者",
+          "propertyFlags": [
+            4294967295,
+            184,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 25,
+          "key": "AttackSwing_プレイヤー",
+          "guid": "0x2e3d5bda",
+          "keyHash": "0x7eed0966",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": 0,
+          "fileOffset": 5358772,
+          "conditionOffset": 13176,
+          "conditionHex": "0000000000000000c000000000000000a15c080000000000020000000000803f",
+          "kind": "container",
+          "containerType": 5,
+          "blendByProperty": false,
+          "childStart": 46,
+          "childEnd": 62
+        },
+        {
+          "index": 58,
+          "key": "(溜め攻撃, S)",
+          "guid": "0x4581be85",
+          "keyHash": "0xd5a6e979",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": 25,
+          "fileOffset": 5360356,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 5,
+          "blendByProperty": false,
+          "childStart": 130,
+          "childEnd": 132
+        },
+        {
+          "index": 59,
+          "key": "(溜め攻撃, M)",
+          "guid": "0xb049f98b",
+          "keyHash": "0x01e7d6a6",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": 25,
+          "fileOffset": 5360404,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 5,
+          "blendByProperty": false,
+          "childStart": 133,
+          "childEnd": 135
+        },
+        {
+          "index": 60,
+          "key": "(溜め攻撃, LandXL)",
+          "guid": "0x19671385",
+          "keyHash": "0x242741aa",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": 25,
+          "fileOffset": 5360452,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 5,
+          "blendByProperty": false,
+          "childStart": 136,
+          "childEnd": 138
+        },
+        {
+          "index": 130,
+          "key": "(溜め攻撃, S)_鋭器_Metal",
+          "guid": "0x931ff367",
+          "keyHash": "0xba0ab593",
+          "assetIndex": 66,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 58,
+          "fileOffset": 5363812,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "(溜め攻撃, S)_鋭器_Metal",
+            "RuntimeAssetName": "NSword_AttackChargeFinish_S_Sharp_Metal_00",
+            "GroupName": "Player",
+            "BitFlag": 9
+          }
+        },
+        {
+          "index": 131,
+          "key": "(溜め攻撃, S)_鋭器_Wood",
+          "guid": "0x5827ecab",
+          "keyHash": "0x3e86eb86",
+          "assetIndex": 67,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 58,
+          "fileOffset": 5363860,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "(溜め攻撃, S)_鋭器_Wood",
+            "RuntimeAssetName": "NSword_AttackChargeFinish_S_Sharp_Wood_00",
+            "GroupName": "Player",
+            "BitFlag": 9
+          }
+        },
+        {
+          "index": 132,
+          "key": "(溜め攻撃, S)_鈍器",
+          "guid": "0x3e691152",
+          "keyHash": "0x96ee6d32",
+          "assetIndex": 68,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 58,
+          "fileOffset": 5363908,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "(溜め攻撃, S)_鈍器",
+            "RuntimeAssetName": "NSword_AttackChargeFinish_S_Blunt_Wood_00",
+            "GroupName": "Player",
+            "BitFlag": 9
+          }
+        },
+        {
+          "index": 133,
+          "key": "(溜め攻撃, M)_鋭器_Metal",
+          "guid": "0x24a53860",
+          "keyHash": "0x131b32a9",
+          "assetIndex": 69,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 59,
+          "fileOffset": 5363956,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "(溜め攻撃, M)_鋭器_Metal",
+            "RuntimeAssetName": "NSword_AttackChargeFinish_M_Sharp_Metal_00",
+            "GroupName": "Player",
+            "BitFlag": 9
+          }
+        },
+        {
+          "index": 134,
+          "key": "(溜め攻撃, M)_鋭器_Wood",
+          "guid": "0x7a86a0db",
+          "keyHash": "0x93af826a",
+          "assetIndex": 70,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 59,
+          "fileOffset": 5364004,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "(溜め攻撃, M)_鋭器_Wood",
+            "RuntimeAssetName": "NSword_AttackChargeFinish_M_Sharp_Wood_00",
+            "GroupName": "Player",
+            "BitFlag": 9
+          }
+        },
+        {
+          "index": 135,
+          "key": "(溜め攻撃, M)_鈍器",
+          "guid": "0xc99ce9e4",
+          "keyHash": "0xf2ecf4d1",
+          "assetIndex": 71,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 59,
+          "fileOffset": 5364052,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "(溜め攻撃, M)_鈍器",
+            "RuntimeAssetName": "NSword_AttackChargeFinish_M_Blunt_Wood_00",
+            "GroupName": "Player",
+            "BitFlag": 9
+          }
+        },
+        {
+          "index": 136,
+          "key": "(溜め攻撃, L)_鋭器_Metal",
+          "guid": "0x16342297",
+          "keyHash": "0xaae0e941",
+          "assetIndex": 72,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 60,
+          "fileOffset": 5364100,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "(溜め攻撃, L)_鋭器_Metal",
+            "RuntimeAssetName": "NSword_AttackChargeFinish_L_Sharp_Metal_00",
+            "GroupName": "Player",
+            "BitFlag": 9
+          }
+        },
+        {
+          "index": 137,
+          "key": "(溜め攻撃, L)_鋭器_Wood",
+          "guid": "0x1aafbb59",
+          "keyHash": "0x0ea0631c",
+          "assetIndex": 73,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 60,
+          "fileOffset": 5364148,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "(溜め攻撃, L)_鋭器_Wood",
+            "RuntimeAssetName": "NSword_AttackChargeFinish_L_Sharp_Wood_00",
+            "GroupName": "Player",
+            "BitFlag": 9
+          }
+        },
+        {
+          "index": 138,
+          "key": "(溜め攻撃, L)_鈍器",
+          "guid": "0x53bb2a13",
+          "keyHash": "0xe597e092",
+          "assetIndex": 74,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 60,
+          "fileOffset": 5364196,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "(溜め攻撃, L)_鈍器",
+            "RuntimeAssetName": "NSword_AttackChargeFinish_L_Blunt_Wood_00",
+            "GroupName": "Player",
+            "BitFlag": 9
+          }
+        }
+      ]
+    }
+  ],
+  "animationCommandEvidence": [
+    {
+      "commandName": "ChargeWait",
+      "rootASNodeIndex": 2322,
+      "filter": "WeaponType=1 follows exact condition 1, else Default. Other boolean/int branches remain unsolved. Paths are representative structural reachability, not native scheduler proof.",
+      "animationLeaves": [
+        {
+          "asNodeIndex": 2316,
+          "animation": "Sword_Charge_Wait",
+          "nodePath": [
+            2322,
+            2296,
+            2311,
+            2321,
+            2316
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2322,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 21,
+                "Type": "bool",
+                "Select Flag": "SelectOnUpdate",
+                "name": "IsHoldUpWeapon"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2296
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2311,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2321
+              }
+            },
+            {
+              "asNodeIndex": 2321,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2316
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2318,
+              "baevNodeIndex": 565,
+              "hash": "0xcbc41a6b",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": 0.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AcceptInput",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 4
+                },
+                {
+                  "Name": "SwordCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 7
+                },
+                {
+                  "Name": "JumpCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 8
+                },
+                {
+                  "Name": "AcceptOneTouchBond",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 55
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2317,
+          "animation": "Sword_Charge_Wait_L",
+          "nodePath": [
+            2322,
+            2296,
+            2311,
+            2321,
+            2317
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2322,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 21,
+                "Type": "bool",
+                "Select Flag": "SelectOnUpdate",
+                "name": "IsHoldUpWeapon"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2296
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2311,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2321
+              }
+            },
+            {
+              "asNodeIndex": 2321,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Condition": 1,
+                "Node Index": 2317
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2318,
+              "baevNodeIndex": 565,
+              "hash": "0xcbc41a6b",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": 0.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AcceptInput",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 4
+                },
+                {
+                  "Name": "SwordCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 7
+                },
+                {
+                  "Name": "JumpCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 8
+                },
+                {
+                  "Name": "AcceptOneTouchBond",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 55
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2310,
+          "animation": "Sword_Charge",
+          "nodePath": [
+            2322,
+            2296,
+            2297,
+            2344,
+            2299,
+            2306,
+            2310
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2322,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 21,
+                "Type": "bool",
+                "Select Flag": "SelectOnUpdate",
+                "name": "IsHoldUpWeapon"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2296
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2297,
+              "nodeType": "PreviousTagSelector",
+              "parameter": {},
+              "branch": {
+                "Tags": [],
+                "Node Index": 2344
+              }
+            },
+            {
+              "asNodeIndex": 2344,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 26,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "ChargeSpeedUp"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2299
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2299,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2306
+              }
+            },
+            {
+              "asNodeIndex": 2306,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2310
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2308,
+              "baevNodeIndex": 530,
+              "hash": "0x8e07ddc6",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": -1.0,
+                      "Unknown Float": 0.0
+                    },
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 18
+                        }
+                      ],
+                      "Start Frame": 16.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AcceptInput",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 16.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 4
+                },
+                {
+                  "Name": "SwordCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 3.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 7
+                },
+                {
+                  "Name": "AcceptOneTouchBond",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 7.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 55
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2307,
+          "animation": "Sword_Charge_L",
+          "nodePath": [
+            2322,
+            2296,
+            2297,
+            2344,
+            2299,
+            2306,
+            2307
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2322,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 21,
+                "Type": "bool",
+                "Select Flag": "SelectOnUpdate",
+                "name": "IsHoldUpWeapon"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2296
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2297,
+              "nodeType": "PreviousTagSelector",
+              "parameter": {},
+              "branch": {
+                "Tags": [],
+                "Node Index": 2344
+              }
+            },
+            {
+              "asNodeIndex": 2344,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 26,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "ChargeSpeedUp"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2299
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2299,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2306
+              }
+            },
+            {
+              "asNodeIndex": 2306,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Condition": 1,
+                "Node Index": 2307
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2308,
+              "baevNodeIndex": 530,
+              "hash": "0x8e07ddc6",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": -1.0,
+                      "Unknown Float": 0.0
+                    },
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 18
+                        }
+                      ],
+                      "Start Frame": 16.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AcceptInput",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 16.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 4
+                },
+                {
+                  "Name": "SwordCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 3.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 7
+                },
+                {
+                  "Name": "AcceptOneTouchBond",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 7.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 55
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2309,
+          "animation": "Sword_Charge_S3",
+          "nodePath": [
+            2322,
+            2296,
+            2297,
+            2344,
+            2299,
+            2306,
+            2309
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2322,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 21,
+                "Type": "bool",
+                "Select Flag": "SelectOnUpdate",
+                "name": "IsHoldUpWeapon"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2296
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2297,
+              "nodeType": "PreviousTagSelector",
+              "parameter": {},
+              "branch": {
+                "Tags": [],
+                "Node Index": 2344
+              }
+            },
+            {
+              "asNodeIndex": 2344,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 26,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "ChargeSpeedUp"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2299
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2299,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2306
+              }
+            },
+            {
+              "asNodeIndex": 2306,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Condition": 2,
+                "Node Index": 2309
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2308,
+              "baevNodeIndex": 530,
+              "hash": "0x8e07ddc6",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": -1.0,
+                      "Unknown Float": 0.0
+                    },
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 18
+                        }
+                      ],
+                      "Start Frame": 16.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AcceptInput",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 16.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 4
+                },
+                {
+                  "Name": "SwordCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 3.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 7
+                },
+                {
+                  "Name": "AcceptOneTouchBond",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 7.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 55
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2338,
+          "animation": "Sword_Charge",
+          "nodePath": [
+            2322,
+            2296,
+            2297,
+            2344,
+            2327,
+            2334,
+            2338
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2322,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 21,
+                "Type": "bool",
+                "Select Flag": "SelectOnUpdate",
+                "name": "IsHoldUpWeapon"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2296
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2297,
+              "nodeType": "PreviousTagSelector",
+              "parameter": {},
+              "branch": {
+                "Tags": [],
+                "Node Index": 2344
+              }
+            },
+            {
+              "asNodeIndex": 2344,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 26,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "ChargeSpeedUp"
+              },
+              "branch": {
+                "raw": {
+                  "Condition True": 2327
+                },
+                "selectedBoolean": true
+              }
+            },
+            {
+              "asNodeIndex": 2327,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2334
+              }
+            },
+            {
+              "asNodeIndex": 2334,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2338
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2336,
+              "baevNodeIndex": 316,
+              "hash": "0xdb6755ee",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": -1.0,
+                      "Unknown Float": 0.0
+                    },
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 18
+                        }
+                      ],
+                      "Start Frame": 16.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AcceptInput",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 16.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 4
+                },
+                {
+                  "Name": "SwordCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 3.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 7
+                },
+                {
+                  "Name": "AcceptOneTouchBond",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 7.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 55
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2335,
+          "animation": "Sword_Charge_L",
+          "nodePath": [
+            2322,
+            2296,
+            2297,
+            2344,
+            2327,
+            2334,
+            2335
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2322,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 21,
+                "Type": "bool",
+                "Select Flag": "SelectOnUpdate",
+                "name": "IsHoldUpWeapon"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2296
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2297,
+              "nodeType": "PreviousTagSelector",
+              "parameter": {},
+              "branch": {
+                "Tags": [],
+                "Node Index": 2344
+              }
+            },
+            {
+              "asNodeIndex": 2344,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 26,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "ChargeSpeedUp"
+              },
+              "branch": {
+                "raw": {
+                  "Condition True": 2327
+                },
+                "selectedBoolean": true
+              }
+            },
+            {
+              "asNodeIndex": 2327,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2334
+              }
+            },
+            {
+              "asNodeIndex": 2334,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Condition": 1,
+                "Node Index": 2335
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2336,
+              "baevNodeIndex": 316,
+              "hash": "0xdb6755ee",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": -1.0,
+                      "Unknown Float": 0.0
+                    },
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 18
+                        }
+                      ],
+                      "Start Frame": 16.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AcceptInput",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 16.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 4
+                },
+                {
+                  "Name": "SwordCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 3.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 7
+                },
+                {
+                  "Name": "AcceptOneTouchBond",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 7.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 55
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2337,
+          "animation": "Sword_Charge_S3",
+          "nodePath": [
+            2322,
+            2296,
+            2297,
+            2344,
+            2327,
+            2334,
+            2337
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2322,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 21,
+                "Type": "bool",
+                "Select Flag": "SelectOnUpdate",
+                "name": "IsHoldUpWeapon"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2296
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2297,
+              "nodeType": "PreviousTagSelector",
+              "parameter": {},
+              "branch": {
+                "Tags": [],
+                "Node Index": 2344
+              }
+            },
+            {
+              "asNodeIndex": 2344,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 26,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "ChargeSpeedUp"
+              },
+              "branch": {
+                "raw": {
+                  "Condition True": 2327
+                },
+                "selectedBoolean": true
+              }
+            },
+            {
+              "asNodeIndex": 2327,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2334
+              }
+            },
+            {
+              "asNodeIndex": 2334,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Condition": 2,
+                "Node Index": 2337
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2336,
+              "baevNodeIndex": 316,
+              "hash": "0xdb6755ee",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": -1.0,
+                      "Unknown Float": 0.0
+                    },
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 18
+                        }
+                      ],
+                      "Start Frame": 16.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AcceptInput",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 16.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 4
+                },
+                {
+                  "Name": "SwordCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 3.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 7
+                },
+                {
+                  "Name": "AcceptOneTouchBond",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 7.0,
+                      "End Frame": 36.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 55
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "commandName": "ChargeMove",
+      "rootASNodeIndex": 2994,
+      "filter": "WeaponType=1 follows exact condition 1, else Default. Other boolean/int branches remain unsolved. Paths are representative structural reachability, not native scheduler proof.",
+      "animationLeaves": [
+        {
+          "asNodeIndex": 2993,
+          "animation": "Sword_Charge_Wait_L",
+          "nodePath": [
+            2994,
+            2996,
+            2986,
+            2991,
+            2993
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2994,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 21,
+                "Type": "bool",
+                "Select Flag": "SelectOnUpdate",
+                "name": "IsHoldUpWeapon"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2996
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2986,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2991
+              }
+            },
+            {
+              "asNodeIndex": 2991,
+              "nodeType": "BonePositionSelector",
+              "parameter": {},
+              "branch": {
+                "Default": "その他",
+                "Node Index": 2993
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2988,
+              "baevNodeIndex": 628,
+              "hash": "0x56cea2fb",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": 0.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AcceptInput",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 4
+                },
+                {
+                  "Name": "SwordCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 7
+                },
+                {
+                  "Name": "AcceptOneTouchBond",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": -1.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 55
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2992,
+          "animation": "Sword_Charge_Wait",
+          "nodePath": [
+            2994,
+            2996,
+            2986,
+            2991,
+            2992
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2994,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 21,
+                "Type": "bool",
+                "Select Flag": "SelectOnUpdate",
+                "name": "IsHoldUpWeapon"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2996
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2986,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2991
+              }
+            },
+            {
+              "asNodeIndex": 2991,
+              "nodeType": "BonePositionSelector",
+              "parameter": {},
+              "branch": {
+                "Condition Min": -999.0,
+                "Condition Max": 0.0,
+                "Node Index": 2992
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2988,
+              "baevNodeIndex": 628,
+              "hash": "0x56cea2fb",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": 0.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AcceptInput",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 4
+                },
+                {
+                  "Name": "SwordCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 48.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 7
+                },
+                {
+                  "Name": "AcceptOneTouchBond",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": -1.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 55
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "commandName": "ChargeAttack",
+      "rootASNodeIndex": 2391,
+      "filter": "WeaponType=1 follows exact condition 1, else Default. Other boolean/int branches remain unsolved. Paths are representative structural reachability, not native scheduler proof.",
+      "animationLeaves": [
+        {
+          "asNodeIndex": 2404,
+          "animation": "Sword_Attack_Charge_Tired",
+          "nodePath": [
+            2391,
+            2393,
+            2404
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2391,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 0,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "Stamina"
+              },
+              "branch": {
+                "raw": {
+                  "Condition False": 2393
+                },
+                "selectedBoolean": false
+              }
+            },
+            {
+              "asNodeIndex": 2393,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2404
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2405,
+              "baevNodeIndex": 839,
+              "hash": "0xdae1d01c",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 20
+                        }
+                      ],
+                      "Start Frame": 3.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AtSound",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 4
+                        },
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 0
+                        }
+                      ],
+                      "Start Frame": 8.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 0
+                },
+                {
+                  "Name": "AtCollision",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 4
+                        },
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 38
+                        }
+                      ],
+                      "Start Frame": 8.0,
+                      "End Frame": 25.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 0
+                },
+                {
+                  "Name": "ActivateArmorAbility",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 0
+                        }
+                      ],
+                      "Start Frame": 11.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 44
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2408,
+          "animation": "Sword_Attack_Charge",
+          "nodePath": [
+            2391,
+            2392,
+            2439,
+            2406,
+            2408
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2391,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 0,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "Stamina"
+              },
+              "branch": {
+                "raw": {
+                  "Condition True": 2392
+                },
+                "selectedBoolean": true
+              }
+            },
+            {
+              "asNodeIndex": 2392,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2439
+              }
+            },
+            {
+              "asNodeIndex": 2439,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 8,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "ChargeLevel"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2406
+              }
+            },
+            {
+              "asNodeIndex": 2406,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2408
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2410,
+              "baevNodeIndex": 792,
+              "hash": "0x1106a84d",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": -1.0,
+                      "Unknown Float": 0.0
+                    },
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 21
+                        }
+                      ],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AtSound",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 4
+                        },
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 0
+                        }
+                      ],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 0
+                },
+                {
+                  "Name": "EmitEffect",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 14
+                },
+                {
+                  "Name": "AtCollision",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 4
+                        },
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 34
+                        }
+                      ],
+                      "Start Frame": 0.0,
+                      "End Frame": 14.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 0
+                },
+                {
+                  "Name": "AnmSeqCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 37.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 6
+                },
+                {
+                  "Name": "JumpCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 10.0,
+                      "End Frame": 37.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 8
+                },
+                {
+                  "Name": "ActivateArmorAbility",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 0
+                        }
+                      ],
+                      "Start Frame": 3.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 44
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2407,
+          "animation": "Sword_Attack_Charge_L",
+          "nodePath": [
+            2391,
+            2392,
+            2439,
+            2406,
+            2407
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2391,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 0,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "Stamina"
+              },
+              "branch": {
+                "raw": {
+                  "Condition True": 2392
+                },
+                "selectedBoolean": true
+              }
+            },
+            {
+              "asNodeIndex": 2392,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2439
+              }
+            },
+            {
+              "asNodeIndex": 2439,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 8,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "ChargeLevel"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2406
+              }
+            },
+            {
+              "asNodeIndex": 2406,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Condition": 1,
+                "Node Index": 2407
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2409,
+              "baevNodeIndex": 810,
+              "hash": "0x936b5085",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": -1.0,
+                      "Unknown Float": 0.0
+                    },
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 21
+                        }
+                      ],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AtSound",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 4
+                        },
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 0
+                        }
+                      ],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 0
+                },
+                {
+                  "Name": "EmitEffect",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 14
+                },
+                {
+                  "Name": "AtCollision",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 5
+                        },
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 34
+                        }
+                      ],
+                      "Start Frame": 0.0,
+                      "End Frame": 14.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 0
+                },
+                {
+                  "Name": "AnmSeqCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 37.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 6
+                },
+                {
+                  "Name": "JumpCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 10.0,
+                      "End Frame": 37.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 8
+                },
+                {
+                  "Name": "ActivateArmorAbility",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 0
+                        }
+                      ],
+                      "Start Frame": 3.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 44
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2442,
+          "animation": "Sword_Attack_Charge",
+          "nodePath": [
+            2391,
+            2392,
+            2439,
+            2440,
+            2442
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2391,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 0,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "Stamina"
+              },
+              "branch": {
+                "raw": {
+                  "Condition True": 2392
+                },
+                "selectedBoolean": true
+              }
+            },
+            {
+              "asNodeIndex": 2392,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2439
+              }
+            },
+            {
+              "asNodeIndex": 2439,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 8,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "ChargeLevel"
+              },
+              "branch": {
+                "Condition": 2,
+                "Node Index": 2440
+              }
+            },
+            {
+              "asNodeIndex": 2440,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2442
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2444,
+              "baevNodeIndex": 555,
+              "hash": "0x95111c35",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": 0.0,
+                      "Unknown Float": 0.0
+                    },
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 21
+                        }
+                      ],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AtSound",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 4
+                        },
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 0
+                        }
+                      ],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 0
+                },
+                {
+                  "Name": "EmitEffect",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 14
+                },
+                {
+                  "Name": "AtCollision",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 4
+                        },
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 88
+                        }
+                      ],
+                      "Start Frame": 0.0,
+                      "End Frame": 14.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 0
+                },
+                {
+                  "Name": "AnmSeqCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 37.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 6
+                },
+                {
+                  "Name": "JumpCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 10.0,
+                      "End Frame": 37.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 8
+                },
+                {
+                  "Name": "ActivateArmorAbility",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 0
+                        }
+                      ],
+                      "Start Frame": 3.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 44
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asNodeIndex": 2441,
+          "animation": "Sword_Attack_Charge_L",
+          "nodePath": [
+            2391,
+            2392,
+            2439,
+            2440,
+            2441
+          ],
+          "selectorBranches": [
+            {
+              "asNodeIndex": 2391,
+              "nodeType": "BoolSelector",
+              "parameter": {
+                "Blackboard Index": 0,
+                "Type": "bool",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "Stamina"
+              },
+              "branch": {
+                "raw": {
+                  "Condition True": 2392
+                },
+                "selectedBoolean": true
+              }
+            },
+            {
+              "asNodeIndex": 2392,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 1,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "WeaponType"
+              },
+              "branch": {
+                "Default": 0,
+                "Node Index": 2439
+              }
+            },
+            {
+              "asNodeIndex": 2439,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 8,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "ChargeLevel"
+              },
+              "branch": {
+                "Condition": 2,
+                "Node Index": 2440
+              }
+            },
+            {
+              "asNodeIndex": 2440,
+              "nodeType": "IntSelector",
+              "parameter": {
+                "Blackboard Index": 7,
+                "Type": "int",
+                "Select Flag": "NoSelectOnUpdate",
+                "name": "AttackCombo"
+              },
+              "branch": {
+                "Condition": 1,
+                "Node Index": 2441
+              }
+            }
+          ],
+          "actualBAEV": [
+            {
+              "asEventNodeIndex": 2443,
+              "baevNodeIndex": 774,
+              "hash": "0xa37baca6",
+              "eventEntries": [
+                {
+                  "Name": "PlayerFace",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 17
+                        }
+                      ],
+                      "Start Frame": 0.0,
+                      "Unknown Float": 0.0
+                    },
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 21
+                        }
+                      ],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 34
+                },
+                {
+                  "Name": "AtSound",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 4
+                        },
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 0
+                        }
+                      ],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 0
+                },
+                {
+                  "Name": "EmitEffect",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 1.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 14
+                },
+                {
+                  "Name": "AtCollision",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 5
+                        },
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 88
+                        }
+                      ],
+                      "Start Frame": 0.0,
+                      "End Frame": 14.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 0
+                },
+                {
+                  "Name": "AnmSeqCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 0.0,
+                      "End Frame": 37.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 6
+                },
+                {
+                  "Name": "JumpCancel",
+                  "Trigger Array": [],
+                  "Hold Array": [
+                    {
+                      "Parameters": [],
+                      "Start Frame": 10.0,
+                      "End Frame": 37.0
+                    }
+                  ],
+                  "Is Hold Event": 1,
+                  "Id": 8
+                },
+                {
+                  "Name": "ActivateArmorAbility",
+                  "Trigger Array": [
+                    {
+                      "Parameters": [
+                        {
+                          "Type": 0,
+                          "Unknown": 0,
+                          "Value": 0
+                        }
+                      ],
+                      "Start Frame": 3.0,
+                      "Unknown Float": 0.0
+                    }
+                  ],
+                  "Hold Array": [],
+                  "Is Hold Event": 0,
+                  "Id": 44
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "staticEffectSections": {
+    "ChargeLvUp": {
+      "magic": "ESET",
+      "offset": 7706480,
+      "declaredSize": 18844,
+      "childrenOffset": 212,
+      "siblingOffset": 18844,
+      "attributeOffset": 4294967295,
+      "binaryOffset": 32,
+      "childCount": 4,
+      "unknown": 0,
+      "reserved": 0,
+      "name": "ChargeLvUp",
+      "nameOffset": 7706528,
+      "children": [
+        {
+          "magic": "EMTR",
+          "offset": 7706692,
+          "declaredSize": 4692,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4692,
+          "attributeOffset": 4484,
+          "binaryOffset": 188,
+          "childCount": 0,
+          "unknown": 0,
+          "reserved": 0,
+          "name": "Kira",
+          "nameOffset": 7706896,
+          "children": [],
+          "attributes": [
+            {
+              "magic": "CSDP",
+              "offset": 7711176,
+              "declaredSize": 208,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0,
+              "unknown": 0,
+              "reserved": 0,
+              "children": [],
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "magic": "EMTR",
+          "offset": 7711384,
+          "declaredSize": 4684,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4684,
+          "attributeOffset": 4400,
+          "binaryOffset": 104,
+          "childCount": 0,
+          "unknown": 0,
+          "reserved": 0,
+          "name": "Flare_horizon",
+          "nameOffset": 7711504,
+          "children": [],
+          "attributes": [
+            {
+              "magic": "CSDP",
+              "offset": 7715784,
+              "declaredSize": 208,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 208,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0,
+              "unknown": 0,
+              "reserved": 0,
+              "children": [],
+              "attributes": []
+            },
+            {
+              "magic": "EAC0",
+              "offset": 7715992,
+              "declaredSize": 76,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0,
+              "unknown": 0,
+              "reserved": 0,
+              "children": [],
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "magic": "EMTR",
+          "offset": 7716068,
+          "declaredSize": 4788,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4788,
+          "attributeOffset": 4580,
+          "binaryOffset": 284,
+          "childCount": 0,
+          "unknown": 0,
+          "reserved": 0,
+          "name": "Ring_Break",
+          "nameOffset": 7716368,
+          "children": [],
+          "attributes": [
+            {
+              "magic": "CSDP",
+              "offset": 7720648,
+              "declaredSize": 208,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0,
+              "unknown": 0,
+              "reserved": 0,
+              "children": [],
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "magic": "EMTR",
+          "offset": 7720856,
+          "declaredSize": 4468,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4294967295,
+          "attributeOffset": 4400,
+          "binaryOffset": 104,
+          "childCount": 0,
+          "unknown": 0,
+          "reserved": 0,
+          "name": "PointLight",
+          "nameOffset": 7720976,
+          "children": [],
+          "attributes": [
+            {
+              "magic": "CADP",
+              "offset": 7725256,
+              "declaredSize": 68,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0,
+              "unknown": 0,
+              "reserved": 0,
+              "children": [],
+              "attributes": []
+            }
+          ]
+        }
+      ],
+      "attributes": []
+    },
+    "Ply_RotationCut": {
+      "magic": "ESET",
+      "offset": 4648700,
+      "declaredSize": 9304,
+      "childrenOffset": 212,
+      "siblingOffset": 9304,
+      "attributeOffset": 4294967295,
+      "binaryOffset": 32,
+      "childCount": 2,
+      "unknown": 0,
+      "reserved": 0,
+      "name": "Ply_RotationCut",
+      "nameOffset": 4648748,
+      "children": [
+        {
+          "magic": "EMTR",
+          "offset": 4648912,
+          "declaredSize": 4484,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4484,
+          "attributeOffset": 4344,
+          "binaryOffset": 48,
+          "childCount": 0,
+          "unknown": 0,
+          "reserved": 0,
+          "name": "WhiteRe",
+          "nameOffset": 4648976,
+          "children": [],
+          "attributes": [
+            {
+              "magic": "EAER",
+              "offset": 4653256,
+              "declaredSize": 140,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0,
+              "unknown": 0,
+              "reserved": 0,
+              "children": [],
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "magic": "EMTR",
+          "offset": 4653396,
+          "declaredSize": 4608,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4294967295,
+          "attributeOffset": 4468,
+          "binaryOffset": 172,
+          "childCount": 0,
+          "unknown": 0,
+          "reserved": 0,
+          "name": "BlueRe",
+          "nameOffset": 4653584,
+          "children": [],
+          "attributes": [
+            {
+              "magic": "EAER",
+              "offset": 4657864,
+              "declaredSize": 140,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0,
+              "unknown": 0,
+              "reserved": 0,
+              "children": [],
+              "attributes": []
+            }
+          ]
+        }
+      ],
+      "attributes": []
+    }
+  },
+  "extractionEffectNames": [
+    "ChargeLvUp",
+    "Ply_RotationCut"
+  ],
+  "textureDependencies": {
+    "Ply_RotationCut": [
+      {
+        "guid": 1079663827,
+        "name": "Gradation_mask_v02_001"
+      },
+      {
+        "guid": 1456897741,
+        "name": "KaitenGiri"
+      },
+      {
+        "guid": 1744028320,
+        "name": "KaitenGiri_02"
+      }
+    ],
+    "ChargeLvUpCandidateGUIDMatches": [
+      {
+        "emitter": "Kira",
+        "textureName": "Glow06",
+        "guid": 2763188037,
+        "evidence": "The uint64 texture GUID appears in this emitter raw parameter span and maps to this exact name in the original static ESETB Textures table; awaiting the formal typed sampler dump."
+      },
+      {
+        "emitter": "Flare_horizon",
+        "textureName": "Ofx_Line",
+        "guid": 2083740032,
+        "evidence": "The uint64 texture GUID appears in this emitter raw parameter span and maps to this exact name in the original static ESETB Textures table; awaiting the formal typed sampler dump."
+      },
+      {
+        "emitter": "Ring_Break",
+        "textureName": "LineSpark",
+        "guid": 3943117301,
+        "evidence": "The uint64 texture GUID appears in this emitter raw parameter span and maps to this exact name in the original static ESETB Textures table; awaiting the formal typed sampler dump."
+      }
+    ],
+    "ChargeLvUpPointLight": "No texture GUID match in the raw PointLight emitter span; this is not a claim that it renders a textured sprite."
+  },
+  "audioSources": [
+    {
+      "name": "NSword_Charge_Lv1",
+      "path": "work/romfs/Sound/Resource/Stream/NSword_Charge_Lv1.bwav",
+      "sha256": "468e38bfa77c400cc8115528f9d1d4df55d18a87254b22b44fd0743e604115f9",
+      "bytes": 33416,
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 58241,
+      "fullSamples": 58241,
+      "duration": 1.2133541666666667,
+      "rawLoopEnd": -1,
+      "rawLoopStart": 0,
+      "rawLoopFlag": 0
+    },
+    {
+      "name": "NSword_AttackChargeFinish_S_Sharp_Metal_00",
+      "path": "work/romfs/Sound/Resource/Stream/NSword_AttackChargeFinish_S_Sharp_Metal_00.bwav",
+      "sha256": "c914b92c1df954e8465e9e52d080c16c66a7064dc502cca40c2089c926d027f0",
+      "bytes": 28024,
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 48817,
+      "fullSamples": 48817,
+      "duration": 1.0170208333333333,
+      "rawLoopEnd": -1,
+      "rawLoopStart": 0,
+      "rawLoopFlag": 0
+    },
+    {
+      "name": "NSword_AttackChargeFinish_M_Sharp_Metal_00",
+      "path": "work/romfs/Sound/Resource/Stream/NSword_AttackChargeFinish_M_Sharp_Metal_00.bwav",
+      "sha256": "be4b9005754280c870af0c33c698120c50d5e4a60d25cf53135e091e5df0d64c",
+      "bytes": 28256,
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 49217,
+      "fullSamples": 49217,
+      "duration": 1.0253541666666666,
+      "rawLoopEnd": -1,
+      "rawLoopStart": 0,
+      "rawLoopFlag": 0
+    },
+    {
+      "name": "NSword_AttackChargeFinish_L_Sharp_Metal_00",
+      "path": "work/romfs/Sound/Resource/Stream/NSword_AttackChargeFinish_L_Sharp_Metal_00.bwav",
+      "sha256": "6c9ef23a17474af3329cfd67de59e9eb75c505a9f19b8144f20b2014beefe735",
+      "bytes": 32040,
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 55843,
+      "fullSamples": 55843,
+      "duration": 1.1633958333333334,
+      "rawLoopEnd": -1,
+      "rawLoopStart": 0,
+      "rawLoopFlag": 0
+    }
+  ],
+  "phaseRecommendations": [
+    {
+      "phase": "charge_prepare",
+      "animationEvidence": "AS ChargeWait includes Sword_Charge / _L / _S3 before the waiting sequence.",
+      "effect": "No dedicated start particle identified in the selected Player / WeaponSmallSword / Weapon_Sword_070 ELink tables.",
+      "status": "unconfirmed_original_particle_or_material_path",
+      "unityBoundary": "If a ChargeStart prefab is authored, label it as a Unity adaptation, not a directly recovered native effect."
+    },
+    {
+      "phase": "charge_hold",
+      "animationEvidence": "AS ChargeWait and ChargeMove include Sword_Charge_Wait / _L. Their mapped BAEV entries show no EmitEffect trigger.",
+      "effect": "No dedicated continuous hold particle identified in this scope. Shader/material changes remain unconfirmed.",
+      "status": "unconfirmed_original_particle_or_material_path",
+      "unityBoundary": "Do not use MasterSwordGlow or a looping ChargeLvUp to claim verified native charge holding behavior."
+    },
+    {
+      "phase": "charge_level_up",
+      "effect": "ChargeLvUp",
+      "effectEvidence": "Player ELink callIndex132, Bone=Weapon_R, PositionZ=.1. ELink has no serialized action trigger naming the charged stage.",
+      "audio": "Player SLink ChargeLv1/2/3 all resolve NSword_Charge_Lv1, Pitch defaults to1 /1.05 /1.12.",
+      "timing": "Native charge thresholds and event firing times not recovered. The LvUp stage label is inferred from the original call keys, not an executed native caller."
+    },
+    {
+      "phase": "charged_spin_release",
+      "effect": "Ply_RotationCut",
+      "effectEvidence": "Player Kaitengiri_1/2/3 and _L all resolve this set; original rows retain scale, delay, orientation and mount.",
+      "animationEvidence": "Sword_Attack_Charge and _L actual BAEV contain EmitEffect[] and AtSound[4,0] at source frame1. Tired contains AtSound[4,0] at frame8 with no EmitEffect in the inspected mapped entries.",
+      "audio": "Weapon_Sword_070/AttackSwing charge branch resolves NSword_AttackChargeFinish_{S,M,L}_Sharp_Metal_00 for metal sharp material; exact length choice remains a runtime branch.",
+      "timing": "EmitEffect has no effect-name parameter. Connecting its frame1 to Kaitengiri is a source-grounded association, not a recovered native dispatch call chain."
+    }
+  ],
+  "misclassificationEvidence": {
+    "callGraphs": [
+      {
+        "user": "WeaponSmallSword",
+        "rootIndex": 7,
+        "rootKey": "Rotate",
+        "callGraph": [
+          {
+            "index": 7,
+            "key": "Rotate",
+            "guid": "0xafaca31f",
+            "keyHash": "0x3025573a",
+            "assetIndex": -1,
+            "flags": 1,
+            "emitCount": 1,
+            "parentIndex": -1,
+            "fileOffset": 707516,
+            "conditionOffset": 4294967295,
+            "kind": "container",
+            "containerType": 0,
+            "blendByProperty": false,
+            "childStart": 18,
+            "childEnd": 18,
+            "switchProperty": "IsPlayThrownRotateEffect",
+            "propertyFlags": [
+              4294967295,
+              41,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 18,
+            "key": "回転する投擲かどうか分岐",
+            "guid": "0x91946b43",
+            "keyHash": "0xeb1de92e",
+            "assetIndex": -1,
+            "flags": 1,
+            "emitCount": 1,
+            "parentIndex": 7,
+            "fileOffset": 708044,
+            "conditionOffset": 1352,
+            "conditionHex": "0000000001000000ffffffff010000000000000001000000ffffffff01000000",
+            "kind": "container",
+            "containerType": 0,
+            "blendByProperty": false,
+            "childStart": 21,
+            "childEnd": 22,
+            "switchProperty": "Equipment_IsAttachedLongthrow",
+            "propertyFlags": [
+              4294967295,
+              21,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 21,
+            "key": "スクラビルドしているかどうか",
+            "guid": "0xbfb48538",
+            "keyHash": "0x8ad6ce4c",
+            "assetIndex": -1,
+            "flags": 1,
+            "emitCount": 1,
+            "parentIndex": 18,
+            "fileOffset": 708188,
+            "conditionOffset": 1272,
+            "conditionHex": "0000000001000000ffffffff000000000000000001000000ffffffff01000000",
+            "kind": "container",
+            "containerType": 0,
+            "blendByProperty": false,
+            "childStart": 23,
+            "childEnd": 24,
+            "switchProperty": "Equipment_IsAttachedAsBase",
+            "propertyFlags": [
+              4294967295,
+              19,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 23,
+            "key": "回転軌跡_素投げ",
+            "guid": "0x6357b7aa",
+            "keyHash": "0xc1cb9471",
+            "assetIndex": 17,
+            "flags": 0,
+            "emitCount": 1,
+            "parentIndex": 21,
+            "fileOffset": 708284,
+            "conditionOffset": 1320,
+            "conditionHex": "0000000001000000ffffffff000000000000000001000000ffffffff01000000",
+            "kind": "asset",
+            "params": {
+              "AssetName": "回転軌跡_素投げ",
+              "RuntimeAssetName": "SwordRotate",
+              "PositionZ": 0.3499999940395355,
+              "BitFlag": 2
+            }
+          },
+          {
+            "index": 24,
+            "key": "回転軌跡_スクラビルド時",
+            "guid": "0x2329f81a",
+            "keyHash": "0xbdc3c402",
+            "assetIndex": 18,
+            "flags": 0,
+            "emitCount": 1,
+            "parentIndex": 21,
+            "fileOffset": 708332,
+            "conditionOffset": 1336,
+            "conditionHex": "0000000001000000ffffffff010000000000000001000000ffffffff01000000",
+            "kind": "asset",
+            "params": {
+              "AssetName": "回転軌跡_スクラビルド時",
+              "RuntimeAssetName": "SwordRotate",
+              "Bone": "Throw_EffectVirtualBoneMtx",
+              "Scale": {
+                "referenceType": "curve",
+                "index": 12,
+                "property": "武器の長さ",
+                "isGlobal": false,
+                "curveType": 0,
+                "updateType": 0,
+                "points": [
+                  [
+                    0.0,
+                    1.0
+                  ],
+                  [
+                    3.0,
+                    2.0
+                  ]
+                ]
+              },
+              "BitFlag": 2
+            }
+          },
+          {
+            "index": 22,
+            "key": "回転軌跡_ロングスローダシ",
+            "guid": "0xc4f51366",
+            "keyHash": "0xd1e6062f",
+            "assetIndex": 16,
+            "flags": 0,
+            "emitCount": 1,
+            "parentIndex": 18,
+            "fileOffset": 708236,
+            "conditionOffset": 1368,
+            "conditionHex": "0000000001000000ffffffff010000000000000001000000ffffffff01000000",
+            "kind": "asset",
+            "params": {
+              "AssetName": "回転軌跡_ロングスローダシ",
+              "RuntimeAssetName": "Wpn_SmallSword_Rotate",
+              "Bone": "Throw_EffectVirtualBoneMtx",
+              "Scale": {
+                "referenceType": "curve",
+                "index": 12,
+                "property": "武器の長さ",
+                "isGlobal": false,
+                "curveType": 0,
+                "updateType": 0,
+                "points": [
+                  [
+                    0.0,
+                    1.0
+                  ],
+                  [
+                    3.0,
+                    2.0
+                  ]
+                ]
+              },
+              "BitFlag": 2
+            }
+          }
+        ]
+      },
+      {
+        "user": "Weapon_Sword_070",
+        "rootIndex": 11,
+        "rootKey": "Rotate",
+        "callGraph": [
+          {
+            "index": 11,
+            "key": "Rotate",
+            "guid": "0xafaca31f",
+            "keyHash": "0x3025573a",
+            "assetIndex": -1,
+            "flags": 1,
+            "emitCount": 1,
+            "parentIndex": -1,
+            "fileOffset": 1972360,
+            "conditionOffset": 4294967295,
+            "kind": "container",
+            "containerType": 0,
+            "blendByProperty": false,
+            "childStart": 31,
+            "childEnd": 31,
+            "switchProperty": "IsPlayThrownRotateEffect",
+            "propertyFlags": [
+              4294967295,
+              41,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 31,
+            "key": "回転する投擲かどうか分岐",
+            "guid": "0x91946b43",
+            "keyHash": "0xeb1de92e",
+            "assetIndex": -1,
+            "flags": 1,
+            "emitCount": 1,
+            "parentIndex": 11,
+            "fileOffset": 1973320,
+            "conditionOffset": 1352,
+            "conditionHex": "0000000001000000ffffffff010000000000000001000000ffffffff01000000",
+            "kind": "container",
+            "containerType": 0,
+            "blendByProperty": false,
+            "childStart": 37,
+            "childEnd": 38,
+            "switchProperty": "Equipment_IsAttachedLongthrow",
+            "propertyFlags": [
+              4294967295,
+              21,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 37,
+            "key": "スクラビルドしているかどうか",
+            "guid": "0xbfb48538",
+            "keyHash": "0x8ad6ce4c",
+            "assetIndex": -1,
+            "flags": 1,
+            "emitCount": 1,
+            "parentIndex": 31,
+            "fileOffset": 1973608,
+            "conditionOffset": 1272,
+            "conditionHex": "0000000001000000ffffffff000000000000000001000000ffffffff01000000",
+            "kind": "container",
+            "containerType": 0,
+            "blendByProperty": false,
+            "childStart": 41,
+            "childEnd": 42,
+            "switchProperty": "Equipment_IsAttachedAsBase",
+            "propertyFlags": [
+              4294967295,
+              19,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 41,
+            "key": "回転軌跡_素投げ",
+            "guid": "0x6357b7aa",
+            "keyHash": "0xc1cb9471",
+            "assetIndex": 27,
+            "flags": 0,
+            "emitCount": 1,
+            "parentIndex": 37,
+            "fileOffset": 1973800,
+            "conditionOffset": 1320,
+            "conditionHex": "0000000001000000ffffffff000000000000000001000000ffffffff01000000",
+            "kind": "asset",
+            "params": {
+              "AssetName": "回転軌跡_素投げ",
+              "RuntimeAssetName": "SwordRotate",
+              "PositionZ": 0.3499999940395355,
+              "BitFlag": 2
+            }
+          },
+          {
+            "index": 42,
+            "key": "回転軌跡_スクラビルド時",
+            "guid": "0x2329f81a",
+            "keyHash": "0xbdc3c402",
+            "assetIndex": 28,
+            "flags": 0,
+            "emitCount": 1,
+            "parentIndex": 37,
+            "fileOffset": 1973848,
+            "conditionOffset": 1336,
+            "conditionHex": "0000000001000000ffffffff010000000000000001000000ffffffff01000000",
+            "kind": "asset",
+            "params": {
+              "AssetName": "回転軌跡_スクラビルド時",
+              "RuntimeAssetName": "SwordRotate",
+              "Bone": "Throw_EffectVirtualBoneMtx",
+              "Scale": {
+                "referenceType": "curve",
+                "index": 12,
+                "property": "武器の長さ",
+                "isGlobal": false,
+                "curveType": 0,
+                "updateType": 0,
+                "points": [
+                  [
+                    0.0,
+                    1.0
+                  ],
+                  [
+                    3.0,
+                    2.0
+                  ]
+                ]
+              },
+              "BitFlag": 2
+            }
+          },
+          {
+            "index": 38,
+            "key": "回転軌跡_ロングスローダシ",
+            "guid": "0xc4f51366",
+            "keyHash": "0xd1e6062f",
+            "assetIndex": 24,
+            "flags": 0,
+            "emitCount": 1,
+            "parentIndex": 31,
+            "fileOffset": 1973656,
+            "conditionOffset": 1368,
+            "conditionHex": "0000000001000000ffffffff010000000000000001000000ffffffff01000000",
+            "kind": "asset",
+            "params": {
+              "AssetName": "回転軌跡_ロングスローダシ",
+              "RuntimeAssetName": "Wpn_SmallSword_Rotate",
+              "Bone": "Throw_EffectVirtualBoneMtx",
+              "Scale": {
+                "referenceType": "curve",
+                "index": 12,
+                "property": "武器の長さ",
+                "isGlobal": false,
+                "curveType": 0,
+                "updateType": 0,
+                "points": [
+                  [
+                    0.0,
+                    1.0
+                  ],
+                  [
+                    3.0,
+                    2.0
+                  ]
+                ]
+              },
+              "BitFlag": 2
+            }
+          }
+        ]
+      },
+      {
+        "user": "Weapon_Sword_070",
+        "rootIndex": 18,
+        "rootKey": "OnTrueForm",
+        "callGraph": [
+          {
+            "index": 18,
+            "key": "OnTrueForm",
+            "guid": "0x1deea91c",
+            "keyHash": "0x6bc2bb71",
+            "assetIndex": -1,
+            "flags": 1,
+            "emitCount": 1,
+            "parentIndex": -1,
+            "fileOffset": 1972696,
+            "conditionOffset": 4294967295,
+            "kind": "container",
+            "containerType": 0,
+            "blendByProperty": false,
+            "childStart": 33,
+            "childEnd": 33,
+            "switchProperty": "状態",
+            "propertyFlags": [
+              4294967295,
+              135,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 33,
+            "key": "モデル表示状態分岐",
+            "guid": "0x672db996",
+            "keyHash": "0x3a671e83",
+            "assetIndex": -1,
+            "flags": 1,
+            "emitCount": 1,
+            "parentIndex": 18,
+            "fileOffset": 1973416,
+            "conditionOffset": 52432,
+            "conditionHex": "00000000000500007a00000000000000ae4d0500000000000000000002010000",
+            "kind": "container",
+            "containerType": 0,
+            "blendByProperty": false,
+            "childStart": 39,
+            "childEnd": 39,
+            "switchProperty": "モデル表示状態",
+            "propertyFlags": [
+              4294967295,
+              107,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 39,
+            "key": "真の姿",
+            "guid": "0x6758d901",
+            "keyHash": "0x7da257a7",
+            "assetIndex": 25,
+            "flags": 0,
+            "emitCount": 1,
+            "parentIndex": 33,
+            "fileOffset": 1973704,
+            "conditionOffset": 52456,
+            "conditionHex": "0000000002010000ffffffff000000000000000001000000ffffffff02000000",
+            "kind": "asset",
+            "params": {
+              "AssetName": "真の姿",
+              "RuntimeAssetName": "MasterSwordGlow",
+              "EffectGroup": "スロー中に連射される",
+              "Alpha": {
+                "referenceType": "curve",
+                "index": 14,
+                "property": "モデル表示状態",
+                "isGlobal": false,
+                "curveType": 0,
+                "updateType": 0,
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ]
+                ]
+              },
+              "BitFlag": 2
+            }
+          }
+        ]
+      },
+      {
+        "user": "Weapon_Sword_070",
+        "rootIndex": 19,
+        "rootKey": "Transform",
+        "callGraph": [
+          {
+            "index": 19,
+            "key": "Transform",
+            "guid": "0x51e2b2d8",
+            "keyHash": "0xf543030e",
+            "assetIndex": -1,
+            "flags": 1,
+            "emitCount": 1,
+            "parentIndex": -1,
+            "fileOffset": 1972744,
+            "conditionOffset": 4294967295,
+            "kind": "container",
+            "containerType": 0,
+            "blendByProperty": false,
+            "childStart": 34,
+            "childEnd": 34,
+            "switchProperty": "状態",
+            "propertyFlags": [
+              4294967295,
+              135,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 34,
+            "key": "モデル表示状態分岐",
+            "guid": "0x65fccc91",
+            "keyHash": "0x3a671e83",
+            "assetIndex": -1,
+            "flags": 1,
+            "emitCount": 1,
+            "parentIndex": 19,
+            "fileOffset": 1973464,
+            "conditionOffset": 52488,
+            "conditionHex": "00000000000500007a00000000000000ae4d0500000000000000000001000000",
+            "kind": "container",
+            "containerType": 0,
+            "blendByProperty": false,
+            "childStart": 40,
+            "childEnd": 40,
+            "switchProperty": "モデル表示状態",
+            "propertyFlags": [
+              4294967295,
+              107,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 40,
+            "key": "真の姿（抜刀時に呼ぶ）",
+            "guid": "0xce2196ea",
+            "keyHash": "0xbe00f359",
+            "assetIndex": 26,
+            "flags": 0,
+            "emitCount": 1,
+            "parentIndex": 34,
+            "fileOffset": 1973752,
+            "conditionOffset": 52400,
+            "conditionHex": "0000000002010000ffffffff000000000000000001000000ffffffff01000000",
+            "kind": "asset",
+            "params": {
+              "AssetName": "真の姿（抜刀時に呼ぶ）",
+              "RuntimeAssetName": "MasterSwordGlow_OT",
+              "Alpha": {
+                "referenceType": "curve",
+                "index": 14,
+                "property": "モデル表示状態",
+                "isGlobal": false,
+                "curveType": 0,
+                "updateType": 0,
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ]
+                ]
+              },
+              "BitFlag": 2
+            }
+          }
+        ]
+      }
+    ],
+    "currentSwordChargedSpin": {
+      "name": "SwordChargedSpin",
+      "group": "Attack",
+      "kind": "Slash",
+      "texture": "SwordRotate",
+      "sourceEffectNames": [
+        "SwordRotate"
+      ],
+      "loop": false,
+      "duration": 0.4,
+      "lifetimeMin": 0.28,
+      "lifetimeMax": 0.36,
+      "sizeMin": 1.3,
+      "sizeMax": 1.3,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        0.55,
+        0.82,
+        1,
+        0.9
+      ],
+      "audioNames": [
+        "NSword_WhooshFinish_Player_L_Sharp_Metal_00"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    "finding": "SwordRotate comes from weapon Rotate under EquipmentState=Thrown. Existing SwordChargedSpin using that source is a handcrafted adaptation, not the original charged spin set. MasterSwordGlow belongs OnTrueForm/Transform and is not proof of charging."
+  },
+  "materialInvestigation": {
+    "inspectedRoots": [
+      "Player ELink",
+      "WeaponSmallSword ELink",
+      "Weapon_Sword_070 ELink",
+      "mapped BAEV of AS ChargeWait/ChargeMove/ChargeAttack",
+      "decoded Weapon_Sword_070 WeaponParam family"
+    ],
+    "confirmedChargeMaterialPath": null,
+    "excludedFalseLead": "ChemicalRod blackboard EnergyChargeRatio belongs to chemical rod data and does not establish Master Sword charging emission.",
+    "boundary": "No native function disassembly, shader execution or original runtime was performed; absence from selected tables does not prove that original holding uses no material or render parameters."
+  },
+  "limits": [
+    "Do not convert original BAEV frames or ELink Delay values to project 64Tick or seconds without original timebase and caller scheduling evidence.",
+    "No native charge timer, thresholds, cancellation, input buffering or skill binding is implemented here.",
+    "Unknown container semantics and Grid selectors remain raw. Do not infer ring emission timing from root key suffix alone.",
+    "ChargeLvUp GUID matches are preliminary texture dependency evidence; formal sampler decoding by the extraction path should confirm them.",
+    "This research writes only ChargeMapping.json and ChargeFindings.txt. Other AI Impact changes and Unity/runtime code are untouched."
+  ]
+}

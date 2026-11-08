@@ -1,0 +1,19 @@
+Link 单手剑/大师剑蓄力特效与音效来源
+
+1. 必须追加的effect：ChargeLvUp；真实旋斩使用已抽取的Ply_RotationCut，替换此前SwordChargedSpin的SwordRotate来源。
+ChargeLvUp位于static原包，ESET offset7706480，4个EMTR：Kira、Flare_horizon、Ring_Break、PointLight；Player ELink[132]绑定Weapon_R，PositionZ=.1。
+只读原GUID字节匹配得到Kira→Glow06、Flare_horizon→Ofx_Line、Ring_Break→LineSpark；PointLight未匹配纹理。请正式Sampler Dump确认这些候选，不能靠发射器名猜纹理。
+Ply_RotationCut有WhiteRe/BlueRe两发射器；已确认纹理Gradation_mask_v02_001、KaitenGiri、KaitenGiri_02。Player Kaitengiri_1/2/3与_L均引用它，等级分支保留不同Scale等原字段，不擅自转换Delay单位。
+
+2. 音效：Player SLink ChargeLv1→NSword_Charge_Lv1，默认Pitch1；ChargeLv2仍是同一素材，Pitch1.05；ChargeLv3仍同一素材，Pitch1.12。完整Stream BWAV存在，48kHz单声道，58241样本，约1.213秒，原loopFlag0。不要制造三份不同源音频或说该素材原生无限循环。
+释放音频来自Weapon_Sword_070/AttackSwing的(溜め攻撃,S/M/L)金属锐器分支：NSword_AttackChargeFinish_{S,M,L}_Sharp_Metal_00，三份完整Stream均存在。长度选择仍属于原运行时分支，不能说三份同时播放。
+
+3. 阶段与实际动画事件：AS ChargeWait含Sword_Charge/_L/_S3准备，然后Sword_Charge_Wait/_L保持；ChargeMove也使用保持片段。对应实际BAEV未找到EmitEffect。
+正常Sword_Attack_Charge/_L在原始帧1同时有AtSound[4,0]与EmitEffect[]；Tired片段AtSound[4,0]在8帧，所查真实事件无EmitEffect。EmitEffect不带效果名，连接到Kaitengiri是资源与语义相关证据，尚未恢复原生分派函数。
+ChargeLvUp与ChargeLv1/2/3的名字指向等级提示，但当前选表中没有原生定时器到这几个调用的完整链。因此阶段称谓是命名支持的推断，不冒充已运行确认。
+
+4. 开始/持续阶段边界：本次选定Player、WeaponSmallSword、MasterSword ELink和映射BAEV中，未定位独立ChargeStart/ChargeLoop粒子，也未确认蓄力驱动材质/Shader参数的具体路径；这不证明原版不存在材质效果。ChemicalRod的EnergyChargeRatio不能当大师剑证据。
+MasterSwordGlow原表属于OnTrueForm/Transform，与蓄力没有已确认的调用关系。SwordRotate明确由EquipmentState=Thrown触发，是投掷轨迹；旧SwordChargedSpin只能称为手工Unity适配。
+
+建议制作层级：ChargeLvUp单次等级提示 + Ply_RotationCut释放旋斩可依据原资源适配；准备/保持若新增可播放预制体，必须标明是Unity制作的近似效果，不能把完整蓄力流程宣称为已还原原版。
+完整raw调用表、偏移/GUID、原BAEV记录、AS节点路径和音频SHA见ChargeMapping.json。未执行Unity、原版或新的原生反汇编，未改动其他AI的Impact工作。

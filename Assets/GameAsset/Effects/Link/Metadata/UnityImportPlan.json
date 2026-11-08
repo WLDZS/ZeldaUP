@@ -2159,6 +2159,26 @@
       "name": "Hit_Obj_Metal_Metal_01",
       "wav": "Audio/Attack/Hits/Hit_Obj_Metal_Metal_01.wav",
       "group": "Attack/Hits"
+    },
+    {
+      "name": "NSword_Charge_Lv1",
+      "wav": "Audio/Attack/Charge/NSword_Charge_Lv1.wav",
+      "group": "Attack/Charge"
+    },
+    {
+      "name": "NSword_AttackChargeFinish_S_Sharp_Metal_00",
+      "wav": "Audio/Attack/Charge/NSword_AttackChargeFinish_S_Sharp_Metal_00.wav",
+      "group": "Attack/Charge"
+    },
+    {
+      "name": "NSword_AttackChargeFinish_M_Sharp_Metal_00",
+      "wav": "Audio/Attack/Charge/NSword_AttackChargeFinish_M_Sharp_Metal_00.wav",
+      "group": "Attack/Charge"
+    },
+    {
+      "name": "NSword_AttackChargeFinish_L_Sharp_Metal_00",
+      "wav": "Audio/Attack/Charge/NSword_AttackChargeFinish_L_Sharp_Metal_00.wav",
+      "group": "Attack/Charge"
     }
   ],
   "prefabs": [
@@ -2267,34 +2287,133 @@
     {
       "name": "SwordChargedSpin",
       "group": "Attack",
-      "kind": "Slash",
-      "texture": "SwordRotate",
+      "kind": "Original",
+      "texture": "KaitenGiri",
       "sourceEffectNames": [
-        "SwordRotate"
+        "Ply_RotationCut"
       ],
       "loop": false,
-      "duration": 0.4,
-      "lifetimeMin": 0.28,
-      "lifetimeMax": 0.36,
-      "sizeMin": 1.3,
-      "sizeMax": 1.3,
+      "duration": 0.2,
+      "lifetimeMin": 0.2,
+      "lifetimeMax": 0.2,
+      "sizeMin": 0.09,
+      "sizeMax": 0.22,
       "speedMin": 0,
       "speedMax": 0,
       "gravity": 0,
       "radius": 0.1,
-      "count": 1,
+      "count": 6,
       "rate": 0,
       "color": [
-        0.55,
-        0.82,
-        1,
-        0.9
+        0.65,
+        0.53,
+        0.4,
+        0.55
       ],
       "audioNames": [
-        "NSword_WhooshFinish_Player_L_Sharp_Metal_00"
+        "NSword_AttackChargeFinish_M_Sharp_Metal_00"
       ],
       "audioInterval": 0.0,
-      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+      "adaptation": "Source mesh, RGBA textures, emitter layers and curves reconstructed by LinkChargeEffectSetup; clock, scale and emitter rotation composition remain documented Unity adaptations."
+    },
+    {
+      "name": "SwordChargeLevel1",
+      "group": "Attack",
+      "kind": "Original",
+      "texture": "Glow06",
+      "sourceEffectNames": [
+        "ChargeLvUp"
+      ],
+      "loop": false,
+      "duration": 0.21666666666666667,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.16666666666666666,
+      "sizeMin": 0.09,
+      "sizeMax": 0.22,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 6,
+      "rate": 0,
+      "color": [
+        0.65,
+        0.53,
+        0.4,
+        0.55
+      ],
+      "audioNames": [
+        "NSword_Charge_Lv1"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Source mesh, RGBA textures, emitter layers and curves reconstructed by LinkChargeEffectSetup; clock, scale and emitter rotation composition remain documented Unity adaptations.",
+      "audioPitch": 1.0
+    },
+    {
+      "name": "SwordChargeLevel2",
+      "group": "Attack",
+      "kind": "Original",
+      "texture": "Glow06",
+      "sourceEffectNames": [
+        "ChargeLvUp"
+      ],
+      "loop": false,
+      "duration": 0.21666666666666667,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.16666666666666666,
+      "sizeMin": 0.09,
+      "sizeMax": 0.22,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 6,
+      "rate": 0,
+      "color": [
+        0.65,
+        0.53,
+        0.4,
+        0.55
+      ],
+      "audioNames": [
+        "NSword_Charge_Lv1"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Source mesh, RGBA textures, emitter layers and curves reconstructed by LinkChargeEffectSetup; clock, scale and emitter rotation composition remain documented Unity adaptations.",
+      "audioPitch": 1.05
+    },
+    {
+      "name": "SwordChargeLevel3",
+      "group": "Attack",
+      "kind": "Original",
+      "texture": "Glow06",
+      "sourceEffectNames": [
+        "ChargeLvUp"
+      ],
+      "loop": false,
+      "duration": 0.21666666666666667,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.16666666666666666,
+      "sizeMin": 0.09,
+      "sizeMax": 0.22,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 6,
+      "rate": 0,
+      "color": [
+        0.65,
+        0.53,
+        0.4,
+        0.55
+      ],
+      "audioNames": [
+        "NSword_Charge_Lv1"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Source mesh, RGBA textures, emitter layers and curves reconstructed by LinkChargeEffectSetup; clock, scale and emitter rotation composition remain documented Unity adaptations.",
+      "audioPitch": 1.12
     },
     {
       "name": "HitSpark",

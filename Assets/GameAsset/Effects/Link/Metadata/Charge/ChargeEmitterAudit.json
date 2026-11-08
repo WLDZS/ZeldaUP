@@ -1,0 +1,5872 @@
+{
+  "source": "work/research/LinkEffects/FormatProbe/static.ptcl",
+  "sourceSha256": "db983c370fc7576618f47c8c1f8ab09989c67a6c913512d017767fb6de59a658",
+  "decoder": "FormatProbe/EmitterDump; EffectLibrary EFT2 v51 field layout",
+  "scope": "ChargeLvUp (4 emitters) and Ply_RotationCut (2 emitters), research only",
+  "validation": {
+    "emitters": 6,
+    "parameterBytesEach": 4296,
+    "byteExactRoundtrip": 5,
+    "nonExact": [
+      "ChargeLvUp/PointLight"
+    ],
+    "notes": "Same-length decode/encode is not a complete semantic proof; original .bin and .section.bin retained."
+  },
+  "sets": [
+    {
+      "name": "ChargeLvUp",
+      "sourceSummary": "work/research/LinkEffects/ChargeProbe/ChargeLvUp/EsetSummary.json",
+      "section": {
+        "magic": "ESET",
+        "offset": 7706480,
+        "bytes": 18844,
+        "childrenOffset": 212,
+        "siblingOffset": 18844,
+        "attributeOffset": 4294967295,
+        "binaryOffset": 32,
+        "childCount": 4
+      },
+      "emitterCount": 4,
+      "visibleEmitterCount": 3,
+      "layers": [
+        {
+          "name": "Kira",
+          "sourceJson": "work/research/LinkEffects/ChargeProbe/ChargeLvUp/000_Kira.json",
+          "sourceRaw": "work/research/LinkEffects/ChargeProbe/ChargeLvUp/000_Kira.bin",
+          "section": {
+            "magic": "EMTR",
+            "offset": 7706692,
+            "bytes": 4692,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4692,
+            "attributeOffset": 4484,
+            "binaryOffset": 188,
+            "childCount": 0
+          },
+          "roundtrip": {
+            "Set": "ChargeLvUp",
+            "Name": "Kira",
+            "SourceBytes": 4296,
+            "ParsedBytes": 4296,
+            "RoundtripEqual": true,
+            "CommonPrefixEqual": true
+          },
+          "emitterInfo": {
+            "IsParticleDraw": 1,
+            "SortType": 0,
+            "CalcType": 1,
+            "FollowType": 0,
+            "IsFadeEmit": 0,
+            "IsFadeAlphaFade": 0,
+            "IsScaleFade": 0,
+            "RandomSeedType": 0,
+            "IsUpdateMatrixByEmit": 1,
+            "TestAlways": 0,
+            "InterpolateEmissionAmount": 0,
+            "IsAlphaFadeIn": 0,
+            "IsScaleFadeIn": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "RandomSeed": 1,
+            "DrawPath": 6,
+            "AlphaFadeTime": 10,
+            "FadeInTime": 10,
+            "TransX": 0.0,
+            "TransY": 0.0,
+            "TransZ": 0.0,
+            "TransRandX": 0.0,
+            "TransRandY": 0.0,
+            "TransRandZ": 0.0,
+            "RotateX": 0.0,
+            "RotateY": 0.0,
+            "RotateZ": 0.0,
+            "RotateRandX": 0.0,
+            "RotateRandY": 0.0,
+            "RotateRandZ": 0.0,
+            "ScaleX": 1.0,
+            "ScaleY": 1.0,
+            "ScaleZ": 1.0,
+            "Color0R": 1.0,
+            "Color0G": 1.0,
+            "Color0B": 1.0,
+            "Color0A": 1.0,
+            "Color1R": 1.0,
+            "Color1G": 1.0,
+            "Color1B": 1.0,
+            "Color1A": 1.0,
+            "EmissionRangeNear": 0.0,
+            "EmissionRangeFar": -1.0,
+            "EmissionRatioFar": 0.0
+          },
+          "emission": {
+            "isOneTime": true,
+            "IsWorldGravity": false,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 0,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 10,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "particleData": {
+            "InfiniteLife": false,
+            "IsTriming": false,
+            "BillboardType": 0,
+            "RotType": 4,
+            "OffsetType": 0,
+            "RotRevRandX": false,
+            "RotRevRandY": false,
+            "RotRevRandZ": false,
+            "IsRotateX": false,
+            "IsRotateY": false,
+            "IsRotateZ": 1,
+            "PrimitiveScaleType": 0,
+            "IsTextureCommonRandom": 0,
+            "ConnectPtclScaleAndZOffset": 1,
+            "EnableAvoidZFighting": 0,
+            "val_0xF": 0,
+            "Life": 6,
+            "LifeRandom": 0,
+            "MomentumRandom": 0.0,
+            "PrimitiveVertexInfoFlags": 19,
+            "PrimitiveID": 752239103,
+            "PrimitiveExID": 18446744073709551615,
+            "LoopColor0": false,
+            "LoopAlpha0": false,
+            "LoopColor1": false,
+            "LoopAlpha1": false,
+            "ScaleLoop": false,
+            "LoopRandomColor0": false,
+            "LoopRandomAlpha0": false,
+            "LoopRandomColor1": false,
+            "LoopRandomAlpha1": false,
+            "ScaleLoopRandom": false,
+            "PrimFlag1": 0,
+            "PrimFlag2": 0,
+            "Color0LoopRate": 0,
+            "Alpha0LoopRate": 0,
+            "Color1LoopRate": 0,
+            "Alpha1LoopRate": 0,
+            "ScaleLoopRate": 0,
+            "Color0LoopRate16": 100,
+            "Alpha0LoopRate16": 100,
+            "Color1LoopRate16": 100,
+            "Alpha1LoopRate16": 100,
+            "ScaleLoopRate16": 100
+          },
+          "shape": {
+            "VolumeType": 0,
+            "SweepStartRandom": 0,
+            "ArcType": 0,
+            "IsVolumeLatitudeEnabled": 0,
+            "VolumeTblIndex": 4,
+            "VolumeTblIndex64": 2,
+            "VolumeLatitudeDir": 0,
+            "IsGpuEmitter": 0,
+            "SweepLongitude": 6.2831855,
+            "SweepLatitude": 3.1415927,
+            "SweepStart": 0.0,
+            "VolumeSurfacePosRand": 0.0,
+            "CaliberRatio": 1.0,
+            "LineCenter": 0.0,
+            "LineLength": 1.0,
+            "VolumeRadiusX": 1.0,
+            "VolumeRadiusY": 1.0,
+            "VolumeRadiusZ": 1.0,
+            "VolumeFormScaleX": 1.0,
+            "VolumeFormScaleY": 1.0,
+            "VolumeFormScaleZ": 1.0,
+            "PrimEmitType": 0,
+            "PrimitiveIndex": 18446744073709551615,
+            "NumDivideCircle": 1,
+            "NumDivideCircleRandom": 0,
+            "NumDivideLine": 1,
+            "NumDivideLineRandom": 0,
+            "IsOnAnotherBinaryVolumePrimitive": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "padding4": 0
+          },
+          "velocity": {
+            "AllDirection": 0.0,
+            "DesignatedDirScale": 0.15,
+            "DesignatedDirX": 0.0,
+            "DesignatedDirY": 0.0,
+            "DesignatedDirZ": 1.0,
+            "DiffusionDirAngle": 0.0,
+            "XZDiffusion": 0.0,
+            "DiffusionX": 0.0,
+            "DiffusionY": 0.0,
+            "DiffusionZ": 0.0,
+            "VelRandom": 0.0,
+            "EmVelInherit": 0.0
+          },
+          "scale": {
+            "ScaleX": 5.0,
+            "ScaleY": 12.5,
+            "ScaleZ": 5.0,
+            "ScaleRandomX": 0.0,
+            "ScaleRandomY": 0.0,
+            "ScaleRandomZ": 0.0,
+            "EnableScalingByCameraDistNear": 1,
+            "EnableScalingByCameraDistFar": 0,
+            "EnableAddScaleY": 0,
+            "EnableLinkFovyToScaleValue": 0,
+            "ScaleMin": 50.0,
+            "ScaleMax": 50.0
+          },
+          "particleColor": {
+            "IsSoftParticle": 3,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Constant",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Animated8Key",
+            "Alpha1Type": "Animated8Key",
+            "Color0R": 0.5555556,
+            "Color0G": 0.6915385,
+            "Color0B": 0.8253968,
+            "Alpha0": 0.5,
+            "Color1R": 0.01883347,
+            "Color1G": 0.09359691,
+            "Color1B": 0.1825397,
+            "Alpha1": 1.0
+          },
+          "renderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": false,
+            "DepthFunc": 3,
+            "IsDepthMask": true,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 1,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.0,
+            "padding": 0
+          },
+          "combiner": {
+            "ColorCombinerProcess": 0,
+            "AlphaCombinerProcess": 0,
+            "Texture1ColorBlend": 0,
+            "Texture2ColorBlend": 0,
+            "PrimitiveColorBlend": 0,
+            "Texture1AlphaBlend": 0,
+            "Texture2AlphaBlend": 0,
+            "PrimitiveAlphaBlend": 0,
+            "TexColor0InputType": 0,
+            "TexColor1InputType": 0,
+            "TexColor2InputType": 0,
+            "TexAlpha0InputType": 8,
+            "TexAlpha1InputType": 8,
+            "TexAlpha2InputType": 8,
+            "PrimitiveColorInputType": 0,
+            "PrimitiveAlphaInputType": 0,
+            "Padding": 0,
+            "Padding2": 256,
+            "Padding3": 0
+          },
+          "shaderReferences": {
+            "Type": 0,
+            "val_0x2": 0,
+            "val_0x3": 0,
+            "val_0x4": 0,
+            "ShaderIndex": 1202,
+            "ComputeShaderIndex": -1,
+            "UserShaderIndex1": -1,
+            "UserShaderIndex2": -1,
+            "CustomShaderIndex": -1,
+            "CustomShaderFlag": 0,
+            "CustomShaderSwitch": 0,
+            "Unknown1": 0,
+            "ExtraShaderIndex2": -1,
+            "val_0x34": 1,
+            "Unknown2": 0,
+            "UserShaderDefine1": "AACAAAAAAAAAAAAAAAAAAA==",
+            "UserShaderDefine2": "AAAAAAAAAAABAQAAAAAAAA=="
+          },
+          "geometry": {
+            "primitiveId": 752239103,
+            "primitiveVertexInfoFlags": 19,
+            "billboardType": 0,
+            "resolvedMeshInThisAudit": false
+          },
+          "curves": {
+            "Color0": {
+              "serializedCount": 0,
+              "keys": []
+            },
+            "Alpha0": {
+              "serializedCount": 3,
+              "keys": [
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.5
+                },
+                {
+                  "X": 0.468254,
+                  "Y": 0.468254,
+                  "Z": 0.468254,
+                  "Time": 0.71
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "Color1": {
+              "serializedCount": 0,
+              "keys": []
+            },
+            "Alpha1": {
+              "serializedCount": 3,
+              "keys": [
+                {
+                  "X": 0.1587302,
+                  "Y": 0.1587302,
+                  "Z": 0.1587302,
+                  "Time": 0.26
+                },
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.5
+                },
+                {
+                  "X": 0.1587302,
+                  "Y": 0.1587302,
+                  "Z": 0.1587302,
+                  "Time": 0.74
+                }
+              ]
+            },
+            "ScaleAnim": {
+              "serializedCount": 3,
+              "keys": [
+                {
+                  "X": 1.5,
+                  "Y": 1.5,
+                  "Z": 1.5,
+                  "Time": 0.08
+                },
+                {
+                  "X": 1.02,
+                  "Y": 1.02,
+                  "Z": 1.02,
+                  "Time": 0.1
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 1.0
+                }
+              ]
+            }
+          },
+          "samplers": [
+            {
+              "slot": 0,
+              "name": "Glow06",
+              "sampler": {
+                "TextureID": 2763188037,
+                "WrapU": "ClampEdge",
+                "WrapV": "ClampEdge",
+                "Filter": 0,
+                "IsSphereMap": 0,
+                "MaxLOD": 2.350989e-38,
+                "LODBias": 0.0,
+                "MipLevelLimit": 0,
+                "IsDensityFixedU": 0,
+                "IsDensityFixedV": 0,
+                "IsSquareRgb": 0,
+                "IsOnAnotherBinary": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0,
+                "padding4": 0
+              },
+              "animation": {
+                "PatternAnimType": 0,
+                "IsScroll": false,
+                "IsRotate": false,
+                "IsScale": false,
+                "Repeat": 0,
+                "InvRandU": 0,
+                "InvRandV": 0,
+                "IsPatAnimLoopRandom": 0,
+                "UvChannel": 0,
+                "IsCrossfade": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0
+              },
+              "pattern": {
+                "Num": 2.0,
+                "Frequency": 1.0,
+                "NumRandom": 1.0,
+                "Pad": 1.0,
+                "Table": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "scroll": {
+                "ScrollAddX": 0.0,
+                "ScrollAddY": 0.0,
+                "ScrollX": 0.0,
+                "ScrollY": 0.0,
+                "ScrollRandomX": 0.0,
+                "ScrollRandomY": 0.0,
+                "ScaleAddX": 0.0,
+                "ScaleAddY": 0.0,
+                "ScaleX": 1.0,
+                "ScaleY": 1.0,
+                "ScaleRandomX": 0.0,
+                "ScaleRandomY": 0.0,
+                "RotationAdd": 0.0,
+                "Rotation": 0.0,
+                "RotationRandom": 0.0,
+                "RotationType": 0.0,
+                "UVScaleX": 0.0,
+                "UVScaleY": 0.0,
+                "UVDivX": 1.0,
+                "UVDivY": 1.0
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "section": {
+                "magic": "CSDP",
+                "offset": 7711176,
+                "bytes": 208,
+                "childrenOffset": 4294967295,
+                "siblingOffset": 4294967295,
+                "attributeOffset": 4294967295,
+                "binaryOffset": 32,
+                "childCount": 0
+              },
+              "decoded": null,
+              "semanticStatus": "Raw section retained, not decoded by current helper"
+            }
+          ],
+          "emitterStaticOther": {
+            "Flags1": 0,
+            "Flags2": 0,
+            "Flags3": 0,
+            "Flags4": 0,
+            "NumColor0Keys": 0,
+            "NumAlpha0Keys": 3,
+            "NumColor1Keys": 0,
+            "NumAlpha1Keys": 3,
+            "NumScaleKeys": 3,
+            "NumParamKeys": 0,
+            "Unknown1": 0,
+            "Unknown2": 0,
+            "NumAnim2Keys": 0,
+            "NumAnim3Keys": 0,
+            "NumAnim4Keys": 0,
+            "NumAnim5Keys": 0,
+            "Color0LoopRate": 0.0,
+            "Alpha0LoopRate": 0.0,
+            "Color1LoopRate": 0.0,
+            "Alpha1LoopRate": 0.0,
+            "ScaleLoopRate": 0.0,
+            "Color0LoopRandom": 0.0,
+            "Alpha0LoopRandom": 0.0,
+            "Color1LoopRandom": 0.0,
+            "Alpha1LoopRandom": 0.0,
+            "ScaleLoopRandom": 0.0,
+            "Unknown3": 0.0,
+            "Unknown4": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "GravityScale": 0.0,
+            "AirRes": 0.95,
+            "val_0x74": 0.0,
+            "val_0x78": 0.0,
+            "val_0x82": 0.0,
+            "CenterX": 0.0,
+            "CenterY": 0.0,
+            "Offset": 0.0,
+            "Padding": 0.5,
+            "AmplitudeX": 1.0,
+            "AmplitudeY": 1.0,
+            "CycleX": 20.0,
+            "CycleY": 20.0,
+            "PhaseRndX": 0.0,
+            "PhaseRndY": 0.0,
+            "PhaseInitX": 0.0,
+            "PhaseInitY": 0.0,
+            "Coefficient0": 0.0,
+            "Coefficient1": 0.0,
+            "val_0xB8": 0.0,
+            "val_0xBC": 0.0,
+            "ColorScale": 4.0,
+            "val_0x364": 0.0,
+            "val_0x368": 0.0,
+            "val_0x36A": 0.0,
+            "SoftEdgeParam1": 0.0,
+            "SoftEdgeParam2": 0.1,
+            "FresnelAlphaParam1": 0.0,
+            "FresnelAlphaParam2": 1.0,
+            "NearDistAlphaParam1": 10.0,
+            "NearDistAlphaParam2": 30.0,
+            "FarDistAlphaParam1": 80.0,
+            "FarDistAlphaParam2": 100.0,
+            "DecalParam1": 1.0,
+            "DecalParam2": 0.0,
+            "AlphaThreshold": 0.0,
+            "Padding2": 0.0,
+            "AddVelToScale": 0.0,
+            "SoftPartcileDist": 0.0,
+            "SoftParticleVolume": 0.0,
+            "Padding3": 0.0,
+            "ParamAnim": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim1Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim2Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim3Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim4Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Unknown6": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "RotateInitX": 0.0,
+            "RotateInitY": 0.0,
+            "RotateInitZ": -0.87266463,
+            "RotateInitEmpty": 0.0,
+            "RotateInitRandX": 0.0,
+            "RotateInitRandY": 0.0,
+            "RotateInitRandZ": 0.0,
+            "RotateInitRandEmpty": 0.0,
+            "RotateAddX": 0.0,
+            "RotateAddY": 0.0,
+            "RotateAddZ": 0.0,
+            "RotateRegist": 1.0,
+            "RotateAddRandX": 0.0,
+            "RotateAddRandY": 0.0,
+            "RotateAddRandZ": 0.0,
+            "Padding4": 0.0,
+            "ScaleLimitDistNear": 50.0,
+            "ScaleLimitDistFar": 50.0,
+            "Padding5": 0.0,
+            "Padding6": 0.0,
+            "Unknown7": [
+              0.16666667,
+              0.16666667,
+              0.16666667,
+              0.0,
+              60.0,
+              60.0,
+              60.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Flare_horizon",
+          "sourceJson": "work/research/LinkEffects/ChargeProbe/ChargeLvUp/001_Flare_horizon.json",
+          "sourceRaw": "work/research/LinkEffects/ChargeProbe/ChargeLvUp/001_Flare_horizon.bin",
+          "section": {
+            "magic": "EMTR",
+            "offset": 7711384,
+            "bytes": 4684,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4684,
+            "attributeOffset": 4400,
+            "binaryOffset": 104,
+            "childCount": 0
+          },
+          "roundtrip": {
+            "Set": "ChargeLvUp",
+            "Name": "Flare_horizon",
+            "SourceBytes": 4296,
+            "ParsedBytes": 4296,
+            "RoundtripEqual": true,
+            "CommonPrefixEqual": true
+          },
+          "emitterInfo": {
+            "IsParticleDraw": 1,
+            "SortType": 0,
+            "CalcType": 1,
+            "FollowType": 0,
+            "IsFadeEmit": 0,
+            "IsFadeAlphaFade": 0,
+            "IsScaleFade": 0,
+            "RandomSeedType": 0,
+            "IsUpdateMatrixByEmit": 0,
+            "TestAlways": 0,
+            "InterpolateEmissionAmount": 0,
+            "IsAlphaFadeIn": 1,
+            "IsScaleFadeIn": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "RandomSeed": 1,
+            "DrawPath": 7,
+            "AlphaFadeTime": 5,
+            "FadeInTime": 10,
+            "TransX": 0.0,
+            "TransY": 0.0,
+            "TransZ": 0.0,
+            "TransRandX": 0.0,
+            "TransRandY": 0.0,
+            "TransRandZ": 0.0,
+            "RotateX": 0.0,
+            "RotateY": 0.0,
+            "RotateZ": 0.0,
+            "RotateRandX": 0.0,
+            "RotateRandY": 0.0,
+            "RotateRandZ": 0.0,
+            "ScaleX": 1.0,
+            "ScaleY": 1.0,
+            "ScaleZ": 1.0,
+            "Color0R": 1.0,
+            "Color0G": 1.0,
+            "Color0B": 1.0,
+            "Color0A": 1.0,
+            "Color1R": 1.0,
+            "Color1G": 1.0,
+            "Color1B": 1.0,
+            "Color1A": 1.0,
+            "EmissionRangeNear": 0.0,
+            "EmissionRangeFar": -1.0,
+            "EmissionRatioFar": 0.0
+          },
+          "emission": {
+            "isOneTime": true,
+            "IsWorldGravity": false,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 0,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 10,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "particleData": {
+            "InfiniteLife": false,
+            "IsTriming": false,
+            "BillboardType": 0,
+            "RotType": 4,
+            "OffsetType": 0,
+            "RotRevRandX": false,
+            "RotRevRandY": false,
+            "RotRevRandZ": false,
+            "IsRotateX": false,
+            "IsRotateY": false,
+            "IsRotateZ": 0,
+            "PrimitiveScaleType": 0,
+            "IsTextureCommonRandom": 0,
+            "ConnectPtclScaleAndZOffset": 1,
+            "EnableAvoidZFighting": 0,
+            "val_0xF": 0,
+            "Life": 8,
+            "LifeRandom": 0,
+            "MomentumRandom": 0.0,
+            "PrimitiveVertexInfoFlags": 0,
+            "PrimitiveID": 18446744073709551615,
+            "PrimitiveExID": 18446744073709551615,
+            "LoopColor0": false,
+            "LoopAlpha0": false,
+            "LoopColor1": false,
+            "LoopAlpha1": false,
+            "ScaleLoop": false,
+            "LoopRandomColor0": false,
+            "LoopRandomAlpha0": false,
+            "LoopRandomColor1": false,
+            "LoopRandomAlpha1": false,
+            "ScaleLoopRandom": false,
+            "PrimFlag1": 0,
+            "PrimFlag2": 0,
+            "Color0LoopRate": 0,
+            "Alpha0LoopRate": 0,
+            "Color1LoopRate": 0,
+            "Alpha1LoopRate": 0,
+            "ScaleLoopRate": 0,
+            "Color0LoopRate16": 100,
+            "Alpha0LoopRate16": 100,
+            "Color1LoopRate16": 100,
+            "Alpha1LoopRate16": 100,
+            "ScaleLoopRate16": 100
+          },
+          "shape": {
+            "VolumeType": 0,
+            "SweepStartRandom": 0,
+            "ArcType": 0,
+            "IsVolumeLatitudeEnabled": 0,
+            "VolumeTblIndex": 4,
+            "VolumeTblIndex64": 2,
+            "VolumeLatitudeDir": 0,
+            "IsGpuEmitter": 0,
+            "SweepLongitude": 6.2831855,
+            "SweepLatitude": 3.1415927,
+            "SweepStart": 0.0,
+            "VolumeSurfacePosRand": 0.0,
+            "CaliberRatio": 1.0,
+            "LineCenter": 0.0,
+            "LineLength": 1.0,
+            "VolumeRadiusX": 1.0,
+            "VolumeRadiusY": 1.0,
+            "VolumeRadiusZ": 1.0,
+            "VolumeFormScaleX": 1.0,
+            "VolumeFormScaleY": 1.0,
+            "VolumeFormScaleZ": 1.0,
+            "PrimEmitType": 0,
+            "PrimitiveIndex": 18446744073709551615,
+            "NumDivideCircle": 1,
+            "NumDivideCircleRandom": 0,
+            "NumDivideLine": 1,
+            "NumDivideLineRandom": 0,
+            "IsOnAnotherBinaryVolumePrimitive": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "padding4": 0
+          },
+          "velocity": {
+            "AllDirection": 0.0,
+            "DesignatedDirScale": 0.15,
+            "DesignatedDirX": 0.0,
+            "DesignatedDirY": 0.0,
+            "DesignatedDirZ": 1.0,
+            "DiffusionDirAngle": 0.0,
+            "XZDiffusion": 0.0,
+            "DiffusionX": 0.0,
+            "DiffusionY": 0.0,
+            "DiffusionZ": 0.0,
+            "VelRandom": 0.0,
+            "EmVelInherit": 0.0
+          },
+          "scale": {
+            "ScaleX": 7.0,
+            "ScaleY": 3.0,
+            "ScaleZ": 7.0,
+            "ScaleRandomX": 0.0,
+            "ScaleRandomY": 0.0,
+            "ScaleRandomZ": 0.0,
+            "EnableScalingByCameraDistNear": 0,
+            "EnableScalingByCameraDistFar": 0,
+            "EnableAddScaleY": 0,
+            "EnableLinkFovyToScaleValue": 0,
+            "ScaleMin": 20.0,
+            "ScaleMax": 1000.0
+          },
+          "particleColor": {
+            "IsSoftParticle": 3,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Constant",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Animated8Key",
+            "Alpha1Type": "Animated8Key",
+            "Color0R": 0.3809524,
+            "Color0G": 0.9603174,
+            "Color0B": 1.0,
+            "Alpha0": 2.0,
+            "Color1R": 0.1587302,
+            "Color1G": 0.547619,
+            "Color1B": 1.0,
+            "Alpha1": 0.5
+          },
+          "renderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": false,
+            "DepthFunc": 3,
+            "IsDepthMask": true,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 1,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.0,
+            "padding": 0
+          },
+          "combiner": {
+            "ColorCombinerProcess": 0,
+            "AlphaCombinerProcess": 0,
+            "Texture1ColorBlend": 0,
+            "Texture2ColorBlend": 0,
+            "PrimitiveColorBlend": 0,
+            "Texture1AlphaBlend": 0,
+            "Texture2AlphaBlend": 0,
+            "PrimitiveAlphaBlend": 0,
+            "TexColor0InputType": 0,
+            "TexColor1InputType": 0,
+            "TexColor2InputType": 0,
+            "TexAlpha0InputType": 8,
+            "TexAlpha1InputType": 8,
+            "TexAlpha2InputType": 8,
+            "PrimitiveColorInputType": 0,
+            "PrimitiveAlphaInputType": 0,
+            "Padding": 0,
+            "Padding2": 256,
+            "Padding3": 0
+          },
+          "shaderReferences": {
+            "Type": 0,
+            "val_0x2": 0,
+            "val_0x3": 0,
+            "val_0x4": 0,
+            "ShaderIndex": 1203,
+            "ComputeShaderIndex": -1,
+            "UserShaderIndex1": -1,
+            "UserShaderIndex2": -1,
+            "CustomShaderIndex": -1,
+            "CustomShaderFlag": 0,
+            "CustomShaderSwitch": 0,
+            "Unknown1": 0,
+            "ExtraShaderIndex2": -1,
+            "val_0x34": 1,
+            "Unknown2": 0,
+            "UserShaderDefine1": "AACAAAAAAAAAAAAAAAAAAA==",
+            "UserShaderDefine2": "AAAAAAAAAAABAQAAAAAAAA=="
+          },
+          "geometry": {
+            "primitiveId": 18446744073709551615,
+            "primitiveVertexInfoFlags": 0,
+            "billboardType": 0,
+            "resolvedMeshInThisAudit": false
+          },
+          "curves": {
+            "Color0": {
+              "serializedCount": 0,
+              "keys": []
+            },
+            "Alpha0": {
+              "serializedCount": 4,
+              "keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.59
+                },
+                {
+                  "X": 0.3968254,
+                  "Y": 0.3968254,
+                  "Z": 0.3968254,
+                  "Time": 0.76
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "Color1": {
+              "serializedCount": 0,
+              "keys": []
+            },
+            "Alpha1": {
+              "serializedCount": 3,
+              "keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.3095238,
+                  "Y": 0.3095238,
+                  "Z": 0.3095238,
+                  "Time": 0.43
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "ScaleAnim": {
+              "serializedCount": 3,
+              "keys": [
+                {
+                  "X": 0.13,
+                  "Y": 0.49,
+                  "Z": 0.13,
+                  "Time": 0.0
+                },
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.37
+                },
+                {
+                  "X": 0.45,
+                  "Y": 0.11,
+                  "Z": 0.45,
+                  "Time": 1.0
+                }
+              ]
+            }
+          },
+          "samplers": [
+            {
+              "slot": 0,
+              "name": "Ofx_Line",
+              "sampler": {
+                "TextureID": 2083740032,
+                "WrapU": "Mirror",
+                "WrapV": "Mirror",
+                "Filter": 0,
+                "IsSphereMap": 0,
+                "MaxLOD": 2.350989e-38,
+                "LODBias": 0.0,
+                "MipLevelLimit": 0,
+                "IsDensityFixedU": 0,
+                "IsDensityFixedV": 0,
+                "IsSquareRgb": 0,
+                "IsOnAnotherBinary": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0,
+                "padding4": 0
+              },
+              "animation": {
+                "PatternAnimType": 0,
+                "IsScroll": false,
+                "IsRotate": false,
+                "IsScale": false,
+                "Repeat": 3,
+                "InvRandU": 0,
+                "InvRandV": 0,
+                "IsPatAnimLoopRandom": 0,
+                "UvChannel": 0,
+                "IsCrossfade": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0
+              },
+              "pattern": {
+                "Num": 0.0,
+                "Frequency": 1.0,
+                "NumRandom": 0.0,
+                "Pad": 1.0,
+                "Table": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "scroll": {
+                "ScrollAddX": 0.0,
+                "ScrollAddY": 0.0,
+                "ScrollX": 0.0,
+                "ScrollY": 0.0,
+                "ScrollRandomX": 0.0,
+                "ScrollRandomY": 0.0,
+                "ScaleAddX": 0.0,
+                "ScaleAddY": 0.0,
+                "ScaleX": 1.0,
+                "ScaleY": 1.0,
+                "ScaleRandomX": 0.0,
+                "ScaleRandomY": 0.0,
+                "RotationAdd": 0.0,
+                "Rotation": 0.0,
+                "RotationRandom": 0.0,
+                "RotationType": 0.0,
+                "UVScaleX": 0.0,
+                "UVScaleY": 0.0,
+                "UVDivX": 1.0,
+                "UVDivY": 1.0
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "section": {
+                "magic": "CSDP",
+                "offset": 7715784,
+                "bytes": 208,
+                "childrenOffset": 4294967295,
+                "siblingOffset": 208,
+                "attributeOffset": 4294967295,
+                "binaryOffset": 32,
+                "childCount": 0
+              },
+              "decoded": null,
+              "semanticStatus": "Raw section retained, not decoded by current helper"
+            },
+            {
+              "section": {
+                "magic": "EAC0",
+                "offset": 7715992,
+                "bytes": 76,
+                "childrenOffset": 4294967295,
+                "siblingOffset": 4294967295,
+                "attributeOffset": 4294967295,
+                "binaryOffset": 32,
+                "childCount": 0
+              },
+              "decoded": {
+                "section": {
+                  "magic": "EAC0",
+                  "offset": 7715992,
+                  "bytes": 76,
+                  "childrenOffset": 4294967295,
+                  "siblingOffset": 4294967295,
+                  "attributeOffset": 4294967295,
+                  "binaryOffset": 32,
+                  "childCount": 0
+                },
+                "Enable": true,
+                "Loop": false,
+                "RandomizeStartFrame": false,
+                "LoopCount": 0,
+                "Reserved": 0,
+                "originalKeyFrames": [
+                  {
+                    "X": 5.0,
+                    "Y": 5.0,
+                    "Z": 10.0,
+                    "Time": 0.0
+                  },
+                  {
+                    "X": 1.0,
+                    "Y": 1.0,
+                    "Z": 1.0,
+                    "Time": 3.0
+                  }
+                ],
+                "timeUnits": "Original serialized units; not converted to seconds."
+              },
+              "semanticStatus": "Serialized fields decoded; target/channel/time-angle runtime interpretation not verified"
+            }
+          ],
+          "emitterStaticOther": {
+            "Flags1": 0,
+            "Flags2": 0,
+            "Flags3": 0,
+            "Flags4": 0,
+            "NumColor0Keys": 0,
+            "NumAlpha0Keys": 4,
+            "NumColor1Keys": 0,
+            "NumAlpha1Keys": 3,
+            "NumScaleKeys": 3,
+            "NumParamKeys": 0,
+            "Unknown1": 0,
+            "Unknown2": 0,
+            "NumAnim2Keys": 0,
+            "NumAnim3Keys": 0,
+            "NumAnim4Keys": 0,
+            "NumAnim5Keys": 0,
+            "Color0LoopRate": 0.0,
+            "Alpha0LoopRate": 0.0,
+            "Color1LoopRate": 0.0,
+            "Alpha1LoopRate": 0.0,
+            "ScaleLoopRate": 0.0,
+            "Color0LoopRandom": 0.0,
+            "Alpha0LoopRandom": 0.0,
+            "Color1LoopRandom": 0.0,
+            "Alpha1LoopRandom": 0.0,
+            "ScaleLoopRandom": 0.0,
+            "Unknown3": 0.0,
+            "Unknown4": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "GravityScale": 0.0,
+            "AirRes": 0.95,
+            "val_0x74": 0.0,
+            "val_0x78": 0.0,
+            "val_0x82": 0.0,
+            "CenterX": 0.0,
+            "CenterY": 0.0,
+            "Offset": 0.0,
+            "Padding": 0.5,
+            "AmplitudeX": 1.0,
+            "AmplitudeY": 1.0,
+            "CycleX": 3.0,
+            "CycleY": 20.0,
+            "PhaseRndX": 0.0,
+            "PhaseRndY": 0.0,
+            "PhaseInitX": 0.0,
+            "PhaseInitY": 0.0,
+            "Coefficient0": 0.0,
+            "Coefficient1": 0.0,
+            "val_0xB8": 0.0,
+            "val_0xBC": 0.0,
+            "ColorScale": 1.0,
+            "val_0x364": 0.0,
+            "val_0x368": 0.0,
+            "val_0x36A": 0.0,
+            "SoftEdgeParam1": 0.0,
+            "SoftEdgeParam2": 0.1,
+            "FresnelAlphaParam1": 1.0,
+            "FresnelAlphaParam2": 0.0,
+            "NearDistAlphaParam1": 10.0,
+            "NearDistAlphaParam2": 30.0,
+            "FarDistAlphaParam1": 30.0,
+            "FarDistAlphaParam2": 60.0,
+            "DecalParam1": 1.0,
+            "DecalParam2": 0.0,
+            "AlphaThreshold": 0.0,
+            "Padding2": 0.0,
+            "AddVelToScale": 0.0,
+            "SoftPartcileDist": 0.0,
+            "SoftParticleVolume": 0.0,
+            "Padding3": 0.0,
+            "ParamAnim": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim1Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim2Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim3Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim4Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Unknown6": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "RotateInitX": 0.0,
+            "RotateInitY": 0.0,
+            "RotateInitZ": 0.0,
+            "RotateInitEmpty": 0.0,
+            "RotateInitRandX": 0.0,
+            "RotateInitRandY": 0.0,
+            "RotateInitRandZ": 0.0,
+            "RotateInitRandEmpty": 0.0,
+            "RotateAddX": 0.0,
+            "RotateAddY": 0.0,
+            "RotateAddZ": 0.0,
+            "RotateRegist": 1.0,
+            "RotateAddRandX": 0.0,
+            "RotateAddRandY": 0.0,
+            "RotateAddRandZ": 0.0,
+            "Padding4": 0.0,
+            "ScaleLimitDistNear": 20.0,
+            "ScaleLimitDistFar": 1000.0,
+            "Padding5": 0.0,
+            "Padding6": 0.0,
+            "Unknown7": [
+              0.16666667,
+              0.16666667,
+              0.16666667,
+              0.0,
+              60.0,
+              60.0,
+              60.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Ring_Break",
+          "sourceJson": "work/research/LinkEffects/ChargeProbe/ChargeLvUp/002_Ring_Break.json",
+          "sourceRaw": "work/research/LinkEffects/ChargeProbe/ChargeLvUp/002_Ring_Break.bin",
+          "section": {
+            "magic": "EMTR",
+            "offset": 7716068,
+            "bytes": 4788,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4788,
+            "attributeOffset": 4580,
+            "binaryOffset": 284,
+            "childCount": 0
+          },
+          "roundtrip": {
+            "Set": "ChargeLvUp",
+            "Name": "Ring_Break",
+            "SourceBytes": 4296,
+            "ParsedBytes": 4296,
+            "RoundtripEqual": true,
+            "CommonPrefixEqual": true
+          },
+          "emitterInfo": {
+            "IsParticleDraw": 1,
+            "SortType": 0,
+            "CalcType": 1,
+            "FollowType": 0,
+            "IsFadeEmit": 0,
+            "IsFadeAlphaFade": 0,
+            "IsScaleFade": 0,
+            "RandomSeedType": 0,
+            "IsUpdateMatrixByEmit": 0,
+            "TestAlways": 0,
+            "InterpolateEmissionAmount": 0,
+            "IsAlphaFadeIn": 1,
+            "IsScaleFadeIn": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "RandomSeed": 1,
+            "DrawPath": 6,
+            "AlphaFadeTime": 0,
+            "FadeInTime": 10,
+            "TransX": 0.0,
+            "TransY": 0.0,
+            "TransZ": 0.6,
+            "TransRandX": 0.0,
+            "TransRandY": 0.0,
+            "TransRandZ": 0.0,
+            "RotateX": 0.0,
+            "RotateY": 0.0,
+            "RotateZ": 0.0,
+            "RotateRandX": 0.0,
+            "RotateRandY": 0.0,
+            "RotateRandZ": 0.0,
+            "ScaleX": 1.0,
+            "ScaleY": 1.0,
+            "ScaleZ": 1.0,
+            "Color0R": 1.0,
+            "Color0G": 1.0,
+            "Color0B": 1.0,
+            "Color0A": 1.0,
+            "Color1R": 1.0,
+            "Color1G": 1.0,
+            "Color1B": 1.0,
+            "Color1A": 1.0,
+            "EmissionRangeNear": 0.0,
+            "EmissionRangeFar": -1.0,
+            "EmissionRatioFar": 0.0
+          },
+          "emission": {
+            "isOneTime": true,
+            "IsWorldGravity": false,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 3,
+            "Timing": 0,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 10,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "particleData": {
+            "InfiniteLife": false,
+            "IsTriming": false,
+            "BillboardType": 0,
+            "RotType": 4,
+            "OffsetType": 0,
+            "RotRevRandX": false,
+            "RotRevRandY": false,
+            "RotRevRandZ": false,
+            "IsRotateX": false,
+            "IsRotateY": false,
+            "IsRotateZ": 0,
+            "PrimitiveScaleType": 0,
+            "IsTextureCommonRandom": 0,
+            "ConnectPtclScaleAndZOffset": 1,
+            "EnableAvoidZFighting": 0,
+            "val_0xF": 0,
+            "Life": 10,
+            "LifeRandom": 0,
+            "MomentumRandom": 0.0,
+            "PrimitiveVertexInfoFlags": 19,
+            "PrimitiveID": 2941081042,
+            "PrimitiveExID": 18446744073709551615,
+            "LoopColor0": false,
+            "LoopAlpha0": false,
+            "LoopColor1": false,
+            "LoopAlpha1": false,
+            "ScaleLoop": false,
+            "LoopRandomColor0": false,
+            "LoopRandomAlpha0": false,
+            "LoopRandomColor1": false,
+            "LoopRandomAlpha1": false,
+            "ScaleLoopRandom": false,
+            "PrimFlag1": 0,
+            "PrimFlag2": 0,
+            "Color0LoopRate": 0,
+            "Alpha0LoopRate": 0,
+            "Color1LoopRate": 0,
+            "Alpha1LoopRate": 0,
+            "ScaleLoopRate": 0,
+            "Color0LoopRate16": 100,
+            "Alpha0LoopRate16": 100,
+            "Color1LoopRate16": 100,
+            "Alpha1LoopRate16": 100,
+            "ScaleLoopRate16": 100
+          },
+          "shape": {
+            "VolumeType": 0,
+            "SweepStartRandom": 0,
+            "ArcType": 0,
+            "IsVolumeLatitudeEnabled": 0,
+            "VolumeTblIndex": 4,
+            "VolumeTblIndex64": 2,
+            "VolumeLatitudeDir": 0,
+            "IsGpuEmitter": 0,
+            "SweepLongitude": 6.2831855,
+            "SweepLatitude": 3.1415927,
+            "SweepStart": 0.0,
+            "VolumeSurfacePosRand": 0.0,
+            "CaliberRatio": 1.0,
+            "LineCenter": 0.0,
+            "LineLength": 1.0,
+            "VolumeRadiusX": 1.0,
+            "VolumeRadiusY": 1.0,
+            "VolumeRadiusZ": 1.0,
+            "VolumeFormScaleX": 1.0,
+            "VolumeFormScaleY": 1.0,
+            "VolumeFormScaleZ": 1.0,
+            "PrimEmitType": 0,
+            "PrimitiveIndex": 18446744073709551615,
+            "NumDivideCircle": 1,
+            "NumDivideCircleRandom": 0,
+            "NumDivideLine": 1,
+            "NumDivideLineRandom": 0,
+            "IsOnAnotherBinaryVolumePrimitive": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "padding4": 0
+          },
+          "velocity": {
+            "AllDirection": 0.0,
+            "DesignatedDirScale": 0.0,
+            "DesignatedDirX": 0.0,
+            "DesignatedDirY": 0.0,
+            "DesignatedDirZ": 1.0,
+            "DiffusionDirAngle": 0.0,
+            "XZDiffusion": 0.0,
+            "DiffusionX": 0.0,
+            "DiffusionY": 0.0,
+            "DiffusionZ": 0.0,
+            "VelRandom": 0.0,
+            "EmVelInherit": 0.0
+          },
+          "scale": {
+            "ScaleX": 1.5,
+            "ScaleY": 1.5,
+            "ScaleZ": 1.5,
+            "ScaleRandomX": 0.0,
+            "ScaleRandomY": 0.0,
+            "ScaleRandomZ": 0.0,
+            "EnableScalingByCameraDistNear": 1,
+            "EnableScalingByCameraDistFar": 0,
+            "EnableAddScaleY": 0,
+            "EnableLinkFovyToScaleValue": 0,
+            "ScaleMin": 6.0,
+            "ScaleMax": 100000.0
+          },
+          "particleColor": {
+            "IsSoftParticle": 0,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Constant",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Animated8Key",
+            "Alpha1Type": "Constant",
+            "Color0R": 0.2222222,
+            "Color0G": 0.468254,
+            "Color0B": 1.0,
+            "Alpha0": 1.0,
+            "Color1R": 0.03854877,
+            "Color1G": 0.0952381,
+            "Color1B": 0.2460317,
+            "Alpha1": 4.0
+          },
+          "renderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 1,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.0,
+            "padding": 0
+          },
+          "combiner": {
+            "ColorCombinerProcess": 0,
+            "AlphaCombinerProcess": 0,
+            "Texture1ColorBlend": 0,
+            "Texture2ColorBlend": 0,
+            "PrimitiveColorBlend": 0,
+            "Texture1AlphaBlend": 0,
+            "Texture2AlphaBlend": 0,
+            "PrimitiveAlphaBlend": 0,
+            "TexColor0InputType": 0,
+            "TexColor1InputType": 0,
+            "TexColor2InputType": 0,
+            "TexAlpha0InputType": 8,
+            "TexAlpha1InputType": 8,
+            "TexAlpha2InputType": 8,
+            "PrimitiveColorInputType": 0,
+            "PrimitiveAlphaInputType": 0,
+            "Padding": 0,
+            "Padding2": 256,
+            "Padding3": 0
+          },
+          "shaderReferences": {
+            "Type": 0,
+            "val_0x2": 0,
+            "val_0x3": 0,
+            "val_0x4": 0,
+            "ShaderIndex": 1204,
+            "ComputeShaderIndex": -1,
+            "UserShaderIndex1": -1,
+            "UserShaderIndex2": -1,
+            "CustomShaderIndex": -1,
+            "CustomShaderFlag": 0,
+            "CustomShaderSwitch": 0,
+            "Unknown1": 0,
+            "ExtraShaderIndex2": -1,
+            "val_0x34": 1,
+            "Unknown2": 0,
+            "UserShaderDefine1": "AACAAAAAAAAAAAAAAAAAAA==",
+            "UserShaderDefine2": "AAAAAAAAAAABAQAAAAAAAA=="
+          },
+          "geometry": {
+            "primitiveId": 2941081042,
+            "primitiveVertexInfoFlags": 19,
+            "billboardType": 0,
+            "resolvedMeshInThisAudit": false
+          },
+          "curves": {
+            "Color0": {
+              "serializedCount": 0,
+              "keys": []
+            },
+            "Alpha0": {
+              "serializedCount": 2,
+              "keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.32
+                },
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "Color1": {
+              "serializedCount": 0,
+              "keys": []
+            },
+            "Alpha1": {
+              "serializedCount": 1,
+              "keys": [
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "ScaleAnim": {
+              "serializedCount": 5,
+              "keys": [
+                {
+                  "X": 0.22,
+                  "Y": 0.22,
+                  "Z": 0.22,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.79,
+                  "Y": 0.79,
+                  "Z": 0.79,
+                  "Time": 0.2
+                },
+                {
+                  "X": 0.96,
+                  "Y": 0.96,
+                  "Z": 0.96,
+                  "Time": 0.4
+                },
+                {
+                  "X": 1.08,
+                  "Y": 1.08,
+                  "Z": 1.08,
+                  "Time": 0.67
+                },
+                {
+                  "X": 1.15,
+                  "Y": 1.15,
+                  "Z": 1.15,
+                  "Time": 1.0
+                }
+              ]
+            }
+          },
+          "samplers": [
+            {
+              "slot": 0,
+              "name": "LineSpark",
+              "sampler": {
+                "TextureID": 3943117301,
+                "WrapU": "Mirror",
+                "WrapV": "Mirror",
+                "Filter": 0,
+                "IsSphereMap": 0,
+                "MaxLOD": 2.3509887e-38,
+                "LODBias": 0.0,
+                "MipLevelLimit": 0,
+                "IsDensityFixedU": 0,
+                "IsDensityFixedV": 0,
+                "IsSquareRgb": 0,
+                "IsOnAnotherBinary": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0,
+                "padding4": 0
+              },
+              "animation": {
+                "PatternAnimType": 1,
+                "IsScroll": false,
+                "IsRotate": false,
+                "IsScale": true,
+                "Repeat": 0,
+                "InvRandU": 0,
+                "InvRandV": 0,
+                "IsPatAnimLoopRandom": 0,
+                "UvChannel": 0,
+                "IsCrossfade": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0
+              },
+              "pattern": {
+                "Num": 3.0,
+                "Frequency": 1.0,
+                "NumRandom": 1.0,
+                "Pad": 1.0,
+                "Table": [
+                  0,
+                  2,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "scroll": {
+                "ScrollAddX": 0.0,
+                "ScrollAddY": 0.0,
+                "ScrollX": 0.0,
+                "ScrollY": 0.0,
+                "ScrollRandomX": 0.0,
+                "ScrollRandomY": 0.0,
+                "ScaleAddX": 0.0,
+                "ScaleAddY": 0.0,
+                "ScaleX": 1.0,
+                "ScaleY": 3.0,
+                "ScaleRandomX": 0.0,
+                "ScaleRandomY": 0.0,
+                "RotationAdd": 0.0,
+                "Rotation": 0.0,
+                "RotationRandom": 0.0,
+                "RotationType": 0.0,
+                "UVScaleX": 0.0,
+                "UVScaleY": 0.0,
+                "UVDivX": 4.0,
+                "UVDivY": 1.0
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "section": {
+                "magic": "CSDP",
+                "offset": 7720648,
+                "bytes": 208,
+                "childrenOffset": 4294967295,
+                "siblingOffset": 4294967295,
+                "attributeOffset": 4294967295,
+                "binaryOffset": 32,
+                "childCount": 0
+              },
+              "decoded": null,
+              "semanticStatus": "Raw section retained, not decoded by current helper"
+            }
+          ],
+          "emitterStaticOther": {
+            "Flags1": 0,
+            "Flags2": 0,
+            "Flags3": 0,
+            "Flags4": 0,
+            "NumColor0Keys": 0,
+            "NumAlpha0Keys": 2,
+            "NumColor1Keys": 0,
+            "NumAlpha1Keys": 1,
+            "NumScaleKeys": 5,
+            "NumParamKeys": 0,
+            "Unknown1": 0,
+            "Unknown2": 0,
+            "NumAnim2Keys": 0,
+            "NumAnim3Keys": 0,
+            "NumAnim4Keys": 0,
+            "NumAnim5Keys": 0,
+            "Color0LoopRate": 0.0,
+            "Alpha0LoopRate": 0.0,
+            "Color1LoopRate": 0.0,
+            "Alpha1LoopRate": 0.0,
+            "ScaleLoopRate": 0.0,
+            "Color0LoopRandom": 0.0,
+            "Alpha0LoopRandom": 0.0,
+            "Color1LoopRandom": 0.0,
+            "Alpha1LoopRandom": 0.0,
+            "ScaleLoopRandom": 0.0,
+            "Unknown3": 0.0,
+            "Unknown4": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "GravityScale": 0.0,
+            "AirRes": 0.95,
+            "val_0x74": 0.0,
+            "val_0x78": 0.0,
+            "val_0x82": 0.0,
+            "CenterX": 0.0,
+            "CenterY": 0.0,
+            "Offset": 0.0,
+            "Padding": 0.5,
+            "AmplitudeX": 1.0,
+            "AmplitudeY": 1.0,
+            "CycleX": 20.0,
+            "CycleY": 20.0,
+            "PhaseRndX": 0.0,
+            "PhaseRndY": 0.0,
+            "PhaseInitX": 0.0,
+            "PhaseInitY": 0.0,
+            "Coefficient0": 0.0,
+            "Coefficient1": 0.0,
+            "val_0xB8": 0.0,
+            "val_0xBC": 0.0,
+            "ColorScale": 4.0,
+            "val_0x364": 0.0,
+            "val_0x368": 0.0,
+            "val_0x36A": 0.0,
+            "SoftEdgeParam1": 0.0,
+            "SoftEdgeParam2": 0.5,
+            "FresnelAlphaParam1": 1.0,
+            "FresnelAlphaParam2": 0.0,
+            "NearDistAlphaParam1": 10.0,
+            "NearDistAlphaParam2": 30.0,
+            "FarDistAlphaParam1": 80.0,
+            "FarDistAlphaParam2": 100.0,
+            "DecalParam1": 1.0,
+            "DecalParam2": 0.0,
+            "AlphaThreshold": 0.0,
+            "Padding2": 0.0,
+            "AddVelToScale": 0.0,
+            "SoftPartcileDist": 0.0,
+            "SoftParticleVolume": 0.0,
+            "Padding3": 0.0,
+            "ParamAnim": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim1Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim2Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim3Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim4Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Unknown6": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "RotateInitX": 0.0,
+            "RotateInitY": 0.0,
+            "RotateInitZ": 0.0,
+            "RotateInitEmpty": 0.0,
+            "RotateInitRandX": 0.0,
+            "RotateInitRandY": 0.0,
+            "RotateInitRandZ": 0.0,
+            "RotateInitRandEmpty": 0.0,
+            "RotateAddX": 0.0,
+            "RotateAddY": 0.0,
+            "RotateAddZ": 0.0,
+            "RotateRegist": 1.0,
+            "RotateAddRandX": 0.0,
+            "RotateAddRandY": 0.0,
+            "RotateAddRandZ": 0.0,
+            "Padding4": 0.0,
+            "ScaleLimitDistNear": 6.0,
+            "ScaleLimitDistFar": 100000.0,
+            "Padding5": 0.0,
+            "Padding6": 0.0,
+            "Unknown7": [
+              0.16666667,
+              0.16666667,
+              0.16666667,
+              0.0,
+              60.0,
+              60.0,
+              60.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "PointLight",
+          "sourceJson": "work/research/LinkEffects/ChargeProbe/ChargeLvUp/003_PointLight.json",
+          "sourceRaw": "work/research/LinkEffects/ChargeProbe/ChargeLvUp/003_PointLight.bin",
+          "section": {
+            "magic": "EMTR",
+            "offset": 7720856,
+            "bytes": 4468,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4294967295,
+            "attributeOffset": 4400,
+            "binaryOffset": 104,
+            "childCount": 0
+          },
+          "roundtrip": {
+            "Set": "ChargeLvUp",
+            "Name": "PointLight",
+            "SourceBytes": 4296,
+            "ParsedBytes": 4296,
+            "RoundtripEqual": false,
+            "CommonPrefixEqual": false
+          },
+          "emitterInfo": {
+            "IsParticleDraw": 0,
+            "SortType": 0,
+            "CalcType": 0,
+            "FollowType": 0,
+            "IsFadeEmit": 0,
+            "IsFadeAlphaFade": 1,
+            "IsScaleFade": 0,
+            "RandomSeedType": 0,
+            "IsUpdateMatrixByEmit": 1,
+            "TestAlways": 0,
+            "InterpolateEmissionAmount": 0,
+            "IsAlphaFadeIn": 0,
+            "IsScaleFadeIn": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "RandomSeed": 1,
+            "DrawPath": 6,
+            "AlphaFadeTime": 10,
+            "FadeInTime": 10,
+            "TransX": 0.0,
+            "TransY": 0.5,
+            "TransZ": 0.0,
+            "TransRandX": 0.0,
+            "TransRandY": 0.0,
+            "TransRandZ": 0.0,
+            "RotateX": 0.0,
+            "RotateY": 0.0,
+            "RotateZ": 0.0,
+            "RotateRandX": 0.0,
+            "RotateRandY": 0.0,
+            "RotateRandZ": 0.0,
+            "ScaleX": 1.0,
+            "ScaleY": 1.0,
+            "ScaleZ": 1.0,
+            "Color0R": 1.0,
+            "Color0G": 1.0,
+            "Color0B": 1.0,
+            "Color0A": 1.0,
+            "Color1R": 1.0,
+            "Color1G": 1.0,
+            "Color1B": 1.0,
+            "Color1A": 1.0,
+            "EmissionRangeNear": 0.0,
+            "EmissionRangeFar": -1.0,
+            "EmissionRatioFar": 0.0
+          },
+          "emission": {
+            "isOneTime": true,
+            "IsWorldGravity": false,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 60,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 10,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "particleData": {
+            "InfiniteLife": false,
+            "IsTriming": false,
+            "BillboardType": 0,
+            "RotType": 4,
+            "OffsetType": 2,
+            "RotRevRandX": false,
+            "RotRevRandY": false,
+            "RotRevRandZ": false,
+            "IsRotateX": false,
+            "IsRotateY": false,
+            "IsRotateZ": 0,
+            "PrimitiveScaleType": 0,
+            "IsTextureCommonRandom": 0,
+            "ConnectPtclScaleAndZOffset": 0,
+            "EnableAvoidZFighting": 0,
+            "val_0xF": 0,
+            "Life": 8,
+            "LifeRandom": 0,
+            "MomentumRandom": 0.0,
+            "PrimitiveVertexInfoFlags": 0,
+            "PrimitiveID": 18446744073709551615,
+            "PrimitiveExID": 18446744073709551615,
+            "LoopColor0": false,
+            "LoopAlpha0": false,
+            "LoopColor1": false,
+            "LoopAlpha1": false,
+            "ScaleLoop": false,
+            "LoopRandomColor0": false,
+            "LoopRandomAlpha0": false,
+            "LoopRandomColor1": false,
+            "LoopRandomAlpha1": false,
+            "ScaleLoopRandom": false,
+            "PrimFlag1": 0,
+            "PrimFlag2": 0,
+            "Color0LoopRate": 0,
+            "Alpha0LoopRate": 0,
+            "Color1LoopRate": 0,
+            "Alpha1LoopRate": 0,
+            "ScaleLoopRate": 0,
+            "Color0LoopRate16": 100,
+            "Alpha0LoopRate16": 100,
+            "Color1LoopRate16": 100,
+            "Alpha1LoopRate16": 100,
+            "ScaleLoopRate16": 100
+          },
+          "shape": {
+            "VolumeType": 0,
+            "SweepStartRandom": 0,
+            "ArcType": 0,
+            "IsVolumeLatitudeEnabled": 0,
+            "VolumeTblIndex": 4,
+            "VolumeTblIndex64": 2,
+            "VolumeLatitudeDir": 0,
+            "IsGpuEmitter": 0,
+            "SweepLongitude": 6.2831855,
+            "SweepLatitude": 3.1415927,
+            "SweepStart": 0.0,
+            "VolumeSurfacePosRand": 0.0,
+            "CaliberRatio": 1.0,
+            "LineCenter": 0.0,
+            "LineLength": 1.0,
+            "VolumeRadiusX": 1.0,
+            "VolumeRadiusY": 1.0,
+            "VolumeRadiusZ": 1.0,
+            "VolumeFormScaleX": 1.0,
+            "VolumeFormScaleY": 1.0,
+            "VolumeFormScaleZ": 1.0,
+            "PrimEmitType": 0,
+            "PrimitiveIndex": 18446744073709551615,
+            "NumDivideCircle": 1,
+            "NumDivideCircleRandom": 0,
+            "NumDivideLine": 1,
+            "NumDivideLineRandom": 0,
+            "IsOnAnotherBinaryVolumePrimitive": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "padding4": 0
+          },
+          "velocity": {
+            "AllDirection": 0.0,
+            "DesignatedDirScale": 0.15,
+            "DesignatedDirX": 0.0,
+            "DesignatedDirY": 0.0,
+            "DesignatedDirZ": 1.0,
+            "DiffusionDirAngle": 0.0,
+            "XZDiffusion": 0.0,
+            "DiffusionX": 0.0,
+            "DiffusionY": 0.0,
+            "DiffusionZ": 0.0,
+            "VelRandom": 0.0,
+            "EmVelInherit": 0.0
+          },
+          "scale": {
+            "ScaleX": 7.0,
+            "ScaleY": 7.0,
+            "ScaleZ": 7.0,
+            "ScaleRandomX": 0.0,
+            "ScaleRandomY": 0.0,
+            "ScaleRandomZ": 0.0,
+            "EnableScalingByCameraDistNear": 0,
+            "EnableScalingByCameraDistFar": 0,
+            "EnableAddScaleY": 0,
+            "EnableLinkFovyToScaleValue": 0,
+            "ScaleMin": 0.0,
+            "ScaleMax": 0.0
+          },
+          "particleColor": {
+            "IsSoftParticle": 0,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Animated8Key",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Animated8Key",
+            "Alpha1Type": "Constant",
+            "Color0R": 0.2142857,
+            "Color0G": 0.6844767,
+            "Color0B": 1.0,
+            "Alpha0": 1.0,
+            "Color1R": 1.0,
+            "Color1G": 1.0,
+            "Color1B": 1.0,
+            "Alpha1": 1.0
+          },
+          "renderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 0,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.0,
+            "padding": 0
+          },
+          "combiner": {
+            "ColorCombinerProcess": 0,
+            "AlphaCombinerProcess": 0,
+            "Texture1ColorBlend": 0,
+            "Texture2ColorBlend": 0,
+            "PrimitiveColorBlend": 0,
+            "Texture1AlphaBlend": 0,
+            "Texture2AlphaBlend": 0,
+            "PrimitiveAlphaBlend": 0,
+            "TexColor0InputType": 0,
+            "TexColor1InputType": 0,
+            "TexColor2InputType": 0,
+            "TexAlpha0InputType": 8,
+            "TexAlpha1InputType": 8,
+            "TexAlpha2InputType": 8,
+            "PrimitiveColorInputType": 0,
+            "PrimitiveAlphaInputType": 0,
+            "Padding": 0,
+            "Padding2": 256,
+            "Padding3": 0
+          },
+          "shaderReferences": {
+            "Type": 0,
+            "val_0x2": 0,
+            "val_0x3": 0,
+            "val_0x4": 0,
+            "ShaderIndex": 1205,
+            "ComputeShaderIndex": -1,
+            "UserShaderIndex1": -1,
+            "UserShaderIndex2": -1,
+            "CustomShaderIndex": -1,
+            "CustomShaderFlag": 0,
+            "CustomShaderSwitch": 0,
+            "Unknown1": 0,
+            "ExtraShaderIndex2": -1,
+            "val_0x34": 0,
+            "Unknown2": 0,
+            "UserShaderDefine1": "AAAAAAAAAAAAAAAAAAAAAA==",
+            "UserShaderDefine2": "AAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "geometry": {
+            "primitiveId": 18446744073709551615,
+            "primitiveVertexInfoFlags": 0,
+            "billboardType": 0,
+            "resolvedMeshInThisAudit": false
+          },
+          "curves": {
+            "Color0": {
+              "serializedCount": 3,
+              "keys": [
+                {
+                  "X": 0.4725371,
+                  "Y": 0.764437,
+                  "Z": 0.9603174,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.329806,
+                  "Y": 0.6871462,
+                  "Z": 0.9444444,
+                  "Time": 0.15
+                },
+                {
+                  "X": 0.2050894,
+                  "Y": 0.3324936,
+                  "Z": 0.5873016,
+                  "Time": 0.56
+                }
+              ]
+            },
+            "Alpha0": {
+              "serializedCount": 2,
+              "keys": [
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.3888889,
+                  "Y": 0.3888889,
+                  "Z": 0.3888889,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "Color1": {
+              "serializedCount": 0,
+              "keys": []
+            },
+            "Alpha1": {
+              "serializedCount": 1,
+              "keys": [
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "ScaleAnim": {
+              "serializedCount": 2,
+              "keys": [
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.6,
+                  "Y": 0.6,
+                  "Z": 0.6,
+                  "Time": 1.0
+                }
+              ]
+            }
+          },
+          "samplers": [],
+          "attributes": [
+            {
+              "section": {
+                "magic": "CADP",
+                "offset": 7725256,
+                "bytes": 68,
+                "childrenOffset": 4294967295,
+                "siblingOffset": 4294967295,
+                "attributeOffset": 4294967295,
+                "binaryOffset": 32,
+                "childCount": 0
+              },
+              "decoded": null,
+              "semanticStatus": "Raw section retained, not decoded by current helper"
+            }
+          ],
+          "emitterStaticOther": {
+            "Flags1": 0,
+            "Flags2": 0,
+            "Flags3": 0,
+            "Flags4": 0,
+            "NumColor0Keys": 3,
+            "NumAlpha0Keys": 2,
+            "NumColor1Keys": 0,
+            "NumAlpha1Keys": 1,
+            "NumScaleKeys": 2,
+            "NumParamKeys": 0,
+            "Unknown1": 0,
+            "Unknown2": 0,
+            "NumAnim2Keys": 0,
+            "NumAnim3Keys": 0,
+            "NumAnim4Keys": 0,
+            "NumAnim5Keys": 0,
+            "Color0LoopRate": 0.0,
+            "Alpha0LoopRate": 0.0,
+            "Color1LoopRate": 0.0,
+            "Alpha1LoopRate": 0.0,
+            "ScaleLoopRate": 0.0,
+            "Color0LoopRandom": 0.0,
+            "Alpha0LoopRandom": 0.0,
+            "Color1LoopRandom": 0.0,
+            "Alpha1LoopRandom": 0.0,
+            "ScaleLoopRandom": 0.0,
+            "Unknown3": 0.0,
+            "Unknown4": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "GravityScale": 0.0,
+            "AirRes": 1.0,
+            "val_0x74": 0.0,
+            "val_0x78": 0.0,
+            "val_0x82": 0.0,
+            "CenterX": 0.0,
+            "CenterY": 0.0,
+            "Offset": 0.0,
+            "Padding": 5.0,
+            "AmplitudeX": 1.0,
+            "AmplitudeY": 1.0,
+            "CycleX": 20.0,
+            "CycleY": 20.0,
+            "PhaseRndX": 0.0,
+            "PhaseRndY": 0.0,
+            "PhaseInitX": 0.0,
+            "PhaseInitY": 0.0,
+            "Coefficient0": 0.0,
+            "Coefficient1": 0.0,
+            "val_0xB8": 0.0,
+            "val_0xBC": 0.0,
+            "ColorScale": 20.0,
+            "val_0x364": 0.0,
+            "val_0x368": 0.0,
+            "val_0x36A": 0.0,
+            "SoftEdgeParam1": 0.0,
+            "SoftEdgeParam2": 0.5,
+            "FresnelAlphaParam1": 1.0,
+            "FresnelAlphaParam2": 0.0,
+            "NearDistAlphaParam1": 10.0,
+            "NearDistAlphaParam2": 30.0,
+            "FarDistAlphaParam1": 80.0,
+            "FarDistAlphaParam2": 100.0,
+            "DecalParam1": 1.0,
+            "DecalParam2": 0.0,
+            "AlphaThreshold": 0.0,
+            "Padding2": 0.0,
+            "AddVelToScale": 0.0,
+            "SoftPartcileDist": 0.0,
+            "SoftParticleVolume": 0.0,
+            "Padding3": 0.0,
+            "ParamAnim": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim1Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim2Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim3Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim4Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Unknown6": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "RotateInitX": 0.0,
+            "RotateInitY": 0.0,
+            "RotateInitZ": 0.0,
+            "RotateInitEmpty": 0.0,
+            "RotateInitRandX": 0.0,
+            "RotateInitRandY": 0.0,
+            "RotateInitRandZ": 0.0,
+            "RotateInitRandEmpty": 0.0,
+            "RotateAddX": 0.0,
+            "RotateAddY": 0.0,
+            "RotateAddZ": 0.0,
+            "RotateRegist": 1.0,
+            "RotateAddRandX": 0.0,
+            "RotateAddRandY": 0.0,
+            "RotateAddRandZ": 0.0,
+            "Padding4": 0.0,
+            "ScaleLimitDistNear": 0.0,
+            "ScaleLimitDistFar": 0.0,
+            "Padding5": 0.0,
+            "Padding6": 0.0,
+            "Unknown7": [
+              0.16666667,
+              0.16666667,
+              0.16666667,
+              0.0,
+              60.0,
+              60.0,
+              60.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ply_RotationCut",
+      "sourceSummary": "work/research/LinkEffects/ChargeProbe/Ply_RotationCut/EsetSummary.json",
+      "section": {
+        "magic": "ESET",
+        "offset": 4648700,
+        "bytes": 9304,
+        "childrenOffset": 212,
+        "siblingOffset": 9304,
+        "attributeOffset": 4294967295,
+        "binaryOffset": 32,
+        "childCount": 2
+      },
+      "emitterCount": 2,
+      "visibleEmitterCount": 2,
+      "layers": [
+        {
+          "name": "WhiteRe",
+          "sourceJson": "work/research/LinkEffects/ChargeProbe/Ply_RotationCut/000_WhiteRe.json",
+          "sourceRaw": "work/research/LinkEffects/ChargeProbe/Ply_RotationCut/000_WhiteRe.bin",
+          "section": {
+            "magic": "EMTR",
+            "offset": 4648912,
+            "bytes": 4484,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4484,
+            "attributeOffset": 4344,
+            "binaryOffset": 48,
+            "childCount": 0
+          },
+          "roundtrip": {
+            "Set": "Ply_RotationCut",
+            "Name": "WhiteRe",
+            "SourceBytes": 4296,
+            "ParsedBytes": 4296,
+            "RoundtripEqual": true,
+            "CommonPrefixEqual": true
+          },
+          "emitterInfo": {
+            "IsParticleDraw": 1,
+            "SortType": 0,
+            "CalcType": 1,
+            "FollowType": 0,
+            "IsFadeEmit": 0,
+            "IsFadeAlphaFade": 1,
+            "IsScaleFade": 0,
+            "RandomSeedType": 0,
+            "IsUpdateMatrixByEmit": 0,
+            "TestAlways": 0,
+            "InterpolateEmissionAmount": 0,
+            "IsAlphaFadeIn": 1,
+            "IsScaleFadeIn": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "RandomSeed": 1,
+            "DrawPath": 7,
+            "AlphaFadeTime": 2,
+            "FadeInTime": 10,
+            "TransX": 0.0,
+            "TransY": 0.0,
+            "TransZ": 0.0,
+            "TransRandX": 0.0,
+            "TransRandY": 0.0,
+            "TransRandZ": 0.0,
+            "RotateX": 0.0,
+            "RotateY": 0.0,
+            "RotateZ": 0.0,
+            "RotateRandX": 0.0,
+            "RotateRandY": 0.0,
+            "RotateRandZ": 0.0,
+            "ScaleX": 1.0,
+            "ScaleY": 1.0,
+            "ScaleZ": 1.0,
+            "Color0R": 1.0,
+            "Color0G": 1.0,
+            "Color0B": 1.0,
+            "Color0A": 1.0,
+            "Color1R": 1.0,
+            "Color1G": 1.0,
+            "Color1B": 1.0,
+            "Color1A": 1.0,
+            "EmissionRangeNear": 0.0,
+            "EmissionRangeFar": -1.0,
+            "EmissionRatioFar": 0.0
+          },
+          "emission": {
+            "isOneTime": true,
+            "IsWorldGravity": false,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 60,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 10,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "particleData": {
+            "InfiniteLife": false,
+            "IsTriming": false,
+            "BillboardType": 4,
+            "RotType": 4,
+            "OffsetType": 3,
+            "RotRevRandX": false,
+            "RotRevRandY": false,
+            "RotRevRandZ": false,
+            "IsRotateX": false,
+            "IsRotateY": false,
+            "IsRotateZ": 0,
+            "PrimitiveScaleType": 0,
+            "IsTextureCommonRandom": 0,
+            "ConnectPtclScaleAndZOffset": 0,
+            "EnableAvoidZFighting": 0,
+            "val_0xF": 0,
+            "Life": 12,
+            "LifeRandom": 0,
+            "MomentumRandom": 0.0,
+            "PrimitiveVertexInfoFlags": 59,
+            "PrimitiveID": 1573425454,
+            "PrimitiveExID": 18446744073709551615,
+            "LoopColor0": false,
+            "LoopAlpha0": false,
+            "LoopColor1": false,
+            "LoopAlpha1": false,
+            "ScaleLoop": false,
+            "LoopRandomColor0": false,
+            "LoopRandomAlpha0": false,
+            "LoopRandomColor1": false,
+            "LoopRandomAlpha1": false,
+            "ScaleLoopRandom": false,
+            "PrimFlag1": 0,
+            "PrimFlag2": 0,
+            "Color0LoopRate": 0,
+            "Alpha0LoopRate": 0,
+            "Color1LoopRate": 0,
+            "Alpha1LoopRate": 0,
+            "ScaleLoopRate": 0,
+            "Color0LoopRate16": 100,
+            "Alpha0LoopRate16": 100,
+            "Color1LoopRate16": 100,
+            "Alpha1LoopRate16": 100,
+            "ScaleLoopRate16": 100
+          },
+          "shape": {
+            "VolumeType": 0,
+            "SweepStartRandom": 0,
+            "ArcType": 0,
+            "IsVolumeLatitudeEnabled": 0,
+            "VolumeTblIndex": 4,
+            "VolumeTblIndex64": 2,
+            "VolumeLatitudeDir": 0,
+            "IsGpuEmitter": 0,
+            "SweepLongitude": 6.2831855,
+            "SweepLatitude": 3.1415927,
+            "SweepStart": 0.0,
+            "VolumeSurfacePosRand": 0.0,
+            "CaliberRatio": 1.0,
+            "LineCenter": 0.0,
+            "LineLength": 1.0,
+            "VolumeRadiusX": 1.0,
+            "VolumeRadiusY": 1.0,
+            "VolumeRadiusZ": 1.0,
+            "VolumeFormScaleX": 1.0,
+            "VolumeFormScaleY": 1.0,
+            "VolumeFormScaleZ": 1.0,
+            "PrimEmitType": 0,
+            "PrimitiveIndex": 18446744073709551615,
+            "NumDivideCircle": 1,
+            "NumDivideCircleRandom": 0,
+            "NumDivideLine": 1,
+            "NumDivideLineRandom": 0,
+            "IsOnAnotherBinaryVolumePrimitive": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "padding4": 0
+          },
+          "velocity": {
+            "AllDirection": 0.0,
+            "DesignatedDirScale": 0.0,
+            "DesignatedDirX": 0.0,
+            "DesignatedDirY": 1.0,
+            "DesignatedDirZ": 0.0,
+            "DiffusionDirAngle": 0.0,
+            "XZDiffusion": 0.0,
+            "DiffusionX": 0.0,
+            "DiffusionY": 0.0,
+            "DiffusionZ": 0.0,
+            "VelRandom": 0.0,
+            "EmVelInherit": 0.0
+          },
+          "scale": {
+            "ScaleX": 3.5,
+            "ScaleY": 3.5,
+            "ScaleZ": 2.5,
+            "ScaleRandomX": 0.0,
+            "ScaleRandomY": 0.0,
+            "ScaleRandomZ": 0.0,
+            "EnableScalingByCameraDistNear": 0,
+            "EnableScalingByCameraDistFar": 0,
+            "EnableAddScaleY": 0,
+            "EnableLinkFovyToScaleValue": 0,
+            "ScaleMin": 50.0,
+            "ScaleMax": 50.0
+          },
+          "particleColor": {
+            "IsSoftParticle": 2,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Animated8Key",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Animated8Key",
+            "Alpha1Type": "Constant",
+            "Color0R": 0.7029479,
+            "Color0G": 0.9347046,
+            "Color0B": 0.952381,
+            "Alpha0": 1.0,
+            "Color1R": 0.0,
+            "Color1G": 0.0,
+            "Color1B": 0.07936508,
+            "Alpha1": 2.0
+          },
+          "renderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 1,
+            "DisplaySide": 1,
+            "AlphaThreshold": 0.0,
+            "padding": 0
+          },
+          "combiner": {
+            "ColorCombinerProcess": 0,
+            "AlphaCombinerProcess": 0,
+            "Texture1ColorBlend": 0,
+            "Texture2ColorBlend": 0,
+            "PrimitiveColorBlend": 0,
+            "Texture1AlphaBlend": 0,
+            "Texture2AlphaBlend": 0,
+            "PrimitiveAlphaBlend": 0,
+            "TexColor0InputType": 0,
+            "TexColor1InputType": 0,
+            "TexColor2InputType": 0,
+            "TexAlpha0InputType": 8,
+            "TexAlpha1InputType": 8,
+            "TexAlpha2InputType": 8,
+            "PrimitiveColorInputType": 0,
+            "PrimitiveAlphaInputType": 0,
+            "Padding": 0,
+            "Padding2": 256,
+            "Padding3": 0
+          },
+          "shaderReferences": {
+            "Type": 0,
+            "val_0x2": 0,
+            "val_0x3": 0,
+            "val_0x4": 0,
+            "ShaderIndex": 736,
+            "ComputeShaderIndex": -1,
+            "UserShaderIndex1": -1,
+            "UserShaderIndex2": -1,
+            "CustomShaderIndex": -1,
+            "CustomShaderFlag": 0,
+            "CustomShaderSwitch": 0,
+            "Unknown1": 0,
+            "ExtraShaderIndex2": -1,
+            "val_0x34": 0,
+            "Unknown2": 0,
+            "UserShaderDefine1": "AAAAAAAAAAAAAAAAAAAAAA==",
+            "UserShaderDefine2": "AAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "geometry": {
+            "primitiveId": 1573425454,
+            "primitiveVertexInfoFlags": 59,
+            "billboardType": 4,
+            "resolvedMeshInThisAudit": false
+          },
+          "curves": {
+            "Color0": {
+              "serializedCount": 2,
+              "keys": [
+                {
+                  "X": 6.327,
+                  "Y": 8.415,
+                  "Z": 8.568001,
+                  "Time": 0.1
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "Alpha0": {
+              "serializedCount": 5,
+              "keys": [
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.05
+                },
+                {
+                  "X": 0.1,
+                  "Y": 0.1,
+                  "Z": 0.1,
+                  "Time": 0.1
+                },
+                {
+                  "X": 0.1,
+                  "Y": 0.1,
+                  "Z": 0.1,
+                  "Time": 0.4
+                },
+                {
+                  "X": 0.3888889,
+                  "Y": 0.3888889,
+                  "Z": 0.3888889,
+                  "Time": 0.7
+                },
+                {
+                  "X": 0.7857143,
+                  "Y": 0.7857143,
+                  "Z": 0.7857143,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "Color1": {
+              "serializedCount": 0,
+              "keys": []
+            },
+            "Alpha1": {
+              "serializedCount": 3,
+              "keys": [
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 5.0,
+                  "Y": 5.0,
+                  "Z": 5.0,
+                  "Time": 0.41
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "ScaleAnim": {
+              "serializedCount": 4,
+              "keys": [
+                {
+                  "X": 0.2,
+                  "Y": 0.2,
+                  "Z": 0.8,
+                  "Time": 0.0
+                },
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.3
+                },
+                {
+                  "X": 1.09286,
+                  "Y": 1.09286,
+                  "Z": 1.0,
+                  "Time": 0.8
+                },
+                {
+                  "X": 1.13,
+                  "Y": 1.13,
+                  "Z": 0.4,
+                  "Time": 1.0
+                }
+              ]
+            }
+          },
+          "samplers": [
+            {
+              "slot": 0,
+              "name": "KaitenGiri",
+              "sampler": {
+                "TextureID": 1456897741,
+                "WrapU": "ClampEdge",
+                "WrapV": "ClampEdge",
+                "Filter": 0,
+                "IsSphereMap": 0,
+                "MaxLOD": 2.350989e-38,
+                "LODBias": 0.0,
+                "MipLevelLimit": 0,
+                "IsDensityFixedU": 0,
+                "IsDensityFixedV": 0,
+                "IsSquareRgb": 0,
+                "IsOnAnotherBinary": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0,
+                "padding4": 0
+              },
+              "animation": {
+                "PatternAnimType": 0,
+                "IsScroll": false,
+                "IsRotate": false,
+                "IsScale": false,
+                "Repeat": 0,
+                "InvRandU": 0,
+                "InvRandV": 0,
+                "IsPatAnimLoopRandom": 0,
+                "UvChannel": 0,
+                "IsCrossfade": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0
+              },
+              "pattern": {
+                "Num": 2.0,
+                "Frequency": 1.0,
+                "NumRandom": 1.0,
+                "Pad": 1.0,
+                "Table": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "scroll": {
+                "ScrollAddX": 0.0,
+                "ScrollAddY": 0.0,
+                "ScrollX": 0.0,
+                "ScrollY": 0.0,
+                "ScrollRandomX": 0.0,
+                "ScrollRandomY": 0.0,
+                "ScaleAddX": 0.0,
+                "ScaleAddY": 0.0,
+                "ScaleX": 1.0,
+                "ScaleY": 1.0,
+                "ScaleRandomX": 0.0,
+                "ScaleRandomY": 0.0,
+                "RotationAdd": 0.0,
+                "Rotation": 0.0,
+                "RotationRandom": 0.0,
+                "RotationType": 0.0,
+                "UVScaleX": 0.0,
+                "UVScaleY": 0.0,
+                "UVDivX": 1.0,
+                "UVDivY": 1.0
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "section": {
+                "magic": "EAER",
+                "offset": 4653256,
+                "bytes": 140,
+                "childrenOffset": 4294967295,
+                "siblingOffset": 4294967295,
+                "attributeOffset": 4294967295,
+                "binaryOffset": 32,
+                "childCount": 0
+              },
+              "decoded": {
+                "section": {
+                  "magic": "EAER",
+                  "offset": 4653256,
+                  "bytes": 140,
+                  "childrenOffset": 4294967295,
+                  "siblingOffset": 4294967295,
+                  "attributeOffset": 4294967295,
+                  "binaryOffset": 32,
+                  "childCount": 0
+                },
+                "Enable": true,
+                "Loop": false,
+                "RandomizeStartFrame": false,
+                "LoopCount": 0,
+                "Reserved": 0,
+                "originalKeyFrames": [
+                  {
+                    "X": 4e-05,
+                    "Y": -130.0,
+                    "Z": 4e-05,
+                    "Time": 0.0
+                  },
+                  {
+                    "X": 4e-05,
+                    "Y": -2e-05,
+                    "Z": 4e-05,
+                    "Time": 2.0
+                  },
+                  {
+                    "X": 4e-05,
+                    "Y": 214.26,
+                    "Z": 4e-05,
+                    "Time": 4.0
+                  },
+                  {
+                    "X": 4e-05,
+                    "Y": 291.28,
+                    "Z": 4e-05,
+                    "Time": 5.0
+                  },
+                  {
+                    "X": 4e-05,
+                    "Y": 334.77,
+                    "Z": 4e-05,
+                    "Time": 6.0
+                  },
+                  {
+                    "X": 4e-05,
+                    "Y": 430.0,
+                    "Z": 4e-05,
+                    "Time": 10.0
+                  }
+                ],
+                "timeUnits": "Original serialized units; not converted to seconds."
+              },
+              "semanticStatus": "Serialized fields decoded; target/channel/time-angle runtime interpretation not verified"
+            }
+          ],
+          "emitterStaticOther": {
+            "Flags1": 0,
+            "Flags2": 0,
+            "Flags3": 0,
+            "Flags4": 0,
+            "NumColor0Keys": 2,
+            "NumAlpha0Keys": 5,
+            "NumColor1Keys": 0,
+            "NumAlpha1Keys": 3,
+            "NumScaleKeys": 4,
+            "NumParamKeys": 0,
+            "Unknown1": 0,
+            "Unknown2": 0,
+            "NumAnim2Keys": 0,
+            "NumAnim3Keys": 0,
+            "NumAnim4Keys": 0,
+            "NumAnim5Keys": 0,
+            "Color0LoopRate": 0.0,
+            "Alpha0LoopRate": 0.0,
+            "Color1LoopRate": 0.0,
+            "Alpha1LoopRate": 0.0,
+            "ScaleLoopRate": 0.0,
+            "Color0LoopRandom": 0.0,
+            "Alpha0LoopRandom": 0.0,
+            "Color1LoopRandom": 0.0,
+            "Alpha1LoopRandom": 0.0,
+            "ScaleLoopRandom": 0.0,
+            "Unknown3": 0.0,
+            "Unknown4": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "GravityScale": 0.0,
+            "AirRes": 1.0,
+            "val_0x74": 0.0,
+            "val_0x78": 0.0,
+            "val_0x82": 0.0,
+            "CenterX": 0.0,
+            "CenterY": 0.0,
+            "Offset": 0.0,
+            "Padding": 1.0,
+            "AmplitudeX": 1.0,
+            "AmplitudeY": 1.0,
+            "CycleX": 20.0,
+            "CycleY": 20.0,
+            "PhaseRndX": 0.0,
+            "PhaseRndY": 0.0,
+            "PhaseInitX": 0.0,
+            "PhaseInitY": 0.0,
+            "Coefficient0": 0.0,
+            "Coefficient1": 0.0,
+            "val_0xB8": 0.0,
+            "val_0xBC": 0.0,
+            "ColorScale": 4.0,
+            "val_0x364": 0.0,
+            "val_0x368": 0.0,
+            "val_0x36A": 0.0,
+            "SoftEdgeParam1": 0.0,
+            "SoftEdgeParam2": 0.5,
+            "FresnelAlphaParam1": 1.0,
+            "FresnelAlphaParam2": 0.0,
+            "NearDistAlphaParam1": 4.0,
+            "NearDistAlphaParam2": 5.0,
+            "FarDistAlphaParam1": 80.0,
+            "FarDistAlphaParam2": 100.0,
+            "DecalParam1": 1.0,
+            "DecalParam2": 0.0,
+            "AlphaThreshold": 0.0,
+            "Padding2": 0.0,
+            "AddVelToScale": 0.0,
+            "SoftPartcileDist": 2.0,
+            "SoftParticleVolume": 0.0,
+            "Padding3": 0.0,
+            "ParamAnim": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim1Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim2Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim3Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim4Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Unknown6": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "RotateInitX": 0.0,
+            "RotateInitY": 1.0471976,
+            "RotateInitZ": 0.0,
+            "RotateInitEmpty": 0.0,
+            "RotateInitRandX": 0.0,
+            "RotateInitRandY": 0.0,
+            "RotateInitRandZ": 0.0,
+            "RotateInitRandEmpty": 0.0,
+            "RotateAddX": 0.0,
+            "RotateAddY": 0.0,
+            "RotateAddZ": 0.0,
+            "RotateRegist": 1.0,
+            "RotateAddRandX": 0.0,
+            "RotateAddRandY": 0.0,
+            "RotateAddRandZ": 0.0,
+            "Padding4": 0.0,
+            "ScaleLimitDistNear": 50.0,
+            "ScaleLimitDistFar": 50.0,
+            "Padding5": 0.0,
+            "Padding6": 0.0,
+            "Unknown7": [
+              0.16666667,
+              0.16666667,
+              0.16666667,
+              0.0,
+              60.0,
+              60.0,
+              60.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "BlueRe",
+          "sourceJson": "work/research/LinkEffects/ChargeProbe/Ply_RotationCut/001_BlueRe.json",
+          "sourceRaw": "work/research/LinkEffects/ChargeProbe/Ply_RotationCut/001_BlueRe.bin",
+          "section": {
+            "magic": "EMTR",
+            "offset": 4653396,
+            "bytes": 4608,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4294967295,
+            "attributeOffset": 4468,
+            "binaryOffset": 172,
+            "childCount": 0
+          },
+          "roundtrip": {
+            "Set": "Ply_RotationCut",
+            "Name": "BlueRe",
+            "SourceBytes": 4296,
+            "ParsedBytes": 4296,
+            "RoundtripEqual": true,
+            "CommonPrefixEqual": true
+          },
+          "emitterInfo": {
+            "IsParticleDraw": 1,
+            "SortType": 0,
+            "CalcType": 1,
+            "FollowType": 0,
+            "IsFadeEmit": 0,
+            "IsFadeAlphaFade": 1,
+            "IsScaleFade": 0,
+            "RandomSeedType": 0,
+            "IsUpdateMatrixByEmit": 0,
+            "TestAlways": 0,
+            "InterpolateEmissionAmount": 0,
+            "IsAlphaFadeIn": 1,
+            "IsScaleFadeIn": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "RandomSeed": 1,
+            "DrawPath": 7,
+            "AlphaFadeTime": 2,
+            "FadeInTime": 10,
+            "TransX": 0.0,
+            "TransY": 0.0,
+            "TransZ": 0.0,
+            "TransRandX": 0.0,
+            "TransRandY": 0.0,
+            "TransRandZ": 0.0,
+            "RotateX": 0.0,
+            "RotateY": 0.0,
+            "RotateZ": 0.0,
+            "RotateRandX": 0.0,
+            "RotateRandY": 0.0,
+            "RotateRandZ": 0.0,
+            "ScaleX": 1.0,
+            "ScaleY": 1.0,
+            "ScaleZ": 1.0,
+            "Color0R": 1.0,
+            "Color0G": 1.0,
+            "Color0B": 1.0,
+            "Color0A": 1.0,
+            "Color1R": 1.0,
+            "Color1G": 1.0,
+            "Color1B": 1.0,
+            "Color1A": 1.0,
+            "EmissionRangeNear": 0.0,
+            "EmissionRangeFar": -1.0,
+            "EmissionRatioFar": 0.0
+          },
+          "emission": {
+            "isOneTime": true,
+            "IsWorldGravity": false,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 60,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 9,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "particleData": {
+            "InfiniteLife": false,
+            "IsTriming": false,
+            "BillboardType": 4,
+            "RotType": 4,
+            "OffsetType": 3,
+            "RotRevRandX": false,
+            "RotRevRandY": false,
+            "RotRevRandZ": false,
+            "IsRotateX": false,
+            "IsRotateY": false,
+            "IsRotateZ": 0,
+            "PrimitiveScaleType": 0,
+            "IsTextureCommonRandom": 0,
+            "ConnectPtclScaleAndZOffset": 0,
+            "EnableAvoidZFighting": 0,
+            "val_0xF": 0,
+            "Life": 12,
+            "LifeRandom": 0,
+            "MomentumRandom": 0.0,
+            "PrimitiveVertexInfoFlags": 59,
+            "PrimitiveID": 1573425454,
+            "PrimitiveExID": 18446744073709551615,
+            "LoopColor0": false,
+            "LoopAlpha0": false,
+            "LoopColor1": false,
+            "LoopAlpha1": false,
+            "ScaleLoop": false,
+            "LoopRandomColor0": false,
+            "LoopRandomAlpha0": false,
+            "LoopRandomColor1": false,
+            "LoopRandomAlpha1": false,
+            "ScaleLoopRandom": false,
+            "PrimFlag1": 0,
+            "PrimFlag2": 0,
+            "Color0LoopRate": 0,
+            "Alpha0LoopRate": 0,
+            "Color1LoopRate": 0,
+            "Alpha1LoopRate": 0,
+            "ScaleLoopRate": 0,
+            "Color0LoopRate16": 100,
+            "Alpha0LoopRate16": 100,
+            "Color1LoopRate16": 100,
+            "Alpha1LoopRate16": 100,
+            "ScaleLoopRate16": 100
+          },
+          "shape": {
+            "VolumeType": 0,
+            "SweepStartRandom": 0,
+            "ArcType": 0,
+            "IsVolumeLatitudeEnabled": 0,
+            "VolumeTblIndex": 4,
+            "VolumeTblIndex64": 2,
+            "VolumeLatitudeDir": 0,
+            "IsGpuEmitter": 0,
+            "SweepLongitude": 6.2831855,
+            "SweepLatitude": 3.1415927,
+            "SweepStart": 0.0,
+            "VolumeSurfacePosRand": 0.0,
+            "CaliberRatio": 1.0,
+            "LineCenter": 0.0,
+            "LineLength": 1.0,
+            "VolumeRadiusX": 1.0,
+            "VolumeRadiusY": 1.0,
+            "VolumeRadiusZ": 1.0,
+            "VolumeFormScaleX": 1.0,
+            "VolumeFormScaleY": 1.0,
+            "VolumeFormScaleZ": 1.0,
+            "PrimEmitType": 0,
+            "PrimitiveIndex": 18446744073709551615,
+            "NumDivideCircle": 1,
+            "NumDivideCircleRandom": 0,
+            "NumDivideLine": 1,
+            "NumDivideLineRandom": 0,
+            "IsOnAnotherBinaryVolumePrimitive": 0,
+            "padding1": 0,
+            "padding2": 0,
+            "padding3": 0,
+            "padding4": 0
+          },
+          "velocity": {
+            "AllDirection": 0.0,
+            "DesignatedDirScale": 0.0,
+            "DesignatedDirX": 0.0,
+            "DesignatedDirY": 1.0,
+            "DesignatedDirZ": 0.0,
+            "DiffusionDirAngle": 0.0,
+            "XZDiffusion": 0.0,
+            "DiffusionX": 0.0,
+            "DiffusionY": 0.0,
+            "DiffusionZ": 0.0,
+            "VelRandom": 0.0,
+            "EmVelInherit": 0.0
+          },
+          "scale": {
+            "ScaleX": 3.5,
+            "ScaleY": 3.5,
+            "ScaleZ": 2.5,
+            "ScaleRandomX": 0.0,
+            "ScaleRandomY": 0.0,
+            "ScaleRandomZ": 0.0,
+            "EnableScalingByCameraDistNear": 0,
+            "EnableScalingByCameraDistFar": 0,
+            "EnableAddScaleY": 0,
+            "EnableLinkFovyToScaleValue": 0,
+            "ScaleMin": 50.0,
+            "ScaleMax": 50.0
+          },
+          "particleColor": {
+            "IsSoftParticle": 2,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Animated8Key",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Animated8Key",
+            "Alpha1Type": "Constant",
+            "Color0R": 0.7029479,
+            "Color0G": 0.9347046,
+            "Color0B": 0.952381,
+            "Alpha0": 1.0,
+            "Color1R": 0.001889646,
+            "Color1G": 0.0,
+            "Color1B": 0.07142857,
+            "Alpha1": 3.0
+          },
+          "renderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 1,
+            "DisplaySide": 1,
+            "AlphaThreshold": 0.0,
+            "padding": 0
+          },
+          "combiner": {
+            "ColorCombinerProcess": 0,
+            "AlphaCombinerProcess": 0,
+            "Texture1ColorBlend": 0,
+            "Texture2ColorBlend": 0,
+            "PrimitiveColorBlend": 0,
+            "Texture1AlphaBlend": 0,
+            "Texture2AlphaBlend": 0,
+            "PrimitiveAlphaBlend": 0,
+            "TexColor0InputType": 0,
+            "TexColor1InputType": 0,
+            "TexColor2InputType": 0,
+            "TexAlpha0InputType": 8,
+            "TexAlpha1InputType": 8,
+            "TexAlpha2InputType": 8,
+            "PrimitiveColorInputType": 0,
+            "PrimitiveAlphaInputType": 0,
+            "Padding": 0,
+            "Padding2": 256,
+            "Padding3": 0
+          },
+          "shaderReferences": {
+            "Type": 0,
+            "val_0x2": 0,
+            "val_0x3": 0,
+            "val_0x4": 0,
+            "ShaderIndex": 737,
+            "ComputeShaderIndex": -1,
+            "UserShaderIndex1": -1,
+            "UserShaderIndex2": -1,
+            "CustomShaderIndex": -1,
+            "CustomShaderFlag": 0,
+            "CustomShaderSwitch": 0,
+            "Unknown1": 0,
+            "ExtraShaderIndex2": -1,
+            "val_0x34": 0,
+            "Unknown2": 0,
+            "UserShaderDefine1": "AAAAAAAAAAAAAAAAAAAAAA==",
+            "UserShaderDefine2": "AAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "geometry": {
+            "primitiveId": 1573425454,
+            "primitiveVertexInfoFlags": 59,
+            "billboardType": 4,
+            "resolvedMeshInThisAudit": false
+          },
+          "curves": {
+            "Color0": {
+              "serializedCount": 3,
+              "keys": [
+                {
+                  "X": 0.07142857,
+                  "Y": 0.1746032,
+                  "Z": 0.952381,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.1190476,
+                  "Z": 0.4920635,
+                  "Time": 0.4
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.01,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "Alpha0": {
+              "serializedCount": 4,
+              "keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.05
+                },
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.35
+                },
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.4
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "Color1": {
+              "serializedCount": 0,
+              "keys": []
+            },
+            "Alpha1": {
+              "serializedCount": 2,
+              "keys": [
+                {
+                  "X": 3.0,
+                  "Y": 3.0,
+                  "Z": 3.0,
+                  "Time": 0.41
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 1.0
+                }
+              ]
+            },
+            "ScaleAnim": {
+              "serializedCount": 4,
+              "keys": [
+                {
+                  "X": 0.2,
+                  "Y": 0.2,
+                  "Z": 0.8,
+                  "Time": 0.0
+                },
+                {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0,
+                  "Time": 0.3
+                },
+                {
+                  "X": 1.09286,
+                  "Y": 1.09286,
+                  "Z": 1.0,
+                  "Time": 0.8
+                },
+                {
+                  "X": 1.13,
+                  "Y": 1.13,
+                  "Z": 0.4,
+                  "Time": 1.0
+                }
+              ]
+            }
+          },
+          "samplers": [
+            {
+              "slot": 0,
+              "name": "KaitenGiri",
+              "sampler": {
+                "TextureID": 1456897741,
+                "WrapU": "ClampEdge",
+                "WrapV": "ClampEdge",
+                "Filter": 0,
+                "IsSphereMap": 0,
+                "MaxLOD": 2.350989e-38,
+                "LODBias": 0.0,
+                "MipLevelLimit": 0,
+                "IsDensityFixedU": 0,
+                "IsDensityFixedV": 0,
+                "IsSquareRgb": 0,
+                "IsOnAnotherBinary": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0,
+                "padding4": 0
+              },
+              "animation": {
+                "PatternAnimType": 0,
+                "IsScroll": false,
+                "IsRotate": false,
+                "IsScale": false,
+                "Repeat": 0,
+                "InvRandU": 0,
+                "InvRandV": 0,
+                "IsPatAnimLoopRandom": 0,
+                "UvChannel": 0,
+                "IsCrossfade": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0
+              },
+              "pattern": {
+                "Num": 2.0,
+                "Frequency": 1.0,
+                "NumRandom": 1.0,
+                "Pad": 1.0,
+                "Table": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "scroll": {
+                "ScrollAddX": 0.0,
+                "ScrollAddY": 0.0,
+                "ScrollX": 0.0,
+                "ScrollY": 0.0,
+                "ScrollRandomX": 0.0,
+                "ScrollRandomY": 0.0,
+                "ScaleAddX": 0.0,
+                "ScaleAddY": 0.0,
+                "ScaleX": 1.0,
+                "ScaleY": 1.0,
+                "ScaleRandomX": 0.0,
+                "ScaleRandomY": 0.0,
+                "RotationAdd": 0.0,
+                "Rotation": 0.0,
+                "RotationRandom": 0.0,
+                "RotationType": 0.0,
+                "UVScaleX": 0.0,
+                "UVScaleY": 0.0,
+                "UVDivX": 1.0,
+                "UVDivY": 1.0
+              }
+            },
+            {
+              "slot": 1,
+              "name": "KaitenGiri_02",
+              "sampler": {
+                "TextureID": 1744028320,
+                "WrapU": "ClampEdge",
+                "WrapV": "ClampEdge",
+                "Filter": 0,
+                "IsSphereMap": 0,
+                "MaxLOD": 2.350989e-38,
+                "LODBias": 0.0,
+                "MipLevelLimit": 0,
+                "IsDensityFixedU": 0,
+                "IsDensityFixedV": 0,
+                "IsSquareRgb": 0,
+                "IsOnAnotherBinary": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0,
+                "padding4": 0
+              },
+              "animation": {
+                "PatternAnimType": 0,
+                "IsScroll": false,
+                "IsRotate": false,
+                "IsScale": false,
+                "Repeat": 0,
+                "InvRandU": 0,
+                "InvRandV": 0,
+                "IsPatAnimLoopRandom": 0,
+                "UvChannel": 0,
+                "IsCrossfade": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0
+              },
+              "pattern": {
+                "Num": 2.0,
+                "Frequency": 1.0,
+                "NumRandom": 1.0,
+                "Pad": 1.0,
+                "Table": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "scroll": {
+                "ScrollAddX": 0.0,
+                "ScrollAddY": 0.0,
+                "ScrollX": 0.0,
+                "ScrollY": 0.0,
+                "ScrollRandomX": 0.0,
+                "ScrollRandomY": 0.0,
+                "ScaleAddX": 0.0,
+                "ScaleAddY": 0.0,
+                "ScaleX": 1.0,
+                "ScaleY": 1.0,
+                "ScaleRandomX": 0.0,
+                "ScaleRandomY": 0.0,
+                "RotationAdd": 0.0,
+                "Rotation": 2.3561945,
+                "RotationRandom": 0.0,
+                "RotationType": 0.0,
+                "UVScaleX": 0.0,
+                "UVScaleY": 0.0,
+                "UVDivX": 1.0,
+                "UVDivY": 1.0
+              }
+            },
+            {
+              "slot": 2,
+              "name": "Gradation_mask_v02_001",
+              "sampler": {
+                "TextureID": 1079663827,
+                "WrapU": "Mirror",
+                "WrapV": "ClampEdge",
+                "Filter": 0,
+                "IsSphereMap": 0,
+                "MaxLOD": 1e-45,
+                "LODBias": 0.0,
+                "MipLevelLimit": 0,
+                "IsDensityFixedU": 0,
+                "IsDensityFixedV": 0,
+                "IsSquareRgb": 0,
+                "IsOnAnotherBinary": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0,
+                "padding4": 0
+              },
+              "animation": {
+                "PatternAnimType": 0,
+                "IsScroll": false,
+                "IsRotate": false,
+                "IsScale": false,
+                "Repeat": 0,
+                "InvRandU": 0,
+                "InvRandV": 0,
+                "IsPatAnimLoopRandom": 0,
+                "UvChannel": 1,
+                "IsCrossfade": 0,
+                "padding1": 0,
+                "padding2": 0,
+                "padding3": 0
+              },
+              "pattern": {
+                "Num": 2.0,
+                "Frequency": 1.0,
+                "NumRandom": 1.0,
+                "Pad": 1.0,
+                "Table": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "scroll": {
+                "ScrollAddX": 0.0,
+                "ScrollAddY": 0.0,
+                "ScrollX": 0.0,
+                "ScrollY": 0.05,
+                "ScrollRandomX": 0.0,
+                "ScrollRandomY": 0.0,
+                "ScaleAddX": 0.0,
+                "ScaleAddY": 0.0,
+                "ScaleX": 1.0,
+                "ScaleY": 1.0,
+                "ScaleRandomX": 0.0,
+                "ScaleRandomY": 0.0,
+                "RotationAdd": 0.0,
+                "Rotation": 3.1415927,
+                "RotationRandom": 0.0,
+                "RotationType": 0.0,
+                "UVScaleX": 0.0,
+                "UVScaleY": 0.0,
+                "UVDivX": 1.0,
+                "UVDivY": 1.0
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "section": {
+                "magic": "EAER",
+                "offset": 4657864,
+                "bytes": 140,
+                "childrenOffset": 4294967295,
+                "siblingOffset": 4294967295,
+                "attributeOffset": 4294967295,
+                "binaryOffset": 32,
+                "childCount": 0
+              },
+              "decoded": {
+                "section": {
+                  "magic": "EAER",
+                  "offset": 4657864,
+                  "bytes": 140,
+                  "childrenOffset": 4294967295,
+                  "siblingOffset": 4294967295,
+                  "attributeOffset": 4294967295,
+                  "binaryOffset": 32,
+                  "childCount": 0
+                },
+                "Enable": true,
+                "Loop": false,
+                "RandomizeStartFrame": false,
+                "LoopCount": 0,
+                "Reserved": 0,
+                "originalKeyFrames": [
+                  {
+                    "X": 4e-05,
+                    "Y": -130.0,
+                    "Z": 4e-05,
+                    "Time": 0.0
+                  },
+                  {
+                    "X": 4e-05,
+                    "Y": -2e-05,
+                    "Z": 4e-05,
+                    "Time": 2.0
+                  },
+                  {
+                    "X": 4e-05,
+                    "Y": 214.26,
+                    "Z": 4e-05,
+                    "Time": 4.0
+                  },
+                  {
+                    "X": 4e-05,
+                    "Y": 291.28,
+                    "Z": 4e-05,
+                    "Time": 5.0
+                  },
+                  {
+                    "X": 4e-05,
+                    "Y": 334.77,
+                    "Z": 4e-05,
+                    "Time": 6.0
+                  },
+                  {
+                    "X": 4e-05,
+                    "Y": 430.0,
+                    "Z": 4e-05,
+                    "Time": 10.0
+                  }
+                ],
+                "timeUnits": "Original serialized units; not converted to seconds."
+              },
+              "semanticStatus": "Serialized fields decoded; target/channel/time-angle runtime interpretation not verified"
+            }
+          ],
+          "emitterStaticOther": {
+            "Flags1": 0,
+            "Flags2": 0,
+            "Flags3": 0,
+            "Flags4": 0,
+            "NumColor0Keys": 3,
+            "NumAlpha0Keys": 4,
+            "NumColor1Keys": 0,
+            "NumAlpha1Keys": 2,
+            "NumScaleKeys": 4,
+            "NumParamKeys": 0,
+            "Unknown1": 0,
+            "Unknown2": 0,
+            "NumAnim2Keys": 0,
+            "NumAnim3Keys": 0,
+            "NumAnim4Keys": 0,
+            "NumAnim5Keys": 0,
+            "Color0LoopRate": 0.0,
+            "Alpha0LoopRate": 0.0,
+            "Color1LoopRate": 0.0,
+            "Alpha1LoopRate": 0.0,
+            "ScaleLoopRate": 0.0,
+            "Color0LoopRandom": 0.0,
+            "Alpha0LoopRandom": 0.0,
+            "Color1LoopRandom": 0.0,
+            "Alpha1LoopRandom": 0.0,
+            "ScaleLoopRandom": 0.0,
+            "Unknown3": 0.0,
+            "Unknown4": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "GravityScale": 0.0,
+            "AirRes": 1.0,
+            "val_0x74": 0.0,
+            "val_0x78": 0.0,
+            "val_0x82": 0.0,
+            "CenterX": 0.0,
+            "CenterY": 0.0,
+            "Offset": 0.0,
+            "Padding": 1.0,
+            "AmplitudeX": 1.0,
+            "AmplitudeY": 1.0,
+            "CycleX": 20.0,
+            "CycleY": 20.0,
+            "PhaseRndX": 0.0,
+            "PhaseRndY": 0.0,
+            "PhaseInitX": 0.0,
+            "PhaseInitY": 0.0,
+            "Coefficient0": 0.0,
+            "Coefficient1": 0.0,
+            "val_0xB8": 0.0,
+            "val_0xBC": 0.0,
+            "ColorScale": 1.0,
+            "val_0x364": 0.0,
+            "val_0x368": 0.0,
+            "val_0x36A": 0.0,
+            "SoftEdgeParam1": 0.0,
+            "SoftEdgeParam2": 0.5,
+            "FresnelAlphaParam1": 1.0,
+            "FresnelAlphaParam2": 0.0,
+            "NearDistAlphaParam1": 4.0,
+            "NearDistAlphaParam2": 5.0,
+            "FarDistAlphaParam1": 80.0,
+            "FarDistAlphaParam2": 100.0,
+            "DecalParam1": 1.0,
+            "DecalParam2": 0.0,
+            "AlphaThreshold": 0.0,
+            "Padding2": 0.0,
+            "AddVelToScale": 0.0,
+            "SoftPartcileDist": 2.0,
+            "SoftParticleVolume": 0.0,
+            "Padding3": 0.0,
+            "ParamAnim": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim1Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim2Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim3Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Anim4Keys": {
+              "Keys": [
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                },
+                {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0,
+                  "Time": 0.0
+                }
+              ]
+            },
+            "Unknown6": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "RotateInitX": 0.0,
+            "RotateInitY": 1.0471976,
+            "RotateInitZ": 0.0,
+            "RotateInitEmpty": 0.0,
+            "RotateInitRandX": 0.0,
+            "RotateInitRandY": 0.0,
+            "RotateInitRandZ": 0.0,
+            "RotateInitRandEmpty": 0.0,
+            "RotateAddX": 0.0,
+            "RotateAddY": 0.0,
+            "RotateAddZ": 0.0,
+            "RotateRegist": 1.0,
+            "RotateAddRandX": 0.0,
+            "RotateAddRandY": 0.0,
+            "RotateAddRandZ": 0.0,
+            "Padding4": 0.0,
+            "ScaleLimitDistNear": 50.0,
+            "ScaleLimitDistFar": 50.0,
+            "Padding5": 0.0,
+            "Padding6": 0.0,
+            "Unknown7": [
+              0.16666667,
+              0.16666667,
+              0.16666667,
+              0.0,
+              60.0,
+              60.0,
+              60.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "Gradation_mask_v02_001",
+      "guid": 1079663827,
+      "original": "Textures/Original/Gradation_mask_v02_001/Gradation_mask_v02_001.png",
+      "mask": "Textures/Masks/Gradation_mask_v02_001.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "source": {
+        "path": "TexToGo/Gradation_mask_v02_001.txtg",
+        "sha256": "4b5fd0c58b450af74dba4d8692421d6c23eee97b506dbcc8c1bcc4a2bf976ce8",
+        "retained": "Sources/TexToGo/Gradation_mask_v02_001.txtg",
+        "bytes": 819
+      },
+      "width": 128,
+      "height": 128,
+      "maskConversion": "original alpha",
+      "outputs": [
+        "Textures/Original/Gradation_mask_v02_001/Gradation_mask_v02_001.png"
+      ],
+      "txtgFormat": "0x0707",
+      "compression": "BC5",
+      "sourceArrayLayers": 1,
+      "mips": 8,
+      "channelSelectors": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "layoutNote": "Single source image; emitter UV grid is separate from source-array count. LineSpark emitter divides the image 4x1 although Catalog generic atlas columns/rows are 1x1."
+    },
+    {
+      "name": "KaitenGiri",
+      "guid": 1456897741,
+      "original": "Textures/Original/KaitenGiri/KaitenGiri.png",
+      "mask": "Textures/Masks/KaitenGiri.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "source": {
+        "path": "TexToGo/KaitenGiri.txtg",
+        "sha256": "437d1a4fb2a4be2fa55b6fb5586b63f5f59aabd9720950dd90c3353a2065a2f5",
+        "retained": "Sources/TexToGo/KaitenGiri.txtg",
+        "bytes": 20585
+      },
+      "width": 512,
+      "height": 512,
+      "maskConversion": "original alpha",
+      "outputs": [
+        "Textures/Original/KaitenGiri/KaitenGiri.png"
+      ],
+      "txtgFormat": "0x0606",
+      "compression": "BC4",
+      "sourceArrayLayers": 1,
+      "mips": 10,
+      "channelSelectors": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "layoutNote": "Single source image; emitter UV grid is separate from source-array count. LineSpark emitter divides the image 4x1 although Catalog generic atlas columns/rows are 1x1."
+    },
+    {
+      "name": "KaitenGiri_02",
+      "guid": 1744028320,
+      "original": "Textures/Original/KaitenGiri_02/KaitenGiri_02.png",
+      "mask": "Textures/Masks/KaitenGiri_02.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "source": {
+        "path": "TexToGo/KaitenGiri_02.txtg",
+        "sha256": "113987ff0385a75bd533a0540941b8a92cce6d5ed5a8184359eabbe1e7c16160",
+        "retained": "Sources/TexToGo/KaitenGiri_02.txtg",
+        "bytes": 9087
+      },
+      "width": 256,
+      "height": 256,
+      "maskConversion": "original alpha",
+      "outputs": [
+        "Textures/Original/KaitenGiri_02/KaitenGiri_02.png"
+      ],
+      "txtgFormat": "0x0606",
+      "compression": "BC4",
+      "sourceArrayLayers": 1,
+      "mips": 9,
+      "channelSelectors": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "layoutNote": "Single source image; emitter UV grid is separate from source-array count. LineSpark emitter divides the image 4x1 although Catalog generic atlas columns/rows are 1x1."
+    },
+    {
+      "name": "Ofx_Line",
+      "guid": 2083740032,
+      "original": "Textures/Original/Ofx_Line/Ofx_Line.png",
+      "mask": "Textures/Masks/Ofx_Line.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "source": {
+        "path": "TexToGo/Ofx_Line.txtg",
+        "sha256": "d711cc8d6914e9d4438cb467f7f4079fa362c7865654edadb5410bb9bdc3bd5b",
+        "retained": "Sources/TexToGo/Ofx_Line.txtg",
+        "bytes": 3668
+      },
+      "width": 256,
+      "height": 78,
+      "maskConversion": "original alpha",
+      "outputs": [
+        "Textures/Original/Ofx_Line/Ofx_Line.png"
+      ],
+      "txtgFormat": "0x0606",
+      "compression": "BC4",
+      "sourceArrayLayers": 1,
+      "mips": 9,
+      "channelSelectors": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "layoutNote": "Single source image; emitter UV grid is separate from source-array count. LineSpark emitter divides the image 4x1 although Catalog generic atlas columns/rows are 1x1."
+    },
+    {
+      "name": "Glow06",
+      "guid": 2763188037,
+      "original": "Textures/Original/Glow06/Glow06.png",
+      "mask": "Textures/Masks/Glow06.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "source": {
+        "path": "TexToGo/Glow06.txtg",
+        "sha256": "071c38be5f1fdfd948933c3dcade2617f72cade44f753665a134c49db7dac141",
+        "retained": "Sources/TexToGo/Glow06.txtg",
+        "bytes": 7817
+      },
+      "width": 128,
+      "height": 128,
+      "maskConversion": "original alpha",
+      "outputs": [
+        "Textures/Original/Glow06/Glow06.png"
+      ],
+      "txtgFormat": "0x0707",
+      "compression": "BC5",
+      "sourceArrayLayers": 1,
+      "mips": 8,
+      "channelSelectors": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "layoutNote": "Single source image; emitter UV grid is separate from source-array count. LineSpark emitter divides the image 4x1 although Catalog generic atlas columns/rows are 1x1."
+    },
+    {
+      "name": "LineSpark",
+      "guid": 3943117301,
+      "original": "Textures/Original/LineSpark/LineSpark.png",
+      "mask": "Textures/Masks/LineSpark.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "source": {
+        "path": "TexToGo/LineSpark.txtg",
+        "sha256": "2edb99b33d8db4556bf0b6c18c03effa1f961788d07ab130f81e89cd046d2e94",
+        "retained": "Sources/TexToGo/LineSpark.txtg",
+        "bytes": 6416
+      },
+      "width": 256,
+      "height": 128,
+      "maskConversion": "original alpha",
+      "outputs": [
+        "Textures/Original/LineSpark/LineSpark.png"
+      ],
+      "txtgFormat": "0x0606",
+      "compression": "BC4",
+      "sourceArrayLayers": 1,
+      "mips": 9,
+      "channelSelectors": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "layoutNote": "Single source image; emitter UV grid is separate from source-array count. LineSpark emitter divides the image 4x1 although Catalog generic atlas columns/rows are 1x1."
+    }
+  ],
+  "compatibility": {
+    "reusable": [
+      "EmitterInfo transforms, ParticleScale axis sizes, ParticleData Life, Emission.Start and one-time Rate values can use the same explicit configurable time/length adaptation boundary as Impact.",
+      "Existing Constant/Animated8Key two-row HDR color/alpha curve texture supports all six parameter color-mode types here, including WhiteRe HDR values greater than 1.",
+      "Existing render blend/depth settings and source-original texture import paths can be reused after each shader formula is independently recovered.",
+      "Static source curves may be supplied to the existing Curve helper, preserving serialized key counts and initial values; linear interpolation remains an adapter choice until source runtime interpolation is verified."
+    ],
+    "requiredChanges": [
+      {
+        "area": "Mesh geometry",
+        "evidence": "Kira PrimitiveID=752239103; Ring_Break=2941081042; WhiteRe/BlueRe=1573425454; the existing Impact Configure only selects Billboard/Stretch.",
+        "consequence": "Use recovered primitive meshes or label generated stand-ins as adaptation; do not treat the rotation cut as a billboard."
+      },
+      {
+        "area": "Shader variants",
+        "evidence": "ShaderIndex values1202,1203,1204,1205,736,737 do not occur in the existing Impact mapping switch.",
+        "consequence": "Cannot reuse current formula dispatch without shader inspection. Combiner enums alone do not prove compiled color/alpha operations."
+      },
+      {
+        "area": "UV second channel",
+        "evidence": "BlueRe Sampler2 Gradation_mask_v02_001 UvChannel=1; current OriginalImpact shader samples all three textures using the single primary UV.",
+        "consequence": "Pass source UV1 from the recovered mesh and select by sampler channel."
+      },
+      {
+        "area": "Pattern table",
+        "evidence": "Ring_Break Sampler0: PatternAnimType=1, Num=3, Table=[0,2,3], UVDiv=4x1; current ConfigureUv rejects nonidentity nonzero tables.",
+        "consequence": "Preserve explicit table and recover frame scheduling; do not turn it into a 3-frame identity atlas or count it as three array layers."
+      },
+      {
+        "area": "Emitter animations",
+        "evidence": "WhiteRe/BlueRe EAER enabled with Y=-130,~0,214.26,291.28,334.77,430 at t=0,2,4,5,6,10. Flare_horizon EAC0 enabled with (5,5,10)@0 -> (1,1,1)@3.",
+        "consequence": "Current Impact builder ignores EAxx attribute curves. Preserve them separately; do not conflate frame-domain keys with 0..1 static lifetime keys or assume EAC0 is scale."
+      },
+      {
+        "area": "Visibility and custom sections",
+        "evidence": "ChargeLvUp PointLight IsParticleDraw=0 and CADP; Charge visible layers include CSDP raw sections.",
+        "consequence": "Keep PointLight particle renderer off. Raw custom sections and light contribution are not reproduced by the current particle adapter."
+      },
+      {
+        "area": "UV and source channels",
+        "evidence": "Flare_horizon Repeat=3, sampler Mirror U/V, UV divisions1x1. Glow06/Gradation source selectors=[0,0,0,1] from BC5; other four textures selectors=[0,0,0,0] from BC4.",
+        "consequence": "Preserve original RGBA sampling and wrap/repeat; white-RGB alpha masks lose source color channel data. Disabled UV transform flags must remain disabled even when dormant scroll/rotation values are nonzero."
+      }
+    ],
+    "limitations": [
+      "Original VFX time frequency, source length units, billboard enum semantic names, mesh positions/topology, light adapter mapping, raw custom sections, fragment formulas for these six shader variants and EAER angle unit/interpolation have not been established by this audit.",
+      "Static keys are recorded with original Time values mostly0..1; EAxx keys are separately recorded with their original values0..10. Do not write sixty-steps-per-second into the source evidence.",
+      "The six records and all texture references are extracted exactly where indicated; byte-exact emitter parameter roundtrip for five visible records does not imply a full effect reconstruction."
+    ]
+  },
+  "eaerAgeLookupAssessment": {
+    "requestedApproach": "Bake rotation cut EAER into an age-lookup texture and rotate the mesh in the vertex shader without adding runtime state.",
+    "effectLibraryEvidence": {
+      "animationFile": "work/research/LinkEffects/FormatProbe/EffectLibrarySource/EffectLibrary/FileData/EFT2/EmitterStructs/EmitterAnimation.cs",
+      "reader": "ReadBinary reads Enable/Loop/RandomizeStartFrame/Reserved, uint numKeys/LoopCount, then raw float X/Y/Z/Time. No unit conversion, interpolation or playback method exists.",
+      "dispatch": "EmitterList.cs classifies all EA-prefixed attributes as EmitterAnimation without per-tag runtime semantics.",
+      "followEnum": "Enums.cs: PtclFollowType SRT=0, None=1, Translate=2. This is third-party enum naming; original SDK diagnostic recorded in ImpactParity independently supports1 as no-follow.",
+      "updateFlag": "EmitterInfo.IsUpdateMatrixByEmit is a raw byte with no runtime implementation or explanatory comment in this library."
+    },
+    "dataSupportingAgeLookup": {
+      "bothLayers": {
+        "oneTime": true,
+        "start": 0,
+        "rate": 1,
+        "life": 12,
+        "allDirectionVelocity": 0,
+        "designatedDirectionScale": 0,
+        "gravityScale": 0,
+        "emitterTranslation": [
+          0,
+          0,
+          0
+        ],
+        "followType": 0,
+        "isUpdateMatrixByEmit": 0
+      },
+      "staticRotateInitYRadians": 1.0471976,
+      "curveOriginalTimes": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        10
+      ],
+      "curveOriginalY": [
+        -130,
+        -2e-05,
+        214.26,
+        291.28,
+        334.77,
+        430
+      ]
+    },
+    "adapterAssumptions": [
+      "For the current one-shot, same-start, zero-velocity layers, particle age *12 can represent emitter curve time only if the chosen adapter advances both clocks identically. Clamp at the last key at10 through particle death at12.",
+      "Y=-130..430 strongly suggests authored degrees and a continuous turn spanning560degrees, but there is no runtime unit conversion proof. Treat degrees and linear interpolation as explicit adapter choices.",
+      "Interpolate unwrapped scalar Y before degree-to-radian conversion. Never interpolate between angle quaternions using a shortest path, because that discards the authored turns.",
+      "The active flag is Enable=true; Loop=false and RandomizeStartFrame=false, so this source does not require curve-loop/random-phase state."
+    ],
+    "equivalenceConditions": [
+      "Rotate recovered mesh positions about the particle center in the intended local Y axis; raw ParticleSystem POSITION may already contain particle placement/scale/rotation, so multiplying its complete position by a Y matrix is not sufficient without validating the renderer stream space.",
+      "Preserve emitter/parent SRT following for the full life. Source FollowType=0 cannot justify freezing the particle in world space.",
+      "Keep source initial rotation 1.0471976rad distinct from EAER. Whether EAER replaces or adds to static emitter/particle rotation and their matrix multiplication order is not proven by this parser.",
+      "Keep position/UV1 source attributes intact and retain the two distinct material layers."
+    ],
+    "unknowns": [
+      "EAER exact target matrix, interpolation law and angle units; static rotation composition order.",
+      "IsUpdateMatrixByEmit runtime meaning and the corresponding current/root/parent matrix update behavior.",
+      "Full equivalence during parent motion, actor yaw changes, nonuniform scale or bone movement is not established by static parameter extraction."
+    ],
+    "conclusion": "Reasonable explicit Unity adaptation under the listed conditions; not yet proven equivalent to original SDK runtime. The local EffectLibrary source cannot supply stronger proof."
+  }
+}

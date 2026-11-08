@@ -8,8 +8,8 @@ Unity 中使用
   当前提供可独立播放的素材，不自动改写玩家 Animator、技能图或网络事件。
 
 范围
-  85 组原版效果、263 个发射器记录（含包变体）、97 组纹理（数组保留全部层）、276 条完整音效。
-  42 个 Unity 可播放预制体，其中40个配置了原始音效变体。
+  86 组原版效果、267 个发射器记录（含包变体）、97 组纹理（数组保留全部层）、280 条完整音效。
+  45 个 Unity 可播放预制体，其中43个配置了原始音效变体。
   Attack：普通/大师剑/强化大师剑刀光、蓄力旋斩、普通/暴击/石/木/金属命中、大师剑光、拔剑/收剑音效。
   Movement：沙/雪/草走跑与单次足步、起跳/原地起跳、普通/重落地、刹车、脚印。
   干燥土/石/木/金属普通足步的原始特效分支为空，所以对应 Walk/Run 预制体仅播放脚步声。
@@ -62,3 +62,17 @@ Unity 中使用
   人声资源位于角色Audio/Voice；当前配置攻击、终结攻击、轻/重受击、起身、布娃娃死亡及两种跳跃候选组。普通落地不播放受伤人声。
   人声通过资源库的Voice声道播放；同一角色的新发声替换旧人声，武器声和脚步声可叠加。跳跃与技能共用所属ActorCueView的播放器，不使用全局声道。
   原版Lip_U不在当前模型中，人声挂点通过角色预制体显式配置为Head。声音不随隐藏的模型层级停用；场景和角色释放会统一停止。
+
+蓄力提示与旋斩补充
+  SwordChargeLevel1/2/3：同一原始ChargeLvUp的Kira、Flare_horizon、Ring_Break三可见层；PointLight记录保留但不伪造普通方片或完整原光照路径。
+  三级提示使用同一NSword_Charge_Lv1，AudioSource.pitch分别为1、1.05、1.12。
+  SwordChargedSpin已改为真正Ply_RotationCut的WhiteRe/BlueRe；保留现有GUID，使用源RotationCut_Shape网格、顶点色、UV0/UV1、原始RGBA与已解码片元公式，不再引用投掷SwordRotate。
+  旋斩源顶点程序的(x,y,z)到(x,z,-y)基变换已移植；单次提示的寿命、层延迟、尺寸/颜色/透明度曲线和Ring_Break帧表[0,2,3]保留。
+  EAER按源连续角做年龄查表；EAC0按发射器原时间采样。60步/秒、0.25米/单位、角度线性采样与CPU矩阵组合顺序仍为明确的Unity适配，不声称运行时逐项等价。
+  旋斩试听暂选M尺寸ChargeFinish，S/M/L三个原录音均已导入；源Kaitengiri_1的Scale=2保留，高等级范围需技能按原分支配置。
+  未确认蓄力开始、保持的独立粒子或材质驱动链；没有用剑身常亮或循环闪光冒充原版持续蓄力。
+  推荐挂点：ChargeLvUp原为Weapon_R，局部Z=0.1源单位；Ply_RotationCut原为Spine_1，局部Y=0.3源单位。当前仅补素材，尚不自动修改技能或角色挂点。
+  来源索引：Metadata/ChargeMapping.json、Metadata/Charge/ChargeFindings.txt、ChargeEmitterAudit.json、ShaderCompatibility.json和GeometryValidation.json。
+  Unity菜单Tools/Zelda/特效/重建蓄力与旋斩仅重建这4个预制体及其依赖；完整特效导入也调用该步骤。不会因Play或构建自动执行。
+  原网格工具位于work/research/LinkEffects/ChargeGeometry/PrimitiveProbe，着色程序解码复用ImpactParity_20261108/ShaderProbe；正式提取脚本校验几何源SHA后保留到Metadata/Charge。
+

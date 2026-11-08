@@ -22,12 +22,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: BladeBase
     TrailEndSocket: BladeTip
     TrailLifetime: 0.12
     Volume: 1
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: weapon.sword.swing
@@ -42,12 +44,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.8
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: weapon.sword.finish
@@ -60,12 +64,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.9
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: weapon.sword.draw
@@ -80,12 +86,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.8
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: weapon.sword.sheath
@@ -100,12 +108,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.8
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: combat.hit.spark
@@ -117,12 +127,14 @@ MonoBehaviour:
     RotationSource: 1
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 1
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: combat.hit.body
@@ -135,12 +147,14 @@ MonoBehaviour:
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.85
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: movement.walk.left
@@ -154,12 +168,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.45
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: movement.walk.right
@@ -173,12 +189,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.45
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: movement.run.left
@@ -192,12 +210,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.55
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: movement.run.right
@@ -211,12 +231,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.55
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: movement.jump
@@ -230,12 +252,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.5
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: movement.land
@@ -249,12 +273,14 @@ MonoBehaviour:
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 0.6
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 30
   - Key: voice.attack
@@ -271,12 +297,14 @@ MonoBehaviour:
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 1
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 20
   - Key: voice.attack.finish
@@ -291,12 +319,14 @@ MonoBehaviour:
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 1
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 20
   - Key: voice.hit.light
@@ -312,12 +342,14 @@ MonoBehaviour:
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 1
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 20
   - Key: voice.hit.heavy
@@ -331,12 +363,14 @@ MonoBehaviour:
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 1
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 20
   - Key: voice.getup
@@ -350,12 +384,14 @@ MonoBehaviour:
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 1
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 20
   - Key: voice.death
@@ -369,12 +405,14 @@ MonoBehaviour:
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 1
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 20
   - Key: voice.jump.stand
@@ -389,12 +427,14 @@ MonoBehaviour:
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 1
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 20
   - Key: voice.jump.run
@@ -409,11 +449,169 @@ MonoBehaviour:
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
     LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
     TrailStartSocket: 
     TrailEndSocket: 
     TrailLifetime: 0.12
     Volume: 1
+    Pitch: 1
     MinDistance: 1
     MaxDistance: 20
+  - Key: weapon.sword.charge.1
+    Prefab: {fileID: 8308134321448760916, guid: 7037580adc4e04d6291f4ff11df364f5, type: 3}
+    AudioClips:
+    - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0.1}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.charge.2
+    Prefab: {fileID: 4464638823535524668, guid: 8c9a1b61108bb444cba4f6603b93567b, type: 3}
+    AudioClips:
+    - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0.1}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1.05
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.charge.3
+    Prefab: {fileID: 7834399967912173574, guid: 8fe8a837b1adf4023b97e2d3dff769dd, type: 3}
+    AudioClips:
+    - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0.1}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1.12
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.spin
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 46a3054e704634b348c970f7daadf5c2, type: 3}
+    AudioChannel: 
+    Socket: Spine_1
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.spin.small
+    Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Spine_1
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0.3, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.spin.medium
+    Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Spine_1
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0.3, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.spin.full.medium
+    Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Spine_1
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0.3, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 2, y: 2, z: 2}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.spin.large
+    Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Spine_1
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0.3, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 2.25, y: 2.25, z: 2.25}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30

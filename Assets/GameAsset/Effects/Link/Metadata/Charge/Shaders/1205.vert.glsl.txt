@@ -1,0 +1,276 @@
+#version 450 core
+#extension GL_ARB_gpu_shader_int64 : enable
+#extension GL_ARB_shader_ballot : enable
+#extension GL_ARB_shader_group_vote : enable
+#extension GL_EXT_shader_image_load_formatted : enable
+#extension GL_EXT_texture_shadow_lod : enable
+#extension GL_ARB_shader_draw_parameters : enable
+#extension GL_ARB_shader_viewport_layer_array : enable
+#extension GL_NV_viewport_array2 : enable
+#pragma optionNV(fastmath off)
+
+const int undef = 0;
+
+layout (binding = 0, std140) uniform _support_buffer
+{
+    uint alpha_test;
+    uint is_bgra[8];
+    precise vec4 viewport_inverse;
+    precise vec4 viewport_size;
+    int frag_scale_count;
+    precise float render_scale[73];
+    ivec4 tfe_offset;
+    int tfe_vertex_count;
+} support_buffer;
+
+layout (binding = 9, std140) uniform _vp_c8
+{
+    precise vec4 data[4096];
+} vp_c8;
+
+layout (binding = 11, std140) uniform _vp_c10
+{
+    precise vec4 data[4096];
+} vp_c10;
+
+layout (binding = 10, std140) uniform _vp_c9
+{
+    precise vec4 data[4096];
+} vp_c9;
+
+layout (binding = 16, std140) uniform _vp_c15
+{
+    precise vec4 data[4096];
+} vp_c15;
+
+layout (binding = 0) uniform sampler2D vp_t_tcb_30;
+layout (location = 0) in vec4 in_attr0;
+layout (location = 1) in vec4 in_attr1;
+layout (location = 2) in vec4 in_attr2;
+layout (location = 3) in vec4 in_attr3;
+
+layout (location = 0) out vec4 out_attr0;
+layout (location = 1) out vec4 out_attr1;
+layout (location = 2) out vec4 out_attr2;
+
+
+void main()
+{
+    int temp_0;
+    bool temp_1;
+    precise float temp_2;
+    int temp_3;
+    precise float temp_4;
+    precise float temp_5;
+    bool temp_6;
+    precise float temp_7;
+    int temp_8;
+    precise float temp_9;
+    precise float temp_10;
+    bool temp_11;
+    bool temp_12;
+    precise float temp_13;
+    precise float temp_14;
+    precise float temp_15;
+    precise float temp_16;
+    precise float temp_17;
+    precise float temp_18;
+    precise float temp_19;
+    precise float temp_20;
+    precise float temp_21;
+    precise float temp_22;
+    precise float temp_23;
+    precise float temp_24;
+    precise float temp_25;
+    precise float temp_26;
+    precise float temp_27;
+    precise float temp_28;
+    precise float temp_29;
+    precise float temp_30;
+    precise float temp_31;
+    precise float temp_32;
+    precise float temp_33;
+    precise float temp_34;
+    precise float temp_35;
+    precise float temp_36;
+    precise float temp_37;
+    precise float temp_38;
+    precise float temp_39;
+    precise float temp_40;
+    precise float temp_41;
+    precise float temp_42;
+    precise float temp_43;
+    precise float temp_44;
+    precise float temp_45;
+    precise float temp_46;
+    precise float temp_47;
+    precise float temp_48;
+    precise float temp_49;
+    precise float temp_50;
+    precise float temp_51;
+    gl_Position.x = 0.0;
+    gl_Position.y = 0.0;
+    gl_Position.z = 0.0;
+    gl_Position.w = 1.0;
+    temp_0 = int(trunc(in_attr0.w));
+    temp_1 = temp_0 <= 0;
+    if (temp_1)
+    {
+        gl_Position.x = 0.0;
+    }
+    temp_2 = intBitsToFloat(undef);
+    if (temp_1)
+    {
+        temp_2 = vp_c8.data[30].y;
+    }
+    temp_3 = floatBitsToInt(temp_2);
+    if (temp_1)
+    {
+        gl_Position.y = 0.0;
+    }
+    if (temp_1)
+    {
+        temp_3 = floatBitsToInt(temp_2 * 5.0);
+    }
+    if (temp_1)
+    {
+        out_attr1.x = 0.0;
+    }
+    if (temp_1)
+    {
+        gl_Position.z = intBitsToFloat(temp_3);
+    }
+    if (!(!temp_1))
+    {
+        return;
+    }
+    temp_4 = in_attr1.w;
+    temp_5 = 0.0 - temp_4 + vp_c10.data[2].x;
+    temp_6 = temp_4 > vp_c10.data[2].x || temp_5 >= float(temp_0);
+    temp_7 = temp_4;
+    if (temp_6)
+    {
+        gl_Position.x = 0.0;
+    }
+    if (temp_6)
+    {
+        temp_7 = vp_c8.data[30].y;
+    }
+    temp_8 = floatBitsToInt(temp_7);
+    if (temp_6)
+    {
+        gl_Position.y = 0.0;
+    }
+    if (temp_6)
+    {
+        temp_8 = floatBitsToInt(temp_7 * 5.0);
+    }
+    if (temp_6)
+    {
+        out_attr1.x = 0.0;
+    }
+    if (temp_6)
+    {
+        gl_Position.z = intBitsToFloat(temp_8);
+    }
+    if (!(!temp_6))
+    {
+        return;
+    }
+    temp_9 = intBitsToFloat(gl_VertexID);
+    temp_10 = in_attr3.x;
+    temp_11 = (floatBitsToInt(temp_9) & 1) != 0;
+    temp_12 = (floatBitsToInt(temp_9) & 2) != 0;
+    temp_13 = temp_9;
+    if (temp_11)
+    {
+        temp_13 = 0.5;
+    }
+    temp_14 = intBitsToFloat(undef);
+    temp_15 = temp_13;
+    if (temp_12)
+    {
+        temp_14 = 0.5;
+    }
+    temp_16 = temp_14;
+    if (!temp_11)
+    {
+        temp_15 = -0.5;
+    }
+    if (!temp_12)
+    {
+        temp_16 = -0.5;
+    }
+    if (0.0 < vp_c9.data[12].x)
+    {
+        temp_17 = fma(temp_10 * vp_c9.data[13].y, vp_c9.data[12].x, temp_5) * (1.0 / vp_c9.data[12].x);
+        temp_18 = temp_17 + 0.0 - floor(temp_17);
+    }
+    else
+    {
+        temp_18 = temp_5 * (1.0 / float(temp_0));
+    }
+    temp_19 = temp_18 >= vp_c9.data[141].w ? 1.0 : 0.0;
+    temp_20 = 1.0 / (0.0 - vp_c9.data[141].w + vp_c9.data[142].w);
+    temp_21 = temp_18 >= vp_c9.data[142].w ? 1.0 : 0.0;
+    temp_22 = temp_18 + 0.0 - vp_c9.data[141].w;
+    temp_23 = fma(temp_19, 0.0 - temp_21, temp_19);
+    if (0.0 < vp_c9.data[11].x)
+    {
+        temp_24 = fma(temp_10 * vp_c9.data[12].y, vp_c9.data[11].x, temp_5) * (1.0 / vp_c9.data[11].x);
+        temp_25 = temp_24 + 0.0 - floor(temp_24);
+    }
+    else
+    {
+        temp_25 = temp_5 * (1.0 / float(temp_0));
+    }
+    temp_26 = 1.0 / (0.0 - vp_c9.data[105].w + vp_c9.data[106].w);
+    temp_27 = 1.0 / (vp_c9.data[107].w + 0.0 - vp_c9.data[106].w);
+    temp_28 = temp_25 >= vp_c9.data[105].w ? 1.0 : 0.0;
+    temp_29 = temp_25 >= vp_c9.data[106].w ? 1.0 : 0.0;
+    temp_30 = temp_25 + 0.0 - vp_c9.data[105].w;
+    temp_31 = fma(temp_28, 0.0 - temp_29, temp_28);
+    temp_32 = temp_25 >= vp_c9.data[107].w ? 1.0 : 0.0;
+    temp_33 = temp_25 + 0.0 - vp_c9.data[106].w;
+    temp_34 = fma(temp_29, 0.0 - temp_32, temp_29);
+    if (0.0 < vp_c9.data[11].y)
+    {
+        temp_35 = fma(temp_10 * vp_c9.data[12].z, vp_c9.data[11].y, temp_5) * (1.0 / vp_c9.data[11].y);
+        temp_36 = temp_35 + 0.0 - floor(temp_35);
+    }
+    else
+    {
+        temp_36 = temp_5 * (1.0 / float(temp_0));
+    }
+    temp_37 = in_attr0.x;
+    temp_38 = in_attr0.y;
+    temp_39 = in_attr0.z;
+    temp_40 = fma(0.5, vp_c9.data[16].z, 0.0);
+    temp_41 = (clamp(min(0.0, temp_10) + -0.0, 0.0, 1.0) + in_attr2.x) * fma(temp_21, vp_c9.data[142].x, fma(fma(temp_22, (vp_c9.data[142].x + 0.0 - vp_c9.data[141].x) * temp_20, vp_c9.data[141].x), temp_23, fma(temp_19, 0.0 - vp_c9.data[141].x, vp_c9.data[141].x))) * vp_c10.data[3].y * fma(0.5, vp_c9.data[16].x, temp_15);
+    temp_42 = fma(temp_21, vp_c9.data[142].y, fma(fma(temp_22, (vp_c9.data[142].y + 0.0 - vp_c9.data[141].y) * temp_20, vp_c9.data[141].y), temp_23, fma(temp_19, 0.0 - vp_c9.data[141].y, vp_c9.data[141].y))) * in_attr2.y * vp_c10.data[3].z * fma(0.5, vp_c9.data[16].y, temp_16);
+    out_attr0.x = fma(temp_32, vp_c9.data[107].x, fma(fma((vp_c9.data[107].x + 0.0 - vp_c9.data[106].x) * temp_27, temp_33, vp_c9.data[106].x), temp_34, fma(fma(temp_30, (vp_c9.data[106].x + 0.0 - vp_c9.data[105].x) * temp_26, vp_c9.data[105].x), temp_31, fma(temp_28, 0.0 - vp_c9.data[105].x, vp_c9.data[105].x)))) * vp_c10.data[0].x * vp_c9.data[104].x;
+    out_attr0.y = fma(temp_32, vp_c9.data[107].y, fma(fma((vp_c9.data[107].y + 0.0 - vp_c9.data[106].y) * temp_27, temp_33, vp_c9.data[106].y), temp_34, fma(fma(temp_30, (vp_c9.data[106].y + 0.0 - vp_c9.data[105].y) * temp_26, vp_c9.data[105].y), temp_31, fma(temp_28, 0.0 - vp_c9.data[105].y, vp_c9.data[105].y)))) * vp_c10.data[0].y * vp_c9.data[104].x;
+    temp_43 = fma(temp_39, vp_c10.data[4].z, fma(temp_38, vp_c10.data[4].y, temp_37 * vp_c10.data[4].x)) + vp_c10.data[4].w + fma(temp_40, vp_c8.data[24].z, fma(temp_42, vp_c8.data[24].y, temp_41 * vp_c8.data[24].x)) + vp_c8.data[24].w;
+    temp_44 = temp_36 >= vp_c9.data[113].w ? 1.0 : 0.0;
+    temp_45 = temp_36 >= vp_c9.data[114].w ? 1.0 : 0.0;
+    temp_46 = fma(temp_39, vp_c10.data[5].z, fma(temp_38, vp_c10.data[5].y, temp_37 * vp_c10.data[5].x)) + vp_c10.data[5].w + fma(temp_40, vp_c8.data[25].z, fma(temp_42, vp_c8.data[25].y, temp_41 * vp_c8.data[25].x)) + vp_c8.data[25].w;
+    temp_47 = fma(temp_39, vp_c10.data[6].z, fma(temp_38, vp_c10.data[6].y, temp_37 * vp_c10.data[6].x)) + vp_c10.data[6].w + fma(temp_40, vp_c8.data[26].z, fma(temp_42, vp_c8.data[26].y, temp_41 * vp_c8.data[26].x)) + vp_c8.data[26].w;
+    out_attr0.z = fma(temp_32, vp_c9.data[107].z, fma(fma((vp_c9.data[107].z + 0.0 - vp_c9.data[106].z) * temp_27, temp_33, vp_c9.data[106].z), temp_34, fma(fma(temp_30, (vp_c9.data[106].z + 0.0 - vp_c9.data[105].z) * temp_26, vp_c9.data[105].z), temp_31, fma(temp_28, 0.0 - vp_c9.data[105].z, vp_c9.data[105].z)))) * vp_c10.data[0].z * vp_c9.data[104].x;
+    temp_48 = fma(temp_47, vp_c8.data[0].z, fma(temp_46, vp_c8.data[0].y, temp_43 * vp_c8.data[0].x)) + vp_c8.data[0].w;
+    out_attr1.x = vp_c10.data[3].x;
+    temp_49 = fma(temp_47, vp_c8.data[1].z, fma(temp_46, vp_c8.data[1].y, temp_43 * vp_c8.data[1].x)) + vp_c8.data[1].w;
+    out_attr0.w = fma(temp_45, vp_c9.data[114].x, fma(fma((vp_c9.data[114].x + 0.0 - vp_c9.data[113].x) * (1.0 / (0.0 - vp_c9.data[113].w + vp_c9.data[114].w)), temp_36 + 0.0 - vp_c9.data[113].w, vp_c9.data[113].x), fma(temp_44, 0.0 - temp_45, temp_44), fma(temp_44, 0.0 - vp_c9.data[113].x, vp_c9.data[113].x))) * vp_c10.data[0].w;
+    temp_50 = fma(temp_47, vp_c8.data[2].z, fma(temp_46, vp_c8.data[2].y, temp_43 * vp_c8.data[2].x)) + vp_c8.data[2].w;
+    temp_51 = fma(temp_47, vp_c8.data[3].z, fma(temp_46, vp_c8.data[3].y, temp_43 * vp_c8.data[3].x)) + vp_c8.data[3].w;
+    gl_Position.w = fma(temp_51, vp_c8.data[7].w, fma(temp_50, vp_c8.data[7].z, fma(temp_49, vp_c8.data[7].y, temp_48 * vp_c8.data[7].x)));
+    gl_Position.z = fma(temp_51, vp_c8.data[6].w, fma(temp_50, vp_c8.data[6].z, fma(temp_49, vp_c8.data[6].y, temp_48 * vp_c8.data[6].x)));
+    gl_Position.y = fma(temp_51, vp_c8.data[5].w, fma(temp_50, vp_c8.data[5].z, fma(temp_49, vp_c8.data[5].y, temp_48 * vp_c8.data[5].x)));
+    gl_Position.x = fma(temp_51, vp_c8.data[4].w, fma(temp_50, vp_c8.data[4].z, fma(temp_49, vp_c8.data[4].y, temp_48 * vp_c8.data[4].x)));
+    if (0.0 != vp_c15.data[49].x || isnan(0.0) || isnan(vp_c15.data[49].x))
+    {
+        out_attr2.x = fma(texture(vp_t_tcb_30, vec2((temp_43 + 0.0 - vp_c15.data[52].x) * vp_c15.data[52].z, (temp_47 + 0.0 - vp_c15.data[52].y) * vp_c15.data[52].z)).w, vp_c15.data[49].x, 0.0 - vp_c15.data[49].x) + 1.0;
+        return;
+    }
+    out_attr2.x = 1.0;
+    return;
+}

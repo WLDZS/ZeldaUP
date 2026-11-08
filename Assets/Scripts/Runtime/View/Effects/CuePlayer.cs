@@ -132,10 +132,12 @@ public sealed class CuePlayer : IDisposable
             audio.spatialBlend = 1f;
             audio.dopplerLevel = 0f;
             audio.volume = binding.Volume;
+            audio.pitch = binding.Pitch;
             audio.minDistance = Mathf.Max(0.01f, binding.MinDistance);
             audio.maxDistance = Mathf.Max(audio.minDistance, binding.MaxDistance);
         }
         instance.hideFlags = HideFlags.DontSave;
+        instance.transform.localScale = Vector3.Scale(instance.transform.localScale, binding.LocalScale);
         Quaternion basis = binding.RotationSource == CueRotationSource.World ? Quaternion.identity
             : binding.RotationSource == CueRotationSource.HitNormal && hitNormal.HasValue
                 ? FaceNormal(hitNormal.Value) : anchor.rotation;

@@ -16,6 +16,7 @@
         "ArrowHit_Kodai",
         "ArrowHit_Kodai_Light",
         "ArrowHit_Kodai_Small",
+        "ChargeLvUp",
         "DashBrake",
         "DashBrake_Snow",
         "DashBrake_Water",
@@ -1511,6 +1512,25 @@
         {
           "guid": 3608043184,
           "name": "Abstract04"
+        }
+      ]
+    },
+    "ChargeLvUp": {
+      "package": "static",
+      "emitterCount": 4,
+      "sourceSummary": "Metadata/Emitters/static/ChargeLvUp/EsetSummary.json",
+      "textures": [
+        {
+          "guid": 2083740032,
+          "name": "Ofx_Line"
+        },
+        {
+          "guid": 2763188037,
+          "name": "Glow06"
+        },
+        {
+          "guid": 3943117301,
+          "name": "LineSpark"
         }
       ]
     },
@@ -13977,6 +13997,122 @@
       ],
       "peak": 5816,
       "pcmSha256": "3c6267e5458d11bbc47dd2dc79e6a776ac75f391d4e5a711097db30aa0277019"
+    },
+    {
+      "name": "NSword_Charge_Lv1",
+      "group": "Attack/Charge",
+      "wav": "Audio/Attack/Charge/NSword_Charge_Lv1.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/NSword_Charge_Lv1.bwav",
+        "sha256": "468e38bfa77c400cc8115528f9d1d4df55d18a87254b22b44fd0743e604115f9",
+        "retained": "Sources/Sound/Resource/Stream/NSword_Charge_Lv1.bwav",
+        "bytes": 33416
+      },
+      "retainedBwav": "Sources/AudioMembers/NSword_Charge_Lv1.bwav",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 58241,
+      "duration": 1.2133541666666667,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 58241,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 11016,
+      "pcmSha256": "a812bcf3eda18558818be0ef672f62bc1e4a18046f7ec0bdc4f4188750e06f51"
+    },
+    {
+      "name": "NSword_AttackChargeFinish_S_Sharp_Metal_00",
+      "group": "Attack/Charge",
+      "wav": "Audio/Attack/Charge/NSword_AttackChargeFinish_S_Sharp_Metal_00.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/NSword_AttackChargeFinish_S_Sharp_Metal_00.bwav",
+        "sha256": "c914b92c1df954e8465e9e52d080c16c66a7064dc502cca40c2089c926d027f0",
+        "retained": "Sources/Sound/Resource/Stream/NSword_AttackChargeFinish_S_Sharp_Metal_00.bwav",
+        "bytes": 28024
+      },
+      "retainedBwav": "Sources/AudioMembers/NSword_AttackChargeFinish_S_Sharp_Metal_00.bwav",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 48817,
+      "duration": 1.0170208333333333,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 48817,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 19121,
+      "pcmSha256": "9cfaeae40d4bda630bd042f8c5cb4fe143d298c3cd4e0b641027f4d01472172a"
+    },
+    {
+      "name": "NSword_AttackChargeFinish_M_Sharp_Metal_00",
+      "group": "Attack/Charge",
+      "wav": "Audio/Attack/Charge/NSword_AttackChargeFinish_M_Sharp_Metal_00.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/NSword_AttackChargeFinish_M_Sharp_Metal_00.bwav",
+        "sha256": "be4b9005754280c870af0c33c698120c50d5e4a60d25cf53135e091e5df0d64c",
+        "retained": "Sources/Sound/Resource/Stream/NSword_AttackChargeFinish_M_Sharp_Metal_00.bwav",
+        "bytes": 28256
+      },
+      "retainedBwav": "Sources/AudioMembers/NSword_AttackChargeFinish_M_Sharp_Metal_00.bwav",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 49217,
+      "duration": 1.0253541666666666,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 49217,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 20894,
+      "pcmSha256": "14c632d934a4e5dc59ed4dd7c746c51329fb04b07acb3a959a073c4c5d0b7c43"
+    },
+    {
+      "name": "NSword_AttackChargeFinish_L_Sharp_Metal_00",
+      "group": "Attack/Charge",
+      "wav": "Audio/Attack/Charge/NSword_AttackChargeFinish_L_Sharp_Metal_00.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/NSword_AttackChargeFinish_L_Sharp_Metal_00.bwav",
+        "sha256": "6c9ef23a17474af3329cfd67de59e9eb75c505a9f19b8144f20b2014beefe735",
+        "retained": "Sources/Sound/Resource/Stream/NSword_AttackChargeFinish_L_Sharp_Metal_00.bwav",
+        "bytes": 32040
+      },
+      "retainedBwav": "Sources/AudioMembers/NSword_AttackChargeFinish_L_Sharp_Metal_00.bwav",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 55843,
+      "duration": 1.1633958333333334,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 55843,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 20972,
+      "pcmSha256": "fcdc708703e3c789718765fa23741428e8f5c694a96965bd573ae83c7d89cba7"
     }
   ],
   "missingEffects": [],
@@ -13995,7 +14131,7 @@
   },
   "unity": {
     "assetDirectory": "Assets/GameAsset/Effects/Link",
-    "prefabCount": 42,
+    "prefabCount": 45,
     "prefabs": [
       {
         "name": "SwordSlash",
@@ -14037,10 +14173,40 @@
         "name": "SwordChargedSpin",
         "path": "Assets/GameAsset/Effects/Link/Prefabs/Attack/SwordChargedSpin.prefab",
         "sourceEffectNames": [
-          "SwordRotate"
+          "Ply_RotationCut"
         ],
         "audioNames": [
-          "NSword_WhooshFinish_Player_L_Sharp_Metal_00"
+          "NSword_AttackChargeFinish_M_Sharp_Metal_00"
+        ]
+      },
+      {
+        "name": "SwordChargeLevel1",
+        "path": "Assets/GameAsset/Effects/Link/Prefabs/Attack/SwordChargeLevel1.prefab",
+        "sourceEffectNames": [
+          "ChargeLvUp"
+        ],
+        "audioNames": [
+          "NSword_Charge_Lv1"
+        ]
+      },
+      {
+        "name": "SwordChargeLevel2",
+        "path": "Assets/GameAsset/Effects/Link/Prefabs/Attack/SwordChargeLevel2.prefab",
+        "sourceEffectNames": [
+          "ChargeLvUp"
+        ],
+        "audioNames": [
+          "NSword_Charge_Lv1"
+        ]
+      },
+      {
+        "name": "SwordChargeLevel3",
+        "path": "Assets/GameAsset/Effects/Link/Prefabs/Attack/SwordChargeLevel3.prefab",
+        "sourceEffectNames": [
+          "ChargeLvUp"
+        ],
+        "audioNames": [
+          "NSword_Charge_Lv1"
         ]
       },
       {

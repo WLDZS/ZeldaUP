@@ -1,8 +1,10 @@
 {
-  "effectSets": 85,
-  "emitters": 263,
+  "effectSets": 86,
+  "emitters": 267,
+  "primaryEmitters": 266,
+  "packageVariantEmitters": 1,
   "textures": 97,
-  "audio": 276,
+  "audio": 280,
   "audioByGroup": {
     "Movement/Soil": 27,
     "Movement/SoilSoft": 30,
@@ -15,11 +17,10 @@
     "Movement/Metal": 23,
     "Attack/Hits": 8,
     "Attack/Swings": 16,
-    "Attack/Equip": 6
+    "Attack/Equip": 6,
+    "Attack/Charge": 4
   },
   "missingEffects": [],
   "textureFailures": [],
-  "audioFailures": [],
-  "primaryEmitters": 262,
-  "packageVariantEmitters": 1
+  "audioFailures": []
 }

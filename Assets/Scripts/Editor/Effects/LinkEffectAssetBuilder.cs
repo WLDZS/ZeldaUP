@@ -64,6 +64,11 @@ public static class LinkEffectAssetBuilder
         {
             foreach (EffectPlan entry in plan.prefabs)
             {
+                if (entry.kind == "Original")
+                {
+                    paths.Add(Target + "/Prefabs/" + entry.group + "/" + entry.name + ".prefab");
+                    continue;
+                }
                 var texture = textures[entry.texture];
                 Material material = BuildMaterial(shader, texture.Mask, entry.texture,
                     entry.kind == "Slash" || entry.kind == "Impact" || entry.kind == "Glow");
@@ -98,10 +103,11 @@ public static class LinkEffectAssetBuilder
         }
         finally { EditorSceneManager.ClosePreviewScene(preview); }
         LinkImpactEffectSetup.Build();
+        LinkChargeEffectSetup.Build();
         Copy(source, "Catalog.json", Target + "/Metadata/Catalog.json");
         Copy(source, "UnityImportPlan.json", Target + "/Metadata/UnityImportPlan.json");
         Copy(source, "ExtractionAudit.json", Target + "/Metadata/ExtractionAudit.json");
-        foreach (string name in new[] { "AttackMapping", "MovementMapping", "MovementSoundMapping", "ELinkSelectedUsers", "SLinkSelectedUsers" })
+        foreach (string name in new[] { "AttackMapping", "MovementMapping", "MovementSoundMapping", "ELinkSelectedUsers", "SLinkSelectedUsers", "ChargeMapping" })
             Copy(source, "Metadata/" + name + ".json", Target + "/Metadata/" + name + ".json");
         Copy(source, "README.txt", Target + "/README.txt");
         Debug.Log($"Link 特效导入完成：{paths.Count} 个可播放预制体、{clips.Count} 条音频。");
@@ -334,14 +340,14 @@ public static class LinkEffectAssetBuilder
         importer.SaveAndReimport();
     }
 
-    private static void Copy(string source, string relative, string path)
+    internal static void Copy(string source, string relative, string path)
     {
         EnsureFolder(Path.GetDirectoryName(path));
         File.Copy(Path.Combine(source, relative), path, true);
         AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
     }
 
-    private static void EnsureFolder(string path)
+    internal static void EnsureFolder(string path)
     {
         path = path.Replace('\\', '/');
         if (AssetDatabase.IsValidFolder(path)) return;

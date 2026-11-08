@@ -1,0 +1,22 @@
+蓄力/旋转斩发射器审计
+源：保存的static.ptcl；本次只导ChargeLvUp和Ply_RotationCut。
+6层参数均4296字节；5层逐字节roundtrip相等，PointLight同长不完全相等。
+ChargeLvUp：Kira/Glow06 start0 life6 scale(5,12.5,5)；Flare_horizon/Ofx_Line start0 life8 scale(7,3,7)；Ring_Break/LineSpark start3 life10 scale(1.5,1.5,1.5)；PointLight start0 life8，IsParticleDraw=0。
+Ply_RotationCut：WhiteRe、BlueRe，start0 life12 scale(3.5,3.5,2.5)，同PrimitiveID1573425454，BillboardType4。
+Kira和Ring_Break也各有PrimitiveID；本次未恢复其网格拓扑。
+纹理共6张：Glow06、Ofx_Line、LineSpark、KaitenGiri、KaitenGiri_02、Gradation_mask_v02_001。
+LineSpark是单层256x128贴图；Ring_Break单独按4x1格使用，帧表[0,2,3]，当前Impact ConfigureUv会拒绝。
+BlueRe第三张纹理使用UV channel1；现Impact Shader三张纹理都使用UV0，不兼容。
+旋转斩两层均有EAER曲线：t=[0,2,4,5,6,10]，Y=[-130,-0.00002,214.26,291.28,334.77,430]；当前Impact忽略此属性。角度单位/插值尚未运行时证实。
+Flare_horizon额外EAC0：t0=(5,5,10)，t3=(1,1,1)，绑定语义尚未证实。
+Charge ShaderIndex1202/1203/1204/1205，Rotation736/737；当前Impact公式表无这6个编号，不应凭参数枚举伪称片元已还原。
+可复用：常量/8键HDR颜色曲线贴图、原始RGBA贴图导入、透明度/尺寸曲线、深度混合状态，以及明确标注为适配的时间长度换算。
+需补齐：原mesh与UV1、上述shader公式、非identity帧表、EAxx属性驱动、PointLight/custom数据适配。
+全部具体数值、各层源偏移、纹理及参数曲线见ChargeEmitterAudit.json。
+
+EAER年龄查表补充：
+EffectLibrary只有EA*二进制读写，没有EAER运行采样、单位换算或插值实现。
+曲线可作为明确标注的适配：age*12，对原始未取模Y做线性插值，再按度转弧度，t10后夹尾到life12；避免Quaternion最短弧丢掉跨圈旋转。
+仅顶点旋转需围绕粒子中心与正确本地Y轴，并保持父/发射器SRT跟随；不能旋转已经包含世界平移的整段POSITION。
+FollowType0在第三方enum为SRT，1为None；已有SDK诊断支持1不跟随。IsUpdateMatrixByEmit0没有运行语义证据，不能用它证明静止或矩阵冻结。
+静态RotateInitY=1.0471976弧度，与EAER的替换/相加及矩阵先后顺序仍未知。骨骼移动/转身/非均匀缩放时的完整等价也未证实。

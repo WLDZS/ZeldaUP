@@ -1,0 +1,83 @@
+{
+  "notation": {
+    "Ci": "fragment in_attr0.rgb / in_attr1.rgb; includes source color curve, emitter color multiplier, ColorScale",
+    "Ai": "fragment in_attr0.a / in_attr1.a; includes source alpha curve and emitter multiplier",
+    "Ti": "original sampler i sample using its original UV source and transforms",
+    "V": "source primitive vertex color; in_attr3 in 736/737 vertex shader",
+    "G": "additional total opacity factor from the vertex shader",
+    "F": "additional depth/distance/environment factor, retained symbolically; source GLSL is authoritative",
+    "saturate": "clamp to 0..1"
+  },
+  "layers": [
+    {
+      "effect": "ChargeLvUp/Kira",
+      "shaderIndex": 1202,
+      "primitiveId": 752239103,
+      "colorFormula": "lerp(C1,C0,T0.rgb*T0.rgb) * in_attr4.rgb * in_attr5.x",
+      "alphaFormula": "saturate(T0.a * in_attr4.a * A0) * in_attr3.x",
+      "sourceVertexFactors": "1202.vert explicitly sets in_attr4.rgb=1; w is not explicitly written in recovered GLSL. No original vertex-color attribute is present in this mesh.",
+      "originalImpactColorMode": 2,
+      "originalImpactAlphaMode": 0,
+      "compatibility": "Core color/alpha operations match; native additional factor/default varyings are not all reproduced."
+    },
+    {
+      "effect": "ChargeLvUp/Flare_horizon",
+      "shaderIndex": 1203,
+      "primitiveId": null,
+      "colorFormula": "lerp(C1,C0,T0.rgb*T0.rgb) * in_attr4.x",
+      "alphaFormula": "saturate(T0.a * A0) * in_attr3.x",
+      "originalImpactColorMode": 2,
+      "originalImpactAlphaMode": 0,
+      "emitterColor": "1203.vert 409..411: Color0 = vp_c9.data[105].rgb * vp_c10.data[0].rgb * vp_c9.data[104].x; EAC0->c10[0] is strongly inferred, CPU upload not traced.",
+      "compatibility": "Core operations match. EAC0 emitter-time RGB multiplication must remain separate from particle-age curves."
+    },
+    {
+      "effect": "ChargeLvUp/Ring_Break",
+      "shaderIndex": 1204,
+      "primitiveId": 2941081042,
+      "colorFormula": "lerp(C1,C0,T0.rgb*T0.rgb) * in_attr4.rgb * in_attr5.x",
+      "alphaFormula": "saturate((T0.a * in_attr4.a - A0) * A1) * in_attr3.x",
+      "sourceVertexFactors": "1204.vert explicitly sets in_attr4.rgb=1; w is not explicitly written in recovered GLSL. Mesh has no original vertex colors.",
+      "originalImpactColorMode": 2,
+      "originalImpactAlphaMode": 2,
+      "compatibility": "Core operations match; A0 is dissolve threshold, not RGB intensity."
+    },
+    {
+      "effect": "ChargeLvUp/PointLight",
+      "shaderIndex": 1205,
+      "primitiveId": null,
+      "colorFormula": "C0 * in_attr2.x",
+      "alphaFormula": "saturate(A0) * in_attr1.x",
+      "originalImpactColorMode": 0,
+      "originalImpactAlphaMode": 0,
+      "compatibility": "Non-drawing layer: IsParticleDraw=0, DrawPath=6. No source texture or primitive. The mathematical match is not authorization to display a billboard."
+    },
+    {
+      "effect": "Ply_RotationCut/WhiteRe",
+      "shaderIndex": 736,
+      "primitiveId": 1573425454,
+      "colorFormula": "lerp(C1,C0,T0.rgb*T0.rgb) * V.rgb * in_attr6.x",
+      "alphaFormula": "F_depth * saturate((T0.a * V.a - A0) * A1) * in_attr4.x",
+      "uvSource": ["mesh._u0", null, null],
+      "originalImpactColorMode": 2,
+      "originalImpactAlphaMode": 2,
+      "compatibility": "Modes match but current shader lacks source vertex-color input. Mesh fixed basis is (x,z,-y) before dynamic local basis."
+    },
+    {
+      "effect": "Ply_RotationCut/BlueRe",
+      "shaderIndex": 737,
+      "primitiveId": 1573425454,
+      "colorFormula": "C0 * V.rgb * in_attr7.x",
+      "alphaFormula": "F_depth * saturate(T2.a * (T0.a + T1.a) * V.a * A0 * A1) * in_attr5.x",
+      "uvSource": ["mesh._u0", "mesh._u0", "mesh._u1"],
+      "originalImpactColorMode": 0,
+      "originalImpactAlphaMode": null,
+      "compatibility": "Requires new multiplicative summed-mask mode, UV1 selection and vertex colors. Existing AlphaMode5=(mask-A0)*A1 is a different operation."
+    }
+  ],
+  "limitations": [
+    "Static native shader/resource evidence only; no original-game render trace.",
+    "Textures, color curves, alpha curves and emitter transforms still require their source scheduling and units.",
+    "EAER versus particle RotateInit composition order is not established by compiled shaders because CPU generates dynamic basis."
+  ]
+}

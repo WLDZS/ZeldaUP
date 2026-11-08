@@ -1,0 +1,114 @@
+{
+  "referenceReader": "BlenderBfresImporter/bfrespy + struct raw attribute decode",
+  "modelCount": 193,
+  "checks": [
+    {
+      "primitiveId": 752239103,
+      "attribute": "_p0",
+      "count": 12,
+      "independentRawDecodeMaxError": 1.2499999979542764e-08
+    },
+    {
+      "primitiveId": 752239103,
+      "attribute": "_u0",
+      "count": 12,
+      "independentRawDecodeMaxError": 0.0
+    },
+    {
+      "primitiveId": 752239103,
+      "vertexCount": 12,
+      "indexCount": 18,
+      "indexBytesEqual": true,
+      "positionBounds": [
+        [
+          -0.2939453,
+          0.2939453
+        ],
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "primitiveId": 2941081042,
+      "attribute": "_p0",
+      "count": 130,
+      "independentRawDecodeMaxError": 1.2499999979542764e-08
+    },
+    {
+      "primitiveId": 2941081042,
+      "attribute": "_u0",
+      "count": 130,
+      "independentRawDecodeMaxError": 3.749999977209484e-09
+    },
+    {
+      "primitiveId": 2941081042,
+      "vertexCount": 130,
+      "indexCount": 384,
+      "indexBytesEqual": true,
+      "positionBounds": [
+        [
+          -0.49975586,
+          0.5
+        ],
+        [
+          -0.49975586,
+          0.49975586
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "primitiveId": 1573425454,
+      "attribute": "_p0",
+      "count": 330,
+      "independentRawDecodeMaxError": 1.2499999979542764e-08
+    },
+    {
+      "primitiveId": 1573425454,
+      "attribute": "_u0",
+      "count": 330,
+      "independentRawDecodeMaxError": 5.480513931566122e-08
+    },
+    {
+      "primitiveId": 1573425454,
+      "attribute": "_u1",
+      "count": 330,
+      "independentRawDecodeMaxError": 4.903714101445189e-08
+    },
+    {
+      "primitiveId": 1573425454,
+      "attribute": "_c0",
+      "count": 330,
+      "independentRawDecodeMaxError": 4.117647056656182e-08
+    },
+    {
+      "primitiveId": 1573425454,
+      "vertexCount": 330,
+      "indexCount": 1536,
+      "indexBytesEqual": true,
+      "positionBounds": [
+        [
+          -0.48168945,
+          0.34985352
+        ],
+        [
+          -0.4309082,
+          0.38916016
+        ],
+        [
+          -0.043304443,
+          0.043304443
+        ]
+      ]
+    }
+  ]
+}

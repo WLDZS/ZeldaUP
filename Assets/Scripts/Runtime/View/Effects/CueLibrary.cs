@@ -27,12 +27,14 @@ public sealed class CueBinding
     public CueRotationSource RotationSource;
     public Vector3 LocalPosition;
     public Vector3 LocalEuler;
+    public Vector3 LocalScale = Vector3.one;
     public bool Follow;
     public bool LocalParticles;
     public string TrailStartSocket;
     public string TrailEndSocket;
     [Min(0.01f)] public float TrailLifetime = 0.12f;
     [Range(0f, 1f)] public float Volume = 1f;
+    [Min(0.01f)] public float Pitch = 1f;
     [Min(0.01f)] public float MinDistance = 1f;
     [Min(0.01f)] public float MaxDistance = 30f;
 }
