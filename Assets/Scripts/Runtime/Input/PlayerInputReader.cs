@@ -24,6 +24,7 @@ public sealed class PlayerInputReader : MonoBehaviour
     private InputAction moveAction;
     private InputAction runAction;
     private InputAction jumpAction;
+    internal ClientRoot Root => rootProc.Root;
     internal Vector2 MoveInput => moveStick != null && moveStick.IsPressed ? moveStick.Value : moveAction.ReadValue<Vector2>();
     internal bool MoveUsesAnalog => (moveStick != null && moveStick.IsPressed) ||
         moveAction.activeControl?.device is Gamepad || moveAction.activeControl?.device is Joystick;

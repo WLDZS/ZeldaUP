@@ -38,6 +38,8 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     [SerializeField, InspectorName("收刀挂点")]
     private Transform sheathSocket;
 
+    internal Transform Weapon => weapon;
+
     // 逻辑组件引用
     private PlayerComp _player;
     private PlayerMoveComp _movement;

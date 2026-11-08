@@ -96,16 +96,26 @@ public sealed class ClothProxyDriver : MonoBehaviour
     {
         var indices = new int[group.SourceCount];
         for (int i = 0; i < indices.Length; i++) indices[i] = -1;
-        for (int i = 0; i < mesh.VertexCount; i++)
+        if (mesh.joinIndices.IsCreated)
         {
-            int source = mesh.referenceIndices[i];
-            if (source < 0 || source >= indices.Length)
-                throw new InvalidOperationException("布料代理包含来源范围之外的顶点。");
-            indices[source] = i;
+            // 插件合并重合顶点后会重排 referenceIndices；joinIndices 才保留完整的来源到粒子映射。
+            if (mesh.joinIndices.Length != indices.Length)
+                throw new InvalidOperationException("布料代理的来源顶点数量与模拟映射不一致。");
+            for (int i = 0; i < indices.Length; i++) indices[i] = mesh.joinIndices[i];
+        }
+        else
+        {
+            for (int i = 0; i < mesh.VertexCount; i++)
+            {
+                int source = mesh.referenceIndices[i];
+                if (source < 0 || source >= indices.Length)
+                    throw new InvalidOperationException("布料代理包含来源范围之外的顶点。");
+                indices[source] = i;
+            }
         }
         for (int i = 0; i < indices.Length; i++)
-            if (indices[i] < 0)
-                throw new InvalidOperationException("布料代理缺少来源顶点，请关闭代理网格精简。");
+            if (indices[i] < 0 || indices[i] >= mesh.VertexCount)
+                throw new InvalidOperationException("布料代理的来源顶点无法映射到模拟网格。");
         group.SourceToProxy = indices;
         group.Positions = new Vector3[group.SourceCount];
         group.SourceMesh = mesh;

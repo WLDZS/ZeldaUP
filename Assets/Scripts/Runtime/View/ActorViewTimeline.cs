@@ -31,10 +31,14 @@ public sealed class ActorViewTimeline
         public readonly bool RunPressed;
         public readonly Reaction Reaction;
         public readonly long LastDamageFrame;
+        public readonly float Health, MaxHealth;
+        public readonly bool IsLowHealth;
+        public readonly bool IsInvulnerable;
 
         public State(Vector3 position, Quaternion rotation, Vector3 velocity,
             Vector3 moveDirection, bool isGrounded, byte[] skillSnapshot = null, float skillTickFraction = 0f,
-            bool weaponDrawn = false, bool runPressed = false, Reaction reaction = default, long lastDamageFrame = 0)
+            bool weaponDrawn = false, bool runPressed = false, Reaction reaction = default, long lastDamageFrame = 0,
+            float health = 0f, float maxHealth = 0f, bool isLowHealth = false, bool isInvulnerable = false)
         {
             Position = position;
             Rotation = rotation;
@@ -47,6 +51,10 @@ public sealed class ActorViewTimeline
             RunPressed = runPressed;
             Reaction = reaction;
             LastDamageFrame = lastDamageFrame;
+            Health = health;
+            MaxHealth = maxHealth;
+            IsLowHealth = isLowHealth;
+            IsInvulnerable = isInvulnerable;
         }
     }
 
@@ -60,6 +68,7 @@ public sealed class ActorViewTimeline
 
     // 播放频率与待播样本
     private readonly int tickRate;
+    private readonly Fix64 maxHealth;
     private readonly Queue<Sample> future = new Queue<Sample>();
 
     // 这些实例只解析状态，不登记到管理器，也不参与 Actor 生命周期。
@@ -90,13 +99,14 @@ public sealed class ActorViewTimeline
     public long ReferenceFrame => IsPredictingReaction ? predictionFrame
         : initialized ? (long)System.Math.Floor(cursor) : 0;
 
-    public ActorViewTimeline(int tickRate) { this.tickRate = tickRate; }
+    public ActorViewTimeline(int tickRate, Fix64 maxHealth = default)
+    { this.tickRate = tickRate; this.maxHealth = maxHealth; }
 
     public void Push(long frame, ActorSnapshot snapshot)
     {
         if (initialized && frame <= latestFrame) return;
 
-        var sample = new Sample(frame, ReadState(snapshot));
+        var sample = new Sample(frame, ReadState(snapshot, frame));
         latestFrame = frame;
         if (!initialized)
         {
@@ -152,7 +162,7 @@ public sealed class ActorViewTimeline
             IsPredictingReaction = false;
             return;
         }
-        State state = ReadState(snapshot);
+        State state = ReadState(snapshot, frame);
         Reaction reaction = state.Reaction;
         bool sameHit = IsPredictingReaction && reaction.SameHit(predictedReaction);
         if (!sameHit)
@@ -174,13 +184,13 @@ public sealed class ActorViewTimeline
         {
             // 固定在受击（包括起身）结束帧，等待确认历史追到同一点再交回。
             heldEndFrame = predictionFrame = reaction.EndFrame;
-            predictedState = ReadState(endSnapshot);
+            predictedState = ReadState(endSnapshot, reaction.EndFrame);
         }
         else if (heldEndFrame != reaction.EndFrame)
             IsPredictingReaction = false; // 完整历史已不可用时回到确认表现。
     }
 
-    private State ReadState(ActorSnapshot snapshot)
+    private State ReadState(ActorSnapshot snapshot, long frame)
     {
         Vector3 position = Vector3.zero, velocity = Vector3.zero, direction = Vector3.zero;
         Quaternion rotation = Quaternion.identity;
@@ -190,6 +200,8 @@ public sealed class ActorViewTimeline
         byte[] skillSnapshot = null;
         Reaction reaction = default;
         long damageFrame = 0;
+        Fix64 health = Fix64.Zero;
+        bool invulnerable = false;
         foreach (CompSnapshot component in snapshot.Components)
         {
             switch (component.Type)
@@ -228,12 +240,16 @@ public sealed class ActorViewTimeline
                     reaction = new Reaction(reactionState.ReactionFrame, reactionState.SourceActorId,
                         reactionState.ModuleIndex, reactionState.EndFrame);
                     damageFrame = reactionState.LastDamageFrame;
+                    health = reactionState.Health;
+                    invulnerable = reactionState.IsInvulnerableAt(frame);
                     break;
             }
         }
 
         return new State(position, rotation, velocity, direction, grounded && !launched, skillSnapshot,
-            weaponDrawn: weaponDrawn, runPressed: runPressed, reaction: reaction, lastDamageFrame: damageFrame);
+            weaponDrawn: weaponDrawn, runPressed: runPressed, reaction: reaction, lastDamageFrame: damageFrame,
+            health: health.ToFloat(), maxHealth: maxHealth.ToFloat(),
+            isLowHealth: CombatStateComp.IsHealthLow(health, maxHealth), isInvulnerable: invulnerable);
     }
 
     public void Advance(float deltaTime)
@@ -262,7 +278,8 @@ public sealed class ActorViewTimeline
                 Vector3.Lerp(previous.State.Velocity, next.State.Velocity, fraction),
                 previous.State.MoveDirection, previous.State.IsGrounded, previous.State.SkillSnapshot,
                 (float)System.Math.Min(1d, System.Math.Max(0d, cursor - previous.Frame)), previous.State.WeaponDrawn,
-                previous.State.RunPressed, previous.State.Reaction, previous.State.LastDamageFrame);
+                previous.State.RunPressed, previous.State.Reaction, previous.State.LastDamageFrame,
+                previous.State.Health, previous.State.MaxHealth, previous.State.IsLowHealth, previous.State.IsInvulnerable);
         }
 
         if (IsPredictingReaction && heldEndFrame > 0 && cursor >= heldEndFrame)
@@ -281,7 +298,8 @@ public sealed class ActorViewTimeline
         wasPredicting = IsPredictingReaction;
         Current = new State(position, targetState.Rotation, targetState.Velocity, targetState.MoveDirection,
             targetState.IsGrounded, targetState.SkillSnapshot, targetState.SkillTickFraction,
-            targetState.WeaponDrawn, targetState.RunPressed, targetState.Reaction, targetState.LastDamageFrame);
+            targetState.WeaponDrawn, targetState.RunPressed, targetState.Reaction, targetState.LastDamageFrame,
+            targetState.Health, targetState.MaxHealth, targetState.IsLowHealth, targetState.IsInvulnerable);
     }
 
     private static void Read(ISnapshotComp component, byte[] data)

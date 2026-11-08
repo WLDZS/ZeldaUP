@@ -7,7 +7,7 @@ using UnityEngine.EventSystems;
 public sealed class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler,
     IPointerUpHandler, IInitializePotentialDragHandler, ICanvasRaycastFilter
 {
-    [SerializeField] private RectTransform handle;
+    [SerializeField] private MobileJoystickFeedback feedback;
     [SerializeField, Min(1f)] private float movementRadius = 72f;
 
     private RectTransform area;
@@ -23,6 +23,7 @@ public sealed class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHa
         if (IsPressed || eventData.button != PointerEventData.InputButton.Left) return;
         pointerId = eventData.pointerId;
         UpdateValue(eventData);
+        feedback.SetPressed(true);
     }
 
     public void OnInitializePotentialDrag(PointerEventData eventData) => eventData.useDragThreshold = false;
@@ -34,7 +35,7 @@ public sealed class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHa
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        if (pointerId == eventData.pointerId) ResetInput();
+        if (pointerId == eventData.pointerId) ResetInput(false);
     }
 
     private void UpdateValue(PointerEventData eventData)
@@ -42,8 +43,8 @@ public sealed class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHa
         RectTransformUtility.ScreenPointToLocalPointInRectangle(area,
             eventData.position, eventData.pressEventCamera, out Vector2 local);
         Vector2 offset = Vector2.ClampMagnitude(local - area.rect.center, movementRadius);
-        handle.anchoredPosition = offset;
         Value = offset / movementRadius;
+        feedback.SetDirection(Value);
     }
 
     public bool IsRaycastLocationValid(Vector2 position, Camera eventCamera)
@@ -54,11 +55,13 @@ public sealed class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHa
         return (local - rect.rect.center).sqrMagnitude <= radius * radius;
     }
 
-    public void ResetInput()
+    public void ResetInput(bool immediate = true)
     {
         pointerId = null;
         Value = Vector2.zero;
-        handle.anchoredPosition = Vector2.zero;
+        if (feedback == null) return;
+        if (immediate) feedback.ResetFeedback();
+        else feedback.SetPressed(false);
     }
 
     private void OnDisable() => ResetInput();

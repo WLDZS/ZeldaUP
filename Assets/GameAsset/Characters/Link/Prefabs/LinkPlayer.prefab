@@ -1393,6 +1393,7 @@ GameObject:
   - component: {fileID: 4830129955000454326}
   - component: {fileID: 9157769597431774030}
   - component: {fileID: 3986368951094853622}
+  - component: {fileID: 6101208633782390179}
   m_Layer: 0
   m_Name: LinkPlayer
   m_TagString: Player
@@ -1525,7 +1526,11 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1575,7 +1580,11 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1625,7 +1634,11 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1675,7 +1688,11 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1725,7 +1742,11 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1775,7 +1796,11 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1825,7 +1850,11 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1875,7 +1904,11 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1925,7 +1958,11 @@ MonoBehaviour:
       SkillGraphKey: sword_combo
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1975,7 +2012,11 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -2025,9 +2066,13 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
-        NodeKey: hit_light
-        LaunchNodeKey: hit_launch
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
         FaceSource: 1
     - Type: HurtboxComp
       Movement:
@@ -2082,7 +2127,11 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
-      HitReaction:
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -3919,6 +3968,21 @@ MonoBehaviour:
         e31: 0
         e32: 0
         e33: 1
+--- !u!114 &6101208633782390179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4928633374776575341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc2a1b996efb34b44926f56373263ad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RagdollView
+  corpsePrefab: {fileID: 7353117470024263890, guid: eb42dff60a5d6404893a9cdaaf988e6f, type: 3}
+  visualRoot: {fileID: 8100487220113653283}
+  lifetime: 10
 --- !u!1 &5136619634215773363
 GameObject:
   m_ObjectHideFlags: 0

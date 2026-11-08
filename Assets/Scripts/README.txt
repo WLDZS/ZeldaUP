@@ -50,6 +50,7 @@ Runtime/：依赖 Unity 的客户端适配与表现代码。
   Physics/    场景碰撞编辑数据、Actor 物理配置预览与 Gizmos 绘制适配。
   View/       ActorView、PositionView、PlayerView 与 ActorViews；ActorViewTimeline 保存远端玩家确认状态的播放缓冲，Animation/ 保存动画绑定、配置和播放状态。
                  ClothPoseDriver 按配置曲线修正肩袖及身体辅助骨；ClothProxyDriver 把 MagicCloth 代理网格的模拟结果写回衣骨。
+  UI/         CombatHud 绑定所属 ClientRoot，读取本人及远端表现时间线中的生命状态；HealthBar 负责显示与 DOTween 动画。
 
 Editor/：仅编辑器使用的工具。
   Configs/    Actor 配置窗口与物理配置编辑。
@@ -155,7 +156,11 @@ Editor/：仅编辑器使用的工具。
   场景保留一份 CameraRig 和 PlayerInputReader；玩家预制体不负责创建相机或采集鼠标视角输入。
 
 手机操作面板
-  GameAsset/UI/Mobile/MobileControls.prefab 保存左下白色摇杆、右下攻击按钮和攻击键左上方带向上箭头的跳跃按钮，sandBox001 沿用同一预制体实例。
+  GameAsset/UI/Mobile/MobileControls.prefab 保存左下摇杆、右下单剑攻击按钮、攻击键左上方的上跃按钮和生命 HUD，sandBox001 沿用同一预制体实例。
+  OutlineRing、AttackSolid、JumpSolid、DirectionArc 为圆框与实心图标素材；动作按钮内部透明，只显示浅色圆框和白色实心图标，无光晕。
+  摇杆闲置显示144参考像素的空心小环，激活时用0.18秒过渡到216像素深灰圆盘，松手用0.26秒缩回并淡回小环。方向弧随推杆方向平滑转动，零幅度时隐藏，没有拖动手柄或中央白点。
+  MobileJoystick 独占触点并调用 MobileJoystickFeedback；反馈的 DOTween 只改变图形的透明度、缩放和角度，240像素触摸范围、72像素输入半径和即时归零不受动画影响。
+  摇杆闲置圆环图形透明度0.12；两个动作按钮由 TouchControlFeedback 从闲置透明度0.4提亮到1，按下时轻微缩小图形，抬手平滑恢复。动效使用非缩放时间，失焦、切后台和禁用时立即清除，不延迟输入。
   场景中的 EventSystem 使用 InputSystemUIInputModule，绑定已有 InputSystem_Actions 的 UI 动作。
   MobileJoystick 替换旧 OnScreenStick 测试控件，固定圆形触摸范围内由一个 pointerId 独占拖动；松手回中，其他手指不能抢占。
   PlayerInputReader 直接读取摇杆的原始二维幅度，避免虚拟 Gamepad 的默认死区再次处理；InputProc 按镜头方向转换为定点世界输入。
@@ -171,6 +176,12 @@ Editor/：仅编辑器使用的工具。
   外观、偏移与大小在预制体中调整；MobileJoystick 的 Movement Radius 控制推满所需距离。
   正式贴图位于 GameAsset/UI/Mobile/Textures，PNG、.meta、预制体及输入代码一同纳入客户端版本管理。
   Unity 导入、运行和构建直接使用这些资源，不依赖本地美术源文件或生成/导出脚本；更新素材时替换同名 PNG 并保留 .meta。
+
+战斗生命界面
+  MobileControls 经 PlayerInputReader 绑定所属 ClientRoot；CombatHud 在画面 LateUpdate 读取回放结束后的生命状态，不向共享模拟写值。
+  本人血条在有受控 Actor/CombatStateComp 时常显；对手血条跟随 ActorView 的显示位置，读取同一 ActorViewTimeline 的 Health、MaxHealth 与 LastDamageFrame，受击后显示3秒再淡出。
+  扣血时主条快速变化、残影稍后追上；低于等于25%生命时静态显示暖色，与角色闪色共用 CombatStateComp 的定点低血量判断；远端时间线保留同一标记，零生命血条仍显示暖色。同一伤害帧不会因预测恢复而重复强调，回血与纠正同步恢复；完整快照、换世界和解绑清理旧界面。
+  血条不接收射线，不影响屏幕滑动视角；桌面构建只隐藏触屏操作，仍保留生命 HUD。尚未接入出界判定、淘汰提示、战绩和设置。
 
 联机调试面板
   Runtime/Networking/NetworkDebugPanel.cs 使用原生 OnGUI/GUILayout，挂在 GameClient 的同一个对象上。
@@ -228,10 +239,15 @@ Editor/：仅编辑器使用的工具。
   Edit > Project Settings > Zelda > Physics Layers 编辑32位交互层名称，保存至共享 PhysicsLayers.json。Actor 的 Box/Capsule“所属交互层”、控制器“阻挡交互层”和技能 Hit“检测目标层”均为原生掩码多选。名称与位编号来自配置，清空名称保留该位；没有角色特定分支。
   当前 Physic 为位0、AttackAble为位1；玩家移动胶囊属于 Physic，独立 HurtboxComp 属于 AttackAble。Hit 已执行重叠查询与受击技能打断。受击体始终是传感器，即使勾选 Physic 也不产生实体阻挡。
   Hit 的“受击类型”可选择普通受击或击飞；击飞时配置水平、向上初速度。Actor 的受击组件配置普通入口、击飞入口及是否面向来源。技能“结束后等待接地”在时间轴结束后保持最后逻辑采样姿态，实际接地后才进入配置的完成目标。
-  CombatStateComp 统一生命、体力与受击：Player 默认生命100、体力100，体力每秒恢复20，成功消耗后等待64Tick；Hit 模块使用 DamageRaw 配置伤害，现有五种攻击均为10。ApplyDamage、Heal、TrySpendStamina 供共享逻辑调用；当前值、恢复帧、LastDamageFrame 进入快照。IsDead 由生命值推导，死亡动作、移除、复活和具体动作体力成本尚未配置。
+  CombatStateComp 统一生命、体力与受击：Player 默认生命100、体力100，体力每秒恢复20，成功消耗后等待64Tick；Hit 模块使用 DamageRaw 配置伤害，现有五种攻击均为10。ApplyDamage、Heal、TrySpendStamina 供共享逻辑调用；当前值、恢复帧、LastDamageFrame 进入快照。IsDead 由生命值推导；死亡后共享层停止移动、跳跃和技能，退出玩法碰撞及受击查询，不自动移除 Actor；复活流程和具体动作体力成本尚未配置。
+  RagdollView 只在确认死亡后创建独立尸体；远端等待自己的显示时间线到达死亡。尸体预制体为 Assets/GameAsset/Characters/Link/Prefabs/LinkRagdoll.prefab，保留当前骨骼姿态和手持/背负挂点，暂停活体动画及布料。RagdollWorld 使用独立客户端 PhysicsScene，从共享静态盒体生成地面/墙体代理，按1/64秒求解11个身体刚体；骨骼运动不进入共享快照或玩法判定。尸体从开始显示计时，实际经过10秒后消失，不因逻辑 Actor 移除而提前销毁；结束世界统一清理。完整快照中的旧死亡不补播尸体。
+  Tools/Zelda/角色/配置 Link 死亡布娃娃 可从现有 LinkPlayer 重新生成尸体资源并绑定 RagdollView，同时将7组布料的绑定姿态预构建数据保存到 Assets/GameAsset/Characters/Link/Cloth/LinkRagdollCloth.asset，避免在死亡姿态重建拓扑时裁掉袖子代理顶点；修改角色或布娃娃资源后，仍需通过既有技能面板重新烘焙 Link 的命中/受击挂点轨迹。
   每次有效新增命中先独立结算伤害，再选择本Tick的受击反应；正在击飞而拒绝普通硬直时仍可受到伤害。同一Tick伤害可多次结算，闪色合并一次。
-  ActorViews 为装配 CombatStateComp 的表现实例在运行时补齐 HitFlashView，不改预制体。闪色默认沿用原版 PlayerGameParam 的 RGBA(1,0.15,0.1,0.5)，A 表示初始混色强度，按24/30=0.8秒线性淡出，保留材质原透明度。通过 MaterialPropertyBlock 调整每个材质槽的 _BaseColor（或 _Color），属于贴图乘色近似；原版使用专用 p_damage_color，尚未复刻其最终像素混合。结束、禁用与销毁时恢复颜色，不创建材质副本或修改共享材质。
+  ActorViews 为装配 CombatStateComp 的表现实例在运行时补齐 HitFlashView，不改预制体。闪色默认沿用原版 PlayerGameParam 的 RGBA(1,0.15,0.1,0.5)，A 表示初始混色强度，按24/30=0.8秒线性淡出，保留材质原透明度。通过 MaterialPropertyBlock 调整每个材质槽的 _BaseColor（或 _Color），红闪属于贴图乘色近似；原版使用专用 p_damage_color，尚未复刻其最终像素混合。
   闪色按有效伤害帧去重，远端读取画面所选时间线，本地还登记确认伤害以补足深回滚中漏过的受伤。完整快照屏蔽基准旧记录，但保留快照之后仍要重演的已显示伤害身份。闪色不重施硬直或击飞，不写回模拟。
+  CombatStateComp.IsLowHealth 由0<Health<=MaxHealth×25%推导，不新增快照字段。低血量角色默认每2秒启动一次同色、0.8秒淡出的脉冲；远端按显示时间线血量判断，本地按最终模拟血量判断。受伤与低血量脉冲取较强值，回血超过阈值或生命归零即停止周期闪色，仍在进行的伤害闪色正常结束；禁用、完整快照恢复和销毁重置周期，等待完整快照期间不闪色。
+  成功击飞后保护覆盖飞行、倒地及整个起身链，实际回到正常节点后再保护32Tick（0.5秒）；第一次击倒所在Tick仍先结算全部伤害，保护期间的后续命中不扣血、不打断、不重复击飞，历史形状补偿也不能绕过当前保护。InvulnerabilityEndFrame 随快照恢复，协议v24要求客户端和服务器配套更新。
+  保护期优先显示白闪，默认0.2秒一个明暗周期；本地读最终模拟状态，远端读所选显示时间线，不用画面时钟决定实际免伤。HitFlashView 初始化时按原材质复用本实例的运行时副本，固定启用发光，白闪衰减基础色并增加白色发光，保留透明裁切；结束/禁用恢复颜色，Dispose恢复原sharedMaterials并销毁副本，不修改共享材质资产。Resources/HitFlashVariants 中五份材质保留当前Link身体、剑与剑鞘的基础、法线、透明裁切发光组合，防止Player构建剥离白闪变体；它们不挂到场景或预制体。
   当前第四击使用击飞 → 起身 → 空闲链，复用确定性重力与角色控制器，没有布娃娃。大受击和起身分别使用 Nml_Damage_L_F（32 Tick）、Nml_Damage_L_F_Standup（96 Tick）；根运动关闭，位移只来自共享模拟。初始击退/向上速度为 5/8 米每秒，是本项目的可调近似值，不是已验证的原版常数。
   CharacterAnimSet 的技能绑定可配置进入混合时间，用于击飞到起身的姿态衔接；回滚定位直接恢复相位。远端动画沿确认快照播放，等待接地时保持与共享 AnchorTracks 相同的最后采样点，不读取客户端物理骨骼。
   Actor 配置添加“受击体”组件后，可编辑多个名称、形状引用、骨骼路径、位置/旋转跟随、类别和启用；“物理形状库”独立保存 Box/Sphere/Capsule 的局部变换与尺寸。Player 的 Body_Tgt 绑定 Spine_1，使用原版躯干胶囊的尺寸配置。
@@ -533,12 +549,18 @@ Unity 联机入口
   快照 K 替换旧基准，K 之后已发送输入保留原身份并本地重放，不重新上报；服务器保留已接收的未来输入。
   SimulationWorld.RestoreSnapshot 对同 ActorId/ConfigKey 原位恢复，保留 Actor 实例与表现绑定；InputProc 的本地计数独立于世界状态，真实增删仍由 world.Procs 管理。
   恢复/重放期间模拟事件照常发布，ActorViews 暂缓表现增删，结束后 Reconcile 最终对象集合。
-  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v23要求客户端与服务器程序配套更新。
+  服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v24要求客户端与服务器程序配套更新。
   命中补偿最大8Tick（125ms）。ClientRoot 将 ActorViews 的最早有效远端实际显示整数帧（普通移动为确认游标，受击覆盖为预测或保留帧）接入 ClientProc.CollectViewFrame，每画面与输入一起采集并固定到新目标帧；没有观察参考时不给补偿，重演不重新采集。服务端只保存9槽判定形状历史，不保存完整世界历史；权威帧携带包含空结果的命中决策，客户端按相同Tick重演去重和受击后校验哈希。输入/技能快照保存固定补偿偏移，远端技能动画继续读取同一共享快照格式。
 
 编译与行为检查
   工作区根目录执行 dotnet build LockstepServer/LockstepServer.csproj --no-restore；Unity 改动检查 ZeldaUP 工程编译。
   按改动范围在当前场景检查输入、相机、动画、碰撞或联机行为，并恢复临时调整的编辑器状态。
+
+DOTween 编辑器兼容
+  DOTween 1.3.045 在 Unity 7000.0.0a12/CoreCLR 下修正了 Editor/DOTweenEditor.dll 的两处旧 API：EditorUtils.IsValidBuildTargetGroup 中 ModuleManager 的反射程序集名由 UnityEditor.dll 改为 UnityEditor.CoreModule；GetAssemblyFilePath 改为 Path.GetFullPath(assembly.Location)，避免 CodeBase 返回 CoreLib 路径。分别解决自动 Setup 空引用和找不到插件/模块目录；其余编辑器逻辑和运行库保持原样。
+  导入包中6份版本1的 DLL PluginImporter 元数据已通过 AssetDatabase.ForceReserializeAssets 升级并保留 GUID，避免 Unity 7 报低于最低支持版本。
+  修补件使用新 MVID，供 Unity 重建回调 token 缓存；旧 DOTweenEditor.dll.mdb 与修补件不匹配，已移出 Assets，原 DLL、符号及验证工具备份在工作区 work/research/DOTweenImportAudit。
+  升级或重新导入插件会覆盖该 DLL，届时检查新版是否已修复；不能只靠普通 C# 编译通过判断兼容，需验证编辑器 Setup 不再报错。
 
 Link 衣袖表现
   LinkPlayer.prefab 使用身体辅助骨修正、衣袖辅助骨修正和 MagicCloth 代理模拟；都属于 Unity 表现，不进入共享模拟、快照或网络协议。

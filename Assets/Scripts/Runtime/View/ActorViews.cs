@@ -6,6 +6,7 @@ using Zelda.Core;
 using Zelda.Simulation.Actors;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Events;
+using Zelda.Simulation.Math;
 using Zelda.Simulation.Snapshots;
 using Zelda.Simulation.World;
 
@@ -17,6 +18,7 @@ public sealed class ActorViews : SystemBaseProc
     private PrefabCatalog prefabs;
     private readonly Func<long, WorldSnapshot> readPrediction;
     private long confirmedFrame;
+    private RagdollWorld ragdolls;
     public override int UpdateOrder => 100;
     public event Action<PlayerView> LocalPlayerViewChanged;
     public string LastError { get; private set; } = "";
@@ -31,6 +33,12 @@ public sealed class ActorViews : SystemBaseProc
     private IDisposable removedSubscription;
 
     public PlayerView LocalPlayerView { get; private set; }
+
+    public bool TryGetView(long actorId, out ActorView view)
+    {
+        view = views.TryGetValue(actorId, out var entry) ? entry.Instance.GetComponent<ActorView>() : null;
+        return view != null;
+    }
 
     public ActorViews(Func<long, WorldSnapshot> readPrediction) { this.readPrediction = readPrediction; }
 
@@ -56,6 +64,7 @@ public sealed class ActorViews : SystemBaseProc
         LastError = "";
         world = value;
         if (world == null) return;
+        ragdolls = new RagdollWorld(world);
         try
         {
             prefabs = Resources.Load<PrefabCatalog>(PrefabCatalog.ResourceName);
@@ -85,6 +94,7 @@ public sealed class ActorViews : SystemBaseProc
             foreach (ActorView view in instance.GetComponentsInChildren<ActorView>(true))
             {
                 BindTimeline(view, message.Actor.Id, timeline);
+                if (view is RagdollView ragdoll) ragdoll.Bind(ragdolls);
                 view.Init(message.Actor);
             }
             if (message.Actor.Id == world.LocalActorId) SetLocalPlayerView(instance.GetComponent<PlayerView>());
@@ -131,7 +141,10 @@ public sealed class ActorViews : SystemBaseProc
             {
                 if (!timelines.TryGetValue(player.ActorId, out var timeline))
                 {
-                    timeline = new ActorViewTimeline(snapshot.TickRate);
+                    // 确认历史可能包含已在本批重演的预测头移除的玩家。
+                    if (!world.Procs.TryGet(player.ActorId, out var proc) || !(proc is ActorBase actor)) continue;
+                    Fix64 maxHealth = actor.Components.Get<CombatStateComp>()?.MaxHealth ?? Fix64.Zero;
+                    timeline = new ActorViewTimeline(snapshot.TickRate, maxHealth);
                     timelines.Add(player.ActorId, timeline);
                     if (views.TryGetValue(player.ActorId, out var view))
                         foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
@@ -141,7 +154,10 @@ public sealed class ActorViews : SystemBaseProc
             }
             foreach (ActorSnapshot actor in snapshot.Actors)
                 if (views.TryGetValue(actor.ActorId, out var view))
+                {
                     view.Instance.GetComponent<HitFlashView>()?.RecordConfirmed(snapshot.Frame, actor);
+                    view.Instance.GetComponent<RagdollView>()?.RecordConfirmed(snapshot.Frame, actor);
+                }
         }
         catch (Exception error) { ReportError(error); }
     }
@@ -150,6 +166,7 @@ public sealed class ActorViews : SystemBaseProc
     {
         try
         {
+            ragdolls?.Update((float)elapsed.TotalSeconds);
             WorldSnapshot prediction = null;
             foreach (var entry in timelines)
             {
@@ -188,6 +205,7 @@ public sealed class ActorViews : SystemBaseProc
                 {
                     BindTimeline(component, view.Actor.Id, null);
                     if (component is HitFlashView flash) flash.ResetHistory();
+                    if (component is RagdollView ragdoll) ragdoll.ResetHistory();
                 }
         }
         catch (Exception error) { ReportError(error); }
@@ -254,6 +272,8 @@ public sealed class ActorViews : SystemBaseProc
         prefabs = null;
         if (LocalPlayerView != null) SetLocalPlayerView(null);
         foreach (var view in views.Values) DestroyView(view.Instance);
+        ragdolls?.Dispose();
+        ragdolls = null;
         views.Clear();
         timelines.Clear();
         confirmedFrame = 0;

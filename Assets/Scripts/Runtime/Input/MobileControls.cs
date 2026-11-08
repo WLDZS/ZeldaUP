@@ -17,6 +17,12 @@ public sealed class MobileControls : MonoBehaviour
     [SerializeField, InspectorName("跳跃按钮")]
     private MobilePressButton jumpButton;
 
+    [SerializeField, InspectorName("触屏动效")]
+    private TouchControlFeedback[] feedbacks;
+
+    [SerializeField, InspectorName("战斗血量界面")]
+    private CombatHud combatHud;
+
     [SerializeField, InspectorName("编辑器预览")]
     [Tooltip("进入运行时显示触屏操作面板，方便用鼠标预览；手机端始终显示。")]
     private bool showInEditor = true;
@@ -28,9 +34,10 @@ public sealed class MobileControls : MonoBehaviour
     private void Awake()
     {
         bool show = Application.isMobilePlatform || (Application.isEditor && showInEditor);
-        safeArea.gameObject.SetActive(show);
-        enabled = show;
-        if (show) ApplySafeArea();
+        moveStick.gameObject.SetActive(show);
+        attackButton.gameObject.SetActive(show);
+        jumpButton.gameObject.SetActive(show);
+        ApplySafeArea();
     }
 
     private void Update()
@@ -44,13 +51,20 @@ public sealed class MobileControls : MonoBehaviour
     {
         attackButton.onClick.AddListener(Attack);
         jumpButton.onClick.AddListener(Jump);
+        if (reader != null) combatHud.Bind(reader.Root);
     }
 
-    internal void BindReader(PlayerInputReader value) => reader = value;
+    internal void BindReader(PlayerInputReader value)
+    {
+        reader = value;
+        combatHud.Bind(value.Root);
+    }
 
     internal void UnbindReader(PlayerInputReader value)
     {
-        if (reader == value) reader = null;
+        if (reader != value) return;
+        reader = null;
+        combatHud.Unbind();
     }
 
     private void Attack() => reader?.RequestAttack();
@@ -82,6 +96,7 @@ public sealed class MobileControls : MonoBehaviour
         attackButton.onClick.RemoveListener(Attack);
         jumpButton.onClick.RemoveListener(Jump);
         ResetControls();
+        combatHud.Unbind();
     }
 
     internal void ResetControls()
@@ -92,5 +107,6 @@ public sealed class MobileControls : MonoBehaviour
         var pointer = new PointerEventData(EventSystem.current);
         attackButton.OnPointerUp(pointer);
         attackButton.OnPointerExit(pointer);
+        foreach (var feedback in feedbacks) feedback.ResetFeedback();
     }
 }
