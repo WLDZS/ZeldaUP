@@ -67,7 +67,9 @@ public sealed class HitFlashView : ActorView, IDisposable
     [SerializeField, Min(0.01f), InspectorName("低血量闪色周期（秒）")]
     private float lowHealthInterval = 2f;
     [SerializeField, Min(0.05f), InspectorName("无敌闪白周期（秒）")]
-    private float invulnerabilityFlashInterval = 0.2f;
+    private float invulnerabilityFlashInterval = 0.8f;
+    [SerializeField, Range(0f, 1f), InspectorName("无敌闪白强度")]
+    private float invulnerabilityFlashStrength = 1f;
 
     private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
     private static readonly int LegacyColor = Shader.PropertyToID("_Color");
@@ -169,10 +171,11 @@ public sealed class HitFlashView : ActorView, IDisposable
             lowHealthElapsed = (lowHealthElapsed + Time.unscaledDeltaTime) % Mathf.Max(lowHealthInterval, duration);
         bool invulnerable = Timeline != null ? Timeline.Current.IsInvulnerable : combat.IsInvulnerable;
         if (!invulnerable) invulnerabilityElapsed = 0f;
-        float whiteAmount = invulnerable && invulnerabilityElapsed < invulnerabilityFlashInterval * 0.5f ? 0.85f : 0f;
+        float whiteAmount = invulnerable ? invulnerabilityFlashStrength
+            * (0.5f - 0.5f * Mathf.Cos(invulnerabilityElapsed / invulnerabilityFlashInterval * Mathf.PI * 2f)) : 0f;
         if (invulnerable)
             invulnerabilityElapsed = (invulnerabilityElapsed + Time.unscaledDeltaTime) % invulnerabilityFlashInterval;
-        // 整段无敌期间以白闪为提示，关闭半周期恢复底色。
+        // 整段无敌期间优先显示柔和白色脉冲，从底色平滑淡入再淡出。
         if ((invulnerable ? whiteAmount : amount) <= 0f)
         {
             if (flashing) RestoreColors();
