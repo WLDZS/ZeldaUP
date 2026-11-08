@@ -26,6 +26,8 @@ public sealed class AnimatorPlayer : IDisposable
     private static readonly int SkillResumeMovingId = Animator.StringToHash("SkillResumeMoving");
     private static readonly int WeaponDrawnId = Animator.StringToHash("WeaponDrawn");
     private static readonly int WeaponMoveAmountId = Animator.StringToHash("WeaponMoveAmount");
+    private static readonly int SkillMoveAmountId = Animator.StringToHash("SkillMoveAmount");
+    private static readonly int SkillMoveAngleId = Animator.StringToHash("SkillMoveAngle");
 
     // 角色绑定与覆盖控制器
     private readonly Animator animator;
@@ -37,6 +39,7 @@ public sealed class AnimatorPlayer : IDisposable
     private readonly int upperLayer;
     private readonly int upperEmptyId, upperIdleId, upperRunId;
     private readonly WeaponLayerState[] weaponLayers;
+    private readonly bool hasSkillMoveAmount, hasSkillMoveAngle;
 
     private sealed class WeaponLayerState
     {
@@ -47,8 +50,9 @@ public sealed class AnimatorPlayer : IDisposable
     private readonly struct SkillPlayback
     {
         public readonly int State, Layer, Phase;
-        public readonly int MovingState, MovingLayer;
-        public readonly float ClipEnd, EntryBlendTime;
+        public readonly int MovingState, MovingLayer, AfterMovingState, MovingPhase, AfterMovingPhase;
+        public readonly float ClipEnd, EntryBlendTime, MovingLoopCycles, MovingInputThreshold, AfterMovingLoopCycles;
+        public readonly float LoopCycles;
         public readonly bool Loop;
 
         public SkillPlayback(CharacterAnimSet.SkillAnimationBinding binding)
@@ -61,14 +65,25 @@ public sealed class AnimatorPlayer : IDisposable
             Loop = binding.Loop;
             MovingState = string.IsNullOrEmpty(binding.MovingState) ? 0 : Animator.StringToHash(binding.MovingState);
             MovingLayer = binding.MovingLayer;
+            MovingLoopCycles = binding.MovingLoopCycles;
+            MovingInputThreshold = binding.MovingInputThreshold;
+            AfterMovingState = string.IsNullOrEmpty(binding.AfterMovingState) ? 0 : Animator.StringToHash(binding.AfterMovingState);
+            AfterMovingLoopCycles = binding.AfterMovingLoopCycles;
+            MovingPhase = binding.MovingLoopCycles > 0f ? Animator.StringToHash("SkillMoveTime_" + binding.Key) : Phase;
+            AfterMovingPhase = binding.AfterMovingLoopCycles > 0f ? Animator.StringToHash("SkillAfterMoveTime_" + binding.Key) : Phase;
+            LoopCycles = 1f;
         }
 
-        public SkillPlayback(SkillPlayback source, int state, int layer)
+        public SkillPlayback(SkillPlayback source, int state, int layer, int phase, float loopCycles)
         {
-            State = state; Layer = layer; Phase = source.Phase; ClipEnd = source.ClipEnd;
+            State = state; Layer = layer; Phase = phase; ClipEnd = source.ClipEnd;
             EntryBlendTime = source.EntryBlendTime;
-            Loop = source.Loop;
+            Loop = source.Loop || loopCycles > 0f;
             MovingState = source.MovingState; MovingLayer = source.MovingLayer;
+            MovingLoopCycles = source.MovingLoopCycles; MovingInputThreshold = source.MovingInputThreshold;
+            AfterMovingState = source.AfterMovingState; AfterMovingLoopCycles = source.AfterMovingLoopCycles;
+            MovingPhase = source.MovingPhase; AfterMovingPhase = source.AfterMovingPhase;
+            LoopCycles = loopCycles > 0f ? loopCycles : 1f;
         }
     }
 
@@ -78,6 +93,7 @@ public sealed class AnimatorPlayer : IDisposable
     private string missingSkillKey;
     private bool weaponDrawn, upperSkillActive;
     private bool resumeMoving, isMoving, wasFullBody, hadSkill;
+    private float skillMoveAmount;
     private int lastSkillState, lastSkillLayer;
     private float upperWeightElapsed, upperWeightDuration;
     private bool disposed;
@@ -126,6 +142,8 @@ public sealed class AnimatorPlayer : IDisposable
             var floatParameters = new HashSet<int>();
             foreach (AnimatorControllerParameter parameter in animator.parameters)
                 if (parameter.type == AnimatorControllerParameterType.Float) floatParameters.Add(parameter.nameHash);
+            hasSkillMoveAmount = floatParameters.Contains(SkillMoveAmountId);
+            hasSkillMoveAngle = floatParameters.Contains(SkillMoveAngleId);
             foreach (var pair in skillStates)
             {
                 if (pair.Value.Layer >= animator.layerCount
@@ -136,6 +154,11 @@ public sealed class AnimatorPlayer : IDisposable
                 if (pair.Value.MovingState != 0 && (pair.Value.MovingLayer >= animator.layerCount
                     || !animator.HasState(pair.Value.MovingLayer, pair.Value.MovingState)))
                     throw new InvalidOperationException($"技能动画 {pair.Key} 的移动状态或控制器层不存在。");
+                if (pair.Value.AfterMovingState != 0 && !animator.HasState(pair.Value.Layer, pair.Value.AfterMovingState))
+                    throw new InvalidOperationException($"技能动画 {pair.Key} 的移动后停步状态不存在。");
+                if ((pair.Value.MovingState != 0 && pair.Value.MovingLoopCycles > 0f && !floatParameters.Contains(pair.Value.MovingPhase))
+                    || (pair.Value.AfterMovingState != 0 && pair.Value.AfterMovingLoopCycles > 0f && !floatParameters.Contains(pair.Value.AfterMovingPhase)))
+                    throw new InvalidOperationException($"技能动画 {pair.Key} 的移动或停步状态缺少 Float 相位参数。");
             }
         }
         catch
@@ -159,6 +182,10 @@ public sealed class AnimatorPlayer : IDisposable
     {
         isMoving = frame.IsMoving;
         resumeMoving = frame.IsMoving || frame.HasMoveInput;
+        Vector3 localMove = Quaternion.Inverse(frame.FacingRotation) * frame.MoveDirection;
+        skillMoveAmount = Mathf.Clamp01(new Vector2(localMove.x, localMove.z).magnitude);
+        if (hasSkillMoveAmount) animator.SetFloat(SkillMoveAmountId, skillMoveAmount);
+        if (hasSkillMoveAngle) animator.SetFloat(SkillMoveAngleId, -Mathf.Atan2(localMove.x, localMove.z) * Mathf.Rad2Deg);
         if (skillStates.Count > 0) animator.SetBool(SkillResumeMovingId, resumeMoving);
         animator.SetBool(MovingId, frame.IsMoving);
         animator.SetFloat(SpeedId, frame.Speed);
@@ -198,12 +225,20 @@ public sealed class AnimatorPlayer : IDisposable
     }
 
     /// <summary>各状态使用独立相位，回滚可定位进度，同时允许离开的状态完成混合。</summary>
-    public void ApplySkill(string key, float normalizedTime, float deltaTime, bool snap, float loopNormalizedTime = -1f)
+    public void ApplySkill(string key, float normalizedTime, float deltaTime, bool snap, float loopNormalizedTime = -1f,
+        bool hadMoveInput = false)
     {
         SkillPlayback playback = default;
         bool active = !string.IsNullOrEmpty(key) && skillStates.TryGetValue(key, out playback);
-        if (active && resumeMoving && playback.MovingState != 0)
-            playback = new SkillPlayback(playback, playback.MovingState, playback.MovingLayer);
+        if (active)
+        {
+            bool moving = playback.MovingInputThreshold > 0f
+                ? hadMoveInput && skillMoveAmount > playback.MovingInputThreshold : resumeMoving;
+            if (moving && playback.MovingState != 0)
+                playback = new SkillPlayback(playback, playback.MovingState, playback.MovingLayer, playback.MovingPhase, playback.MovingLoopCycles);
+            else if (!moving && hadMoveInput && playback.AfterMovingState != 0)
+                playback = new SkillPlayback(playback, playback.AfterMovingState, playback.Layer, playback.AfterMovingPhase, playback.AfterMovingLoopCycles);
+        }
         bool fullBody = active && playback.Layer == 0;
         bool upper = false;
         if (active && !fullBody)
@@ -254,7 +289,7 @@ public sealed class AnimatorPlayer : IDisposable
             if (playback.Loop)
             {
                 float time = loopNormalizedTime >= 0f ? loopNormalizedTime : normalizedTime;
-                phase = Mathf.Repeat(time, 1f) * playback.ClipEnd;
+                phase = Mathf.Repeat(time * playback.LoopCycles, 1f) * playback.ClipEnd;
             }
             animator.SetFloat(playback.Phase, phase);
             if (snap || !hadSkill || lastSkillState != playback.State || lastSkillLayer != playback.Layer)

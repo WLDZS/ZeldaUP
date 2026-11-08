@@ -30,12 +30,20 @@ public sealed class CharacterAnimSet : ScriptableObject
         public float ClipEndNormalized;
         [Min(0f), InspectorName("进入混合时间 (s)"), Tooltip("从其他技能状态进入时使用；零为直接切换。回滚定位仍直接恢复相位。")]
         public float EntryBlendTime;
-        [InspectorName("循环播放"), Tooltip("按实际片段长度和结束进度循环；时间轴结束后保持技能时仍沿逻辑帧推进。")]
+        [InspectorName("循环播放"), Tooltip("按共享动画模块的循环相位播放，结束进度决定片段采样范围。")]
         public bool Loop;
         [InspectorName("移动时状态路径"), Tooltip("可选：移动时使用同一技能相位播放的状态。")]
         public string MovingState;
         [Min(0), InspectorName("移动时控制器层")]
         public int MovingLayer;
+        [Min(0f), InspectorName("移动循环次数"), Tooltip("0沿用原相位；大于0时循环播放，并将技能相位乘此次数。")]
+        public float MovingLoopCycles;
+        [Range(0f, 1f), InspectorName("移动输入阈值"), Tooltip("0沿用原移动判定；大于0时按模拟输入幅度与移动模块历史判定。")]
+        public float MovingInputThreshold;
+        [InspectorName("移动后停步状态"), Tooltip("可选：移动模块已经响应输入后，停步改用此状态，不重播起始动作。")]
+        public string AfterMovingState;
+        [Min(0f), InspectorName("停步循环次数")]
+        public float AfterMovingLoopCycles;
     }
 
     [Serializable]
@@ -138,11 +146,14 @@ public sealed class CharacterAnimSet : ScriptableObject
                 || binding.Clip == null || !controllerClips.Contains(binding.Clip) || !skillKeys.Add(binding.Key)
                 || binding.Layer < 0 || binding.ClipEndNormalized < 0f || float.IsNaN(binding.ClipEndNormalized)
                 || float.IsInfinity(binding.ClipEndNormalized) || binding.ClipEndNormalized > 1f
-                || !NonNegative(binding.EntryBlendTime))
+                || !NonNegative(binding.EntryBlendTime) || !NonNegative(binding.MovingLoopCycles)
+                || !UnitWeight(binding.MovingInputThreshold) || !NonNegative(binding.AfterMovingLoopCycles))
                 throw new InvalidOperationException($"动画配置 {name} 的技能动画 Key、片段、控制器层或结束进度无效。");
 
             if (!string.IsNullOrEmpty(binding.MovingState) && (string.IsNullOrWhiteSpace(binding.MovingState) || binding.MovingLayer < 0))
                 throw new InvalidOperationException($"动画配置 {name} 的移动技能状态或层无效。");
+            if (!string.IsNullOrEmpty(binding.AfterMovingState) && string.IsNullOrWhiteSpace(binding.AfterMovingState))
+                throw new InvalidOperationException($"动画配置 {name} 的移动后停步状态无效。");
             if (binding.Loop && (Array.Find(Clips, slot => slot.Original == binding.Clip).Replacement ?? binding.Clip).length <= 0f)
                 throw new InvalidOperationException($"动画配置 {name} 的循环技能片段长度必须大于零。");
         }

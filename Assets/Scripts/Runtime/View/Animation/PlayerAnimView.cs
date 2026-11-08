@@ -187,6 +187,10 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         }
 
         if (source?.CurrentSkill is Skill skill)
+        {
+            bool hadMoveInput = false;
+            foreach (ISkillModule module in skill.Modules)
+                if (module is MoveModule move && move.HadInput) { hadMoveInput = true; break; }
             foreach (ISkillModule module in skill.Modules)
                 if (module is AnimationModule animation && (animation.IsPlaying
                     || (skill.ElapsedTicks == 0 && animation.Config.StartTick == 0)
@@ -201,9 +205,10 @@ public sealed class PlayerAnimView : ActorView, IDisposable
                     float loopPhase = animation.Config.LoopTicks > 0
                         ? (animation.Config.LoopOffsetTicks + Mathf.Max(0f, animation.ElapsedTicks - 1f + fraction))
                             / animation.Config.LoopTicks : -1f;
-                    _animationPlayer.ApplySkill(animation.Config.AnimationKey, phase, deltaTime, snap, loopPhase);
+                    _animationPlayer.ApplySkill(animation.Config.AnimationKey, phase, deltaTime, snap, loopPhase, hadMoveInput);
                     return;
                 }
+        }
         _animationPlayer.ApplySkill(null, 0f, deltaTime, snap);
     }
 

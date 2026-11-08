@@ -554,8 +554,17 @@ namespace Zelda.Editor.Skills
                 }
                 else if (module.Type == "Move")
                 {
-                    AddNonNegative("起始速度（米/秒）", module.SpeedRaw, value => module.SpeedRaw = value, "模块开始时的移动速度。");
-                    AddNonNegative("结束速度（米/秒）", module.EndSpeedRaw, value => module.EndSpeedRaw = value, "模块结束时的移动速度。");
+                    var inputDriven = new Toggle("使用移动输入") { value = module.InputDriven,
+                        tooltip = "按输入幅度和相对朝向的四方向混合移动；关闭时沿角色朝向移动。" };
+                    inputDriven.RegisterValueChangedCallback(evt => Edit("修改移动输入", () => module.InputDriven = evt.newValue));
+                    inspector.Add(inputDriven);
+                    AddNonNegative("起始速度（米/秒）", module.SpeedRaw, value => module.SpeedRaw = value, "模块开始时的速度；输入模式下为完整单轴速度。");
+                    AddNonNegative("结束速度（米/秒）", module.EndSpeedRaw, value => module.EndSpeedRaw = value, "模块结束时的速度；输入模式下为完整单轴速度。");
+                    if (module.InputDriven)
+                    {
+                        AddNonNegative("输入死区", module.InputDeadZoneRaw, value => module.InputDeadZoneRaw = value, "不超过此幅度时保持静止。");
+                        AddNonNegative("满幅输入", module.InputFullScaleRaw, value => module.InputFullScaleRaw = value, "达到此幅度时使用完整方向混合，必须大于死区且不超过1。");
+                    }
                     var turn = new Toggle("允许转向") { value = module.AllowTurn, tooltip = "控制模块生效期间是否允许输入改变朝向。" };
                     turn.RegisterValueChangedCallback(evt => Edit("修改转向", () => module.AllowTurn = evt.newValue, refresh: false));
                     inspector.Add(turn);
