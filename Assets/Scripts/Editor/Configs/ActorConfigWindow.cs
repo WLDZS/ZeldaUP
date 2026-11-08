@@ -530,13 +530,23 @@ namespace Zelda.Editor.Configs
         private void AddPlayerSkillConfig(CompConfig component)
         {
             var config = component.PlayerSkills ?? new PlayerSkillConfig();
-            AddDouble(inspector, "自动收刀速度（米/秒）", config.AutoSheathSpeedRaw, raw =>
+            void Edit(Action<PlayerSkillConfig> change)
             {
-                if (raw <= 0) throw new ArgumentOutOfRangeException(nameof(raw), "自动收刀速度必须大于零。");
-                Undo.RecordObject(this, "修改自动收刀速度");
-                component.PlayerSkills ??= new PlayerSkillConfig();
-                component.PlayerSkills.AutoSheathSpeedRaw = raw;
-            }, "移动速度达到此值时触发自动收刀，并用于选择跑步攻击。");
+                var copy = JsonUtility.FromJson<PlayerSkillConfig>(JsonUtility.ToJson(component.PlayerSkills ?? new PlayerSkillConfig()));
+                change(copy);
+                copy.Validate();
+                Undo.RecordObject(this, "修改玩家动作条件");
+                component.PlayerSkills = copy;
+            }
+            AddDouble(inspector, "自动收刀速度（米/秒）", config.AutoSheathSpeedRaw,
+                raw => Edit(value => value.AutoSheathSpeedRaw = raw), "移动速度达到此值时触发自动收刀，并用于选择跑步攻击。");
+            AddDouble(inspector, "移动请求阈值", config.MoveInputThresholdRaw,
+                raw => Edit(value => value.MoveInputThresholdRaw = raw), "移动输入幅度超过此值时，满足动作图中的移动请求条件。");
+            AddSection(inspector, "接地预测");
+            AddDouble(inspector, "预测时间（秒）", config.LandingPredictionTimeRaw,
+                raw => Edit(value => value.LandingPredictionTimeRaw = raw), "沿当前速度和重力预测轨迹；时间或半径为0时关闭。");
+            AddDouble(inspector, "预测半径（米）", config.LandingPredictionRadiusRaw,
+                raw => Edit(value => value.LandingPredictionRadiusRaw = raw), "从角色根位置扫掠球体，复用角色控制器的阻挡层，不检测传感器。");
         }
 
         private void AddPrefabConfig(CompConfig component)

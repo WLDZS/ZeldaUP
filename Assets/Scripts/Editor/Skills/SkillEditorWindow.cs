@@ -554,12 +554,29 @@ namespace Zelda.Editor.Skills
                 }
                 else if (module.Type == "Move")
                 {
-                    var inputDriven = new Toggle("使用移动输入") { value = module.InputDriven,
-                        tooltip = "按输入幅度和相对朝向的四方向混合移动；关闭时沿角色朝向移动。" };
-                    inputDriven.RegisterValueChangedCallback(evt => Edit("修改移动输入", () => module.InputDriven = evt.newValue));
-                    inspector.Add(inputDriven);
-                    AddNonNegative("起始速度（米/秒）", module.SpeedRaw, value => module.SpeedRaw = value, "模块开始时的速度；输入模式下为完整单轴速度。");
-                    AddNonNegative("结束速度（米/秒）", module.EndSpeedRaw, value => module.EndSpeedRaw = value, "模块结束时的速度；输入模式下为完整单轴速度。");
+                    var modes = new List<string> { "沿角色朝向", "跟随移动输入", "保持水平惯性" };
+                    var mode = new PopupField<string>("水平位移", modes, module.PreserveVelocity ? 2 : module.InputDriven ? 1 : 0);
+                    mode.RegisterValueChangedCallback(evt => Edit("修改位移方式", () =>
+                    {
+                        module.InputDriven = evt.newValue == modes[1];
+                        module.PreserveVelocity = evt.newValue == modes[2];
+                    }));
+                    inspector.Add(mode);
+                    if (module.PreserveVelocity)
+                    {
+                        AddNonNegative("入场速度（米/秒）", module.SpeedRaw, value => module.SpeedRaw = value,
+                            "仅在模块开始时调整已有的水平运动；0 保留当前速度。之后保持碰撞求解反馈的惯性。");
+                        if (module.SpeedRaw > 0)
+                            AddNonNegative("入场最低速度（米/秒）", module.EntrySpeedThresholdRaw, value => module.EntrySpeedThresholdRaw = value,
+                                "达到此速度且当前运动不朝身体后方时采用入场速度；否则保留原速度大小。方向沿已有水平惯性。");
+                    }
+                    else
+                    {
+                        AddNonNegative("起始速度（米/秒）", module.SpeedRaw, value => module.SpeedRaw = value, "模块开始时的速度；输入模式下为完整单轴速度。");
+                        AddNonNegative("结束速度（米/秒）", module.EndSpeedRaw, value => module.EndSpeedRaw = value, "模块结束时的速度；输入模式下为完整单轴速度。");
+                    }
+                    AddNonNegative("起跳高度（米）", module.JumpHeightRaw, value => module.JumpHeightRaw = value,
+                        "模块开始时按角色重力重置竖直起跳速度；0 表示不改变竖直速度。位移仍由角色控制器求解。");
                     if (module.InputDriven)
                     {
                         AddNonNegative("输入死区", module.InputDeadZoneRaw, value => module.InputDeadZoneRaw = value, "不超过此幅度时保持静止。");

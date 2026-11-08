@@ -314,8 +314,16 @@ namespace Zelda.Editor.Skills
                 var moves = skill.Modules.Where(m => m.Type == "Move")
                     .Select(m => new MoveModuleConfig(m.StartTick, m.EndTick, Fix64.FromRaw(m.SpeedRaw),
                         Fix64.FromRaw(m.EndSpeedRaw), m.AllowTurn, m.InputDriven,
-                        Fix64.FromRaw(m.InputDeadZoneRaw), Fix64.FromRaw(m.InputFullScaleRaw))).ToArray();
+                        Fix64.FromRaw(m.InputDeadZoneRaw), Fix64.FromRaw(m.InputFullScaleRaw),
+                        Fix64.FromRaw(m.JumpHeightRaw), m.PreserveVelocity,
+                        Fix64.FromRaw(m.EntrySpeedThresholdRaw))).ToArray();
                 Fix64 distance = Fix64.Zero;
+                Fix64 height = Fix64.Zero, vertical = Fix64.Zero;
+                var movement = moves.Any(m => m.JumpHeight > Fix64.Zero) && profile.ActorConfig != null
+                    ? JsonUtility.FromJson<ActorConfig>(profile.ActorConfig.text).Components
+                        .FirstOrDefault(c => c.Type == nameof(PlayerComp))?.Player?.Movement : null;
+                Fix64 gravity = movement == null ? Fix64.Zero : Fix64.FromRaw(movement.GravityRaw);
+                Fix64 fallSpeed = movement == null ? Fix64.Zero : Fix64.FromRaw(movement.TerminalFallSpeedRaw);
                 Fix64 step = Fix64.FromRatio(1, 64);
                 int last = Math.Min(tick, skill.DurationTicks - 1);
                 for (int t = 0; t <= last; t++)
@@ -323,11 +331,22 @@ namespace Zelda.Editor.Skills
                     Fix64 speed = Fix64.Zero;
                     foreach (var move in moves)
                         if (t >= move.StartTick && t < move.EndTick)
-                            speed = move.InputDriven ? Fix64.Zero : move.GetSpeed(t - move.StartTick);
+                        {
+                            speed = move.InputDriven || move.PreserveVelocity ? Fix64.Zero : move.GetSpeed(t - move.StartTick);
+                            if (t == move.StartTick && move.JumpHeight > Fix64.Zero)
+                                vertical = Fix64.Sqrt(Fix64.FromInt(2) * gravity * move.JumpHeight);
+                        }
                     distance += speed * step;
+                    if (movement != null && (vertical != Fix64.Zero || height > Fix64.Zero))
+                    {
+                        vertical -= gravity * step;
+                        if (vertical < -fallSpeed) vertical = -fallSpeed;
+                        height += vertical * step;
+                        if (height < Fix64.Zero) { height = Fix64.Zero; vertical = Fix64.Zero; }
+                    }
                 }
                 Vector3 forward = Vector3.ProjectOnPlane(model.transform.forward, Vector3.up).normalized;
-                model.transform.position += forward * distance.ToFloat();
+                model.transform.position += forward * distance.ToFloat() + Vector3.up * height.ToFloat();
             }
             var weaponModule = skill?.Modules?.Where(m => m.Type == "Weapon" && m.StartTick <= tick)
                 .OrderBy(m => m.StartTick).LastOrDefault();
