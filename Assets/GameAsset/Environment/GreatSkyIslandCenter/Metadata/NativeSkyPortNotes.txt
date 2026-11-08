@@ -1,0 +1,79 @@
+原版天空、色调映射与散射雾移植记录（2026-11-08）
+
+当前工程：Unity 7000.0.0a12，URP 17.7.0。此子任务只准备源数据、Shader和Editor API脚本；实际Unity执行、GPU编译和截图由主线程完成。
+
+一、原始天空数据与采样
+
+Master_Field.skybin来自提供的Env/GameScene.Nin_NX_NVN.genvb.zs，原长0x128000：
+  offset0x000000 Transmittance256x64 RGBA16F，0x20000 bytes；
+  offset0x020000 Inscatter256x32x16 RGBA16F，0x100000 bytes；
+  offset0x120000 Irradiance64x64 RGBA16F，0x8000 bytes。
+NSO0x117e338/0x117e36c验证总长后连续拷贝；0xc560d0/0xc56258/0xc56798分配纹理；0x117e608写原SizeInfo与半径6360/6420km。
+2D采用Tegra blockHeight8/depth1，3D采用blockHeight1/depth16，不能把3D按2D片分别解码。
+全部texel覆盖一次，逆重排与源字节完全相同，无NaN/Inf；Unity为linear RGBAHalf、Clamp/Bilinear，未烘入曝光修正。
+
+OriginalAtmosphere.hlsl共用原sky_bake_inscatter0的采样/相位公式：muS32*nu8横向打包、mu32纵向、altitude16深度，保留相邻nu两次采样和原Mie重建。
+关键常量由原NVN常量区确认：muS atan比例.909090877、下限−.1975、因子5.34962463；不是照搬通用Bruneton示例。
+直接在像素执行bake公式替代原临时256²纹理，因此存在原临时纹理第二次双线性过滤的差异。
+源坐标观察高度固定1500m；太阳方向取场景Directional Light，属于固定预览时间选择。
+
+二、真实区域与固定Noon参数
+
+Sky.beco在源坐标(375,1325)指向Area94，邻域Area106；Bootup Ecosystem/Sky.ecocat.byml两者均为BeginningSkyClimate、MapRegion_HyrulePrairie_Sky。
+Beginning继承ZonaiSkyClimate；BlueSky天气权重100，雨/暴风/阴天0。云海及独立云effect由另一条原effect资源链处理，不能只看Cloud0NoUse推断天空没有云。
+固定Noon读取ZonaiSky_Bluesky_3_Noon；它与Prequel_MainField_Bluesky_3_Noon的主要光照/散射/tone值相同。运行时EnvPaletteTimeTable回退选择尚未完整闭合，不宣称复现某个存档时刻。
+
+源Noon Rayleigh1乘区域CalcRayleigh1.25，得到1.25；Mie g=.75、amplifier12；SunRGB=(1,.92156899,.850000024)*18。
+原runtime getter0x85b418 cases0xc/0xd/0xe证明气候/天气系数相乘。
+源ground_color=(.5,.4,.3,0)，NSO0xb70254明确写GPU alpha=1−clamp(sourceAlpha)，因此GPU alpha1；此前直传0产生棕色下半球的错误已修复。
+NSO0x88d324闭合SunInfo：x=renderIntensity/max(dynamicColor.a,.001)，z=lerp/(max(size,.001)*.0001)，w=(1−max(size,.001)*.0001)*z。
+源100/size1/lerp1/intensity18得到(5.555556,1,10000,9999)，原sky_postfx_sky4的太阳盘与Transmittance采样已实现；太阳盘不是人为smoothstep。
+
+三、实际游戏HDR合成
+
+真正游戏自定义AglShader.sharcb的hdr_compose只有2种排列。已译出原NVN，当前实现permutation0（无8³ color-correction table）。
+其公式为：L=dot(C,(.298900008,.586600006,.114399999))；Y=1−exp(−L)；
+T=saturate(lerp(C*(Y/L),1−exp(−C),Y²))；
+S=Bottom+(Top−Bottom)*(1−(2*mean(T)−1)²)；
+RGB=max(T)+(T−max(T))*S。
+Bottom=.99、Top=1.17来自Default.ModelSceneExtensionParam.HdrComposeParam。
+REA0x184339c确认资源字段名，0xc3bfb0/0xc3c004继承getter、0x185702c确认上传Bottom和Top−Bottom。
+原NVN constants offset1024/length12确认其余精确系数；shader在L趋0处使用连续极限，避免原除0。
+未启用原bloom输入、8³ CCTable，未叠加ACES或Exposure EV。源Exposure1写p_dynamic_exposure，仅在当前关闭的蓝图替代分支参与，不能理解为EV+1。
+
+URP SingleCameraRequest会从destination.descriptor继承中间颜色格式（本版本Core.cs明确说明此兼容行为）。
+ARGB32 target会在tone前夹断HDR；截图必须用ARGBHalf/Linear渲染，再转换到sRGB PNG。allowHDR/supportsHDR本身不足以覆盖外部target格式。
+SceneView也需要真实HDR target；原tone feature在该预览场景激活时允许SceneView执行。
+
+四、原版散射雾
+
+REA0x85b418 cases0x13/0x16证明区域CalcSfParamNear、CalcSfParamAttenuation是加法修正，0不能解释为禁用。
+固定Noon实际组合：near=0+120=120m，far=MainFieldSky24000m，density=.85，attenuation=40+0=40，horizontal=2.5。
+原getter0x1af9a5c与字段visitor0x1ae99ec闭合Calc字段；WorldPaletteApply0xb2ef50写sky+7c0/7e0/800/820/840，0x88d324打包到Context112/128。
+原sky_postfx_ground0：u=saturate((eyeDistance−near)/(far−near))；
+amount=density*(1−(1−u)^attenuation)，targetMu=(1−u)^horizontal；
+颜色来自原BakedInscatter(dot(view,sun),targetMu)，不使用自选固定雾颜色。
+OriginalFog.hlsl统一此公式；OriginalScatterFog.shader按opaque depth重建，BeforeTransparents执行；原透明水面/瀑布在fragment末尾按自身world position调用同一函数，alpha不变。该场景Unity临时linear fog关闭。
+Noon AdhocFogColor.a=0；原CPU会关闭此附加雾颜色层，故未把FogEnd300直接设成Unity线性雾。
+OriginalIslandFogBindings在本scene逐相机begin/end绑定带前缀ShaderGlobal；只有本scene Game/SceneView可消费透明雾，Reflection/Preview/其它scene关闭，全部14个水材质共用同一组原参数。云、局部高度雾、环境遮罩等原渲染分支未宣称完整复现。
+
+五、环境光与单位边界
+
+Irradiance原表已完整导入；原bake域为muSun和高度，公式含(Irradiance+Transmittance*max(muSun,0))/π。它并不是一个按世界法线索引的SH/cubemap。
+实际游戏environment_renderer_env STEP1及原water shader使用EnvCube LOD3并混合hemi/环境mask。尚未闭合原Irradiance到最终scene lightmap的consumer。
+当前NativeSky cubemap→Unity SH/反射Probe属于Unity承载；主线程可做有记录的承载校准。源BgDifIntensity9没有证据与Unity Light intensity/lux等值。
+现URP源码的diffuse没有额外除π；不能把当前材质差异解释为π倍单位差异。
+
+六、入口与验证
+
+prepare_great_sky_island_native_sky.py生成NativeSkyLUT.json及3块linear RGBAHalf；
+prepare_great_sky_island_environment_profile.py生成OriginalEnvironmentProfile.json（原palette、气候、组合参数、公式及限制）。
+ImportGreatSkyIslandNativeSky.cs创建原LUT/NativeSky材质；
+ImportGreatSkyIslandNativeTone.cs添加场景限定原HDR pass；
+ImportGreatSkyIslandNativeFog.cs添加场景限定原scatter pass和透明参数绑定组件、更新区域Rayleigh1.25、关闭预览Unity linear fog。
+两个RendererFeature复用URP官方FullScreenPass的RenderGraph/color copy，不改其它feature，非GreatSkyIslandCenter场景不执行。
+脚本已对Unity7000.0.0a12实际程序集和当前URP DLL离线编译：0错误、0警告。主线程已实际验证Tone/Fog编译与Run；合并画面和与官方参照的比较由主线程继续验证。
+
+证据目录：work/great_sky_island/sky_native。SkyInit/Allocate/SizeInfo/TextureStorage/UniformUpdate/SunInfo、ClimateFogFieldVisitor、ClimateCalcConsumerExact、WorldPaletteApply、HdrRenderCallbackCode、HdrSettingConstructor、analysis_at_0184339c为REA证据。
+shaders、gsys_hdr_shaders、gsys_environment_renderer保留原NVN/control、反射、译出GLSL及哈希。GLSL是机器码反编译，并非原作者源码。
+公开primary地址映射参考：github.com/ScanMountGoat/tegra_swizzle 与 github.com/devkitPro/deko3d/source/dk_image.cpp。

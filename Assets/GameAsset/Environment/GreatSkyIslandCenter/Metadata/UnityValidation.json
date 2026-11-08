@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "scene": "Assets/GameAsset/Scenes/GreatSkyIslandCenter.unity",
+  "unityVersion": "7000.0.0a12",
+  "sourceOrigin": [
+    375.0,
+    1500.0,
+    1325.0
+  ],
+  "unityMirrorX": true,
+  "models": 330,
+  "materials": 964,
+  "placements": 11983,
+  "renderers": 17949,
+  "trianglesInstanced": 7289325,
+  "boundsCenter": [
+    -6.6433105,
+    6.8691406,
+    -12.226288
+  ],
+  "boundsSize": [
+    826.9708,
+    436.75732,
+    918.777
+  ],
+  "missingModelKeys": [],
+  "materialScope": "Original meshes, texture channels and placement transforms with the Zelda original-material shader port. Separate terrain and sky import complete the scene; gameplay is outside this asset preview."
+}

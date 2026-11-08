@@ -1,0 +1,192 @@
+fileFormatVersion: 2
+guid: d954c06c46f2449d3aefeab9b72d8b5f
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_0c0503f613982a
+    second: {fileID: 2100000, guid: eec522e0bce0d4bc5a5dad0b3fd29c6a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_1aa1ce4e3a24ca
+    second: {fileID: 2100000, guid: ea369bf983dcc4a7994e749e49ab0a03, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_1e1db9a0ea350b
+    second: {fileID: 2100000, guid: ed7aa55f1045045bb9d52daae3195fd8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_4f990c466db592
+    second: {fileID: 2100000, guid: 37df1c84805e34ea1adec6eed8c41f94, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_6558179069a659
+    second: {fileID: 2100000, guid: 1a6ba574f11644788b5e3bc488708b2f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_7d2475fd7730d5
+    second: {fileID: 2100000, guid: 0c72ac090dbf7497d9921f8abe0520ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_86d435fc0eb13b
+    second: {fileID: 2100000, guid: 921cc4fb90b8f4c1ba56d682cc9f83cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_995c2ec8995f34
+    second: {fileID: 2100000, guid: e21c8fe4ac6124df3aaf1e07b3d82ac8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_9ed780c96ba3cb
+    second: {fileID: 2100000, guid: bd92b758b9fa947e69539a51dc7c883f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_ab86f8f63090ca
+    second: {fileID: 2100000, guid: 4b6415efc6fc44b54aa7f1390be91ac3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_ae3b542abd46c3
+    second: {fileID: 2100000, guid: c7b5da74c82fc4cae8ac506d946afd75, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_c9abf399e3a09c
+    second: {fileID: 2100000, guid: 9095e426993f1425a848a7d4d92d5442, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_ce3ee356936077
+    second: {fileID: 2100000, guid: 898dc40e6de4c4f8c94da388916f0209, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_ZonauDrawbridge_A.SkyObj_ZonauDrawbrid_ed8f6fa5a038f5
+    second: {fileID: 2100000, guid: c644721fc0b834c0986f2a37373e68b0, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}
+  blockCollection:
+    blocks: []
+  references:
+    version: 2
+    RefIds: []

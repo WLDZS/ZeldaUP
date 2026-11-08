@@ -1,0 +1,197 @@
+fileFormatVersion: 2
+guid: be5f27711d11c467687c81d413e2113d
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_212bfb587b5bc4
+    second: {fileID: 2100000, guid: 7823b792e55034d3ea575fe14957303f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_617ffc73cae3b5
+    second: {fileID: 2100000, guid: 649e520b360ca4a31b1306b82e1b91ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_67a4122ad92b53
+    second: {fileID: 2100000, guid: fca9d285b4fd843f09e2203154c9bc0e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_6c49c0462fb348
+    second: {fileID: 2100000, guid: 372379ff7e6b24d0e8a176753bab35bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_725348f364c3dd
+    second: {fileID: 2100000, guid: b1572dd2e9a4743d593a0bbe95708668, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_7a56bf72c07507
+    second: {fileID: 2100000, guid: 50a2cc2b7f08040bab9b565390b8ff38, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_81bc192a6c7be5
+    second: {fileID: 2100000, guid: 9870ba7347dc8491a97e5969bc00c939, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_95644e98902bbf
+    second: {fileID: 2100000, guid: ceb272333c22547caa850769f96f2efc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_9a26fbe6074084
+    second: {fileID: 2100000, guid: 64dcdc93e469a4f5b8e95a9d7e8eea76, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_bf2ef0f8cce7f5
+    second: {fileID: 2100000, guid: 90aa5e47e069548dd8c9061389e12328, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_c2c76e01f6d20f
+    second: {fileID: 2100000, guid: d5136f35e370940a7b2a23ddf764d273, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_daa3f3a37f3168
+    second: {fileID: 2100000, guid: 66ac9cb786d254f2dbd3aa44423fff27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_e06cf1c4d187b0
+    second: {fileID: 2100000, guid: e2008cb07f73b4812b110393996bff42, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_eb44e0cdc81097
+    second: {fileID: 2100000, guid: 23c5a54091f6d44ae8c2fc413e7f1e91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkyObj_BuildingParts_A.SkyObj_SmallHouse_A_06_ec2fe11af8fe31
+    second: {fileID: 2100000, guid: 9e001f74914ad422e852a139bf7d5ad8, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}
+  blockCollection:
+    blocks: []
+  references:
+    version: 2
+    RefIds: []

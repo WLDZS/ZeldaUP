@@ -1,0 +1,74 @@
+初始空岛中央区域：原始 Shader 与 Unity 移植说明
+
+本次区分“原版资源和参数”“已按原指令还原的材质计算”“Unity 光照适配”。
+当前使用自定义 Shader，不代表已经把原版 NVN 延迟渲染器完整搬到 Unity。
+
+原始证据
+1. 模型、材质、纹理来自本机 work/romfs；来源与 SHA256 保存在 SourceManifest.json。
+2. 964 个普通材质均引用 material / material。原始完整产品 BFSHA 含 22,888 个程序。
+   反射结果：work/great_sky_island/shader_analysis/material.Product.100.product.Nin_NX_NVN.bfsha.json。
+   默认选项来自 BFSHA DefaultChoice；BFRES 中的 <default value> 未按字符串猜测。
+3. 已从原始 NVN 程序翻译出选定变体的 GLSL；不是把第三方实验 Pixel.frag 当作原版源码。
+   原始程序、反射、字节码与 GLSL：work/great_sky_island/shader_analysis/selected_materials。
+   精确变体选择、模型和材质对应：SelectedMaterialPrograms.json。
+
+普通表面：Zelda/GreatSkyIsland/OriginalSurface
+1. 使用原版颜色、法线、发光、独立透明度、金属度与高光遮罩贴图。
+   保留逻辑采样器到实际材质采样器的别名，例如 _s0 -> _mt0。
+   原法线保持普通线性数据贴图，不经 Unity NormalMap 重打包，以保留 B/A 的附加数据。
+2. 黄金浮雕原指令确认：颜色取原 Albedo.rgb；金属度取 Mtl.r；
+   法线由 Nrm.rg 重建；高光遮罩取 Nrm.b。对应通道已接入。
+3. 206 草、208 指定灌木/叶片原指令确认：颜色不是直接乘 _c0.rgb 或 p_const_color0。
+   草 _c0.rgb 约为 0.502；直接相乘会错误变暗。本次未套用该错误乘法。
+   原版 specmask_scaler=400 的草叶程序不写高光有效位；80 个对应材质设为零高光，避免白色亮斑。
+4. 已还原 308 个材质所属的三组 203 原始双层表达式：
+   979762772、1967916222、1170332424。
+   v 为原版顶点颜色的 alpha，a 为第二张颜色图的 alpha：
+   t = saturate(2*v) * (a + (1-a) * saturate(2*v-1))。
+   颜色按 t 混合；解码后的两层法线按 t 混合并归一化；两张法线 B 通道的高光值也按 t 混合。
+   只有 1967916222 在混合前将第一层颜色乘 _c0.rgb；其余两组不乘。
+5. 64 个使用 MaterialAlb / MaterialCmb 数组的材质绑定原始层号对应切片，避免白色占位材质。
+   普通数组表面的世界三向投影采用原 Cave GlobalParams.MaterialScale 的倒数作为重复频率；
+   此处对普通表面的投影方式仍属于移植适配，不能声称与每个原程序完全相同。
+6. 原始透明测试阈值、独立 _ms0 遮罩以及 RGB/alpha 混合状态已接入。
+   207 个材质按原始 renderInfo 使用 SrcAlpha / OneMinusSrcAlpha；alpha 单独 One / Zero。
+   ZWrite 逐材质取原值；透明队列为 3000。瀑布的半透明不会被统一当作不透明岩石。
+7. 原图 BC1 的透明索引已恢复：c0<=c1 且索引为 3 的像素应透明。
+   现有通用解码库会把这些像素 alpha 输出为 255；本次准备脚本按原压缩块修复，避免草叶矩形卡片。
+8. SurfaceMaterialPlan.json 是原始材质到自定义 Shader 属性的最终配置。
+   其中 source 记录采样器/表达式/透明状态，confirmed 与 approximations 区分证据范围。
+
+岛体、天空与水
+新增专用瀑布 Shader：Zelda/GreatSkyIsland/OriginalWaterfall，覆盖 8 个原 201 材质。
+3112706781 与 FirstIsland 2418741310 两个变体分别从原 NVN 确认，未相互盲套：
+前者以顶点 A 为透明度并将顶点 B 加入边缘遮罩；FirstIsland 以顶点 B 为透明度，
+并用顶点 R/G 控制末端遮罩和颜色淡出。_gn0 与 _a0.a 共同计算 q，q<=0.5 丢弃；
+不是直接把黑色泡沫图当作普通物体颜色。四组原 SRT、颜色常量及泡沫混合表达式均已接入。
+FirstIsland 的 Gn3 由原 UV1/SRT3 采样，普通 Connect 由 UV0/SRT3 采样；已保留两者差异。
+原背面法线仅反射几何法线分量。原 F0=.02、SpecularMask=1 及两层法线 1:1 混合已接入。
+原 VS 不对该瀑布做纹理位移，原网格予以保留。光照与屏幕颜色采样仍由 URP 接口适配。
+
+水面新增 OriginalWaterNative 专用适配，按原 21136/21138 程序还原深度四通道配色与背景透射。
+原 C3/C5 是深度缩放/偏移，不是浅水色/深水色；_e0 是线性图案，不是彩色发光。
+详细方程、程序选择、反射常量、曝光消费范围和未闭合接口见 WaterNativeFindings.txt。
+
+岛体、天空和水分别由独立自定义 Shader 处理；它们的原始数组、材质权重、云图、环境参数和 LUT
+保留在 EnvironmentResources.json、TerrainMeshes.json、Metadata/OriginalSky 及相关原始研究产物中。
+运行用岛体颜色数组为 512 像素切片，组合数据数组为 256 像素；输出目录保留原始解码分辨率图像。
+
+目前未完整移植的部分
+1. 原版整套 G-buffer 编码、场景延迟光照、AGL 环境分析、全套后处理与时间一致性未完整复现。
+   普通表面通过 URP 光照承载已还原的原始材质数据；光照模型仍是适配。
+2. 尚未逐条验证的 200 系列表达式，仍以原主颜色图呈现。
+   例如 203 / 2183017036 的单纹理苔藓分支与其余未验证混合节点，不伪称已经等价还原。
+3. 原风场、草根风动画、树木砍伐程序 UV、材质时间动画、瀑布滚动与屏幕折射未完整移植。
+   叶片透射使用原纹理，但背光项为 Unity 适配。
+4. 少量特殊或缺失纹理记录在 ExtractionAudit.json；原版烘焙默认贴图和部分宝箱发光引用在 RomFS 中无独立 TexToGo 文件。
+   潜水板特殊颜色图的格式尚未解出，保留原颜色常量与可用贴图，不用任意图片替换。
+5. 角色、敌人、任务状态及交互逻辑不属于本次静态场景预览。
+   初始阶段必要 Presence 条件按原放置筛选；运行时可见性和任务状态机未搬入 Unity。
+
+坐标与触发条件
+原放置坐标为右手 Y-up；Unity 使用减去 origin 后反射 X 的坐标，旋转按 Rz*Ry*Rx 再反射。
+FBX 自带的导入轴转换必须保留，不能直接用 Actor 旋转覆盖单 Mesh FBX 根；否则竖直瀑布会横倒。
+本次脚本均为显式提取/导入工具；不会在进入 Play 或构建时自动重提取地图。

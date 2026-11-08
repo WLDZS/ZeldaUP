@@ -1,0 +1,141 @@
+{
+  "source": "Metadata/OriginalSky/Master_Field.skybin",
+  "sourceSha256": "17b55271de36d04c97c9e4e39b26f06ade82235ed6c48371b1cf15032e920dcd",
+  "nativeLoader": "NSO RVA 0x117e338 -> 0x117e36c: consecutive buffers copied into sky+0x318,+0x408,+0x4f8",
+  "nativeAllocation": "NSO RVA 0xc560d0,0xc56258,0xc56798; internal format0x2b -> NVN format41 RGBA16F",
+  "nativeSizeInfo": "NSO RVA 0x117e608: Rg6360, Ra6420; sizes and inverse sizes",
+  "addressingReferences": [
+    "https://github.com/ScanMountGoat/tegra_swizzle/blob/main/src/swizzle.rs",
+    "https://github.com/devkitPro/deko3d/blob/master/source/dk_image.cpp"
+  ],
+  "atmosphere": {
+    "radiusGroundKm": 6360,
+    "radiusAtmosphereKm": 6420,
+    "betaRayleigh": [
+      0.0041100001,
+      0.0112749999,
+      0.0283640008
+    ],
+    "amplifierRayleigh": 1,
+    "amplifierMie": 12,
+    "mieAsymmetry": 0.75,
+    "sunColor": [
+      1,
+      0.92156899,
+      0.850000024,
+      18
+    ],
+    "groundColor": [
+      0.5,
+      0.4,
+      0.3,
+      0
+    ],
+    "renderSunIntensity": 100,
+    "renderSunSize": 1,
+    "renderSunLerp": 1
+  },
+  "textures": [
+    {
+      "name": "Transmittance",
+      "file": "Metadata/OriginalSky/NativeLUT/Transmittance.rgba16f",
+      "width": 256,
+      "height": 64,
+      "depth": 1,
+      "sourceOffset": 0,
+      "byteLength": 131072,
+      "blockHeight": 8,
+      "blockDepth": 1,
+      "format": "RGBA16F",
+      "linear": true,
+      "sha256": "bea803e268150b523a57a6346506459eb6e0ff61d254624335c7aa571635716e",
+      "sourceSha256": "fde15bb560efd1b2389afc8795ed3d0d4b00b1c188901bbce612ab4912388938",
+      "byteExactInverse": true,
+      "channelMin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "channelMax": [
+        0.99951171875,
+        0.99951171875,
+        0.9990234375,
+        0.0
+      ]
+    },
+    {
+      "name": "Inscatter",
+      "file": "Metadata/OriginalSky/NativeLUT/Inscatter.rgba16f",
+      "width": 256,
+      "height": 32,
+      "depth": 16,
+      "sourceOffset": 131072,
+      "byteLength": 1048576,
+      "blockHeight": 1,
+      "blockDepth": 16,
+      "format": "RGBA16F",
+      "linear": true,
+      "sha256": "f96e3c7663f7bd61c1bfc733102aa93f9e2aa88e40bf5de28dc81c405981a609",
+      "sourceSha256": "fb90ccf7704fa864d4705b95347ddac7469a129a6711dbfbacc75b6c574d8236",
+      "byteExactInverse": true,
+      "channelMin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "channelMax": [
+        1.267578125,
+        2.251953125,
+        3.998046875,
+        0.126708984375
+      ]
+    },
+    {
+      "name": "Irradiance",
+      "file": "Metadata/OriginalSky/NativeLUT/Irradiance.rgba16f",
+      "width": 64,
+      "height": 64,
+      "depth": 1,
+      "sourceOffset": 1179648,
+      "byteLength": 32768,
+      "blockHeight": 8,
+      "blockDepth": 1,
+      "format": "RGBA16F",
+      "linear": true,
+      "sha256": "e84db64323dd3bd354770793507d036e096d868ed7040224d497fc086e0445fb",
+      "sourceSha256": "76ddfe335076e7c54c7bf26fc73fe31a1419ffc356c5da7e09f383835c1ea51c",
+      "byteExactInverse": true,
+      "channelMin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "channelMax": [
+        0.040252685546875,
+        0.11016845703125,
+        0.26904296875,
+        0.0
+      ]
+    }
+  ],
+  "nativeParameterMapping": {
+    "groundAlpha": "1-clamp(source ground_color.a,0,1); NSO0xb70254",
+    "sunRGB": "source dynamic_color.rgb * source dynamic_color.a; NSO0xb70254",
+    "sunInfo": "intensity/max(dynamic_color.a,.001), size, lerp/(max(size,.001)*.0001), (1-max(size,.001)*.0001)*z; NSO0x88d324"
+  },
+  "shaderPrograms": {
+    "bake": "sky_bake_inscatter permutation0",
+    "render": "sky_postfx_sky permutation4",
+    "archive": "Lib/agl/agl_resource.Nin_NX_NVN.release.sarc.zs/agl_technique_pfx.sharcb",
+    "evidence": "work/great_sky_island/sky_native/shaders/SkyArchiveEvidence.json"
+  },
+  "adaptations": [
+    "Evaluate original bake formula directly per sky pixel instead of a temporary 256x256 baked texture.",
+    "Use version2 static/dynamic parameters from master_field.baglsky; fixed original-source observer altitude1500m and current directional-light sun direction.",
+    "No-cloud/no-tonemap original shader permutation; Unity active post processing controls display tonemapping.",
+    "Original SunInfo packing and sun disk now ported from NSO0x88d324."
+  ]
+}

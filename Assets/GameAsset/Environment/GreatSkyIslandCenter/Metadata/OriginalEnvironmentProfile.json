@@ -1,0 +1,259 @@
+{
+  "sourceRegion": {
+    "sourcePosition": [
+      375,
+      1500,
+      1325
+    ],
+    "skyEcosystemArea": 94,
+    "neighborArea": 106,
+    "climate": "BeginningSkyClimate",
+    "parent": "ZonaiSkyClimate",
+    "mapRegion": "MapRegion_HyrulePrairie_Sky",
+    "selectionEvidence": "Sky.beco coordinate lookup; Bootup Ecosystem/Sky.ecocat.byml area94 and106"
+  },
+  "climate": {
+    "$parent": "Work/WorldMgr/ResClimate/ZonaiSkyClimate.game__wm__ResClimate.gyml",
+    "Label": "始まりの空島天空気候",
+    "Palette": {
+      "CalcSfParamAttenuation": 0.0,
+      "CalcSfParamNear": 120.0,
+      "CavePalette": "Work/WorldMgr/CavePalette/BeginningSky.game__wm__CavePalette.gyml"
+    }
+  },
+  "parentClimate": {
+    "DayTemperature": {
+      "Ground": [
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ],
+      "Sky": 7.0,
+      "UnderGround": 25.0
+    },
+    "EnvFireLevel": 0,
+    "FogType": "Mist",
+    "ForbidComeback": false,
+    "Label": "ゾナウ天空気候",
+    "MoistureMax": 12.0,
+    "MoistureMin": 12.0,
+    "NightTemperature": {
+      "Ground": [
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ],
+      "Sky": 7.0,
+      "UnderGround": 25.0
+    },
+    "Palette": {
+      "CalcMie": 1.0,
+      "CalcMieSymmetrical": 1.0,
+      "CalcRayleigh": 1.25,
+      "CalcSfParamAttenuation": 500.0,
+      "CalcSfParamNear": 120.0,
+      "CalcVolumeMaskIntencity": 1.5,
+      "EnvPaletteTimeTable": "",
+      "FeatureColorB": 1.100000023841858,
+      "FeatureColorG": 1.100000023841858,
+      "FeatureColorR": 1.100000023841858,
+      "StaticPalette": "Work/WorldMgr/ResClimate_StaticPalette/MainFieldSky.game__wm__ResClimate_StaticPalette.gyml"
+    },
+    "Weather": {
+      "BlueSkyRainType": "None",
+      "BlueskyRate": 100,
+      "CloudyRate": 0,
+      "DayLockBlueSky": false,
+      "HeavyRainRate": 0,
+      "NightLockBlueSky": false,
+      "RainRate": 0,
+      "StormRate": 0
+    },
+    "WindPower": 7.5
+  },
+  "staticPalette": {
+    "ScatterFog_Density": 0.8500000238418579,
+    "ScatterFog_Far": 24000.0,
+    "YFog_End": 240.0
+  },
+  "fixedTime": "Noon",
+  "paletteSource": "EnvPalette/WorldMgr/ResEnvPalette/ZonaiSky_Bluesky_3_Noon.game__wm__ResEnvPalette.json",
+  "palette": {
+    "AfParam_attenuationForGrd": 4.0,
+    "AfParam_attenuationForSky": 0.0,
+    "BgDifColor": {
+      "A": 0.0,
+      "B": 0.749019980430603,
+      "G": 0.9215689897537231,
+      "R": 1.0
+    },
+    "BgDifIntensity": 9.0,
+    "BloomClampedLuminance": 30.0,
+    "BloomIntensity": 0.10000000149011612,
+    "BloomThreshold": 1.5,
+    "Cloud0": {
+      "BacklightPower": 1.2000000476837158,
+      "ColorBackLight": {
+        "A": 0.0,
+        "B": 0.699999988079071,
+        "G": 0.9200000166893005,
+        "R": 1.0
+      },
+      "ColorBase": {
+        "A": 1.0,
+        "B": 0.45500001311302185,
+        "G": 0.5109999775886536,
+        "R": 0.503000020980835
+      },
+      "ColorHilight": {
+        "A": 1.0,
+        "B": 0.699999988079071,
+        "G": 0.9200000166893005,
+        "R": 1.0
+      },
+      "ColorShadow": {
+        "A": 1.0,
+        "B": 0.3720000088214874,
+        "G": 0.37599998712539673,
+        "R": 0.28600001335144043
+      },
+      "IntensityBase": 0.949999988079071,
+      "IntensityHilight": 0.800000011920929,
+      "IntensityShadow": 0.8999999761581421
+    },
+    "Cloud0NoUse": true,
+    "Cloud1": {
+      "BacklightPower": 1.2000000476837158,
+      "ColorBackLight": {
+        "A": 0.0,
+        "B": 0.699999988079071,
+        "G": 0.9200000166893005,
+        "R": 1.0
+      },
+      "ColorBase": {
+        "A": 1.0,
+        "B": 0.45500001311302185,
+        "G": 0.5109999775886536,
+        "R": 0.503000020980835
+      },
+      "ColorHilight": {
+        "A": 1.0,
+        "B": 0.699999988079071,
+        "G": 0.9200000166893005,
+        "R": 1.0
+      },
+      "ColorShadow": {
+        "A": 1.0,
+        "B": 0.3720000088214874,
+        "G": 0.37599998712539673,
+        "R": 0.28600001335144043
+      },
+      "IntensityBase": 0.949999988079071,
+      "IntensityHilight": 0.800000011920929,
+      "IntensityShadow": 0.8999999761581421
+    },
+    "CloudShadowOnOff": true,
+    "Exposure": 1.0,
+    "FogColor": {
+      "A": 0.0,
+      "B": 0.8059999942779541,
+      "G": 1.0,
+      "R": 0.5849999785423279
+    },
+    "FogEnd": 300.0,
+    "FogStart": 0.0,
+    "Name": "Prequel_MainField_Bluesky_3_Noon",
+    "SfParam_attenuation": 40.0,
+    "SfParam_horizontal": 2.5,
+    "SfParam_near": 0.0,
+    "SkyRParam_mie_amplifier": 12.0,
+    "SkyRParam_mie_symmetrical": 0.75,
+    "SkyRParam_rayleigh_amplifier": 1.0,
+    "SkySunColor": {
+      "A": 18.0,
+      "B": 0.8500000238418579,
+      "G": 0.9215689897537231,
+      "R": 1.0
+    },
+    "SkySunColorIntensity": 18.0,
+    "SkySunColorNoUse": false,
+    "VolumeMaskColor": {
+      "A": 1.0,
+      "B": 0.5,
+      "G": 0.8529999852180481,
+      "R": 1.0
+    },
+    "VolumeMaskColorNoUse": false,
+    "VolumeMaskIntensity": 2.0,
+    "YFogColor": {
+      "A": 0.4000000059604645,
+      "B": 0.296999990940094,
+      "G": 0.9940000176429749,
+      "R": 1.3880000114440918
+    },
+    "YFogStart": 20.0
+  },
+  "atmosphereRuntime": {
+    "rayleighAmplifier": 1.25,
+    "mieAmplifier": 12.0,
+    "mieAsymmetry": 0.75,
+    "weatherMultipliers": "Beginning BlueSky weather uses1 for these coefficients",
+    "nativeGetterNSO": "0x85b418 cases0xc/0xd/0xe; climate getter0x1af9a5c"
+  },
+  "scatterFog": {
+    "near": 120.0,
+    "far": 24000.0,
+    "density": 0.8500000238418579,
+    "attenuation": 40.0,
+    "horizontal": 2.5,
+    "nativeGetterNSO": "0x85b418 cases0x13/0x16 add climate offsets; 0x14/0x15 read static palette",
+    "nativePackingNSO": "0xb2ef50 -> sky+7c0/7e0/800/820/840; 0x88d324 -> Context112/128",
+    "equation": "u=saturate((eyeDistance-near)/(far-near)); amount=density*(1-(1-u)^attenuation); targetMu=(1-u)^horizontal; targetRGB=OriginalSkyBake(dot(view,sun),targetMu)",
+    "adhocFogEnabled": false,
+    "adhocFogAlpha": 0.0
+  },
+  "hdr": {
+    "archive": "work/great_sky_island/shader_analysis/archives/AglShader.sharcb",
+    "program": "hdr_compose",
+    "variant": 0,
+    "saturationBottom": 0.9900000095367432,
+    "saturationTop": 1.1699999570846558,
+    "luminanceWeights": [
+      0.298900008,
+      0.5866000056266785,
+      0.1143999993801117
+    ],
+    "saturationAverageCoefficient": 0.6666666865348816,
+    "pixelNvnSHA256": "f8ffcec89abd775069632ac0a1030e8d96a54d0fb1da34903f5f8da18e705cf4",
+    "nativeRenderCallbackNSO": "0x185702c",
+    "nativeConfigGetterNSO": [
+      "0xc3bfb0",
+      "0xc3c004"
+    ],
+    "nativeResourceFieldVisitorNSO": "0x184339c",
+    "equation": "L=dot(C,weights); Y=1-exp(-L); T=saturate(lerp(C*(Y/L),1-exp(-C),Y*Y)); S=Bottom+(Top-Bottom)*(1-(2*mean(T)-1)^2); RGB=max(T)+(T-max(T))*S"
+  },
+  "limitations": [
+    "Noon is a controlled original palette sample; active runtime time-table fallback remains unresolved.",
+    "Original BgDifIntensity9 is not established as Unity lux or a calibrated Unity Light intensity.",
+    "Exposure1 writes p_dynamic_exposure for a disabled blueprint alternative branch, not EV+1.",
+    "Native bloom input and optional 8x8x8 color-correction table are not ported by the tone installer.",
+    "Original irradiance-LUT bake is decoded, but scene diffuse light-map consumer is not yet closed."
+  ]
+}

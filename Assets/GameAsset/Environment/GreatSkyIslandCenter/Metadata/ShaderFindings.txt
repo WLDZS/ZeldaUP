@@ -1,0 +1,144 @@
+原版GPU程序证据与Unity适配边界
+
+数据源：work/romfs/Shader/*.bfsha.zs；Shader/ApplicationPackage.Nin_NX_NVN.release.sarc.zs。
+解析器：tools/src/ShaderLibrary（KillzXGaming primary source）；本地net10编译。
+GPU反编译：同仓库携带的Ryujinx.Graphics.Shader，读取原NVN指令并输出GLSL；非重新编写的着色器示例。
+原档案SHA256在SourceProvenance.json；原程序/变体反射在每档案.json；原bytecode/control在bytecode/。
+NVN→GLSL是静态翻译，尚未在原游戏GPU运行上逐像素对照；URP照明仍是项目适配。
+
+一、Cave MaterialCmb真实通道
+
+证据：bytecode/cave.Product.100.product.Nin_NX_NVN/cave_chunked_mesh_lod0/fragment.glsl。
+反射cTexture0(location15)对应fp_t_tcb_26；cTexture1(location16)对应fp_t_tcb_28。
+590..599：_28采MaterialCmb.xyz，_26采MaterialAlb.xyz，按三套原palette UV/layer采样。
+638..661：MaterialCmb.RG * 2 - 1，重建positive normal Z = sqrt(saturate(1-dot(XY,XY)))。
+664..682：每个原材质权重先乘(0.95 * Cmb.B + 0.05)，再除三层总和；这是原始高度/材质混合权重的一部分。
+不能把Cmb.B直接当普通URP的粗糙度；同通道后续也参加原材质光照，但不能混淆两者。
+
+二、Cave顶点grade
+
+证据：同目录vertex.glsl:328..351，打包RGB6-bit字段按1/64读取；值32精确对应0.5。
+fragment.glsl:678..944分段调色；1200..1203合成到albedo照明项。
+fragment.control.bin中ConstBufSize位于1788，ConstBufOffset位于1792。
+原fragment.nvn.bin常量区(偏移11264)的c1.data[1]=(0.7,0.217637628,4.5947938,-1.27818012)。
+
+以下函数是对上述原GLSL的数据流化简，输入b为线性纹理通道，rawGrade为原6-bit/64：
+
+float OriginalCaveGrade(float b, float rawGrade)
+{
+    float g = 0.5 + 0.7 * (rawGrade - 0.5);
+    const float threshold = 0.217637628; // pow(0.5, 2.2)
+    float overlay;
+    if (b < threshold)
+        overlay = g < 0.5
+            ? 2.0 * b * g
+            : b + 2.0 * (g - 0.5) * (b / threshold - b);
+    else
+    {
+        float a = (b - threshold) * 1.27818012;
+        overlay = g < 0.5
+            ? a + 2.0 * g * (b - a)
+            : b + 2.0 * (g - 0.5) * (1.0 - b);
+    }
+    return lerp(overlay, pow(abs(g), 2.2), abs(g - 0.5));
+}
+
+0.5是中性；albedo * grade * 2仅在中性点数值一致，离开中性不等价。
+若Unity缓存当前存grade*2，则shader先rawGrade=vertexColor*0.5；不要重复调整两端。
+
+三、草丛208的顶点色
+
+SelectedMaterialPrograms.json保留Obj_TreeSkyBroadleafLow_A_01/Mt_Plant_TreeLeaf_B原材质选项与实际program13570(gbuffer)、13568(material)。
+原o_albedo_color=208；aColor位于vertex in_attr12。
+selected_materials/Mt_Plant_TreeLeaf_B_gsys_assign_gbuffer.vertex.glsl仅in_attr12.w参与风，不读取RGB。
+fragment.glsl:134..135采cTexture2与cTexture0；最终albedo使用cTexture0 RGB加原透射增强项。
+此变体不应把0.502的_c0 RGB直接乘到albedo；也不能把所有o_albedo=206/208一概解释为顶点色乘法。
+同名不同对象可能编译到不同program，新的导出文件带材质hash以避免覆盖；源记录在SelectedMaterialPrograms.json。
+
+四、原天空、实际游戏HDR与散射雾
+
+天空程序实际位于Lib/agl/agl_resource.Nin_NX_NVN.release.sarc.zs，
+agl_technique_pfx.sharcb的11个sky程序均已翻译；此前只查ApplicationPackage并不完整。
+REA已闭合Master_Field.skybin三块half-float LUT的分配、偏移、2D/3D block-linear布局；
+反向重排逐字节一致，Unity直接使用原LUT和原4D采样/相位/太阳盘公式。
+原CPU会把groundConfig.a转为1-clamp(a)，源0应上传GPU1；此前直传0造成棕色下半球。
+BeginningSkyClimate正午Rayleigh=master1*climate1.25；Mie g.75/amp12。
+实际游戏自定义AglShader的hdr_compose0包含指数tone，不等于通用AGL其它变体；
+已按原NVN常量实现亮度/逐通道指数混合与Bottom.99/Top1.17饱和度。
+原scatter参数120/24000/40/2.5/.85来自原palette、climate offset getter和CPU packing；
+已在opaque fullscreen和透明水体中共享原天空LUT雾公式，关闭早期任意Unity linear fog。
+GPU采样/CPU映射/来源、公式与跨引擎光照单位/环境光未闭合范围详见NativeSkyPortNotes.txt。
+截图目标必须HDRHalf；URP继承外部目标格式，ARGB32会在tone之前截断HDR信息。
+
+五、Terrain材质最高位的孔洞/隐藏标记
+
+证据：bytecode/terrain.Product.100.product.Nin_NX_NVN/terrain/fragment.glsl:402..414。
+反射cTeraTexNodeMaterial(location20)对应fp_t_tcb_30。
+shader读取材质纹理RG后，若max(R+TerrainSystem[11].x,G+TerrainSystem[11].y)>0.499989986则discard。
+该阈值由原fragment.nvn.bin偏移9728的常量区c1[0].w直接确认。
+在System偏移为0、原材质ID以UNORM字节储存的情况下，等价于RG任一材质ID的bit7置位即隐藏。
+terrain_zonly/fragment.glsl:348..357也有同一discard。
+这支持依据原MATE bit7孔洞mask提取StartIsland真实上层地面；System两项偏移的其它运行时用途仍未核对。
+
+六、203双层建筑材质（仅已验证表达式hash979762772）
+
+样本：SkyObj_StonePillar_A_01 / Mt_Rock_SkyRockVerticalDirtMidew_A。
+原VS:157将_c0.a输出到varying；FS:122..146进行混合；169..171输出混合albedo。
+令v=_c0.a，A0=texture0 RGB，A1=texture2 RGBA，t=saturate(2*v)*(A1.a+(1-A1.a)*saturate(2*v-1))。
+albedo=lerp(A0,A1.rgb,t)，法线/材质B也按同t混合；未把_c0.rgb乘入albedo。
+需先按原samplerAssignments确定每个textureN实际资源；本样本texture0=_a0，texture1=_n0，texture2=_a1，texture3=_n1。
+其它expression hash未经程序核对不能因o_albedo_color同为203就盲目复用。
+
+已补充验证的203表达式组：
+1967916222 / Mt_Rock_SkyBaseWall_A_a60ae5a3b8be53 / program12658：同一t，但albedo=lerp(A0.rgb*_c0.rgb,A1.rgb,t)。VS155..161传完整Color；FS195..197证实RGB仅调制底层。
+1170332424 / Mt_Rock_SkyBaseRock_Wet_A_d79878b387e18e / program12458：同979762772，albedo=lerp(A0,A1,t)，无顶点RGB。
+2183017036 / Mt_SkyObj_Hyrule_RockWallMoss_A_4d4ea93fc588b0 / program12594：只有单层A0，mask取A0.a，同一t后albedo=A0.rgb*t。FS92..94,141..143。
+1234446838 / Mt_snow_BoxIce_A_8a392df134bd89 / program19586：已保留GLSL；含屏幕/环境采样，未将复杂折射简化为上述普通双层公式。
+
+七、206短草与杂草
+
+Mt_Plant_SkyGrassShort_A_15702639c794b0：gbuffer1650/material1648；Mt_Plant_SkyBushWeed_A_d66087783665a4：gbuffer1346/material1344。
+两者原o_albedo_color=206；vertex只读aColor1(in_attr13)作为草根偏移/风场采样位置，不把_c0 RGB输出给fragment。
+gbuffer以原texture0 RGBA做alpha test和albedo，再加原透射增强项；不乘_c0.rgb和p_const_color0。
+这与208草丛一样，支持对这些草材质禁用普通顶点RGB染色。
+
+八、201瀑布的已验证GPU表达式
+
+返回阶段样本 SkyObj_WaterFall_A_11 / Mt_WaterFall_EdgeOut_Connect_A_126c25df86f1cd，material program20040、gbuffer20042。
+原始GPU代码与译出GLSL位于selected_materials同名前缀。forward FS:536..562为遮罩/透明度、714..719为albedo。
+令V=原_c0，A0u0/A0u1=同_a0两套SRT采样，A1u2=_a1，GNu3=_gn0.r，Ci=p_const_colorN，vi=p_const_valueN。
+q=(pow(abs(GNu3),v2)-A0u0.a*v3)*saturate(V.g/v4)+V.b；q<=0.5时discard。
+alpha=saturate(q+1)*V.a；通过q测试后即V.a。alpha还按原gsys_alpha_test_value裁剪。
+albedo=lerp(C3.rgb,C1.rgb,lerp(A0u0.rgb,A0u1.rgb,v0))+A1u2.rgb*pow(abs(1-V.g),v1)*C2.rgb。
+C0用于屏幕折射颜色，不应直接乘入此albedo。
+
+初次空岛永久瀑布样本 SkyObj_WaterFall_A_14 / Mt_WaterFall_EdgeOut_Connect_FirstIsland_A_49c22cea892ed9，expression2418741310、material20048/gbuffer20050。
+与返回阶段expression3112706781的顶点色含义不同，不能因同o_albedo201就跨表达式使用同公式。
+原forward FS:583..602、630、701..719、738，VS:121..124直接转发原RGB。
+q0=(pow(abs(GNu3),v2)-A0u0.a*v3)*saturate(V.g/v4)。
+edge=saturate((V.g-v6)/(1-v6))；q=lerp(q0,q0*saturate(V.r/v5),edge)；q<=0.5 discard。
+alpha=saturate(q+1)*V.b；通过q测试后即V.b，不使用顶点A。
+t=saturate((V.g-(v7-0.1))*10)。
+albedo=lerp(lerp(C3.rgb,C5.rgb,t),C1.rgb,lerp(A0u0.rgb,A0u1.rgb,v0))+A1u2.rgb*pow(abs(1-V.g),v1)*C2.rgb*V.b。
+screenRefractionTint=lerp(C0.rgb,C4.rgb,t)。
+普通Connect使用原UV0；FirstIsland的Gn3/SRT3使用原UV1，其余三组使用UV0。
+编译结果没有纹理顶点位移；FBX轴转换必须保留在原模型子节点，不能被Actor TRS覆盖。
+上述是原GPU局部公式；原屏幕折射、环境光照等全renderer依赖仍需Unity适配，不能称完整原引擎复现。
+
+九、阶段Presence与浮空圆筒
+
+浮空黑圆筒来自独立且原Visible=1的SkyObj_WaterFallStone_A_01，不是需要任意裁掉的瀑布顶点。
+例3318797763339772821位于Merged/Mrg_39cda0a8_Unified_0-0-0-6D9EDAF9，父MergedActor6830415166373106327在StartIslandMerge2_Static上。
+父Presence FirstSkyIslandReturns_OnDisplayHiddenIsland=true分支，初次空岛明确设false后应隐藏；原先扁平化漏掉父条件。
+prepare_great_sky_island.py现累计父子Presence AND，--visibility-only重访原BYML并只输出InitialStageVisibility.json，不重导模型或覆盖Placements。
+11983条原放置中启用11873、禁用110；禁用含Stone_A01x10、WaterFall_A11x21/A12x5/A13x3及对应底部/水面，另返回阶段LargeTorch_B01x2及尚未获得UltraHand前应隐藏的AirPlatformx1。
+未知游玩进度状态保留，不能将所有未知旗标设false。
+本次预览明确选“原GameData默认初始状态”。InitialStageGameDataDefaults.json及Visibility.defaultEvidence保留原GameData BYML的SHA256、Murmur3名称hash和精确Bool记录：FirstSkyIslandReturns_OnDisplayHiddenIsland、FirstSkyIslandReturns_InGame、IsGet.Obj_UltraHand均DefaultValue=false，仅这三项依据默认值求值。
+prepare脚本每次读取原GameData并核对三项默认值；未来出现其它未知旗标仍保留并列出，不泛化默认false。
+
+十、Unity地形纹理数组的行序
+
+TextureArrayPixelAudit.json逐像素比较Unity序列化数组与原PNG缩小图，只有flipY匹配。
+Alb MAE.000956，未翻.02415；Cmb MAE.000888，未翻.01988。
+pack写入的Cave/Heightfield UV均是原值，因此OriginalTerrain仅采样V翻转；
+法线导数基保持原UV，不重复翻转法线Y。Alb为sRGB，Cmb为linear，未见重复gamma。

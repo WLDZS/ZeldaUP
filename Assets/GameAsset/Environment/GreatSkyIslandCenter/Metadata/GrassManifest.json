@@ -1,0 +1,894 @@
+{
+  "origin": [
+    375,
+    1500,
+    1325
+  ],
+  "unityMirrorX": true,
+  "uvConvention": "PNG top-left; importer flips V once",
+  "texture": {
+    "file": "Textures/GrassCrossAlb_Layer000.png",
+    "sRGB": true,
+    "source": "TexToGo/GrassCrossAlb.txtg",
+    "sourceSha256": "e0a58906c7389baf3e022dec0c4ee7e1978b1bad373acf7676f80ffc5e1ad35f",
+    "layer": 0,
+    "size": [
+      256,
+      128
+    ],
+    "format": "0x505",
+    "bc1AlphaRestored": false
+  },
+  "textures": [
+    {
+      "file": "Textures/GrassBladeAlb_Layer000.png",
+      "sRGB": false,
+      "source": "TexToGo/GrassBladeAlb.txtg",
+      "sourceSha256": "56dded218f7cc3dcaad25665b1c5dc2cc4e8eb4ee80c4af291b175c815f01bc4",
+      "layer": 0,
+      "size": [
+        32,
+        128
+      ],
+      "format": "0x302",
+      "bc1AlphaRestored": false
+    },
+    {
+      "file": "Textures/GrassBladeAlb_Layer001.png",
+      "sRGB": false,
+      "source": "TexToGo/GrassBladeAlb.txtg",
+      "sourceSha256": "56dded218f7cc3dcaad25665b1c5dc2cc4e8eb4ee80c4af291b175c815f01bc4",
+      "layer": 1,
+      "size": [
+        32,
+        128
+      ],
+      "format": "0x302",
+      "bc1AlphaRestored": false
+    },
+    {
+      "file": "Textures/GrassCrossAlb_Layer000.png",
+      "sRGB": true,
+      "source": "TexToGo/GrassCrossAlb.txtg",
+      "sourceSha256": "e0a58906c7389baf3e022dec0c4ee7e1978b1bad373acf7676f80ffc5e1ad35f",
+      "layer": 0,
+      "size": [
+        256,
+        128
+      ],
+      "format": "0x505",
+      "bc1AlphaRestored": false
+    },
+    {
+      "file": "Textures/GrassCrossAlb_Layer001.png",
+      "sRGB": true,
+      "source": "TexToGo/GrassCrossAlb.txtg",
+      "sourceSha256": "e0a58906c7389baf3e022dec0c4ee7e1978b1bad373acf7676f80ffc5e1ad35f",
+      "layer": 1,
+      "size": [
+        256,
+        128
+      ],
+      "format": "0x505",
+      "bc1AlphaRestored": false
+    }
+  ],
+  "shader": {
+    "source": "/Users/my/Projects/Zelda/ZeldaUP/Assets/GameAsset/Environment/GreatSkyIslandCenter/Shaders/OriginalGrass.shader",
+    "name": "Zelda/GreatSkyIsland/OriginalGrass"
+  },
+  "material": {
+    "floats": {
+      "_Cutoff": 0.5,
+      "_FadeStart": 80,
+      "_FadeEnd": 120
+    }
+  },
+  "meshes": [
+    {
+      "name": "1300000003",
+      "meshData": "Meshes/1300000003.grass.bin",
+      "vertices": 5360,
+      "indices": 8040,
+      "triangles": 2680,
+      "clumps": 670,
+      "boundsSource": {
+        "min": [
+          100.0835952758789,
+          1517.100830078125,
+          1000.0836181640625
+        ],
+        "max": [
+          149.92819213867188,
+          1524.817626953125,
+          1049.8717041015625
+        ]
+      }
+    },
+    {
+      "name": "1300000007",
+      "meshData": "Meshes/1300000007.grass.bin",
+      "vertices": 10496,
+      "indices": 15744,
+      "triangles": 5248,
+      "clumps": 1312,
+      "boundsSource": {
+        "min": [
+          365.2861633300781,
+          1526.9031982421875,
+          1000.1941528320312
+        ],
+        "max": [
+          400.073486328125,
+          1535.3822021484375,
+          1050.1116943359375
+        ]
+      }
+    },
+    {
+      "name": "1300000006",
+      "meshData": "Meshes/1300000006.grass.bin",
+      "vertices": 4128,
+      "indices": 6192,
+      "triangles": 2064,
+      "clumps": 516,
+      "boundsSource": {
+        "min": [
+          150.05592346191406,
+          1516.5301513671875,
+          1000.274169921875
+        ],
+        "max": [
+          213.0218048095703,
+          1522.0933837890625,
+          1049.8717041015625
+        ]
+      }
+    },
+    {
+      "name": "1300000009",
+      "meshData": "Meshes/1300000009.grass.bin",
+      "vertices": 37376,
+      "indices": 56064,
+      "triangles": 18688,
+      "clumps": 4672,
+      "boundsSource": {
+        "min": [
+          100.0835952758789,
+          1515.187255859375,
+          1050.038818359375
+        ],
+        "max": [
+          150.11172485351562,
+          1533.1417236328125,
+          1174.7054443359375
+        ]
+      }
+    },
+    {
+      "name": "130000000B",
+      "meshData": "Meshes/130000000B.grass.bin",
+      "vertices": 30816,
+      "indices": 46224,
+      "triangles": 15408,
+      "clumps": 3852,
+      "boundsSource": {
+        "min": [
+          100.0835952758789,
+          1495.0789794921875,
+          1175.1529541015625
+        ],
+        "max": [
+          150.11172485351562,
+          1538.613037109375,
+          1300.1116943359375
+        ]
+      }
+    },
+    {
+      "name": "130000000C",
+      "meshData": "Meshes/130000000C.grass.bin",
+      "vertices": 64656,
+      "indices": 96984,
+      "triangles": 32328,
+      "clumps": 8082,
+      "boundsSource": {
+        "min": [
+          149.88827514648438,
+          1504.8646240234375,
+          1050.1282958984375
+        ],
+        "max": [
+          275.1117248535156,
+          1555.2537841796875,
+          1174.834228515625
+        ]
+      }
+    },
+    {
+      "name": "130000000F",
+      "meshData": "Meshes/130000000F.grass.bin",
+      "vertices": 9520,
+      "indices": 14280,
+      "triangles": 4760,
+      "clumps": 1190,
+      "boundsSource": {
+        "min": [
+          294.96392822265625,
+          1504.3778076171875,
+          1186.2017822265625
+        ],
+        "max": [
+          400.1117248535156,
+          1579.8953857421875,
+          1300.0811767578125
+        ]
+      }
+    },
+    {
+      "name": "130000000D",
+      "meshData": "Meshes/130000000D.grass.bin",
+      "vertices": 52120,
+      "indices": 78180,
+      "triangles": 26060,
+      "clumps": 6515,
+      "boundsSource": {
+        "min": [
+          274.900634765625,
+          1506.173828125,
+          1049.8883056640625
+        ],
+        "max": [
+          400.08349609375,
+          1623.734130859375,
+          1171.5828857421875
+        ]
+      }
+    },
+    {
+      "name": "130000000E",
+      "meshData": "Meshes/130000000E.grass.bin",
+      "vertices": 46960,
+      "indices": 70440,
+      "triangles": 23480,
+      "clumps": 5870,
+      "boundsSource": {
+        "min": [
+          149.88827514648438,
+          1498.53662109375,
+          1175.1282958984375
+        ],
+        "max": [
+          254.02198791503906,
+          1559.954833984375,
+          1300.1116943359375
+        ]
+      }
+    },
+    {
+      "name": "1300000013",
+      "meshData": "Meshes/1300000013.grass.bin",
+      "vertices": 7432,
+      "indices": 11148,
+      "triangles": 3716,
+      "clumps": 929,
+      "boundsSource": {
+        "min": [
+          525.1282958984375,
+          1511.293212890625,
+          1000.3236083984375
+        ],
+        "max": [
+          595.9807739257812,
+          1522.6187744140625,
+          1024.1793212890625
+        ]
+      }
+    },
+    {
+      "name": "1300000012",
+      "meshData": "Meshes/1300000012.grass.bin",
+      "vertices": 43456,
+      "indices": 65184,
+      "triangles": 21728,
+      "clumps": 5432,
+      "boundsSource": {
+        "min": [
+          399.9094543457031,
+          1513.441650390625,
+          1000.1141967773438
+        ],
+        "max": [
+          524.8717041015625,
+          1535.471923828125,
+          1050.073486328125
+        ]
+      }
+    },
+    {
+      "name": "1300000018",
+      "meshData": "Meshes/1300000018.grass.bin",
+      "vertices": 82800,
+      "indices": 124200,
+      "triangles": 41400,
+      "clumps": 10350,
+      "boundsSource": {
+        "min": [
+          399.9288635253906,
+          1518.1917724609375,
+          1049.9212646484375
+        ],
+        "max": [
+          525.1116943359375,
+          1578.960205078125,
+          1175.1116943359375
+        ]
+      }
+    },
+    {
+      "name": "130000001A",
+      "meshData": "Meshes/130000001A.grass.bin",
+      "vertices": 83712,
+      "indices": 125568,
+      "triangles": 41856,
+      "clumps": 10464,
+      "boundsSource": {
+        "min": [
+          399.8882751464844,
+          1515.1536865234375,
+          1174.8883056640625
+        ],
+        "max": [
+          525.1116943359375,
+          1641.0042724609375,
+          1300.1116943359375
+        ]
+      }
+    },
+    {
+      "name": "1300000019",
+      "meshData": "Meshes/1300000019.grass.bin",
+      "vertices": 28056,
+      "indices": 42084,
+      "triangles": 14028,
+      "clumps": 3507,
+      "boundsSource": {
+        "min": [
+          524.8883056640625,
+          1507.583740234375,
+          1061.091064453125
+        ],
+        "max": [
+          596.8947143554688,
+          1528.348876953125,
+          1175.090576171875
+        ]
+      }
+    },
+    {
+      "name": "130000001B",
+      "meshData": "Meshes/130000001B.grass.bin",
+      "vertices": 48424,
+      "indices": 72636,
+      "triangles": 24212,
+      "clumps": 6053,
+      "boundsSource": {
+        "min": [
+          524.8883056640625,
+          1521.1962890625,
+          1174.909423828125
+        ],
+        "max": [
+          613.391357421875,
+          1533.9820556640625,
+          1300.1116943359375
+        ]
+      }
+    },
+    {
+      "name": "1300000021",
+      "meshData": "Meshes/1300000021.grass.bin",
+      "vertices": 36936,
+      "indices": 55404,
+      "triangles": 18468,
+      "clumps": 4617,
+      "boundsSource": {
+        "min": [
+          100.0835952758789,
+          1480.1907958984375,
+          1299.8883056640625
+        ],
+        "max": [
+          150.11172485351562,
+          1499.9591064453125,
+          1424.6978759765625
+        ]
+      }
+    },
+    {
+      "name": "1300000023",
+      "meshData": "Meshes/1300000023.grass.bin",
+      "vertices": 13048,
+      "indices": 19572,
+      "triangles": 6524,
+      "clumps": 1631,
+      "boundsSource": {
+        "min": [
+          100.0835952758789,
+          1479.871826171875,
+          1425.2977294921875
+        ],
+        "max": [
+          149.6175994873047,
+          1501.032958984375,
+          1549.6917724609375
+        ]
+      }
+    },
+    {
+      "name": "1300000024",
+      "meshData": "Meshes/1300000024.grass.bin",
+      "vertices": 28328,
+      "indices": 42492,
+      "triangles": 14164,
+      "clumps": 3541,
+      "boundsSource": {
+        "min": [
+          149.88827514648438,
+          1478.5626220703125,
+          1299.8883056640625
+        ],
+        "max": [
+          273.59075927734375,
+          1670.28515625,
+          1424.6917724609375
+        ]
+      }
+    },
+    {
+      "name": "1300000027",
+      "meshData": "Meshes/1300000027.grass.bin",
+      "vertices": 37920,
+      "indices": 56880,
+      "triangles": 18960,
+      "clumps": 4740,
+      "boundsSource": {
+        "min": [
+          274.9229736328125,
+          1465.6717529296875,
+          1424.964111328125
+        ],
+        "max": [
+          400.0564270019531,
+          1677.1407470703125,
+          1550.06640625
+        ]
+      }
+    },
+    {
+      "name": "1300000025",
+      "meshData": "Meshes/1300000025.grass.bin",
+      "vertices": 62040,
+      "indices": 93060,
+      "triangles": 31020,
+      "clumps": 7755,
+      "boundsSource": {
+        "min": [
+          279.33807373046875,
+          1503.857421875,
+          1299.9188232421875
+        ],
+        "max": [
+          400.0599670410156,
+          1677.7667236328125,
+          1425.0576171875
+        ]
+      }
+    },
+    {
+      "name": "1300000026",
+      "meshData": "Meshes/1300000026.grass.bin",
+      "vertices": 3336,
+      "indices": 5004,
+      "triangles": 1668,
+      "clumps": 417,
+      "boundsSource": {
+        "min": [
+          150.3811492919922,
+          1470.01904296875,
+          1425.3082275390625
+        ],
+        "max": [
+          275.076416015625,
+          1497.8056640625,
+          1549.8717041015625
+        ]
+      }
+    },
+    {
+      "name": "1300000029",
+      "meshData": "Meshes/1300000029.grass.bin",
+      "vertices": 22808,
+      "indices": 34212,
+      "triangles": 11404,
+      "clumps": 2851,
+      "boundsSource": {
+        "min": [
+          100.0835952758789,
+          1479.7711181640625,
+          1550.3082275390625
+        ],
+        "max": [
+          150.11172485351562,
+          1500.0091552734375,
+          1649.7210693359375
+        ]
+      }
+    },
+    {
+      "name": "130000002C",
+      "meshData": "Meshes/130000002C.grass.bin",
+      "vertices": 56304,
+      "indices": 84456,
+      "triangles": 28152,
+      "clumps": 7038,
+      "boundsSource": {
+        "min": [
+          149.88827514648438,
+          1469.1966552734375,
+          1550.087646484375
+        ],
+        "max": [
+          274.8717041015625,
+          1513.8482666015625,
+          1649.7210693359375
+        ]
+      }
+    },
+    {
+      "name": "130000002D",
+      "meshData": "Meshes/130000002D.grass.bin",
+      "vertices": 40288,
+      "indices": 60432,
+      "triangles": 20144,
+      "clumps": 5036,
+      "boundsSource": {
+        "min": [
+          275.12652587890625,
+          1464.37939453125,
+          1549.952392578125
+        ],
+        "max": [
+          352.67730712890625,
+          1531.3021240234375,
+          1649.510498046875
+        ]
+      }
+    },
+    {
+      "name": "1300000032",
+      "meshData": "Meshes/1300000032.grass.bin",
+      "vertices": 64912,
+      "indices": 97368,
+      "triangles": 32456,
+      "clumps": 8114,
+      "boundsSource": {
+        "min": [
+          399.91888427734375,
+          1544.39306640625,
+          1424.8883056640625
+        ],
+        "max": [
+          525.0270385742188,
+          1671.8446044921875,
+          1549.872314453125
+        ]
+      }
+    },
+    {
+      "name": "1300000030",
+      "meshData": "Meshes/1300000030.grass.bin",
+      "vertices": 45040,
+      "indices": 67560,
+      "triangles": 22520,
+      "clumps": 5630,
+      "boundsSource": {
+        "min": [
+          399.97064208984375,
+          1521.750244140625,
+          1299.8883056640625
+        ],
+        "max": [
+          525.1116943359375,
+          1656.6749267578125,
+          1425.1116943359375
+        ]
+      }
+    },
+    {
+      "name": "1300000033",
+      "meshData": "Meshes/1300000033.grass.bin",
+      "vertices": 3848,
+      "indices": 5772,
+      "triangles": 1924,
+      "clumps": 481,
+      "boundsSource": {
+        "min": [
+          524.9806518554688,
+          1544.5106201171875,
+          1486.917724609375
+        ],
+        "max": [
+          538.3635864257812,
+          1545.2486572265625,
+          1542.77685546875
+        ]
+      }
+    },
+    {
+      "name": "1300000031",
+      "meshData": "Meshes/1300000031.grass.bin",
+      "vertices": 8096,
+      "indices": 12144,
+      "triangles": 4048,
+      "clumps": 1012,
+      "boundsSource": {
+        "min": [
+          524.8883056640625,
+          1512.4681396484375,
+          1299.8883056640625
+        ],
+        "max": [
+          567.487060546875,
+          1525.5225830078125,
+          1336.6788330078125
+        ]
+      }
+    },
+    {
+      "name": "1300000038",
+      "meshData": "Meshes/1300000038.grass.bin",
+      "vertices": 33448,
+      "indices": 50172,
+      "triangles": 16724,
+      "clumps": 4181,
+      "boundsSource": {
+        "min": [
+          405.27227783203125,
+          1491.0169677734375,
+          1550.1282958984375
+        ],
+        "max": [
+          517.8001708984375,
+          1598.6876220703125,
+          1649.7210693359375
+        ]
+      }
+    },
+    {
+      "name": "1300000039",
+      "meshData": "Meshes/1300000039.grass.bin",
+      "vertices": 22488,
+      "indices": 33732,
+      "triangles": 11244,
+      "clumps": 2811,
+      "boundsSource": {
+        "min": [
+          525.3471069335938,
+          1547.951416015625,
+          1552.41845703125
+        ],
+        "max": [
+          630.0175170898438,
+          1606.9359130859375,
+          1649.6905517578125
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "archive": "TerrainArc/StartIsland/400000030.grass.extm.ta.zs",
+      "member": "1300000003.grass.extm",
+      "bytes": 18496,
+      "sha256": "35c315a84c3d4267d795d3ef1d6ffcae7fd95999c5f32ee6e427c78ebe2d72ad"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000034.grass.extm.ta.zs",
+      "member": "1300000007.grass.extm",
+      "bytes": 18496,
+      "sha256": "cff6d0e33388ae58afcfa5f4b12855d550da3b9d0ca4e7d0d0a3a1e29ac5915b"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000034.grass.extm.ta.zs",
+      "member": "1300000006.grass.extm",
+      "bytes": 18496,
+      "sha256": "57adb8d4d834977f7272ef4916a49d1a989442167c02c7d6fbb4caed31d4d49d"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000038.grass.extm.ta.zs",
+      "member": "1300000009.grass.extm",
+      "bytes": 18496,
+      "sha256": "d924f363fb1bf1f5ce28c385e4369280d03aedff95c53811edf2ed0063f01a31"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000038.grass.extm.ta.zs",
+      "member": "130000000B.grass.extm",
+      "bytes": 18496,
+      "sha256": "fc275ab5fe973c4d8af000d835bdf39e42807fbd098422f1421d2e7a685995cb"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/40000003C.grass.extm.ta.zs",
+      "member": "130000000C.grass.extm",
+      "bytes": 18496,
+      "sha256": "2427304534e0d8c9d8921e29b5a072a001fae2462756419374bab05ba0ed15ce"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/40000003C.grass.extm.ta.zs",
+      "member": "130000000F.grass.extm",
+      "bytes": 18496,
+      "sha256": "c1da37a17c6521a19d071e7aab38a066b9f043837e1e17bb35a94de5391d83c5"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/40000003C.grass.extm.ta.zs",
+      "member": "130000000D.grass.extm",
+      "bytes": 18496,
+      "sha256": "dd18e5e8ac7a36177ad3510bfa04f3710269dc9c82fe2b73f5df1334efda4ec1"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/40000003C.grass.extm.ta.zs",
+      "member": "130000000E.grass.extm",
+      "bytes": 18496,
+      "sha256": "ac1aa0b71aecdfa35a8b17d43b05779f4c9fabb81d73edc23bbef36aa63e02a1"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000060.grass.extm.ta.zs",
+      "member": "1300000013.grass.extm",
+      "bytes": 18496,
+      "sha256": "5919f2fc23ae32727d246bd8ec7b461a240054f65c74c074a694f3e09950b256"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000060.grass.extm.ta.zs",
+      "member": "1300000012.grass.extm",
+      "bytes": 18496,
+      "sha256": "b97f750039e1c985327ccbbfc514b9a666bd10407eb41811c3bdde8bf6446be7"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000068.grass.extm.ta.zs",
+      "member": "1300000018.grass.extm",
+      "bytes": 18496,
+      "sha256": "bb586c28fd9525e21db6bcf23ca7ab014be0a9b28b2c88831e286d12ca6996dd"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000068.grass.extm.ta.zs",
+      "member": "130000001A.grass.extm",
+      "bytes": 18496,
+      "sha256": "61f4cfe972da7e8209930e04cae59f67609888a1dcaca8532c9f74d70c93c865"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000068.grass.extm.ta.zs",
+      "member": "1300000019.grass.extm",
+      "bytes": 18496,
+      "sha256": "8deffa564f77eb57de5af74774235922c6614affbe00ee8b0f7dab40d7c36da6"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000068.grass.extm.ta.zs",
+      "member": "130000001B.grass.extm",
+      "bytes": 18496,
+      "sha256": "a00d99e7ea020ff51eba3d707076e2fe56cd559813c9e0fac0611c7a5d5d0668"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000090.grass.extm.ta.zs",
+      "member": "1300000021.grass.extm",
+      "bytes": 18496,
+      "sha256": "db8cbca3d4ba715f9596131de50e5e248b6c68efb2e6ba2f39f1121a21aa7574"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000090.grass.extm.ta.zs",
+      "member": "1300000023.grass.extm",
+      "bytes": 18496,
+      "sha256": "eacb686383d17b4e0bf0e873a85859d8425f5815d33e86a295324c010382917f"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000094.grass.extm.ta.zs",
+      "member": "1300000024.grass.extm",
+      "bytes": 18496,
+      "sha256": "329be6c957dab793f61cff351dd63a2e8815d966e143fa0523eaf7d834a943c9"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000094.grass.extm.ta.zs",
+      "member": "1300000027.grass.extm",
+      "bytes": 18496,
+      "sha256": "5ec21ccfa07f17db6caecce059ac04184b7fdbd8760fa20bd87162f1a8b85a1d"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000094.grass.extm.ta.zs",
+      "member": "1300000025.grass.extm",
+      "bytes": 18496,
+      "sha256": "e0331f8d86f91a84bcc994ff65c5e9d66e135d2ed460c70d5579d8136ebc0720"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000094.grass.extm.ta.zs",
+      "member": "1300000026.grass.extm",
+      "bytes": 18496,
+      "sha256": "1c6c3ff585db15a9938f1109fc2a0b483a99d46f35857be7af95c017544b5aaa"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/400000098.grass.extm.ta.zs",
+      "member": "1300000029.grass.extm",
+      "bytes": 18496,
+      "sha256": "26f55278b3d8a1e68c20c497df7b2ad9fdbe7e694b2eb876664835ebc9b5e1c5"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/40000009C.grass.extm.ta.zs",
+      "member": "130000002C.grass.extm",
+      "bytes": 18496,
+      "sha256": "22440c411c8ff721b575d743dfe0829f5432f46375ee4c7ebe44d953f497b282"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/40000009C.grass.extm.ta.zs",
+      "member": "130000002D.grass.extm",
+      "bytes": 18496,
+      "sha256": "f4aa3e568e4e069f23d02cb0e1961c492d46dffcec34942880c58e16d06921c0"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/4000000C0.grass.extm.ta.zs",
+      "member": "1300000032.grass.extm",
+      "bytes": 18496,
+      "sha256": "c773c181939c73f4381267f5f98322abf38edc88881a4cce7dc51d48975285e5"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/4000000C0.grass.extm.ta.zs",
+      "member": "1300000030.grass.extm",
+      "bytes": 18496,
+      "sha256": "299a9699cacaecf6017b7e49db05d2fc096c92d84207ed0685e928d861b4c86b"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/4000000C0.grass.extm.ta.zs",
+      "member": "1300000033.grass.extm",
+      "bytes": 18496,
+      "sha256": "b0fa01e64b279c8c356e777de9dc449b38a08f4cc7c61e581c08dd66a33678dc"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/4000000C0.grass.extm.ta.zs",
+      "member": "1300000031.grass.extm",
+      "bytes": 18496,
+      "sha256": "75081533d2e2138888bbbbe82f05249cb5e90336e8131786f4e3587de3635be0"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/4000000C8.grass.extm.ta.zs",
+      "member": "1300000038.grass.extm",
+      "bytes": 18496,
+      "sha256": "d9c6a161df54efa0516c9551f922027bfc2afa74ad8862cbe5068e5f4035bf7f"
+    },
+    {
+      "archive": "TerrainArc/StartIsland/4000000C8.grass.extm.ta.zs",
+      "member": "1300000039.grass.extm",
+      "bytes": 18496,
+      "sha256": "3c71912cc54fd9be32a228b9f99d6b95ef36287dcb3c012976e7b11063157190"
+    }
+  ],
+  "heightSource": "work/great_sky_island/terrain/HeightFieldManifest.json",
+  "confirmed": [
+    "Original grass raw RGBA color and alpha field; no fabricated density map",
+    "TSCB grass64 plus border2 and independent source height field256 plus border2",
+    "Native alpha ramps .3/.3/.4 at .45/.65/.85 and slope suppression sat(Ny*10-6.2)",
+    "Original GrassCrossAlb layer0 RGBA texture, BC3 sRGB with original alpha"
+  ],
+  "adapter": {
+    "gridSamplesPerSourceCell": 2,
+    "maximumHeightMeters": 0.6,
+    "geometry": "Two perpendicular quads, source texture aspect2:1; original runtime grass custom vertex stream is not reproduced",
+    "densityMeaning": "Original alpha response scales quad height/width; zero response generates no geometry",
+    "fade": "Unity distance fade80-120m; original draw-distance and wind/interaction are not ported",
+    "lighting": "Original neutral GrassCross material core; URP lighting, neutral field/bake context",
+    "normal": "Source height derivatives carry terrain normals; native generated normal-texture pipeline is separate",
+    "absentHeight": "Do not generate grass where the independent original height sample is zero; cave-rendered height capture is not reconstructed"
+  },
+  "totals": {
+    "tiles": 30,
+    "clumps": 129269,
+    "vertices": 1034152,
+    "triangles": 517076
+  }
+}

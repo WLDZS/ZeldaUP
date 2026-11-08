@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UnderFirstIsland_Plane
+  m_Shader: {fileID: 4800000, guid: 6e68ed2f75e7d41f5b6e3806d3c5543f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _SourceColorTexture:
+        m_Texture: {fileID: 2800000, guid: abbd04ec985094b1f94ee6ef48eba981, type: 3}
+        m_Scale: {x: 3, y: 4.2}
+        m_Offset: {x: 0, y: 0}
+    - _SourceMaskTexture:
+        m_Texture: {fileID: 2800000, guid: 199373ee41706464eaf1f6770ac998be, type: 3}
+        m_Scale: {x: 1.3, y: 2}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _HolePlane: 0
+    - _SourceAlpha0: 0.05
+    - _SourceAlpha1: 6
+    - _SourceColorScale: 0.5
+    - _SourceFrame: 0
+    m_Colors:
+    - _NativeReferenceWS: {r: 0, g: 0, b: 0, a: 0}
+    - _SourceColor0: {r: 0.78, g: 0.891, b: 1, a: 1}
+    - _SourceColor1: {r: 0.172, g: 0.235, b: 0.462, a: 1}
+    - _SourceLightingRGB: {r: 1, g: 1, b: 1, a: 1}
+    - _SourceScroll0: {r: -0.0003, g: 0.0001, b: 0, a: 0}
+    - _SourceScroll1: {r: 0.0001, g: -0.0001, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
