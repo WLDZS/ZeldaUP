@@ -1,0 +1,3569 @@
+{
+  "schemaVersion": 1,
+  "textures": [
+    {
+      "name": "Abstract01",
+      "original": "Textures/Original/Abstract01/Abstract01.png",
+      "mask": "Textures/Masks/Abstract01.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Abstract03",
+      "original": "Textures/Original/Abstract03/Abstract03.png",
+      "mask": "Textures/Masks/Abstract03.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Abstract04",
+      "original": "Textures/Original/Abstract04/Abstract04.png",
+      "mask": "Textures/Masks/Abstract04.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Abstract06",
+      "original": "Textures/Original/Abstract06/Abstract06.png",
+      "mask": "Textures/Masks/Abstract06.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Abstract08",
+      "original": "Textures/Original/Abstract08/Abstract08.png",
+      "mask": "Textures/Masks/Abstract08.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Abstract09",
+      "original": "Textures/Original/Abstract09/Abstract09.png",
+      "mask": "Textures/Masks/Abstract09.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "AncientPtcl",
+      "original": "Textures/Original/AncientPtcl/AncientPtcl.png",
+      "mask": "Textures/Masks/AncientPtcl.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Blur",
+      "original": "Textures/Original/Blur/Blur.png",
+      "mask": "Textures/Masks/Blur.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "BlurEdge",
+      "original": "Textures/Original/BlurEdge/BlurEdge.png",
+      "mask": "Textures/Masks/BlurEdge.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "BombShock",
+      "original": "Textures/Original/BombShock/BombShock.png",
+      "mask": "Textures/Masks/BombShock.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Bsc_Abstract_07_Fi",
+      "original": "Textures/Original/Bsc_Abstract_07_Fi/Bsc_Abstract_07_Fi.png",
+      "mask": "Textures/Masks/Bsc_Abstract_07_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Bsc_Abstract_08_Fi",
+      "original": "Textures/Original/Bsc_Abstract_08_Fi/Bsc_Abstract_08_Fi.png",
+      "mask": "Textures/Masks/Bsc_Abstract_08_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Bsc_Abstract_11_Fi",
+      "original": "Textures/Original/Bsc_Abstract_11_Fi/Bsc_Abstract_11_Fi.png",
+      "mask": "Textures/Masks/Bsc_Abstract_11_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Bsc_Abstract_14_Fi",
+      "original": "Textures/Original/Bsc_Abstract_14_Fi/Bsc_Abstract_14_Fi.png",
+      "mask": "Textures/Masks/Bsc_Abstract_14_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Bsc_Glow_01_Fi",
+      "original": "Textures/Original/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png",
+      "mask": "Textures/Masks/Bsc_Glow_01_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Bsc_Glow_02_Fi",
+      "original": "Textures/Original/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png",
+      "mask": "Textures/Masks/Bsc_Glow_02_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Bsc_Glow_04_Fi",
+      "original": "Textures/Original/Bsc_Glow_04_Fi/Bsc_Glow_04_Fi.png",
+      "mask": "Textures/Masks/Bsc_Glow_04_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Chip",
+      "original": "Textures/Original/Chip/Chip.png",
+      "mask": "Textures/Masks/Chip.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "CircleGlow",
+      "original": "Textures/Original/CircleGlow/CircleGlow.png",
+      "mask": "Textures/Masks/CircleGlow.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Circle_00_Fi",
+      "original": "Textures/Original/Circle_00_Fi/Circle_00_Fi.png",
+      "mask": "Textures/Masks/Circle_00_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Circle_00_Nrm",
+      "original": "Textures/Original/Circle_00_Nrm/Circle_00_Nrm.png",
+      "mask": "Textures/Masks/Circle_00_Nrm.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Circle_Fia",
+      "original": "Textures/Original/Circle_Fia/Circle_Fia.png",
+      "mask": "Textures/Masks/Circle_Fia.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Debris30",
+      "original": "Textures/Original/Debris30/Debris30.png",
+      "mask": "Textures/Masks/Debris30.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "DebrisNrm30",
+      "original": "Textures/Original/DebrisNrm30/DebrisNrm30.png",
+      "mask": "Textures/Masks/DebrisNrm30.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Debris_Prim_Fi",
+      "original": "Textures/Original/Debris_Prim_Fi/Debris_Prim_Fi.png",
+      "mask": "Textures/Masks/Debris_Prim_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Debris_Prim_Gray_Fi",
+      "original": "Textures/Original/Debris_Prim_Gray_Fi/Debris_Prim_Gray_Fi.png",
+      "mask": "Textures/Masks/Debris_Prim_Gray_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Debris_S_Fia",
+      "original": "Textures/Original/Debris_S_Fia/Debris_S_Fia.png",
+      "mask": "Textures/Masks/Debris_S_Fia.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Debris_S_Nrm",
+      "original": "Textures/Original/Debris_S_Nrm/Debris_S_Nrm.png",
+      "mask": "Textures/Masks/Debris_S_Nrm.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Dissolve_Sub_Fi",
+      "original": "Textures/Original/Dissolve_Sub_Fi/Dissolve_Sub_Fi.png",
+      "mask": "Textures/Masks/Dissolve_Sub_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Eclipse",
+      "original": "Textures/Original/Eclipse/Eclipse.png",
+      "mask": "Textures/Masks/Eclipse.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "ElectricRepeat_01_Fi",
+      "original": "Textures/Original/ElectricRepeat_01_Fi/ElectricRepeat_01_Fi.png",
+      "mask": "Textures/Masks/ElectricRepeat_01_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "EnemySmoke_01_Fca",
+      "original": "Textures/Original/EnemySmoke_01_Fca/EnemySmoke_01_Fca.png",
+      "mask": "Textures/Masks/EnemySmoke_01_Fca.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "FLeaves_Alb",
+      "original": "Textures/Original/FLeaves_Alb/FLeaves_Alb.png",
+      "mask": "Textures/Masks/FLeaves_Alb.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "FLeaves_Nrm",
+      "original": "Textures/Original/FLeaves_Nrm/FLeaves_Nrm.png",
+      "mask": "Textures/Masks/FLeaves_Nrm.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Firechip00",
+      "original": "Textures/Original/Firechip00/Firechip00.png",
+      "mask": "Textures/Masks/Firechip00.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "FlawExpand",
+      "original": "Textures/Original/FlawExpand/FlawExpand.png",
+      "mask": "Textures/Masks/FlawExpand.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "FlawTairyu",
+      "original": "Textures/Original/FlawTairyu/FlawTairyu.png",
+      "mask": "Textures/Masks/FlawTairyu.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "FlawUzu_03",
+      "original": "Textures/Original/FlawUzu_03/FlawUzu_03.png",
+      "mask": "Textures/Masks/FlawUzu_03.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "FlowSwirl",
+      "original": "Textures/Original/FlowSwirl/FlowSwirl.png",
+      "mask": "Textures/Masks/FlowSwirl.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "FootPrint",
+      "original": "Textures/Original/FootPrint/FootPrint.png",
+      "mask": "Textures/Masks/FootPrint.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "FootPrint_Nrm",
+      "original": "Textures/Original/FootPrint_Nrm/FootPrint_Nrm.png",
+      "mask": "Textures/Masks/FootPrint_Nrm.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "FootPrint_Water",
+      "original": "Textures/Original/FootPrint_Water/FootPrint_Water.png",
+      "mask": "Textures/Masks/FootPrint_Water.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Fracture30_Alb",
+      "original": "Textures/Original/Fracture30_Alb/Fracture30_Alb.png",
+      "mask": "Textures/Masks/Fracture30_Alb.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Fracture30_Nrm",
+      "original": "Textures/Original/Fracture30_Nrm/Fracture30_Nrm.png",
+      "mask": "Textures/Masks/Fracture30_Nrm.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Glow06",
+      "original": "Textures/Original/Glow06/Glow06.png",
+      "mask": "Textures/Masks/Glow06.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Gradation_mask_v02_001",
+      "original": "Textures/Original/Gradation_mask_v02_001/Gradation_mask_v02_001.png",
+      "mask": "Textures/Masks/Gradation_mask_v02_001.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "GrassTexA",
+      "original": "Textures/Original/GrassTexA/GrassTexA.png",
+      "mask": "Textures/Masks/GrassTexA.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "HazeMask",
+      "original": "Textures/Original/HazeMask/HazeMask.png",
+      "mask": "Textures/Masks/HazeMask.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "HugeSmokeTexA_Alb",
+      "original": "Textures/Original/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png",
+      "mask": "Textures/Masks/HugeSmokeTexA_Alb.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "ISplash01",
+      "original": "Textures/Original/ISplash01/ISplash01.png",
+      "mask": "Textures/Masks/ISplash01.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "ISplashMask01",
+      "original": "Textures/Original/ISplashMask01/ISplashMask01.png",
+      "mask": "Textures/Masks/ISplashMask01.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "IndRipple_Ring",
+      "original": "Textures/Original/IndRipple_Ring/IndRipple_Ring.png",
+      "mask": "Textures/Masks/IndRipple_Ring.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "IndRipple_Ring_Narrow",
+      "original": "Textures/Original/IndRipple_Ring_Narrow/IndRipple_Ring_Narrow.png",
+      "mask": "Textures/Masks/IndRipple_Ring_Narrow.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "IndWarp01",
+      "original": "Textures/Original/IndWarp01/IndWarp01.png",
+      "mask": "Textures/Masks/IndWarp01.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "IndWarp03",
+      "original": "Textures/Original/IndWarp03/IndWarp03.png",
+      "mask": "Textures/Masks/IndWarp03.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "KaitenGiri",
+      "original": "Textures/Original/KaitenGiri/KaitenGiri.png",
+      "mask": "Textures/Masks/KaitenGiri.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "KaitenGiri_02",
+      "original": "Textures/Original/KaitenGiri_02/KaitenGiri_02.png",
+      "mask": "Textures/Masks/KaitenGiri_02.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Leaf_Maple_Alb",
+      "original": "Textures/Original/Leaf_Maple_Alb/Leaf_Maple_Alb.png",
+      "mask": "Textures/Masks/Leaf_Maple_Alb.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Leaf_Maple_Nrm",
+      "original": "Textures/Original/Leaf_Maple_Nrm/Leaf_Maple_Nrm.png",
+      "mask": "Textures/Masks/Leaf_Maple_Nrm.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "LineSpark",
+      "original": "Textures/Original/LineSpark/LineSpark.png",
+      "mask": "Textures/Masks/LineSpark.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "MaskInverse",
+      "original": "Textures/Original/MaskInverse/MaskInverse.png",
+      "mask": "Textures/Masks/MaskInverse.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "MasterSwordGlow",
+      "original": "Textures/Original/MasterSwordGlow/MasterSwordGlow.png",
+      "mask": "Textures/Masks/MasterSwordGlow.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "MiasmaTentacle_04_Fia",
+      "original": "Textures/Original/MiasmaTentacle_04_Fia/MiasmaTentacle_04_Fia.png",
+      "mask": "Textures/Masks/MiasmaTentacle_04_Fia.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Mist01",
+      "original": "Textures/Original/Mist01/Mist01.png",
+      "mask": "Textures/Masks/Mist01.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "MountainCloud",
+      "original": "Textures/Original/MountainCloud/MountainCloud.png",
+      "mask": "Textures/Masks/MountainCloud.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "MudRep_Alb",
+      "original": "Textures/Original/MudRep_Alb/MudRep_Alb.png",
+      "mask": "Textures/Masks/MudRep_Alb.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "MudRep_Nrm",
+      "original": "Textures/Original/MudRep_Nrm/MudRep_Nrm.png",
+      "mask": "Textures/Masks/MudRep_Nrm.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Ofx_Line",
+      "original": "Textures/Original/Ofx_Line/Ofx_Line.png",
+      "mask": "Textures/Masks/Ofx_Line.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "PrimDebris_Nrm",
+      "original": "Textures/Original/PrimDebris_Nrm/PrimDebris_Nrm.png",
+      "mask": "Textures/Masks/PrimDebris_Nrm.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "RockFragments_Alb",
+      "original": "Textures/Original/RockFragments_Alb/RockFragments_Alb.png",
+      "mask": "Textures/Masks/RockFragments_Alb.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "RockFragments_Nrm",
+      "original": "Textures/Original/RockFragments_Nrm/RockFragments_Nrm.png",
+      "mask": "Textures/Masks/RockFragments_Nrm.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "ShockBill",
+      "original": "Textures/Original/ShockBill/ShockBill.png",
+      "mask": "Textures/Masks/ShockBill.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "ShockWave_1",
+      "original": "Textures/Original/ShockWave_1/ShockWave_1.png",
+      "mask": "Textures/Masks/ShockWave_1.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Slime",
+      "original": "Textures/Original/Slime/Slime.png",
+      "mask": "Textures/Masks/Slime.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Sludge_Base_Fca",
+      "original": "Textures/Original/Sludge_Base_Fca/Sludge_Base_Fca.png",
+      "mask": "Textures/Masks/Sludge_Base_Fca.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Smoke02",
+      "original": "Textures/Original/Smoke02/Smoke02.png",
+      "mask": "Textures/Masks/Smoke02.png",
+      "columns": 2,
+      "rows": 2,
+      "frames": 4,
+      "randomFrame": true
+    },
+    {
+      "name": "Smoke_01_Fia",
+      "original": "Textures/Original/Smoke_01_Fia/Smoke_01_Fia.png",
+      "mask": "Textures/Masks/Smoke_01_Fia.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Smoke_Watercolor00",
+      "original": "Textures/Original/Smoke_Watercolor00/Smoke_Watercolor00.png",
+      "mask": "Textures/Masks/Smoke_Watercolor00.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "SnowChip_Fi",
+      "original": "Textures/Original/SnowChip_Fi/SnowChip_Fi.png",
+      "mask": "Textures/Masks/SnowChip_Fi.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "SnowDebris30",
+      "original": "Textures/Original/SnowDebris30/SnowDebris30.png",
+      "mask": "Textures/Masks/SnowDebris30.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Spark_Center",
+      "original": "Textures/Original/Spark_Center/Spark_Center.png",
+      "mask": "Textures/Masks/Spark_Center.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Spike",
+      "original": "Textures/Original/Spike/Spike.png",
+      "mask": "Textures/Masks/Spike.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Spike_3",
+      "original": "Textures/Original/Spike_3/Spike_3.png",
+      "mask": "Textures/Masks/Spike_3.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Stardust_Fia",
+      "original": "Textures/Original/Stardust_Fia/Stardust_Fia.png",
+      "mask": "Textures/Masks/Stardust_Fia.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "SwordRotate",
+      "original": "Textures/Original/SwordRotate/SwordRotate.png",
+      "mask": "Textures/Masks/SwordRotate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "ThinSmoke_L_Fca",
+      "original": "Textures/Original/ThinSmoke_L_Fca/ThinSmoke_L_Fca_Atlas.png",
+      "mask": "Textures/Masks/ThinSmoke_L_Fca.png",
+      "columns": 2,
+      "rows": 2,
+      "frames": 4
+    },
+    {
+      "name": "TorchMask",
+      "original": "Textures/Original/TorchMask/TorchMask.png",
+      "mask": "Textures/Masks/TorchMask.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "WaterFoam04",
+      "original": "Textures/Original/WaterFoam04/WaterFoam04.png",
+      "mask": "Textures/Masks/WaterFoam04.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "WaterPtcl00",
+      "original": "Textures/Original/WaterPtcl00/WaterPtcl00.png",
+      "mask": "Textures/Masks/WaterPtcl00.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "WaterSplash01",
+      "original": "Textures/Original/WaterSplash01/WaterSplash01.png",
+      "mask": "Textures/Masks/WaterSplash01.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "WaterSplash01_Nrm",
+      "original": "Textures/Original/WaterSplash01_Nrm/WaterSplash01_Nrm.png",
+      "mask": "Textures/Masks/WaterSplash01_Nrm.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "WaterSplash02",
+      "original": "Textures/Original/WaterSplash02/WaterSplash02.png",
+      "mask": "Textures/Masks/WaterSplash02.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "Wood00",
+      "original": "Textures/Original/Wood00/Wood00.png",
+      "mask": "Textures/Masks/Wood00.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "flash",
+      "original": "Textures/Original/flash/flash.png",
+      "mask": "Textures/Masks/flash.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "gradation",
+      "original": "Textures/Original/gradation/gradation.png",
+      "mask": "Textures/Masks/gradation.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "light_ray_flat",
+      "original": "Textures/Original/light_ray_flat/light_ray_flat.png",
+      "mask": "Textures/Masks/light_ray_flat.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    },
+    {
+      "name": "stripeMask01",
+      "original": "Textures/Original/stripeMask01/stripeMask01.png",
+      "mask": "Textures/Masks/stripeMask01.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 1
+    }
+  ],
+  "audio": [
+    {
+      "name": "Mt_Soil_Pl_Jump_00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_Jump_00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_Jump_01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_Jump_01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_LandWeak_00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_LandWeak_00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveFast_HeelAccent00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveFast_HeelAccent00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveFast_HeelL00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveFast_HeelL00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveFast_HeelL01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveFast_HeelL01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveFast_HeelR00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveFast_HeelR00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveFast_HeelR01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveFast_HeelR01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveFast_ToeL00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveFast_ToeL00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveFast_ToeL01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveFast_ToeL01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveFast_ToeR00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveFast_ToeR00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveFast_ToeR01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveFast_ToeR01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveNaked_Accent00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveNaked_Accent00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveNaked_L00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveNaked_L00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveNaked_L01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveNaked_L01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveNaked_R00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveNaked_R00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveNaked_R01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveNaked_R01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveNormal_HeelAccent00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveNormal_HeelAccent00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveSlow_HeelAccent00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveSlow_HeelAccent00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveSlow_HeelL00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveSlow_HeelL00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveSlow_HeelL01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveSlow_HeelL01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveSlow_HeelR00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveSlow_HeelR00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveSlow_HeelR01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveSlow_HeelR01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveSlow_ToeL00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveSlow_ToeL00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveSlow_ToeL01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveSlow_ToeL01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveSlow_ToeR00",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveSlow_ToeR00.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_Soil_Pl_MoveSlow_ToeR01",
+      "wav": "Audio/Movement/Soil/Mt_Soil_Pl_MoveSlow_ToeR01.wav",
+      "group": "Movement/Soil"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_Jump_00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_Jump_00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_Jump_01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_Jump_01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_LandMiddle_00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_LandMiddle_00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_LandMiddle_01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_LandMiddle_01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_LandStrong_00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_LandStrong_00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_LandWeak_00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_LandWeak_00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_LandWeak_01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_LandWeak_01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveFast_HeelAccent00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveFast_HeelAccent00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveFast_HeelL00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveFast_HeelL00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveFast_HeelL01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveFast_HeelL01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveFast_HeelR00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveFast_HeelR00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveFast_HeelR01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveFast_HeelR01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveFast_ToeL00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveFast_ToeL00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveFast_ToeL01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveFast_ToeL01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveFast_ToeR00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveFast_ToeR00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveFast_ToeR01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveFast_ToeR01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveNaked_Accent00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveNaked_Accent00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveNaked_L00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveNaked_L00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveNaked_L01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveNaked_L01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveNaked_R00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveNaked_R00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveNaked_R01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveNaked_R01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveSlow_HeelAccent00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveSlow_HeelAccent00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveSlow_HeelL00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveSlow_HeelL00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveSlow_HeelL01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveSlow_HeelL01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveSlow_HeelR00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveSlow_HeelR00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveSlow_HeelR01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveSlow_HeelR01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveSlow_ToeL00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveSlow_ToeL00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveSlow_ToeL01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveSlow_ToeL01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveSlow_ToeR00",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveSlow_ToeR00.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_SoilSoft_Pl_MoveSlow_ToeR01",
+      "wav": "Audio/Movement/SoilSoft/Mt_SoilSoft_Pl_MoveSlow_ToeR01.wav",
+      "group": "Movement/SoilSoft"
+    },
+    {
+      "name": "Mt_Stone_Pl_LandMiddle_00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_LandMiddle_00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_LandWeak_00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_LandWeak_00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_LandWeak_01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_LandWeak_01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveFast_HeelAccent00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_HeelAccent00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveFast_HeelL00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_HeelL00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveFast_HeelL01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_HeelL01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveFast_HeelR00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_HeelR00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveFast_HeelR01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_HeelR01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveFast_ToeL00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_ToeL00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveFast_ToeL01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_ToeL01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveFast_ToeR00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_ToeR00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveFast_ToeR01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_ToeR01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveNaked_Accent00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveNaked_Accent00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveNaked_L00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveNaked_L00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveNaked_L01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveNaked_L01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveNaked_R00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveNaked_R00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveNaked_R01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveNaked_R01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveSlow_HeelAccent00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_HeelAccent00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveSlow_HeelL00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_HeelL00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveSlow_HeelL01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_HeelL01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveSlow_HeelR00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_HeelR00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveSlow_HeelR01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_HeelR01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveSlow_ToeL00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_ToeL00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveSlow_ToeL01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_ToeL01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveSlow_ToeR00",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_ToeR00.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_Stone_Pl_MoveSlow_ToeR01",
+      "wav": "Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_ToeR01.wav",
+      "group": "Movement/Stone"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_Jump_00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_Jump_00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_Jump_01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_Jump_01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_LandMiddle_00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_LandMiddle_00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_LandMiddle_01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_LandMiddle_01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_LandStrong_00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_LandStrong_00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_LandWeak_00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_LandWeak_00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_LandWeak_01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_LandWeak_01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveFast_HeelAccent00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveFast_HeelAccent00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveFast_HeelL00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveFast_HeelL00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveFast_HeelL01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveFast_HeelL01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveFast_HeelR00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveFast_HeelR00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveFast_HeelR01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveFast_HeelR01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveFast_ToeL00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveFast_ToeL00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveFast_ToeL01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveFast_ToeL01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveFast_ToeR00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveFast_ToeR00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveFast_ToeR01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveFast_ToeR01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveNaked_Accent00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveNaked_Accent00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveNaked_L00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveNaked_L00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveNaked_L01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveNaked_L01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveNaked_R00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveNaked_R00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveNaked_R01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveNaked_R01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveSlow_HeelAccent00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveSlow_HeelAccent00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveSlow_HeelL00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveSlow_HeelL00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveSlow_HeelL01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveSlow_HeelL01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveSlow_HeelR00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveSlow_HeelR00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveSlow_HeelR01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveSlow_HeelR01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveSlow_ToeL00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveSlow_ToeL00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveSlow_ToeL01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveSlow_ToeL01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveSlow_ToeR00",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveSlow_ToeR00.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_StoneLight_Pl_MoveSlow_ToeR01",
+      "wav": "Audio/Movement/StoneLight/Mt_StoneLight_Pl_MoveSlow_ToeR01.wav",
+      "group": "Movement/StoneLight"
+    },
+    {
+      "name": "Mt_Sand_Pl_Jump_00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_Jump_00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_Jump_01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_Jump_01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_LandMiddle_00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_LandMiddle_00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_LandMiddle_01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_LandMiddle_01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_LandStrong_00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_LandStrong_00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_LandWeak_00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_LandWeak_00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_LandWeak_01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_LandWeak_01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveFast_HeelAccent00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveFast_HeelAccent00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveFast_HeelL00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveFast_HeelL00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveFast_HeelL01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveFast_HeelL01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveFast_HeelR00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveFast_HeelR00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveFast_HeelR01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveFast_HeelR01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveFast_ToeL00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveFast_ToeL00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveFast_ToeL01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveFast_ToeL01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveFast_ToeR00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveFast_ToeR00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveFast_ToeR01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveFast_ToeR01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveNaked_Accent00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveNaked_Accent00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveNaked_L00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveNaked_L00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveNaked_L01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveNaked_L01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveNaked_R00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveNaked_R00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveNaked_R01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveNaked_R01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveSlow_HeelAccent00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveSlow_HeelAccent00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveSlow_HeelL00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveSlow_HeelL00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveSlow_HeelL01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveSlow_HeelL01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveSlow_HeelR00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveSlow_HeelR00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveSlow_HeelR01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveSlow_HeelR01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveSlow_ToeL00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveSlow_ToeL00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveSlow_ToeL01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveSlow_ToeL01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveSlow_ToeR00",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveSlow_ToeR00.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Sand_Pl_MoveSlow_ToeR01",
+      "wav": "Audio/Movement/Sand/Mt_Sand_Pl_MoveSlow_ToeR01.wav",
+      "group": "Movement/Sand"
+    },
+    {
+      "name": "Mt_Snow_Pl_Jump_00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_Jump_00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_LandMiddle_00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_LandMiddle_00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_LandMiddle_01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_LandMiddle_01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_LandStrong_00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_LandStrong_00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveFast_HeelAccent00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveFast_HeelAccent00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveFast_HeelL00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveFast_HeelL00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveFast_HeelL01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveFast_HeelL01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveFast_HeelR00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveFast_HeelR00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveFast_HeelR01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveFast_HeelR01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveFast_ToeL00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveFast_ToeL00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveFast_ToeL01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveFast_ToeL01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveFast_ToeR00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveFast_ToeR00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveFast_ToeR01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveFast_ToeR01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveNaked_Accent00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveNaked_Accent00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveNaked_L00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveNaked_L00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveNaked_L01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveNaked_L01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveNaked_R00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveNaked_R00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveNaked_R01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveNaked_R01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveSlow_HeelAccent00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveSlow_HeelAccent00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveSlow_HeelL00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveSlow_HeelL00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveSlow_HeelL01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveSlow_HeelL01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveSlow_HeelR00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveSlow_HeelR00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveSlow_HeelR01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveSlow_HeelR01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveSlow_ToeL00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveSlow_ToeL00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveSlow_ToeL01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveSlow_ToeL01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveSlow_ToeR00",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveSlow_ToeR00.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Snow_Pl_MoveSlow_ToeR01",
+      "wav": "Audio/Movement/Snow/Mt_Snow_Pl_MoveSlow_ToeR01.wav",
+      "group": "Movement/Snow"
+    },
+    {
+      "name": "Mt_Grass_Pl_Jump_00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_Jump_00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_LandMiddle_00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_LandMiddle_00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_LandMiddle_01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_LandMiddle_01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_LandStrong_00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_LandStrong_00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_LandWeak_00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_LandWeak_00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_LandWeak_01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_LandWeak_01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveFast_HeelAccent00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveFast_HeelAccent00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveFast_HeelL00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveFast_HeelL00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveFast_HeelL01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveFast_HeelL01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveFast_HeelR00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveFast_HeelR00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveFast_HeelR01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveFast_HeelR01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveFast_ToeL00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveFast_ToeL00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveFast_ToeL01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveFast_ToeL01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveFast_ToeR00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveFast_ToeR00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveFast_ToeR01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveFast_ToeR01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveNaked_Accent00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveNaked_Accent00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveNaked_L00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveNaked_L00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveNaked_L01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveNaked_L01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveNaked_R00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveNaked_R00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveNaked_R01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveNaked_R01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveSlow_HeelAccent00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveSlow_HeelAccent00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveSlow_HeelL00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveSlow_HeelL00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveSlow_HeelL01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveSlow_HeelL01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveSlow_HeelR00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveSlow_HeelR00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveSlow_HeelR01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveSlow_HeelR01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveSlow_ToeL00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveSlow_ToeL00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveSlow_ToeL01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveSlow_ToeL01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveSlow_ToeR00",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveSlow_ToeR00.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Grass_Pl_MoveSlow_ToeR01",
+      "wav": "Audio/Movement/Grass/Mt_Grass_Pl_MoveSlow_ToeR01.wav",
+      "group": "Movement/Grass"
+    },
+    {
+      "name": "Mt_Wood_Pl_LandMiddle_00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_LandMiddle_00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveFast_HeelAccent00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveFast_HeelAccent00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveFast_HeelL00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveFast_HeelL00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveFast_HeelL01",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveFast_HeelL01.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveFast_HeelR00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveFast_HeelR00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveFast_HeelR01",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveFast_HeelR01.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveFast_ToeL00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveFast_ToeL00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveFast_ToeL01",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveFast_ToeL01.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveFast_ToeR00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveFast_ToeR00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveFast_ToeR01",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveFast_ToeR01.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveNaked_Accent00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveNaked_Accent00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveNaked_L00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveNaked_L00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveNaked_L01",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveNaked_L01.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveNaked_R00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveNaked_R00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveNaked_R01",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveNaked_R01.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveSlow_HeelAccent00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveSlow_HeelAccent00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveSlow_HeelL00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveSlow_HeelL00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveSlow_HeelL01",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveSlow_HeelL01.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveSlow_HeelR00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveSlow_HeelR00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveSlow_HeelR01",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveSlow_HeelR01.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveSlow_ToeL00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveSlow_ToeL00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveSlow_ToeL01",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveSlow_ToeL01.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveSlow_ToeR00",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveSlow_ToeR00.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Wood_Pl_MoveSlow_ToeR01",
+      "wav": "Audio/Movement/Wood/Mt_Wood_Pl_MoveSlow_ToeR01.wav",
+      "group": "Movement/Wood"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveFast_HeelAccent00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveFast_HeelAccent00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveFast_HeelL00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveFast_HeelL00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveFast_HeelL01",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveFast_HeelL01.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveFast_HeelR00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveFast_HeelR00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveFast_HeelR01",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveFast_HeelR01.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveFast_ToeL00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveFast_ToeL00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveFast_ToeL01",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveFast_ToeL01.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveFast_ToeR00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveFast_ToeR00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveFast_ToeR01",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveFast_ToeR01.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveNaked_Accent00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveNaked_Accent00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveNaked_L00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveNaked_L00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveNaked_L01",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveNaked_L01.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveNaked_R00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveNaked_R00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveNaked_R01",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveNaked_R01.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveSlow_HeelAccent00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveSlow_HeelAccent00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveSlow_HeelL00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveSlow_HeelL00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveSlow_HeelL01",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveSlow_HeelL01.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveSlow_HeelR00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveSlow_HeelR00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveSlow_HeelR01",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveSlow_HeelR01.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveSlow_ToeL00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveSlow_ToeL00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveSlow_ToeL01",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveSlow_ToeL01.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveSlow_ToeR00",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveSlow_ToeR00.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "Mt_Metal_Pl_MoveSlow_ToeR01",
+      "wav": "Audio/Movement/Metal/Mt_Metal_Pl_MoveSlow_ToeR01.wav",
+      "group": "Movement/Metal"
+    },
+    {
+      "name": "EnemyHit_Critical",
+      "wav": "Audio/Attack/Hits/EnemyHit_Critical.wav",
+      "group": "Attack/Hits"
+    },
+    {
+      "name": "Hit_Player_damage_01",
+      "wav": "Audio/Attack/Hits/Hit_Player_damage_01.wav",
+      "group": "Attack/Hits"
+    },
+    {
+      "name": "Hit_Player_damage_02",
+      "wav": "Audio/Attack/Hits/Hit_Player_damage_02.wav",
+      "group": "Attack/Hits"
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_L_Sharp_Metal_00",
+      "wav": "Audio/Attack/Swings/NSword_WhooshFinish_Player_L_Sharp_Metal_00.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_M_Sharp_Metal_00",
+      "wav": "Audio/Attack/Swings/NSword_WhooshFinish_Player_M_Sharp_Metal_00.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_S_Sharp_Metal_00",
+      "wav": "Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_XL_Sharp_Metal_00",
+      "wav": "Audio/Attack/Swings/NSword_WhooshFinish_Player_XL_Sharp_Metal_00.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Sharp_Metal_00",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_L_Sharp_Metal_00.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Sharp_Metal_01",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_L_Sharp_Metal_01.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Sharp_Metal_02",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_L_Sharp_Metal_02.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Sharp_Metal_00",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_M_Sharp_Metal_00.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Sharp_Metal_01",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_M_Sharp_Metal_01.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Sharp_Metal_02",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_M_Sharp_Metal_02.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Sharp_Metal_00",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_00.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Sharp_Metal_01",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_01.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Sharp_Metal_02",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_02.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Sharp_Metal_00",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_XL_Sharp_Metal_00.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Sharp_Metal_01",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_XL_Sharp_Metal_01.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Sharp_Metal_02",
+      "wav": "Audio/Attack/Swings/NSword_Whoosh_Player_XL_Sharp_Metal_02.wav",
+      "group": "Attack/Swings"
+    },
+    {
+      "name": "Weapon_Sword_Metal_Equip00",
+      "wav": "Audio/Attack/Equip/Weapon_Sword_Metal_Equip00.wav",
+      "group": "Attack/Equip"
+    },
+    {
+      "name": "Weapon_Sword_Metal_Equip01",
+      "wav": "Audio/Attack/Equip/Weapon_Sword_Metal_Equip01.wav",
+      "group": "Attack/Equip"
+    },
+    {
+      "name": "Weapon_Sword_Metal_Equip02",
+      "wav": "Audio/Attack/Equip/Weapon_Sword_Metal_Equip02.wav",
+      "group": "Attack/Equip"
+    },
+    {
+      "name": "Weapon_Sword_Metal_UnEquip00",
+      "wav": "Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip00.wav",
+      "group": "Attack/Equip"
+    },
+    {
+      "name": "Weapon_Sword_Metal_UnEquip01",
+      "wav": "Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip01.wav",
+      "group": "Attack/Equip"
+    },
+    {
+      "name": "Weapon_Sword_Metal_UnEquip02",
+      "wav": "Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip02.wav",
+      "group": "Attack/Equip"
+    },
+    {
+      "name": "Hit_Obj_Stone_Metal_00",
+      "wav": "Audio/Attack/Hits/Hit_Obj_Stone_Metal_00.wav",
+      "group": "Attack/Hits"
+    },
+    {
+      "name": "Hit_Obj_Wood_Metal_00",
+      "wav": "Audio/Attack/Hits/Hit_Obj_Wood_Metal_00.wav",
+      "group": "Attack/Hits"
+    },
+    {
+      "name": "Hit_Obj_Wood_Metal_01",
+      "wav": "Audio/Attack/Hits/Hit_Obj_Wood_Metal_01.wav",
+      "group": "Attack/Hits"
+    },
+    {
+      "name": "Hit_Obj_Metal_Metal_00",
+      "wav": "Audio/Attack/Hits/Hit_Obj_Metal_Metal_00.wav",
+      "group": "Attack/Hits"
+    },
+    {
+      "name": "Hit_Obj_Metal_Metal_01",
+      "wav": "Audio/Attack/Hits/Hit_Obj_Metal_Metal_01.wav",
+      "group": "Attack/Hits"
+    }
+  ],
+  "prefabs": [
+    {
+      "name": "SwordSlash",
+      "group": "Attack",
+      "kind": "Slash",
+      "texture": "Blur",
+      "sourceEffectNames": [
+        "WeaponBlur_Sword"
+      ],
+      "loop": false,
+      "duration": 0.25,
+      "lifetimeMin": 0.16,
+      "lifetimeMax": 0.22,
+      "sizeMin": 1,
+      "sizeMax": 1,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        0.86,
+        0.93,
+        1.0,
+        0.9
+      ],
+      "audioNames": [
+        "NSword_Whoosh_Player_S_Sharp_Metal_00",
+        "NSword_Whoosh_Player_S_Sharp_Metal_01",
+        "NSword_Whoosh_Player_S_Sharp_Metal_02"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "MasterSwordSlash",
+      "group": "Attack",
+      "kind": "Slash",
+      "texture": "Blur",
+      "sourceEffectNames": [
+        "Blur_MasterSword"
+      ],
+      "loop": false,
+      "duration": 0.25,
+      "lifetimeMin": 0.16,
+      "lifetimeMax": 0.22,
+      "sizeMin": 1,
+      "sizeMax": 1,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        0.3,
+        0.73,
+        1.0,
+        0.9
+      ],
+      "audioNames": [
+        "NSword_Whoosh_Player_M_Sharp_Metal_00",
+        "NSword_Whoosh_Player_M_Sharp_Metal_01",
+        "NSword_Whoosh_Player_M_Sharp_Metal_02"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "MasterSwordTrueSlash",
+      "group": "Attack",
+      "kind": "Slash",
+      "texture": "Blur",
+      "sourceEffectNames": [
+        "Blur_MasterSword_True"
+      ],
+      "loop": false,
+      "duration": 0.25,
+      "lifetimeMin": 0.16,
+      "lifetimeMax": 0.22,
+      "sizeMin": 1,
+      "sizeMax": 1,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        0.35,
+        0.9,
+        1.0,
+        1.0
+      ],
+      "audioNames": [
+        "NSword_Whoosh_Player_M_Sharp_Metal_00",
+        "NSword_Whoosh_Player_M_Sharp_Metal_01",
+        "NSword_Whoosh_Player_M_Sharp_Metal_02"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "SwordChargedSpin",
+      "group": "Attack",
+      "kind": "Slash",
+      "texture": "SwordRotate",
+      "sourceEffectNames": [
+        "SwordRotate"
+      ],
+      "loop": false,
+      "duration": 0.4,
+      "lifetimeMin": 0.28,
+      "lifetimeMax": 0.36,
+      "sizeMin": 1.3,
+      "sizeMax": 1.3,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        0.55,
+        0.82,
+        1,
+        0.9
+      ],
+      "audioNames": [
+        "NSword_WhooshFinish_Player_L_Sharp_Metal_00"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "HitSpark",
+      "group": "Attack",
+      "kind": "Impact",
+      "texture": "LineSpark",
+      "sourceEffectNames": [
+        "RctHit_Sword_Quick"
+      ],
+      "loop": false,
+      "duration": 0.65,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.35,
+      "sizeMin": 0.025,
+      "sizeMax": 0.06,
+      "speedMin": 1.2,
+      "speedMax": 3.2,
+      "gravity": 0.45,
+      "radius": 0.035,
+      "count": 18,
+      "rate": 0,
+      "color": [
+        1,
+        0.81,
+        0.37,
+        1
+      ],
+      "audioNames": [
+        "Hit_Player_damage_01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "HitCritical",
+      "group": "Attack",
+      "kind": "Impact",
+      "texture": "light_ray_flat",
+      "sourceEffectNames": [
+        "Hit_Critical"
+      ],
+      "loop": false,
+      "duration": 0.65,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.35,
+      "sizeMin": 0.025,
+      "sizeMax": 0.06,
+      "speedMin": 1.8,
+      "speedMax": 4.0,
+      "gravity": 0.45,
+      "radius": 0.035,
+      "count": 28,
+      "rate": 0,
+      "color": [
+        0.8,
+        0.94,
+        1,
+        1
+      ],
+      "audioNames": [
+        "EnemyHit_Critical"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "HitStone",
+      "group": "Attack",
+      "kind": "Debris",
+      "texture": "Debris_Prim_Gray_Fi",
+      "sourceEffectNames": [
+        "RctHit_Crack_Stone"
+      ],
+      "loop": false,
+      "duration": 0.65,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.35,
+      "sizeMin": 0.025,
+      "sizeMax": 0.06,
+      "speedMin": 0.8,
+      "speedMax": 2.2,
+      "gravity": 0.45,
+      "radius": 0.035,
+      "count": 12,
+      "rate": 0,
+      "color": [
+        0.72,
+        0.72,
+        0.7,
+        0.9
+      ],
+      "audioNames": [
+        "Hit_Obj_Stone_Metal_00"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "HitWood",
+      "group": "Attack",
+      "kind": "Debris",
+      "texture": "Wood00",
+      "sourceEffectNames": [
+        "RctHit_Crack_Wood"
+      ],
+      "loop": false,
+      "duration": 0.65,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.35,
+      "sizeMin": 0.025,
+      "sizeMax": 0.06,
+      "speedMin": 0.8,
+      "speedMax": 2.0,
+      "gravity": 0.45,
+      "radius": 0.035,
+      "count": 12,
+      "rate": 0,
+      "color": [
+        0.64,
+        0.41,
+        0.2,
+        0.9
+      ],
+      "audioNames": [
+        "Hit_Obj_Wood_Metal_00",
+        "Hit_Obj_Wood_Metal_01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "HitMetal",
+      "group": "Attack",
+      "kind": "Impact",
+      "texture": "LineSpark",
+      "sourceEffectNames": [
+        "RctHit_Crack_Metal"
+      ],
+      "loop": false,
+      "duration": 0.65,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.35,
+      "sizeMin": 0.025,
+      "sizeMax": 0.06,
+      "speedMin": 1.5,
+      "speedMax": 3.8,
+      "gravity": 0.45,
+      "radius": 0.035,
+      "count": 20,
+      "rate": 0,
+      "color": [
+        1,
+        0.72,
+        0.25,
+        1
+      ],
+      "audioNames": [
+        "Hit_Obj_Metal_Metal_00",
+        "Hit_Obj_Metal_Metal_01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "MasterSwordGlow",
+      "group": "Attack",
+      "kind": "Glow",
+      "texture": "MasterSwordGlow",
+      "sourceEffectNames": [
+        "MasterSwordGlow"
+      ],
+      "loop": true,
+      "duration": 1,
+      "lifetimeMin": 1,
+      "lifetimeMax": 1,
+      "sizeMin": 0.8,
+      "sizeMax": 0.8,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        0.2,
+        0.65,
+        1,
+        0.6
+      ],
+      "audioNames": [],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "SwordDraw",
+      "group": "Attack",
+      "kind": "Audio",
+      "texture": "Blur",
+      "sourceEffectNames": [],
+      "loop": false,
+      "duration": 1,
+      "lifetimeMin": 0.95,
+      "lifetimeMax": 0.95,
+      "sizeMin": 0,
+      "sizeMax": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "audioNames": [
+        "Weapon_Sword_Metal_Equip00",
+        "Weapon_Sword_Metal_Equip01",
+        "Weapon_Sword_Metal_Equip02"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "SwordSheath",
+      "group": "Attack",
+      "kind": "Audio",
+      "texture": "Blur",
+      "sourceEffectNames": [],
+      "loop": false,
+      "duration": 1,
+      "lifetimeMin": 0.95,
+      "lifetimeMax": 0.95,
+      "sizeMin": 0,
+      "sizeMax": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "audioNames": [
+        "Weapon_Sword_Metal_UnEquip00",
+        "Weapon_Sword_Metal_UnEquip01",
+        "Weapon_Sword_Metal_UnEquip02"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Walk_Sand",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Spark_Center",
+      "sourceEffectNames": [
+        "Ply_FootEffect_Sand"
+      ],
+      "loop": true,
+      "duration": 0.45,
+      "lifetimeMin": 0.2,
+      "lifetimeMax": 0.48,
+      "sizeMin": 0.025,
+      "sizeMax": 0.08,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "gravity": 0.2,
+      "radius": 0.08,
+      "count": 6,
+      "rate": 10,
+      "color": [
+        0.78,
+        0.66,
+        0.43,
+        0.6
+      ],
+      "audioNames": [
+        "Mt_Sand_Pl_MoveSlow_HeelL00",
+        "Mt_Sand_Pl_MoveSlow_HeelL01",
+        "Mt_Sand_Pl_MoveSlow_HeelR00",
+        "Mt_Sand_Pl_MoveSlow_HeelR01"
+      ],
+      "audioInterval": 0.45,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Run_Sand",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Spark_Center",
+      "sourceEffectNames": [
+        "Ply_FootEffect_Sand"
+      ],
+      "loop": true,
+      "duration": 0.27,
+      "lifetimeMin": 0.2,
+      "lifetimeMax": 0.48,
+      "sizeMin": 0.025,
+      "sizeMax": 0.08,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "gravity": 0.2,
+      "radius": 0.08,
+      "count": 6,
+      "rate": 18,
+      "color": [
+        0.78,
+        0.66,
+        0.43,
+        0.6
+      ],
+      "audioNames": [
+        "Mt_Sand_Pl_MoveFast_HeelL00",
+        "Mt_Sand_Pl_MoveFast_HeelL01",
+        "Mt_Sand_Pl_MoveFast_HeelR00",
+        "Mt_Sand_Pl_MoveFast_HeelR01"
+      ],
+      "audioInterval": 0.27,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Footstep_Sand",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Spark_Center",
+      "sourceEffectNames": [
+        "Ply_FootEffect_Sand"
+      ],
+      "loop": false,
+      "duration": 0.4,
+      "lifetimeMin": 0.2,
+      "lifetimeMax": 0.45,
+      "sizeMin": 0.025,
+      "sizeMax": 0.08,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "gravity": 0.2,
+      "radius": 0.1,
+      "count": 5,
+      "rate": 0,
+      "color": [
+        0.78,
+        0.66,
+        0.43,
+        0.6
+      ],
+      "audioNames": [
+        "Mt_Sand_Pl_MoveSlow_HeelL00",
+        "Mt_Sand_Pl_MoveSlow_HeelL01",
+        "Mt_Sand_Pl_MoveSlow_HeelR00",
+        "Mt_Sand_Pl_MoveSlow_HeelR01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Walk_Snow",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "SnowDebris30",
+      "sourceEffectNames": [
+        "Ply_FootEffect_Snow"
+      ],
+      "loop": true,
+      "duration": 0.45,
+      "lifetimeMin": 0.2,
+      "lifetimeMax": 0.48,
+      "sizeMin": 0.025,
+      "sizeMax": 0.08,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "gravity": 0.2,
+      "radius": 0.08,
+      "count": 6,
+      "rate": 10,
+      "color": [
+        0.85,
+        0.91,
+        1,
+        0.62
+      ],
+      "audioNames": [
+        "Mt_Snow_Pl_MoveSlow_HeelL00",
+        "Mt_Snow_Pl_MoveSlow_HeelL01",
+        "Mt_Snow_Pl_MoveSlow_HeelR00",
+        "Mt_Snow_Pl_MoveSlow_HeelR01"
+      ],
+      "audioInterval": 0.45,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Run_Snow",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "SnowDebris30",
+      "sourceEffectNames": [
+        "Ply_FootEffect_Snow"
+      ],
+      "loop": true,
+      "duration": 0.27,
+      "lifetimeMin": 0.2,
+      "lifetimeMax": 0.48,
+      "sizeMin": 0.025,
+      "sizeMax": 0.08,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "gravity": 0.2,
+      "radius": 0.08,
+      "count": 6,
+      "rate": 18,
+      "color": [
+        0.85,
+        0.91,
+        1,
+        0.62
+      ],
+      "audioNames": [
+        "Mt_Snow_Pl_MoveFast_HeelL00",
+        "Mt_Snow_Pl_MoveFast_HeelL01",
+        "Mt_Snow_Pl_MoveFast_HeelR00",
+        "Mt_Snow_Pl_MoveFast_HeelR01"
+      ],
+      "audioInterval": 0.27,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Footstep_Snow",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "SnowDebris30",
+      "sourceEffectNames": [
+        "Ply_FootEffect_Snow"
+      ],
+      "loop": false,
+      "duration": 0.4,
+      "lifetimeMin": 0.2,
+      "lifetimeMax": 0.45,
+      "sizeMin": 0.025,
+      "sizeMax": 0.08,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "gravity": 0.2,
+      "radius": 0.1,
+      "count": 5,
+      "rate": 0,
+      "color": [
+        0.85,
+        0.91,
+        1,
+        0.62
+      ],
+      "audioNames": [
+        "Mt_Snow_Pl_MoveSlow_HeelL00",
+        "Mt_Snow_Pl_MoveSlow_HeelL01",
+        "Mt_Snow_Pl_MoveSlow_HeelR00",
+        "Mt_Snow_Pl_MoveSlow_HeelR01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Walk_Grass",
+      "group": "Movement",
+      "kind": "Grass",
+      "texture": "GrassTexA",
+      "sourceEffectNames": [
+        "Ply_FootEffect_Grass_Green"
+      ],
+      "loop": true,
+      "duration": 0.45,
+      "lifetimeMin": 0.2,
+      "lifetimeMax": 0.48,
+      "sizeMin": 0.025,
+      "sizeMax": 0.08,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "gravity": 0.2,
+      "radius": 0.08,
+      "count": 6,
+      "rate": 10,
+      "color": [
+        0.4,
+        0.56,
+        0.25,
+        0.85
+      ],
+      "audioNames": [
+        "Mt_Grass_Pl_MoveSlow_HeelL00",
+        "Mt_Grass_Pl_MoveSlow_HeelL01",
+        "Mt_Grass_Pl_MoveSlow_HeelR00",
+        "Mt_Grass_Pl_MoveSlow_HeelR01"
+      ],
+      "audioInterval": 0.45,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Run_Grass",
+      "group": "Movement",
+      "kind": "Grass",
+      "texture": "GrassTexA",
+      "sourceEffectNames": [
+        "Ply_FootEffect_Grass_Green"
+      ],
+      "loop": true,
+      "duration": 0.27,
+      "lifetimeMin": 0.2,
+      "lifetimeMax": 0.48,
+      "sizeMin": 0.025,
+      "sizeMax": 0.08,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "gravity": 0.2,
+      "radius": 0.08,
+      "count": 6,
+      "rate": 18,
+      "color": [
+        0.4,
+        0.56,
+        0.25,
+        0.85
+      ],
+      "audioNames": [
+        "Mt_Grass_Pl_MoveFast_HeelL00",
+        "Mt_Grass_Pl_MoveFast_HeelL01",
+        "Mt_Grass_Pl_MoveFast_HeelR00",
+        "Mt_Grass_Pl_MoveFast_HeelR01"
+      ],
+      "audioInterval": 0.27,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Footstep_Grass",
+      "group": "Movement",
+      "kind": "Grass",
+      "texture": "GrassTexA",
+      "sourceEffectNames": [
+        "Ply_FootEffect_Grass_Green"
+      ],
+      "loop": false,
+      "duration": 0.4,
+      "lifetimeMin": 0.2,
+      "lifetimeMax": 0.45,
+      "sizeMin": 0.025,
+      "sizeMax": 0.08,
+      "speedMin": 0.2,
+      "speedMax": 0.6,
+      "gravity": 0.2,
+      "radius": 0.1,
+      "count": 5,
+      "rate": 0,
+      "color": [
+        0.4,
+        0.56,
+        0.25,
+        0.85
+      ],
+      "audioNames": [
+        "Mt_Grass_Pl_MoveSlow_HeelL00",
+        "Mt_Grass_Pl_MoveSlow_HeelL01",
+        "Mt_Grass_Pl_MoveSlow_HeelR00",
+        "Mt_Grass_Pl_MoveSlow_HeelR01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Walk_Soil",
+      "group": "Movement",
+      "kind": "Audio",
+      "texture": "Smoke02",
+      "sourceEffectNames": [],
+      "loop": true,
+      "duration": 0.45,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.1,
+      "sizeMin": 0,
+      "sizeMax": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "audioNames": [
+        "Mt_Soil_Pl_MoveSlow_HeelL00",
+        "Mt_Soil_Pl_MoveSlow_HeelL01",
+        "Mt_Soil_Pl_MoveSlow_HeelR00",
+        "Mt_Soil_Pl_MoveSlow_HeelR01"
+      ],
+      "audioInterval": 0.45,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Run_Soil",
+      "group": "Movement",
+      "kind": "Audio",
+      "texture": "Smoke02",
+      "sourceEffectNames": [],
+      "loop": true,
+      "duration": 0.27,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.1,
+      "sizeMin": 0,
+      "sizeMax": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "audioNames": [
+        "Mt_Soil_Pl_MoveFast_HeelL00",
+        "Mt_Soil_Pl_MoveFast_HeelL01",
+        "Mt_Soil_Pl_MoveFast_HeelR00",
+        "Mt_Soil_Pl_MoveFast_HeelR01"
+      ],
+      "audioInterval": 0.27,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Walk_Stone",
+      "group": "Movement",
+      "kind": "Audio",
+      "texture": "Smoke02",
+      "sourceEffectNames": [],
+      "loop": true,
+      "duration": 0.45,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.1,
+      "sizeMin": 0,
+      "sizeMax": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "audioNames": [
+        "Mt_Stone_Pl_MoveSlow_HeelL00",
+        "Mt_Stone_Pl_MoveSlow_HeelL01",
+        "Mt_Stone_Pl_MoveSlow_HeelR00",
+        "Mt_Stone_Pl_MoveSlow_HeelR01"
+      ],
+      "audioInterval": 0.45,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Run_Stone",
+      "group": "Movement",
+      "kind": "Audio",
+      "texture": "Smoke02",
+      "sourceEffectNames": [],
+      "loop": true,
+      "duration": 0.27,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.1,
+      "sizeMin": 0,
+      "sizeMax": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "audioNames": [
+        "Mt_Stone_Pl_MoveFast_HeelL00",
+        "Mt_Stone_Pl_MoveFast_HeelL01",
+        "Mt_Stone_Pl_MoveFast_HeelR00",
+        "Mt_Stone_Pl_MoveFast_HeelR01"
+      ],
+      "audioInterval": 0.27,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Walk_Wood",
+      "group": "Movement",
+      "kind": "Audio",
+      "texture": "Smoke02",
+      "sourceEffectNames": [],
+      "loop": true,
+      "duration": 0.45,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.1,
+      "sizeMin": 0,
+      "sizeMax": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "audioNames": [
+        "Mt_Wood_Pl_MoveSlow_HeelL00",
+        "Mt_Wood_Pl_MoveSlow_HeelL01",
+        "Mt_Wood_Pl_MoveSlow_HeelR00",
+        "Mt_Wood_Pl_MoveSlow_HeelR01"
+      ],
+      "audioInterval": 0.45,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Run_Wood",
+      "group": "Movement",
+      "kind": "Audio",
+      "texture": "Smoke02",
+      "sourceEffectNames": [],
+      "loop": true,
+      "duration": 0.27,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.1,
+      "sizeMin": 0,
+      "sizeMax": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "audioNames": [
+        "Mt_Wood_Pl_MoveFast_HeelL00",
+        "Mt_Wood_Pl_MoveFast_HeelL01",
+        "Mt_Wood_Pl_MoveFast_HeelR00",
+        "Mt_Wood_Pl_MoveFast_HeelR01"
+      ],
+      "audioInterval": 0.27,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Walk_Metal",
+      "group": "Movement",
+      "kind": "Audio",
+      "texture": "Smoke02",
+      "sourceEffectNames": [],
+      "loop": true,
+      "duration": 0.45,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.1,
+      "sizeMin": 0,
+      "sizeMax": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "audioNames": [
+        "Mt_Metal_Pl_MoveSlow_HeelL00",
+        "Mt_Metal_Pl_MoveSlow_HeelL01",
+        "Mt_Metal_Pl_MoveSlow_HeelR00",
+        "Mt_Metal_Pl_MoveSlow_HeelR01"
+      ],
+      "audioInterval": 0.45,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Run_Metal",
+      "group": "Movement",
+      "kind": "Audio",
+      "texture": "Smoke02",
+      "sourceEffectNames": [],
+      "loop": true,
+      "duration": 0.27,
+      "lifetimeMin": 0.1,
+      "lifetimeMax": 0.1,
+      "sizeMin": 0,
+      "sizeMax": 0,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0.1,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "audioNames": [
+        "Mt_Metal_Pl_MoveFast_HeelL00",
+        "Mt_Metal_Pl_MoveFast_HeelL01",
+        "Mt_Metal_Pl_MoveFast_HeelR00",
+        "Mt_Metal_Pl_MoveFast_HeelR01"
+      ],
+      "audioInterval": 0.27,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Jump_Soil",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Smoke02",
+      "sourceEffectNames": [
+        "Player_Jump_Soil"
+      ],
+      "loop": false,
+      "duration": 0.7,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.65,
+      "sizeMin": 0.12,
+      "sizeMax": 0.25,
+      "speedMin": 0.25,
+      "speedMax": 0.6,
+      "gravity": -0.015,
+      "radius": 0.14,
+      "count": 7,
+      "rate": 0,
+      "color": [
+        0.61,
+        0.5,
+        0.36,
+        0.5
+      ],
+      "audioNames": [
+        "Mt_Soil_Pl_Jump_00",
+        "Mt_Soil_Pl_Jump_01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Land_Soil",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Smoke02",
+      "sourceEffectNames": [
+        "Player_FallLand_Soil"
+      ],
+      "loop": false,
+      "duration": 0.8,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.65,
+      "sizeMin": 0.14,
+      "sizeMax": 0.32,
+      "speedMin": 0.15,
+      "speedMax": 0.5,
+      "gravity": -0.015,
+      "radius": 0.2,
+      "count": 12,
+      "rate": 0,
+      "color": [
+        0.61,
+        0.5,
+        0.36,
+        0.5
+      ],
+      "audioNames": [
+        "Mt_Soil_Pl_LandWeak_00"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Jump_Snow",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Smoke02",
+      "sourceEffectNames": [
+        "Player_Jump_Snow"
+      ],
+      "loop": false,
+      "duration": 0.7,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.65,
+      "sizeMin": 0.12,
+      "sizeMax": 0.25,
+      "speedMin": 0.25,
+      "speedMax": 0.6,
+      "gravity": -0.015,
+      "radius": 0.14,
+      "count": 7,
+      "rate": 0,
+      "color": [
+        0.85,
+        0.91,
+        1,
+        0.62
+      ],
+      "audioNames": [
+        "Mt_Snow_Pl_Jump_00"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Land_Snow",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Smoke02",
+      "sourceEffectNames": [
+        "Player_FallLand_Snow"
+      ],
+      "loop": false,
+      "duration": 0.8,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.65,
+      "sizeMin": 0.14,
+      "sizeMax": 0.32,
+      "speedMin": 0.15,
+      "speedMax": 0.5,
+      "gravity": -0.015,
+      "radius": 0.2,
+      "count": 12,
+      "rate": 0,
+      "color": [
+        0.85,
+        0.91,
+        1,
+        0.62
+      ],
+      "audioNames": [
+        "Mt_Snow_Pl_LandMiddle_00",
+        "Mt_Snow_Pl_LandMiddle_01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Jump_Sand",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Smoke02",
+      "sourceEffectNames": [
+        "Player_Jump_Soil"
+      ],
+      "loop": false,
+      "duration": 0.7,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.65,
+      "sizeMin": 0.12,
+      "sizeMax": 0.25,
+      "speedMin": 0.25,
+      "speedMax": 0.6,
+      "gravity": -0.015,
+      "radius": 0.14,
+      "count": 7,
+      "rate": 0,
+      "color": [
+        0.78,
+        0.66,
+        0.43,
+        0.6
+      ],
+      "audioNames": [
+        "Mt_Sand_Pl_Jump_00",
+        "Mt_Sand_Pl_Jump_01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Land_Sand",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Smoke02",
+      "sourceEffectNames": [
+        "Player_FallLand_Soil"
+      ],
+      "loop": false,
+      "duration": 0.8,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.65,
+      "sizeMin": 0.14,
+      "sizeMax": 0.32,
+      "speedMin": 0.15,
+      "speedMax": 0.5,
+      "gravity": -0.015,
+      "radius": 0.2,
+      "count": 12,
+      "rate": 0,
+      "color": [
+        0.78,
+        0.66,
+        0.43,
+        0.6
+      ],
+      "audioNames": [
+        "Mt_Sand_Pl_LandMiddle_00",
+        "Mt_Sand_Pl_LandMiddle_01",
+        "Mt_Sand_Pl_LandWeak_00",
+        "Mt_Sand_Pl_LandWeak_01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "JumpStanding_Soil",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Smoke02",
+      "sourceEffectNames": [
+        "Player_Jump_Stand_Soil"
+      ],
+      "loop": false,
+      "duration": 0.7,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.65,
+      "sizeMin": 0.09,
+      "sizeMax": 0.22,
+      "speedMin": 0.15,
+      "speedMax": 0.45,
+      "gravity": -0.015,
+      "radius": 0.1,
+      "count": 6,
+      "rate": 0,
+      "color": [
+        0.61,
+        0.5,
+        0.36,
+        0.5
+      ],
+      "audioNames": [
+        "Mt_Soil_Pl_Jump_00",
+        "Mt_Soil_Pl_Jump_01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "LandHeavy_Soil",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "ThinSmoke_L_Fca",
+      "sourceEffectNames": [
+        "Ply_FallLandDamage_Soil"
+      ],
+      "loop": false,
+      "duration": 1,
+      "lifetimeMin": 0.5,
+      "lifetimeMax": 1,
+      "sizeMin": 0.2,
+      "sizeMax": 0.55,
+      "speedMin": 0.15,
+      "speedMax": 0.45,
+      "gravity": -0.015,
+      "radius": 0.3,
+      "count": 14,
+      "rate": 0,
+      "color": [
+        0.61,
+        0.5,
+        0.36,
+        0.5
+      ],
+      "audioNames": [
+        "Mt_Soil_Pl_LandWeak_00"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "JumpStanding_Snow",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Smoke02",
+      "sourceEffectNames": [
+        "Player_Jump_Stand_Snow"
+      ],
+      "loop": false,
+      "duration": 0.7,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.65,
+      "sizeMin": 0.09,
+      "sizeMax": 0.22,
+      "speedMin": 0.15,
+      "speedMax": 0.45,
+      "gravity": -0.015,
+      "radius": 0.1,
+      "count": 6,
+      "rate": 0,
+      "color": [
+        0.85,
+        0.91,
+        1,
+        0.62
+      ],
+      "audioNames": [
+        "Mt_Snow_Pl_Jump_00"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "LandHeavy_Snow",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "ThinSmoke_L_Fca",
+      "sourceEffectNames": [
+        "Ply_FallLandDamage_Snow"
+      ],
+      "loop": false,
+      "duration": 1,
+      "lifetimeMin": 0.5,
+      "lifetimeMax": 1,
+      "sizeMin": 0.2,
+      "sizeMax": 0.55,
+      "speedMin": 0.15,
+      "speedMax": 0.45,
+      "gravity": -0.015,
+      "radius": 0.3,
+      "count": 14,
+      "rate": 0,
+      "color": [
+        0.85,
+        0.91,
+        1,
+        0.62
+      ],
+      "audioNames": [
+        "Mt_Snow_Pl_LandMiddle_00",
+        "Mt_Snow_Pl_LandMiddle_01",
+        "Mt_Snow_Pl_LandStrong_00"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "DashBrake_Soil",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Smoke02",
+      "sourceEffectNames": [
+        "DashBrake"
+      ],
+      "loop": false,
+      "duration": 0.9,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.65,
+      "sizeMin": 0.15,
+      "sizeMax": 0.35,
+      "speedMin": 0.15,
+      "speedMax": 0.45,
+      "gravity": -0.015,
+      "radius": 0.2,
+      "count": 12,
+      "rate": 0,
+      "color": [
+        0.61,
+        0.5,
+        0.36,
+        0.5
+      ],
+      "audioNames": [
+        "Mt_Soil_Pl_MoveFast_HeelL00",
+        "Mt_Soil_Pl_MoveFast_HeelL01",
+        "Mt_Soil_Pl_MoveFast_HeelR00",
+        "Mt_Soil_Pl_MoveFast_HeelR01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "DashBrake_Snow",
+      "group": "Movement",
+      "kind": "Dust",
+      "texture": "Smoke02",
+      "sourceEffectNames": [
+        "DashBrake_Snow"
+      ],
+      "loop": false,
+      "duration": 0.9,
+      "lifetimeMin": 0.25,
+      "lifetimeMax": 0.65,
+      "sizeMin": 0.15,
+      "sizeMax": 0.35,
+      "speedMin": 0.15,
+      "speedMax": 0.45,
+      "gravity": -0.015,
+      "radius": 0.2,
+      "count": 12,
+      "rate": 0,
+      "color": [
+        0.85,
+        0.91,
+        1,
+        0.62
+      ],
+      "audioNames": [
+        "Mt_Snow_Pl_MoveFast_HeelL00",
+        "Mt_Snow_Pl_MoveFast_HeelL01",
+        "Mt_Snow_Pl_MoveFast_HeelR00",
+        "Mt_Snow_Pl_MoveFast_HeelR01"
+      ],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    },
+    {
+      "name": "Footprint_SandSnow",
+      "group": "Movement",
+      "kind": "Footprint",
+      "texture": "FootPrint",
+      "sourceEffectNames": [
+        "Ply_FootPrint_SandSnow"
+      ],
+      "loop": false,
+      "duration": 0.2,
+      "lifetimeMin": 5,
+      "lifetimeMax": 5,
+      "sizeMin": 0.2,
+      "sizeMax": 0.2,
+      "speedMin": 0,
+      "speedMax": 0,
+      "gravity": 0,
+      "radius": 0,
+      "count": 1,
+      "rate": 0,
+      "color": [
+        0.24,
+        0.21,
+        0.16,
+        0.45
+      ],
+      "audioNames": [],
+      "audioInterval": 0.0,
+      "adaptation": "Authored Unity ParticleSystem preset using original masks and SFX; original emitters are retained separately."
+    }
+  ],
+  "notes": [
+    "Unity particle timing, size and motion are explicit adaptation presets, not original-runtime measurements.",
+    "Source event contacts and ELink/SLink tables are retained in Metadata for later gameplay binding.",
+    "Dry ordinary ground footstep visuals remain empty, as in the original ReactionField table."
+  ]
+}

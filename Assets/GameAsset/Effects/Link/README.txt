@@ -1,0 +1,52 @@
+Link 攻击、移动特效与音效素材
+
+Unity 中使用
+  预制体：Assets/GameAsset/Effects/Link/Prefabs/Attack、Movement。
+  纹理、粒子遮罩、材质、音效和元数据位于同一 Link 目录。
+  将预制体实例化并激活即可在 Play 中播放；循环效果可调用 ParticleEffectPlayer.Play()/Stop()。
+  Inspector 的粒子预览只显示画面，音效需要在 Play 中试听。
+  当前提供可独立播放的素材，不自动改写玩家 Animator、技能图或网络事件。
+
+范围
+  85 组原版效果、263 个发射器记录（含包变体）、97 组纹理（数组保留全部层）、276 条完整音效。
+  42 个 Unity 可播放预制体，其中40个配置了原始音效变体。
+  Attack：普通/大师剑/强化大师剑刀光、蓄力旋斩、普通/暴击/石/木/金属命中、大师剑光、拔剑/收剑音效。
+  Movement：沙/雪/草走跑与单次足步、起跳/原地起跳、普通/重落地、刹车、脚印。
+  干燥土/石/木/金属普通足步的原始特效分支为空，所以对应 Walk/Run 预制体仅播放脚步声。
+  Link 脚步来自 Mt_*_Pl_MoveSlow/MoveFast 等专用音效，不用 NPC 通用脚步冒充。
+
+来源与适配
+  Sources 保留原始压缩效果包、字典、VFXB、纹理、完整 BWAV 与相关音频bank。
+  Metadata/Emitters 保存 V51 发射器参数、原始字节、动画曲线、纹理GUID及源偏移。
+  原始数据保留源单位，不把未确认的粒子帧时钟或旧 ASB WeaponBlur 事件当成已验证的运行时序。
+  原烟雾 RGB 含多通道着色信息；Textures/Original 保留原图，Textures/Masks 是白RGB+原遮罩的 Unity 适配图。
+  预制体采用 Unity ParticleSystem、适配的 URP 着色器及原音效。尺寸、生命周期、发射率、颜色、形状和循环音频间隔为明确的 Unity 适配设置。
+  没有把原版 NVN 专用着色器、粒子模型或全部运行分支逐项翻译；不声称与原版画面/混音一比一。
+  Smoke02 的四个原始烟团在 Unity 中按2x2单元随机选择，避免一张粒子同时出现四团烟。
+  WAV 保留源采样率与完整采样；Unity 导入为解压PCM、3D单声道，音量和随机变体仍可在预制体调整。
+
+索引
+  Catalog.json：效果、纹理、音频的原始路径、SHA和已知限制。
+  UnityImportPlan.json：每个可播放预制体使用的原资源、音效和适配参数。
+  Metadata/AttackMapping.json、MovementMapping.json：实际BAEV、ELink动作和地表分支。
+  Metadata/MovementSoundMapping.json、SLinkSelectedUsers.json：脚步、起跳、落地和攻击声音选择数据。
+  ExtractionAudit.json：提取数量和缺失检查。
+
+重新生成
+  tools/runtime/research-venv/bin/python scripts/asset_extraction/extract_link_effects.py
+  tools/runtime/research-venv/bin/python scripts/asset_extraction/build_link_effect_plan.py
+  Unity 菜单 Tools/Zelda/特效/导入 Link 特效与音效。
+  离线发射器读取器位于 work/research/LinkEffects/FormatProbe/EmitterDump，基于 EffectLibrary V51 布局。
+  只在显式执行时生成；进入 Play 或构建时不会自动重新提取或重建这些资源。
+
+技能与移动接入（2026-11-08）
+  LinkCueLibrary.asset 保存当前角色的本地资源；LinkPlayer.prefab 的 ActorCueView 配置武器、身体及左右脚挂点。
+  Skill 面板支持特效/音效模块：资源 Key、开始/结束 Tick、循环和等待确认。共享 JSON 只保存键和时机，资源与随机变体仅在本地 View 播放。
+  Hit 的命中特效/音效只由实际新增命中生成，等待权威确认；挥空不播放。当前命中位置使用目标 Body 挂点，不是精确接触点。
+  刀光窗口复用现有 Hit 窗口，是可调整的项目初值；随武器挂点并使用局部粒子空间。分开配置声画时抑制粒子内置声音，避免叠音。
+  BAEV 源帧按 30 FPS 转 64 Tick 向上取整：攻击2/3及拔刀为0，攻击4为20，跑步攻击及收刀为5；攻击1的-1是哨兵，项目适配为0。
+  第四击使用单独的 WhooshFinish 变体；当前M尺寸与刀光预设一致，不声称还原所有武器大小、材质和混音分支。
+  MovementCueView 在同一 Walk 混合状态中按速度区间选择走跑脚步；原版 FloorContact 起点只是步点相位的适配初值，并非已验证的发声时机。
+  当前无地面材质映射，默认石地脚步/落地；起跳借用已导入的 StoneLight 变体。不播放石地扬尘，其他地表资源在提供材质配置后再绑定。
+  完整快照不补播旧声音；循环从当前技能窗口恢复，整个窗口已过去则不补播过期循环。
+  Skill 时间轴在独立预览场景采样刀光，不自动播放声音，不在当前场景留下特效对象。

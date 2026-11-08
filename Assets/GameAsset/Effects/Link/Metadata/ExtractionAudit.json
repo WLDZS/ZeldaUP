@@ -1,0 +1,25 @@
+{
+  "effectSets": 85,
+  "emitters": 263,
+  "textures": 97,
+  "audio": 276,
+  "audioByGroup": {
+    "Movement/Soil": 27,
+    "Movement/SoilSoft": 30,
+    "Movement/Stone": 26,
+    "Movement/StoneLight": 30,
+    "Movement/Sand": 30,
+    "Movement/Snow": 27,
+    "Movement/Grass": 29,
+    "Movement/Wood": 24,
+    "Movement/Metal": 23,
+    "Attack/Hits": 8,
+    "Attack/Swings": 16,
+    "Attack/Equip": 6
+  },
+  "missingEffects": [],
+  "textureFailures": [],
+  "audioFailures": [],
+  "primaryEmitters": 262,
+  "packageVariantEmitters": 1
+}
