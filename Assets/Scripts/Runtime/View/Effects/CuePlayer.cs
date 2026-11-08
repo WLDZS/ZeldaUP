@@ -16,10 +16,22 @@ public sealed class CuePlayer : IDisposable
         private readonly RibbonTrail ribbon;
         private readonly Transform trailStart, trailEnd;
         private readonly float finishTime;
+        private readonly CueBinding followBinding;
+        private readonly Transform anchor;
+        private readonly Func<string, Transform> resolveSocket;
+        private readonly Vector3? hitPosition, hitNormal;
         internal string AudioChannel { get; set; }
 
-        internal Playback(GameObject instance, ParticleSystem[] particles, AudioSource audio, bool loop)
-        { this.instance = instance; this.particles = particles; this.audio = audio; this.loop = loop; }
+        internal Playback(GameObject instance, ParticleSystem[] particles, AudioSource audio, bool loop,
+            CueBinding binding, Transform anchor, Func<string, Transform> resolveSocket, Vector3? hitPosition, Vector3? hitNormal)
+        {
+            this.instance = instance; this.particles = particles; this.audio = audio; this.loop = loop;
+            if (binding.Follow && (!string.IsNullOrEmpty(binding.BasisSocket) || binding.IgnoreAnchorScale))
+            {
+                followBinding = binding; this.anchor = anchor; this.resolveSocket = resolveSocket;
+                this.hitPosition = hitPosition; this.hitNormal = hitNormal;
+            }
+        }
 
         internal Playback(RibbonTrail ribbon, Transform start, Transform end, bool loop, float finishTime)
         {
@@ -65,7 +77,13 @@ public sealed class CuePlayer : IDisposable
 
         internal void Update(float time)
         {
-            if (ribbon == null || instance == null) return;
+            if (instance == null) return;
+            if (followBinding != null)
+            {
+                if (anchor == null) { Stop(); return; }
+                Place(instance.transform, followBinding, anchor, resolveSocket, hitPosition, hitNormal);
+            }
+            if (ribbon == null) return;
             if (trailStart == null || trailEnd == null) { Stop(); return; }
             if (!loop && time >= finishTime) ribbon.Finish(time);
             ribbon.Sample(time, trailStart.position, trailEnd.position);
@@ -138,27 +156,12 @@ public sealed class CuePlayer : IDisposable
         }
         instance.hideFlags = HideFlags.DontSave;
         instance.transform.localScale = Vector3.Scale(instance.transform.localScale, binding.LocalScale);
-        Quaternion basis = binding.RotationSource == CueRotationSource.World ? Quaternion.identity
-            : binding.RotationSource == CueRotationSource.HitNormal && hitNormal.HasValue
-                ? FaceNormal(hitNormal.Value) : anchor.rotation;
-        Quaternion rotation = basis * Quaternion.Euler(binding.LocalEuler);
-        Vector3 position = binding.PositionSource == CuePositionSource.HitPoint && hitPosition.HasValue
-            ? hitPosition.Value + basis * binding.LocalPosition : anchor.TransformPoint(binding.LocalPosition);
-        if (binding.Follow)
-        {
-            instance.transform.SetParent(anchor, false);
-        }
-        else
-        {
-            // 非跟随实例仍归属挂点的场景，预览时不会泄漏到编辑中的场景。
-            SceneManager.MoveGameObjectToScene(instance, anchor.gameObject.scene);
-        }
-        instance.transform.SetPositionAndRotation(position, rotation);
+        Place(instance.transform, binding, anchor, resolveSocket, hitPosition, hitNormal);
         foreach (ParticleEffectPlayer effect in instance.GetComponentsInChildren<ParticleEffectPlayer>(true))
             effect.Play(false);
         foreach (ParticleSystem particle in particles) particle.Play(false);
         if (audio != null) audio.Play();
-        var playback = new Playback(instance, particles, audio, loop);
+        var playback = new Playback(instance, particles, audio, loop, binding, anchor, resolveSocket, hitPosition, hitNormal);
         if (kind == SkillCueKind.Audio && !string.IsNullOrEmpty(binding.AudioChannel))
         {
             playback.AudioChannel = binding.AudioChannel;
@@ -166,6 +169,26 @@ public sealed class CuePlayer : IDisposable
         }
         playing.Add(playback);
         return playback;
+    }
+
+    /// <summary>定位表现实例；位置挂点、变换基底与来源缩放分别由绑定配置。</summary>
+    public static void Place(Transform instance, CueBinding binding, Transform anchor,
+        Func<string, Transform> resolveSocket, Vector3? hitPosition = null, Vector3? hitNormal = null)
+    {
+        Transform space = string.IsNullOrEmpty(binding.BasisSocket) ? anchor : resolveSocket?.Invoke(binding.BasisSocket) ?? anchor;
+        Quaternion basis = binding.RotationSource == CueRotationSource.World ? Quaternion.identity
+            : binding.RotationSource == CueRotationSource.HitNormal && hitNormal.HasValue
+                ? FaceNormal(hitNormal.Value) : space.rotation;
+        Quaternion rotation = basis * Quaternion.Euler(binding.LocalEuler);
+        Vector3 position = binding.PositionSource == CuePositionSource.HitPoint && hitPosition.HasValue
+            ? hitPosition.Value + basis * binding.LocalPosition
+            : anchor.position + (binding.IgnoreAnchorScale ? space.rotation * binding.LocalPosition : space.TransformVector(binding.LocalPosition));
+        Transform parent = binding.Follow && !binding.IgnoreAnchorScale ? space : null;
+        if (instance.parent != parent) instance.SetParent(parent, false);
+        if (parent == null && instance.gameObject.scene != anchor.gameObject.scene)
+            // 无父级实例仍归属位置挂点的场景，预览时不会泄漏到编辑中的场景。
+            SceneManager.MoveGameObjectToScene(instance.gameObject, anchor.gameObject.scene);
+        instance.SetPositionAndRotation(position, rotation);
     }
 
     private static Quaternion FaceNormal(Vector3 normal)

@@ -218,14 +218,9 @@ namespace Zelda.Editor.Skills
                     continue;
                 }
                 Transform anchor = cueView.ResolveSocket(binding.Socket);
-                effect.Instance.transform.SetParent(binding.Follow ? anchor : null, false);
-                if (binding.Follow)
-                {
-                    effect.Instance.transform.localPosition = binding.LocalPosition;
-                    effect.Instance.transform.localRotation = Quaternion.Euler(binding.LocalEuler);
-                }
-                else effect.Instance.transform.SetPositionAndRotation(anchor.TransformPoint(binding.LocalPosition),
-                    anchor.rotation * Quaternion.Euler(binding.LocalEuler));
+                CuePlayer.Place(effect.Instance.transform, binding, anchor, cueView.ResolveSocket);
+                effect.Instance.transform.localScale = Vector3.Scale(binding.Prefab.transform.localScale, binding.LocalScale);
+                foreach (var emitter in effect.Instance.GetComponentsInChildren<ParticleEmitterSpace>(true)) emitter.Refresh();
                 foreach (ParticleSystem particle in effect.Particles)
                 {
                     particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -318,7 +313,8 @@ namespace Zelda.Editor.Skills
             {
                 var moves = skill.Modules.Where(m => m.Type == "Move")
                     .Select(m => new MoveModuleConfig(m.StartTick, m.EndTick, Fix64.FromRaw(m.SpeedRaw),
-                        Fix64.FromRaw(m.EndSpeedRaw), m.AllowTurn)).ToArray();
+                        Fix64.FromRaw(m.EndSpeedRaw), m.AllowTurn, m.InputDriven,
+                        Fix64.FromRaw(m.InputDeadZoneRaw), Fix64.FromRaw(m.InputFullScaleRaw))).ToArray();
                 Fix64 distance = Fix64.Zero;
                 Fix64 step = Fix64.FromRatio(1, 64);
                 int last = Math.Min(tick, skill.DurationTicks - 1);
@@ -327,7 +323,7 @@ namespace Zelda.Editor.Skills
                     Fix64 speed = Fix64.Zero;
                     foreach (var move in moves)
                         if (t >= move.StartTick && t < move.EndTick)
-                            speed = move.GetSpeed(t - move.StartTick);
+                            speed = move.InputDriven ? Fix64.Zero : move.GetSpeed(t - move.StartTick);
                     distance += speed * step;
                 }
                 Vector3 forward = Vector3.ProjectOnPlane(model.transform.forward, Vector3.up).normalized;

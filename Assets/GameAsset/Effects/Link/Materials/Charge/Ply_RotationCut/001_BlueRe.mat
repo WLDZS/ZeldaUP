@@ -12,7 +12,8 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _ANIMATEEMITTER_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -47,7 +48,7 @@ Material:
     - _Cull: 2
     - _DstBlend: 1
     - _Mode: 737
-    - _SoftParticleDistance: 0.5
+    - _SoftParticleDistance: 2
     - _SourceLife: 12
     - _SrcBlend: 5
     - _Uv2Channel: 1

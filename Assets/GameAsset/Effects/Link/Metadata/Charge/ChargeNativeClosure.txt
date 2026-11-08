@@ -1,0 +1,186 @@
+蓄力特效：时钟、尺寸、旋转来源的原生闭环
+2026-11-08
+
+本文补充 Findings.txt 的早期未知项；若两者不同，以本文已完成闭环为准。
+只读原文件、实际 REA 静态反编译；没有运行原游戏、没有将推导称为实机观察。
+原文件 SHA-256：529c01b70ac0ecc4c6c7aed73be7f998d5e3680a5b657712409cb1bb1980133b。
+逐次原字节 ELF、逐函数 manifest、REA Evidence bundle、snapshot 都在 Native/。
+ProcedureEvidenceIndex.json 可按 RVA 找到完整记录。分析名称不是原符号。
+
+可实施结论
+
+1. 本次 Charge 导入器的 UnitsToMeters 应为 1，不保留人为全局 .25。
+   原数据与 CPU 默认尺寸倍率均为1；事件配置的 Scale2/3/4/4.5 仍按各事件保留。
+   这不是声称所有模型或游戏事件从不缩放，而是证实此链没有统一四分之一换算。
+2. 本次 Charge 导入器的 StepsPerSecond 应为30。原始 Start、Duration、Life 直接工作在
+   30Hz归一化帧域；没有资源加载预折半。WhiteRe/BlueRe Life12=.4秒；
+   Ring_Break Start3=.1秒，Life10=1/3秒。特定时间倍率、LifeScale等仍是独立配置。
+3. Kaitengiri 的 RotateSource=1 应为挂点位置 + 模型公共变换旋转，不能完整继承
+   Spine_1 旋转。原 CPU 复制模型旋转，再覆回挂点位置。原生不在这里提取Yaw；
+   当前项目 Actor 是直立Y轴转向，使用 Actor 旋转是项目对应，不称原版显式Yaw过滤。
+4. Kaitengiri 的 Matrix=2 会归一化来源矩阵基底，把继承尺寸重设为(1,1,1)，
+   同时保留事件 Scale。原偏移 PositionY=.3 不应因 Spine_1 弯曲而横向倾斜。
+5. ChargeLvUp 默认 RotateSource=0、Matrix=1，仍采用 Weapon_R 挂点完整来源变换。
+6. 两类事件 BitFlag2/3 都有bit1，来源变换保持更新；把它们都配置 Follow=true 有依据。
+   Bit0 的完整语义尚未恢复，不将其猜成另一种跟随开关。
+7. ChargeSetup 是 XLink 事件请求，不是 AS 参数写入；是否有对应资源必须另查资源表。
+   请求入口本身不能证明该效果存在。
+
+一、原始资源精确字段
+
+Raw static.ptcl SHA-256：
+db983c370fc7576618f47c8c1f8ab09989c67a6c913512d017767fb6de59a658。
+4296-byte emitter payload 按完整字段重新pack并唯一字节匹配，offset非猜测：
+  EmitterInfo +CA0；Trans +CC0/CC4/CC8；Scale +CF0/CF4/CF8。
+  Emission +D48；Start +D4C；Timing +D50；Duration +D54。
+  ParticleData +DF8；Life +E08；LifeRandom +E0C。
+  ParticleScale +F68；ScaleXYZ +F68/F6C/F70。
+WhiteRe/BlueRe：EmitterInfo.Scale=(1,1,1)，ParticleScale=(3.5,3.5,2.5)，
+Start0/Duration1/Life12。Ring_Break：Start3/Life10。
+数据产物：work/research/LinkEffects/ChargeProbe/{Ply_RotationCut,ChargeLvUp}/。
+这些字段本身未含任何 .25 或 /60。
+
+二、动态尺寸上传
+
+0x1182c：EmitterRuntime+0 指向 EmitterSet。
+动态uniform c10[3].yzw（缓冲+34/+38/+3C）分别为：
+  ScaleFade(EmitterRuntime) × EmitterSet.scale(+1E0/+1E4/+1E8)。
+0x4158：资源+CAA/+CAC两门控字节为0时返回1；WhiteRe/BlueRe这两字节均为0。
+第三方结构对CAA的命名与实际scale-fade使用不一致，此处只按原offset陈述，不强行套名。
+0x8eac 构造 EmitterSet：+1E0 向量初始化为原常量0x375EE20 的(1,1,1)。
+0x2000：资源 +F68/F6C/F70 原样复制到 EmitterRuntime +45C/+460/+464。
+Shader736使用 c10[3].yzw × 粒子scale属性 × scale曲线。无统一 .25。
+不能把 EmitterRuntime+1E0 误当 EmitterSet+1E0；它们是不同结构，同offset语义不同。
+
+Evidence：
+  Native/vfx-dynamic-fill-evidence.json
+    ev_54eb13de3a073acb0f39d9760992352f66a4dc591c9d61d2816b4025ad33628b 0x1182c
+    ev_993d0bcd853589effb37fb29b37a5c08bf98141b5bc2401449fc9d68445323b4 0x4158
+  Native/vfx-size-scale-evidence.json
+    ev_c5e0731f47797333375b7562abdd503141894ad72ac68d5ad84acd3aa13643d6 0x8eac
+  Native/vfx-life-final-binding-evidence.json
+    ev_7ebf674a531382e9e705658f69b93ba5db1553e634d8ddc4d4bf3dbf18ec2f40 0x2000
+
+三、ELink实例尺寸与矩阵
+
+0x730158：复制调用方矩阵到 EmitterSet+100，计算三个旋转基底长度到+1A0/+1A4/+1A8；
+基底归一化另存+140。最终+1E0/+1E4/+1E8 = 基底长度 × 显式SetScale(+1C0等)。
+0x9b3780 的显式scale参数分支同样原样乘基底长度。无额外 .25。
+0x9b41bc / 0x9b3cc4：事件Scale与调用scale相乘后建矩阵，位移为来源位置加事件偏移。
+因此 ELink Scale2/3/4/4.5 是效果的显式设计值，不能跟错误单位因子一起删除。
+
+位置与形状缩放必须区分：事件Position只乘callerScale，不乘事件Scale。
+9b3cc4中fVar28=eventScale，形状Y用fVar31=fVar28*param4[1]；
+但位置Y独立使用fVar8=instance.d4(PositionY)*param4[1]，没有fVar28。
+9b41bc同样仅将local_b4(eventScale)用于矩阵基底，三项位置只乘外来scale。
+Kaitengiri Matrix2选择callerScale=(1,1,1)，故PositionY=.3、Scale2时位置应为
+bone.position + model.rotation*(0,.3,0)，不是+.6；2/3/4/4.5各环保持相同中心高度，
+只有形状大小不同。不要把挂点偏移放到被事件Scale缩放的子对象下而额外放大。
+
+Evidence：
+  Native/vfx-update-clock-evidence.json
+    ev_c5619dcfe3ef7c37d262246828d4bf969eab6a73cdfc875e8ad5be485858a36e 0x730158
+  Native/vfx-engine-clock-evidence.json
+    ev_0b72fea5cdb4a045d6604e53560e431b6a3aa2d34d042a8774ae02b6a8ea1ecc 0x9b3780
+  Native/vfx-frame-step-evidence.json
+    ev_05304579595bff031a8a47cab19fd3c3b64c3acee17fe0d2d5ba41d9d75cd6e4 0x9b41bc
+
+四、30Hz时钟到寿命，没有预折半
+
+原时钟 0x7a83e4：
+  clock[2] = inputTicks * .5；clock[3] = inputTicks/60 秒。
+  clock[0] = clock[2] * clock.globalScale * clock.secondaryScale。
+  clock[1] = clock[0] * 1/30 秒。
+这证明 clock[0]/clock[2] 的域为30Hz归一化帧，不是按当前渲染FPS猜测。
+
+0xb52c2c 从时钟取上述帧域写 FXRoot 的各组步长：
+  FXRoot+3D4(group0)、+3DC(group2)、+4D0(group63)：普通缩放帧域。
+  +3D8(group1)、+4CC(group62)：原始帧域。
+  +3EC(group6)：受最小速率钳制的帧域。
+另有暂停、工具覆盖、积压补算分支，不能称所有场合每次固定推进1。
+
+普通计算完整传递：
+  93cff4 或 93b1d8 读取 FXRoot+3D4+group*4；
+  →93b684→28d90→96b8→9d1c→febc，float step 原样传递。
+  febc：Emitter.currentFrame(+28) += step。
+  Shader c10[2].x 来自这个 currentFrame，粒子age = currentFrame-birthFrame。
+
+Start/Duration：febc 直接读资源+D4C/+D54并转float；f69c亦直接读+D54。
+Life：bbe4 将资源+E08 int原样复制到Resource+C0；2000将此int转float写Emitter+420；
+  12188出生时life = Emitter+420 × SetLifeScale(+5C) × EmitterLifeScale(+EC)
+                 × LifeRandom调整；0随机时就是原Life乘两项倍率。
+  8eac 将SetLifeScale初始化1；1900将EmitterLifeScale初始化1。
+  11f44用(currentFrame-birthFrame)<particle.life直接判断粒子槽存活。
+  没有预先将资源Life除2；Emission.Start/Duration也无预折半。
+
+Evidence：
+  Native/vfx-game-step-assignment-evidence.json
+    ev_f6c91093b36f626e88ea5fb2d5baa244d3f43bd6fe1e6e7428fa138cdc6a766c 0xb52c2c
+  Native/vfx-clock-unit-closure-evidence.json
+    ev_72b50f8c22ed74a46f46e2af0658aa6a895004bac3e604a26c504d4ecd66da60 0x7a83e4
+  Native/vfx-update-clock-evidence.json 0x93cff4 / 0x93b1d8
+  Native/vfx-engine-clock-evidence.json 0x93b684
+  Native/vfx-call-clock-evidence.json 0x28d90
+  Native/vfx-clock-system-evidence.json 0x96b8
+  Native/vfx-clock-evidence.json
+    ev_0f64342e8d1b20df35c31855a2930087e4207f2b1610e7143da916daad6caff2 0x9d1c
+    ev_7e0cd3e3e2cb1f47ca55e06a7682753485da8e868d7a81f04637d77c5c6033ef 0xfebc
+  Native/vfx-particle-life-evidence.json
+    ev_b5df2ccadbc8a5903bdf872ae4083be3918629da377d5b7311e86a1d8451e4d6 0xf69c
+  Native/vfx-emitter-runtime-evidence.json 0xbbe4
+  Native/vfx-life-final-binding-evidence.json 0x2000
+  Native/vfx-life-raw-binding-evidence.json 0x8eac / 0x1900
+  Native/vfx-particle-birth-evidence.json
+    ev_2214bd938ab5b640f34345bf52ac49c6d14fa7d0469f09b1e1172ba19e7ff40a 0x11f44
+    ev_568e1e7838f74f5d4b47fc12d8cda536cdc970ea01c71044321011cbf57c13c9 0x12188
+
+五、RotateSource、Matrix2与Follow
+
+原ELink ParamId：Matrix10、RotateSource11、Bone12、Scale13、Position14..16、
+Rotation17..19、BitFlag29。Kaitengiri显式Matrix2/RotateSource1/Spine_1；
+ChargeLvUp未覆写前两项，采用默认Matrix1/RotateSource0/Weapon_R。
+
+0x730eb4：
+  RotateSource(11)==0：沿用所选挂点矩阵。
+  RotateSource(11)!=0：通过user+68/+70公共provider写入矩阵，再把挂点原位置
+    +0C/+1C/+2C覆回；没有把挂点旋转复制回。非0不是完整Bone旋转。
+  Matrix(10)==2：先归一化矩阵三个基底；switch case2保留此旋转和位置，
+    把附加scale设为GOT4557B38→3776EC4的原(1,1,1)。
+  Matrix(10)==1：保留来源尺寸，并让本地偏移使用该尺寸。
+
+该函数原跳表0x37D9CB0共14字节已放入fixture并实际REA，避免遗漏switch分支。
+BitFlag getter虚表+58由原重定位44F7E70绑定2219138，读取Param29。
+当bit1未置时，函数把初始挂点矩阵缓存到instance+F8..124并设cached标记139bit5；
+以后沿用缓存。bit1置位绕过这一冻结分支。Kaitengiri3和LvUp2均有bit1。
+Bit0的完整作用未知，当前不影响上述共同持续更新判断。
+user公共provider在本轮未完全追到模型Actor具体setter，故不声称原版明确Yaw-only。
+
+Evidence：
+  Native/vfx-matrix-mode-proof-evidence.json
+    ev_44ec55dd1982b81c2497d7a957f372de4609cfc9d42b446e1ab46a675c2f9a27 0x730eb4
+  Native/vfx-event-source-selection-evidence.json
+    ev_fdf23daf4016d1e0498439824119f77bab442f99ed490fdacd646a0b3cf703fd 0x2219138
+  Native/VfxLinkDataAssertions.json 保存原重定位与(1,1,1)字节断言。
+
+六、ChargeSetup分发性质
+
+210b948针对ChargeSetup、ChargeLvUp、ChargeLv1/2/3均调用7eaf40(...,2)。
+7eaf40：mode0→component+70用户；mode1→+78用户；mode2→两者；
+内部97a080按字符串查事件并填写handle，再原子登记队列。
+因此ChargeSetup是双XLink事件请求，不是AS/材质参数setter。
+若两份ELink/SLink包中均无该名字，请求本身不产生可供复刻的具体蓝光资源。
+
+Evidence：
+  上轮 SwordSpecial_20261108/Native/charge-level-evidence.json 210b948
+  本轮 Native/vfx-call-clock-evidence.json
+    ev_c49ffb009418ade3f3bd8520ddb4b50628268ef9ddb9ccfd068b307a8758f34a 0x7eaf40
+
+未验证边界
+
+没有原游戏实机画面对照、游戏内发射器时刻采样或全部自定义回调覆盖；不能宣称
+Unity粒子与原GPU粒子的最终图像完全相同。动态Uniform上传、原始Life/Start读取、
+时钟域和矩阵来源的数据流已经静态闭合，足够纠正当前可证的单位、节奏与朝向错误。
+OneDimensionalBlender的原生权重内核仍未恢复；移动对角速率只按AS结构推导。
+Native/vfx-quarter-literals.json源自不完整顺序反汇编扫描，不可作为全局没有.25的证据。
+Native/vfx-particle-life-evidence.json中的127ec是跳到未载入函数的stub，不能作为
+有效伪码依据；有效出生体是后续显式载入的11f44/12188。

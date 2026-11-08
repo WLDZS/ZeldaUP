@@ -14,7 +14,7 @@ public static class LinkChargeEffectSetup
 {
     private const string Target = "Assets/GameAsset/Effects/Link";
     // 沿用当前表现层的单位标定；原版运行时钟与尺寸尚未通过运行采样确认。
-    private const float StepsPerSecond = 60f, UnitsToMeters = .25f;
+    private const float StepsPerSecond = 30f, UnitsToMeters = 1f;
     private const int CurveSamples = 128;
 
     [MenuItem("Tools/Zelda/特效/重建蓄力与旋斩")]
@@ -183,6 +183,9 @@ public static class LinkChargeEffectSetup
     {
         JToken info = data["EmitterInfo"], emission = data["Emission"], particle = data["ParticleData"];
         JToken animation = data["EmitterStatic"], scale = data["ParticleScale"];
+        // 此网格已烘入(qx,qz,-qy)，源Y/Z尺寸和寿命缩放也须进入同一坐标系。
+        bool rotationCut = (ulong)particle["PrimitiveID"] == 1573425454;
+        string sizeY = rotationCut ? "Z" : "Y", sizeZ = rotationCut ? "Y" : "Z";
         ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         ps.transform.localPosition = Vector(info, "Trans") * UnitsToMeters;
         ps.transform.localRotation = Quaternion.Euler(Vector(info, "Rotate") * Mathf.Rad2Deg);
@@ -200,8 +203,8 @@ public static class LinkChargeEffectSetup
         main.scalingMode = ParticleSystemScalingMode.Hierarchy;
         main.startSize3D = true;
         main.startSizeX = Number(scale, "ScaleX") * UnitsToMeters;
-        main.startSizeY = Number(scale, "ScaleY") * UnitsToMeters;
-        main.startSizeZ = Number(scale, "ScaleZ") * UnitsToMeters;
+        main.startSizeY = Number(scale, "Scale" + sizeY) * UnitsToMeters;
+        main.startSizeZ = Number(scale, "Scale" + sizeZ) * UnitsToMeters;
         main.startRotation3D = true;
         main.startRotationX = Number(animation, "RotateInitX");
         main.startRotationY = Number(animation, "RotateInitY");
@@ -218,8 +221,8 @@ public static class LinkChargeEffectSetup
         size.enabled = true;
         size.separateAxes = true;
         size.x = new ParticleSystem.MinMaxCurve(1f, Curve(animation, "ScaleAnim", "NumScaleKeys", "X", 1f));
-        size.y = new ParticleSystem.MinMaxCurve(1f, Curve(animation, "ScaleAnim", "NumScaleKeys", "Y", 1f));
-        size.z = new ParticleSystem.MinMaxCurve(1f, Curve(animation, "ScaleAnim", "NumScaleKeys", "Z", 1f));
+        size.y = new ParticleSystem.MinMaxCurve(1f, Curve(animation, "ScaleAnim", "NumScaleKeys", sizeY, 1f));
+        size.z = new ParticleSystem.MinMaxCurve(1f, Curve(animation, "ScaleAnim", "NumScaleKeys", sizeZ, 1f));
         var fade = ps.colorOverLifetime;
         fade.enabled = false;
         var sheet = ps.textureSheetAnimation;
@@ -348,10 +351,11 @@ public static class LinkChargeEffectSetup
 
     private static AnimationCurve Curve(JToken data, string name, string count, string axis, float initial)
     {
-        var points = new SortedDictionary<float, float> { [0f] = initial };
-        foreach (JToken key in data[name]["Keys"].Take((int)data[count])) points[Number(key, "Time")] = Number(key, axis);
-        if (!points.ContainsKey(1f)) points.Add(1f, points.Last().Value);
-        return Linear(points.Select(p => new Keyframe(p.Key, p.Value)).ToArray());
+        var keys = data[name]["Keys"].Take((int)data[count])
+            .Select(key => new Keyframe(Number(key, "Time"), Number(key, axis))).ToArray();
+        var curve = keys.Length == 0 ? AnimationCurve.Constant(0f, 1f, initial) : Linear(keys);
+        curve.preWrapMode = curve.postWrapMode = WrapMode.ClampForever;
+        return curve;
     }
 
     private static AnimationCurve Linear(Keyframe[] keys)

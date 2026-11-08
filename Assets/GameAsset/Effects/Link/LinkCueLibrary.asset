@@ -18,6 +18,8 @@ MonoBehaviour:
     AudioClips: []
     AudioChannel: 
     Socket: Weapon
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -40,6 +42,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 08d1a08ad699647d29751863075012be, type: 3}
     AudioChannel: 
     Socket: Weapon
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -60,6 +64,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: f071907329c294c66ac04f3d1e2163a3, type: 3}
     AudioChannel: 
     Socket: Weapon
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -82,6 +88,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: ba1a0fd7b56c34901a33eb77c0319977, type: 3}
     AudioChannel: 
     Socket: Weapon
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -104,6 +112,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: f09c082d4a0f04026bfa403d60cce2e8, type: 3}
     AudioChannel: 
     Socket: Weapon
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -123,6 +133,8 @@ MonoBehaviour:
     AudioClips: []
     AudioChannel: 
     Socket: Root
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 1
     RotationSource: 1
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -143,6 +155,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: db8aea5a5904041a587070faaf26a504, type: 3}
     AudioChannel: 
     Socket: Root
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 1
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -164,6 +178,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: ceab8439dd14a4ea0b13e2cce3199579, type: 3}
     AudioChannel: 
     Socket: LeftFoot
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -185,6 +201,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 58149081bd6494aabb30e03454d39357, type: 3}
     AudioChannel: 
     Socket: RightFoot
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -206,6 +224,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: bd5f2bd2f15ce4854bc870ad07a15136, type: 3}
     AudioChannel: 
     Socket: LeftFoot
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -227,6 +247,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 6d4909362ad0a43a8aab67c0e57a7ec5, type: 3}
     AudioChannel: 
     Socket: RightFoot
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -248,6 +270,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 79ab1aac9a10942b980bfd305745e941, type: 3}
     AudioChannel: 
     Socket: Root
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -269,6 +293,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 96d9877a5551e4790bb5f547e72f3e3b, type: 3}
     AudioChannel: 
     Socket: Root
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -293,6 +319,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 38b450fcf2aee45a2883b87ce0769153, type: 3}
     AudioChannel: Voice
     Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -315,6 +343,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 14367af3d4e4340b9ba13df8bbd26447, type: 3}
     AudioChannel: Voice
     Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -338,6 +368,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 5a3fa0b1fa9be4592858b8499ca76006, type: 3}
     AudioChannel: Voice
     Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -359,6 +391,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 1c0525769797043debbee9c3db6b1bcc, type: 3}
     AudioChannel: Voice
     Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -380,6 +414,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: d8ffacc911ab7427cb7f65ccea256690, type: 3}
     AudioChannel: Voice
     Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -401,6 +437,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: f3489b2efa84848fcb4f47c3842d081a, type: 3}
     AudioChannel: Voice
     Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -423,6 +461,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 0069aafaada3c4f11ae85b16152f4a65, type: 3}
     AudioChannel: Voice
     Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -445,6 +485,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: c245d0af95f54406aae64b7a7b05fd18, type: 3}
     AudioChannel: Voice
     Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 2
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -465,6 +507,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
     AudioChannel: 
     Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0.1}
@@ -485,6 +529,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
     AudioChannel: 
     Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0.1}
@@ -505,6 +551,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
     AudioChannel: 
     Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0.1}
@@ -525,6 +573,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 46a3054e704634b348c970f7daadf5c2, type: 3}
     AudioChannel: 
     Socket: Spine_1
+    BasisSocket: 
+    IgnoreAnchorScale: 0
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0, z: 0}
@@ -544,6 +594,8 @@ MonoBehaviour:
     AudioClips: []
     AudioChannel: 
     Socket: Spine_1
+    BasisSocket: Model
+    IgnoreAnchorScale: 1
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0.3, z: 0}
@@ -563,6 +615,8 @@ MonoBehaviour:
     AudioClips: []
     AudioChannel: 
     Socket: Spine_1
+    BasisSocket: Model
+    IgnoreAnchorScale: 1
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0.3, z: 0}
@@ -582,6 +636,8 @@ MonoBehaviour:
     AudioClips: []
     AudioChannel: 
     Socket: Spine_1
+    BasisSocket: Model
+    IgnoreAnchorScale: 1
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0.3, z: 0}
@@ -601,6 +657,8 @@ MonoBehaviour:
     AudioClips: []
     AudioChannel: 
     Socket: Spine_1
+    BasisSocket: Model
+    IgnoreAnchorScale: 1
     PositionSource: 0
     RotationSource: 0
     LocalPosition: {x: 0, y: 0.3, z: 0}

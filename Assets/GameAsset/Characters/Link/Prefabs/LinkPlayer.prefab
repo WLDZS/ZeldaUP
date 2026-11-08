@@ -4093,6 +4093,8 @@ MonoBehaviour:
     Transform: {fileID: 4447287413492474688}
   - Key: Spine_1
     Transform: {fileID: 6965687153930282934}
+  - Key: Model
+    Transform: {fileID: 8100487220113653283}
 --- !u!114 &8804502943888268301
 MonoBehaviour:
   m_ObjectHideFlags: 0

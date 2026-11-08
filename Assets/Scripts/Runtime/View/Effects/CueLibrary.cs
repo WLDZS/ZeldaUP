@@ -23,6 +23,9 @@ public sealed class CueBinding
     public AudioClip[] AudioClips = Array.Empty<AudioClip>();
     public string AudioChannel = "";
     public string Socket;
+    [Tooltip("可选：提供局部偏移与朝向基底的挂点；为空时使用原挂点。")]
+    public string BasisSocket = "";
+    public bool IgnoreAnchorScale;
     public CuePositionSource PositionSource;
     public CueRotationSource RotationSource;
     public Vector3 LocalPosition;

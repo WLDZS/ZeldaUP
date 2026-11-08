@@ -56,7 +56,7 @@ Unity 中使用
   HitSpark 由原 RctHit_Sword_Quick 的12个发射器与8张纹理重建；根粒子承接Back，11个子层保留冲击、闪光、尖峰、火花、碎屑等组成。原Light层遵循IsParticleDraw=0不绘制。
   OriginalImpact.shader 使用原纹理及RGBAHalf生命曲线贴图，保留双颜色、双透明度与HDR值；数量、寿命、XYZ缩放及曲线由原JSON读取，不再统一生成18个火花。
   菜单 Tools/Zelda/特效/重建普通剑命中 显式执行 LinkImpactEffectSetup.Build，保留现有HitSpark预制体GUID。全量导入也会调用它；进入Play或构建不重建资源。
-  原NVN着色器组合、形状枚举、随机范围、VFX时钟与尺寸单位尚未逐项运行验证。当前转换集中采用60步/秒及0.25米/源单位；这些是可校准的Unity适配，不能据此宣称逐帧一比一。
+  本节十二层命中特效仍含原NVN组合、形状枚举、随机范围与旧时钟/尺寸适配，不能据此宣称逐帧一比一；下节蓄力/旋斩已按后续原生证据独立校正。
 
 人声播放
   人声资源位于角色Audio/Voice；当前配置攻击、终结攻击、轻/重受击、起身、布娃娃死亡及两种跳跃候选组。普通落地不播放受伤人声。
@@ -68,11 +68,16 @@ Unity 中使用
   三级提示使用同一NSword_Charge_Lv1，AudioSource.pitch分别为1、1.05、1.12。
   SwordChargedSpin已改为真正Ply_RotationCut的WhiteRe/BlueRe；保留现有GUID，使用源RotationCut_Shape网格、顶点色、UV0/UV1、原始RGBA与已解码片元公式，不再引用投掷SwordRotate。
   旋斩源顶点程序的(x,y,z)到(x,z,-y)基变换已移植；单次提示的寿命、层延迟、尺寸/颜色/透明度曲线和Ring_Break帧表[0,2,3]保留。
-  EAER按源连续角做年龄查表；EAC0按发射器原时间采样。60步/秒、0.25米/单位、角度线性采样与CPU矩阵组合顺序仍为明确的Unity适配，不声称运行时逐项等价。
+  EAER按源连续角做年龄查表；EAC0按发射器原时间采样。后续REA确认普通Player粒子按30归一化步/秒推进，原始Life直接读取，默认单位比例为1；已删除人为0.25缩放。换轴后的尺寸和寿命缩放同步交换Y/Z，曲线保留原关键帧并钳制两端。
   旋斩试听暂选M尺寸ChargeFinish，S/M/L三个原录音均已导入；源Kaitengiri_1的Scale=2保留，高等级范围需技能按原分支配置。
   未确认蓄力开始、保持的独立粒子或材质驱动链；没有用剑身常亮或循环闪光冒充原版持续蓄力。
-  推荐挂点：ChargeLvUp原为Weapon_R，局部Z=0.1源单位；Ply_RotationCut原为Spine_1，局部Y=0.3源单位。当前仅补素材，尚不自动修改技能或角色挂点。
+  推荐挂点：ChargeLvUp原为Weapon_R，局部Z=0.1源单位；Ply_RotationCut原为Spine_1，局部Y=0.3源单位。素材重建不自动修改技能或角色挂点；运行绑定由技能JSON、CueLibrary和ActorCueView挂点配置维护。
   来源索引：Metadata/ChargeMapping.json、Metadata/Charge/ChargeFindings.txt、ChargeEmitterAudit.json、ShaderCompatibility.json和GeometryValidation.json。
   Unity菜单Tools/Zelda/特效/重建蓄力与旋斩仅重建这4个预制体及其依赖；完整特效导入也调用该步骤。不会因Play或构建自动执行。
   原网格工具位于work/research/LinkEffects/ChargeGeometry/PrimitiveProbe，着色程序解码复用ImpactParity_20261108/ShaderProbe；正式提取脚本校验几何源SHA后保留到Metadata/Charge。
 
+
+原版蓄力流程与空间复核（2026-11-08）
+  Idle按下直接准备，早释按SwordCancel回普攻，AcceptInput开放后起计；64Tick/s常规门槛35/99/227。移动使用原5方向小步与上身4倍速混合，保留面朝与蓄力计时。
+  旋斩按原RotateSource=1取骨位置和Model公共方向，Matrix=2不继承来源缩放；升级提示保持Weapon_R完整变换。各旋斩圈中心偏移均为Model方向的Y=0.3，事件2/3/4/4.5只改变形状尺寸。
+  原生链及证据索引见Metadata/Charge/ChargeFlowParity.txt与ChargeNativeClosure.txt；原游戏实机未在本轮运行，未恢复的随机/光照及特殊装备分支仍有边界。

@@ -1,0 +1,122 @@
+大师剑蓄力流程与移动：本轮 REA 原字节核对（2026-11-08）
+
+本轮更正
+此前仅凭 AINB Child 名 BasicAttackCharge 推断“Idle先普攻，再蓄力”证据不足，本轮已推翻。
+原数据把 Wait.Child BasicAttackCharge 的 ActionVerb 设为67；BasicAttack.Child Charge 同样设为67。
+REA 0xcbeb5c 在包含原始 jump table 0x378b92b 后明确恢复 case0x43(67)→Main字段+0x2f；
+Main.setup 0x21163b4 将+0x2f绑定 Charge，+0x2b才绑定 BasicAttack(case0x81/129)。
+所以普通 Wait 按攻击先进入 Charge 准备，快速松手才回普通攻击；持续按住不必先打出一击。
+证据：Native/charge-verb-proof-evidence.json，ev_7cba23f9423304fbc5ed0b6d656de422b47e15dc1fec945e2e6fc41eddba69ed；
+Native/charge-main-mapping-evidence.json，ev_5b758e283bad847cbcb28cab8e4dd9944481676dd08f1ec85fa2ceb958dd698c。
+
+研究性质与源绑定
+- 静态 shipped-artifact 研究；本轮没有原版实机按键、视频或模拟器动态捕获。
+- 原始 main.uncompressed.nso SHA256=529c01b70ac0ecc4c6c7aed73be7f998d5e3680a5b657712409cb1bb1980133b。
+- Native/*.manifest.json 逐函数保存 RVA、FDE 边界、原字节哈希，ELF 函数体及指定数据区均与 NSO 原字节逐字节验证。
+- *.elf 是研究重包装，并非任天堂源代码；函数名、未恢复类型以及变量名不可当作原始符号。
+- 所有 REA 会话已导出 Evidence 和 snapshot 后关闭；未修改生产代码、资产或配置。
+
+1. 准备、ready 与有效计时
+普通未举武器分支进入 ExecutePlayerChargeWait，命令为 ChargeWait。
+0x1cf3868 是该节点 virtual+0x78 的实现：
+  特殊缓存 AS bool(control+0xc38) 为真则返回2；
+  普通分支确认当前命令是ChargeWait，再返回 (AS_output.flags >>3)&2。
+后者检查的是 flags bit4，开放则ready=2，不需等待整个36帧准备动画结束。
+Move的ready方法0x1cf33cc同样检查当前命令ChargeMove及bit4。
+Scheduler 的0x20c3698递归返回当前child的virtual+0x78，计时0x210b724因此受当前阶段ready门控。
+0x2108f20通用调度：child status0→virtual+0x140，status2/3→virtual+0x148；
+Charge对应分别0x210c190与0x210c2b4。
+证据：
+  ev_11e9118807ec54666267e70b7ee0efbf4ec5071b9a0b74460801d1173750e7a5 (0x1cf3868)
+  ev_ade88c05300221c02474a647789a857cb1774ee8fe357e5f8363dad818e3473e (0x1cf33cc)
+  ev_dd8bf306df6c1039d242cde2193aa63e8e511cdd5ee014f65edd3080a2c5c3c5 (0x20c3698)
+  ev_df81e888ca30d28d91ff942b54c39bbe5dbfc5ee32c9ee970723ff8dfd74d65b (0x2108f20)
+
+实际 BAEV（已独立核对，不再仅引用 ASB 旧内嵌事件）：
+  Sword_Charge/node2310 → AS Event2308/GUID86b37056-b615-4636-bb58-6513b7a6dc3a，hash0x8e07ddc6：
+    AcceptInput16..36；SwordCancel3..36。
+  Sword_Charge_Wait/node2316与2317 → Event2318/hash0xcbc41a6b：AcceptInput/SwordCancel0..48。
+  ChargeMove的上身wait Event2988/hash0x56cea2fb：AcceptInput/SwordCancel0..48。
+  Charge_Move_N/F/B/L/R下层 Event2977/hash0x8e032bd7：AcceptInput/SwordCancel0..12。
+原 NSO HoldEvent名称表0x42fdf28按顺序为AtCollision、ShieldAtCollision、Ragdoll、JstAvdRec、
+AcceptInput、Guard、AnmSeqCancel、SwordCancel……，即index4与7；社区 parser events.hpp顺序相同。
+将该名称表序号与原生flags bit4/7相连，是对源结构的推导；本轮未完整反编译通用事件写位处理器。
+
+普通速率的应用结果：准备16源帧(16/30秒)开始ready与有效计时；按项目64Tick/s向上量化为35Tick。
+这不是按钮按下无条件开始计时，也不是等36帧(77Tick)准备动画播完才起计。
+ChargeSpeedUp的原AS准备动画rate2，会把同一16源帧门控提前至8/30秒；不能所有装备固定35Tick。
+control+0xc38 AS缓存bool名字仍未恢复；本结论限定普通未举武器大师剑分支。
+
+2. 松手前后走不同出口
+SchedulerCharge.setup 0x210c4bc明确绑定：+0x2d=Charge、+0x2e=Wait、+0x2f=ChargeAttack、+0x30=BasicAttack。
+busy路径0x210c190调用0x210bd6c：按住位已释放/缓存已失效/强制结束标志，且flags bit7开放时，
+普通分支选择+0x30 BasicAttack；更早没有开放窗口时继续等门。
+因此普通准备0..3源帧前松手需等SwordCancel；3..16源帧松手走普通攻击，不是旋斩。
+ready路径0x210c2b4：普通分支持续按住且资源允许则继续；松手转+0x2f ChargeAttack。
+0x1cf23c0把ChargeLevel getter的原值直接写入AS，未把等级0改成取消；ready以后等级0也可执行最低级旋斩。
+证据：Native/charge-release-evidence.json，
+  ev_eca74cc1557e31f3bfef7f542f35c9320b875348dc12587bb036a0f095ead1c2 (setup)
+  ev_3b2bdbb083fd74b4667d69f07f75ab30e2bb4d0e0eef6a8d20a898e6dd204a60 (early release)
+  ev_d6e5c58a5669e06a84cc1a53b5160b5ef0c3727576f434f36dc80ca07c260519 (attack enter)
+0x210b6b0的按住缓存+0x2c在释放后保持无效，不会因同一action内又按下就自动恢复原次蓄力。
+输入查询0x1ccadcc(control,9)取control+0x48位图，0x1cc8684取+0x38；按住/触发语义由调用方式推导，
+未独立恢复设备层Y键枚举或原平台输入结构的正式名称。项目鼠标/触屏映射是平台适配。
+
+3. 等级与特效起点
+0x210b724先等ready，再执行计数的第一次有效推进，调用0x210b948(0)，然后累加normalized游戏帧。
+后续跨30/rate、90/rate分别写ChargeLevel1、2，调用notify1、2。
+0x210b948的原XLink调用：ChargeSetup、ChargeLvUp，加param0/1/2对应ChargeLv1/2/3。
+所以首个ChargeLv1/ChargeLvUp应在“有效ready起点”，并非一进入准备动作就立即亮特效。
+普通倍率：有效起点/+1秒/+3秒；以准备入口为原点的连续时间为16/30、46/30、106/30秒；
+64Tick/s向上量化为35、99、227Tick。这是项目离散化，不是原版64Hz测量。
+移动与站立之间切换不重置同一SchedulerCharge计数。
+新timer证据：ev_bcca5dc67c8b337f2107fc603edc78d69df52f8d3a24473dbef3c296dafec11b；
+cue调用证据沿用../SwordSpecial_20261108/Native/charge-level-evidence.json中0x210b948。
+
+4. 何时能移动、停走后是否重新准备
+0x21083bc为Charge动作Wait/Walk selector：当前child ready后，LeftStickLength>0.05切Walk，
+<=0.05切Wait；特殊举武器分支另有保持条件。
+由于Wait本身须AcceptInput16源帧才ready，普通分支不能仅因SwordCancel3帧就提前移动。
+ChargeWait AS node2297是PreviousTagSelector；前一Tag=ChargeMove时走0帧Dummy2298，随后进入wait loop。
+因此停走不会重播准备动作，也不能清空蓄力计时。
+0x21083bc的证据位于../SwordSpecial_20261108/Native/decision-evidence.json，
+ev_decomp身份见该bundle；本轮ChargeMove入口/更新为Native/charge-move-evidence.json。
+
+5. 原动画合成
+ChargeMove普通未举武器的AS node2996是BoneBlender，组名上半身，Child[2986,2974]。
+上身普通单手剑：Sword_Charge_Wait或_L，48源帧循环、FrameController.rate4；
+下身：Charge_Move_N/F/B/L/R，12源帧循环、rate1。
+上身48/4=12源帧，与下身周期相同(0.4秒)；预合成5方向循环可保留此关系。
+原mask在Root/Waist/Weapon_Root/Pod_A为0、Spine_1为1；涉及子骨骼继承的最终mask求值仍由原图语义决定。
+下层node2974按LeftStickLength在N与方向混合，原区间N0..0.9、方向0.05..99；
+node2975按RadDiffDirAndLeftStick混合F/R/L/B，具体区间保存在ASSubset.json。
+不能用普通Nml_Run替换这些专用小步动画，也不能把上身4x误乘到下身/技能全局时间。
+
+6. 移动物理与面朝
+0x1cf34b4设置角色角速度，再读取当前AS结果位移0xba6d48，取长度，经0xba7498→0xba74f0写水平速度。
+0xba6d48从当前AS动画结果+0x20取向量，除normalized游戏帧步长；0xba74f0最终给物理接口的速度乘30。
+源Charge_Move_F/B/L/R Root曲线12帧净位移约0.6米，对应完整单轴约1.5米/秒；N=0。
+四方向精确原导出曲线及端点在ChargeMoveSourceVelocities.json，约1.5是原曲线推导，非实机速度测量。
+源坐标L.x正、R.x负，Unity镜像/朝向应依原导入坐标转换核对。
+对角的最终根位移随角度混合；若按AS的线性权重，45度时两方向各1/2，速度约1.06066米/秒。
+这最后一项是AS结构推导，尚未单独反编译OneDimensionalBlender权重内核；不能声称已实机证实。
+不应把输入方向归一化后直接恒乘1.5，称作已证所有方向原版速度。
+
+转向：0x1076d04→0x751574写的是物理 next_angular_velocity（原错误字符串0x373d2d4即此名），
+不是水平线速度。普通ChargeMove调用16e5f40只读control+0x1124的目标角；NaN则输出零角速度；
+有效目标角走16e6000求旋转。移动摇杆在随后用于当前朝向坐标系下的动画方向混合，
+不无条件把角色朝向转到移动方向。特殊瞄准/锁定条件走16e5d40，未复刻全部目标系统。
+因此本项目默认保持原面朝，允许前后左右平移，符合已查普通分支；锁定目标跟踪另属适配范围。
+证据：
+ ev_575f2ae4d3a29ddf92f0c992136e164eb723924c59cf84ff8e4352c00291a593 (ChargeMove.update)
+ ev_687860403c2a8f0d6be1c3b4e7a8625356699aecdd13263c05921e4eb783b683 (AS result displacement)
+ ev_883f0a52583fb7a7fba037846312625aa59b5cc62e84a42d5fe2bd26bb244e06 (horizontal speed)
+ ev_3191cbf751c0400101cb72482dfdd5daf3eb0e1d4c526a52fb411db57f77b040 (stored target angle)
+ ev_67ed8c7d4749435db58eedde49f15db2ba8b57f996748e25d5372e567b5fd99c (angular velocity setter)
+
+仍未知、没有伪装成复刻的部分
+- control+0xc38的AS参数名、所有举武器/火把/双手剑特殊条件；设备输入结构的正式Press/Held字段名。
+- 全部OneDimensionalBlender权重内核、完整世界缩放/碰撞接触后的实际速度；本轮并未观测实机帧。
+- 通用AtCollision/UpdateAtCol攻击过滤器生命周期（本轮未扩散追踪）。
+- ELink MatrixSetType2/RotateSource1/BitFlag2/3的native矩阵语义、VFX是否60Hz及0.25米/单位。
+  30Hz normalized动作时钟不能直接当VFX时钟；未找到不代表原引擎没有相关规则。

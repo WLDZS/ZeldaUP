@@ -127,11 +127,15 @@ Editor/：仅编辑器使用的工具。
   动作图包含拔刀、移动拔刀、高速收刀、跑攻、四连击和普通受击；静止收刀时第一次攻击只拔刀，高速收刀时新攻击直接跑攻。该跑攻规则按用户描述适配，尚未通过实机视频确认；来源、映射和待调参数见 work/research/OneHandSword/IntegrationNotes.txt。Hit 执行共享重叠检测并触发配置的受击 Skill。
 
 大师剑蓄力与跳跃攻击
-  长按攻击在动作图允许的阶段转入蓄力，松开后按当前等级释放；空中按攻击进入准备、下劈、空中循环、落地链。按压状态与自动转换条件均由共享模拟处理，不从 View 回写动作状态。原有短按和缓存连段优先于进入蓄力。
-  三个蓄力提示在有效起计点及其后 64 / 192 Tick 触发，来自原版常规速率 0 / 1 / 3 秒；不是从鼠标按下无条件起算。原版 AS 输出位的精确起计门控尚未恢复，当前入口复用既有动作接受窗口。跳劈额外竖直控制仍未知，沿用现有重力，不配置猜测的悬停或下落速度。
-  七个新增片段位于 Clips/Attack/MasterSword/Special，根位置固定，无 Unity AnimationEvent；全部位移仍由共享移动求解。CharacterAnimSet 的 Loop 绑定与共享 AnimationLoopTicks 配套，循环播放及烘焙判定使用同一模拟相位；AnimationLoopOffsetTicks 指定曲线的起始采样点，让阶段切换后的等待动作保持连续，不增加运行态或快照字段。
+  持剑Idle按攻击直接进入蓄力准备，不先打出普通攻击；准备期松手在SwordCancel开放后回普通攻击，ready后松手才按当前等级旋斩。连段按住进入准备时，早释仍回对应普通/跑攻链的下一击；已松开的缓存点击保留直接连段。空中按攻击仍进入准备、下劈、空中循环、落地链。
+  普通常规准备在原16源帧的AcceptInput开放后起计，项目64Tick/s向上量化为35Tick；三个提示为准备入口后的35 / 99 / 227 Tick，对应有效起点及其后1 / 3秒。准备前3源帧尚未开放早释出口，项目等到第7Tick再转普攻。特殊加速/装备倍率没有套用这些固定常规门槛。
+  ready后用输入驱动Move模块，死区0.05、满幅0.9、完整单轴速度约1.5m/s；按相对朝向的四方向混合并保持面朝，允许侧移与倒退，不套普通跑速。MoveModule保存HadInput以便停步后跳过准备姿态，回滚不丢失此状态；移动与停步不重置等级计时。
+  七个阶段片段与ChargeMovement下五个移动合成片段位于Clips/Attack/MasterSword/Special，根位置固定，无Unity AnimationEvent；全部位移仍由共享移动求解。移动合成按原上半身骨组叠加Sword_Charge_Wait四倍速，底层使用12源帧的五方向小步。MovingLoopCycles、MovingInputThreshold与AfterMovingState均由角色SO配置，通用播放代码不含角色或武器Key。
+  CharacterAnimSet的Loop绑定与共享AnimationLoopTicks配套；AnimationLoopOffsetTicks保持等级阶段间的循环采样连续，当前等待150Tick后满级/保持阶段偏移47。MoveModule.HadInput是新增的1字节快照状态，保存准备期进入移动的事实；动画采样偏移仍是只读配置。
   特效与声音经 CueLibrary 绑定，Pitch 和 LocalScale 分别控制声音音高与预制体缩放乘数；旋斩配置换算后，最终圈尺寸为原映射的 2 / 3 / 4 / 4.5，避免和预制体已有缩放重复相乘。
-  新攻击使用普通大师剑基值 30、原版攻击类型倍率 1.0；旧四连段伤害保持原配置。击退速度沿用当前项目映射，未将原版物理 Impulse 当作 m/s。普通/加速蓄力、装备修正及特殊竖直控制的证据边界见 work/research/SwordSpecial_20261108/Findings.txt。
+  蓄力/旋斩按已核实的30归一化粒子步/秒和默认单位比例1重建；Life12为0.4秒，删除原先60步/秒与0.25缩放假设。旋斩网格换轴时，尺寸与寿命缩放同步转换Y/Z；材质曲线保留原关键帧并钳制两端，不补入0时刻常量。
+  CueBinding.BasisSocket将位置挂点与变换基底分开，IgnoreAnchorScale对应去除来源缩放。旋斩取Spine_1位置、Model朝向，局部偏移不乘事件圈尺寸；升级提示保留Weapon_R完整变换。CuePlayer.Place同时用于运行时和技能预览，新空间绑定沿原Playback.Update跟随，未新增角色专用播放系统。
+  新攻击使用普通大师剑基值30、原版攻击类型倍率1.0；旧四连段伤害保持原配置。击退速度沿用当前项目映射，未将原版物理Impulse当作m/s。新流程及移动证据见work/research/SwordChargeParity_20261108/Findings.txt与Effects/Findings.md；跳劈专属竖直控制仍未知，沿用现有重力。
 
 玩家走跑动画
   Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。
@@ -516,7 +520,7 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 27；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence、AttackHeld、ViewFrame 与 SentAtTicks（共67字节），类型 8 InputArrivalFeedback 回传序号、目标帧、收到时服务端帧号及原发送时刻（共33字节），仅用于计时控制，不是采用确认。客户端与服务器须配套更新。
+  当前协议版本 28；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence、AttackHeld、ViewFrame 与 SentAtTicks（共67字节），类型 8 InputArrivalFeedback 回传序号、目标帧、收到时服务端帧号及原发送时刻（共33字节），仅用于计时控制，不是采用确认。客户端与服务器须配套更新。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
