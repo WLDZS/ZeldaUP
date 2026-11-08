@@ -138,6 +138,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         LastError = "";
         try
         {
+            Root.Game.BeginLoading();
             InitializeAndConnect();
             return true;
         }
@@ -195,7 +196,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             OnDisconnected: () =>
             {
                 ConnectionStatus = "已断开";
-                ClearWorld();
+                Root.Game.ExitGame(ClearWorld);
             },
             OnError: (error, message) =>
             {
@@ -260,6 +261,11 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
                 predictionLead.EnsureTargetAtLeast(PredictionTimeTicks(LastFrameReceivedTime),
                     BootstrapPredictionFrame(LastFrameReceivedTime));
             ResetPredictionClock(LastFrameReceivedTime);
+            if (initial)
+            {
+                Root.Game.EnterGame();
+                if (IsDestroyed || !hasSnapshot) return;
+            }
             Debug.Log($"[{(initial ? "加入" : "恢复")}] 玩家 {PlayerId}，{Root.TickRate} Tick/s，权威第 {snapshot.Frame} 帧，预测第 {World.Frame} 帧，共 {World.Players.Count} 名玩家。", context);
         }
         else if (MessageCodec.TryDecode(data, out InputArrivalFeedback feedback) && hasSnapshot)
@@ -481,15 +487,18 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     public void Disconnect()
     {
         if (IsDestroyed) return;
-        var connection = client;
-        client = null;
-        try { connection?.Disconnect(); }
-        finally
+        Root.Game.ExitGame(() =>
         {
-            ClearWorld();
-            if (connection != null) ConnectionStatus = "已停止";
-            context = null;
-        }
+            var connection = client;
+            client = null;
+            try { connection?.Disconnect(); }
+            finally
+            {
+                ClearWorld();
+                if (connection != null) ConnectionStatus = "已停止";
+                context = null;
+            }
+        });
     }
 
     protected override void Destroy() => Disconnect();

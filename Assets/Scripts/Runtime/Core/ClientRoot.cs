@@ -21,5 +21,6 @@ public sealed class ClientRoot : RootProc
         Client.SnapshotRestoring += Views.ResetTimeline;
         Client.SimulationReconciled += Views.Reconcile;
         Client.StateConfirmed += Views.RecordConfirmed;
+        Game.CompleteInitialization();
     }
 }

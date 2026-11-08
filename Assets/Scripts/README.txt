@@ -7,10 +7,12 @@
 
 代码目录约定
 
-共享的 Core/、Simulation/ 与 Protocol/ 位于 LockstepServer/shared/Runtime；Core/ 指共享运行框架，Math/、Components/ 等模拟层短路径相对该目录内的 Simulation。
+共享的 Core/、Game/、Simulation/ 与 Protocol/ 位于 LockstepServer/shared/Runtime；Core/ 指共享运行框架，Math/、Components/ 等模拟层短路径相对该目录内的 Simulation。
 本工程 Assets/Scripts 下保留 Runtime/ 与 Editor/，共享源码通过 com.zelda.shared 本地包引用。
 
-Core/：BaseProc、SystemBaseProc、ProcMgr 与 RootProc；Interface/ 保存 ISimulated、IFrameUpdate、ILateFrameUpdate。命名空间统一为 Zelda.Core，仍与同包中的 ActorMgr、World 等实际游戏类型协作。
+Core/：BaseProc、SystemBaseProc、ProcMgr 与 RootProc；Interface/ 保存 ISimulated、IFrameUpdate、ILateFrameUpdate；StateMachine/ 保存通用 StateMachine<TState>。命名空间统一为 Zelda.Core，仍与同包中的 ActorMgr、World 等实际游戏类型协作。
+
+Game/：GameProcess 与 GameState，命名空间 Zelda.Game；保存根下整体流程阶段，不参与确定性模拟或快照。
 
 Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码。
   Math/       定点数、向量和旋转。
@@ -211,7 +213,7 @@ Editor/：仅编辑器使用的工具。
   移动 Unity 资源时同时保留 .meta/GUID，优先通过 AssetDatabase 或编辑器操作。
 
 共享源码与仓库
-  LockstepServer/shared/package.json 声明 com.zelda.shared；包根为 shared，Runtime 下同级保存 Zelda.Simulation.asmdef、csc.rsp、Core/、Simulation/ 与 Protocol/。
+  LockstepServer/shared/package.json 声明 com.zelda.shared；包根为 shared，Runtime 下同级保存 Zelda.Simulation.asmdef、csc.rsp、Core/、Game/、Simulation/ 与 Protocol/。
   Unity 的包依赖为 file:../../LockstepServer/shared；服务器主项目直接编译自身仓库 shared/Runtime 下同一份源码，无需 Unity 工程。
   shared 包源码、package.json、.asmdef、csc.rsp 及全部 .meta/GUID 由 LockstepServer Git 管理；ZeldaUP Git 保存客户端代码、资源和 Packages/manifest.json、packages-lock.json。
   新机器将两仓库克隆为同一父目录下的 ZeldaUP、LockstepServer，检出配套版本后再打开 Unity；file 本地依赖不锁定服务器 Git 提交。
@@ -277,8 +279,8 @@ FixVector3 当前范围
 
 Proc 与 Actor 分层
   BaseProc -> ActorBase -> GameActor；ActorBase 实现 ISimulated。
-  BaseProc -> SystemBaseProc；RootProc、SimulationWorld 与平台 Proc 继承 SystemBaseProc。ProcMgr 直接继承 BaseProc。
-  运行归属固定为 RootProc -> SimulationWorld -> ProcMgr -> Actor；平台 Proc 与 World 同为 Root 的直接子节点。
+  BaseProc -> SystemBaseProc；RootProc、GameProcess、SimulationWorld 与平台 Proc 继承 SystemBaseProc。ProcMgr 直接继承 BaseProc。
+  运行归属保持 RootProc -> SimulationWorld -> ProcMgr -> Actor；GameProcess、平台 Proc 与 World 同为 Root 的直接子节点。
   BaseProc 提供 Id、Parent、Root、只读 Children 以及统一挂载、初始化和子树释放；SystemBaseProc 只提供 UpdateOrder。
   挂载先建立 Parent 与 Id，再执行 Init；初始化失败释放新子树并撤销挂载。查询只返回初始化完成的节点，已进入过生命周期的实例不能复用。
   通用能力接口 ISimulated、IFrameUpdate、ILateFrameUpdate 位于 Core/Interface，命名空间统一为 Zelda.Core；BaseProc 不提供默认空模拟或画面更新方法。
@@ -292,17 +294,38 @@ Proc 与 Actor 分层
   原 Actor.cs 已更名为 ActorBase.cs，类型统一使用 Zelda.Simulation.Actors 命名空间。
 
 运行根与编号域
-  RootProc 自身 Id=-1、Parent=null；Root.Add 先分配负编号并挂载系统，再初始化。Root.Systems 只枚举根的直接、初始化完成的 SystemBaseProc 子节点，包含 World 与平台 Proc，不包含根自身、嵌套 ProcMgr 或普通 ActorMgr。
-  根统一分配平台系统、World 与 ProcMgr 的负编号；世界 Actor 使用 world.Procs 分配的正编号。框架节点不占用 Actor 编号，也不进入世界快照或哈希。
+  RootProc 自身 Id=-1、Parent=null；Root.Add 先分配负编号并挂载系统，再初始化。Root.Systems 只枚举根的直接、初始化完成的 SystemBaseProc 子节点，包含 GameProcess、World 与平台 Proc，不包含根自身、嵌套 ProcMgr 或普通 ActorMgr。
+  根统一分配 GameProcess、平台系统、World 与 ProcMgr 的负编号；世界 Actor 使用 world.Procs 分配的正编号。框架节点不占用 Actor 编号，也不进入世界快照或哈希。
   Root.TryGet 按负编号递归查框架节点，包含嵌套 ProcMgr；按正编号直接查当前 World.Procs。Root.Remove 的正编号分支仍经 World.RemoveActor，必需 ProcMgr 只随所属 World 销毁。
   ClientRoot 构造函数集中登记 InputProc、CameraProc、ClientProc 与 ActorViews，连接逻辑 Actor 输入绑定、相机方向与会话/表现通知；共享 RootProc 不依赖这些具体 Unity 类型。
 
+通用状态机
+  Core/StateMachine/StateMachine.cs 提供 Zelda.Core.StateMachine<TState>，GameProcess 与 SkillStateMachine 共同使用；它是普通协作者，不作为 Proc 树节点，也不注册状态对象。
+  内核保存 CurrentState，通过可选 IEqualityComparer<TState> 比较状态；Transition(next, onExit, onEnter, reenter) 统一执行旧状态退出回调 -> 提交新状态 -> 新状态进入回调 -> StateChanged 通知。
+  普通转换默认同态幂等；技能 EnterNode 显式 reenter=true，使同节点重新进入与 Reset 仍清空输入缓存并按需要重新启动技能。退出回调失败不提交新状态，进入回调或通知失败则保留已提交状态并向调用方抛出异常，不自动执行反向补偿。
+  Restore(state) 静默恢复当前状态，不执行退出/进入回调或通知；技能快照原位恢复节点、输入和条件时使用它，快照字段与写入顺序保持原样，不重放技能 Start/End。
+  普通 Transition 与 Restore 禁止在转换中重入；Terminate(finalState) 用于最终终止，可在状态通知期间嵌套调用，终止后拒绝普通转换和恢复并清理通知订阅。Game 根释放使用该路径，普通退出后返回 Ready 仍使用 Transition。
+  游戏流程的合法跳转、技能图窗口/条件/输入缓存以及退出清理属于各自领域层；公共内核只执行转换顺序与通知，不依赖 Unity、技能图、世界或快照协议。
+  SkillStateMachine 用 StateMachine<string> 与 StringComparer.Ordinal 保存节点；SkillComp 先完成目标构造和 CanStart 检查，再把 EndSkill 与新技能 Start 回调交给同一次 Transition。输入窗口、单槽缓存、Bool 条件及技能快照继续留在共享 Simulation/Skills。
+
+游戏整体流程
+  Game/GameProcess.cs 与 Game/GameState.cs 位于共享 Runtime/Game，命名空间为 Zelda.Game；GameProcess 是 Root.Game 对应的常驻 SystemBaseProc 子节点，早于平台模块挂载、晚于平台模块释放，不能由 Root.Remove 独立移除。
+  GameState 只有 Initializing（初始化）、Ready（准备）、Loading（加载）、Playing（游戏中）、Exiting（退出）五个阶段；GameProcess 使用共享 StateMachine<GameState> 执行转换，只保留流程合法来源、世界就绪和退出清理规则，不建立状态对象或额外更新接口。
+  共享根创建后的初态为 Initializing；ClientRoot/ServerRoot 在各自系统装配和事件连接完成后调用 CompleteInitialization 进入 Ready。
+  BeginLoading 将 Ready 切到 Loading；客户端 GameClient 在读取配置和发起连接前进入加载，首份权威快照恢复、输入绑定与加入状态提交后由 ClientProc 调用 Game.EnterGame，进入 Playing。后续快照恢复和回滚不重走加载流程。
+  服务端 StartServer 开始创建世界前进入 Loading，场景、命中历史、网络监听与 Root.Start 就绪后进入 Playing。
+  ExitGame(Action cleanup) 组织本场退出：仅 Loading/Playing 的外层调用进入 Exiting，完成 cleanup 后回到 Ready；嵌套断线回调在 Exiting 中只执行清理，不能提前回到 Ready。Initializing/Ready 中调用仍执行 cleanup，状态保持不变。
+  状态通知或清理异常不会跳过其余退出清理；退出完成后保留首个异常交给调用方处理。根 Dispose 先 BeginShutdown，状态保持 Exiting 直到释放，不再回到 Ready。
+  State 为共享内核 CurrentState 的只读转发，StateChanged(previous, next) 转发内核通知，不再另存当前状态或重复实现转换、防重入和通知；普通转换同态幂等，根最终释放通过 Terminate(Exiting) 终止并清理订阅。
+  Root.Start/Stop 继续只控制调度启停，不等同于进入/退出游戏；Game 不成为 CreateWorld、World.Step 或编辑器配置验证的前置条件。工具可直接 new RootProc 后创建世界，无需调用 CompleteInitialization 或 Start。
+  Game 不接管 World、网络、Actor 或表现对象的归属和资源清理，不实现固定帧或画面更新；流程状态不进入世界快照、状态哈希或网络协议。当前只接已有初始化、配置加载、连接/监听、快照就绪与退出清理，不新增菜单或结算流程。
+
 模拟入口
   共享 Core/RootProc.cs 提供可继承的纯共享运行根基，通过 BaseProc.Children 持有系统子节点，并持有 root.Actors 与可空的 root.World；Actor 子节点由 root.World.Procs 持有。
-  new RootProc() 建立根身份并直接创建 ActorMgr；CreateWorld(configs, localPlayerId) 挂载 World，World.Init 再挂载必需 ProcMgr，形成完整父链；已有世界或正在清理世界时拒绝覆盖。
+  new RootProc() 建立根身份、创建普通 ActorMgr，并挂载 root.Game 常驻流程节点；CreateWorld(configs, localPlayerId) 挂载 World，World.Init 再挂载必需 ProcMgr，形成完整父链；已有世界或正在清理世界时拒绝覆盖。
   客户端使用 ClientRoot，Input、Camera、Client、Views 是构造时完成装配的只读系统属性；服务端使用 ServerRoot，构造时完成 ServerProc 登记。世界仍在进入房间时创建。
   ClearWorld 先清空根的 World 引用，再通过 BaseProc 释放 World -> ProcMgr -> Actor 子树；根重置逻辑时钟，保留 IsRunning、NetworkDriven、ActorMgr 缓存与平台系统。重入清理直接返回。
-  Dispose 进入 BaseProc 的一次性释放流程：先 Stop、结束世界，让 ActorRemoved 发布时平台/表现模块仍存活，再按登记逆序释放其余系统。释放先退出父集合，保留父链到子树、自身资源与移除通知全部处理完成，清理完再抛出首个异常。
+  Dispose 进入 BaseProc 的一次性释放流程：先让 Game.BeginShutdown 进入终止退出，再 Stop、结束世界，让 ActorRemoved 发布时平台/表现模块仍存活，最后按登记逆序释放其余系统与 Game。释放先退出父集合，保留父链到子树、自身资源与移除通知全部处理完成，清理完再抛出首个异常。
   RootProc.FixedTickRate 固定为 64，实例 TickRate 保留只读访问，FixedDeltaTime = Fix64.FromRatio(1, TickRate)，即 1/64 秒。
   离线与联机使用相同步长；服务器不再接受 tickrate 参数，协议解码拒绝非 64 的快照。
   Start/Stop 控制开始与暂停；UpdateFrame(elapsed) 按 UpdateOrder、同级登记顺序调用实现 IFrameUpdate 的系统，再调用 UpdateTicks；LateUpdateFrame 使用本画面的同一系统快照，只调用 ILateFrameUpdate。
@@ -320,7 +343,7 @@ Proc 与 Actor 分层
   SimulationWorld 写入帧输入后调用 world.Procs.SimulateAll(Fix64)；ActorBase.Simulate(Fix64) 按组件顺序分发 ISimulated。命中结算与帧号推进仍由 World.Step 组织，Root 不递归模拟整树；回放不重新采设备输入或更新相机、网络与表现模块。
 
 事件系统
-  RootProc.WorldChanged 在世界创建成功后通知新 World，清理子树后通知 null；ClientRoot 连接 ActorViews.BindWorld，ClientProc 不再单独发布世界归属通知。
+  RootProc.WorldChanged 在世界创建成功后通知新 World，清理子树后通知 null；ClientRoot 连接 ActorViews.BindWorld，ClientProc 不再单独发布世界归属通知。该事件只表达世界归属，不直接切换游戏流程状态。
   Events/EventBus.cs 是不依赖 Unity、Actor 或 RootProc 的通用纯 C# 事件总线，目前随共享 Simulation 程序集提供。
   每个 RootProc.Events 用于本场模拟生命周期通知；SimulationWorld.Events 用于所属 Actor 创建/移除通知。总线无独立全局单例。
   Subscribe<T>(Action<T>) 与 Publish<T>(T) 使用结构体事件；订阅返回 IDisposable，模块停用时释放自己的句柄。
@@ -525,7 +548,7 @@ Unity 联机入口
   Assets/GameAsset/Scenes/sandBox001.unity 使用场景中的 GameClient 配置服务器地址与端口。
   当前 Player.json 的 PrefabComp 使用 Assets/GameAsset/Characters/Link/Prefabs/LinkPlayer.prefab。
   GameClient 显式引用 RootProcMono，允许位于不同 GameObject；同一场模拟只由所属入口推进时间。
-  GameClient 在 OnEnable 中准备全部 Actors 配置与配置指纹，再传给常驻 ClientProc 发起连接；Inspector 不手选玩家 JSON，ClientRoot 构造时不加载 Resources。
+  GameClient 在 OnEnable 中先通过 Root.Game.BeginLoading 进入加载，再准备全部 Actors 配置与配置指纹，并传给常驻 ClientProc 发起连接；Inspector 不手选玩家 JSON，ClientRoot 构造时不加载 Resources。
   Runtime/View/ActorViews 是 ClientRoot 登记的常驻表现系统，通过 BindWorld 绑定当前世界；从 PrefabComp 取得 GUID，通过现有 PrefabCatalog 实例化 GameObject 并绑定 ActorView。初始化/重绑失败清理对应实例、记录 LastError 并抑制同实例重复创建；移除或换世界释放表现和订阅，不使联机会话断开。普通对象不要求 PlayerView。
   世界创建/清理由 RootProc.WorldChanged 通知，ClientRoot 将其连接到 ActorViews.BindWorld；ClientProc 发布 SnapshotRestoring、SimulationReconciled、StateConfirmed 和 LocalActorChanged，不持有 ActorViews 或 PlayerView。完整快照先重置表现历史，确认样本随后记录，恢复结束再协调 View；输入逻辑 Actor 的绑定在采样前独立完成。
   没有 PrefabComp 的逻辑 Actor 不创建 View；只有本地受控玩家提供 CameraTarget。

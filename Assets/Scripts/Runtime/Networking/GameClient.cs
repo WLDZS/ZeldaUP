@@ -24,6 +24,7 @@ public sealed class GameClient : MonoBehaviour
     {
         try
         {
+            Root.Game.BeginLoading();
             var configs = new Dictionary<string, string>(StringComparer.Ordinal);
             var actorConfigs = new Dictionary<string, ActorConfig>(StringComparer.Ordinal);
             var skillConfigs = new List<SkillConfig>();
