@@ -11,7 +11,7 @@ using Zelda.Simulation.Skills;
 /// <summary>将技能提示绑定到当前模型的挂点，在动画求值后播放。</summary>
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(200)]
-public sealed class ActorCueView : ActorView, IDisposable
+public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
 {
     [SerializeField] private CueLibrary library;
     [SerializeField] private CueSocketBinding[] sockets = Array.Empty<CueSocketBinding>();
@@ -37,7 +37,7 @@ public sealed class ActorCueView : ActorView, IDisposable
 
     public void Configure(CueLibrary value, CueSocketBinding[] bindings)
     {
-        ResetPlayback();
+        ResetPresentation();
         library = value;
         sockets = bindings ?? Array.Empty<CueSocketBinding>();
     }
@@ -159,7 +159,6 @@ public sealed class ActorCueView : ActorView, IDisposable
         // 使用动画播放器实际提交的相位，远端、预测与回滚不再靠显示帧积累刀光历史。
         foreach (var loop in loops)
         {
-            if (current == null) continue;
             var cue = (CueModuleConfig)current.Config.Modules[loop.Key];
             CueBinding binding = library.Find(cue.CueKey);
             if (binding?.SwordBlur == null || animationView == null) continue;
@@ -208,7 +207,7 @@ public sealed class ActorCueView : ActorView, IDisposable
         finishingLoops.Add(playback);
     }
 
-    internal void ResetPlayback()
+    public void ResetPresentation()
     {
         pending.Clear();
         oneShots.Clear();
@@ -224,7 +223,7 @@ public sealed class ActorCueView : ActorView, IDisposable
 
     public void Dispose()
     {
-        ResetPlayback();
+        ResetPresentation();
         skill = displayedSkill = null;
         findView = null;
     }

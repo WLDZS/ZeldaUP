@@ -37,7 +37,7 @@ namespace Zelda.Editor.Physics
                 {
                     EditorGUILayout.Space(8);
                     EditorGUILayout.LabelField(Label(component.Type), EditorStyles.boldLabel);
-                    changed |= PhysicsConfigGUI.Draw(component, () => { });
+                    changed |= PhysicsConfigGUI.Draw(component);
                 }
                 if (changed) Commit(copy);
                 EditorGUILayout.Space(10);

@@ -51,7 +51,6 @@ namespace Zelda.Editor.Skills
         private string selectedHurtbox = "";
         private readonly List<(HurtboxBindingData Binding, PhysicsShapeData Shape)> hurtboxes = new();
         public void SetHurtboxes(bool visible, string selected = "") { showHurtboxes = visible; selectedHurtbox = selected ?? ""; }
-        public string[] GetHurtboxNames() => hurtboxes.Select(x => x.Binding.Name).ToArray();
         public string Status { get; private set; } = "";
         public bool IsHitActive => detector != null && skill?.Modules?.Any(m => m.Type == "Hit"
             && m.DetectorKey == detectorKey && tick >= m.StartTick && tick < m.EndTick) == true;

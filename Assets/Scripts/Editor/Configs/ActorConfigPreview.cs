@@ -39,7 +39,6 @@ namespace Zelda.Editor.Configs
             {
                 string key = owner.Config.Components.FirstOrDefault(c => c.Type == nameof(PrefabComp))?.Prefab?.PrefabKey ?? "";
                 string path = AssetDatabase.GUIDToAssetPath(key);
-                if (string.IsNullOrEmpty(path)) path = key;
                 var asset = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 bool reframe = configName != owner.ConfigName || asset != prefab || reloadModel;
                 if (asset != prefab || reloadModel || configName != owner.ConfigName) BuildModel(asset);

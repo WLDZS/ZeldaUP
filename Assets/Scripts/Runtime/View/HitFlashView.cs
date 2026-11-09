@@ -9,7 +9,7 @@ using Zelda.Simulation.Snapshots;
 /// <summary>伤害与低血量闪红、击倒保护闪白；不改变共享材质资产或模拟状态。</summary>
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(110)]
-public sealed class HitFlashView : ActorView, IDisposable
+public sealed class HitFlashView : ActorView, IConfirmedActorView, IResettableActorView, IDisposable
 {
     /// <summary>同 Tick 合并闪色，保留未确认身份供回滚和确认去重。</summary>
     public sealed class DamageState
@@ -147,7 +147,7 @@ public sealed class HitFlashView : ActorView, IDisposable
     }
 
     /// <summary>完整快照恢复时等待新确认基准，避免把旧伤害当成新命中。</summary>
-    public void ResetHistory()
+    public void ResetPresentation()
     {
         RestoreColors();
         lowHealthElapsed = 0f;

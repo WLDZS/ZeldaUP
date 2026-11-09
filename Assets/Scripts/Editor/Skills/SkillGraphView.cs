@@ -514,7 +514,7 @@ namespace Zelda.Editor.Skills
             {
                 string key = pair.Key; Vector2 position = pair.Value;
                 width = Mathf.Max(width, position.x + NodeWidth + 240f);
-                height = Mathf.Max(height, position.y + (heights.TryGetValue(key, out float nodeHeight) ? nodeHeight : 114f) + 240f);
+                height = Mathf.Max(height, position.y + heights[key] + 240f);
             }
             canvas.style.width = width;
             canvas.style.height = height;

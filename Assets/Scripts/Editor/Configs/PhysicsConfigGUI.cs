@@ -17,7 +17,7 @@ namespace Zelda.Editor.Configs
         private static double Value(long raw) => Fix64.FromRaw(raw).ToDouble();
         public static Vector3 Vector(long x, long y, long z) => new Vector3((float)Value(x), (float)Value(y), (float)Value(z));
 
-        public static bool Draw(CompConfig component, Action beforeChange)
+        public static bool Draw(CompConfig component)
         {
             if (!IsPhysics(component.Type)) return false;
             EditorGUI.BeginChangeCheck();
@@ -40,7 +40,7 @@ namespace Zelda.Editor.Configs
                     if (center != oldCenter) { value.CenterXRaw = Raw(center.x); value.CenterYRaw = Raw(center.y); value.CenterZRaw = Raw(center.z); }
                     if (size != oldSize) { value.SizeXRaw = Raw(size.x); value.SizeYRaw = Raw(size.y); value.SizeZRaw = Raw(size.z); }
                     if (euler != q.eulerAngles) SetRotation(value, Quaternion.Euler(euler)); value.Validate();
-                    beforeChange(); component.BoxCollider = value;
+                    component.BoxCollider = value;
                 }
                 else if (component.Type == nameof(CapsuleColliderComp))
                 {
@@ -55,7 +55,7 @@ namespace Zelda.Editor.Configs
                     if (center != oldCenter) { value.CenterXRaw = Raw(center.x); value.CenterYRaw = Raw(center.y); value.CenterZRaw = Raw(center.z); }
                     if (radius != Value(value.RadiusRaw)) value.RadiusRaw = Raw(radius);
                     if (height != Value(value.HeightRaw)) value.HeightRaw = Raw(height); value.Validate();
-                    beforeChange(); component.CapsuleCollider = value;
+                    component.CapsuleCollider = value;
                 }
                 else
                 {
@@ -73,7 +73,7 @@ namespace Zelda.Editor.Configs
                     if (slope != oldSlope) value.SlopeLimitCosRaw = Raw(System.Math.Cos(slope * System.Math.PI / 180));
                     if (probe != Value(value.GroundProbeDistanceRaw)) value.GroundProbeDistanceRaw = Raw(probe);
                     value.CollisionMask = mask; value.Validate();
-                    beforeChange(); component.CharacterController = value;
+                    component.CharacterController = value;
                 }
                 return true;
             }

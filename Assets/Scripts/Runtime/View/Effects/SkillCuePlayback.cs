@@ -126,7 +126,6 @@ internal sealed class SkillCuePlayback
                 if (record.Cue.Frame <= confirmedFrame) records.Remove(entry.Key);
                 continue;
             }
-            view.ConfirmedFrame = confirmedFrame;
             long cursor = record.Cue.SourceActorId == world.LocalActorId ? world.Frame
                 : view.Timeline?.ReferenceFrame ?? confirmedFrame;
             if (cursor < record.Cue.Frame) continue;

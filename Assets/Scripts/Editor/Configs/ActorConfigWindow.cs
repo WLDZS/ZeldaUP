@@ -428,7 +428,7 @@ namespace Zelda.Editor.Configs
             }
             var shapes = PhysicsConfigFiles.LoadShapes();
             string prefabKey = _config.Components.FirstOrDefault(c => c.Type == nameof(PrefabComp))?.Prefab?.PrefabKey ?? "";
-            string path = AssetDatabase.GUIDToAssetPath(prefabKey); if (string.IsNullOrEmpty(path)) path = prefabKey;
+            string path = AssetDatabase.GUIDToAssetPath(prefabKey);
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             var anchors = new List<string> { "" };
             if (prefab != null) anchors.AddRange(prefab.GetComponentsInChildren<Transform>(true).Where(t => t != prefab.transform).Select(t => AnimationUtility.CalculateTransformPath(t, prefab.transform)));
@@ -553,7 +553,6 @@ namespace Zelda.Editor.Configs
         {
             string key = component.Prefab?.PrefabKey ?? "";
             string path = AssetDatabase.GUIDToAssetPath(key);
-            if (string.IsNullOrEmpty(path)) path = key;
             var prefab = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
             AddField(inspector, new ObjectField("预制体") { objectType = typeof(GameObject), allowSceneObjects = false },
                 (UnityEngine.Object)prefab, value =>

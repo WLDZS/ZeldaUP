@@ -300,7 +300,6 @@ public static class AdditionalCharacterAssets
         if (!report.temporaryDependenciesAbsent) throw new InvalidDataException("Temporary FBX dependency remains: " + item.name);
         var scene = EditorSceneManager.NewPreviewScene();
         var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
-        var meshes = new List<Mesh>();
         try
         {
             foreach (var animator in instance.GetComponentsInChildren<Animator>(true)) { animator.enabled = false; animator.applyRootMotion = false; }
@@ -314,7 +313,7 @@ public static class AdditionalCharacterAssets
             var initialRotations = bones.Select(b => b.localRotation).ToArray();
             Vector3 initialRoot = instance.transform.InverseTransformPoint(root.position);
             Vector3 min = initialRoot, max = initialRoot, currentRoot = initialRoot;
-            var initialVertices = renderers.Select(r => BakeVertices(r, meshes)).ToArray();
+            var initialVertices = renderers.Select(BakeVertices).ToArray();
             int bakeStride = Mathf.Max(1, info.export_frame_count / 12);
             for (int frame = 0; frame <= info.export_frame_count; frame++)
             {
@@ -334,7 +333,7 @@ public static class AdditionalCharacterAssets
                 if (frame % bakeStride != 0 && frame != info.export_frame_count) continue;
                 for (int renderer = 0; renderer < renderers.Length; renderer++)
                 {
-                    var vertices = BakeVertices(renderers[renderer], meshes);
+                    var vertices = BakeVertices(renderers[renderer]);
                     for (int vertex = 0; vertex < vertices.Length; vertex++)
                     {
                         if (!Finite(vertices[vertex])) throw new InvalidDataException("Non-finite skinned vertex: " + item.name);
@@ -368,7 +367,6 @@ public static class AdditionalCharacterAssets
         }
         finally
         {
-            foreach (var mesh in meshes) UnityEngine.Object.DestroyImmediate(mesh);
             UnityEngine.Object.DestroyImmediate(instance);
             EditorSceneManager.ClosePreviewScene(scene);
         }
@@ -482,7 +480,6 @@ public static class AdditionalCharacterAssets
     {
         var scene = EditorSceneManager.NewPreviewScene();
         var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
-        var meshes = new List<Mesh>();
         try
         {
             var animator = instance.GetComponent<Animator>();
@@ -522,7 +519,7 @@ public static class AdditionalCharacterAssets
                     if (material == null || material.GetTexture("_BaseMap") == null
                         || (material.IsKeywordEnabled("_NORMALMAP") && material.GetTexture("_BumpMap") == null)
                         || (material.IsKeywordEnabled("_EMISSION") && material.GetTexture("_EmissionMap") == null)) report.missingTextures++;
-                foreach (var vertex in BakeVertices(renderer, meshes))
+                foreach (var vertex in BakeVertices(renderer))
                 {
                     Vector3 position = renderer.transform.TransformPoint(vertex);
                     if (!Finite(position)) throw new InvalidDataException("Non-finite rest vertex.");
@@ -533,11 +530,11 @@ public static class AdditionalCharacterAssets
             var joint = bones.FirstOrDefault(b => b.name == "Arm_1_L" || b.name == "Arm_L" || b.name == "Elbow_L")
                 ?? bones.FirstOrDefault(b => b.name.Contains("Arm") || b.name.Contains("Leg")) ?? bones.First();
             report.testedBone = joint.name;
-            var before = renderers.Select(r => BakeVertices(r, meshes)).ToArray();
+            var before = renderers.Select(BakeVertices).ToArray();
             joint.localRotation *= Quaternion.Euler(0, 0, 30);
             for (int renderer = 0; renderer < renderers.Length; renderer++)
             {
-                var after = BakeVertices(renderers[renderer], meshes);
+                var after = BakeVertices(renderers[renderer]);
                 for (int vertex = 0; vertex < after.Length; vertex++)
                 {
                     if (!Finite(after[vertex])) throw new InvalidDataException("Non-finite deformed vertex.");
@@ -552,7 +549,6 @@ public static class AdditionalCharacterAssets
         }
         finally
         {
-            foreach (var mesh in meshes) UnityEngine.Object.DestroyImmediate(mesh);
             UnityEngine.Object.DestroyImmediate(instance);
             EditorSceneManager.ClosePreviewScene(scene);
         }
@@ -589,12 +585,15 @@ public static class AdditionalCharacterAssets
         return path;
     }
 
-    private static Vector3[] BakeVertices(SkinnedMeshRenderer renderer, List<Mesh> owned)
+    private static Vector3[] BakeVertices(SkinnedMeshRenderer renderer)
     {
         var mesh = new Mesh();
-        renderer.BakeMesh(mesh);
         // Keep only managed samples; destroy each temporary mesh immediately to bound native memory.
-        try { return mesh.vertices; }
+        try
+        {
+            renderer.BakeMesh(mesh);
+            return mesh.vertices;
+        }
         finally { UnityEngine.Object.DestroyImmediate(mesh); }
     }
     private static string ClipPath(Character character, Clip clip) => character.assetRoot + "/Animations/Clips/"

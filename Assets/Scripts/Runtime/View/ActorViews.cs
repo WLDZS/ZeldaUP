@@ -170,10 +170,9 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
             }
             foreach (ActorSnapshot actor in snapshot.Actors)
                 if (views.TryGetValue(actor.ActorId, out var view))
-                {
-                    view.Instance.GetComponent<HitFlashView>()?.RecordConfirmed(snapshot.Frame, actor);
-                    view.Instance.GetComponent<RagdollView>()?.RecordConfirmed(snapshot.Frame, actor);
-                }
+                    foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
+                        if (component is IConfirmedActorView confirmed)
+                            confirmed.RecordConfirmed(snapshot.Frame, actor);
         }
         catch (Exception error) { ReportError(error); }
     }
@@ -225,10 +224,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
                 foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
                 {
                     BindTimeline(component, view.Actor.Id, null);
-                    if (component is HitFlashView flash) flash.ResetHistory();
-                    if (component is RagdollView ragdoll) ragdoll.ResetHistory();
-                    if (component is ActorCueView cue) cue.ResetPlayback();
-                    if (component is MovementCueView movementCue) movementCue.ResetPlayback();
+                    if (component is IResettableActorView resettable) resettable.ResetPresentation();
                 }
         }
         catch (Exception error) { ReportError(error); }

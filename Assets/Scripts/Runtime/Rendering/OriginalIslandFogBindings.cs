@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
+using Unity.Scripting.LifecycleManagement;
 
 namespace Zelda.OriginalPreview
 {
@@ -20,6 +21,8 @@ namespace Zelda.OriginalPreview
         public float CharacterShadowBias = 1f;
         public float CharacterBaseLightRatio = 1f;
         public Vector3 CharacterSceneAdjust = Vector3.one;
+        // OnEnable/OnDisable 管理登记与渲染回调订阅。
+        [NoAutoStaticsCleanup]
         static readonly List<OriginalIslandFogBindings> ActiveBindings = new();
         static readonly string[] Vectors =
         {

@@ -21,8 +21,8 @@ Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码。
   Components/ GameCompBase、ActorCompSet 与 CompFactory 保留在根目录。
     Interface/ IActorComp、IConfigurableComp 与 ISnapshotComp。
     Attribute/ ActorCompAttribute。
-    Common/   TransformComp、MoveComp 与 PrefabComp。
-    Player/   PlayerComp、PlayerMoveComp、InputStateComp 与 PlayerMoveState。
+    Common/   TransformComp、MoveComp、PrefabComp、SkillComp、WeaponComp 与 CombatStateComp。
+    Player/   PlayerComp、PlayerMoveComp、PlayerSkillComp、InputStateComp 与 PlayerMoveState。
     Physics/  BoxColliderComp、CapsuleColliderComp 与 CharacterControllerComp。
   Configs/    根目录保留 ActorConfig、CompConfig 与 ConfigFingerprint，负责装配配置及配置指纹，不保存运行时实例。
     Common/   MoveConfig 与 PrefabConfig。
@@ -50,7 +50,9 @@ Runtime/：依赖 Unity 的客户端适配与表现代码。
                  运行中可调整；收发保持顺序，关闭后释放待收/待发数据，断线也清除测量记录。设置按工程保存在本机EditorPrefs。
                  只在 Unity 编辑器生效，客户端构建仍直接使用 KcpClient。
   Physics/    场景碰撞编辑数据、Actor 物理配置预览与 Gizmos 绘制适配。
+  Rendering/  URP 渲染特性、场景光照与雾绑定、草地实例绘制；Shader、材质和模型留在 GameAsset。
   View/       ActorView、PositionView、PlayerView 与 ActorViews；ActorViewTimeline 保存远端玩家确认状态的播放缓冲，Animation/ 保存动画绑定、配置和播放状态。
+                 Interface/ 保存 IConfirmedActorView 与 IResettableActorView；确认快照和完整恢复重置按能力分发到 ActorView 子组件，由各表现自己管理历史和播放资源。
                  ClothPoseDriver 按配置曲线修正肩袖及身体辅助骨；ClothProxyDriver 把 MagicCloth 代理网格的模拟结果写回衣骨。
                  Effects/CueLibrary 保存 Key 到粒子预制体、音频变体、挂点及局部偏移的绑定；ActorCueView 在动画求值后播放技能提示。
                  CuePlayer 管理本地播放实例与可配置AudioChannel；同角色Voice声道互斥，武器和脚步仍可叠音。ParticleEffectPlayer 保留预制体独立声画播放，技能分开配置声画时关闭内嵌音频，避免叠音。
@@ -337,7 +339,7 @@ Proc 与 Actor 分层
   Restore(state) 静默恢复当前状态，不执行退出/进入回调或通知；技能快照原位恢复节点、输入和条件时使用它，快照字段与写入顺序保持原样，不重放技能 Start/End。
   普通 Transition 与 Restore 禁止在转换中重入；Terminate(finalState) 用于最终终止，可在状态通知期间嵌套调用，终止后拒绝普通转换和恢复并清理通知订阅。Game 根释放使用该路径，普通退出后返回 Ready 仍使用 Transition。
   游戏流程的合法跳转、技能图窗口/条件/输入缓存以及退出清理属于各自领域层；公共内核只执行转换顺序与通知，不依赖 Unity、技能图、世界或快照协议。
-  SkillStateMachine 用 StateMachine<string> 与 StringComparer.Ordinal 保存节点；SkillComp 先完成目标构造和 CanStart 检查，再把 EndSkill 与新技能 Start 回调交给同一次 Transition。输入窗口、单槽缓存、Bool 条件及技能快照继续留在共享 Simulation/Skills。
+  SkillStateMachine 用 StateMachine<string> 与 StringComparer.Ordinal 保存节点；SkillComp 先完成目标构造，再把 EndSkill 与新技能 Start 回调交给同一次 Transition。输入窗口、单槽缓存、Bool 条件及技能快照继续留在共享 Simulation/Skills。
 
 游戏整体流程
   Game/GameProcess.cs 与 Game/GameState.cs 位于共享 Runtime/Game，命名空间为 Zelda.Game；GameProcess 是 Root.Game 对应的常驻 SystemBaseProc 子节点，早于平台模块挂载、晚于平台模块释放，不能由 Root.Remove 独立移除。

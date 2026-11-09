@@ -33,7 +33,7 @@ public struct MovementTakeoffCue
 [DisallowMultipleComponent]
 [RequireComponent(typeof(ActorCueView))]
 [DefaultExecutionOrder(210)]
-public sealed class MovementCueView : ActorView, IDisposable
+public sealed class MovementCueView : ActorView, IResettableActorView, IDisposable
 {
     [SerializeField] private Animator animator;
     [SerializeField] private MovementStepBinding[] steps = Array.Empty<MovementStepBinding>();
@@ -54,14 +54,14 @@ public sealed class MovementCueView : ActorView, IDisposable
         this.steps = steps ?? Array.Empty<MovementStepBinding>();
         this.jumpAudioKey = jumpAudioKey;
         this.landAudioKey = landAudioKey;
-        ResetPlayback();
+        ResetPresentation();
         if (ready) ValidateConfiguration();
     }
 
     public void ConfigureTakeoffCues(MovementTakeoffCue[] bindings)
     {
         takeoffCues = bindings ?? Array.Empty<MovementTakeoffCue>();
-        ResetPlayback();
+        ResetPresentation();
         if (ready) ValidateConfiguration();
     }
 
@@ -71,7 +71,7 @@ public sealed class MovementCueView : ActorView, IDisposable
         cues = GetComponent<ActorCueView>();
         movement = actor.Components.Get<PlayerMoveComp>();
         ValidateConfiguration();
-        ResetPlayback();
+        ResetPresentation();
         base.Init(actor);
         ready = true;
     }
@@ -118,8 +118,8 @@ public sealed class MovementCueView : ActorView, IDisposable
     private void LateUpdate()
     {
         if (!ready) return;
-        if (Timeline == null && Actor.Id != Actor.World.LocalActorId) { ResetBaseline(); return; }
-        if (!animator.isActiveAndEnabled) { ResetBaseline(); return; }
+        if (Timeline == null && Actor.Id != Actor.World.LocalActorId) { ResetPresentation(); return; }
+        if (!animator.isActiveAndEnabled) { ResetPresentation(); return; }
         var velocity = Timeline != null ? Timeline.Current.Velocity
             : new Vector3(movement.Velocity.X.ToFloat(), movement.Velocity.Y.ToFloat(), movement.Velocity.Z.ToFloat());
         bool grounded = Timeline != null ? Timeline.Current.IsGrounded : movement.IsGrounded;
@@ -168,19 +168,18 @@ public sealed class MovementCueView : ActorView, IDisposable
         cues.PlayLocal(key, kind);
     }
 
-    private void ResetBaseline() { hasGrounded = false; hasAnimation = false; }
-
-    internal void ResetPlayback()
+    public void ResetPresentation()
     {
-        ResetBaseline();
+        hasGrounded = false;
+        hasAnimation = false;
     }
 
-    private void OnDisable() => ResetPlayback();
+    private void OnDisable() => ResetPresentation();
 
     public void Dispose()
     {
         ready = false;
-        ResetPlayback();
+        ResetPresentation();
     }
 
     private void OnDestroy() => Dispose();

@@ -27,8 +27,6 @@ namespace Zelda.Editor.Catalogs
                     if (component.Type != nameof(PrefabComp)) continue;
                     string key = component.Prefab?.PrefabKey ?? "";
                     string path = AssetDatabase.GUIDToAssetPath(key);
-                    // 兼容面板曾支持的 Assets/... 路径，新配置统一使用 GUID。
-                    if (string.IsNullOrEmpty(path)) path = key;
                     var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                     if (prefab == null || !PrefabUtility.IsPartOfPrefabAsset(prefab))
                         throw new InvalidOperationException($"{file} 的预制体不存在，请在 Actor 配置面板重新选择：{key}");

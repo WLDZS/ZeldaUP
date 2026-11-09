@@ -7,7 +7,7 @@ using Zelda.Simulation.Snapshots;
 /// <summary>确认死亡后创建独立尸体；骨骼和消失计时只属于客户端表现。</summary>
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(300)]
-public sealed class RagdollView : ActorView
+public sealed class RagdollView : ActorView, IConfirmedActorView, IResettableActorView
 {
     [SerializeField, InspectorName("布娃娃预制体")]
     private GameObject corpsePrefab;
@@ -73,7 +73,7 @@ public sealed class RagdollView : ActorView
     }
 
     /// <summary>完整快照成为新的显示基准，已结束的死亡不会重新生成尸体。</summary>
-    public void ResetHistory()
+    public void ResetPresentation()
     {
         confirmed = false;
         awaitingBaseline = true;
