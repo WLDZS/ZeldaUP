@@ -54,6 +54,7 @@ public static class MeleeWeaponActionSetup
         EnsureFolder(GeneratedRoot);
         AddFloat("WeaponKind");
         EnsureLeftArmLayer();
+        int drawUpperLayer = EnsureDrawUpperLayer();
         ValidateWeaponLayers();
         var spearMoving = BuildSpearMoving();
 
@@ -74,16 +75,24 @@ public static class MeleeWeaponActionSetup
             binding.MovingState = binding.AfterMovingState = "";
             binding.MovingLayer = 0;
             binding.MovingLoopCycles = binding.AfterMovingLoopCycles = binding.MovingInputThreshold = 0f;
+            binding.MovingEntryBlendTime = 0f;
+            binding.LayerWeights = Array.Empty<CharacterAnimSet.SkillLayerWeight>();
             AddFloat("SkillTime_" + action.Key);
             binding.State = AddState(original.Layer, "Skill_" + action.Key, binding.Clip,
                 State(original.State), "SkillTime_" + action.Key);
 
-            if (action.Key.EndsWith("_draw", StringComparison.Ordinal))
+            if (action.Key.EndsWith("_draw", StringComparison.Ordinal) || action.Key.EndsWith("_draw_run", StringComparison.Ordinal))
             {
                 string family = action.Key.StartsWith("lsword", StringComparison.Ordinal) ? "Lsword" : "Spear";
-                binding.MovingLayer = original.MovingLayer;
+                binding.MovingLayer = drawUpperLayer;
+                binding.MovingEntryBlendTime = 6f / SourceFps;
+                binding.LayerWeights = set.WeaponLayerWeights.Select(w => new CharacterAnimSet.SkillLayerWeight
+                { Layer = w.Layer, Weight = w.Layer == "WeaponDrawUpper" ? 1f : 0f }).ToArray();
+                var drawMotion = Tree("Melee" + family + "DrawAmount", "WeaponMoveAmount",
+                    Child(Source("Equip_" + family + "_On_Natural"), .5f),
+                    Child(Source("Equip_" + family + "_On_Run"), .99f));
                 binding.MovingState = AddState(binding.MovingLayer, "Skill_" + action.Key + "_Moving",
-                    Source("Equip_" + family + "_On_Run"), State(original.MovingState), "SkillTime_" + action.Key);
+                    drawMotion, State(original.MovingState), "SkillTime_" + action.Key, false);
             }
             if (action.Moving)
             {
@@ -153,7 +162,7 @@ public static class MeleeWeaponActionSetup
             throw new InvalidDataException("原有状态不存在：" + path);
         }
 
-        string AddState(int layerIndex, string name, Motion motion, AnimatorState template, string phase)
+        string AddState(int layerIndex, string name, Motion motion, AnimatorState template, string phase, bool copyTransitions = true)
         {
             var layer = controller.layers[layerIndex];
             var machine = layer.stateMachine;
@@ -162,7 +171,7 @@ public static class MeleeWeaponActionSetup
             if (state == null) state = machine.AddState(name, new Vector3(1600, machine.states.Length * 60));
             else Undo.RegisterCompleteObjectUndo(state, "更新近战动作状态");
             foreach (var transition in state.transitions) state.RemoveTransition(transition);
-            foreach (var transition in template.transitions)
+            foreach (var transition in copyTransitions ? template.transitions : Array.Empty<AnimatorStateTransition>())
             {
                 var copy = transition.isExit ? state.AddExitTransition()
                     : transition.destinationStateMachine != null ? state.AddTransition(transition.destinationStateMachine)
@@ -336,6 +345,48 @@ public static class MeleeWeaponActionSetup
             if (configured < 0) weights.Add(binding); else weights[configured] = binding;
             set.WeaponLayerWeights = weights.ToArray();
         }
+
+        int EnsureDrawUpperLayer()
+        {
+            const string name = "WeaponDrawUpper";
+            const string path = AnimationRoot + "Controller/Link_WeaponDrawUpper.mask";
+            var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(path);
+            if (mask == null)
+            {
+                mask = UnityEngine.Object.Instantiate(controller.layers.Single(l => l.name == set.WeaponLayer).avatarMask);
+                mask.name = "Link_WeaponDrawUpper";
+                AssetDatabase.CreateAsset(mask, path);
+                Undo.RegisterCreatedObjectUndo(mask, "接入原拔刀上半身遮罩");
+            }
+            else Undo.RegisterCompleteObjectUndo(mask, "更新原拔刀上半身遮罩");
+            // 原partial Upper：Spine_1/2子树纳入，Root与Face_Root子树排除。
+            for (int i = 0; i < mask.transformCount; i++)
+            {
+                var bones = mask.GetTransformPath(i).Split('/');
+                mask.SetTransformActive(i, bones.Contains("Spine_1") && !bones.Contains("Face_Root"));
+            }
+            EditorUtility.SetDirty(mask); AssetDatabase.SaveAssetIfDirty(mask);
+            if (!controller.layers.Any(l => l.name == name)) controller.AddLayer(name);
+            var layers = controller.layers;
+            int index = Array.FindIndex(layers, l => l.name == name);
+            layers[index].avatarMask = mask;
+            layers[index].defaultWeight = 0f;
+            layers[index].syncedLayerIndex = -1;
+            layers[index].blendingMode = AnimatorLayerBlendingMode.Override;
+            if (layers[index].stateMachine.states.Length == 0)
+                layers[index].stateMachine.defaultState = layers[index].stateMachine.AddState("Empty");
+            controller.layers = layers;
+            var weights = set.WeaponLayerWeights.ToList();
+            var binding = new CharacterAnimSet.WeaponLayerWeight
+            {
+                Layer = name, HoldWeight = 0f, SkillWeight = 0f,
+                Kinds = new[] { Zelda.Simulation.Configs.WeaponKind.TwoHanded, Zelda.Simulation.Configs.WeaponKind.Spear }
+            };
+            int configured = weights.FindIndex(w => w.Layer == name);
+            if (configured < 0) weights.Add(binding); else weights[configured] = binding;
+            set.WeaponLayerWeights = weights.ToArray();
+            return index;
+        }
     }
 
     static AnimationClip Bake(string name, Segment[] segments, bool loop, Func<string, AnimationClip> source)
@@ -439,11 +490,11 @@ public static class MeleeWeaponActionSetup
     {
         new Action("sword_sheath", "sword_draw", false, false, new Segment("Equip_Sword_Off_Natural", 0f, 13f, 1f)),
         new Action("lsword_draw", "sword_draw", false, false, new Segment("Equip_Lsword_On_Natural", 0f, 32f, 1f)),
-        new Action("lsword_draw_run", "sword_draw_run", false, false, new Segment("Equip_Lsword_On_Run", 0f, 32f, 1f)),
+        new Action("lsword_draw_run", "sword_draw", false, false, new Segment("Equip_Lsword_On_Natural", 0f, 32f, 1f)),
         new Action("lsword_sheath", "sword_draw", false, false, new Segment("Equip_Lsword_Off_Natural", 0f, 13f, 1f)),
         new Action("lsword_sheath_run", "sword_sheath_run", false, false, new Segment("Equip_Lsword_Off_Run", 0f, 13f, 1f)),
         new Action("spear_draw", "sword_draw", false, false, new Segment("Equip_Spear_On_Natural", 0f, 32f, 1f)),
-        new Action("spear_draw_run", "sword_draw_run", false, false, new Segment("Equip_Spear_On_Run", 0f, 32f, 1f)),
+        new Action("spear_draw_run", "sword_draw", false, false, new Segment("Equip_Spear_On_Natural", 0f, 32f, 1f)),
         new Action("spear_sheath", "sword_draw", false, false, new Segment("Equip_Spear_Off_Natural", 0f, 13f, 1f)),
         new Action("spear_sheath_run", "sword_sheath_run", false, false, new Segment("Equip_Spear_Off_Run", 0f, 13f, 1f)),
         new Action("lsword_attack_01", "sword_attack_01", false, false, new Segment("Lsword_Attack_S1", 9f, 60f, 1f)),

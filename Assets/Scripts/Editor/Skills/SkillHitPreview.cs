@@ -320,7 +320,7 @@ namespace Zelda.Editor.Skills
                     float end = b.ClipEndNormalized <= 0 ? 1f : b.ClipEndNormalized;
                     NormalizedPhase = Mathf.Clamp01(phase) * end;
                     if (b.Layer == 0) clip.SampleAnimation(animator.gameObject, NormalizedPhase.Value * clip.length);
-                    else SampleUpperBody(selectedSet, b.Layer, b.WeaponKind, clip, NormalizedPhase.Value * clip.length);
+                    else SampleUpperBody(selectedSet, b.Layer, b.WeaponKind, b.LayerWeights, clip, NormalizedPhase.Value * clip.length);
                 }
             }
             // 按模块配置顺序与运行时一致，后一个活动 Move 覆盖前一个当 Tick 指令。
@@ -403,7 +403,8 @@ namespace Zelda.Editor.Skills
                 if (!anchors.ContainsKey(item.Binding.AnchorPath ?? "")) Status = "受击挂点不存在：" + item.Binding.AnchorPath;
         }
 
-        private void SampleUpperBody(CharacterAnimSet set, int skillLayer, WeaponKind kind, AnimationClip clip, float time)
+        private void SampleUpperBody(CharacterAnimSet set, int skillLayer, WeaponKind kind,
+            CharacterAnimSet.SkillLayerWeight[] overrides, AnimationClip clip, float time)
         {
             if (profile.ReferenceClip == null) { Status = "上身动画需要配置参考动画作为固定底层。"; return; }
             var controller = set.BaseController as AnimatorController;
@@ -440,6 +441,8 @@ namespace Zelda.Editor.Skills
                     var configured = (set.WeaponLayerWeights ?? Array.Empty<CharacterAnimSet.WeaponLayerWeight>())
                         .Where(w => w.Layer == layers[index].name).ToArray();
                     float weight = configured.Length > 0 ? configured[0].SkillWeight : layers[index].defaultWeight;
+                    foreach (var value in overrides ?? Array.Empty<CharacterAnimSet.SkillLayerWeight>())
+                        if (value.Layer == layers[index].name) { weight = value.Weight; break; }
                     mixer.SetInputWeight(i + 1, weight);
                     mixer.SetLayerMaskFromAvatarMask((uint)(i + 1), layers[index].avatarMask);
                     mixer.SetLayerAdditive((uint)(i + 1), layers[index].blendingMode == AnimatorLayerBlendingMode.Additive);

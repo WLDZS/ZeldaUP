@@ -45,6 +45,7 @@ public sealed class AnimatorPlayer : IDisposable
     private sealed class WeaponLayerState
     {
         public int Index;
+        public string Name;
         public float Hold, Skill, Weight, From, Target;
         public Zelda.Simulation.Configs.WeaponKind[] Kinds;
         public bool AppliesToKind = true;
@@ -55,6 +56,8 @@ public sealed class AnimatorPlayer : IDisposable
         public readonly int State, Layer, Phase;
         public readonly int MovingState, MovingLayer, AfterMovingState, MovingPhase, AfterMovingPhase;
         public readonly float ClipEnd, EntryBlendTime, MovingLoopCycles, MovingInputThreshold, AfterMovingLoopCycles;
+        public readonly float MovingEntryBlendTime;
+        public readonly CharacterAnimSet.SkillLayerWeight[] LayerWeights;
         public readonly float LoopCycles;
         public readonly bool Loop;
 
@@ -65,6 +68,8 @@ public sealed class AnimatorPlayer : IDisposable
             Layer = binding.Layer;
             ClipEnd = binding.ClipEndNormalized <= 0f ? 1f : binding.ClipEndNormalized;
             EntryBlendTime = binding.EntryBlendTime;
+            MovingEntryBlendTime = binding.MovingEntryBlendTime > 0f ? binding.MovingEntryBlendTime : binding.EntryBlendTime;
+            LayerWeights = binding.LayerWeights;
             Loop = binding.Loop;
             MovingState = string.IsNullOrEmpty(binding.MovingState) ? 0 : Animator.StringToHash(binding.MovingState);
             MovingLayer = binding.MovingLayer;
@@ -77,16 +82,25 @@ public sealed class AnimatorPlayer : IDisposable
             LoopCycles = 1f;
         }
 
-        public SkillPlayback(SkillPlayback source, int state, int layer, int phase, float loopCycles)
+        public SkillPlayback(SkillPlayback source, int state, int layer, int phase, float loopCycles, float? entryBlendTime = null)
         {
             State = state; Layer = layer; Phase = phase; ClipEnd = source.ClipEnd;
-            EntryBlendTime = source.EntryBlendTime;
+            EntryBlendTime = entryBlendTime ?? source.EntryBlendTime;
+            MovingEntryBlendTime = source.MovingEntryBlendTime;
+            LayerWeights = source.LayerWeights;
             Loop = source.Loop || loopCycles > 0f;
             MovingState = source.MovingState; MovingLayer = source.MovingLayer;
             MovingLoopCycles = source.MovingLoopCycles; MovingInputThreshold = source.MovingInputThreshold;
             AfterMovingState = source.AfterMovingState; AfterMovingLoopCycles = source.AfterMovingLoopCycles;
             MovingPhase = source.MovingPhase; AfterMovingPhase = source.AfterMovingPhase;
             LoopCycles = loopCycles > 0f ? loopCycles : 1f;
+        }
+
+        public float Weight(string layer, float fallback)
+        {
+            foreach (var weight in LayerWeights ?? Array.Empty<CharacterAnimSet.SkillLayerWeight>())
+                if (weight.Layer == layer) return weight.Weight;
+            return fallback;
         }
     }
 
@@ -135,7 +149,7 @@ public sealed class AnimatorPlayer : IDisposable
                 if (index <= 0)
                     throw new InvalidOperationException($"武器动画层不存在或为基础层：{binding.Layer}。");
                 weaponLayers[i] = new WeaponLayerState
-                { Index = index, Hold = binding.HoldWeight, Skill = binding.SkillWeight, Kinds = binding.Kinds };
+                { Index = index, Name = binding.Layer, Hold = binding.HoldWeight, Skill = binding.SkillWeight, Kinds = binding.Kinds };
             }
             upperEmptyId = Animator.StringToHash(settings.WeaponEmptyState ?? "");
             upperIdleId = Animator.StringToHash(settings.WeaponIdleState ?? "");
@@ -242,7 +256,7 @@ public sealed class AnimatorPlayer : IDisposable
             bool moving = playback.MovingInputThreshold > 0f
                 ? hadMoveInput && skillMoveAmount > playback.MovingInputThreshold : resumeMoving;
             if (moving && playback.MovingState != 0)
-                playback = new SkillPlayback(playback, playback.MovingState, playback.MovingLayer, playback.MovingPhase, playback.MovingLoopCycles);
+                playback = new SkillPlayback(playback, playback.MovingState, playback.MovingLayer, playback.MovingPhase, playback.MovingLoopCycles, playback.MovingEntryBlendTime);
             else if (!moving && hadMoveInput && playback.AfterMovingState != 0)
                 playback = new SkillPlayback(playback, playback.AfterMovingState, playback.Layer, playback.AfterMovingPhase, playback.AfterMovingLoopCycles);
         }
@@ -251,12 +265,15 @@ public sealed class AnimatorPlayer : IDisposable
         if (active && !fullBody)
             foreach (WeaponLayerState layer in weaponLayers)
                 if (playback.Layer == layer.Index) { upper = true; break; }
+        bool enteringUpper = upper && (!upperSkillActive || lastSkillLayer != playback.Layer || lastSkillState != playback.State);
+        bool upperWasInactive = upper && animator.GetLayerWeight(playback.Layer) <= 0f;
         if (wasFullBody && !fullBody) animator.ResetTrigger(JumpId);
         wasFullBody = fullBody;
         if (skillStates.Count > 0) animator.SetBool(SkillActiveId, fullBody);
         if (upperLayer >= 0)
         {
             float duration = resumeMoving ? settings.WeaponMoveBlendTime : settings.WeaponWaitBlendTime;
+            if (enteringUpper && playback.EntryBlendTime > 0f) duration = playback.EntryBlendTime;
             if (upperSkillActive && !upper)
             {
                 int destination = !fullBody && weaponDrawn ? (isMoving ? upperRunId : upperIdleId) : upperEmptyId;
@@ -267,7 +284,7 @@ public sealed class AnimatorPlayer : IDisposable
             bool changed = false;
             foreach (WeaponLayerState layer in weaponLayers)
             {
-                float target = fullBody || !layer.AppliesToKind ? 0f : upper ? layer.Skill : weaponDrawn ? layer.Hold : 0f;
+                float target = fullBody || !layer.AppliesToKind ? 0f : upper ? playback.Weight(layer.Name, layer.Skill) : weaponDrawn ? layer.Hold : 0f;
                 if (target != layer.Target) changed = true;
             }
             if (changed)
@@ -275,7 +292,7 @@ public sealed class AnimatorPlayer : IDisposable
                 foreach (WeaponLayerState layer in weaponLayers)
                 {
                     layer.From = layer.Weight;
-                    layer.Target = fullBody || !layer.AppliesToKind ? 0f : upper ? layer.Skill : weaponDrawn ? layer.Hold : 0f;
+                    layer.Target = fullBody || !layer.AppliesToKind ? 0f : upper ? playback.Weight(layer.Name, layer.Skill) : weaponDrawn ? layer.Hold : 0f;
                 }
                 upperWeightElapsed = 0f;
                 upperWeightDuration = duration;
@@ -301,7 +318,9 @@ public sealed class AnimatorPlayer : IDisposable
             animator.SetFloat(playback.Phase, phase);
             if (snap || !hadSkill || lastSkillState != playback.State || lastSkillLayer != playback.Layer)
             {
-                if (!snap && hadSkill && lastSkillLayer == playback.Layer && playback.EntryBlendTime > 0f)
+                // 从空权重进入的上身层已按EntryBlendTime淡入，不再叠加第二次状态淡入。
+                if (!snap && hadSkill && lastSkillLayer == playback.Layer && playback.EntryBlendTime > 0f
+                    && !(enteringUpper && upperWasInactive))
                     animator.CrossFadeInFixedTime(playback.State, playback.EntryBlendTime, playback.Layer);
                 else animator.Play(playback.State, playback.Layer, phase);
             }

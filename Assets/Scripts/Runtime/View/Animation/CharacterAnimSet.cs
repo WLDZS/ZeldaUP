@@ -16,6 +16,13 @@ public sealed class CharacterAnimSet : ScriptableObject
     }
 
     [Serializable]
+    public struct SkillLayerWeight
+    {
+        public string Layer;
+        [Range(0f, 1f)] public float Weight;
+    }
+
+    [Serializable]
     public struct SkillAnimationBinding
     {
         [InspectorName("技能动画 Key")]
@@ -30,8 +37,12 @@ public sealed class CharacterAnimSet : ScriptableObject
         public Zelda.Simulation.Configs.WeaponKind WeaponKind;
         [Range(0f, 1f), InspectorName("片段结束进度"), Tooltip("0 使用完整片段；其他值按此比例截取末尾。")]
         public float ClipEndNormalized;
-        [Min(0f), InspectorName("进入混合时间 (s)"), Tooltip("从其他技能状态进入时使用；零为直接切换。回滚定位仍直接恢复相位。")]
+        [Min(0f), InspectorName("进入混合时间 (s)"), Tooltip("进入该技能状态时使用；零为直接切换。回滚定位仍直接恢复相位。")]
         public float EntryBlendTime;
+        [Min(0f), Tooltip("0沿用进入混合；用于移动变体独立的原始淡入窗口。")]
+        public float MovingEntryBlendTime;
+        [Tooltip("可选：上身技能覆盖指定层的默认技能权重；未列出的层保持默认值。")]
+        public SkillLayerWeight[] LayerWeights;
         [InspectorName("循环播放"), Tooltip("按共享动画模块的循环相位播放，结束进度决定片段采样范围。")]
         public bool Loop;
         [InspectorName("移动时状态路径"), Tooltip("可选：移动时使用同一技能相位播放的状态。")]
@@ -150,7 +161,7 @@ public sealed class CharacterAnimSet : ScriptableObject
                 || binding.Clip == null || !controllerClips.Contains(binding.Clip) || !skillKeys.Add(binding.Key)
                 || binding.Layer < 0 || binding.ClipEndNormalized < 0f || float.IsNaN(binding.ClipEndNormalized)
                 || float.IsInfinity(binding.ClipEndNormalized) || binding.ClipEndNormalized > 1f
-                || !NonNegative(binding.EntryBlendTime) || !NonNegative(binding.MovingLoopCycles)
+                || !NonNegative(binding.EntryBlendTime) || !NonNegative(binding.MovingEntryBlendTime) || !NonNegative(binding.MovingLoopCycles)
                 || !UnitWeight(binding.MovingInputThreshold) || !NonNegative(binding.AfterMovingLoopCycles))
                 throw new InvalidOperationException($"动画配置 {name} 的技能动画 Key、片段、控制器层或结束进度无效。");
 
@@ -181,6 +192,13 @@ public sealed class CharacterAnimSet : ScriptableObject
         }
         else if (weaponLayers.Count != 0)
             throw new InvalidOperationException($"动画配置 {name} 未指定武器主层。");
+        foreach (var binding in SkillAnimations ?? Array.Empty<SkillAnimationBinding>())
+        {
+            var layers = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var weight in binding.LayerWeights ?? Array.Empty<SkillLayerWeight>())
+                if (!weaponLayers.Contains(weight.Layer) || !layers.Add(weight.Layer) || !UnitWeight(weight.Weight))
+                    throw new InvalidOperationException($"动画配置 {name} 的技能层权重覆盖无效：{binding.Key}。");
+        }
 
         if (!Positive(WalkReferenceSpeed) || !Positive(RunReferenceSpeed)
             || !Positive(MinimumPlaybackRate) || !Positive(MaximumPlaybackRate)
