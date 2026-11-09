@@ -1,0 +1,414 @@
+#version 450 core
+#extension GL_ARB_gpu_shader_int64 : enable
+#extension GL_ARB_shader_ballot : enable
+#extension GL_ARB_shader_group_vote : enable
+#extension GL_EXT_shader_image_load_formatted : enable
+#extension GL_EXT_texture_shadow_lod : enable
+#extension GL_ARB_shader_draw_parameters : enable
+#extension GL_ARB_shader_viewport_layer_array : enable
+#extension GL_NV_viewport_array2 : enable
+#pragma optionNV(fastmath off)
+
+const int undef = 0;
+
+layout (binding = 0, std140) uniform _support_buffer
+{
+    uint alpha_test;
+    uint is_bgra[8];
+    precise vec4 viewport_inverse;
+    precise vec4 viewport_size;
+    int frag_scale_count;
+    precise float render_scale[73];
+    ivec4 tfe_offset;
+    int tfe_vertex_count;
+} support_buffer;
+
+layout (binding = 9, std140) uniform _vp_c8
+{
+    precise vec4 data[4096];
+} vp_c8;
+
+layout (binding = 11, std140) uniform _vp_c10
+{
+    precise vec4 data[4096];
+} vp_c10;
+
+layout (binding = 10, std140) uniform _vp_c9
+{
+    precise vec4 data[4096];
+} vp_c9;
+
+layout (binding = 2, std140) uniform _vp_c1
+{
+    precise vec4 data[4096];
+} vp_c1;
+
+layout (location = 0) in vec4 in_attr0;
+layout (location = 1) in vec4 in_attr1;
+layout (location = 3) in vec4 in_attr3;
+layout (location = 4) in vec4 in_attr4;
+layout (location = 5) in vec4 in_attr5;
+layout (location = 6) in vec4 in_attr6;
+
+layout (location = 0) out vec4 out_attr0;
+layout (location = 1) out vec4 out_attr1;
+layout (location = 2) out vec4 out_attr2;
+layout (location = 3) out vec4 out_attr3;
+layout (location = 4) out vec4 out_attr4;
+layout (location = 5) out vec4 out_attr5;
+
+
+void main()
+{
+    int temp_0;
+    bool temp_1;
+    precise float temp_2;
+    int temp_3;
+    precise float temp_4;
+    precise float temp_5;
+    bool temp_6;
+    precise float temp_7;
+    int temp_8;
+    precise float temp_9;
+    precise float temp_10;
+    precise float temp_11;
+    precise float temp_12;
+    precise float temp_13;
+    precise float temp_14;
+    precise float temp_15;
+    bool temp_16;
+    bool temp_17;
+    precise float temp_18;
+    precise float temp_19;
+    int temp_20;
+    precise float temp_21;
+    precise float temp_22;
+    int temp_23;
+    precise float temp_24;
+    precise float temp_25;
+    precise float temp_26;
+    precise float temp_27;
+    precise float temp_28;
+    precise float temp_29;
+    precise float temp_30;
+    int temp_31;
+    int temp_32;
+    int temp_33;
+    bool temp_34;
+    precise float temp_35;
+    uint temp_36;
+    uint temp_37;
+    precise float temp_38;
+    precise float temp_39;
+    precise float temp_40;
+    precise float temp_41;
+    precise float temp_42;
+    precise float temp_43;
+    precise float temp_44;
+    precise float temp_45;
+    precise float temp_46;
+    int temp_47;
+    int temp_48;
+    precise float temp_49;
+    precise float temp_50;
+    precise float temp_51;
+    precise float temp_52;
+    precise float temp_53;
+    precise float temp_54;
+    precise float temp_55;
+    bool temp_56;
+    uint temp_57;
+    precise float temp_58;
+    uint temp_59;
+    int temp_60;
+    int temp_61;
+    int temp_62;
+    int temp_63;
+    precise float temp_64;
+    precise float temp_65;
+    precise float temp_66;
+    int temp_67;
+    precise float temp_68;
+    precise float temp_69;
+    int temp_70;
+    int temp_71;
+    precise float temp_72;
+    int temp_73;
+    int temp_74;
+    int temp_75;
+    int temp_76;
+    int temp_77;
+    precise float temp_78;
+    precise float temp_79;
+    precise float temp_80;
+    int temp_81;
+    int temp_82;
+    precise float temp_83;
+    int temp_84;
+    precise float temp_85;
+    int temp_86;
+    int temp_87;
+    precise float temp_88;
+    int temp_89;
+    precise float temp_90;
+    precise float temp_91;
+    precise float temp_92;
+    precise float temp_93;
+    precise float temp_94;
+    precise float temp_95;
+    precise float temp_96;
+    precise float temp_97;
+    gl_Position.x = 0.0;
+    gl_Position.y = 0.0;
+    gl_Position.z = 0.0;
+    gl_Position.w = 1.0;
+    temp_0 = int(trunc(in_attr3.w));
+    temp_1 = temp_0 <= 0;
+    if (temp_1)
+    {
+        gl_Position.x = 0.0;
+    }
+    temp_2 = intBitsToFloat(undef);
+    if (temp_1)
+    {
+        temp_2 = vp_c8.data[30].y;
+    }
+    temp_3 = floatBitsToInt(temp_2);
+    if (temp_1)
+    {
+        gl_Position.y = 0.0;
+    }
+    if (temp_1)
+    {
+        temp_3 = floatBitsToInt(temp_2 * 5.0);
+    }
+    if (temp_1)
+    {
+        out_attr5.x = 0.0;
+    }
+    if (temp_1)
+    {
+        gl_Position.z = intBitsToFloat(temp_3);
+    }
+    if (!(!temp_1))
+    {
+        return;
+    }
+    temp_4 = in_attr4.w;
+    temp_5 = 0.0 - temp_4 + vp_c10.data[2].x;
+    temp_6 = temp_4 > vp_c10.data[2].x || temp_5 >= float(temp_0);
+    temp_7 = temp_4;
+    if (temp_6)
+    {
+        gl_Position.x = 0.0;
+    }
+    if (temp_6)
+    {
+        temp_7 = vp_c8.data[30].y;
+    }
+    temp_8 = floatBitsToInt(temp_7);
+    if (temp_6)
+    {
+        gl_Position.y = 0.0;
+    }
+    if (temp_6)
+    {
+        temp_8 = floatBitsToInt(temp_7 * 5.0);
+    }
+    if (temp_6)
+    {
+        out_attr5.x = 0.0;
+    }
+    if (temp_6)
+    {
+        gl_Position.z = intBitsToFloat(temp_8);
+    }
+    if (!(!temp_6))
+    {
+        return;
+    }
+    temp_9 = in_attr6.y;
+    temp_10 = in_attr6.x;
+    temp_11 = in_attr3.x;
+    temp_12 = in_attr6.z;
+    temp_13 = in_attr3.y;
+    temp_14 = in_attr3.z;
+    temp_15 = in_attr1.y;
+    temp_16 = ((!((4 & floatBitsToInt(vp_c9.data[7].y)) == 4) || !(temp_12 > 0.5) ? -1 : 0)) != 0;
+    temp_17 = ((!((1 & floatBitsToInt(vp_c9.data[7].y)) == 1) || !(temp_10 > 0.5) ? -1 : 0)) != 0;
+    temp_18 = temp_5 * (1.0 / float(temp_0));
+    temp_19 = in_attr5.z * vp_c9.data[141].z * vp_c10.data[3].w * fma(0.5, vp_c9.data[16].z, in_attr0.z);
+    temp_20 = int(trunc(vp_c9.data[78].z));
+    temp_21 = in_attr5.y * vp_c9.data[141].y * vp_c10.data[3].z * fma(0.5, vp_c9.data[16].y, in_attr0.y);
+    temp_22 = in_attr1.x;
+    temp_23 = int(trunc(vp_c9.data[83].z));
+    temp_24 = temp_18 >= vp_c9.data[149].w ? 1.0 : 0.0;
+    temp_25 = temp_18 >= vp_c9.data[150].w ? 1.0 : 0.0;
+    temp_26 = temp_18 >= vp_c9.data[151].w ? 1.0 : 0.0;
+    temp_27 = temp_22;
+    temp_28 = temp_22;
+    temp_29 = temp_15;
+    if (!temp_17)
+    {
+        temp_27 = 0.0 - temp_22 + 1.0;
+    }
+    temp_30 = temp_22;
+    if (!temp_16)
+    {
+        temp_30 = 0.0 - temp_22 + 1.0;
+    }
+    if (!(((!((16 & floatBitsToInt(vp_c9.data[7].y)) == 16) || !(temp_9 > 0.5) ? -1 : 0)) != 0))
+    {
+        temp_28 = 0.0 - temp_22 + 1.0;
+    }
+    temp_31 = 0;
+    if ((1 & floatBitsToInt(vp_c9.data[7].z)) != 1)
+    {
+        temp_31 = 1;
+    }
+    temp_32 = floatBitsToInt(1.0 / float(uint(temp_20))) + -2;
+    temp_33 = floatBitsToInt(1.0 / float(uint(abs(temp_20)))) + -2;
+    temp_34 = temp_31 == 1;
+    temp_35 = (clamp(min(0.0, temp_10) + -0.0, 0.0, 1.0) + in_attr5.x) * vp_c9.data[141].x * vp_c10.data[3].y * fma(0.5, vp_c9.data[16].x, in_attr0.x);
+    temp_36 = uint(max(trunc(float(0u) * intBitsToFloat(temp_32)), 0.0));
+    temp_37 = uint(max(trunc(intBitsToFloat(temp_33) * float(0u)), 0.0));
+    temp_38 = temp_15;
+    temp_39 = temp_15;
+    if (!temp_17)
+    {
+        temp_38 = temp_15;
+    }
+    temp_40 = temp_38;
+    if (!temp_16)
+    {
+        temp_39 = temp_15;
+    }
+    temp_41 = temp_39;
+    if (!(((!((2 & floatBitsToInt(vp_c9.data[7].y)) == 2) || !(temp_9 > 0.5) ? -1 : 0)) != 0))
+    {
+        temp_40 = 0.0 - temp_15 + 1.0;
+    }
+    if (!(((!((8 & floatBitsToInt(vp_c9.data[7].y)) == 8) || !(in_attr6.w > 0.5) ? -1 : 0)) != 0))
+    {
+        temp_41 = 0.0 - temp_15 + 1.0;
+    }
+    temp_42 = temp_10;
+    temp_43 = temp_9;
+    temp_44 = temp_10;
+    temp_45 = temp_9;
+    if (!(((!((32 & floatBitsToInt(vp_c9.data[7].y)) == 32) || !(temp_12 > 0.5) ? -1 : 0)) != 0))
+    {
+        temp_29 = 0.0 - temp_15 + 1.0;
+    }
+    temp_46 = temp_18 >= vp_c9.data[152].w ? 1.0 : 0.0;
+    temp_47 = floatBitsToInt(1.0 / float(uint(temp_23))) + -2;
+    temp_48 = floatBitsToInt(1.0 / float(uint(abs(temp_23)))) + -2;
+    if (temp_34)
+    {
+        temp_42 = temp_9;
+    }
+    temp_49 = temp_42;
+    temp_50 = temp_42;
+    if (temp_34)
+    {
+        temp_43 = temp_12;
+    }
+    temp_51 = temp_43;
+    temp_52 = temp_43;
+    if (temp_34)
+    {
+        temp_44 = temp_9;
+    }
+    temp_53 = temp_44;
+    temp_54 = temp_44;
+    if (temp_34)
+    {
+        temp_45 = temp_12;
+    }
+    temp_55 = temp_45;
+    if (!temp_34)
+    {
+        temp_56 = temp_31 == 2;
+        if (temp_56)
+        {
+            temp_49 = temp_12;
+        }
+        temp_50 = temp_49;
+        if (temp_56)
+        {
+            temp_51 = temp_10;
+        }
+        temp_52 = temp_51;
+        if (temp_56)
+        {
+            temp_53 = temp_10;
+        }
+        temp_54 = temp_53;
+        if (temp_56)
+        {
+            temp_55 = temp_9;
+        }
+    }
+    out_attr2.x = temp_28 * vp_c9.data[88].x * (1.0 / vp_c9.data[88].z);
+    temp_57 = uint(max(trunc(float(0u) * intBitsToFloat(temp_47)), 0.0));
+    temp_58 = temp_18 >= vp_c9.data[153].w ? 1.0 : 0.0;
+    temp_59 = uint(max(trunc(float(0u) * intBitsToFloat(temp_48)), 0.0));
+    temp_60 = (abs(temp_20) & 0xFFFF) * (int(temp_37 >> 16)) & 0xFFFF | int(temp_37) << 16;
+    temp_61 = (temp_20 & 0xFFFF) * (int(temp_36 >> 16)) & 0xFFFF | int(temp_36) << 16;
+    temp_62 = (temp_23 & 0xFFFF) * (int(temp_57 >> 16)) & 0xFFFF | int(temp_57) << 16;
+    temp_63 = (abs(temp_23) & 0xFFFF) * (int(temp_59 >> 16)) & 0xFFFF | int(temp_59) << 16;
+    out_attr2.y = temp_29 * vp_c9.data[88].y * (1.0 / vp_c9.data[88].w);
+    temp_64 = temp_18 >= vp_c9.data[154].w ? 1.0 : 0.0;
+    temp_65 = temp_18 >= vp_c9.data[155].w ? 1.0 : 0.0;
+    temp_66 = temp_18 >= vp_c9.data[156].w ? 1.0 : 0.0;
+    temp_67 = int(temp_37) + int(uint(max(trunc(intBitsToFloat(temp_33) * float(uint(0 - ((int(uint(abs(temp_20)) >> 16)) * (int(uint(temp_60) >> 16)) << 16) + (abs(temp_20) & 0xFFFF) * (int(temp_37) & 0xFFFF) + (temp_60 << 16)))), 0.0)));
+    temp_68 = fma(temp_14, vp_c10.data[5].z, fma(temp_13, vp_c10.data[5].y, temp_11 * vp_c10.data[5].x)) + vp_c10.data[5].w + fma(temp_19, vp_c10.data[9].z, fma(temp_21, vp_c10.data[9].y, temp_35 * vp_c10.data[9].x));
+    temp_69 = fma(temp_14, vp_c10.data[4].z, fma(temp_13, vp_c10.data[4].y, temp_11 * vp_c10.data[4].x)) + vp_c10.data[4].w + fma(temp_19, vp_c10.data[8].z, fma(temp_21, vp_c10.data[8].y, temp_35 * vp_c10.data[8].x));
+    temp_70 = (abs(temp_20) & 0xFFFF) * (int(uint(temp_67) >> 16)) & 0xFFFF | temp_67 << 16;
+    temp_71 = int(temp_36) + int(uint(max(trunc(intBitsToFloat(temp_32) * float(uint(0 - ((int(uint(temp_20) >> 16)) * (int(uint(temp_61) >> 16)) << 16) + (temp_20 & 0xFFFF) * (int(temp_36) & 0xFFFF) + (temp_61 << 16)))), 0.0)));
+    temp_72 = fma(temp_14, vp_c10.data[6].z, fma(temp_13, vp_c10.data[6].y, temp_11 * vp_c10.data[6].x)) + vp_c10.data[6].w + fma(temp_19, vp_c10.data[10].z, fma(temp_21, vp_c10.data[10].y, temp_35 * vp_c10.data[10].x));
+    temp_73 = int(temp_57) + int(uint(max(trunc(intBitsToFloat(temp_47) * float(uint(0 - ((int(uint(temp_23) >> 16)) * (int(uint(temp_62) >> 16)) << 16) + (temp_23 & 0xFFFF) * (int(temp_57) & 0xFFFF) + (temp_62 << 16)))), 0.0)));
+    temp_74 = (temp_20 & 0xFFFF) * (int(uint(temp_71) >> 16)) & 0xFFFF | temp_71 << 16;
+    temp_75 = int(temp_59) + int(uint(max(trunc(intBitsToFloat(temp_48) * float(uint(0 - ((int(uint(abs(temp_23)) >> 16)) * (int(uint(temp_63) >> 16)) << 16) + (abs(temp_23) & 0xFFFF) * (int(temp_59) & 0xFFFF) + (temp_63 << 16)))), 0.0)));
+    temp_76 = (temp_23 & 0xFFFF) * (int(uint(temp_73) >> 16)) & 0xFFFF | temp_73 << 16;
+    out_attr4.x = fma(temp_66, vp_c9.data[156].x, fma(fma((vp_c9.data[156].x + 0.0 - vp_c9.data[155].x) * (1.0 / (0.0 - vp_c9.data[155].w + vp_c9.data[156].w)), temp_18 + 0.0 - vp_c9.data[155].w, vp_c9.data[155].x), fma(temp_65, 0.0 - temp_66, temp_65), fma(fma((0.0 - vp_c9.data[154].x + vp_c9.data[155].x) * (1.0 / (vp_c9.data[155].w + 0.0 - vp_c9.data[154].w)), temp_18 + 0.0 - vp_c9.data[154].w, vp_c9.data[154].x), fma(temp_64, 0.0 - temp_65, temp_64), fma(fma((vp_c9.data[154].x + 0.0 - vp_c9.data[153].x) * (1.0 / (0.0 - vp_c9.data[153].w + vp_c9.data[154].w)), temp_18 + 0.0 - vp_c9.data[153].w, vp_c9.data[153].x), fma(temp_58, 0.0 - temp_64, temp_58), fma(fma((0.0 - vp_c9.data[152].x + vp_c9.data[153].x) * (1.0 / (vp_c9.data[153].w + 0.0 - vp_c9.data[152].w)), temp_18 + 0.0 - vp_c9.data[152].w, vp_c9.data[152].x), fma(temp_46, 0.0 - temp_58, temp_46), fma(fma((vp_c9.data[152].x + 0.0 - vp_c9.data[151].x) * (1.0 / (0.0 - vp_c9.data[151].w + vp_c9.data[152].w)), temp_18 + 0.0 - vp_c9.data[151].w, vp_c9.data[151].x), fma(temp_26, 0.0 - temp_46, temp_26), fma(fma((0.0 - vp_c9.data[150].x + vp_c9.data[151].x) * (1.0 / (vp_c9.data[151].w + 0.0 - vp_c9.data[150].w)), temp_18 + 0.0 - vp_c9.data[150].w, vp_c9.data[150].x), fma(temp_25, 0.0 - temp_26, temp_25), fma(fma(temp_18 + 0.0 - vp_c9.data[149].w, (vp_c9.data[150].x + 0.0 - vp_c9.data[149].x) * (1.0 / (0.0 - vp_c9.data[149].w + vp_c9.data[150].w)), vp_c9.data[149].x), fma(temp_24, 0.0 - temp_25, temp_24), fma(temp_24, 0.0 - vp_c9.data[149].x, vp_c9.data[149].x)))))))));
+    temp_77 = (abs(temp_23) & 0xFFFF) * (int(uint(temp_75) >> 16)) & 0xFFFF | temp_75 << 16;
+    temp_78 = fma(temp_72, vp_c8.data[0].z, fma(temp_68, vp_c8.data[0].y, temp_69 * vp_c8.data[0].x)) + vp_c8.data[0].w;
+    temp_79 = fma(temp_72, vp_c8.data[1].z, fma(temp_68, vp_c8.data[1].y, temp_69 * vp_c8.data[1].x)) + vp_c8.data[1].w;
+    temp_80 = fma(temp_72, vp_c8.data[2].z, fma(temp_68, vp_c8.data[2].y, temp_69 * vp_c8.data[2].x)) + vp_c8.data[2].w;
+    temp_81 = 0 - temp_73 + ((uint(0 - ((int(uint(temp_23) >> 16)) * (int(uint(temp_76) >> 16)) << 16) + (temp_23 & 0xFFFF) * (temp_73 & 0xFFFF) + (temp_76 << 16)) >= uint(temp_23) ? -1 : 0));
+    temp_82 = 0 - temp_71 + ((uint(0 - ((int(uint(temp_20) >> 16)) * (int(uint(temp_74) >> 16)) << 16) + (temp_20 & 0xFFFF) * (temp_71 & 0xFFFF) + (temp_74 << 16)) >= uint(temp_20) ? -1 : 0));
+    out_attr0.w = vp_c9.data[113].x * vp_c10.data[0].w;
+    temp_83 = fma(temp_72, vp_c8.data[3].z, fma(temp_68, vp_c8.data[3].y, temp_69 * vp_c8.data[3].x)) + vp_c8.data[3].w;
+    out_attr0.x = vp_c9.data[105].x * vp_c10.data[0].x * vp_c9.data[104].x;
+    temp_84 = (temp_23 & 0xFFFF) * (int(uint(temp_81) >> 16)) & 0xFFFF | temp_81 << 16;
+    temp_85 = fma(temp_83, vp_c8.data[7].w, fma(temp_80, vp_c8.data[7].z, fma(temp_79, vp_c8.data[7].y, temp_78 * vp_c8.data[7].x)));
+    gl_Position.w = temp_85;
+    temp_86 = 0 - int(uint(temp_23) >> 31);
+    temp_87 = (temp_20 & 0xFFFF) * (int(uint(temp_82) >> 16)) & 0xFFFF | temp_82 << 16;
+    temp_88 = fma(temp_83, vp_c8.data[5].w, fma(temp_80, vp_c8.data[5].z, fma(temp_79, vp_c8.data[5].y, temp_78 * vp_c8.data[5].x)));
+    temp_89 = 0 - int(uint(temp_20) >> 31);
+    gl_Position.y = temp_88;
+    out_attr0.z = vp_c9.data[105].z * vp_c10.data[0].z * vp_c9.data[104].x;
+    temp_90 = fma(temp_83, vp_c8.data[6].w, fma(temp_80, vp_c8.data[6].z, fma(temp_79, vp_c8.data[6].y, temp_78 * vp_c8.data[6].x)));
+    out_attr0.y = vp_c9.data[105].y * vp_c10.data[0].y * vp_c9.data[104].x;
+    gl_Position.z = temp_90;
+    temp_91 = fma(temp_83, vp_c8.data[4].w, fma(temp_80, vp_c8.data[4].z, fma(temp_79, vp_c8.data[4].y, temp_78 * vp_c8.data[4].x)));
+    gl_Position.x = temp_91;
+    temp_92 = 0.0 * temp_88;
+    out_attr5.x = vp_c10.data[3].x;
+    temp_93 = 1.0 / vp_c9.data[83].z * vp_c9.data[83].x;
+    temp_94 = fma(0.0, temp_91, temp_92);
+    temp_95 = 1.0 / vp_c9.data[78].z * vp_c9.data[78].x;
+    temp_96 = 1.0 / vp_c9.data[83].w * vp_c9.data[83].y;
+    out_attr3.x = fma(temp_85, 0.5, fma(0.0, temp_90, fma(temp_91, 0.5, temp_92)));
+    temp_97 = 1.0 / vp_c9.data[78].w * vp_c9.data[78].y;
+    out_attr3.y = fma(temp_85, 0.5, fma(0.0, temp_90, fma(0.0, temp_91, temp_88 * -0.5)));
+    out_attr3.z = fma(temp_85, 0.5, fma(temp_90, 0.5, temp_94));
+    out_attr3.w = temp_85 + fma(0.0, temp_90, temp_94);
+    out_attr1.z = fma(fma(temp_5, vp_c9.data[80].z, fma(temp_54, vp_c9.data[81].z, vp_c9.data[81].x + vp_c9.data[81].z)), fma(temp_93, temp_30, vp_c1.data[0].x), fma(temp_93, float(temp_23 < 0 || !(temp_23 == 0) ? ((int(uint(temp_23) >> 16)) * (int(uint(temp_84) >> 16)) << 16) + (temp_23 & 0xFFFF) * (temp_81 & 0xFFFF) + (temp_84 << 16) : -1), fma(temp_5, 0.0 - vp_c9.data[79].x, 0.0 - fma(temp_50 * vp_c9.data[80].x, -2.0, vp_c9.data[80].x + vp_c9.data[79].z)))) + 0.5;
+    out_attr1.x = fma(fma(temp_95, temp_27, vp_c1.data[0].x), fma(temp_5, vp_c9.data[75].z, fma(temp_10, vp_c9.data[76].z, vp_c9.data[76].x + vp_c9.data[76].z)), fma(temp_95, float(temp_20 < 0 || !(temp_20 == 0) ? ((int(uint(temp_20) >> 16)) * (int(uint(temp_87) >> 16)) << 16) + (temp_20 & 0xFFFF) * (temp_82 & 0xFFFF) + (temp_87 << 16) : -1), fma(temp_5, 0.0 - vp_c9.data[74].x, 0.0 - fma(temp_10 * vp_c9.data[75].x, -2.0, vp_c9.data[75].x + vp_c9.data[74].z)))) + 0.5;
+    out_attr1.w = fma(fma(temp_5, vp_c9.data[80].w, fma(temp_55, vp_c9.data[81].w, vp_c9.data[81].w + vp_c9.data[81].y)), fma(temp_96, temp_41, vp_c1.data[0].x), 0.0 - fma(temp_96, 0.0 - float(temp_23 < 0 || !(temp_23 == 0) ? 0 - temp_86 + (temp_75 + 0 - (uint(0 - ((int(uint(abs(temp_23)) >> 16)) * (int(uint(temp_77) >> 16)) << 16) + (abs(temp_23) & 0xFFFF) * (temp_75 & 0xFFFF) + (temp_77 << 16)) >= uint(abs(temp_23)) ? -1 : 0) ^ temp_86) : -1), fma(temp_5, vp_c9.data[79].y, fma(temp_52 * vp_c9.data[80].y, -2.0, vp_c9.data[80].y + vp_c9.data[79].w)))) + 0.5;
+    out_attr1.y = fma(fma(temp_5, vp_c9.data[75].w, fma(temp_9, vp_c9.data[76].w, vp_c9.data[76].w + vp_c9.data[76].y)), fma(temp_97, temp_40, vp_c1.data[0].x), 0.0 - fma(temp_97, 0.0 - float(temp_20 < 0 || !(temp_20 == 0) ? 0 - temp_89 + (temp_67 + 0 - (uint(0 - ((int(uint(abs(temp_20)) >> 16)) * (int(uint(temp_70) >> 16)) << 16) + (abs(temp_20) & 0xFFFF) * (temp_67 & 0xFFFF) + (temp_70 << 16)) >= uint(abs(temp_20)) ? -1 : 0) ^ temp_89) : -1), fma(temp_5, vp_c9.data[74].y, fma(temp_9 * vp_c9.data[75].y, -2.0, vp_c9.data[75].y + vp_c9.data[74].w)))) + 0.5;
+    return;
+}

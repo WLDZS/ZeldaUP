@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 public static class LinkChargeEffectSetup
 {
     private const string Target = "Assets/GameAsset/Effects/Link";
-    // 沿用当前表现层的单位标定；原版运行时钟与尺寸尚未通过运行采样确认。
+    // 原CPU已核实30归一化源步/秒与默认尺寸比例1；并非原游戏运行帧采样。
     private const float StepsPerSecond = 30f, UnitsToMeters = 1f;
     private const int CurveSamples = 128;
 
@@ -38,7 +38,7 @@ public static class LinkChargeEffectSetup
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.sRGBTexture = false;
             importer.alphaIsTransparency = false;
-            importer.mipmapEnabled = false;
+            importer.mipmapEnabled = true;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.SaveAndReimport();
             textures.Add((ulong)entry["guid"], AssetDatabase.LoadAssetAtPath<Texture2D>(path));
@@ -167,9 +167,14 @@ public static class LinkChargeEffectSetup
             mesh.uv = entry["uv0"].Select(v => new Vector2((float)v[0], (float)v[1])).ToArray();
             mesh.uv2 = entry["uv1"].Any()
                 ? entry["uv1"].Select(v => new Vector2((float)v[0], (float)v[1])).ToArray() : mesh.uv;
-            mesh.colors = entry["colors"].Any()
+            var colors = entry["colors"].Any()
                 ? entry["colors"].Select(v => new Color((float)v[0], (float)v[1], (float)v[2], (float)v[3])).ToArray()
                 : Enumerable.Repeat(Color.white, mesh.vertexCount).ToArray();
+            // Preserve RotationCut's original RGBA8 vertex storage. In the
+            // current particle path a Float32 color stream is consumed as
+            // packed bytes, corrupting RGB and alpha before the shader.
+            if (id == 1573425454) mesh.colors32 = colors.Select(c => (Color32)c).ToArray();
+            else mesh.colors = colors;
             mesh.triangles = entry["triangles"].Select(v => (int)v).ToArray();
             mesh.RecalculateBounds();
             EditorUtility.SetDirty(mesh);
@@ -205,10 +210,13 @@ public static class LinkChargeEffectSetup
         main.startSizeX = Number(scale, "ScaleX") * UnitsToMeters;
         main.startSizeY = Number(scale, "Scale" + sizeY) * UnitsToMeters;
         main.startSizeZ = Number(scale, "Scale" + sizeZ) * UnitsToMeters;
-        main.startRotation3D = true;
-        main.startRotationX = Number(animation, "RotateInitX");
-        main.startRotationY = Number(animation, "RotateInitY");
-        main.startRotationZ = Number(animation, "RotateInitZ");
+        // RotationCut's source VS736/737 has no particle-init rotation input.
+        // Its matrix already carries EmitterInfo/EAER rotation; applying the
+        // serialized (unused here) RotateInitY adds an erroneous 60 degrees.
+        main.startRotation3D = !rotationCut;
+        main.startRotationX = rotationCut ? 0f : Number(animation, "RotateInitX");
+        main.startRotationY = rotationCut ? 0f : Number(animation, "RotateInitY");
+        main.startRotationZ = rotationCut ? 0f : Number(animation, "RotateInitZ");
         main.maxParticles = 2;
         main.stopAction = ParticleSystemStopAction.None;
         var emit = ps.emission;
@@ -239,7 +247,8 @@ public static class LinkChargeEffectSetup
         renderer.receiveShadows = false;
         renderer.SetActiveVertexStreams(new List<ParticleSystemVertexStream>
         { ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Color, ParticleSystemVertexStream.UV,
-          ParticleSystemVertexStream.UV2, ParticleSystemVertexStream.AgePercent, ParticleSystemVertexStream.StableRandomX });
+          ParticleSystemVertexStream.UV2, ParticleSystemVertexStream.AgePercent, ParticleSystemVertexStream.StableRandomX,
+          ParticleSystemVertexStream.Center });
         if ((int)particle["BillboardType"] == 4 && ps.GetComponent<ParticleEmitterSpace>() == null)
             ps.gameObject.AddComponent<ParticleEmitterSpace>();
     }
@@ -268,10 +277,18 @@ public static class LinkChargeEffectSetup
             material.SetVector(prefix + "Wrap", new Vector4(Wrap("WrapU"), Wrap("WrapV"), 0f, 0f));
         }
         material.SetFloat("_Uv2Channel", (int)data["TextureAnim2"]["UvChannel"]);
-        material.SetFloat("_Mode", (int)data["ShaderReferences"]["ShaderIndex"]);
+        int sourceShader = (int)data["ShaderReferences"]["ShaderIndex"];
+        material.SetFloat("_Mode", sourceShader);
+        material.SetFloat("_SourceTextureVFlip", sourceShader == 736 || sourceShader == 737 ? 1f : 0f);
+        material.SetFloat("_OcclusionRadius", sourceShader == 1202 || sourceShader == 1203
+            ? Number(data["EmitterStatic"], "SoftEdgeParam2") : 0f);
         material.SetFloat("_AnimateEmitter", (int)data["ParticleData"]["BillboardType"] == 4 ? 1f : 0f);
         material.SetFloat("_ColorScale", Number(data["EmitterStatic"], "ColorScale"));
         material.SetFloat("_SourceLife", Number(data["ParticleData"], "Life"));
+        JToken fluctuation = data["ParticleFluctuation"], emitterStatic = data["EmitterStatic"];
+        material.SetFloat("_AlphaWave", (int)fluctuation["IsApplyAlpha"] != 0 ? (int)fluctuation["IsWaveType"] >> 4 : -1f);
+        material.SetVector("_AlphaFluctuation", new Vector4(Number(emitterStatic, "AmplitudeX"),
+            Number(emitterStatic, "CycleX"), Number(emitterStatic, "PhaseInitX"), Number(emitterStatic, "PhaseRndX")));
         material.SetFloat("_SoftParticleDistance", (int)data["ParticleColor"]["IsSoftParticle"] != 0
             ? Number(data["EmitterStatic"], "SoftPartcileDist") * UnitsToMeters : 0f);
         JToken state = data["RenderState"];
@@ -337,7 +354,7 @@ public static class LinkChargeEffectSetup
         for (int i = 0; i < CurveSamples; i++)
         {
             float age = i / (CurveSamples - 1f), time = start + age * life;
-            // EAER用未取模的角度线性插值，作为明确的表现适配；源CPU组合顺序尚未验证。
+            // 原0x16250逐分量线性插值，不取最短角；0xf40c按度转弧度。
             pixels[CurveSamples * 2 + i] = new Color(rotationX.Evaluate(time) * Mathf.Deg2Rad,
                 rotationY.Evaluate(time) * Mathf.Deg2Rad, rotationZ.Evaluate(time) * Mathf.Deg2Rad,
                 fitLifespan ? (int)pattern["Table"][Mathf.Min(count - 1, Mathf.FloorToInt(age * count))] : 0);

@@ -39,6 +39,8 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     private Transform sheathSocket;
 
     internal Transform Weapon => weapon;
+    internal string SkillAnimationKey { get; private set; }
+    internal float SkillAnimationPhase { get; private set; }
 
     // 逻辑组件引用
     private PlayerComp _player;
@@ -205,15 +207,19 @@ public sealed class PlayerAnimView : ActorView, IDisposable
                     float loopPhase = animation.Config.LoopTicks > 0
                         ? (animation.Config.LoopOffsetTicks + Mathf.Max(0f, animation.ElapsedTicks - 1f + fraction))
                             / animation.Config.LoopTicks : -1f;
+                    SkillAnimationKey = animation.Config.AnimationKey;
+                    SkillAnimationPhase = phase;
                     _animationPlayer.ApplySkill(animation.Config.AnimationKey, phase, deltaTime, snap, loopPhase, hadMoveInput);
                     return;
                 }
         }
+        SkillAnimationKey = null;
         _animationPlayer.ApplySkill(null, 0f, deltaTime, snap);
     }
 
     public void Dispose()
     {
+        SkillAnimationKey = null;
         _state = null;
         _skill = null;
         _combatState = null;

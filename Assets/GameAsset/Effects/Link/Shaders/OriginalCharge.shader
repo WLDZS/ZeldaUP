@@ -11,6 +11,9 @@ Shader "Zelda/Effects/OriginalCharge"
         _ColorScale("Source RGB scale", Float) = 1
         _SourceLife("Source lifetime in steps", Float) = 1
         _SoftParticleDistance("Soft intersection distance", Float) = 0
+        _OcclusionRadius("Source center occlusion radius", Float) = 0
+        _AlphaWave("Source alpha fluctuation (-1 disables)", Float) = -1
+        _AlphaFluctuation("Alpha amplitude, cycle, initial and random phase", Vector) = (1,1,0,0)
         _AlphaThreshold("Source alpha test threshold", Float) = 0
         _Uv0Transform("Sampler 0 scale and scroll", Vector) = (1,1,0,0)
         _Uv1Transform("Sampler 1 scale and scroll", Vector) = (1,1,0,0)
@@ -22,6 +25,7 @@ Shader "Zelda/Effects/OriginalCharge"
         _Uv1Wrap("Sampler 1 wrap modes", Vector) = (0,0,0,0)
         _Uv2Wrap("Sampler 2 wrap modes", Vector) = (0,0,0,0)
         _Uv2Channel("Sampler 2 UV channel", Float) = 0
+        [Toggle] _SourceTextureVFlip("Convert source PNG rows to Unity", Float) = 0
         [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend("Source blend", Float) = 5
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend("Destination blend", Float) = 1
         [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest("Depth test", Float) = 4
@@ -52,7 +56,9 @@ Shader "Zelda/Effects/OriginalCharge"
             TEXTURE2D(_CurveMap); SAMPLER(sampler_CurveMap);
             CBUFFER_START(UnityPerMaterial)
                 float _Mode, _ColorScale, _SourceLife, _SoftParticleDistance;
-                float _AlphaThreshold, _Uv2Channel, _AnimateEmitter;
+                float _AlphaThreshold, _Uv2Channel, _AnimateEmitter, _OcclusionRadius;
+                float _AlphaWave, _SourceTextureVFlip;
+                float4 _AlphaFluctuation;
                 float4 _Uv0Transform, _Uv1Transform, _Uv2Transform;
                 float4 _Uv0Grid, _Uv1Grid, _Uv2Grid;
                 float4 _Uv0Wrap, _Uv1Wrap, _Uv2Wrap;
@@ -65,7 +71,8 @@ Shader "Zelda/Effects/OriginalCharge"
                 half4 color : COLOR;
                 // Particle streams: UV, UV2, AgePercent, StableRandomX.
                 float4 uv : TEXCOORD0;
-                float2 ageRandom : TEXCOORD1;
+                float4 ageRandomCenterXY : TEXCOORD1;
+                float centerZ : TEXCOORD2;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
             struct Varyings
@@ -75,6 +82,7 @@ Shader "Zelda/Effects/OriginalCharge"
                 float4 uv : TEXCOORD0;
                 float age : TEXCOORD1;
                 float eyeDepth : TEXCOORD2;
+                float opacity : TEXCOORD3;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -96,12 +104,50 @@ Shader "Zelda/Effects/OriginalCharge"
                 return position;
             }
 
+            float SceneEyeDepth(float2 uv)
+            {
+                float depth = SampleSceneDepth(uv);
+                return IsPerspectiveProjection() ? LinearEyeDepth(depth, _ZBufferParams) : LinearDepthToEyeDepth(depth);
+            }
+
+            // Recovered from the 1202/1203 vertex programs, including the
+            // asymmetric offsets and weights. The source clamps each kernel.
+            static const float3 OcclusionOuter[24] =
+            {
+                float3(-1,0,1), float3(-.8,-.7,2), float3(-.7,0,1), float3(-.56,-.49,2),
+                float3(-.4,0,1), float3(-.32,-.28,2), float3(0,-1,1), float3(0,-.7,1),
+                float3(0,-.4,1), float3(0,.4,1), float3(0,.7,1), float3(0,1,1),
+                float3(.28,-.32,2), float3(.28,.32,2), float3(.32,.28,2), float3(.4,0,1),
+                float3(.49,-.56,2), float3(.49,.56,2), float3(.56,.49,2), float3(.7,-.8,2),
+                float3(.7,0,1), float3(.7,.8,2), float3(.8,.7,2), float3(1,0,1)
+            };
+            static const float3 OcclusionInner[9] =
+            {
+                float3(-.48,.24,3), float3(-.24,-.48,3), float3(-.2,.1,3), float3(-.1,-.2,3),
+                float3(0,0,5), float3(.1,.2,3), float3(.2,-.1,3), float3(.24,.48,3), float3(.48,-.24,3)
+            };
+
+            float CenterOcclusion(float3 centerWS)
+            {
+                float4 centerCS = TransformWorldToHClip(centerWS);
+                float4 screen = ComputeScreenPos(centerCS);
+                float2 uv = screen.xy / screen.w;
+                float radius = _OcclusionRadius / screen.w;
+                float eyeDepth = -TransformWorldToView(centerWS).z;
+                float outer = 0.0, inner = 0.0;
+                [unroll] for (int i = 0; i < 24; i++)
+                    outer += step(eyeDepth, SceneEyeDepth(uv + OcclusionOuter[i].xy * radius)) * OcclusionOuter[i].z;
+                [unroll] for (int j = 0; j < 9; j++)
+                    inner += step(eyeDepth, SceneEyeDepth(uv + OcclusionInner[j].xy * radius)) * OcclusionInner[j].z;
+                return saturate(outer * 0.0285714287) * saturate(inner * 0.142857149);
+            }
+
             Varyings Vert(Attributes input)
             {
                 Varyings output;
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
-                float age = saturate(input.ageRandom.x);
+                float age = saturate(input.ageRandomCenterXY.x);
                 float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 if (_AnimateEmitter > 0.5)
                 {
@@ -118,6 +164,19 @@ Shader "Zelda/Effects/OriginalCharge"
                 output.color = input.color;
                 output.uv = input.uv;
                 output.age = age;
+                output.opacity = 1.0;
+                if (_AlphaWave >= 0.0)
+                {
+                    float phase = (age * _SourceLife + _AlphaFluctuation.z) / _AlphaFluctuation.y
+                        + input.ageRandomCenterXY.y * _AlphaFluctuation.w;
+                    float wave = _AlphaWave < 0.5 ? cos(phase * TWO_PI) * 0.5 + 0.5
+                        : _AlphaWave < 1.5 ? frac(phase) : 1.0 - step(0.5, frac(phase));
+                    float value = 1.0 - _AlphaFluctuation.x * wave;
+                    output.opacity = _AlphaWave < 0.5 ? value : abs(value);
+                }
+                if ((_Mode == 1202.0 || _Mode == 1203.0) && _OcclusionRadius > 0.0
+                    && _CameraDepthTexture_TexelSize.z > 4.0 && _CameraDepthTexture_TexelSize.w > 4.0)
+                    output.opacity *= CenterOcclusion(TransformObjectToWorld(float3(input.ageRandomCenterXY.zw, input.centerZ)));
                 return output;
             }
 
@@ -134,7 +193,12 @@ Shader "Zelda/Effects/OriginalCharge"
                 float2 tile = float2(fmod(frame, divisions.x), floor(frame / divisions.x));
                 float2 result = (uv * grid.zw / divisions - 0.5) * transform.xy
                     + tile / divisions - transform.zw + 0.5;
-                return float2(WrapUV(result.x, wrap.x), WrapUV(result.y, wrap.y));
+                float2 wrapped = float2(WrapUV(result.x, wrap.x), WrapUV(result.y, wrap.y));
+                // RotationCut's raw mesh UVs address native row0 directly;
+                // Unity's PNG import reverses those rows. Convert after source
+                // addressing, never on the SetPixels-generated numeric curves.
+                if (_SourceTextureVFlip > 0.5) wrapped.y = 1.0 - wrapped.y;
+                return wrapped;
             }
 
             half4 Frag(Varyings input) : SV_Target
@@ -152,15 +216,15 @@ Shader "Zelda/Effects/OriginalCharge"
                 float2 uv1 = SourceUV(input.uv.xy, _Uv1Transform, _Uv1Grid, _Uv1Wrap, 0.0);
                 float2 uv2 = SourceUV(_Uv2Channel > 0.5 ? input.uv.zw : input.uv.xy,
                     _Uv2Transform, _Uv2Grid, _Uv2Wrap, 0.0);
-                float lod0 = min(2.0, max(0.0, CALCULATE_TEXTURE2D_LOD(_BaseMap, sampler_BaseMap, uv0)));
+                float lod0 = min(2.0, floor(max(0.0, CALCULATE_TEXTURE2D_LOD(_BaseMap, sampler_BaseMap, uv0)) * 256.0) / 256.0);
                 half4 texture0 = _Mode == 1204.0 ? SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv0)
                     : SAMPLE_TEXTURE2D_LOD(_BaseMap, sampler_BaseMap, uv0, lod0);
                 half3 color = lerp(color1.rgb, color0.rgb, texture0.rgb * texture0.rgb);
                 half alpha;
                 if (_Mode == 737.0)
                 {
-                    float lod1 = min(2.0, max(0.0, CALCULATE_TEXTURE2D_LOD(_DetailMap, sampler_DetailMap, uv1)));
-                    float lod2 = min(2.0, max(0.0, CALCULATE_TEXTURE2D_LOD(_GlowMap, sampler_GlowMap, uv2)));
+                    float lod1 = min(2.0, floor(max(0.0, CALCULATE_TEXTURE2D_LOD(_DetailMap, sampler_DetailMap, uv1)) * 256.0) / 256.0);
+                    float lod2 = min(2.0, floor(max(0.0, CALCULATE_TEXTURE2D_LOD(_GlowMap, sampler_GlowMap, uv2)) * 256.0) / 256.0);
                     half texture1 = SAMPLE_TEXTURE2D_LOD(_DetailMap, sampler_DetailMap, uv1, lod1).a;
                     half texture2 = SAMPLE_TEXTURE2D_LOD(_GlowMap, sampler_GlowMap, uv2, lod2).a;
                     color = color0.rgb;
@@ -178,10 +242,10 @@ Shader "Zelda/Effects/OriginalCharge"
                     && _CameraDepthTexture_TexelSize.z > 4.0 && _CameraDepthTexture_TexelSize.w > 4.0)
                 {
                     float2 screenUV = GetNormalizedScreenSpaceUV(input.positionCS);
-                    float sceneDepth = LinearEyeDepth(SampleSceneDepth(screenUV), _ZBufferParams);
+                    float sceneDepth = SceneEyeDepth(screenUV);
                     alpha *= saturate((sceneDepth - input.eyeDepth) / _SoftParticleDistance);
                 }
-                alpha = saturate(alpha);
+                alpha = saturate(alpha * input.opacity);
                 if (alpha <= _AlphaThreshold) discard;
                 // Retain source RGB scale and HDR. Original environment and
                 // unbound fade factors are outside this explicit adapter.

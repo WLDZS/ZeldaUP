@@ -1,0 +1,319 @@
+{
+  "colorSpace": "Linear",
+  "results": [
+    {
+      "property": "_Color0",
+      "api": "Material.SetColor",
+      "flags": "HDR",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "actualGPU": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "linearError": 0.0,
+      "gammaConvertedError": 0.28595886,
+      "classification": "raw linear values reached GPU",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_Color0",
+      "api": "Material.SetVector",
+      "flags": "HDR",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "actualGPU": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "linearError": 0.0,
+      "gammaConvertedError": 0.28595886,
+      "classification": "raw linear values reached GPU",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_Color0",
+      "api": "MPB.SetColor",
+      "flags": "HDR",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.05087609,
+        0.21404114,
+        0.5225216,
+        1.0
+      ],
+      "actualGPU": [
+        0.050872803,
+        0.21398926,
+        0.52246094
+      ],
+      "linearError": 0.28601074,
+      "gammaConvertedError": 6.067753E-05,
+      "classification": "sRGB-to-linear conversion observed",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_Color0",
+      "api": "MPB.SetVector",
+      "flags": "HDR",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "actualGPU": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "linearError": 0.0,
+      "gammaConvertedError": 0.28595886,
+      "classification": "raw linear values reached GPU",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_Color1",
+      "api": "Material.SetColor",
+      "flags": "HDR",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "actualGPU": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "linearError": 0.0,
+      "gammaConvertedError": 0.28595886,
+      "classification": "raw linear values reached GPU",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_Color1",
+      "api": "Material.SetVector",
+      "flags": "HDR",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "actualGPU": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "linearError": 0.0,
+      "gammaConvertedError": 0.28595886,
+      "classification": "raw linear values reached GPU",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_Color1",
+      "api": "MPB.SetColor",
+      "flags": "HDR",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.05087609,
+        0.21404114,
+        0.5225216,
+        1.0
+      ],
+      "actualGPU": [
+        0.050872803,
+        0.21398926,
+        0.52246094
+      ],
+      "linearError": 0.28601074,
+      "gammaConvertedError": 6.067753E-05,
+      "classification": "sRGB-to-linear conversion observed",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_Color1",
+      "api": "MPB.SetVector",
+      "flags": "HDR",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "actualGPU": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "linearError": 0.0,
+      "gammaConvertedError": 0.28595886,
+      "classification": "raw linear values reached GPU",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_EnvironmentColor",
+      "api": "Material.SetColor",
+      "flags": "None",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.24999997,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "actualGPU": [
+        0.050872803,
+        0.21398926,
+        0.52246094
+      ],
+      "linearError": 0.28601074,
+      "gammaConvertedError": 6.067753E-05,
+      "classification": "sRGB-to-linear conversion observed",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_EnvironmentColor",
+      "api": "Material.SetVector",
+      "flags": "None",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.24999997,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "actualGPU": [
+        0.050872803,
+        0.21398926,
+        0.52246094
+      ],
+      "linearError": 0.28601074,
+      "gammaConvertedError": 6.067753E-05,
+      "classification": "sRGB-to-linear conversion observed",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_EnvironmentColor",
+      "api": "MPB.SetColor",
+      "flags": "None",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.05087609,
+        0.21404114,
+        0.5225216,
+        1.0
+      ],
+      "actualGPU": [
+        0.050872803,
+        0.21398926,
+        0.52246094
+      ],
+      "linearError": 0.28601074,
+      "gammaConvertedError": 6.067753E-05,
+      "classification": "sRGB-to-linear conversion observed",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    },
+    {
+      "property": "_EnvironmentColor",
+      "api": "MPB.SetVector",
+      "flags": "None",
+      "requestedLinear": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "cpuStoredVector": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "actualGPU": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "linearError": 0.0,
+      "gammaConvertedError": 0.28595886,
+      "classification": "raw linear values reached GPU",
+      "targetFormat": "ARGBFloat",
+      "targetSRGB": false
+    }
+  ],
+  "method": "Cloned real OriginalBlade shader; mode9 directly returns Color0; mode1504 black/white textures directly select Color1/EnvironmentColor. White vertex color, opacity1, blend source alpha1 / destination zero; linear ARGBFloat -> RGBAFloat readback.",
+  "scope": "GPU uniform upload semantics only; no source materials, shaders, scene or Editor state modified"
+}

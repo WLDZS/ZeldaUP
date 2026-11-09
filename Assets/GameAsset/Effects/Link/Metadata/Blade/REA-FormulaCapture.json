@@ -1,0 +1,1988 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"evidence_id\":\"ev_7bc2107f24d99b13b537a548a65c14fe02c6371d8f44f94d17c896592d4a3808\",\"subject\":null,\"provider\":{\"id\":\"rea-process\",\"name\":\"REA process capture\",\"version\":\"3\"},\"analysis_profile\":null,\"predicate_type\":\"rea.process-capture\",\"operation\":\"capture_process_scenario\",\"parameters\":{\"executable_name\":\"python3\",\"argument_count\":1,\"event_count\":0,\"filesystem_observation_path_count\":2,\"normalization\":{\"paths\":false,\"pids\":true,\"ports\":true,\"time_bucket_ms\":10,\"patterns\":[]}},\"raw_result\":null,\"normalized_result\":{\"manifest\":{\"rea_version\":\"6.8.0\",\"provider_version\":\"3\",\"platform\":\"darwin\",\"architecture\":\"arm64\",\"pty_backend\":\"node-pty\",\"started_at\":\"2026-11-08T12:56:12.549Z\",\"completed_at\":\"2026-11-08T12:56:12.781Z\",\"scenario\":{\"executable\":\"/usr/bin/python3\",\"arguments\":[\"work/research/ShaderParity20261108/Blade/build_blade_report.py\"],\"working_directory\":\"/Users/my/Projects/Zelda\",\"environment\":{},\"filesystem_observation_paths\":[\"/Users/my/Projects/Zelda/work/research/ShaderParity20261108/Blade/FormulaValidation.json\",\"/Users/my/Projects/Zelda/output/Link/Effects/Metadata/Blade\"],\"terminal\":{\"columns\":100,\"rows\":30,\"scrollback\":120},\"events\":[],\"timeout_ms\":60000,\"idle_timeout_ms\":20000,\"settle_ms\":200,\"limits\":{\"output_bytes\":12000,\"files\":100,\"file_bytes\":1000000,\"processes\":8,\"filesystem_depth\":4},\"normalization\":{\"paths\":false,\"pids\":true,\"ports\":true,\"time_bucket_ms\":10,\"patterns\":[]},\"executable_sha256\":\"ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd\"},\"comparison_contract\":{\"working_directory\":\"/Users/my/Projects/Zelda\",\"environment\":{},\"ambient_environment\":\"unknown\",\"filesystem_observation_paths\":[\"/Users/my/Projects/Zelda/work/research/ShaderParity20261108/Blade/FormulaValidation.json\",\"/Users/my/Projects/Zelda/output/Link/Effects/Metadata/Blade\"],\"terminal\":{\"columns\":100,\"rows\":30,\"scrollback\":120},\"events\":[],\"timeout_ms\":60000,\"idle_timeout_ms\":20000,\"settle_ms\":200,\"limits\":{\"output_bytes\":12000,\"files\":100,\"file_bytes\":1000000,\"processes\":8,\"filesystem_depth\":4},\"normalization\":{\"paths\":false,\"pids\":true,\"ports\":true,\"time_bucket_ms\":10,\"patterns\":[]},\"terminal_observation_version\":\"deferred-rendered-journal-v1\",\"pid_normalization_version\":\"sampled-identifiers-v2\",\"port_normalization_version\":\"contextual-endpoints-v3\",\"rendered_line_format\":\"trailing-spaces-trimmed-v1\"},\"full_scenario_sha256\":\"278b5bdf9ff44d11b3447c21f962c3f06a71cebb834ba69b8f18e806474dc025\",\"comparison_contract_sha256\":\"ec6e6ad6abc25da4d9c2997af4d51f8b6a8f9233f709446e8d3671b411d44a03\",\"selected_executable_sha256\":\"ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd\",\"executable_sha256\":\"ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd\",\"executable_identity\":{\"state\":\"path_metadata_unchanged\",\"reason\":null},\"normalization_sha256\":\"5c58aa1aa890197f15f9c59ef755d01120e6e07f356fa1ef2f20787e63b6fa87\"},\"normalization\":{\"paths\":false,\"pids\":true,\"ports\":true,\"time_bucket_ms\":10,\"patterns\":[]},\"frames\":[{\"sequence\":0,\"at_ms\":40,\"data\":\"{\\\"variants\\\": 3, \\\"layers\\\": 7, \\\"textures\\\": 8, \\\"formulaChecks\\\": 84, \\\"maxError\\\": 2.220446049250313e-16, \\\"output\\\": \\\"/Users/my/Projects/Zelda/output/Link/Effects/Metadata/Blade\\\"}\\r\\n\"}],\"rendered_frames\":[{\"sequence\":0,\"at_ms\":40,\"columns\":100,\"rows\":30,\"cursor_x\":0,\"cursor_y\":2,\"active_buffer\":\"normal\",\"lines\":[\"{\\\"variants\\\": 3, \\\"layers\\\": 7, \\\"textures\\\": 8, \\\"formulaChecks\\\": 84, \\\"maxError\\\": 2.220446049250313e-16,\",\"\\\"output\\\": \\\"/Users/my/Projects/Zelda/output/Link/Effects/Metadata/Blade\\\"}\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"],\"serialized_state\":\"{\\\"variants\\\": 3, \\\"layers\\\": 7, \\\"textures\\\": 8, \\\"formulaChecks\\\": 84, \\\"maxError\\\": 2.220446049250313e-16, \\\"output\\\": \\\"/Users/my/Projects/Zelda/output/Link/Effects/Metadata/Blade\\\"}\\u001b[1B\\u001b[72D\"}],\"interaction_events\":[],\"exit\":{\"code\":0,\"signal\":0,\"reason\":\"exited\"},\"settlement\":{\"state\":\"quiesced\",\"elapsed_ms\":149,\"cleanup_outcome\":\"not_required\"},\"process_samples\":[],\"filesystem_checkpoints\":[{\"name\":\"before\",\"at_ms\":0,\"files\":[],\"effects\":[],\"truncated\":false},{\"name\":\"after_settlement\",\"at_ms\":232,\"files\":[{\"path\":\"root_0:.\",\"mode\":33188,\"size\":17467,\"type\":\"file\",\"sha256\":\"91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b\",\"symlink_target\":null},{\"path\":\"root_1:.\",\"mode\":16877,\"size\":224,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null},{\"path\":\"root_1:BladeMapping.json\",\"mode\":33188,\"size\":24909,\"type\":\"file\",\"sha256\":\"c06329716cd5ae8f7a134691d8a7176731737ce884e99c5ca8b0c8359030f41c\",\"symlink_target\":null},{\"path\":\"root_1:FormulaValidation.json\",\"mode\":33188,\"size\":17467,\"type\":\"file\",\"sha256\":\"91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b\",\"symlink_target\":null},{\"path\":\"root_1:REA-StaticCapture.json\",\"mode\":33188,\"size\":55496,\"type\":\"file\",\"sha256\":\"dd1d02f8df95971d0d87d26526c6980e0a6e82c8a475dfe0f40f7915858d2228\",\"symlink_target\":null},{\"path\":\"root_1:REA-WeaponCapture.json\",\"mode\":33188,\"size\":170707,\"type\":\"file\",\"sha256\":\"0a9748496c2619bcdd6ca36fde368106080ce2a3f318bbe1745debb0794576cc\",\"symlink_target\":null},{\"path\":\"root_1:Shaders\",\"mode\":16877,\"size\":128,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders\",\"mode\":16877,\"size\":224,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.glsl.txt\",\"mode\":33188,\"size\":6185,\"type\":\"file\",\"sha256\":\"8fa80510a1a92c0ae8c72d159be341f1ed5e82e1f4ea217a3c56ece6c360f3ed\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.constants.json\",\"mode\":33188,\"size\":75,\"type\":\"file\",\"sha256\":\"0e446c3ce14665f8a15218e8afa54129654b969d3fbcc85c12d937697e55078e\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.glsl.txt\",\"mode\":33188,\"size\":19051,\"type\":\"file\",\"sha256\":\"edcca2ddcd94673b3f6a381c04dcc79280b6983b085e46039fc039214f0dfe24\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders/manifest.json\",\"mode\":33188,\"size\":1931,\"type\":\"file\",\"sha256\":\"132a37fb34e70b4334c9562e818e3b4a8a53e02d1b8fbb4dd2e203528a9f6637\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders\",\"mode\":16877,\"size\":864,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.glsl.txt\",\"mode\":33188,\"size\":4977,\"type\":\"file\",\"sha256\":\"7bd5c19100580b8d1915452e04dbba38d73ae5af635eee36402a366defae618d\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.glsl.txt\",\"mode\":33188,\"size\":33545,\"type\":\"file\",\"sha256\":\"49730cc4f5760385275cf9a0e124182f59aa87433b4e1a327450e7603e3966c1\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.glsl.txt\",\"mode\":33188,\"size\":2685,\"type\":\"file\",\"sha256\":\"4e995fdadc07a1ed90084f0230b1577805a0e8f01016e239d51d1faa395a4a32\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.glsl.txt\",\"mode\":33188,\"size\":15792,\"type\":\"file\",\"sha256\":\"c07a84c283543687263e92d4e4f91b9ec3a8af710a10556ea26331a0a001b96f\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.glsl.txt\",\"mode\":33188,\"size\":2602,\"type\":\"file\",\"sha256\":\"060f7cf768504695d744693b31ccab7d1eed16c8ee7c2fdff5201a81864e6972\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.glsl.txt\",\"mode\":33188,\"size\":10935,\"type\":\"file\",\"sha256\":\"a464a2f7c204a9740eb0da0700f646ac77c943b82b97ce2da083bf7991aef3c0\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.glsl.txt\",\"mode\":33188,\"size\":3058,\"type\":\"file\",\"sha256\":\"94e176c796519e1517fb95c0be43eb26c565007f881d437b613e6054c92ce058\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.glsl.txt\",\"mode\":33188,\"size\":13437,\"type\":\"file\",\"sha256\":\"1e9fa5dfe5eee233b77c1f6273791f1221f477c32c1714977e780da2b1f7a0a1\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.glsl.txt\",\"mode\":33188,\"size\":3251,\"type\":\"file\",\"sha256\":\"aa3e8b500f1780b73773357c3417eb207bdd6fe9411cd0ae610077f60f46a902\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.glsl.txt\",\"mode\":33188,\"size\":17921,\"type\":\"file\",\"sha256\":\"7b1e38a76d1a619adfcb7564dbd1b4c170e14432f7689b6a0268870e1defc505\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.glsl.txt\",\"mode\":33188,\"size\":2642,\"type\":\"file\",\"sha256\":\"2329e4161ebbc85769fdc0214e8842a1c723b40ee9d49ce60e3945defcb7c9c2\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.glsl.txt\",\"mode\":33188,\"size\":7248,\"type\":\"file\",\"sha256\":\"a0f4db807221307b9734038573196255a6733777f9fd56d710d190af6d682c18\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/manifest.json\",\"mode\":33188,\"size\":7056,\"type\":\"file\",\"sha256\":\"1340cc6ddef5c213ec7b41a0e339fcae43c6bb34954ed90a883431dd42ef5eb0\",\"symlink_target\":null}],\"effects\":[{\"path\":\"root_0:.\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_0:.\",\"mode\":33188,\"size\":17467,\"type\":\"file\",\"sha256\":\"91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b\",\"symlink_target\":null}},{\"path\":\"root_1:.\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:.\",\"mode\":16877,\"size\":224,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null}},{\"path\":\"root_1:BladeMapping.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:BladeMapping.json\",\"mode\":33188,\"size\":24909,\"type\":\"file\",\"sha256\":\"c06329716cd5ae8f7a134691d8a7176731737ce884e99c5ca8b0c8359030f41c\",\"symlink_target\":null}},{\"path\":\"root_1:FormulaValidation.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:FormulaValidation.json\",\"mode\":33188,\"size\":17467,\"type\":\"file\",\"sha256\":\"91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b\",\"symlink_target\":null}},{\"path\":\"root_1:REA-StaticCapture.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:REA-StaticCapture.json\",\"mode\":33188,\"size\":55496,\"type\":\"file\",\"sha256\":\"dd1d02f8df95971d0d87d26526c6980e0a6e82c8a475dfe0f40f7915858d2228\",\"symlink_target\":null}},{\"path\":\"root_1:REA-WeaponCapture.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:REA-WeaponCapture.json\",\"mode\":33188,\"size\":170707,\"type\":\"file\",\"sha256\":\"0a9748496c2619bcdd6ca36fde368106080ce2a3f318bbe1745debb0794576cc\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders\",\"mode\":16877,\"size\":128,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders\",\"mode\":16877,\"size\":224,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.glsl.txt\",\"mode\":33188,\"size\":6185,\"type\":\"file\",\"sha256\":\"8fa80510a1a92c0ae8c72d159be341f1ed5e82e1f4ea217a3c56ece6c360f3ed\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.constants.json\",\"mode\":33188,\"size\":75,\"type\":\"file\",\"sha256\":\"0e446c3ce14665f8a15218e8afa54129654b969d3fbcc85c12d937697e55078e\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.glsl.txt\",\"mode\":33188,\"size\":19051,\"type\":\"file\",\"sha256\":\"edcca2ddcd94673b3f6a381c04dcc79280b6983b085e46039fc039214f0dfe24\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders/manifest.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders/manifest.json\",\"mode\":33188,\"size\":1931,\"type\":\"file\",\"sha256\":\"132a37fb34e70b4334c9562e818e3b4a8a53e02d1b8fbb4dd2e203528a9f6637\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders\",\"mode\":16877,\"size\":864,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.glsl.txt\",\"mode\":33188,\"size\":4977,\"type\":\"file\",\"sha256\":\"7bd5c19100580b8d1915452e04dbba38d73ae5af635eee36402a366defae618d\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.glsl.txt\",\"mode\":33188,\"size\":33545,\"type\":\"file\",\"sha256\":\"49730cc4f5760385275cf9a0e124182f59aa87433b4e1a327450e7603e3966c1\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.glsl.txt\",\"mode\":33188,\"size\":2685,\"type\":\"file\",\"sha256\":\"4e995fdadc07a1ed90084f0230b1577805a0e8f01016e239d51d1faa395a4a32\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.glsl.txt\",\"mode\":33188,\"size\":15792,\"type\":\"file\",\"sha256\":\"c07a84c283543687263e92d4e4f91b9ec3a8af710a10556ea26331a0a001b96f\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.glsl.txt\",\"mode\":33188,\"size\":2602,\"type\":\"file\",\"sha256\":\"060f7cf768504695d744693b31ccab7d1eed16c8ee7c2fdff5201a81864e6972\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.glsl.txt\",\"mode\":33188,\"size\":10935,\"type\":\"file\",\"sha256\":\"a464a2f7c204a9740eb0da0700f646ac77c943b82b97ce2da083bf7991aef3c0\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.glsl.txt\",\"mode\":33188,\"size\":3058,\"type\":\"file\",\"sha256\":\"94e176c796519e1517fb95c0be43eb26c565007f881d437b613e6054c92ce058\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.glsl.txt\",\"mode\":33188,\"size\":13437,\"type\":\"file\",\"sha256\":\"1e9fa5dfe5eee233b77c1f6273791f1221f477c32c1714977e780da2b1f7a0a1\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.glsl.txt\",\"mode\":33188,\"size\":3251,\"type\":\"file\",\"sha256\":\"aa3e8b500f1780b73773357c3417eb207bdd6fe9411cd0ae610077f60f46a902\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.glsl.txt\",\"mode\":33188,\"size\":17921,\"type\":\"file\",\"sha256\":\"7b1e38a76d1a619adfcb7564dbd1b4c170e14432f7689b6a0268870e1defc505\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.glsl.txt\",\"mode\":33188,\"size\":2642,\"type\":\"file\",\"sha256\":\"2329e4161ebbc85769fdc0214e8842a1c723b40ee9d49ce60e3945defcb7c9c2\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.glsl.txt\",\"mode\":33188,\"size\":7248,\"type\":\"file\",\"sha256\":\"a0f4db807221307b9734038573196255a6733777f9fd56d710d190af6d682c18\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/manifest.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/manifest.json\",\"mode\":33188,\"size\":7056,\"type\":\"file\",\"sha256\":\"1340cc6ddef5c213ec7b41a0e339fcae43c6bb34954ed90a883431dd42ef5eb0\",\"symlink_target\":null}}],\"truncated\":false}],\"event_journal\":[{\"capture_order\":0,\"collection\":\"filesystem_checkpoints\",\"index\":0},{\"capture_order\":1,\"collection\":\"frames\",\"index\":0},{\"capture_order\":2,\"collection\":\"lifecycle\",\"index\":0},{\"capture_order\":3,\"collection\":\"lifecycle\",\"index\":1},{\"capture_order\":4,\"collection\":\"filesystem_checkpoints\",\"index\":1},{\"capture_order\":5,\"collection\":\"rendered_frames\",\"index\":0}],\"files_before\":[],\"files_after\":[{\"path\":\"root_0:.\",\"mode\":33188,\"size\":17467,\"type\":\"file\",\"sha256\":\"91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b\",\"symlink_target\":null},{\"path\":\"root_1:.\",\"mode\":16877,\"size\":224,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null},{\"path\":\"root_1:BladeMapping.json\",\"mode\":33188,\"size\":24909,\"type\":\"file\",\"sha256\":\"c06329716cd5ae8f7a134691d8a7176731737ce884e99c5ca8b0c8359030f41c\",\"symlink_target\":null},{\"path\":\"root_1:FormulaValidation.json\",\"mode\":33188,\"size\":17467,\"type\":\"file\",\"sha256\":\"91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b\",\"symlink_target\":null},{\"path\":\"root_1:REA-StaticCapture.json\",\"mode\":33188,\"size\":55496,\"type\":\"file\",\"sha256\":\"dd1d02f8df95971d0d87d26526c6980e0a6e82c8a475dfe0f40f7915858d2228\",\"symlink_target\":null},{\"path\":\"root_1:REA-WeaponCapture.json\",\"mode\":33188,\"size\":170707,\"type\":\"file\",\"sha256\":\"0a9748496c2619bcdd6ca36fde368106080ce2a3f318bbe1745debb0794576cc\",\"symlink_target\":null},{\"path\":\"root_1:Shaders\",\"mode\":16877,\"size\":128,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders\",\"mode\":16877,\"size\":224,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.glsl.txt\",\"mode\":33188,\"size\":6185,\"type\":\"file\",\"sha256\":\"8fa80510a1a92c0ae8c72d159be341f1ed5e82e1f4ea217a3c56ece6c360f3ed\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.constants.json\",\"mode\":33188,\"size\":75,\"type\":\"file\",\"sha256\":\"0e446c3ce14665f8a15218e8afa54129654b969d3fbcc85c12d937697e55078e\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.glsl.txt\",\"mode\":33188,\"size\":19051,\"type\":\"file\",\"sha256\":\"edcca2ddcd94673b3f6a381c04dcc79280b6983b085e46039fc039214f0dfe24\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/StaticShaders/manifest.json\",\"mode\":33188,\"size\":1931,\"type\":\"file\",\"sha256\":\"132a37fb34e70b4334c9562e818e3b4a8a53e02d1b8fbb4dd2e203528a9f6637\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders\",\"mode\":16877,\"size\":864,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.glsl.txt\",\"mode\":33188,\"size\":4977,\"type\":\"file\",\"sha256\":\"7bd5c19100580b8d1915452e04dbba38d73ae5af635eee36402a366defae618d\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.glsl.txt\",\"mode\":33188,\"size\":33545,\"type\":\"file\",\"sha256\":\"49730cc4f5760385275cf9a0e124182f59aa87433b4e1a327450e7603e3966c1\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.glsl.txt\",\"mode\":33188,\"size\":2685,\"type\":\"file\",\"sha256\":\"4e995fdadc07a1ed90084f0230b1577805a0e8f01016e239d51d1faa395a4a32\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.glsl.txt\",\"mode\":33188,\"size\":15792,\"type\":\"file\",\"sha256\":\"c07a84c283543687263e92d4e4f91b9ec3a8af710a10556ea26331a0a001b96f\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.glsl.txt\",\"mode\":33188,\"size\":2602,\"type\":\"file\",\"sha256\":\"060f7cf768504695d744693b31ccab7d1eed16c8ee7c2fdff5201a81864e6972\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.glsl.txt\",\"mode\":33188,\"size\":10935,\"type\":\"file\",\"sha256\":\"a464a2f7c204a9740eb0da0700f646ac77c943b82b97ce2da083bf7991aef3c0\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.glsl.txt\",\"mode\":33188,\"size\":3058,\"type\":\"file\",\"sha256\":\"94e176c796519e1517fb95c0be43eb26c565007f881d437b613e6054c92ce058\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.glsl.txt\",\"mode\":33188,\"size\":13437,\"type\":\"file\",\"sha256\":\"1e9fa5dfe5eee233b77c1f6273791f1221f477c32c1714977e780da2b1f7a0a1\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.glsl.txt\",\"mode\":33188,\"size\":3251,\"type\":\"file\",\"sha256\":\"aa3e8b500f1780b73773357c3417eb207bdd6fe9411cd0ae610077f60f46a902\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.glsl.txt\",\"mode\":33188,\"size\":17921,\"type\":\"file\",\"sha256\":\"7b1e38a76d1a619adfcb7564dbd1b4c170e14432f7689b6a0268870e1defc505\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.glsl.txt\",\"mode\":33188,\"size\":2642,\"type\":\"file\",\"sha256\":\"2329e4161ebbc85769fdc0214e8842a1c723b40ee9d49ce60e3945defcb7c9c2\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.glsl.txt\",\"mode\":33188,\"size\":7248,\"type\":\"file\",\"sha256\":\"a0f4db807221307b9734038573196255a6733777f9fd56d710d190af6d682c18\",\"symlink_target\":null},{\"path\":\"root_1:Shaders/WeaponShaders/manifest.json\",\"mode\":33188,\"size\":7056,\"type\":\"file\",\"sha256\":\"1340cc6ddef5c213ec7b41a0e339fcae43c6bb34954ed90a883431dd42ef5eb0\",\"symlink_target\":null}],\"filesystem_effects\":[{\"path\":\"root_0:.\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_0:.\",\"mode\":33188,\"size\":17467,\"type\":\"file\",\"sha256\":\"91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b\",\"symlink_target\":null}},{\"path\":\"root_1:.\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:.\",\"mode\":16877,\"size\":224,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null}},{\"path\":\"root_1:BladeMapping.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:BladeMapping.json\",\"mode\":33188,\"size\":24909,\"type\":\"file\",\"sha256\":\"c06329716cd5ae8f7a134691d8a7176731737ce884e99c5ca8b0c8359030f41c\",\"symlink_target\":null}},{\"path\":\"root_1:FormulaValidation.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:FormulaValidation.json\",\"mode\":33188,\"size\":17467,\"type\":\"file\",\"sha256\":\"91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b\",\"symlink_target\":null}},{\"path\":\"root_1:REA-StaticCapture.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:REA-StaticCapture.json\",\"mode\":33188,\"size\":55496,\"type\":\"file\",\"sha256\":\"dd1d02f8df95971d0d87d26526c6980e0a6e82c8a475dfe0f40f7915858d2228\",\"symlink_target\":null}},{\"path\":\"root_1:REA-WeaponCapture.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:REA-WeaponCapture.json\",\"mode\":33188,\"size\":170707,\"type\":\"file\",\"sha256\":\"0a9748496c2619bcdd6ca36fde368106080ce2a3f318bbe1745debb0794576cc\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders\",\"mode\":16877,\"size\":128,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders\",\"mode\":16877,\"size\":224,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders/1504.frag.glsl.txt\",\"mode\":33188,\"size\":6185,\"type\":\"file\",\"sha256\":\"8fa80510a1a92c0ae8c72d159be341f1ed5e82e1f4ea217a3c56ece6c360f3ed\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.constants.json\",\"mode\":33188,\"size\":75,\"type\":\"file\",\"sha256\":\"0e446c3ce14665f8a15218e8afa54129654b969d3fbcc85c12d937697e55078e\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders/1504.vert.glsl.txt\",\"mode\":33188,\"size\":19051,\"type\":\"file\",\"sha256\":\"edcca2ddcd94673b3f6a381c04dcc79280b6983b085e46039fc039214f0dfe24\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/StaticShaders/manifest.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/StaticShaders/manifest.json\",\"mode\":33188,\"size\":1931,\"type\":\"file\",\"sha256\":\"132a37fb34e70b4334c9562e818e3b4a8a53e02d1b8fbb4dd2e203528a9f6637\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders\",\"mode\":16877,\"size\":864,\"type\":\"directory\",\"sha256\":null,\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/0.frag.glsl.txt\",\"mode\":33188,\"size\":4977,\"type\":\"file\",\"sha256\":\"7bd5c19100580b8d1915452e04dbba38d73ae5af635eee36402a366defae618d\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/0.vert.glsl.txt\",\"mode\":33188,\"size\":33545,\"type\":\"file\",\"sha256\":\"49730cc4f5760385275cf9a0e124182f59aa87433b4e1a327450e7603e3966c1\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/10.frag.glsl.txt\",\"mode\":33188,\"size\":2685,\"type\":\"file\",\"sha256\":\"4e995fdadc07a1ed90084f0230b1577805a0e8f01016e239d51d1faa395a4a32\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/10.vert.glsl.txt\",\"mode\":33188,\"size\":15792,\"type\":\"file\",\"sha256\":\"c07a84c283543687263e92d4e4f91b9ec3a8af710a10556ea26331a0a001b96f\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/11.frag.glsl.txt\",\"mode\":33188,\"size\":2602,\"type\":\"file\",\"sha256\":\"060f7cf768504695d744693b31ccab7d1eed16c8ee7c2fdff5201a81864e6972\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/11.vert.glsl.txt\",\"mode\":33188,\"size\":10935,\"type\":\"file\",\"sha256\":\"a464a2f7c204a9740eb0da0700f646ac77c943b82b97ce2da083bf7991aef3c0\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/7.frag.glsl.txt\",\"mode\":33188,\"size\":3058,\"type\":\"file\",\"sha256\":\"94e176c796519e1517fb95c0be43eb26c565007f881d437b613e6054c92ce058\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/7.vert.glsl.txt\",\"mode\":33188,\"size\":13437,\"type\":\"file\",\"sha256\":\"1e9fa5dfe5eee233b77c1f6273791f1221f477c32c1714977e780da2b1f7a0a1\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/8.frag.glsl.txt\",\"mode\":33188,\"size\":3251,\"type\":\"file\",\"sha256\":\"aa3e8b500f1780b73773357c3417eb207bdd6fe9411cd0ae610077f60f46a902\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.constants.json\",\"mode\":33188,\"size\":6,\"type\":\"file\",\"sha256\":\"8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/8.vert.glsl.txt\",\"mode\":33188,\"size\":17921,\"type\":\"file\",\"sha256\":\"7b1e38a76d1a619adfcb7564dbd1b4c170e14432f7689b6a0268870e1defc505\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/9.frag.glsl.txt\",\"mode\":33188,\"size\":2642,\"type\":\"file\",\"sha256\":\"2329e4161ebbc85769fdc0214e8842a1c723b40ee9d49ce60e3945defcb7c9c2\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.constants.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.constants.json\",\"mode\":33188,\"size\":2,\"type\":\"file\",\"sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.glsl.txt\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/9.vert.glsl.txt\",\"mode\":33188,\"size\":7248,\"type\":\"file\",\"sha256\":\"a0f4db807221307b9734038573196255a6733777f9fd56d710d190af6d682c18\",\"symlink_target\":null}},{\"path\":\"root_1:Shaders/WeaponShaders/manifest.json\",\"status\":\"created\",\"before\":null,\"after\":{\"path\":\"root_1:Shaders/WeaponShaders/manifest.json\",\"mode\":33188,\"size\":7056,\"type\":\"file\",\"sha256\":\"1340cc6ddef5c213ec7b41a0e339fcae43c6bb34954ed90a883431dd42ef5eb0\",\"symlink_target\":null}}],\"truncated\":false,\"truncation_details\":{\"raw_terminal\":{\"budget_bytes\":12000,\"observed_bytes\":174,\"retained_bytes\":174,\"observed_frames\":1,\"retained_frames\":1},\"rendered_terminal\":{\"budget_bytes\":12000,\"observed_bytes\":352,\"retained_bytes\":352,\"observed_frames\":1,\"retained_frames\":1},\"normalized_terminal\":{\"budget_bytes\":12000,\"retained_bytes\":174,\"omitted_frames\":0},\"filesystem_before\":{\"files_limit\":100,\"depth_limit\":4,\"enumeration_truncated\":false,\"enumeration_reasons\":[],\"enumeration_omissions\":[],\"unobserved_subtrees\":[],\"hash_budget_bytes\":1000000,\"hashed_bytes\":0,\"hash_omissions\":[]},\"filesystem_after\":{\"files_limit\":100,\"depth_limit\":4,\"enumeration_truncated\":false,\"enumeration_reasons\":[],\"enumeration_omissions\":[],\"unobserved_subtrees\":[],\"hash_budget_bytes\":1000000,\"hashed_bytes\":438483,\"hash_omissions\":[]},\"process\":{\"sample_limit\":8,\"sampling_partial\":false,\"retained_samples\":0,\"sample_limit_reached\":false,\"sampling_failures\":0,\"first_sampling_failure\":null,\"coverage\":\"sampled\"}},\"limitations\":[\"The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.\",\"Process trees are sampled and may omit short-lived descendants.\",\"Filesystem observations are before/after snapshots, not syscall traces.\",\"Inherited host environment variables are not recorded and may affect results.\"],\"residual_unknowns\":[{\"scope\":\"process\",\"reason\":\"Process trees are sampled and may omit short-lived descendants.\"},{\"scope\":\"process\",\"reason\":\"The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed.\"},{\"scope\":\"environment\",\"reason\":\"Inherited host environment variables are not recorded.\"},{\"scope\":\"network\",\"reason\":\"Network activity is not observed by this capture.\"}],\"cleanup\":{\"owned_process_group\":\"verified\",\"temporary_root\":\"removed\"}},\"confidence\":\"observed\",\"authority\":\"controlled-replay\",\"environment\":{\"id\":\"darwin-arm64\",\"platform\":\"darwin\",\"architecture\":\"arm64\",\"isolation\":\"process\"},\"limitations\":[\"Artifact identity is unavailable for this observation.\",\"The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.\",\"Process trees are sampled and may omit short-lived descendants.\",\"Filesystem observations are before/after snapshots, not syscall traces.\",\"Inherited host environment variables are not recorded and may affect results.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+    }
+  ],
+  "structuredContent": {
+    "evidence_id": "ev_7bc2107f24d99b13b537a548a65c14fe02c6371d8f44f94d17c896592d4a3808",
+    "subject": null,
+    "provider": {
+      "id": "rea-process",
+      "name": "REA process capture",
+      "version": "3"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.process-capture",
+    "operation": "capture_process_scenario",
+    "parameters": {
+      "executable_name": "python3",
+      "argument_count": 1,
+      "event_count": 0,
+      "filesystem_observation_path_count": 2,
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": true,
+        "time_bucket_ms": 10,
+        "patterns": []
+      }
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "manifest": {
+        "rea_version": "6.8.0",
+        "provider_version": "3",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "pty_backend": "node-pty",
+        "started_at": "2026-11-08T12:56:12.549Z",
+        "completed_at": "2026-11-08T12:56:12.781Z",
+        "scenario": {
+          "executable": "/usr/bin/python3",
+          "arguments": [
+            "work/research/ShaderParity20261108/Blade/build_blade_report.py"
+          ],
+          "working_directory": "/Users/my/Projects/Zelda",
+          "environment": {},
+          "filesystem_observation_paths": [
+            "/Users/my/Projects/Zelda/work/research/ShaderParity20261108/Blade/FormulaValidation.json",
+            "/Users/my/Projects/Zelda/output/Link/Effects/Metadata/Blade"
+          ],
+          "terminal": {
+            "columns": 100,
+            "rows": 30,
+            "scrollback": 120
+          },
+          "events": [],
+          "timeout_ms": 60000,
+          "idle_timeout_ms": 20000,
+          "settle_ms": 200,
+          "limits": {
+            "output_bytes": 12000,
+            "files": 100,
+            "file_bytes": 1000000,
+            "processes": 8,
+            "filesystem_depth": 4
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": true,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "executable_sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd"
+        },
+        "comparison_contract": {
+          "working_directory": "/Users/my/Projects/Zelda",
+          "environment": {},
+          "ambient_environment": "unknown",
+          "filesystem_observation_paths": [
+            "/Users/my/Projects/Zelda/work/research/ShaderParity20261108/Blade/FormulaValidation.json",
+            "/Users/my/Projects/Zelda/output/Link/Effects/Metadata/Blade"
+          ],
+          "terminal": {
+            "columns": 100,
+            "rows": 30,
+            "scrollback": 120
+          },
+          "events": [],
+          "timeout_ms": 60000,
+          "idle_timeout_ms": 20000,
+          "settle_ms": 200,
+          "limits": {
+            "output_bytes": 12000,
+            "files": 100,
+            "file_bytes": 1000000,
+            "processes": 8,
+            "filesystem_depth": 4
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": true,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "terminal_observation_version": "deferred-rendered-journal-v1",
+          "pid_normalization_version": "sampled-identifiers-v2",
+          "port_normalization_version": "contextual-endpoints-v3",
+          "rendered_line_format": "trailing-spaces-trimmed-v1"
+        },
+        "full_scenario_sha256": "278b5bdf9ff44d11b3447c21f962c3f06a71cebb834ba69b8f18e806474dc025",
+        "comparison_contract_sha256": "ec6e6ad6abc25da4d9c2997af4d51f8b6a8f9233f709446e8d3671b411d44a03",
+        "selected_executable_sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+        "executable_sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+        "executable_identity": {
+          "state": "path_metadata_unchanged",
+          "reason": null
+        },
+        "normalization_sha256": "5c58aa1aa890197f15f9c59ef755d01120e6e07f356fa1ef2f20787e63b6fa87"
+      },
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": true,
+        "time_bucket_ms": 10,
+        "patterns": []
+      },
+      "frames": [
+        {
+          "sequence": 0,
+          "at_ms": 40,
+          "data": "{\"variants\": 3, \"layers\": 7, \"textures\": 8, \"formulaChecks\": 84, \"maxError\": 2.220446049250313e-16, \"output\": \"/Users/my/Projects/Zelda/output/Link/Effects/Metadata/Blade\"}\r\n"
+        }
+      ],
+      "rendered_frames": [
+        {
+          "sequence": 0,
+          "at_ms": 40,
+          "columns": 100,
+          "rows": 30,
+          "cursor_x": 0,
+          "cursor_y": 2,
+          "active_buffer": "normal",
+          "lines": [
+            "{\"variants\": 3, \"layers\": 7, \"textures\": 8, \"formulaChecks\": 84, \"maxError\": 2.220446049250313e-16,",
+            "\"output\": \"/Users/my/Projects/Zelda/output/Link/Effects/Metadata/Blade\"}",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "{\"variants\": 3, \"layers\": 7, \"textures\": 8, \"formulaChecks\": 84, \"maxError\": 2.220446049250313e-16, \"output\": \"/Users/my/Projects/Zelda/output/Link/Effects/Metadata/Blade\"}\u001b[1B\u001b[72D"
+        }
+      ],
+      "interaction_events": [],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "settlement": {
+        "state": "quiesced",
+        "elapsed_ms": 149,
+        "cleanup_outcome": "not_required"
+      },
+      "process_samples": [],
+      "filesystem_checkpoints": [
+        {
+          "name": "before",
+          "at_ms": 0,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        },
+        {
+          "name": "after_settlement",
+          "at_ms": 232,
+          "files": [
+            {
+              "path": "root_0:.",
+              "mode": 33188,
+              "size": 17467,
+              "type": "file",
+              "sha256": "91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:.",
+              "mode": 16877,
+              "size": 224,
+              "type": "directory",
+              "sha256": null,
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:BladeMapping.json",
+              "mode": 33188,
+              "size": 24909,
+              "type": "file",
+              "sha256": "c06329716cd5ae8f7a134691d8a7176731737ce884e99c5ca8b0c8359030f41c",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:FormulaValidation.json",
+              "mode": 33188,
+              "size": 17467,
+              "type": "file",
+              "sha256": "91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:REA-StaticCapture.json",
+              "mode": 33188,
+              "size": 55496,
+              "type": "file",
+              "sha256": "dd1d02f8df95971d0d87d26526c6980e0a6e82c8a475dfe0f40f7915858d2228",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:REA-WeaponCapture.json",
+              "mode": 33188,
+              "size": 170707,
+              "type": "file",
+              "sha256": "0a9748496c2619bcdd6ca36fde368106080ce2a3f318bbe1745debb0794576cc",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders",
+              "mode": 16877,
+              "size": 128,
+              "type": "directory",
+              "sha256": null,
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders",
+              "mode": 16877,
+              "size": 224,
+              "type": "directory",
+              "sha256": null,
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders/1504.frag.constants.json",
+              "mode": 33188,
+              "size": 2,
+              "type": "file",
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders/1504.frag.glsl.txt",
+              "mode": 33188,
+              "size": 6185,
+              "type": "file",
+              "sha256": "8fa80510a1a92c0ae8c72d159be341f1ed5e82e1f4ea217a3c56ece6c360f3ed",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders/1504.vert.constants.json",
+              "mode": 33188,
+              "size": 75,
+              "type": "file",
+              "sha256": "0e446c3ce14665f8a15218e8afa54129654b969d3fbcc85c12d937697e55078e",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders/1504.vert.glsl.txt",
+              "mode": 33188,
+              "size": 19051,
+              "type": "file",
+              "sha256": "edcca2ddcd94673b3f6a381c04dcc79280b6983b085e46039fc039214f0dfe24",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders/manifest.json",
+              "mode": 33188,
+              "size": 1931,
+              "type": "file",
+              "sha256": "132a37fb34e70b4334c9562e818e3b4a8a53e02d1b8fbb4dd2e203528a9f6637",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders",
+              "mode": 16877,
+              "size": 864,
+              "type": "directory",
+              "sha256": null,
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/0.frag.constants.json",
+              "mode": 33188,
+              "size": 2,
+              "type": "file",
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/0.frag.glsl.txt",
+              "mode": 33188,
+              "size": 4977,
+              "type": "file",
+              "sha256": "7bd5c19100580b8d1915452e04dbba38d73ae5af635eee36402a366defae618d",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/0.vert.constants.json",
+              "mode": 33188,
+              "size": 6,
+              "type": "file",
+              "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/0.vert.glsl.txt",
+              "mode": 33188,
+              "size": 33545,
+              "type": "file",
+              "sha256": "49730cc4f5760385275cf9a0e124182f59aa87433b4e1a327450e7603e3966c1",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/10.frag.constants.json",
+              "mode": 33188,
+              "size": 2,
+              "type": "file",
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/10.frag.glsl.txt",
+              "mode": 33188,
+              "size": 2685,
+              "type": "file",
+              "sha256": "4e995fdadc07a1ed90084f0230b1577805a0e8f01016e239d51d1faa395a4a32",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/10.vert.constants.json",
+              "mode": 33188,
+              "size": 6,
+              "type": "file",
+              "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/10.vert.glsl.txt",
+              "mode": 33188,
+              "size": 15792,
+              "type": "file",
+              "sha256": "c07a84c283543687263e92d4e4f91b9ec3a8af710a10556ea26331a0a001b96f",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/11.frag.constants.json",
+              "mode": 33188,
+              "size": 2,
+              "type": "file",
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/11.frag.glsl.txt",
+              "mode": 33188,
+              "size": 2602,
+              "type": "file",
+              "sha256": "060f7cf768504695d744693b31ccab7d1eed16c8ee7c2fdff5201a81864e6972",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/11.vert.constants.json",
+              "mode": 33188,
+              "size": 6,
+              "type": "file",
+              "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/11.vert.glsl.txt",
+              "mode": 33188,
+              "size": 10935,
+              "type": "file",
+              "sha256": "a464a2f7c204a9740eb0da0700f646ac77c943b82b97ce2da083bf7991aef3c0",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/7.frag.constants.json",
+              "mode": 33188,
+              "size": 2,
+              "type": "file",
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/7.frag.glsl.txt",
+              "mode": 33188,
+              "size": 3058,
+              "type": "file",
+              "sha256": "94e176c796519e1517fb95c0be43eb26c565007f881d437b613e6054c92ce058",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/7.vert.constants.json",
+              "mode": 33188,
+              "size": 6,
+              "type": "file",
+              "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/7.vert.glsl.txt",
+              "mode": 33188,
+              "size": 13437,
+              "type": "file",
+              "sha256": "1e9fa5dfe5eee233b77c1f6273791f1221f477c32c1714977e780da2b1f7a0a1",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/8.frag.constants.json",
+              "mode": 33188,
+              "size": 2,
+              "type": "file",
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/8.frag.glsl.txt",
+              "mode": 33188,
+              "size": 3251,
+              "type": "file",
+              "sha256": "aa3e8b500f1780b73773357c3417eb207bdd6fe9411cd0ae610077f60f46a902",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/8.vert.constants.json",
+              "mode": 33188,
+              "size": 6,
+              "type": "file",
+              "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/8.vert.glsl.txt",
+              "mode": 33188,
+              "size": 17921,
+              "type": "file",
+              "sha256": "7b1e38a76d1a619adfcb7564dbd1b4c170e14432f7689b6a0268870e1defc505",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/9.frag.constants.json",
+              "mode": 33188,
+              "size": 2,
+              "type": "file",
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/9.frag.glsl.txt",
+              "mode": 33188,
+              "size": 2642,
+              "type": "file",
+              "sha256": "2329e4161ebbc85769fdc0214e8842a1c723b40ee9d49ce60e3945defcb7c9c2",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/9.vert.constants.json",
+              "mode": 33188,
+              "size": 2,
+              "type": "file",
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/9.vert.glsl.txt",
+              "mode": 33188,
+              "size": 7248,
+              "type": "file",
+              "sha256": "a0f4db807221307b9734038573196255a6733777f9fd56d710d190af6d682c18",
+              "symlink_target": null
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/manifest.json",
+              "mode": 33188,
+              "size": 7056,
+              "type": "file",
+              "sha256": "1340cc6ddef5c213ec7b41a0e339fcae43c6bb34954ed90a883431dd42ef5eb0",
+              "symlink_target": null
+            }
+          ],
+          "effects": [
+            {
+              "path": "root_0:.",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_0:.",
+                "mode": 33188,
+                "size": 17467,
+                "type": "file",
+                "sha256": "91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:.",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:.",
+                "mode": 16877,
+                "size": 224,
+                "type": "directory",
+                "sha256": null,
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:BladeMapping.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:BladeMapping.json",
+                "mode": 33188,
+                "size": 24909,
+                "type": "file",
+                "sha256": "c06329716cd5ae8f7a134691d8a7176731737ce884e99c5ca8b0c8359030f41c",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:FormulaValidation.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:FormulaValidation.json",
+                "mode": 33188,
+                "size": 17467,
+                "type": "file",
+                "sha256": "91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:REA-StaticCapture.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:REA-StaticCapture.json",
+                "mode": 33188,
+                "size": 55496,
+                "type": "file",
+                "sha256": "dd1d02f8df95971d0d87d26526c6980e0a6e82c8a475dfe0f40f7915858d2228",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:REA-WeaponCapture.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:REA-WeaponCapture.json",
+                "mode": 33188,
+                "size": 170707,
+                "type": "file",
+                "sha256": "0a9748496c2619bcdd6ca36fde368106080ce2a3f318bbe1745debb0794576cc",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders",
+                "mode": 16877,
+                "size": 128,
+                "type": "directory",
+                "sha256": null,
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/StaticShaders",
+                "mode": 16877,
+                "size": 224,
+                "type": "directory",
+                "sha256": null,
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders/1504.frag.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/StaticShaders/1504.frag.constants.json",
+                "mode": 33188,
+                "size": 2,
+                "type": "file",
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders/1504.frag.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/StaticShaders/1504.frag.glsl.txt",
+                "mode": 33188,
+                "size": 6185,
+                "type": "file",
+                "sha256": "8fa80510a1a92c0ae8c72d159be341f1ed5e82e1f4ea217a3c56ece6c360f3ed",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders/1504.vert.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/StaticShaders/1504.vert.constants.json",
+                "mode": 33188,
+                "size": 75,
+                "type": "file",
+                "sha256": "0e446c3ce14665f8a15218e8afa54129654b969d3fbcc85c12d937697e55078e",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders/1504.vert.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/StaticShaders/1504.vert.glsl.txt",
+                "mode": 33188,
+                "size": 19051,
+                "type": "file",
+                "sha256": "edcca2ddcd94673b3f6a381c04dcc79280b6983b085e46039fc039214f0dfe24",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/StaticShaders/manifest.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/StaticShaders/manifest.json",
+                "mode": 33188,
+                "size": 1931,
+                "type": "file",
+                "sha256": "132a37fb34e70b4334c9562e818e3b4a8a53e02d1b8fbb4dd2e203528a9f6637",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders",
+                "mode": 16877,
+                "size": 864,
+                "type": "directory",
+                "sha256": null,
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/0.frag.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/0.frag.constants.json",
+                "mode": 33188,
+                "size": 2,
+                "type": "file",
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/0.frag.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/0.frag.glsl.txt",
+                "mode": 33188,
+                "size": 4977,
+                "type": "file",
+                "sha256": "7bd5c19100580b8d1915452e04dbba38d73ae5af635eee36402a366defae618d",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/0.vert.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/0.vert.constants.json",
+                "mode": 33188,
+                "size": 6,
+                "type": "file",
+                "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/0.vert.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/0.vert.glsl.txt",
+                "mode": 33188,
+                "size": 33545,
+                "type": "file",
+                "sha256": "49730cc4f5760385275cf9a0e124182f59aa87433b4e1a327450e7603e3966c1",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/10.frag.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/10.frag.constants.json",
+                "mode": 33188,
+                "size": 2,
+                "type": "file",
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/10.frag.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/10.frag.glsl.txt",
+                "mode": 33188,
+                "size": 2685,
+                "type": "file",
+                "sha256": "4e995fdadc07a1ed90084f0230b1577805a0e8f01016e239d51d1faa395a4a32",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/10.vert.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/10.vert.constants.json",
+                "mode": 33188,
+                "size": 6,
+                "type": "file",
+                "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/10.vert.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/10.vert.glsl.txt",
+                "mode": 33188,
+                "size": 15792,
+                "type": "file",
+                "sha256": "c07a84c283543687263e92d4e4f91b9ec3a8af710a10556ea26331a0a001b96f",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/11.frag.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/11.frag.constants.json",
+                "mode": 33188,
+                "size": 2,
+                "type": "file",
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/11.frag.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/11.frag.glsl.txt",
+                "mode": 33188,
+                "size": 2602,
+                "type": "file",
+                "sha256": "060f7cf768504695d744693b31ccab7d1eed16c8ee7c2fdff5201a81864e6972",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/11.vert.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/11.vert.constants.json",
+                "mode": 33188,
+                "size": 6,
+                "type": "file",
+                "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/11.vert.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/11.vert.glsl.txt",
+                "mode": 33188,
+                "size": 10935,
+                "type": "file",
+                "sha256": "a464a2f7c204a9740eb0da0700f646ac77c943b82b97ce2da083bf7991aef3c0",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/7.frag.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/7.frag.constants.json",
+                "mode": 33188,
+                "size": 2,
+                "type": "file",
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/7.frag.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/7.frag.glsl.txt",
+                "mode": 33188,
+                "size": 3058,
+                "type": "file",
+                "sha256": "94e176c796519e1517fb95c0be43eb26c565007f881d437b613e6054c92ce058",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/7.vert.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/7.vert.constants.json",
+                "mode": 33188,
+                "size": 6,
+                "type": "file",
+                "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/7.vert.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/7.vert.glsl.txt",
+                "mode": 33188,
+                "size": 13437,
+                "type": "file",
+                "sha256": "1e9fa5dfe5eee233b77c1f6273791f1221f477c32c1714977e780da2b1f7a0a1",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/8.frag.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/8.frag.constants.json",
+                "mode": 33188,
+                "size": 2,
+                "type": "file",
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/8.frag.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/8.frag.glsl.txt",
+                "mode": 33188,
+                "size": 3251,
+                "type": "file",
+                "sha256": "aa3e8b500f1780b73773357c3417eb207bdd6fe9411cd0ae610077f60f46a902",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/8.vert.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/8.vert.constants.json",
+                "mode": 33188,
+                "size": 6,
+                "type": "file",
+                "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/8.vert.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/8.vert.glsl.txt",
+                "mode": 33188,
+                "size": 17921,
+                "type": "file",
+                "sha256": "7b1e38a76d1a619adfcb7564dbd1b4c170e14432f7689b6a0268870e1defc505",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/9.frag.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/9.frag.constants.json",
+                "mode": 33188,
+                "size": 2,
+                "type": "file",
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/9.frag.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/9.frag.glsl.txt",
+                "mode": 33188,
+                "size": 2642,
+                "type": "file",
+                "sha256": "2329e4161ebbc85769fdc0214e8842a1c723b40ee9d49ce60e3945defcb7c9c2",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/9.vert.constants.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/9.vert.constants.json",
+                "mode": 33188,
+                "size": 2,
+                "type": "file",
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/9.vert.glsl.txt",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/9.vert.glsl.txt",
+                "mode": 33188,
+                "size": 7248,
+                "type": "file",
+                "sha256": "a0f4db807221307b9734038573196255a6733777f9fd56d710d190af6d682c18",
+                "symlink_target": null
+              }
+            },
+            {
+              "path": "root_1:Shaders/WeaponShaders/manifest.json",
+              "status": "created",
+              "before": null,
+              "after": {
+                "path": "root_1:Shaders/WeaponShaders/manifest.json",
+                "mode": 33188,
+                "size": 7056,
+                "type": "file",
+                "sha256": "1340cc6ddef5c213ec7b41a0e339fcae43c6bb34954ed90a883431dd42ef5eb0",
+                "symlink_target": null
+              }
+            }
+          ],
+          "truncated": false
+        }
+      ],
+      "event_journal": [
+        {
+          "capture_order": 0,
+          "collection": "filesystem_checkpoints",
+          "index": 0
+        },
+        {
+          "capture_order": 1,
+          "collection": "frames",
+          "index": 0
+        },
+        {
+          "capture_order": 2,
+          "collection": "lifecycle",
+          "index": 0
+        },
+        {
+          "capture_order": 3,
+          "collection": "lifecycle",
+          "index": 1
+        },
+        {
+          "capture_order": 4,
+          "collection": "filesystem_checkpoints",
+          "index": 1
+        },
+        {
+          "capture_order": 5,
+          "collection": "rendered_frames",
+          "index": 0
+        }
+      ],
+      "files_before": [],
+      "files_after": [
+        {
+          "path": "root_0:.",
+          "mode": 33188,
+          "size": 17467,
+          "type": "file",
+          "sha256": "91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:.",
+          "mode": 16877,
+          "size": 224,
+          "type": "directory",
+          "sha256": null,
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:BladeMapping.json",
+          "mode": 33188,
+          "size": 24909,
+          "type": "file",
+          "sha256": "c06329716cd5ae8f7a134691d8a7176731737ce884e99c5ca8b0c8359030f41c",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:FormulaValidation.json",
+          "mode": 33188,
+          "size": 17467,
+          "type": "file",
+          "sha256": "91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:REA-StaticCapture.json",
+          "mode": 33188,
+          "size": 55496,
+          "type": "file",
+          "sha256": "dd1d02f8df95971d0d87d26526c6980e0a6e82c8a475dfe0f40f7915858d2228",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:REA-WeaponCapture.json",
+          "mode": 33188,
+          "size": 170707,
+          "type": "file",
+          "sha256": "0a9748496c2619bcdd6ca36fde368106080ce2a3f318bbe1745debb0794576cc",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders",
+          "mode": 16877,
+          "size": 128,
+          "type": "directory",
+          "sha256": null,
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders",
+          "mode": 16877,
+          "size": 224,
+          "type": "directory",
+          "sha256": null,
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders/1504.frag.constants.json",
+          "mode": 33188,
+          "size": 2,
+          "type": "file",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders/1504.frag.glsl.txt",
+          "mode": 33188,
+          "size": 6185,
+          "type": "file",
+          "sha256": "8fa80510a1a92c0ae8c72d159be341f1ed5e82e1f4ea217a3c56ece6c360f3ed",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders/1504.vert.constants.json",
+          "mode": 33188,
+          "size": 75,
+          "type": "file",
+          "sha256": "0e446c3ce14665f8a15218e8afa54129654b969d3fbcc85c12d937697e55078e",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders/1504.vert.glsl.txt",
+          "mode": 33188,
+          "size": 19051,
+          "type": "file",
+          "sha256": "edcca2ddcd94673b3f6a381c04dcc79280b6983b085e46039fc039214f0dfe24",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders/manifest.json",
+          "mode": 33188,
+          "size": 1931,
+          "type": "file",
+          "sha256": "132a37fb34e70b4334c9562e818e3b4a8a53e02d1b8fbb4dd2e203528a9f6637",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders",
+          "mode": 16877,
+          "size": 864,
+          "type": "directory",
+          "sha256": null,
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/0.frag.constants.json",
+          "mode": 33188,
+          "size": 2,
+          "type": "file",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/0.frag.glsl.txt",
+          "mode": 33188,
+          "size": 4977,
+          "type": "file",
+          "sha256": "7bd5c19100580b8d1915452e04dbba38d73ae5af635eee36402a366defae618d",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/0.vert.constants.json",
+          "mode": 33188,
+          "size": 6,
+          "type": "file",
+          "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/0.vert.glsl.txt",
+          "mode": 33188,
+          "size": 33545,
+          "type": "file",
+          "sha256": "49730cc4f5760385275cf9a0e124182f59aa87433b4e1a327450e7603e3966c1",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/10.frag.constants.json",
+          "mode": 33188,
+          "size": 2,
+          "type": "file",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/10.frag.glsl.txt",
+          "mode": 33188,
+          "size": 2685,
+          "type": "file",
+          "sha256": "4e995fdadc07a1ed90084f0230b1577805a0e8f01016e239d51d1faa395a4a32",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/10.vert.constants.json",
+          "mode": 33188,
+          "size": 6,
+          "type": "file",
+          "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/10.vert.glsl.txt",
+          "mode": 33188,
+          "size": 15792,
+          "type": "file",
+          "sha256": "c07a84c283543687263e92d4e4f91b9ec3a8af710a10556ea26331a0a001b96f",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/11.frag.constants.json",
+          "mode": 33188,
+          "size": 2,
+          "type": "file",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/11.frag.glsl.txt",
+          "mode": 33188,
+          "size": 2602,
+          "type": "file",
+          "sha256": "060f7cf768504695d744693b31ccab7d1eed16c8ee7c2fdff5201a81864e6972",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/11.vert.constants.json",
+          "mode": 33188,
+          "size": 6,
+          "type": "file",
+          "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/11.vert.glsl.txt",
+          "mode": 33188,
+          "size": 10935,
+          "type": "file",
+          "sha256": "a464a2f7c204a9740eb0da0700f646ac77c943b82b97ce2da083bf7991aef3c0",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/7.frag.constants.json",
+          "mode": 33188,
+          "size": 2,
+          "type": "file",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/7.frag.glsl.txt",
+          "mode": 33188,
+          "size": 3058,
+          "type": "file",
+          "sha256": "94e176c796519e1517fb95c0be43eb26c565007f881d437b613e6054c92ce058",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/7.vert.constants.json",
+          "mode": 33188,
+          "size": 6,
+          "type": "file",
+          "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/7.vert.glsl.txt",
+          "mode": 33188,
+          "size": 13437,
+          "type": "file",
+          "sha256": "1e9fa5dfe5eee233b77c1f6273791f1221f477c32c1714977e780da2b1f7a0a1",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/8.frag.constants.json",
+          "mode": 33188,
+          "size": 2,
+          "type": "file",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/8.frag.glsl.txt",
+          "mode": 33188,
+          "size": 3251,
+          "type": "file",
+          "sha256": "aa3e8b500f1780b73773357c3417eb207bdd6fe9411cd0ae610077f60f46a902",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/8.vert.constants.json",
+          "mode": 33188,
+          "size": 6,
+          "type": "file",
+          "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/8.vert.glsl.txt",
+          "mode": 33188,
+          "size": 17921,
+          "type": "file",
+          "sha256": "7b1e38a76d1a619adfcb7564dbd1b4c170e14432f7689b6a0268870e1defc505",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/9.frag.constants.json",
+          "mode": 33188,
+          "size": 2,
+          "type": "file",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/9.frag.glsl.txt",
+          "mode": 33188,
+          "size": 2642,
+          "type": "file",
+          "sha256": "2329e4161ebbc85769fdc0214e8842a1c723b40ee9d49ce60e3945defcb7c9c2",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/9.vert.constants.json",
+          "mode": 33188,
+          "size": 2,
+          "type": "file",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/9.vert.glsl.txt",
+          "mode": 33188,
+          "size": 7248,
+          "type": "file",
+          "sha256": "a0f4db807221307b9734038573196255a6733777f9fd56d710d190af6d682c18",
+          "symlink_target": null
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/manifest.json",
+          "mode": 33188,
+          "size": 7056,
+          "type": "file",
+          "sha256": "1340cc6ddef5c213ec7b41a0e339fcae43c6bb34954ed90a883431dd42ef5eb0",
+          "symlink_target": null
+        }
+      ],
+      "filesystem_effects": [
+        {
+          "path": "root_0:.",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_0:.",
+            "mode": 33188,
+            "size": 17467,
+            "type": "file",
+            "sha256": "91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:.",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:.",
+            "mode": 16877,
+            "size": 224,
+            "type": "directory",
+            "sha256": null,
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:BladeMapping.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:BladeMapping.json",
+            "mode": 33188,
+            "size": 24909,
+            "type": "file",
+            "sha256": "c06329716cd5ae8f7a134691d8a7176731737ce884e99c5ca8b0c8359030f41c",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:FormulaValidation.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:FormulaValidation.json",
+            "mode": 33188,
+            "size": 17467,
+            "type": "file",
+            "sha256": "91cfb4d9472a811c4dbe05e98cf8fb9ab19d63c12d2a2bc482d56358d3fd853b",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:REA-StaticCapture.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:REA-StaticCapture.json",
+            "mode": 33188,
+            "size": 55496,
+            "type": "file",
+            "sha256": "dd1d02f8df95971d0d87d26526c6980e0a6e82c8a475dfe0f40f7915858d2228",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:REA-WeaponCapture.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:REA-WeaponCapture.json",
+            "mode": 33188,
+            "size": 170707,
+            "type": "file",
+            "sha256": "0a9748496c2619bcdd6ca36fde368106080ce2a3f318bbe1745debb0794576cc",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders",
+            "mode": 16877,
+            "size": 128,
+            "type": "directory",
+            "sha256": null,
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/StaticShaders",
+            "mode": 16877,
+            "size": 224,
+            "type": "directory",
+            "sha256": null,
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders/1504.frag.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/StaticShaders/1504.frag.constants.json",
+            "mode": 33188,
+            "size": 2,
+            "type": "file",
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders/1504.frag.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/StaticShaders/1504.frag.glsl.txt",
+            "mode": 33188,
+            "size": 6185,
+            "type": "file",
+            "sha256": "8fa80510a1a92c0ae8c72d159be341f1ed5e82e1f4ea217a3c56ece6c360f3ed",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders/1504.vert.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/StaticShaders/1504.vert.constants.json",
+            "mode": 33188,
+            "size": 75,
+            "type": "file",
+            "sha256": "0e446c3ce14665f8a15218e8afa54129654b969d3fbcc85c12d937697e55078e",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders/1504.vert.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/StaticShaders/1504.vert.glsl.txt",
+            "mode": 33188,
+            "size": 19051,
+            "type": "file",
+            "sha256": "edcca2ddcd94673b3f6a381c04dcc79280b6983b085e46039fc039214f0dfe24",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/StaticShaders/manifest.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/StaticShaders/manifest.json",
+            "mode": 33188,
+            "size": 1931,
+            "type": "file",
+            "sha256": "132a37fb34e70b4334c9562e818e3b4a8a53e02d1b8fbb4dd2e203528a9f6637",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders",
+            "mode": 16877,
+            "size": 864,
+            "type": "directory",
+            "sha256": null,
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/0.frag.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/0.frag.constants.json",
+            "mode": 33188,
+            "size": 2,
+            "type": "file",
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/0.frag.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/0.frag.glsl.txt",
+            "mode": 33188,
+            "size": 4977,
+            "type": "file",
+            "sha256": "7bd5c19100580b8d1915452e04dbba38d73ae5af635eee36402a366defae618d",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/0.vert.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/0.vert.constants.json",
+            "mode": 33188,
+            "size": 6,
+            "type": "file",
+            "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/0.vert.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/0.vert.glsl.txt",
+            "mode": 33188,
+            "size": 33545,
+            "type": "file",
+            "sha256": "49730cc4f5760385275cf9a0e124182f59aa87433b4e1a327450e7603e3966c1",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/10.frag.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/10.frag.constants.json",
+            "mode": 33188,
+            "size": 2,
+            "type": "file",
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/10.frag.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/10.frag.glsl.txt",
+            "mode": 33188,
+            "size": 2685,
+            "type": "file",
+            "sha256": "4e995fdadc07a1ed90084f0230b1577805a0e8f01016e239d51d1faa395a4a32",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/10.vert.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/10.vert.constants.json",
+            "mode": 33188,
+            "size": 6,
+            "type": "file",
+            "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/10.vert.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/10.vert.glsl.txt",
+            "mode": 33188,
+            "size": 15792,
+            "type": "file",
+            "sha256": "c07a84c283543687263e92d4e4f91b9ec3a8af710a10556ea26331a0a001b96f",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/11.frag.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/11.frag.constants.json",
+            "mode": 33188,
+            "size": 2,
+            "type": "file",
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/11.frag.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/11.frag.glsl.txt",
+            "mode": 33188,
+            "size": 2602,
+            "type": "file",
+            "sha256": "060f7cf768504695d744693b31ccab7d1eed16c8ee7c2fdff5201a81864e6972",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/11.vert.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/11.vert.constants.json",
+            "mode": 33188,
+            "size": 6,
+            "type": "file",
+            "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/11.vert.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/11.vert.glsl.txt",
+            "mode": 33188,
+            "size": 10935,
+            "type": "file",
+            "sha256": "a464a2f7c204a9740eb0da0700f646ac77c943b82b97ce2da083bf7991aef3c0",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/7.frag.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/7.frag.constants.json",
+            "mode": 33188,
+            "size": 2,
+            "type": "file",
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/7.frag.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/7.frag.glsl.txt",
+            "mode": 33188,
+            "size": 3058,
+            "type": "file",
+            "sha256": "94e176c796519e1517fb95c0be43eb26c565007f881d437b613e6054c92ce058",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/7.vert.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/7.vert.constants.json",
+            "mode": 33188,
+            "size": 6,
+            "type": "file",
+            "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/7.vert.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/7.vert.glsl.txt",
+            "mode": 33188,
+            "size": 13437,
+            "type": "file",
+            "sha256": "1e9fa5dfe5eee233b77c1f6273791f1221f477c32c1714977e780da2b1f7a0a1",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/8.frag.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/8.frag.constants.json",
+            "mode": 33188,
+            "size": 2,
+            "type": "file",
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/8.frag.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/8.frag.glsl.txt",
+            "mode": 33188,
+            "size": 3251,
+            "type": "file",
+            "sha256": "aa3e8b500f1780b73773357c3417eb207bdd6fe9411cd0ae610077f60f46a902",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/8.vert.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/8.vert.constants.json",
+            "mode": 33188,
+            "size": 6,
+            "type": "file",
+            "sha256": "8d45e46d8d994781ce41e61c5baaff45315482b3ec332e9896c4343161fa3c1c",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/8.vert.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/8.vert.glsl.txt",
+            "mode": 33188,
+            "size": 17921,
+            "type": "file",
+            "sha256": "7b1e38a76d1a619adfcb7564dbd1b4c170e14432f7689b6a0268870e1defc505",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/9.frag.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/9.frag.constants.json",
+            "mode": 33188,
+            "size": 2,
+            "type": "file",
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/9.frag.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/9.frag.glsl.txt",
+            "mode": 33188,
+            "size": 2642,
+            "type": "file",
+            "sha256": "2329e4161ebbc85769fdc0214e8842a1c723b40ee9d49ce60e3945defcb7c9c2",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/9.vert.constants.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/9.vert.constants.json",
+            "mode": 33188,
+            "size": 2,
+            "type": "file",
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/9.vert.glsl.txt",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/9.vert.glsl.txt",
+            "mode": 33188,
+            "size": 7248,
+            "type": "file",
+            "sha256": "a0f4db807221307b9734038573196255a6733777f9fd56d710d190af6d682c18",
+            "symlink_target": null
+          }
+        },
+        {
+          "path": "root_1:Shaders/WeaponShaders/manifest.json",
+          "status": "created",
+          "before": null,
+          "after": {
+            "path": "root_1:Shaders/WeaponShaders/manifest.json",
+            "mode": 33188,
+            "size": 7056,
+            "type": "file",
+            "sha256": "1340cc6ddef5c213ec7b41a0e339fcae43c6bb34954ed90a883431dd42ef5eb0",
+            "symlink_target": null
+          }
+        }
+      ],
+      "truncated": false,
+      "truncation_details": {
+        "raw_terminal": {
+          "budget_bytes": 12000,
+          "observed_bytes": 174,
+          "retained_bytes": 174,
+          "observed_frames": 1,
+          "retained_frames": 1
+        },
+        "rendered_terminal": {
+          "budget_bytes": 12000,
+          "observed_bytes": 352,
+          "retained_bytes": 352,
+          "observed_frames": 1,
+          "retained_frames": 1
+        },
+        "normalized_terminal": {
+          "budget_bytes": 12000,
+          "retained_bytes": 174,
+          "omitted_frames": 0
+        },
+        "filesystem_before": {
+          "files_limit": 100,
+          "depth_limit": 4,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 1000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "filesystem_after": {
+          "files_limit": 100,
+          "depth_limit": 4,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 1000000,
+          "hashed_bytes": 438483,
+          "hash_omissions": []
+        },
+        "process": {
+          "sample_limit": 8,
+          "sampling_partial": false,
+          "retained_samples": 0,
+          "sample_limit_reached": false,
+          "sampling_failures": 0,
+          "first_sampling_failure": null,
+          "coverage": "sampled"
+        }
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results."
+      ],
+      "residual_unknowns": [
+        {
+          "scope": "process",
+          "reason": "Process trees are sampled and may omit short-lived descendants."
+        },
+        {
+          "scope": "process",
+          "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+        },
+        {
+          "scope": "environment",
+          "reason": "Inherited host environment variables are not recorded."
+        },
+        {
+          "scope": "network",
+          "reason": "Network activity is not observed by this capture."
+        }
+      ],
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    "confidence": "observed",
+    "authority": "controlled-replay",
+    "environment": {
+      "id": "darwin-arm64",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "isolation": "process"
+    },
+    "limitations": [
+      "Artifact identity is unavailable for this observation.",
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results."
+    ],
+    "relationship_coverage": null,
+    "locations": [],
+    "evidence_links": []
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "scope": "OriginalCharge only: shader, offline editor adapter and source evidence. No original game rendering or CPU execution.",
+  "reaEvidence": [
+    {
+      "id": "ev_9492662c8e301e8f0d582f699b81682d8f7ad84cf70c76cb11a3a38277dc6999",
+      "path": "DecompileCapture.evidence.json",
+      "meaning": "Fresh controlled replay of BNSH decompilation; ten stage hashes match prior dump."
+    },
+    {
+      "id": "ev_d8336d998ddd6b7062faf93effc1b9471aa3909e0c7936b9c4aba18937051570",
+      "path": "ArithmeticCapture.evidence.json",
+      "meaning": "Controlled arithmetic expression replay, not original GPU execution."
+    },
+    {
+      "id": "ev_e7a4cb7f2127516b42a7e15ac486f93cf8db9ff496634c380d9fd1b986371c73",
+      "path": "ArithmeticFinalCapture.evidence.json",
+      "meaning": "Final arithmetic replay additionally verifies identical Kira/Flare depth kernels; root exits0 and report file complete, process-tree sampling has a declared shutdown coverage limitation."
+    },
+    {
+      "id": "ev_8b7dc52222a10d939d5bc06f5e7dc3ecdaca5cf2a72179222268194b729faedb",
+      "path": "NativeScanCapture.evidence.json",
+      "meaning": "Capstone/Image direct resource-offset candidate scan; parent owns the separate native session."
+    },
+    {
+      "id": "ev_73d75f8a3be0d75943e1140d08bf988dfff44a63ba3177d10aabf50009d78318",
+      "meaning": "Parent native REA confirms resource waveType>>4 selector and GPU low flags mapping."
+    },
+    {
+      "id": "ev_2b2773dd23fb086c6e8f80d16a6e2d6acf1ae234ea2fa4bbe220b6878d06ee5d",
+      "meaning": "Parent native REA confirms enabled CPU alpha saw wave abs(1-A*frac(phase)) for authored type16."
+    }
+  ],
+  "findings": [
+    {
+      "id": "charge-occlusion",
+      "status": "fixed-in-source; Center stream/world-space confirmed by actual GPU probe; full occlusion intensity QA pending",
+      "observation": "1202 and1203 vertex GLSL compute whole-particle opacity using identical33-query depth kernels; previous adapter passed opacity1.",
+      "evidence": [
+        "Shaders/1202.vert.glsl out_attr3.x",
+        "Shaders/1203.vert.glsl out_attr3.x",
+        "ArithmeticAudit.json depthKernel/flareDepthKernel",
+        "UniformAudit.json c9[137].y"
+      ],
+      "implementation": "OriginalCharge.CenterOcclusion reproduces extracted points/weights and independent kernel clamps; Setup passes SoftEdgeParam2=.1 and supplies PS Center stream."
+    },
+    {
+      "id": "charge-mips",
+      "status": "fixed-in-source; original mip pixels still unavailable to importer",
+      "observation": "1202/1203/736/737 query source LOD with1/256 quantization capped at2;1204 uses implicit LOD. Setup previously disabled all mipmaps.",
+      "implementation": "Enable mip generation and retain source LOD quantization/cap. Unity regenerates mip pixels from imported mip0; those pixels are not a byte-identical extraction of source precomputed mips."
+    },
+    {
+      "id": "charge-depth-projection",
+      "status": "fixed-in-source; Unity projection tests pending",
+      "observation": "Previous SceneEyeDepth used perspective reciprocal-depth formula even for orthographic previews.",
+      "implementation": "Use URP LinearDepthToEyeDepth for orthographic projection; retain LinearEyeDepth for perspective."
+    },
+    {
+      "id": "charge-fragment-formulas",
+      "status": "no formula rewrite required",
+      "observation": "128 controlled fixtures for each of5 source fragments: interpreter replays decompiled assignment expressions with retained limitations; core adapter equations match with max error0.",
+      "evidence": [
+        "ArithmeticAudit.json fragmentComparisons"
+      ],
+      "limits": "No original sampled texture filtering/live uniforms. External environmental RGB scale and total opacity are controlled fixture inputs; authored Flare fluctuation is separately native-proven and ported."
+    },
+    {
+      "id": "charge-hdr-and-colors",
+      "status": "preserved",
+      "observation": "WhiteRe Color0 key=(6.327,8.415,8.568001), ColorScale4; source RGB is not saturated. C0/C1 both multiply emitter tint and ColorScale; alpha0 in Ring/White is a dissolve threshold.",
+      "implementation": "Keep RGBAHalf three-row curve texture and unclamped RGB; keep two-color curves separate from alpha and preserve native mesh vertex color."
+    },
+    {
+      "id": "charge-uv-pattern",
+      "status": "data retained; source scheduling partially unresolved",
+      "observation": "Ring sampler0 divides4x1 with explicit table[0,2,3]; Blue sampler2 uses mesh UV1. Dormant scroll/rotation values under disabled flags remain disabled.",
+      "implementation": "Keep explicit frame table and UV1 path. Source GPU contains life-fit path floor(particleAge*Num), selected via runtime mode flags; raw mode-flag upload has not been traced."
+    },
+    {
+      "id": "charge-continuous-material",
+      "status": "Native request dispatch confirmed; bounded resource absence",
+      "observation": "Native Charge notification first dispatches ChargeSetup, then ChargeLvUp, then ChargeLv1/2/3 by level; the function contains no direct material setter or LvUp loop. Complete relevant packages have no exact ChargeSetup key.",
+      "evidence": [
+        "work/research/SwordChargeParity_20261108/Effects/material-boundary.json",
+        "parent REA ev_51c7da77c3930cf664085030df98198b44cc01fa9cefaf86333008f247ac1b09"
+      ],
+      "implementation": "Do not fabricate a ChargeSetup particle or turn the one-shot ChargeLvUp cue into an endless loop. Native renderer/material calls remain root investigation."
+    },
+    {
+      "id": "charge-alpha-fluctuation",
+      "status": "fixed-in-source; Unity validation pending",
+      "observation": "Flare_horizon IsApplyAlpha1/IsWaveType16, AmplitudeX1/CycleX3. Native converter maps type>>4=1 to shader bit2; native CPU and vertex GLSL agree on abs(1-A*frac(phase)).",
+      "implementation": "Shader applies fluctuation once via output.opacity; Setup passes authored amplitude/cycle/initial/random phase. BuildCurves does not double-apply the modulation.",
+      "evidence": [
+        "NativeCandidates/CandidateAudit.json",
+        "parent ev_73d75f8a…",
+        "parent ev_2b2773dd…",
+        "Shaders/1203.vert.glsl temp_18/temp_26/out_attr3.x"
+      ]
+    },
+    {
+      "id": "charge-eac-eaer",
+      "status": "Particle alpha fluctuation resolved; EAC0/EAER curve binding partially reconstructed",
+      "observation": "Flare EAC0 original keys and vertex multiplier c10[0] are retained. Rotation EAER curve and original mesh basis are retained. Event-source transform modes follow existing ChargeNativeClosure.",
+      "implementation": "EAC0 remains separate from particle-age C0 and alpha fluctuation. EAER unwrapped-angle lookup remains separate from source static particle rotation.",
+      "limits": "This pass did not establish the exact EAER CPU angular interpolation/order with static RotateInit, nor recapture live EAC0 uniforms; this does not reopen the already-closed event Matrix/RotateSource rules."
+    }
+  ],
+  "unchangedAssumptions": [
+    "Kira/Flare source DesignatedDirScale.15 and AirRes.95 have not been ported without source CPU velocity initialization proof.",
+    "PointLight remains IsParticleDraw0 and is not rendered as a quad.",
+    "Original environment/fog RGB scale and total c10 opacity are not captured; authored Flare alpha fluctuation is now resolved."
+  ],
+  "buildEntry": "LinkChargeEffectSetup.Build()",
+  "validationRequests": [
+    "Compile OriginalCharge for Metal and Android target renderer.",
+    "Completed by actual GPU probe: packed Center and identity object matrix confirmed for current Local Mesh/Billboard renderer modes, world translated13/2/-9 and local particle2/3/4.",
+    "At origin and nonzero(13,2,-9), compare unoccluded/fully occluded/partially occluded Kira and Flare. Entire layer should fade by center visibility rather than per-corner disappearance.",
+    "Verify both perspective and orthographic depth, unavailable-depth fallback, Rotation nonzero-parent rotation/scale and its existing EmitterSpace.Refresh.",
+    "Inspect source texture mipEnabled and original-RGBA/linear imports, preserving Blue UV1 and HDR."
+  ],
+  "centerGpuValidation": {
+    "source": "CenterGpuResult.json",
+    "performedBy": "Root Unity Editor API in isolated preview, using prepared temporary probe",
+    "scope": "Actual Mesh/Billboard GPU vertex input stream, not BakeMesh inference.6 successful cases, one particle and1024 visible pixels per case.",
+    "observations": {
+      "particleCount": 1,
+      "visiblePixelsPerCase": 1024,
+      "rawCenter": [
+        15,
+        5,
+        -5
+      ],
+      "objectToWorldCenter": [
+        15,
+        5,
+        -5
+      ],
+      "objectToWorldOrigin": [
+        0,
+        0,
+        0
+      ],
+      "cases": 6
+    },
+    "conclusion": "Center is world-space in real draws; Unity particle object matrix is identity. Packed Center=TEXCOORD1.zw+TEXCOORD2.x in current seven-stream layout. Production reconstruction and TransformObjectToWorld(center) are correct for both renderer modes tested.",
+    "limits": "This does not establish every particle simulation mode, XR instancing or custom Unity rendering path. Actual occlusion intensity and mip/frame visual QA remain root-owned."
+  },
+  "baseline": {
+    "source": "output/Link/Effects/Metadata/Charge/ChargeNativeClosure.txt",
+    "sha256": "19f8f8de0339de2e65de9e931166ddc30396426def97f4db5d4ef87d94ffa4ac",
+    "stepsPerSecond": 30,
+    "unitsToMeters": 1,
+    "status": "Existing native closure retained; this shader-focused pass read the closure report but did not repeat its complete CPU clock/size chain.",
+    "relatedClosedFacts": [
+      "VFX normalized30Hz source frame domain; Start/Duration/Life read without pre-halving.",
+      "Unit scale1 for this Charge chain; preserve explicit event Scale2/3/4/4.5.",
+      "Kaitengiri Matrix2/RotateSource1 uses hook position and model common rotation with normalized basis; ChargeLvUp retains full Weapon_R source transform.",
+      "Shared bit1 on these events permits continuous source-transform updates."
+    ]
+  }
+}

@@ -1590,6 +1590,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -1645,6 +1648,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -1700,6 +1706,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -1755,6 +1764,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -1810,6 +1822,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -1865,6 +1880,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -1920,6 +1938,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -1975,6 +1996,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -2030,6 +2054,9 @@ MonoBehaviour:
       SkillGraphKey: sword_combo
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -2085,6 +2112,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -2140,6 +2170,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -2202,6 +2235,9 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
@@ -4095,6 +4131,8 @@ MonoBehaviour:
     Transform: {fileID: 6965687153930282934}
   - Key: Model
     Transform: {fileID: 8100487220113653283}
+  - Key: SwordBlurBase
+    Transform: {fileID: 4952539806926203028}
 --- !u!114 &8804502943888268301
 MonoBehaviour:
   m_ObjectHideFlags: 0

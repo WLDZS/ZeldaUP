@@ -57,7 +57,7 @@ Runtime/：依赖 Unity 的客户端适配与表现代码。
                  ParticleEmitterSpace 只为带发射器旋转曲线的粒子提供当前局部SRT，使已经烘入世界空间的网格顶点围绕自身旋转；不写回模拟。
                  SkillCuePlayback 复制确认帧提示并按显示游标播放；本人挥刀可预测，实际命中提示等待确认。回滚取消失效实例，完整快照不补播旧声音；循环按当前显示技能窗口恢复。
                  MovementCueView 按配置的 Animator 状态、循环相位和速度区间播放脚步，并根据显示接地状态播放起跳、落地；起跳可按速度追加人声，统一复用所属ActorCueView播放器，不反向修改共享模拟。
-                 RibbonTrail 由可配置的两端挂点与采样时间生成世界空间尾迹；编辑器重采样复用同一网格实现。命中提示的位置与朝向来源分别配置，使用共享接触信息与查询参考旋转，不从目标Body骨骼推测。
+                 普通四连击由SwordBlurData保存原Player.wbr的210个密集样本；PlayerAnimView提供实际动画相位，ActorCueView在骨骼求值后将当前Spine_2基底交给RibbonTrail，按每层CADP宽度、窗口与偏移生成几何。编辑器预览复用同一数据与所有材质层；没有原轨迹绑定时才使用两端挂点历史。超过原结束源帧不再提交几何，不在Finish时回跳复活。命中提示的位置与朝向来源分别配置，使用共享接触信息与查询参考旋转，不从目标Body骨骼推测。
   UI/         CombatHud 绑定所属 ClientRoot，读取本人及远端表现时间线中的生命状态；HealthBar 负责显示与 DOTween 动画。
 
 Editor/：仅编辑器使用的工具。
@@ -70,7 +70,7 @@ Editor/：仅编辑器使用的工具。
   Effects/    LinkEffectAssetBuilder 通过菜单 Tools/Zelda/特效/导入 Link 特效与音效，将 output/Link/Effects 的离线资源导入 Assets/GameAsset/Effects/Link。
                  菜单 Tools/Zelda/音频/导入 Link 人声，将 output/Link/Voice 的340条完整人声/口哨及动作来源索引导入 Assets/GameAsset/Characters/Link/Audio/Voice；保留原声道，供现有CueLibrary配置，不自动改变技能触发。
                  Prefabs/Attack、Movement 保存45个独立预制体，其中43个配置音效；同目录保存280条完整音效、97组纹理及材质、元数据。
-                 Tools/Zelda/特效/重建蓄力与旋斩单独更新SwordChargeLevel1/2/3和SwordChargedSpin，保留GUID；移植原网格、顶点色、UV1、离散帧表及发射器曲线，原单位标定与CPU矩阵组合仍为明确适配。开始/保持阶段的原生粒子或材质链尚未确认，不自动改技能。
+                 Tools/Zelda/特效/重建蓄力与旋斩单独更新SwordChargeLevel1/2/3和SwordChargedSpin，保留GUID；移植原网格、顶点色、UV1、离散帧表及发射器曲线。原30源步/秒、默认尺寸比例1及旋斩EAER矩阵链已有静态证据，完整运行uniform和最终图像仍有适配边界。开始/保持阶段的原生粒子或材质链尚未确认，不自动改技能。
                  当前角色的声画与人声由CueLibrary、角色预制体和共享技能JSON绑定；普通剑命中通过LinkImpactEffectSetup按原12层记录重建，并按源ShaderIndex配置已解码的颜色/透明度公式、原RGBA纹理、UV、颜色倍率与中心偏移。原图以线性数据导入并关闭透明边缘RGB膨胀；未启用速度拉伸的层保留自身quad，避免静止时退化。
                  资源仅显式执行导入/重建时生成，进入Play或构建不会重新提取。Tools/Zelda/特效/重建普通剑命中更新Effects/Link/Materials/Impact与Prefabs/Attack/HitSpark，保留资源GUID；原时钟、尺寸标定及部分随机/几何模式仍为适配。提取说明见output/Link/Effects/README.txt。
   Networking/ 弱网模拟设置窗口。
@@ -134,6 +134,7 @@ Editor/：仅编辑器使用的工具。
   CharacterAnimSet的Loop绑定与共享AnimationLoopTicks配套；AnimationLoopOffsetTicks保持等级阶段间的循环采样连续，当前等待150Tick后满级/保持阶段偏移47。MoveModule.HadInput是新增的1字节快照状态，保存准备期进入移动的事实；动画采样偏移仍是只读配置。
   特效与声音经 CueLibrary 绑定，Pitch 和 LocalScale 分别控制声音音高与预制体缩放乘数；旋斩配置换算后，最终圈尺寸为原映射的 2 / 3 / 4 / 4.5，避免和预制体已有缩放重复相乘。
   蓄力/旋斩按已核实的30归一化粒子步/秒和默认单位比例1重建；Life12为0.4秒，删除原先60步/秒与0.25缩放假设。旋斩网格换轴时，尺寸与寿命缩放同步转换Y/Z；材质曲线保留原关键帧并钳制两端，不补入0时刻常量。
+  旋斩736/737按原RGBA8保存顶点颜色，避免当前Unity7000粒子路径把Float32颜色当字节解读造成偏黄和alpha丢失；材质在原UV寻址后转换PNG的V方向，数值CurveMap不翻。原变体不消费Particle RotateInit，故不再额外应用Y60度，保留原EAER曲线。既有资产及显式重建规则已同步，证据与固定帧验证见work/research/ChargedSlash20261109和work/validation/charged_slash_20261109。
   CueBinding.BasisSocket将位置挂点与变换基底分开，IgnoreAnchorScale对应去除来源缩放。旋斩取Spine_1位置、Model朝向，局部偏移不乘事件圈尺寸；升级提示保留Weapon_R完整变换。CuePlayer.Place同时用于运行时和技能预览，新空间绑定沿原Playback.Update跟随，未新增角色专用播放系统。
   新攻击使用普通大师剑基值30、原版攻击类型倍率1.0；旧四连段伤害保持原配置。击退速度沿用当前项目映射，未将原版物理Impulse当作m/s。蓄力流程及特效证据见work/research/SwordChargeParity_20261108/Findings.txt与VfxClosure.txt。
   空中跳劈起手由Move.JumpHeight配置额外上抬：原值约0.98米，按sqrt(2*g*h)重置Y速度，不与原下落速度相加。PreserveVelocity保留空中惯性，非后退且速度达到配置阈值时在入场采用约4.8米/秒；原地不会被推出。所有位移继续经共享重力与CCT求解，原地动画不写回根运动。

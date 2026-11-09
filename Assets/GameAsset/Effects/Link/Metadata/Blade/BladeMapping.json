@@ -1,0 +1,1067 @@
+{
+  "variants": [
+    {
+      "prefab": "SwordSlash",
+      "package": "static",
+      "effect": "WeaponBlur_Sword",
+      "layers": [
+        {
+          "name": "000_InfinityStill",
+          "emitter": "Metadata/Emitters/static/WeaponBlur_Sword/000_InfinityStill.json",
+          "sha256": "e85b0caa4d728d4de0bd315edc6a70ca9b97bccf75cfff544f47cbaa3b1d6951",
+          "shaderIndex": 1504,
+          "originalRenderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 1,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.0,
+            "padding": 0
+          },
+          "originalColors": {
+            "IsSoftParticle": 2,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Constant",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Constant",
+            "Alpha1Type": "Constant",
+            "Color0R": 1.0,
+            "Color0G": 1.0,
+            "Color0B": 1.0,
+            "Alpha0": 1.0,
+            "Color1R": 1.0,
+            "Color1G": 1.0,
+            "Color1B": 1.0,
+            "Alpha1": 1.0
+          },
+          "colorScale": 1.0,
+          "drawPath": 7,
+          "textureIds": [
+            116931321
+          ]
+        }
+      ]
+    },
+    {
+      "prefab": "MasterSwordSlash",
+      "package": "Weapon_Sword_070",
+      "effect": "Blur_MasterSword",
+      "layers": [
+        {
+          "name": "000_Blur",
+          "emitter": "Metadata/Emitters/Weapon_Sword_070/Blur_MasterSword/000_Blur.json",
+          "sha256": "254b4713b83cd531a06430a6056588daf3f174398446fc33733a310880981e99",
+          "shaderIndex": 0,
+          "originalRenderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 1,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.1,
+            "padding": 0
+          },
+          "originalColors": {
+            "IsSoftParticle": 2,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Constant",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Constant",
+            "Alpha1Type": "Constant",
+            "Color0R": 1.0,
+            "Color0G": 1.0,
+            "Color0B": 1.0,
+            "Alpha0": 1.0,
+            "Color1R": 1.0,
+            "Color1G": 1.0,
+            "Color1B": 1.0,
+            "Alpha1": 1.0
+          },
+          "colorScale": 0.4,
+          "drawPath": 7,
+          "textureIds": [
+            116931321
+          ]
+        }
+      ]
+    },
+    {
+      "prefab": "MasterSwordTrueSlash",
+      "package": "Weapon_Sword_070",
+      "effect": "Blur_MasterSword_True",
+      "layers": [
+        {
+          "name": "000_Blue",
+          "emitter": "Metadata/Emitters/Weapon_Sword_070/Blur_MasterSword_True/000_Blue.json",
+          "sha256": "77252eb882556db1d27ad89168e59de98e347032a5c63e3862c496dce3f3d482",
+          "shaderIndex": 7,
+          "originalRenderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 0,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.0,
+            "padding": 0
+          },
+          "originalColors": {
+            "IsSoftParticle": 2,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Constant",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Constant",
+            "Alpha1Type": "Constant",
+            "Color0R": 0.0,
+            "Color0G": 0.3402061,
+            "Color0B": 1.0,
+            "Alpha0": 0.34126985,
+            "Color1R": 0.0,
+            "Color1G": 0.0,
+            "Color1B": 0.0,
+            "Alpha1": 1.0
+          },
+          "colorScale": 1.0,
+          "drawPath": 0,
+          "textureIds": [
+            4082882541
+          ]
+        },
+        {
+          "name": "001_Dist",
+          "emitter": "Metadata/Emitters/Weapon_Sword_070/Blur_MasterSword_True/001_Dist.json",
+          "sha256": "7064acbc0abc01403192579e5ce840a5f123a86189cad5e8a1445b4f80afa945",
+          "shaderIndex": 8,
+          "originalRenderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 0,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.0,
+            "padding": 0
+          },
+          "originalColors": {
+            "IsSoftParticle": 2,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Constant",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Constant",
+            "Alpha1Type": "Constant",
+            "Color0R": 1.0,
+            "Color0G": 1.0,
+            "Color0B": 1.0,
+            "Alpha0": 20.0,
+            "Color1R": 0.0,
+            "Color1G": 0.0,
+            "Color1B": 0.0,
+            "Alpha1": 1.0
+          },
+          "colorScale": 1.0,
+          "drawPath": 1,
+          "textureIds": [
+            805314336,
+            926213996,
+            1285841080
+          ]
+        },
+        {
+          "name": "002_Blur_1",
+          "emitter": "Metadata/Emitters/Weapon_Sword_070/Blur_MasterSword_True/002_Blur_1.json",
+          "sha256": "0f574593042c7c3a7765677ea83838aab96fe5f93f364763b24b53a0d72aded5",
+          "shaderIndex": 9,
+          "originalRenderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 1,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.1,
+            "padding": 0
+          },
+          "originalColors": {
+            "IsSoftParticle": 0,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Constant",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Constant",
+            "Alpha1Type": "Constant",
+            "Color0R": 0.06349207,
+            "Color0G": 0.484127,
+            "Color0B": 0.9365079,
+            "Alpha0": 1.0,
+            "Color1R": 0.0,
+            "Color1G": 0.0,
+            "Color1B": 0.0,
+            "Alpha1": 1.0
+          },
+          "colorScale": 10.0,
+          "drawPath": 7,
+          "textureIds": [
+            116931321
+          ]
+        },
+        {
+          "name": "003_Blur_2",
+          "emitter": "Metadata/Emitters/Weapon_Sword_070/Blur_MasterSword_True/003_Blur_2.json",
+          "sha256": "b5bec370dc4cc8187a005281ef058afd35790000c7868681009a03fb4596cab2",
+          "shaderIndex": 10,
+          "originalRenderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 1,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.05,
+            "padding": 0
+          },
+          "originalColors": {
+            "IsSoftParticle": 0,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Constant",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Constant",
+            "Alpha1Type": "Constant",
+            "Color0R": 0.06349207,
+            "Color0G": 0.484127,
+            "Color0B": 0.9365079,
+            "Alpha0": 1.0,
+            "Color1R": 0.0,
+            "Color1G": 0.0,
+            "Color1B": 0.0,
+            "Alpha1": 1.0
+          },
+          "colorScale": 8.0,
+          "drawPath": 7,
+          "textureIds": [
+            3608043184,
+            926213996,
+            1285841080
+          ]
+        },
+        {
+          "name": "004_Line",
+          "emitter": "Metadata/Emitters/Weapon_Sword_070/Blur_MasterSword_True/004_Line.json",
+          "sha256": "cc13bf8b8b61a6af26d236ab5015d00600130126cd7cba06d9567b08d357564e",
+          "shaderIndex": 11,
+          "originalRenderState": {
+            "IsBlendEnable": true,
+            "IsDepthTest": true,
+            "DepthFunc": 3,
+            "IsDepthMask": false,
+            "IsAlphaTest": true,
+            "AlphaFunc": 4,
+            "BlendType": 0,
+            "DisplaySide": 0,
+            "AlphaThreshold": 0.05,
+            "padding": 0
+          },
+          "originalColors": {
+            "IsSoftParticle": 0,
+            "IsFresnelAlpha": 0,
+            "IsNearDistAlpha": 0,
+            "IsFarDistAlpha": 0,
+            "IsDecal": 0,
+            "val_0x5": 0,
+            "val_0x6": 0,
+            "val_0x7": 0,
+            "Color0Type": "Constant",
+            "Color1Type": "Constant",
+            "Alpha0Type": "Constant",
+            "Alpha1Type": "Constant",
+            "Color0R": 0.2527085,
+            "Color0G": 0.5566996,
+            "Color0B": 0.9365079,
+            "Alpha0": 0.1,
+            "Color1R": 0.0,
+            "Color1G": 0.0,
+            "Color1B": 0.0,
+            "Alpha1": 4.0
+          },
+          "colorScale": 5.0,
+          "drawPath": 7,
+          "textureIds": [
+            2848528297,
+            3421423986
+          ]
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "guid": 116931321,
+      "name": "Blur",
+      "original": "Textures/Original/Blur/Blur.png"
+    },
+    {
+      "guid": 805314336,
+      "name": "IndWarp03",
+      "original": "Textures/Original/IndWarp03/IndWarp03.png"
+    },
+    {
+      "guid": 926213996,
+      "name": "Abstract08",
+      "original": "Textures/Original/Abstract08/Abstract08.png"
+    },
+    {
+      "guid": 1285841080,
+      "name": "stripeMask01",
+      "original": "Textures/Original/stripeMask01/stripeMask01.png"
+    },
+    {
+      "guid": 2848528297,
+      "name": "Abstract01",
+      "original": "Textures/Original/Abstract01/Abstract01.png"
+    },
+    {
+      "guid": 3421423986,
+      "name": "BlurEdge",
+      "original": "Textures/Original/BlurEdge/BlurEdge.png"
+    },
+    {
+      "guid": 3608043184,
+      "name": "Abstract04",
+      "original": "Textures/Original/Abstract04/Abstract04.png"
+    },
+    {
+      "guid": 4082882541,
+      "name": "gradation",
+      "original": "Textures/Original/gradation/gradation.png"
+    }
+  ],
+  "reaEvidence": [
+    {
+      "evidenceId": "ev_da3e3bef615305c7d12e75848d4f9681d9a759e3c482577120143f9630dcf6a5",
+      "operation": "capture_process_scenario",
+      "target": "Weapon_Sword_070.ptcl",
+      "shaders": [
+        0,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "evidenceId": "ev_07710549e0cc067721d76ced937570156621566c99f1dee1d893d67bb84219d8",
+      "operation": "capture_process_scenario",
+      "target": "static.ptcl",
+      "shaders": [
+        1504
+      ]
+    }
+  ],
+  "sourceShaders": [
+    {
+      "package": "static",
+      "manifest": {
+        "source": "/Users/my/Projects/Zelda/output/Link/Effects/Sources/Particles/static.ptcl",
+        "sourceSha256": "db983c370fc7576618f47c8c1f8ab09989c67a6c913512d017767fb6de59a658",
+        "bnshOffset": "0xb5b000",
+        "bnshBytes": 20031872,
+        "bnshSha256": "b508ddd677eafaecd0c2f5bb5330714b0b66b4717dba8f92e28cbc392ce31a47",
+        "variationCount": 1515,
+        "stages": [
+          {
+            "index": 1504,
+            "stage": "vert",
+            "bytes": 5376,
+            "sha256": "bc08303c4f80a187238d931e428be24932048b8e0617d021bb32770be9347df9",
+            "controlSha256": "58a7beb42aafa869d2b3c8765eec507791dd9c3106fef0b21ee612a63861aa43",
+            "reflection": {
+              "samplers": [
+                "sysCustomShaderShadowArraySampler0",
+                "sysCustomShaderTextureSampler1",
+                "sysCustomShaderTextureSampler2",
+                "sysCustomShaderTextureSampler7",
+                "sysCustomShaderTextureSampler9"
+              ],
+              "members": [],
+              "inputs": [
+                "sysLocalPosAttr",
+                "sysLocalVecAttr",
+                "sysNormalAttr",
+                "sysPosAttr",
+                "sysRandomAttr",
+                "sysScaleAttr",
+                "sysTexCoordAttr"
+              ],
+              "outputs": []
+            }
+          },
+          {
+            "index": 1504,
+            "stage": "frag",
+            "bytes": 1536,
+            "sha256": "465773e07fde041203eee8b4e5e77a71eb20fb4719a05e45cba7a4ef14e86328",
+            "controlSha256": "1ad3cff584a91a669781d21b9da8360d9b518b96197282936ffea908ae784aea",
+            "reflection": {
+              "samplers": [
+                "sysCustomShaderCubeSampler0",
+                "sysDepthBufferTexture",
+                "sysTextureSampler0"
+              ],
+              "members": [],
+              "inputs": [],
+              "outputs": [
+                "sysOutputColor0"
+              ]
+            }
+          }
+        ],
+        "limitations": [
+          "GLSL recovered with bundled Ryujinx translator, not original shader source.",
+          "BNSH index and byte hashes retained; runtime uniforms/inputs still require mapping.",
+          "No game execution or Unity changes."
+        ]
+      }
+    },
+    {
+      "package": "Weapon_Sword_070",
+      "manifest": {
+        "source": "/Users/my/Projects/Zelda/output/Link/Effects/Sources/Particles/Weapon_Sword_070.ptcl",
+        "sourceSha256": "cf794d2a1d744992a864fe6ce38f9afd2b0ed518fe11014570e433318dfa9b20",
+        "bnshOffset": "0x44000",
+        "bnshBytes": 286128,
+        "bnshSha256": "3d19bf6006eb5e7bef94a1d540ec45e9fe4a60f932b4935b15b84de0c120e139",
+        "variationCount": 24,
+        "stages": [
+          {
+            "index": 0,
+            "stage": "vert",
+            "bytes": 9472,
+            "sha256": "a9cdbe40c9fca626a312d414a210a99ee32966fefbd67bfb64e123b6c6cd8e80",
+            "controlSha256": "ed3cbdc34ef90ba18bb72d977ab6361c2bf6bbca07a5cf864cc5cad2aa1e588a",
+            "reflection": {
+              "samplers": [
+                "sysCustomShaderTextureSampler9"
+              ],
+              "members": [],
+              "inputs": [
+                "sysInitRotateAttr",
+                "sysLocalPosAttr",
+                "sysLocalVecAttr",
+                "sysNormalAttr",
+                "sysPosAttr",
+                "sysRandomAttr",
+                "sysScaleAttr",
+                "sysTexCoordAttr"
+              ],
+              "outputs": []
+            }
+          },
+          {
+            "index": 0,
+            "stage": "frag",
+            "bytes": 1536,
+            "sha256": "d84f1a8c972a41089e826032958adacc9f5e641b4da471b4a376b2578b3918c8",
+            "controlSha256": "04605c375e33137d021928be9ff6e54af96f0c9e1f270565f80bf64f7515ede9",
+            "reflection": {
+              "samplers": [
+                "sysDepthBufferTexture",
+                "sysTextureSampler0",
+                "sysTextureSampler1",
+                "sysTextureSampler2"
+              ],
+              "members": [],
+              "inputs": [],
+              "outputs": [
+                "sysOutputColor0"
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "stage": "vert",
+            "bytes": 4096,
+            "sha256": "b1d83d3777170542d73cbadcf7a9ce313f34e9e7a286737d47b6d2f0f70bf925",
+            "controlSha256": "7207c0870c464e5af4ac34b274fe510f658f927a6bafaa0ec591b9e18db00273",
+            "reflection": {
+              "samplers": [],
+              "members": [],
+              "inputs": [
+                "sysLocalPosAttr",
+                "sysLocalVecAttr",
+                "sysPosAttr",
+                "sysRandomAttr",
+                "sysScaleAttr",
+                "sysTexCoordAttr"
+              ],
+              "outputs": []
+            }
+          },
+          {
+            "index": 7,
+            "stage": "frag",
+            "bytes": 768,
+            "sha256": "e4de2cb44b1064ed1c62fe07aa370ae609bccfb807ec32166dc68a6b40ba1534",
+            "controlSha256": "e55b15bb70d6f6b1201393e4fe0f69b14465260818f4585cca8806b1df008acd",
+            "reflection": {
+              "samplers": [
+                "sysDepthBufferTexture",
+                "sysTextureSampler0",
+                "sysTextureSampler1"
+              ],
+              "members": [],
+              "inputs": [],
+              "outputs": [
+                "sysOutputColor0"
+              ]
+            }
+          },
+          {
+            "index": 8,
+            "stage": "vert",
+            "bytes": 5632,
+            "sha256": "b2dc6a36d703ae54637e2406faf8e9df1745251fbb735bf92a4d9f70c56dc47e",
+            "controlSha256": "d638b1716cc1d33843e3e335d5eba7e11accdc1d29077abbea1938d638414e44",
+            "reflection": {
+              "samplers": [],
+              "members": [],
+              "inputs": [
+                "sysLocalPosAttr",
+                "sysLocalVecAttr",
+                "sysPosAttr",
+                "sysRandomAttr",
+                "sysScaleAttr",
+                "sysTexCoordAttr"
+              ],
+              "outputs": []
+            }
+          },
+          {
+            "index": 8,
+            "stage": "frag",
+            "bytes": 1024,
+            "sha256": "efbb0ccc8556bb2c44c6ef934455201d9d88285efb91815cc89d790465ddecc9",
+            "controlSha256": "728eebc503e2013ef00bd6532385afc91492c1b7c83d79bc0ead64762ee60ca5",
+            "reflection": {
+              "samplers": [
+                "sysDepthBufferTexture",
+                "sysFrameBufferTexture",
+                "sysTextureSampler0",
+                "sysTextureSampler1",
+                "sysTextureSampler2"
+              ],
+              "members": [],
+              "inputs": [],
+              "outputs": [
+                "sysOutputColor0"
+              ]
+            }
+          },
+          {
+            "index": 9,
+            "stage": "vert",
+            "bytes": 2304,
+            "sha256": "d03e8cc0376cab4a3dad804fe54ca6391cfd987cef513c42e7d95b492ada17f4",
+            "controlSha256": "df549b3da31cceae7be7793a82085b87df787ea381e4cc6b5a7a4ea056d6d732",
+            "reflection": {
+              "samplers": [],
+              "members": [],
+              "inputs": [
+                "sysLocalPosAttr",
+                "sysLocalVecAttr",
+                "sysPosAttr",
+                "sysRandomAttr",
+                "sysScaleAttr",
+                "sysTexCoordAttr"
+              ],
+              "outputs": []
+            }
+          },
+          {
+            "index": 9,
+            "stage": "frag",
+            "bytes": 768,
+            "sha256": "9f0f8fd809bc4e1773a159791d529c787e0b28cb43461a37758db091a7d7a350",
+            "controlSha256": "45dcbcc96eeca0de020be34d85b5e4e04a28aa39c66d4aa3feb0f44ae6e7a3ad",
+            "reflection": {
+              "samplers": [
+                "sysTextureSampler0"
+              ],
+              "members": [],
+              "inputs": [],
+              "outputs": [
+                "sysOutputColor0"
+              ]
+            }
+          },
+          {
+            "index": 10,
+            "stage": "vert",
+            "bytes": 4864,
+            "sha256": "009e2ccf3aae58c64d854a256020a06501b13c274f3bcf5dac1f742953e0f2b2",
+            "controlSha256": "6cf705c6646208c31ef9886594bec8c68391822e3896c3ba5098027d95dd6eda",
+            "reflection": {
+              "samplers": [],
+              "members": [],
+              "inputs": [
+                "sysLocalPosAttr",
+                "sysLocalVecAttr",
+                "sysPosAttr",
+                "sysRandomAttr",
+                "sysScaleAttr",
+                "sysTexCoordAttr"
+              ],
+              "outputs": []
+            }
+          },
+          {
+            "index": 10,
+            "stage": "frag",
+            "bytes": 768,
+            "sha256": "8f3c39d71c6749ea97dcbea563e988dd2248b378af6ef781e87fce5f598a4539",
+            "controlSha256": "43bd22365f0970ad6101cd46e3458a4883925edf085bb0c2a49557b94468a6f9",
+            "reflection": {
+              "samplers": [
+                "sysTextureSampler0",
+                "sysTextureSampler1",
+                "sysTextureSampler2"
+              ],
+              "members": [],
+              "inputs": [],
+              "outputs": [
+                "sysOutputColor0"
+              ]
+            }
+          },
+          {
+            "index": 11,
+            "stage": "vert",
+            "bytes": 3584,
+            "sha256": "e8aec7d4b69db8912591202c8f5129d7101b7654d5ecc5e5c7fe49c0a89c16d8",
+            "controlSha256": "feec956c7cf38fed2e83d1fc4c708a1094f12cb12ef4f672dcb485f7011c7b79",
+            "reflection": {
+              "samplers": [],
+              "members": [],
+              "inputs": [
+                "sysLocalPosAttr",
+                "sysLocalVecAttr",
+                "sysPosAttr",
+                "sysRandomAttr",
+                "sysScaleAttr",
+                "sysTexCoordAttr"
+              ],
+              "outputs": []
+            }
+          },
+          {
+            "index": 11,
+            "stage": "frag",
+            "bytes": 768,
+            "sha256": "8ed4633ec4a876a030e61156ddd1ceb69043e5d97cea3a419b36f22b1cff7ef6",
+            "controlSha256": "d24f9221b0f34baaf48fc2f86b9bb83c2afd8ea988b6d5b76a4e8ec7c4721098",
+            "reflection": {
+              "samplers": [
+                "sysTextureSampler0",
+                "sysTextureSampler1"
+              ],
+              "members": [],
+              "inputs": [],
+              "outputs": [
+                "sysOutputColor0"
+              ]
+            }
+          }
+        ],
+        "limitations": [
+          "GLSL recovered with bundled Ryujinx translator, not original shader source.",
+          "BNSH index and byte hashes retained; runtime uniforms/inputs still require mapping.",
+          "No game execution or Unity changes."
+        ]
+      }
+    }
+  ],
+  "observations": [
+    "WeaponBlur_Sword uses shader1504 and Blur RGBA; unenhanced MasterSword uses shader0, Blur RGBA and ColorScale=.4.",
+    "Enhanced MasterSword has five distinct layers: Blue, Dist, Blur_1, Blur_2, Line. ColorScale is1,1,10,8,5 and source blue colors are retained.",
+    "Dist shader8 explicitly samples a screen-color texture with squared RG noise displacement; Line shader11 subtracts Alpha0 and multiplies Alpha1 before saturation.",
+    "The original blade vertex programs expect runtime-generated geometry and uniforms; Life1000 is not asserted to be the short visible trail lifetime."
+  ],
+  "adaptations": [
+    "Weapon bone history remains the Unity RibbonTrail; sampling, fade duration and preview arc are not the original CPU ribbon solver.",
+    "All original layer materials are drawn over the same Unity history geometry. Native DrawPath sorting is approximated by ordered transparent queues.",
+    "Sampler UV transforms, rotation and wrap modes follow recovered expressions and emitter fields; random input is sampled per Unity trail rather than reproducing the native RNG.",
+    "Shader1504 has environment cube/light/fog inputs that are not recovered. A visible neutral environment factor is used; original scene lighting is not claimed.",
+    "Shader0 empty secondary additive sampler uses RGB1/alpha0 as an explicit algebraic identity. Original native dummy-texture binding is unresolved.",
+    "Depth fading preserves original SoftPartcileDist without obsolete .25 scaling and supports perspective/orthographic depth. Dist uses available URP opaque color; only Dist discards when unavailable. No pipeline or scene modified.",
+    "Native shader8 contains literal50 and-25 in squared-noise displacement. Current reciprocal image dimensions/projection remain adapted; orthographic clipW=1.",
+    "Source textures remain full RGBA, linear/uncompressed with separate import settings. Source LOD quantization and environment-dependent fades remain outside this port."
+  ],
+  "uniformUploadVerification": {
+    "source": "work/validation/shader_parity/ColorUpload/Report.json",
+    "sha256": "83d4621a1b868893f0a28ea2367c8e7d71595b1cf3f66c8dcd7c92a9ba3ee695",
+    "actualGPUCases": [
+      {
+        "property": "_Color0",
+        "api": "Material.SetColor",
+        "flags": "HDR",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "actualGPU": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "linearError": 0.0,
+        "gammaConvertedError": 0.28595886,
+        "classification": "raw linear values reached GPU",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_Color0",
+        "api": "Material.SetVector",
+        "flags": "HDR",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "actualGPU": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "linearError": 0.0,
+        "gammaConvertedError": 0.28595886,
+        "classification": "raw linear values reached GPU",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_Color0",
+        "api": "MPB.SetColor",
+        "flags": "HDR",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.05087609,
+          0.21404114,
+          0.5225216,
+          1.0
+        ],
+        "actualGPU": [
+          0.050872803,
+          0.21398926,
+          0.52246094
+        ],
+        "linearError": 0.28601074,
+        "gammaConvertedError": 6.067753e-05,
+        "classification": "sRGB-to-linear conversion observed",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_Color0",
+        "api": "MPB.SetVector",
+        "flags": "HDR",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "actualGPU": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "linearError": 0.0,
+        "gammaConvertedError": 0.28595886,
+        "classification": "raw linear values reached GPU",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_Color1",
+        "api": "Material.SetColor",
+        "flags": "HDR",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "actualGPU": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "linearError": 0.0,
+        "gammaConvertedError": 0.28595886,
+        "classification": "raw linear values reached GPU",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_Color1",
+        "api": "Material.SetVector",
+        "flags": "HDR",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "actualGPU": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "linearError": 0.0,
+        "gammaConvertedError": 0.28595886,
+        "classification": "raw linear values reached GPU",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_Color1",
+        "api": "MPB.SetColor",
+        "flags": "HDR",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.05087609,
+          0.21404114,
+          0.5225216,
+          1.0
+        ],
+        "actualGPU": [
+          0.050872803,
+          0.21398926,
+          0.52246094
+        ],
+        "linearError": 0.28601074,
+        "gammaConvertedError": 6.067753e-05,
+        "classification": "sRGB-to-linear conversion observed",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_Color1",
+        "api": "MPB.SetVector",
+        "flags": "HDR",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "actualGPU": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "linearError": 0.0,
+        "gammaConvertedError": 0.28595886,
+        "classification": "raw linear values reached GPU",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_EnvironmentColor",
+        "api": "Material.SetColor",
+        "flags": "None",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.24999997,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "actualGPU": [
+          0.050872803,
+          0.21398926,
+          0.52246094
+        ],
+        "linearError": 0.28601074,
+        "gammaConvertedError": 6.067753e-05,
+        "classification": "sRGB-to-linear conversion observed",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_EnvironmentColor",
+        "api": "Material.SetVector",
+        "flags": "None",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.24999997,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "actualGPU": [
+          0.050872803,
+          0.21398926,
+          0.52246094
+        ],
+        "linearError": 0.28601074,
+        "gammaConvertedError": 6.067753e-05,
+        "classification": "sRGB-to-linear conversion observed",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_EnvironmentColor",
+        "api": "MPB.SetColor",
+        "flags": "None",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.05087609,
+          0.21404114,
+          0.5225216,
+          1.0
+        ],
+        "actualGPU": [
+          0.050872803,
+          0.21398926,
+          0.52246094
+        ],
+        "linearError": 0.28601074,
+        "gammaConvertedError": 6.067753e-05,
+        "classification": "sRGB-to-linear conversion observed",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      },
+      {
+        "property": "_EnvironmentColor",
+        "api": "MPB.SetVector",
+        "flags": "None",
+        "requestedLinear": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "cpuStoredVector": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "actualGPU": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "linearError": 0.0,
+        "gammaConvertedError": 0.28595886,
+        "classification": "raw linear values reached GPU",
+        "targetFormat": "ARGBFloat",
+        "targetSRGB": false
+      }
+    ],
+    "productionChange": "None: HDR Color0/Color1 Material.SetColor upload retains exact linear NVN constants. Ordinary Color properties differ; neutral environment white is unchanged."
+  }
+}

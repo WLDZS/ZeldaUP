@@ -89,6 +89,12 @@ public sealed class CuePlayer : IDisposable
             ribbon.Sample(time, trailStart.position, trailEnd.position);
             ribbon.Evaluate(time);
         }
+
+        internal void SetTrailAnimation(SwordBlurData.Animation animation, float phase, Transform basis)
+        {
+            float frame = Mathf.Clamp01(phase) * animation.FrameCount;
+            ribbon.SetAnimation(animation, frame, basis.localToWorldMatrix, Time.time);
+        }
     }
 
     private readonly List<Playback> playing = new List<Playback>();
@@ -107,10 +113,13 @@ public sealed class CuePlayer : IDisposable
             Transform start = resolveSocket?.Invoke(binding.TrailStartSocket);
             Transform end = resolveSocket?.Invoke(binding.TrailEndSocket);
             if (start == null || end == null || binding.Prefab == null) return null;
-            var sourceRenderer = binding.Prefab.GetComponentInChildren<ParticleSystemRenderer>(true);
+            var sourceRenderers = binding.Prefab.GetComponentsInChildren<ParticleSystemRenderer>(true);
             var sourceParticles = binding.Prefab.GetComponentInChildren<ParticleSystem>(true);
-            if (sourceRenderer == null || sourceParticles == null) return null;
-            var ribbon = new RibbonTrail(anchor, sourceRenderer.sharedMaterial,
+            if (sourceRenderers.Length == 0 || sourceParticles == null) return null;
+            var materials = new List<Material>();
+            foreach (var renderer in sourceRenderers)
+                if (renderer.enabled) materials.AddRange(renderer.sharedMaterials);
+            var ribbon = new RibbonTrail(anchor, materials.ToArray(),
                 sourceParticles.main.startColor.Evaluate(0.5f), binding.TrailLifetime);
             ribbon.Sample(Time.time, start.position, end.position);
             var trailPlayback = new Playback(ribbon, start, end, loop, Time.time + binding.TrailLifetime);

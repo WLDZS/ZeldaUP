@@ -1,0 +1,61 @@
+{
+  "source": "/Users/my/Projects/Zelda/output/Link/Effects/Sources/Particles/static.ptcl",
+  "sourceSha256": "db983c370fc7576618f47c8c1f8ab09989c67a6c913512d017767fb6de59a658",
+  "bnshOffset": "0xb5b000",
+  "bnshBytes": 20031872,
+  "bnshSha256": "b508ddd677eafaecd0c2f5bb5330714b0b66b4717dba8f92e28cbc392ce31a47",
+  "variationCount": 1515,
+  "stages": [
+    {
+      "index": 1504,
+      "stage": "vert",
+      "bytes": 5376,
+      "sha256": "bc08303c4f80a187238d931e428be24932048b8e0617d021bb32770be9347df9",
+      "controlSha256": "58a7beb42aafa869d2b3c8765eec507791dd9c3106fef0b21ee612a63861aa43",
+      "reflection": {
+        "samplers": [
+          "sysCustomShaderShadowArraySampler0",
+          "sysCustomShaderTextureSampler1",
+          "sysCustomShaderTextureSampler2",
+          "sysCustomShaderTextureSampler7",
+          "sysCustomShaderTextureSampler9"
+        ],
+        "members": [],
+        "inputs": [
+          "sysLocalPosAttr",
+          "sysLocalVecAttr",
+          "sysNormalAttr",
+          "sysPosAttr",
+          "sysRandomAttr",
+          "sysScaleAttr",
+          "sysTexCoordAttr"
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "index": 1504,
+      "stage": "frag",
+      "bytes": 1536,
+      "sha256": "465773e07fde041203eee8b4e5e77a71eb20fb4719a05e45cba7a4ef14e86328",
+      "controlSha256": "1ad3cff584a91a669781d21b9da8360d9b518b96197282936ffea908ae784aea",
+      "reflection": {
+        "samplers": [
+          "sysCustomShaderCubeSampler0",
+          "sysDepthBufferTexture",
+          "sysTextureSampler0"
+        ],
+        "members": [],
+        "inputs": [],
+        "outputs": [
+          "sysOutputColor0"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "GLSL recovered with bundled Ryujinx translator, not original shader source.",
+    "BNSH index and byte hashes retained; runtime uniforms/inputs still require mapping.",
+    "No game execution or Unity changes."
+  ]
+}

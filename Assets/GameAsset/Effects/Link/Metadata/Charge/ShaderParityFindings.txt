@@ -1,0 +1,21 @@
+蓄力/旋斩 ShaderParity 最终报告（2026-11-08）
+
+本轮针对OriginalCharge与专用导入器，不修改Blade/Impact/人物/场景。实际使用REA重新反译码10个shader stage、捕获640组算式重放，并由root完成隔离Unity GPU探针；没有运行原版游戏，也不宣称像素逐一相同。
+
+已完成修正：
+1. Kira与Flare补齐原顶点33点中心depth遮挡，保留两组原始采样位置、权重、各自clamp及相乘。半径来自SoftEdgeParam2=.1，不是SoftParticleVolume。
+2. 恢复mipmap；1202/1203/736/737保留原LOD的1/256量化和上限2，1204继续使用implicit LOD。Unity生成的低层mip尚非原预烘焙像素。
+3. 深度线性化区分透视与正交，相机无有效depth时保留可见回退。
+4. 原生CPU/GPU均已确认Flare type16对应线性相位/锯齿alpha：abs(1-amplitude*frac(phase))。原幅度1、周期3源步，Shader仅乘一次，颜色曲线没有再次烘入脉冲。
+5. 真实GPU已确认Center打包为TEXCOORD1.zw+TEXCOORD2.x。Mesh/Billboard共6组各particle1、1024有效像素；raw与TransformObjectToWorld(Center)均为WS(15,5,-5)，ObjectToWorld(0)=(0,0,0)。当前center重组与world-space处理已验证，不再保留“TEX2.xyz待验证”的旧结论。
+
+保持正确的部分：5种核心RGB/alpha公式各128组受控输入对照误差0；WhiteRe原HDR>1、双色/alpha曲线、网格顶点颜色、Blue UV1和Ring显式[0,2,3]帧表均保留。算式测试不等同原GPU采样或实机画面对照。
+
+时钟/尺寸基线：沿用已原生闭合的30源步/秒、UnitsToMeters=1及事件显式Scale2/3/4/4.5。此轮已阅读ChargeNativeClosure.txt，但没有重复其完整CPU时钟链；不会将该已闭合基线重新判成未知。原事件Matrix/RotateSource/持续跟随规则也沿用该闭环。
+
+开始/持续：原通知函数依序派发ChargeSetup、ChargeLvUp与ChargeLv1/2/3，没有在此直接写材质或循环LvUp；完整相关资源中无精确ChargeSetup key。不伪造持续蓝光粒子，也不把一次性LvUp改为循环。
+
+剩余边界：原环境RGB/总opacity、原贴图低层mip像素、EAER与静态RotateInit的精确CPU插值/组合、完整运行uniform和最终实机画面对照仍有限；本报告不把已闭合的Flare波形再笼统列为未知fade。
+root统一用LinkChargeEffectSetup.Build()导入；仍需做遮挡强度、部分遮挡、正交/透视和目标平台编译QA。
+
+证据与细项：Findings.json、ArithmeticAudit.json、UniformAudit.json、FluctuationAudit.json、CenterGpuResult.json，以及REA过程捕获。

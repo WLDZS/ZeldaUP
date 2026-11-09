@@ -1,0 +1,54 @@
+刀光着色器复刻核查（2026-11-08）
+
+REA 证据
+Weapon_Sword_070原包ShaderIndex 0、7、8、9、10、11：
+ev_da3e3bef615305c7d12e75848d4f9681d9a759e3c482577120143f9630dcf6a5
+static原包ShaderIndex1504：
+ev_07710549e0cc067721d76ced937570156621566c99f1dee1d893d67bb84219d8
+片元公式夹具（84组）：
+ev_7bc2107f24d99b13b537a548a65c14fe02c6371d8f44f94d17c896592d4a3808
+这些捕获执行的是Ryujinx译码器和分析者公式核验，不是原版游戏渲染。
+Capture原始记录、源ptcl SHA、BNSH偏移、NVN字节码SHA与恢复GLSL均保留；未打开、关闭或切换root的原生分析目标。
+
+已观察到的原始差异
+WeaponBlur_Sword：1层，Shader1504，Blur原RGBA，ColorScale1。
+未强化大师剑Blur_MasterSword：1层，Shader0，Blur原RGBA，ColorScale0.4，源色为白色。
+强化大师剑Blur_MasterSword_True：Blue、Dist、Blur_1、Blur_2、Line共5层；源ColorScale分别1、1、10、8、5。
+Blue/Blur_1/Blur_2/Line的源蓝色不同，Alpha0/Alpha1还含0.1和4等阈值/乘数，不能统一替换成一个蓝色Tint。
+原贴图共8组：Blur、gradation、IndWarp03、Abstract08、stripeMask01、Abstract04、Abstract01、BlurEdge。
+
+已移植的数学范围
+1504：RGB按T0.rgb平方在C1与C0间混合；alpha=T0.a*A0*A1，再乘可用的软粒子与总透明度。
+0：RGB按(T0*T1*T2).rgb平方混色；alpha=T2.a*(T0.a+T1.a)*A0*A1，另有朝向/软粒子因子。
+7：源蓝色，alpha=T0.a*T1.a*A0。
+8：屏幕颜色采样，偏移噪声为T0.rg平方；NVN恢复GLSL明确包含50.0与-25.0，即50*(T0.rg²-0.5)。乘当前相机texel尺寸/clipW的接线仍为适配；alpha=T1.a*T2.a*A0。
+9：源蓝色，alpha=T0.a*A0。
+10：源蓝色，alpha=T0.a*T1.a*T2.a*A0。
+11：源边线色，alpha=saturate((T0.a*T1.a-A0)*A1)。
+所有分支在原公式位置保留saturate，并保留源ColorScale、alpha阈值、混合方式、纹理寻址、UV缩放/位移/旋转。
+原TextureAnim的开关决定对应参数是否生效；不能把IsScale=false时留下的ScaleY=-1强行应用。
+FormulaValidation只核验中性未恢复因子下的片元方程，不把代数一致等同于GPU运行逐像素一致。
+
+明确的适配边界
+RibbonTrail仍由项目的BladeBase/BladeTip世界位置历史生成，不是原版CPU历史网格与插值求解器；静态预制体弧只用于独立素材预览。
+CuePlayer现在收集全部可见源层，RibbonTrail用多个submesh保持层材质；原“只取首材质”的遗漏已修正。
+普通1504着色器的环境立方图、雾和环境光常量没有恢复，当前显式使用中性环境因子，不能声称已还原原场景受光。
+未强化Shader0未绑定的加法纹理采用RGB1/alpha0数学单位元；这是明确的适配，尚未找到原运行时dummy绑定。
+Dist需要当前URP opaque颜色；只有该层在缺少可采样颜色时不画。软交叠保留原SoftPartcileDist长度，不沿用旧0.25缩放；透视/正交深度分别使用对应Unity换算，正交clipW=1。工具不修改RenderPipeline或场景。
+折射的原屏幕尺寸常量、源UV随机发生器、朝向基底和距离透明度仍未逐项恢复；当前随机采样按每条Unity尾迹固定。
+原纹理独立导入到Textures/Blade，保留RGBA、不转白色Mask，不改Charge/Impact共用贴图的导入参数。原LOD量化仍未移植。
+三份原预制体按既有路径LoadPrefabContents后保存；材质/贴图使用稳定路径，重建保留GUID。
+没有新增技能触发、自动强化状态选择或改动人物/蓄力/命中着色器。
+
+入口与产物
+Unity：LinkBladeEffectSetup.Build()；菜单Tools/Zelda/特效/重建原始刀光材质。
+源码：OriginalBlade.shader、LinkBladeEffectSetup.cs、RibbonTrail.cs和CuePlayer.cs的小范围多层改动。
+研究与证据：work/research/ShaderParity20261108/Blade。
+源导入元数据：output/Link/Effects/Metadata/Blade；Unity材质/纹理/元数据位于Assets/GameAsset/Effects/Link相应Blade子目录。
+
+追加：原始颜色常量上传的实际GPU核查
+work/validation/shader_parity/ColorUploadProbe.cs以真实OriginalBlade材质克隆和线性ARGBFloat→RGBAFloat读回，覆盖_Color0、_Color1（HDR Color）及_EnvironmentColor（普通Color），共12组。原始报告见同目录ColorUpload/Report.json及Metadata/Blade/ColorUploadProbeReport.json。
+请求RGB=(0.25,0.5,0.75)：HDR _Color0/_Color1经Material.SetColor与Material.SetVector，实际GPU均精确为(0.25,0.5,0.75)，没有二次Gamma；所以现有Builder的HDR源常量上传正确，生产代码无需改动。
+同两属性经MPB.SetColor，实际GPU为约(0.050872803,0.21398926,0.52246094)；MPB.SetVector则保留(0.25,0.5,0.75)。不能将Material与MPB两个API家族的颜色语义混为一谈。
+普通_EnvironmentColor即使Material.SetVector也会按Color属性转换；当前中性白(1,1,1)不受影响。以后若注入原版线性环境常量，需要明确其属性类型/上传方式，不能假定Material.SetVector自动绕过Color属性转换。
+以上依据实际GPU浮点结果，不仅是GetColor/GetVector CPU读回；本次没有修改生产着色器、材质资产或颜色上传代码。

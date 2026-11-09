@@ -1,0 +1,37 @@
+蓄力旋斩与原版差异修正（2026-11-09）
+
+实际路径
+sword_charge_release_small / sword_charge_release / sword_charge_release_full
+→ weapon.sword.spin.small / medium / full.medium / large
+→ SwordChargedSpin.prefab → Ply_RotationCut WhiteRe736 / BlueRe737。
+原30归一化步/秒、Life12=.4s、Units1、事件Scale2/3/4/4.5和挂点/Model朝向保持。
+
+已证根因与修正
+1. 原VS736/737不声明sysInitRotateAttr。原CPU动态矩阵由EmitterInfo/EAER及来源矩阵生成，不消费Particle RotateInit。Unity却把未消费的RotateInitY1.047rad再应用一次，增加了60度。限定RotationCut取消粒子初始旋转，保留原EAER未取模线性角度曲线。
+2. 原TXTG block linear行序被解码后原样写入PNG。三张原纹理独立BC4/BC5+channel解码逐像素均与PNG相同；Unity PNG导入的V方向相反。原mesh UV不转换便把亮弧采到黑区，White与Blue的亮纹/alpha/顶点色支持错位。新增_SourceTextureVFlip，仅736/737启用；原UV transform/wrap之后将采样V变为1-V，三个原纹理一起转换。SetPixels生成的CurveMap不转换。没有提高RGB或opacity补偿。
+
+3. 原RotationCut的_c0是Format_8_8_8_8_UNorm。此前mesh.colors展开为Float32，当前Unity7000粒子网格路径把R浮点的4字节当作RGBA8读取，2640/2640个旧读回精确符合该错误（如R=8/255的0x3d008081被读成RGBA=[129,128,0,61]）。这导致偏黄和alpha丢失。仅旋斩源网格改用Color32，保留原RGBA8数值；修复后4时刻×2层共2640个顶点RGB和alpha最大误差均0，真实GPU恢复蓝白刀光。applyActiveColorSpace无需改变。
+
+可复核定位
+GPU texel中心(.3173828125,.8427734375)：源raw/PNG alpha1，Unity未修正UV alpha0，1-V读取alpha1。
+第二点(.6435546875,.8037109375)同样0→1。
+CPU三角面积加权只作为受控采样补充，第3源步White预乘亮度两方向约差16.5倍、Blue4.7倍，不能冒充原运行帧亮度倍数。
+CPU Texture2D.GetPixelBilinear的坐标定义与GPU纹素中心不同，早期诊断出现假混色。raw GetPixel和独立GPU读回证实原CurveMap三行正确，不据此改生产曲线。
+
+保留原始颜色与渲染响应
+WhiteRe ColorScale4、BlueRe1、原RGB/alpha曲线、三张纹理、原混合与软深度不做艺术加亮；场景曝光-1EV、角色阳光.6不改。
+没有原游戏实机完整帧/动态VFX环境uniform与原bloom输入，尚不能声称逐像素一致。
+
+证据
+NativeFindings.md、Native/TransformEvidence.json、Native/TransformDataAssertions.json
+ShaderFindings.md、CorrectedChargeShaders/manifest.json
+TextureRowAudit.json、TextureRowAuditAllSamplers.rea-evidence.json
+UvCoverageAudit.json
+VertexColorFormatFindings.md、ParticleVertexColorByteAudit.json
+../../validation/charged_slash_20261109/VertexColorVerification.json
+../../validation/charged_slash_20261109/GpuTextureReadback.json
+
+触发与产物
+LinkChargeEffectSetup.Build仅显式菜单执行，今后重建会保留这些规则。
+本次ApplyChargedSlashTransformFix仅编辑既有SwordChargedSpin prefab两层的初始旋转、两张材质V方向和RotationCut网格颜色通道格式，保留GUID和其它蓄力提示资源；不启动Play或服务器。
+ValidateChargedSlash在编辑模式临时生成相机与特效，结束恢复Scene dirty并移除对象。Before/After与GPU探针产物位于work/validation/charged_slash_20261109/。

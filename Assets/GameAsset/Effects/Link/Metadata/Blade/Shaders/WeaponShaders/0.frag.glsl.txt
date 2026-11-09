@@ -1,0 +1,142 @@
+#version 450 core
+#extension GL_ARB_gpu_shader_int64 : enable
+#extension GL_ARB_shader_ballot : enable
+#extension GL_ARB_shader_group_vote : enable
+#extension GL_EXT_shader_image_load_formatted : enable
+#extension GL_EXT_texture_shadow_lod : enable
+#extension GL_ARB_fragment_shader_interlock : enable
+#extension GL_NV_viewport_array2 : enable
+#pragma optionNV(fastmath off)
+
+const int undef = 0;
+
+layout (binding = 0, std140) uniform _support_buffer
+{
+    uint alpha_test;
+    uint is_bgra[8];
+    precise vec4 viewport_inverse;
+    precise vec4 viewport_size;
+    int frag_scale_count;
+    precise float render_scale[73];
+    ivec4 tfe_offset;
+    int tfe_vertex_count;
+} support_buffer;
+
+layout (binding = 10, std140) uniform _fp_c9
+{
+    precise vec4 data[4096];
+} fp_c9;
+
+layout (binding = 9, std140) uniform _fp_c8
+{
+    precise vec4 data[4096];
+} fp_c8;
+
+layout (binding = 0) uniform sampler2D fp_t_tcb_C;
+layout (binding = 1) uniform sampler2D fp_t_tcb_8;
+layout (binding = 2) uniform sampler2D fp_t_tcb_A;
+layout (binding = 3) uniform sampler2D fp_t_tcb_10;
+layout (location = 0) in vec4 in_attr0;
+layout (location = 1) in vec4 in_attr1;
+layout (location = 2) in vec4 in_attr2;
+layout (location = 3) in vec4 in_attr3;
+layout (location = 4) in vec4 in_attr4;
+layout (location = 5) in vec4 in_attr5;
+layout (location = 6) in vec4 in_attr6;
+layout (location = 7) in vec4 in_attr7;
+layout (location = 8) in vec4 in_attr8;
+layout (location = 9) in vec4 in_attr9;
+
+layout (location = 0) out vec4 out_attr0;
+
+
+void main()
+{
+    precise float temp_0;
+    precise float temp_1;
+    precise float temp_2;
+    precise float temp_3;
+    precise float temp_4;
+    precise vec4 temp_5;
+    precise float temp_6;
+    precise float temp_7;
+    precise vec4 temp_8;
+    precise vec4 temp_9;
+    precise float temp_10;
+    precise float temp_11;
+    precise float temp_12;
+    precise float temp_13;
+    precise float temp_14;
+    precise float temp_15;
+    precise float temp_16;
+    precise float temp_17;
+    bool temp_18;
+    precise float temp_19;
+    int temp_20;
+    int temp_21;
+    int temp_22;
+    int temp_23;
+    precise float temp_24;
+    precise float temp_25;
+    precise float temp_26;
+    temp_0 = in_attr3.x;
+    temp_1 = in_attr3.y;
+    temp_2 = in_attr2.x;
+    temp_3 = in_attr2.y;
+    temp_4 = 1.0 / (in_attr4.w * gl_FragCoord.w);
+    temp_5 = texture(fp_t_tcb_A, vec2(in_attr2.z, in_attr2.w)).xyzw;
+    temp_6 = temp_5.x;
+    temp_7 = temp_5.z;
+    temp_8 = textureLod(fp_t_tcb_8, vec2(temp_2, temp_3), min(float(uint(int(textureQueryLod(fp_t_tcb_8, vec2(temp_2, temp_3)).r * 256.0))) * 0.00390625, 2.0)).xyzw;
+    temp_9 = textureLod(fp_t_tcb_C, vec2(temp_0, temp_1), min(float(uint(int(textureQueryLod(fp_t_tcb_C, vec2(temp_0, temp_1)).r * 256.0))) * 0.00390625, 2.0)).xyzw;
+    temp_10 = in_attr8.x;
+    temp_11 = in_attr8.y;
+    temp_12 = in_attr8.z;
+    temp_13 = inversesqrt(fma(temp_12, temp_12, fma(temp_11, temp_11, temp_10 * temp_10)));
+    temp_14 = clamp((abs(fma(temp_12 * temp_13, in_attr7.z, fma(temp_11 * temp_13, in_attr7.y, temp_10 * temp_13 * in_attr7.x))) + 0.0 - fp_c9.data[137].z) * (1.0 / (0.0 - fp_c9.data[137].z + fp_c9.data[137].w)), 0.0, 1.0);
+    temp_15 = in_attr1.x;
+    temp_16 = fma(temp_14, -2.0, 3.0) * temp_14 * temp_14 * clamp(fma(1.0 / fma(in_attr4.z * (1.0 / in_attr4.w), fp_c8.data[30].w, 0.0 - fp_c8.data[30].y), fp_c8.data[30].z, fma(texture(fp_t_tcb_10, vec2(in_attr4.x * gl_FragCoord.w * temp_4, in_attr4.y * gl_FragCoord.w * temp_4)).x, fp_c8.data[30].w, fp_c8.data[30].x)) * (1.0 / fp_c9.data[140].y), 0.0, 1.0) * clamp(temp_9.w * (temp_5.w + temp_8.w) * in_attr6.w * in_attr0.w * in_attr1.w, 0.0, 1.0);
+    temp_17 = temp_16 * in_attr5.x;
+    temp_18 = temp_17 <= fp_c9.data[139].z;
+    temp_19 = temp_5.y * temp_5.y;
+    temp_20 = floatBitsToInt(temp_6);
+    temp_21 = floatBitsToInt(temp_19);
+    temp_22 = floatBitsToInt(temp_7);
+    temp_23 = floatBitsToInt(temp_16);
+    if (temp_18)
+    {
+        discard;
+    }
+    temp_24 = in_attr1.z;
+    if (temp_18)
+    {
+        temp_20 = 0;
+    }
+    if (temp_18)
+    {
+        temp_21 = 0;
+    }
+    if (temp_18)
+    {
+        temp_22 = 0;
+    }
+    temp_25 = in_attr1.y;
+    if (temp_18)
+    {
+        temp_23 = 0;
+    }
+    if (temp_18)
+    {
+        out_attr0.x = intBitsToFloat(temp_20);
+        out_attr0.y = intBitsToFloat(temp_21);
+        out_attr0.z = intBitsToFloat(temp_22);
+        out_attr0.w = intBitsToFloat(temp_23);
+        return;
+    }
+    temp_26 = in_attr9.x;
+    out_attr0.x = fma(temp_6 * temp_6 * temp_8.x * temp_8.x * temp_9.x * temp_9.x, 0.0 - temp_15 + in_attr0.x, temp_15) * in_attr6.x * temp_26;
+    out_attr0.y = fma(temp_19 * temp_8.y * temp_8.y * temp_9.y * temp_9.y, 0.0 - temp_25 + in_attr0.y, temp_25) * in_attr6.y * temp_26;
+    out_attr0.z = fma(temp_7 * temp_7 * temp_8.z * temp_8.z * temp_9.z * temp_9.z, 0.0 - temp_24 + in_attr0.z, temp_24) * in_attr6.z * temp_26;
+    out_attr0.w = clamp(temp_17 + -0.0, 0.0, 1.0);
+    return;
+}

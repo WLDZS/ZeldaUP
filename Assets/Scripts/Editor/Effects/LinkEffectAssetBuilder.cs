@@ -104,6 +104,7 @@ public static class LinkEffectAssetBuilder
         finally { EditorSceneManager.ClosePreviewScene(preview); }
         LinkImpactEffectSetup.Build();
         LinkChargeEffectSetup.Build();
+        LinkBladeEffectSetup.Build();
         Copy(source, "Catalog.json", Target + "/Metadata/Catalog.json");
         Copy(source, "UnityImportPlan.json", Target + "/Metadata/UnityImportPlan.json");
         Copy(source, "ExtractionAudit.json", Target + "/Metadata/ExtractionAudit.json");

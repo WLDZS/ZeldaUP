@@ -26,6 +26,7 @@ public sealed class ActorCueView : ActorView, IDisposable
     private readonly List<CuePlayer.Playback> finishingLoops = new List<CuePlayer.Playback>();
     private Func<long, ActorCueView> findView;
     private SkillComp skill, displayedSkill;
+    private PlayerAnimView animationView;
     private byte[] displayedSnapshot;
     private long loopExecution, loopStart;
     private string loopSkillKey;
@@ -59,6 +60,7 @@ public sealed class ActorCueView : ActorView, IDisposable
 
     public override void Init(ActorBase actor)
     {
+        animationView = GetComponent<PlayerAnimView>();
         skill = actor.Components.Get<SkillComp>();
         displayedSkill = null;
         displayedSnapshot = null;
@@ -154,6 +156,18 @@ public sealed class ActorCueView : ActorView, IDisposable
                         ResolveSocket, null, null, true);
                     if (playback != null) loops.Add(i, (playback, cue.EndTick));
                 }
+        // 使用动画播放器实际提交的相位，远端、预测与回滚不再靠显示帧积累刀光历史。
+        foreach (var loop in loops)
+        {
+            if (current == null) continue;
+            var cue = (CueModuleConfig)current.Config.Modules[loop.Key];
+            CueBinding binding = library.Find(cue.CueKey);
+            if (binding?.SwordBlur == null || animationView == null) continue;
+            var animation = binding.SwordBlur.Find(animationView.SkillAnimationKey);
+            if (animation != null)
+                loop.Value.Playback.SetTrailAnimation(animation, animationView.SkillAnimationPhase,
+                    ResolveSocket(binding.TrailBaseSocket));
+        }
         foreach (int index in loops.Keys.Where(index => !desiredLoops.Contains(index)).ToArray())
         {
             if (current != null && current.ElapsedTicks >= loops[index].EndTick) FinishLoop(loops[index].Playback);

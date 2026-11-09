@@ -43,11 +43,13 @@ Material:
     m_Ints: []
     m_Floats:
     - _AlphaThreshold: 0
+    - _AlphaWave: 1
     - _AnimateEmitter: 0
     - _ColorScale: 1
     - _Cull: 0
     - _DstBlend: 1
     - _Mode: 1203
+    - _OcclusionRadius: 0.1
     - _SoftParticleDistance: 0
     - _SourceLife: 8
     - _SrcBlend: 5
@@ -55,6 +57,7 @@ Material:
     - _ZTest: 8
     - _ZWrite: 1
     m_Colors:
+    - _AlphaFluctuation: {r: 1, g: 3, b: 0, a: 0}
     - _Uv0Grid: {r: 1, g: 1, b: 2, a: 2}
     - _Uv0Transform: {r: 1, g: 1, b: 0, a: 0}
     - _Uv0Wrap: {r: 2, g: 2, b: 0, a: 0}

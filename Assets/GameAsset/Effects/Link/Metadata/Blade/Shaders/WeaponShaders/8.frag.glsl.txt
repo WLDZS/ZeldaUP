@@ -1,0 +1,98 @@
+#version 450 core
+#extension GL_ARB_gpu_shader_int64 : enable
+#extension GL_ARB_shader_ballot : enable
+#extension GL_ARB_shader_group_vote : enable
+#extension GL_EXT_shader_image_load_formatted : enable
+#extension GL_EXT_texture_shadow_lod : enable
+#extension GL_ARB_fragment_shader_interlock : enable
+#extension GL_NV_viewport_array2 : enable
+#pragma optionNV(fastmath off)
+
+const int undef = 0;
+
+layout (binding = 0, std140) uniform _support_buffer
+{
+    uint alpha_test;
+    uint is_bgra[8];
+    precise vec4 viewport_inverse;
+    precise vec4 viewport_size;
+    int frag_scale_count;
+    precise float render_scale[73];
+    ivec4 tfe_offset;
+    int tfe_vertex_count;
+} support_buffer;
+
+layout (binding = 9, std140) uniform _fp_c8
+{
+    precise vec4 data[4096];
+} fp_c8;
+
+layout (binding = 10, std140) uniform _fp_c9
+{
+    precise vec4 data[4096];
+} fp_c9;
+
+layout (binding = 0) uniform sampler2D fp_t_tcb_C;
+layout (binding = 1) uniform sampler2D fp_t_tcb_A;
+layout (binding = 2) uniform sampler2D fp_t_tcb_10;
+layout (binding = 3) uniform sampler2D fp_t_tcb_8;
+layout (binding = 4) uniform sampler2D fp_t_tcb_E;
+layout (location = 0) in vec4 in_attr0;
+layout (location = 1) in vec4 in_attr1;
+layout (location = 2) in vec4 in_attr2;
+layout (location = 3) in vec4 in_attr3;
+layout (location = 4) flat in vec4 in_attr4;
+layout (location = 5) in vec4 in_attr5;
+layout (location = 6) in vec4 in_attr6;
+
+layout (location = 0) out vec4 out_attr0;
+
+
+void main()
+{
+    precise float temp_0;
+    precise float temp_1;
+    precise float temp_2;
+    bool temp_3;
+    precise vec2 temp_4;
+    precise float temp_5;
+    precise vec3 temp_6;
+    precise float temp_7;
+    precise float temp_8;
+    precise float temp_9;
+    precise float temp_10;
+    int temp_11;
+    temp_0 = 1.0 / (in_attr3.w * gl_FragCoord.w);
+    temp_1 = 1.0 / in_attr3.w;
+    temp_2 = clamp(fma(1.0 / fma(in_attr3.z * temp_1, fp_c8.data[30].w, 0.0 - fp_c8.data[30].y), fp_c8.data[30].z, fma(texture(fp_t_tcb_10, vec2(in_attr3.x * gl_FragCoord.w * temp_0, in_attr3.y * gl_FragCoord.w * temp_0)).x, fp_c8.data[30].w, fp_c8.data[30].x)) * (1.0 / fp_c9.data[140].y), 0.0, 1.0) * clamp(texture(fp_t_tcb_C, vec2(in_attr2.x, in_attr2.y)).w * texture(fp_t_tcb_A, vec2(in_attr1.z, in_attr1.w)).w * in_attr6.w * in_attr0.w, 0.0, 1.0) * in_attr5.x;
+    temp_3 = temp_2 <= fp_c9.data[139].z;
+    if (temp_3)
+    {
+        discard;
+    }
+    temp_4 = texture(fp_t_tcb_8, vec2(in_attr1.x, in_attr1.y)).xy;
+    temp_5 = in_attr4.x;
+    temp_6 = texture(fp_t_tcb_E, vec2(fma(fma(temp_4.x * temp_4.x, 50.0, -25.0), temp_5 * fp_c9.data[19].x, in_attr3.x) * temp_1, fma(fma(temp_4.y * temp_4.y, 50.0, -25.0), temp_5 * fp_c9.data[19].y, in_attr3.y) * temp_1)).xyz;
+    temp_7 = in_attr0.x;
+    temp_8 = temp_6.x * temp_7;
+    temp_9 = temp_6.y * in_attr0.y;
+    temp_10 = temp_6.z * in_attr0.z;
+    temp_11 = floatBitsToInt(temp_7);
+    if (temp_3)
+    {
+        temp_11 = 0;
+    }
+    if (temp_3)
+    {
+        out_attr0.x = temp_8;
+        out_attr0.y = temp_9;
+        out_attr0.z = temp_10;
+        out_attr0.w = intBitsToFloat(temp_11);
+        return;
+    }
+    out_attr0.x = temp_8;
+    out_attr0.y = temp_9;
+    out_attr0.z = temp_10;
+    out_attr0.w = clamp(temp_2 + -0.0, 0.0, 1.0);
+    return;
+}

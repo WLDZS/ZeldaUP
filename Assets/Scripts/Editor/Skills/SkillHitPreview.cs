@@ -196,7 +196,10 @@ namespace Zelda.Editor.Skills
                     if (ribbon)
                     {
                         var source = binding.Prefab.GetComponentInChildren<ParticleSystem>(true);
-                        effect.Trail = new RibbonTrail(model.transform, source.GetComponent<ParticleSystemRenderer>().sharedMaterial,
+                        var materials = new List<Material>();
+                        foreach (var renderer in binding.Prefab.GetComponentsInChildren<ParticleSystemRenderer>(true))
+                            if (renderer.enabled) materials.AddRange(renderer.sharedMaterials);
+                        effect.Trail = new RibbonTrail(model.transform, materials.ToArray(),
                             source.main.startColor.Evaluate(.5f), binding.TrailLifetime);
                         effect.Instance = effect.Trail.Instance;
                     }
@@ -243,6 +246,19 @@ namespace Zelda.Editor.Skills
             int last = Math.Min(tick, module.EndTick - 1);
             try
             {
+                var animationModule = skill.Modules.FirstOrDefault(m => m.Type == "Animation");
+                var original = binding.SwordBlur?.Find(animationModule?.AnimationKey);
+                if (original != null)
+                {
+                    tick = Math.Min(displayTick, module.EndTick - 1);
+                    Sample();
+                    float frame = NormalizedPhase.GetValueOrDefault() * original.FrameCount;
+                    effect.Trail.SetAnimation(original, frame,
+                        cueView.ResolveSocket(binding.TrailBaseSocket).localToWorldMatrix, tick / 64f);
+                    if (displayTick >= module.EndTick) effect.Trail.Finish(module.EndTick / 64f);
+                    effect.Trail.Evaluate(displayTick / 64f);
+                    return;
+                }
                 for (int sample = first; sample <= last; sample++)
                 {
                     tick = sample;
