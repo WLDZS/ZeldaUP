@@ -2,7 +2,7 @@
 
 查看入口
 Unity 工程：/Users/my/Projects/Zelda/ZeldaUP
-场景：Assets/GameAsset/Scenes/GreatSkyIslandCenter.unity
+场景：Assets/GameAsset/Scenes/w.unity（由 GreatSkyIslandCenter.unity 保留 GUID 重命名）
 Scene 视图可自由查看；Game 视图使用场景预览相机。当前不是游戏逻辑关卡。
 原始区域约为 x=100..650、z=1000..1650；相交的岛体保留完整块，避免截断岩壁。
 Unity 坐标减去原点 [375,1500,1325] 后反射 X；原版坐标和来源在元数据中保留。
@@ -22,19 +22,23 @@ Shader 与天空
 岛体三层材质权重、RG 法线重建、非线性顶点 grade 与高度图洞口遮罩。
 天空直接使用原 skybin 解出的3块 half-float LUT，保留原 AGL 采样、相位、太阳盘公式。
 已根据原 CPU 还原 GroundColor alpha 取反和 BeginningSkyClimate 的正午 Rayleigh=1.25。
-色调映射使用实际游戏 AglShader 的指数 HDR Compose；未套用 ACES 或额外 EV。
+色调映射使用实际游戏 AglShader 的指数 HDR Compose；当前整体曝光 -1 EV 为 Unity 视觉校准。
+Sandbox 与空岛共用原天空、雾及 HDR 环境输入；Link 阳光倍率 0.6 同为视觉校准，非原游戏当帧曝光证据。
 散射雾采用原 near120m/far24000m/attenuation40/density.85/horizontal2.5，
 不透明物体与透明水体共用原天空 LUT 和公式；不再使用早期任意线性雾。
 场景使用原云海平面。中层云四视图/VAT核心已移植，但当前成像仍有差异，
 44个作者云组及232个云布点保留在关闭的研究组中，避免错误薄膜遮挡主预览。
-草叶读取原 grass.extm 颜色/分布、原高度图和 GrassCrossAlb；规则网格、
-静态交叉片、查看距离及静物排草属于明确的 Unity 适配，未复现原风与交互。
+草使用原 GrassBlade/Cross/TurfBlade 的程序网格与原分层点分布。Cross按原7.8125m patch烘焙，
+近景高草和低草按原1.953125m patch共享原网格池实例化；原MATE→TurfSet控制矮草。
+已复现原倒数距离带、GSTS分层资格与低4bit静态Mow.G局部排草，已移除旧Unity射线遮罩。
+动态Field、其余Mow写入/移动窗口、风/交互、cave材质查询与完整索引子段选择仍有适配，详见Grass/GrassPortNotes.txt。
 原环境光消费链、全部特殊材质、完整延迟光照和动态云尚未等价移植；不宣称1:1。
 已确认的计算、推断与未实现部分分别见 ShaderPortNotes.txt 和 ShaderFindings.txt。
 
 验证
 实际 Unity 渲染图：Preview_Overview.png、Preview_CentralPlateau.png、
-Preview_Horizon.png、Preview_GroundLevel.png、Preview_GrassDetail.png。
+Preview_Horizon.png、Preview_GroundLevel.png、Preview_GrassDetail.png、
+Preview_BladeDetail.png、Preview_TurfDetail.png。
 截图先渲染到线性 HDRHalf，再转换为 sRGB PNG，避免在原色调映射前丢失亮部。
 最终场景检查：SceneValidation.json；地面样本：HeightSurfaceGroundValidation.json。
 仅进行编辑器导入、编译与画面检查；未接入游戏碰撞、任务、角色、交互或移动端性能验证。
@@ -51,7 +55,9 @@ Preview_Horizon.png、Preview_GroundLevel.png、Preview_GrassDetail.png。
 Unity 导入顺序：ImportGreatSkyIsland.Run → ImportGreatSkyIslandTerrain.Run
 → ImportGreatSkyIslandNativeSky.Run → ConfigureGreatSkyIslandEnvironment.Run
 → ImportGreatSkyIslandClouds.Run → ImportGreatSkyIslandCloudImpostors.Run
-→ ImportGreatSkyIslandGrass.Run → ImportGreatSkyIslandNativeTone.Run
+→ ImportGreatSkyIslandGrass.Run → ImportGreatSkyIslandBlade.Run
+→ ImportGreatSkyIslandTurfInstanced.Run
+→ FinalizeGreatSkyIslandGrass.Run → ImportGreatSkyIslandNativeTone.Run
 → ImportGreatSkyIslandNativeFog.Run → BakeGreatSkyIslandReflection.Run
 → FinalizeGreatSkyIslandPreview.Run → ValidateGreatSkyIsland.Run。
 新增 RendererFeature/参数组件后先等待 Unity 编译完成；Tone/Fog feature 仅处理该预览

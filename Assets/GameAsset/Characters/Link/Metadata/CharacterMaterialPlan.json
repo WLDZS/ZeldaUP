@@ -1,0 +1,2326 @@
+{
+  "reaEvidence": "ev_7fd67699208a5fcd6be402a9b248776e0ff12feaaecc9b0d482aec9267fe4b88",
+  "archiveSha256": "21f721e67ed76018db3c2e66f0a3a61951b584de6aa996b064fc3627ee9a31b1",
+  "materials": [
+    {
+      "material": "Link_RaulSkin__Mt_Earring",
+      "sourceMaterial": "Link_RaulSkin/Mt_Earring",
+      "sourceProgram": 2682,
+      "behavior": 1,
+      "expression": "2395356617",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 5,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 2682,
+        "glsl": "Link_RaulSkin_Mt_Earring_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.988235295",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_Earring_Alb.png",
+      "normal": "Textures/CmnTex_201998d1276ec7bd582d08b744783e6f.png",
+      "spm": "Textures/CmnTex_1f324dbb7774461a91a45b26557319bb.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        100.0,
+        100.0,
+        0.0,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (100.0, 100.0) 0.0 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Eyeball_L",
+      "sourceMaterial": "Link_RaulSkin/Mt_Eyeball_L",
+      "sourceProgram": 16986,
+      "behavior": 104,
+      "expression": "2207006048",
+      "sourceType": 3,
+      "sourceSpecMaskMode": 4,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 16986,
+        "glsl": "Link_RaulSkin_Mt_Eyeball_L_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "float(int(trunc(fma(clamp(fma(clamp((temp_35 + -0.666670024) * 12.0, 0.0, 1.0), fp_c1.data[0].x, temp_35 * 0.200000003), 0.0, 1.0), fp_c11.data[31].y, clamp(fma(clamp((temp_38 + -0.666670024) * 12.0, 0.0, 1.0), fp_c1.data[0].x, temp_38 * 0.200000003), 0.0, 1.0) * fp_c11.data[31].y) * 255.0)) & 248 | 4) * 0.00392156886",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_Eyeball_L_Alb.png",
+      "normal": "Textures/CmnTex_201998d1276ec7bd582d08b744783e6f.png",
+      "spm": "Textures/CmnTex_1f324dbb7774461a91a45b26557319bb.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "Textures/Link_Eyeball_L_Shadow_Alb.png",
+      "emissionMask": "Textures/Link_Eyeball_L_Shadow_Alb.png",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        -9.0,
+        -9.0,
+        3.1415927410125732,
+        1
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_3DS_MAX (-9.0, -9.0) 3.1415927410125732 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.399999976158142,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        0.699999988079071,
+        1.0,
+        1.399999976158142,
+        -2.75
+      ],
+      "values1": [
+        0.800000011920929,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": "TexSrt[MODE_3DS_MAX (-9.0, -9.0) 3.1415927410125732 (0.0, 0.0)]"
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Eyeball_R",
+      "sourceMaterial": "Link_RaulSkin/Mt_Eyeball_R",
+      "sourceProgram": 16986,
+      "behavior": 104,
+      "expression": "2207006048",
+      "sourceType": 3,
+      "sourceSpecMaskMode": 4,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 16986,
+        "glsl": "Link_RaulSkin_Mt_Eyeball_R_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "float(int(trunc(fma(clamp(fma(clamp((temp_35 + -0.666670024) * 12.0, 0.0, 1.0), fp_c1.data[0].x, temp_35 * 0.200000003), 0.0, 1.0), fp_c11.data[31].y, clamp(fma(clamp((temp_38 + -0.666670024) * 12.0, 0.0, 1.0), fp_c1.data[0].x, temp_38 * 0.200000003), 0.0, 1.0) * fp_c11.data[31].y) * 255.0)) & 248 | 4) * 0.00392156886",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_Eyeball_R_Alb.png",
+      "normal": "Textures/CmnTex_201998d1276ec7bd582d08b744783e6f.png",
+      "spm": "Textures/CmnTex_1f324dbb7774461a91a45b26557319bb.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "Textures/Link_Eyeball_R_Shadow_Alb.png",
+      "emissionMask": "Textures/Link_Eyeball_R_Shadow_Alb.png",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        -9.0,
+        -9.0,
+        3.1415927410125732,
+        1
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_3DS_MAX (-9.0, -9.0) 3.1415927410125732 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.399999976158142,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        0.699999988079071,
+        1.0,
+        1.399999976158142,
+        -2.75
+      ],
+      "values1": [
+        0.800000011920929,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": "TexSrt[MODE_3DS_MAX (-9.0, -9.0) 3.1415927410125732 (0.0, 0.0)]"
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Eyelashes",
+      "sourceMaterial": "Link_RaulSkin/Mt_Eyelashes",
+      "sourceProgram": 3242,
+      "behavior": 0,
+      "expression": "2395356617",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 3242,
+        "glsl": "Link_RaulSkin_Mt_Eyelashes_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0156862754",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_Eyelashes_Alb.png",
+      "normal": "Textures/CmnTex_71128f9a18d50984bca60b299aea3c71.png",
+      "spm": "Textures/CmnTex_1e68b5799e8f95c964f42a41d8d065de.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        40.0,
+        40.0,
+        0.0,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (40.0, 40.0) 0.0 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": true,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Face",
+      "sourceMaterial": "Link_RaulSkin/Mt_Face",
+      "sourceProgram": 16074,
+      "behavior": 101,
+      "expression": "763730240",
+      "sourceType": 1,
+      "sourceSpecMaskMode": 1,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 16074,
+        "glsl": "Link_RaulSkin_Mt_Face_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "float(temp_44 | 4 | int(trunc(temp_25 * 255.0)) & 248) * 0.00392156886",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_Head_Alb.png",
+      "normal": "Textures/Link_Head_Nrm.png",
+      "spm": "Textures/Link_Head_Spm.png",
+      "ao": "Textures/Link_Head_AO.png",
+      "tintMask": "Textures/Link_Head_Red_Alb.png",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "Textures/Link_Head_Red_Alb.png",
+      "tintExpression": true,
+      "uvChannels": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "sourceSpecSrt": [
+        140.0,
+        140.0,
+        -0.4363323152065277,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (140.0, 140.0) -0.4363323152065277 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        0.1599999964237213,
+        0.009999999776482582,
+        0.009999999776482582,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        0.0,
+        0.02500000037252903,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin__Mt_Head",
+      "sourceMaterial": "Link_RaulSkin/Mt_Head",
+      "sourceProgram": 16050,
+      "behavior": 101,
+      "expression": "2679514330",
+      "sourceType": 1,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 16050,
+        "glsl": "Link_RaulSkin_Mt_Head_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0156862754",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_Head_Alb.png",
+      "normal": "Textures/Link_Head_Nrm.png",
+      "spm": "Textures/Link_Head_Spm.png",
+      "ao": "Textures/Link_Head_AO.png",
+      "tintMask": "Textures/Link_Head_Red_Alb.png",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "Textures/Link_Head_Red_Alb.png",
+      "tintExpression": true,
+      "uvChannels": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "sourceSpecSrt": [
+        120.0,
+        120.0,
+        -0.6981316804885864,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (120.0, 120.0) -0.6981316804885864 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        0.1599999964237213,
+        0.009999999776482582,
+        0.009999999776482582,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        0.0,
+        -0.009999999776482582,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Monyou_Ornaments_Time",
+      "sourceMaterial": "Link_RaulSkin_RightHand/Mt_Monyou_Ornaments_Time",
+      "sourceProgram": 9794,
+      "behavior": 0,
+      "expression": "1923710507",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 5,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 9794,
+        "glsl": "Link_RaulSkin_RightHand_Mt_Monyou_Ornaments_Time_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0196078438",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_RaulSkin_Monyou_B_Alb.png",
+      "normal": "Textures/Link_RaulSkin_Monyou_B_Nrm.png",
+      "spm": "Textures/Link_RaulSkin_Monyou_B_Spm.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "Textures/Link_RaulSkin_Monyou_B_Emm.png",
+      "emissionColorMap": "Textures/CmnTex_23e7952f1e8889d5e057f28664862cf1.png",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "sourceSpecSrt": [
+        175.0,
+        175.0,
+        0.7853981852531433,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (175.0, 175.0) 0.7853981852531433 (0.0, 0.0)]",
+      "color0": [
+        0.0,
+        1.0,
+        0.3700000047683716,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        0.9751587510108948,
+        0.4227815568447113,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        0.0,
+        3.0,
+        -10.0,
+        0.20000000298023224
+      ],
+      "values1": [
+        0.0,
+        1.0,
+        1.0,
+        1.5
+      ],
+      "emissionEnabled": true,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Ornaments_Time",
+      "sourceMaterial": "Link_RaulSkin_RightHand/Mt_Ornaments_Time",
+      "sourceProgram": 3978,
+      "behavior": 2,
+      "expression": "4003603540",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 2,
+      "sourceGbufferFlags": 5,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 3978,
+        "glsl": "Link_RaulSkin_RightHand_Mt_Ornaments_Time_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "float(int(trunc(temp_5 * 255.0)) & 248 | 5) * 0.00392156886",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_RaulSkin_Ornaments_Time_Alb.png",
+      "normal": "Textures/Link_RaulSkin_Ornaments_Time_Nrm.png",
+      "spm": "Textures/Link_RaulSkin_Ornaments_Time_Spm.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "Textures/Link_RaulSkin_Ornaments_Time_Gn3.png",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        70.0,
+        70.0,
+        0.7853981852531433,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (70.0, 70.0) 0.7853981852531433 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        0.9751587510108948,
+        0.4227815568447113,
+        1.0
+      ],
+      "color1": [
+        0.4799594581127167,
+        0.4159304201602936,
+        0.0,
+        1.0
+      ],
+      "color2": [
+        0.06847817450761795,
+        0.03189603239297867,
+        0.006512091029435396,
+        1.0
+      ],
+      "color3": [
+        0.5,
+        0.5,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        0.5209956169128418,
+        0.5209956169128418,
+        0.5209956169128418,
+        1.0
+      ],
+      "vertexBlendExpression": true,
+      "values0": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Monyou_A",
+      "sourceMaterial": "Link_RaulSkin_RightHand/Mt_Upper_Monyou_A",
+      "sourceProgram": 9794,
+      "behavior": 0,
+      "expression": "1923710507",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 5,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 9794,
+        "glsl": "Link_RaulSkin_RightHand_Mt_Upper_Monyou_A_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0196078438",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_RaulSkin_Monyou_B_Alb.png",
+      "normal": "Textures/Link_RaulSkin_Monyou_B_Nrm.png",
+      "spm": "Textures/Link_RaulSkin_Monyou_B_Spm.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "Textures/Link_RaulSkin_Monyou_B_Emm.png",
+      "emissionColorMap": "Textures/CmnTex_23e7952f1e8889d5e057f28664862cf1.png",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "sourceSpecSrt": [
+        175.0,
+        175.0,
+        0.7853981852531433,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (175.0, 175.0) 0.7853981852531433 (0.0, 0.0)]",
+      "color0": [
+        0.0,
+        1.0,
+        0.3700000047683716,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        0.0,
+        3.0,
+        -10.0,
+        0.20000000298023224
+      ],
+      "values1": [
+        0.0,
+        1.0,
+        1.0,
+        1.5
+      ],
+      "emissionEnabled": true,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Monyou_B",
+      "sourceMaterial": "Link_RaulSkin_RightHand/Mt_Upper_Monyou_B",
+      "sourceProgram": 9794,
+      "behavior": 0,
+      "expression": "1923710507",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 5,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 9794,
+        "glsl": "Link_RaulSkin_RightHand_Mt_Upper_Monyou_B_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0196078438",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_RaulSkin_Monyou_B_Alb.png",
+      "normal": "Textures/Link_RaulSkin_Monyou_B_Nrm.png",
+      "spm": "Textures/Link_RaulSkin_Monyou_B_Spm.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "Textures/Link_RaulSkin_Monyou_B_Emm.png",
+      "emissionColorMap": "Textures/CmnTex_23e7952f1e8889d5e057f28664862cf1.png",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "sourceSpecSrt": [
+        175.0,
+        175.0,
+        0.7853981852531433,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (175.0, 175.0) 0.7853981852531433 (0.0, 0.0)]",
+      "color0": [
+        0.0,
+        1.0,
+        0.3700000047683716,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        0.0,
+        3.0,
+        -10.0,
+        0.20000000298023224
+      ],
+      "values1": [
+        0.0,
+        1.0,
+        1.0,
+        1.5
+      ],
+      "emissionEnabled": true,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Monyou_C",
+      "sourceMaterial": "Link_RaulSkin_RightHand/Mt_Upper_Monyou_C",
+      "sourceProgram": 9794,
+      "behavior": 0,
+      "expression": "1923710507",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 5,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 9794,
+        "glsl": "Link_RaulSkin_RightHand_Mt_Upper_Monyou_C_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0196078438",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_RaulSkin_Monyou_B_Alb.png",
+      "normal": "Textures/Link_RaulSkin_Monyou_B_Nrm.png",
+      "spm": "Textures/Link_RaulSkin_Monyou_B_Spm.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "Textures/Link_RaulSkin_Monyou_B_Emm.png",
+      "emissionColorMap": "Textures/CmnTex_23e7952f1e8889d5e057f28664862cf1.png",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "sourceSpecSrt": [
+        175.0,
+        175.0,
+        0.7853981852531433,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (175.0, 175.0) 0.7853981852531433 (0.0, 0.0)]",
+      "color0": [
+        0.0,
+        1.0,
+        0.3700000047683716,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        0.0,
+        3.0,
+        -10.0,
+        0.20000000298023224
+      ],
+      "values1": [
+        0.0,
+        1.0,
+        1.0,
+        1.5
+      ],
+      "emissionEnabled": true,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Skin_RaulSkin_A",
+      "sourceMaterial": "Link_RaulSkin_RightHand/Mt_Upper_Skin_RaulSkin_A",
+      "sourceProgram": 9498,
+      "behavior": 101,
+      "expression": "0",
+      "sourceType": 1,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 5,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 9498,
+        "glsl": "Link_RaulSkin_RightHand_Mt_Upper_Skin_RaulSkin_A_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0196078438",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_RaulSkin_Alb.png",
+      "normal": "Textures/Link_RaulSkin_Nrm.png",
+      "spm": "Textures/Link_RaulSkin_Spm.png",
+      "ao": "Textures/Link_RaulSkin_AO.png",
+      "tintMask": "Textures/Link_RaulSkin_Red_Alb.png",
+      "tattoo": "Textures/Link_RaulSkin_Monyou_Gn5.png",
+      "eyeShadow": "",
+      "emissionMask": "Textures/Link_RaulSkin_Monyou_Emc.png",
+      "emissionColorMap": "Textures/Link_RaulSkin_Red_Alb.png",
+      "tintExpression": true,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        170.0,
+        170.0,
+        -0.8726646304130554,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (170.0, 170.0) -0.8726646304130554 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        0.1599999964237213,
+        0.009999999776482582,
+        0.009999999776482582,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        0.00902149174362421,
+        0.013473397120833397,
+        0.011881334707140923,
+        1.0
+      ],
+      "color4": [
+        0.03423020616173744,
+        0.06575387716293335,
+        0.08690125495195389,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        0.0,
+        0.0,
+        -0.009999999776482582,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        0.20000000298023224,
+        0.5,
+        0.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Skin_RaulSkin_B",
+      "sourceMaterial": "Link_RaulSkin_RightHand/Mt_Upper_Skin_RaulSkin_B",
+      "sourceProgram": 9498,
+      "behavior": 101,
+      "expression": "0",
+      "sourceType": 1,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 5,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 9498,
+        "glsl": "Link_RaulSkin_RightHand_Mt_Upper_Skin_RaulSkin_B_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0196078438",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_RaulSkin_Alb.png",
+      "normal": "Textures/Link_RaulSkin_Nrm.png",
+      "spm": "Textures/Link_RaulSkin_Spm.png",
+      "ao": "Textures/Link_RaulSkin_AO.png",
+      "tintMask": "Textures/Link_RaulSkin_Red_Alb.png",
+      "tattoo": "Textures/Link_RaulSkin_Monyou_Gn5.png",
+      "eyeShadow": "",
+      "emissionMask": "Textures/Link_RaulSkin_Monyou_Emc.png",
+      "emissionColorMap": "Textures/Link_RaulSkin_Red_Alb.png",
+      "tintExpression": true,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        170.0,
+        170.0,
+        -0.8726646304130554,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (170.0, 170.0) -0.8726646304130554 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        0.1599999964237213,
+        0.009999999776482582,
+        0.009999999776482582,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        0.00902149174362421,
+        0.013473397120833397,
+        0.011881334707140923,
+        1.0
+      ],
+      "color4": [
+        0.03423020616173744,
+        0.06575387716293335,
+        0.08690125495195389,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        0.0,
+        0.0,
+        -0.009999999776482582,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        0.20000000298023224,
+        0.5,
+        0.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Link_RaulSkin_RightHand__Mt_Upper_Skin_RaulSkin_C",
+      "sourceMaterial": "Link_RaulSkin_RightHand/Mt_Upper_Skin_RaulSkin_C",
+      "sourceProgram": 9498,
+      "behavior": 101,
+      "expression": "0",
+      "sourceType": 1,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 5,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 9498,
+        "glsl": "Link_RaulSkin_RightHand_Mt_Upper_Skin_RaulSkin_C_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0196078438",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_RaulSkin_Alb.png",
+      "normal": "Textures/Link_RaulSkin_Nrm.png",
+      "spm": "Textures/Link_RaulSkin_Spm.png",
+      "ao": "Textures/Link_RaulSkin_AO.png",
+      "tintMask": "Textures/Link_RaulSkin_Red_Alb.png",
+      "tattoo": "Textures/Link_RaulSkin_Monyou_Gn5.png",
+      "eyeShadow": "",
+      "emissionMask": "Textures/Link_RaulSkin_Monyou_Emc.png",
+      "emissionColorMap": "Textures/Link_RaulSkin_Red_Alb.png",
+      "tintExpression": true,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        170.0,
+        170.0,
+        -0.8726646304130554,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (170.0, 170.0) -0.8726646304130554 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        0.1599999964237213,
+        0.009999999776482582,
+        0.009999999776482582,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        0.00902149174362421,
+        0.013473397120833397,
+        0.011881334707140923,
+        1.0
+      ],
+      "color4": [
+        0.03423020616173744,
+        0.06575387716293335,
+        0.08690125495195389,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        0.0,
+        0.0,
+        -0.009999999776482582,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        0.20000000298023224,
+        0.5,
+        0.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Armor_Default_Head__Mt_Hair",
+      "sourceMaterial": "Armor_Default_Head/Mt_Hair",
+      "sourceProgram": 6034,
+      "behavior": 100,
+      "expression": "2395356617",
+      "sourceType": 2,
+      "sourceSpecMaskMode": 3,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 6034,
+        "glsl": "Armor_Default_Head_Mt_Hair_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "float(int(trunc(fma(temp_39, 0.0 - temp_42, temp_42) * exp2(log2(clamp(fma(sqrt(clamp(fma(temp_40, 0.0 - temp_40, fp_c1.data[0].y), 0.0, 1.0)), sqrt(clamp(fma(temp_41, 0.0 - temp_41, fp_c1.data[0].y), 0.0, 1.0)), 0.0 - temp_41 * temp_40), 0.0, 1.0)) * 60.0) * 255.0)) & 248 | 4) * 0.00392156886",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/CmnTex_663b832057458e316025359947323e3e.png",
+      "normal": "Textures/Link_Hair_Nrm.png",
+      "spm": "Textures/CmnTex_e99cd8cf159eb9aac5d015b2eb34d272.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "sourceSpecSrtSource": "",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Armor_Default_Head__Mt_Hairband",
+      "sourceMaterial": "Armor_Default_Head/Mt_Hairband",
+      "sourceProgram": 2682,
+      "behavior": 1,
+      "expression": "2395356617",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 5,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 2682,
+        "glsl": "Armor_Default_Head_Mt_Hairband_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.988235295",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/CmnTex_663b832057458e316025359947323e3e.png",
+      "normal": "Textures/Link_Hair_Nrm.png",
+      "spm": "Textures/CmnTex_e99cd8cf159eb9aac5d015b2eb34d272.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "sourceSpecSrtSource": "",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Armor_1043_RaulSkin_Upper__Mt_UpperSkirt",
+      "sourceMaterial": "Armor_1043_RaulSkin_Upper/Mt_UpperSkirt",
+      "sourceProgram": 15154,
+      "behavior": 0,
+      "expression": "2395356617",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 15154,
+        "glsl": "Armor_1043_RaulSkin_Upper_Mt_UpperSkirt_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0156862754",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Armor_1043_Upper_Alb.0.png",
+      "normal": "Textures/Armor_1043_Upper_Nrm.png",
+      "spm": "Textures/Armor_1043_Upper_Spm.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        140.0,
+        140.0,
+        0.8726646304130554,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (140.0, 140.0) 0.8726646304130554 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        1.0,
+        0.009999999776482582,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Armor_1043_RaulSkin_Upper__Mt_Upper_1043",
+      "sourceMaterial": "Armor_1043_RaulSkin_Upper/Mt_Upper_1043",
+      "sourceProgram": 14442,
+      "behavior": 2,
+      "expression": "2197096204",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 2,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 14442,
+        "glsl": "Armor_1043_RaulSkin_Upper_Mt_Upper_1043_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "float(int(trunc(temp_4 * 255.0)) & 248 | 4) * 0.00392156886",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Armor_1043_Upper_Alb.0.png",
+      "normal": "Textures/Armor_1043_Upper_Nrm.png",
+      "spm": "Textures/Armor_1043_Upper_Spm.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        140.0,
+        140.0,
+        0.5235987901687622,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (140.0, 140.0) 0.5235987901687622 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Armor_1043_RaulSkin_Upper__Mt_Upper_1043_B",
+      "sourceMaterial": "Armor_1043_RaulSkin_Upper/Mt_Upper_1043_B",
+      "sourceProgram": 14442,
+      "behavior": 2,
+      "expression": "2197096204",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 2,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 14442,
+        "glsl": "Armor_1043_RaulSkin_Upper_Mt_Upper_1043_B_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "float(int(trunc(temp_4 * 255.0)) & 248 | 4) * 0.00392156886",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Armor_1043_Upper_Alb.0.png",
+      "normal": "Textures/Armor_1043_Upper_Nrm.png",
+      "spm": "Textures/Armor_1043_Upper_Spm.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        140.0,
+        140.0,
+        -0.8726646304130554,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (140.0, 140.0) -0.8726646304130554 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Armor_1043_RaulSkin_Upper__Mt_Upper_Skin",
+      "sourceMaterial": "Armor_1043_RaulSkin_Upper/Mt_Upper_Skin",
+      "sourceProgram": 9498,
+      "behavior": 101,
+      "expression": "0",
+      "sourceType": 1,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 5,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 9498,
+        "glsl": "Armor_1043_RaulSkin_Upper_Mt_Upper_Skin_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0196078438",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_RaulSkin_Alb.png",
+      "normal": "Textures/Link_RaulSkin_Nrm.png",
+      "spm": "Textures/Link_RaulSkin_Spm.png",
+      "ao": "Textures/Link_RaulSkin_AO.png",
+      "tintMask": "Textures/Link_RaulSkin_Red_Alb.png",
+      "tattoo": "Textures/Link_RaulSkin_Monyou_Gn5.png",
+      "eyeShadow": "",
+      "emissionMask": "Textures/Link_RaulSkin_Monyou_Emc.png",
+      "emissionColorMap": "Textures/Link_RaulSkin_Red_Alb.png",
+      "tintExpression": true,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        170.0,
+        170.0,
+        -0.8726646304130554,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (170.0, 170.0) -0.8726646304130554 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        0.1599999964237213,
+        0.009999999776482582,
+        0.009999999776482582,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        0.00902149174362421,
+        0.013473397120833397,
+        0.011881334707140923,
+        1.0
+      ],
+      "color4": [
+        0.03423020616173744,
+        0.06575387716293335,
+        0.08690125495195389,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        0.0,
+        0.0,
+        -0.009999999776482582,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        0.20000000298023224,
+        0.5,
+        0.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Armor_1043_Lower__Mt_Lower_1043",
+      "sourceMaterial": "Armor_1043_Lower/Mt_Lower_1043",
+      "sourceProgram": 15154,
+      "behavior": 0,
+      "expression": "2395356617",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 15154,
+        "glsl": "Armor_1043_Lower_Mt_Lower_1043_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0156862754",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Armor_1043_Lower_Alb.0.png",
+      "normal": "Textures/Armor_1043_Lower_Nrm.png",
+      "spm": "Textures/Armor_1043_Lower_Spm.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        140.0,
+        140.0,
+        0.8726646304130554,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (140.0, 140.0) 0.8726646304130554 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Armor_1043_Lower__Mt_Lower_Skin",
+      "sourceMaterial": "Armor_1043_Lower/Mt_Lower_Skin",
+      "sourceProgram": 6154,
+      "behavior": 101,
+      "expression": "2583175971",
+      "sourceType": 1,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 6154,
+        "glsl": "Armor_1043_Lower_Mt_Lower_Skin_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0156862754",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Link_RaulSkin_Alb.png",
+      "normal": "Textures/Link_RaulSkin_Nrm.png",
+      "spm": "Textures/Link_RaulSkin_Spm.png",
+      "ao": "Textures/Link_RaulSkin_AO.png",
+      "tintMask": "Textures/Link_RaulSkin_Red_Alb.png",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "Textures/Link_RaulSkin_Red_Alb.png",
+      "tintExpression": true,
+      "uvChannels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        170.0,
+        170.0,
+        -0.8726646304130554,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (170.0, 170.0) -0.8726646304130554 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        0.1599999964237213,
+        0.009999999776482582,
+        0.009999999776482582,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        0.0,
+        -0.009999999776482582,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    },
+    {
+      "material": "Armor_1043_Lower__Mt_UpperSkirt",
+      "sourceMaterial": "Armor_1043_Lower/Mt_UpperSkirt",
+      "sourceProgram": 15154,
+      "behavior": 0,
+      "expression": "2395356617",
+      "sourceType": 0,
+      "sourceSpecMaskMode": 0,
+      "sourceGbufferFlags": 4,
+      "sourceSpecMaskEvidence": {
+        "pass": "gsys_assign_gbuffer",
+        "program": 15154,
+        "glsl": "Armor_1043_Lower_Mt_UpperSkirt_gsys_assign_gbuffer.fragment.glsl",
+        "packedOutput": "0.0156862754",
+        "scope": "GBuffer out_attr1.w high 5-bit field gates this Unity highlight adapter; not a claim that native forward branches have no highlights."
+      },
+      "albedo": "Textures/Armor_1043_Upper_Alb.0.png",
+      "normal": "Textures/Armor_1043_Upper_Nrm.png",
+      "spm": "Textures/Armor_1043_Upper_Spm.png",
+      "ao": "",
+      "tintMask": "",
+      "tattoo": "",
+      "eyeShadow": "",
+      "emissionMask": "",
+      "emissionColorMap": "",
+      "tintExpression": false,
+      "uvChannels": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "sourceSpecSrt": [
+        140.0,
+        140.0,
+        0.8726646304130554,
+        0
+      ],
+      "sourceSpecSrtSource": "TexSrt[MODE_MAYA (140.0, 140.0) 0.8726646304130554 (0.0, 0.0)]",
+      "color0": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color2": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color3": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vertexBlendExpression": false,
+      "values0": [
+        1.0,
+        1.0,
+        0.009999999776482582,
+        1.0
+      ],
+      "values1": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionEnabled": false,
+      "alphaClip": false,
+      "cutoff": 0.5,
+      "cull": 2,
+      "eyeSpecSrtSource": ""
+    }
+  ],
+  "textureColorSpaces": {
+    "Textures/Link_Earring_Alb.png": {
+      "format": "0x202",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Earring_Alb.txtg",
+      "sourceSha256": "1077457f9f5b97ba667cc4c6574df8175ecf8233b377f0bbba2477fe21ce2297",
+      "formatFieldOffset": 60
+    },
+    "Textures/CmnTex_201998d1276ec7bd582d08b744783e6f.png": {
+      "format": "0x602",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/CmnTex_201998d1276ec7bd582d08b744783e6f.txtg",
+      "sourceSha256": "8a91356ad697e047b56217b6c4861f90370e37ecb1d91b040fc634503b20b962",
+      "formatFieldOffset": 60
+    },
+    "Textures/CmnTex_1f324dbb7774461a91a45b26557319bb.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/CmnTex_1f324dbb7774461a91a45b26557319bb.txtg",
+      "sourceSha256": "325f67a29efde9a42939b303e190afb6e119605e1fa93133a4e25a709c262329",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Eyeball_L_Alb.png": {
+      "format": "0x302",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Eyeball_L_Alb.txtg",
+      "sourceSha256": "5ef6adc0f18c51073a5422a47d352db8f4d112066139aab7ccf88ed9fc3acbf1",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Eyeball_L_Shadow_Alb.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Eyeball_L_Shadow_Alb.txtg",
+      "sourceSha256": "293ee98e7e505f4c739f84a58f4e3b85a1e031d37e76a3a48da81ab25ae1ddc9",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Eyeball_R_Alb.png": {
+      "format": "0x302",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Eyeball_R_Alb.txtg",
+      "sourceSha256": "60fa7ff20aa26685e405a4aee0255bae4df90b6ca21dcbad1e2900720d420278",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Eyeball_R_Shadow_Alb.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Eyeball_R_Shadow_Alb.txtg",
+      "sourceSha256": "5cf72b1f23235f58c4c392343d390abf24b37a0b2105464c8105964cd7b805c9",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Eyelashes_Alb.png": {
+      "format": "0x505",
+      "srgb": true,
+      "source": "work/romfs/TexToGo/Link_Eyelashes_Alb.txtg",
+      "sourceSha256": "1eb953a1ce74026cc9679139d265f3ad0081bb1b249bb2db9a1caa182a170e07",
+      "formatFieldOffset": 60
+    },
+    "Textures/CmnTex_71128f9a18d50984bca60b299aea3c71.png": {
+      "format": "0x602",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/CmnTex_71128f9a18d50984bca60b299aea3c71.txtg",
+      "sourceSha256": "0824d06cd0dcb416ef7f3a3d4d0b115d0b1da8f9d78174d903794751538f5d84",
+      "formatFieldOffset": 60
+    },
+    "Textures/CmnTex_1e68b5799e8f95c964f42a41d8d065de.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/CmnTex_1e68b5799e8f95c964f42a41d8d065de.txtg",
+      "sourceSha256": "488f0159838c9b7181d3780cb11177f5168e98dc591cacb0a4956a1c051bde17",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Head_Alb.png": {
+      "format": "0x101",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Head_Alb.txtg",
+      "sourceSha256": "f8b5fad5202a994f0beabc4aa2001a58cda1833b77577ca32e869ab6cdcde5ab",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Head_Nrm.png": {
+      "format": "0x707",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Head_Nrm.txtg",
+      "sourceSha256": "93e68d4e9750d7a003ae3051752aed78f3149be4431d91f193e26d154888fb6d",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Head_Spm.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Head_Spm.txtg",
+      "sourceSha256": "1804ec6889ec57c5c0797a5824b504eee9e8c22b03ce05f7d39edb4f5636e1e8",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Head_AO.png": {
+      "format": "0x707",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Head_AO.txtg",
+      "sourceSha256": "5d4701ac02fcb5b10f1aab32a83ec9274dc61248154111b297b827da7f286db9",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Head_Red_Alb.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Head_Red_Alb.txtg",
+      "sourceSha256": "213a24459f27a88784ad960412797c7eaf209f0ec1374920980765fec0eb7ead",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Monyou_B_Alb.png": {
+      "format": "0x302",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Monyou_B_Alb.txtg",
+      "sourceSha256": "dfc8ca4197bab83ce5f40384ecefbdb1467400f1f5293c13a076a71762e0fdbe",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Monyou_B_Nrm.png": {
+      "format": "0x707",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Monyou_B_Nrm.txtg",
+      "sourceSha256": "75becee39a35917c73adb79df464d6c531cae64adb35dadb52a73a998cd6e729",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Monyou_B_Spm.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Monyou_B_Spm.txtg",
+      "sourceSha256": "735b9809162b56be2d557db7ac2c5f9a50af0b8f6906e88eeb0be466b368dea7",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Monyou_B_Emm.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Monyou_B_Emm.txtg",
+      "sourceSha256": "b5e1894d65d4f415db0b37ac845d4290fd10019db1790e54329f1ca394b285cd",
+      "formatFieldOffset": 60
+    },
+    "Textures/CmnTex_23e7952f1e8889d5e057f28664862cf1.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/CmnTex_23e7952f1e8889d5e057f28664862cf1.txtg",
+      "sourceSha256": "181537780e849227d38a7fbb400f80963f6d9f89bc23e44c24bbe5a80eda8e05",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Ornaments_Time_Alb.png": {
+      "format": "0x302",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Ornaments_Time_Alb.txtg",
+      "sourceSha256": "46f223f2fd2d8b60464344c46a5460348f19c845e7d51c390d2e637244db63c5",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Ornaments_Time_Nrm.png": {
+      "format": "0x707",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Ornaments_Time_Nrm.txtg",
+      "sourceSha256": "a6bff32509632ff7a021e45b6c452b8d59338017af07e3de6e386a243ef6db50",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Ornaments_Time_Spm.png": {
+      "format": "0x707",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Ornaments_Time_Spm.txtg",
+      "sourceSha256": "e6401927dcb49f69b5bad3baecc0167fcafe917042acaf49472c5433cf7f42cc",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Ornaments_Time_Gn3.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Ornaments_Time_Gn3.txtg",
+      "sourceSha256": "0f55909c75b7db021b01d4ef60d79dbd5cb1d8800b6ca0cd24b5ee15f9d08209",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Alb.png": {
+      "format": "0x101",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Alb.txtg",
+      "sourceSha256": "0387ab78fc3ee644674b03b0ad186b2f87bc657516cfe43bced347b74d8aa3af",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Nrm.png": {
+      "format": "0x707",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Nrm.txtg",
+      "sourceSha256": "f4a1768ea640366d8c651c6e46fd04e52a4f91af62494a60fec8413713ae012e",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Spm.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Spm.txtg",
+      "sourceSha256": "1faddc9da0344f12273fe15f09f816429050f7e4cfea2dbe936080eb3aa0608a",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_AO.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_AO.txtg",
+      "sourceSha256": "1d22f10173be56a5d3316b5cd59ea5c6b2fd638d0662406de451981e1872969c",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Red_Alb.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Red_Alb.txtg",
+      "sourceSha256": "6675a9b497ffd71a963ef34d5e12aeec1791e12691c77374998aaedc502c67e9",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Monyou_Gn5.png": {
+      "format": "0x109",
+      "srgb": true,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Monyou_Gn5.txtg",
+      "sourceSha256": "58059b9cc9b978d8d0895791239085bde87de6b598711847be8f3130afc77477",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_RaulSkin_Monyou_Emc.png": {
+      "format": "0x202",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_RaulSkin_Monyou_Emc.txtg",
+      "sourceSha256": "610d0da9d9c6d811e7f2fc0d0c3bac123b34a072ad98a96fae300b9a2a062749",
+      "formatFieldOffset": 60
+    },
+    "Textures/CmnTex_663b832057458e316025359947323e3e.png": {
+      "format": "0x302",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/CmnTex_663b832057458e316025359947323e3e.txtg",
+      "sourceSha256": "0aaa272686210fd4e9abdcd9cd60981b1bae6310e1e25cfd04bff97f5e622faa",
+      "formatFieldOffset": 60
+    },
+    "Textures/Link_Hair_Nrm.png": {
+      "format": "0x202",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Link_Hair_Nrm.txtg",
+      "sourceSha256": "dc522bc65d8aa3d1b924f77d91e664235d0fcda099b72908359696661ce8b969",
+      "formatFieldOffset": 60
+    },
+    "Textures/CmnTex_e99cd8cf159eb9aac5d015b2eb34d272.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/CmnTex_e99cd8cf159eb9aac5d015b2eb34d272.txtg",
+      "sourceSha256": "1238a27c8e8357db6a721ef1421c4102676b066c1b6468c65f446554be9b5bf6",
+      "formatFieldOffset": 60
+    },
+    "Textures/Armor_1043_Upper_Alb.0.png": {
+      "format": "0x302",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Armor_1043_Upper_Alb.0.txtg",
+      "sourceSha256": "c43e841e22b717fed54a8531523cb2a6aa9ee0eb98ff36090b908daee0a513d1",
+      "formatFieldOffset": 60
+    },
+    "Textures/Armor_1043_Upper_Nrm.png": {
+      "format": "0x707",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Armor_1043_Upper_Nrm.txtg",
+      "sourceSha256": "496c068bcad9bde9edd9f2b1616837043e5c4c266c1816a136d7fabc4d1d4a35",
+      "formatFieldOffset": 60
+    },
+    "Textures/Armor_1043_Upper_Spm.png": {
+      "format": "0x707",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Armor_1043_Upper_Spm.txtg",
+      "sourceSha256": "60cc410e05962a9f7aee13bfd39953829f7a391fc6d34e67603f4616a724f980",
+      "formatFieldOffset": 60
+    },
+    "Textures/Armor_1043_Lower_Alb.0.png": {
+      "format": "0x302",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Armor_1043_Lower_Alb.0.txtg",
+      "sourceSha256": "0599573b3dde20eeb79d442851b764043b1bca543062f104bf499ff9216649b5",
+      "formatFieldOffset": 60
+    },
+    "Textures/Armor_1043_Lower_Nrm.png": {
+      "format": "0x707",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Armor_1043_Lower_Nrm.txtg",
+      "sourceSha256": "fce7186a62bcffd72200f049ab3123006c2659d16e0724328cf7933d7414fbc7",
+      "formatFieldOffset": 60
+    },
+    "Textures/Armor_1043_Lower_Spm.png": {
+      "format": "0x606",
+      "srgb": false,
+      "source": "work/romfs/TexToGo/Armor_1043_Lower_Spm.txtg",
+      "sourceSha256": "02821aaa88c1fa724ff9d36426c04da4fd4c93d3afebfd8be780a88ef7f0964c",
+      "formatFieldOffset": 60
+    }
+  },
+  "textureFormatAuthority": "Original TXTG uint16@60; format enum from Switch-Toolbox TXTG.cs:397-415. No sampler-name or filename inference.",
+  "sourceSpecMaskModes": {
+    "0": "packed field zero",
+    "1": "skin _ao0.a",
+    "2": "_s0.g",
+    "3": "computed hair mask",
+    "4": "computed eye mask",
+    "5": "packed field full"
+  },
+  "limits": [
+    "Native material/GBuffer/system-deferred expressions and constructor defaults are recovered; original-frame UBO/SSBO values and actual draw capture remain unavailable.",
+    "SRT3 uses source parameters with the Unity adapter; native SRT CPU matrix generation remains unverified.",
+    "Runtime quest/material-state changes are not driven by this import-only tool."
+  ]
+}

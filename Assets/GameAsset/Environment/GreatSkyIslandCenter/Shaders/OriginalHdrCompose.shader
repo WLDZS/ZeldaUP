@@ -3,6 +3,7 @@ Shader "Zelda/Original/Island HDR Compose"
     Properties
     {
         _Saturation ("Native saturation bottom, top", Vector) = (0.99,1.17,0,0)
+        _ExposureCompensation ("Unity brightness adjustment (EV)", Range(-4,4)) = 0
     }
     SubShader
     {
@@ -18,12 +19,16 @@ Shader "Zelda/Original/Island HDR Compose"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
             float4 _Saturation;
+            float _ExposureCompensation;
 
             float4 Frag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 float3 color = max(min(SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_LinearClamp,
                     input.texcoord, 0).rgb, 10000.0), 0.0);
+                // Explicit Unity visual calibration, before the native nonlinear
+                // compose. Zero preserves the original equation and inputs.
+                color *= exp2(_ExposureCompensation);
                 // Original game AglShader.sharcb hdr_compose permutation0.
                 // Constants come from the shipped NVN constant buffer, not ACES.
                 float luminance = dot(color, float3(0.298900008, 0.586600006, 0.114399999));

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 1300000032_1
+  m_Shader: {fileID: 4800000, guid: 0f22bb5452f6343dba9e90584bda1af9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: d30a160cabb634972909f24d663a5cf3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GrassMap:
+        m_Texture: {fileID: 2800000, guid: a41ae1d46fa04441f8a269657dec896b, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _HeightNormalMap:
+        m_Texture: {fileID: 2800000, guid: 1c4a805d430b545e3965b4e7f893a5a3, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MowGMap:
+        m_Texture: {fileID: 2800000, guid: a8ec4748e1c344a31b2a096ebfc6b170, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorBlendBias: 0.9
+    - _ColorDebug: 0
+    - _DirectLightScale: 0.11111111
+    - _FadeEnd: 0
+    - _FadeInEnd: 0
+    - _FadeInStart: 0
+    - _FadeStart: 0
+    - _ModuleHeight: 1.152
+    - _ModuleWidth: 0.099
+    m_Colors:
+    - _InverseFade: {r: 0.16246, g: 0.08578, b: 0.46631, a: 1}
+    - _MowTexelOffset: {r: 0.1, g: -0.3, b: 0, a: 0}
+    - _SourceTile: {r: 400, g: 1425, b: 125, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

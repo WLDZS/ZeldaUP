@@ -1,0 +1,67 @@
+{
+  "sourceNativeSHA256": "529c01b70ac0ecc4c6c7aed73be7f998d5e3680a5b657712409cb1bb1980133b",
+  "sourceTerrain": "TerrainArc/StartIsland.tscb",
+  "sourceTerrainSHA256": "ccb39593706b85a9efd8e52004f56a4cab4745fab9f8b8642f76286341db9af3",
+  "inputSamplingSize": 1.0,
+  "worldScale": 500.0,
+  "sourceRootAreaSize": 4.0,
+  "sourceWorldWidth": 2000.0,
+  "baseSpacing": 1.953125,
+  "sourceSceneOriginXZ": [
+    400.0,
+    1300.0
+  ],
+  "sourceGridHalfIndex": 512,
+  "sourceWorldAnchorXZ": [
+    -600.0,
+    300.0
+  ],
+  "gridFormula": "worldXZ = sourceSceneOriginXZ + baseSpacing * (baseGridIndexXZ - sourceGridHalfIndex)",
+  "layers": [
+    {
+      "layer": 0,
+      "cellMultiplier": 1,
+      "worldSpan": 1.953125,
+      "uses": [
+        "GrassBlade variants0/1",
+        "TurfBlade"
+      ]
+    },
+    {
+      "layer": 1,
+      "cellMultiplier": 2,
+      "worldSpan": 3.90625,
+      "uses": []
+    },
+    {
+      "layer": 2,
+      "cellMultiplier": 4,
+      "worldSpan": 7.8125,
+      "uses": [
+        "GrassCross variants0/1",
+        "TurfCross"
+      ]
+    }
+  ],
+  "consumerFormula": "GrassMesh[0].xy = baseSpacing * layer.cellMultiplier; GrassMesh[0].zw = origin + baseSpacing * (sourceIndex - halfIndex)",
+  "nativeChain": [
+    "0xdc5ba4 fixed local_d8=0x3f800000 at callback init struct+0x40",
+    "0xdcacd0 callback+0x210=init struct+0x40",
+    "0xa7b824 GridSetup param+4=callback+0x210; param+C=TerrainSceneInterface width virtual+0x18",
+    "0x26e9348 width=descriptor+0x20 times descriptor+0x24 = TSCB rootArea4 * worldScale500",
+    "0xa7c498 repeatedly halves sourceWorldWidth until baseSpacing<=2*inputSamplingSize; sets layer.multiplier=1<<layerIndex",
+    "0xd0319c uploads GrassMesh[0].xyzw"
+  ],
+  "REA": {
+    "SceneBaseSpacing": "ev_b19f61ef94844f679a93012de33cce38b0910be756e290025620b3a56148689b",
+    "SceneGridInput": "ev_409b1955fe8bca754472b57e2b5d424fc812e50890d59fbf23e80eb3e4017336",
+    "ExactSceneGrid": "ev_d3dc99c302bfcdeb2e681f8bf1a4f03e48d4df6332869e0997cae991a7e6ed6c",
+    "TerrainSceneMetricGetters": "ev_edb60bbd4fa5c75354141d4776e4941a4444fbed253df79fc54dd0fe6a7d466f",
+    "LayerBufferUpload": "ev_acdc4fca082a03ffb41d15347293580fa6d8fbce97e9849afd73426874e62d69"
+  },
+  "limits": [
+    "Static native initialization and source resource chain, not live game draw-call capture.",
+    "World span does not equal the number of pool primitives submitted; native density and quadrant selection still apply.",
+    "Live FOV-dependent LOD parameters are separate from this source spatial scale."
+  ]
+}

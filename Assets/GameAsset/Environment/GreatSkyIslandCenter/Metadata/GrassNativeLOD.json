@@ -1,0 +1,141 @@
+{
+  "sourceSHA256": "529c01b70ac0ecc4c6c7aed73be7f998d5e3680a5b657712409cb1bb1980133b",
+  "referenceProjectionMetric": 0.4663099944591522,
+  "referenceProjectionInterpretation": "Numerically tan(25deg), native conversion constant0x3776654; angle interpretation is inferred, numeric constant and application verified.",
+  "minimumCameraMetric": 0.24542241,
+  "nativeCameraMetricSource": "camera projection data+0x194, copied to viewFrame+0x4c",
+  "rampFormula": "R(d,A,B,m) = saturate(A/(A-B) - 1/(max(m,.24542241)*(A-B)*max(d,1e-6)))",
+  "rawDistanceEquivalent": "If A=1/(a*referenceMetric), B=1/(b*referenceMetric): R=saturate(b/(b-a)-a*b*referenceMetric/(cameraMetric*(b-a)*d))",
+  "cross": [
+    {
+      "variant": 0,
+      "layerIndex": 2,
+      "geometryVariant": 0,
+      "patchWorldSpan": 7.8125,
+      "moduleHeight": 1.559999942779541,
+      "density": 1.0,
+      "rawDistanceBands": {
+        "near": [
+          8.0,
+          15.510000228881836
+        ],
+        "far": [
+          30.799999237060547,
+          50.79999923706055
+        ]
+      },
+      "computedInverseDistances": [
+        0.268062025308609,
+        0.13826538622379303,
+        0.06962650269269943,
+        0.042214494198560715
+      ],
+      "nativeCPUIndexDensityMultiplier": 0.9216,
+      "nearRamp": "R(d,inverse[0],inverse[1],cameraMetric)",
+      "farRamp": "R(d,inverse[2],inverse[3],cameraMetric)",
+      "nativeVertexDistanceBand": "nearRamp*(1-farRamp)",
+      "nativeCPUIndexDensity": "density*(1-farRamp)*0.9216"
+    },
+    {
+      "variant": 1,
+      "layerIndex": 2,
+      "geometryVariant": 1,
+      "patchWorldSpan": 7.8125,
+      "moduleHeight": 1.440000057220459,
+      "density": 1.0,
+      "rawDistanceBands": {
+        "near": [
+          14.0,
+          22.5
+        ],
+        "far": [
+          96.0,
+          120.0
+        ]
+      },
+      "computedInverseDistances": [
+        0.15317830443382263,
+        0.09531094133853912,
+        0.02233850210905075,
+        0.01787080243229866
+      ],
+      "nativeCPUIndexDensityMultiplier": 0.9216,
+      "nearRamp": "R(d,inverse[0],inverse[1],cameraMetric)",
+      "farRamp": "R(d,inverse[2],inverse[3],cameraMetric)",
+      "nativeVertexDistanceBand": "nearRamp*(1-farRamp)",
+      "nativeCPUIndexDensity": "density*(1-farRamp)*0.9216"
+    }
+  ],
+  "blade": [
+    {
+      "variant": 0,
+      "layerIndex": 0,
+      "geometryVariant": 0,
+      "patchWorldSpan": 1.953125,
+      "moduleWidth": 0.07699999868869782,
+      "moduleHeight": 1.152000045776367,
+      "sourceInverseFadeDistances": [
+        0.5230500102043152,
+        0.17156000435352325
+      ],
+      "referenceFadeDistances": [
+        4.099983049944545,
+        12.499977393868452
+      ],
+      "sourceDensity": 1.0,
+      "nativeCPUIndexDensity": "density*(1-R(d,inverse[0],inverse[1],cameraMetric))",
+      "nativeGeometryFadeIn": false,
+      "note": "Both Blade variants read Scene.layers[0]; raw record[1] is geometry variant, not layer selector. CPU cuts submitted indices; multiplying leaf size by this ramp is a separate approximation."
+    },
+    {
+      "variant": 1,
+      "layerIndex": 0,
+      "geometryVariant": 1,
+      "patchWorldSpan": 1.953125,
+      "moduleWidth": 0.09899999737739563,
+      "moduleHeight": 1.152000045776367,
+      "sourceInverseFadeDistances": [
+        0.16245999932289124,
+        0.08578000217676163
+      ],
+      "referenceFadeDistances": [
+        13.200148867714825,
+        24.999954787736904
+      ],
+      "sourceDensity": 1.0,
+      "nativeCPUIndexDensity": "density*(1-R(d,inverse[0],inverse[1],cameraMetric))",
+      "nativeGeometryFadeIn": false,
+      "note": "Both Blade variants read Scene.layers[0]; raw record[1] is geometry variant, not layer selector. CPU cuts submitted indices; multiplying leaf size by this ramp is a separate approximation."
+    }
+  ],
+  "turfCross": {
+    "layerIndex": 2,
+    "patchWorldSpan": 7.8125,
+    "inverseDistances": [
+      0.268062025308609,
+      0.1191386803984642,
+      0.07148320972919464,
+      0.05361240729689598
+    ],
+    "referenceDistanceBands": [
+      7.999999901672539,
+      17.99999940354097,
+      29.999998380531235,
+      39.99999784070831
+    ],
+    "constructor": "0xdccd80 case4",
+    "vertexHeightScale": 0.22,
+    "uvScale": 0.215
+  },
+  "REA": {
+    "conversion": "ev_5e7cc12f99fab38af68a1387bc73536b66eb1b0e7f90cb4fd2dbaa2817fd17bd",
+    "crossContext": "work/great_sky_island/grass_deep/gpu/BuildGeometryREA.json",
+    "bladeContext": "work/great_sky_island/grass_deep/gpu/BuildGeometryREA.json"
+  },
+  "limitations": [
+    "Static constructor defaults are established; game parameter overrides can still alter them.",
+    "No live game drawcall capture performed.",
+    "Native camera projection metric is verified as dataflow; Unity tan(verticalFov/2) mapping is the platform bridge and may require aspect convention alignment.",
+    "Distance band formulas do not replace native index-pool/quadrant selection."
+  ]
+}

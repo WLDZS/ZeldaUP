@@ -1,0 +1,2047 @@
+{
+  "pools": [
+    {
+      "variant": 0,
+      "quadrant": 0,
+      "file": "output/GreatSkyIslandCenter/Grass/TurfInstanced/TurfPool_0.bin",
+      "blades": 1062,
+      "vertices": 3186,
+      "indices": 3186
+    },
+    {
+      "variant": 0,
+      "quadrant": 1,
+      "file": "output/GreatSkyIslandCenter/Grass/TurfInstanced/TurfPool_1.bin",
+      "blades": 1148,
+      "vertices": 3444,
+      "indices": 3444
+    },
+    {
+      "variant": 0,
+      "quadrant": 2,
+      "file": "output/GreatSkyIslandCenter/Grass/TurfInstanced/TurfPool_2.bin",
+      "blades": 880,
+      "vertices": 2640,
+      "indices": 2640
+    },
+    {
+      "variant": 0,
+      "quadrant": 3,
+      "file": "output/GreatSkyIslandCenter/Grass/TurfInstanced/TurfPool_3.bin",
+      "blades": 1006,
+      "vertices": 3018,
+      "indices": 3018
+    }
+  ],
+  "tiles": [
+    {
+      "name": "1300000003",
+      "sourceMin": [
+        25.0,
+        925.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -57.84390020599676,
+        30.931563286793335
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000003_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000003.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000003.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          320,
+          320
+        ],
+        "knownRejectedPatches": 3352,
+        "activeBefore": 867,
+        "activeRemoved": 143,
+        "activeAfter": 724,
+        "unknownPatches": 744,
+        "unprovenRetainedActive": 724,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 3289,
+          "GSTS_ALL_BIT5": 3333,
+          "GSTS_ALL_BIT7_POINTS": 3314,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 744
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 82,
+          "GSTS_ALL_BIT5": 124,
+          "GSTS_ALL_BIT7_POINTS": 107
+        }
+      },
+      "activeCells": 724
+    },
+    {
+      "name": "1300000006",
+      "sourceMin": [
+        150.0,
+        925.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -79.93286030365448,
+        30.931563286793335
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000006_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000006.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000006.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          320,
+          384
+        ],
+        "knownRejectedPatches": 2597,
+        "activeBefore": 1542,
+        "activeRemoved": 174,
+        "activeAfter": 1368,
+        "unknownPatches": 1499,
+        "unprovenRetainedActive": 1368,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2544,
+          "GSTS_ALL_BIT5": 2593,
+          "GSTS_ALL_BIT7_POINTS": 2559,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1499
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 125,
+          "GSTS_ALL_BIT5": 172,
+          "GSTS_ALL_BIT7_POINTS": 138
+        }
+      },
+      "activeCells": 1368
+    },
+    {
+      "name": "1300000007",
+      "sourceMin": [
+        275.0,
+        925.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -79.98321507591368,
+        48.8075074387732
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000007_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000007.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000007.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          320,
+          448
+        ],
+        "knownRejectedPatches": 2751,
+        "activeBefore": 1381,
+        "activeRemoved": 143,
+        "activeAfter": 1238,
+        "unknownPatches": 1345,
+        "unprovenRetainedActive": 1238,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2672,
+          "GSTS_ALL_BIT5": 2739,
+          "GSTS_ALL_BIT7_POINTS": 2689,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1345
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 69,
+          "GSTS_ALL_BIT5": 134,
+          "GSTS_ALL_BIT7_POINTS": 82
+        }
+      },
+      "activeCells": 1238
+    },
+    {
+      "name": "1300000009",
+      "sourceMin": [
+        25.0,
+        1050.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -55.426871137560056,
+        38.870832379644526
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000009_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000009.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000009.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          384,
+          320
+        ],
+        "knownRejectedPatches": 1639,
+        "activeBefore": 2289,
+        "activeRemoved": 214,
+        "activeAfter": 2075,
+        "unknownPatches": 2457,
+        "unprovenRetainedActive": 2075,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1551,
+          "GSTS_ALL_BIT5": 1609,
+          "GSTS_ALL_BIT7_POINTS": 1594,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2457
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 141,
+          "GSTS_ALL_BIT5": 195,
+          "GSTS_ALL_BIT7_POINTS": 173
+        }
+      },
+      "activeCells": 2075
+    },
+    {
+      "name": "130000000B",
+      "sourceMin": [
+        25.0,
+        1175.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -9.285114824139782,
+        39.29045548180352
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/130000000B_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000000B.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000000B.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          448,
+          320
+        ],
+        "knownRejectedPatches": 932,
+        "activeBefore": 3175,
+        "activeRemoved": 443,
+        "activeAfter": 2732,
+        "unknownPatches": 3164,
+        "unprovenRetainedActive": 2732,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 717,
+          "GSTS_ALL_BIT5": 860,
+          "GSTS_ALL_BIT7_POINTS": 801,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3164
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 251,
+          "GSTS_ALL_BIT5": 374,
+          "GSTS_ALL_BIT7_POINTS": 330
+        }
+      },
+      "activeCells": 2732
+    },
+    {
+      "name": "130000000C",
+      "sourceMin": [
+        150.0,
+        1050.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -79.76501106279079,
+        57.45174334325179
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/130000000C_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000000C.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000000C.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          384,
+          384
+        ],
+        "knownRejectedPatches": 1798,
+        "activeBefore": 2135,
+        "activeRemoved": 188,
+        "activeAfter": 1947,
+        "unknownPatches": 2298,
+        "unprovenRetainedActive": 1947,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1714,
+          "GSTS_ALL_BIT5": 1787,
+          "GSTS_ALL_BIT7_POINTS": 1731,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2298
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 117,
+          "GSTS_ALL_BIT5": 178,
+          "GSTS_ALL_BIT7_POINTS": 132
+        }
+      },
+      "activeCells": 1947
+    },
+    {
+      "name": "130000000D",
+      "sourceMin": [
+        275.0,
+        1050.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -58.22995345998311,
+        123.16472114137491
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/130000000D_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000000D.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000000D.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          384,
+          448
+        ],
+        "knownRejectedPatches": 1600,
+        "activeBefore": 2438,
+        "activeRemoved": 198,
+        "activeAfter": 2240,
+        "unknownPatches": 2496,
+        "unprovenRetainedActive": 2240,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1527,
+          "GSTS_ALL_BIT5": 1583,
+          "GSTS_ALL_BIT7_POINTS": 1547,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2496
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 135,
+          "GSTS_ALL_BIT5": 185,
+          "GSTS_ALL_BIT7_POINTS": 151
+        }
+      },
+      "activeCells": 2240
+    },
+    {
+      "name": "130000000E",
+      "sourceMin": [
+        150.0,
+        1175.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -79.84893568322263,
+        60.07019150072483
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/130000000E_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000000E.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000000E.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          448,
+          384
+        ],
+        "knownRejectedPatches": 2421,
+        "activeBefore": 1762,
+        "activeRemoved": 176,
+        "activeAfter": 1586,
+        "unknownPatches": 1675,
+        "unprovenRetainedActive": 1586,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2391,
+          "GSTS_ALL_BIT5": 2411,
+          "GSTS_ALL_BIT7_POINTS": 2405,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1675
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 151,
+          "GSTS_ALL_BIT5": 167,
+          "GSTS_ALL_BIT7_POINTS": 164
+        }
+      },
+      "activeCells": 1586
+    },
+    {
+      "name": "130000000F",
+      "sourceMin": [
+        275.0,
+        1175.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -62.359044785229344,
+        82.69626916914626
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/130000000F_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000000F.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000000F.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          448,
+          448
+        ],
+        "knownRejectedPatches": 3488,
+        "activeBefore": 791,
+        "activeRemoved": 194,
+        "activeAfter": 597,
+        "unknownPatches": 608,
+        "unprovenRetainedActive": 597,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 3426,
+          "GSTS_ALL_BIT5": 3471,
+          "GSTS_ALL_BIT7_POINTS": 3449,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 608
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 132,
+          "GSTS_ALL_BIT5": 177,
+          "GSTS_ALL_BIT7_POINTS": 156
+        }
+      },
+      "activeCells": 597
+    },
+    {
+      "name": "1300000012",
+      "sourceMin": [
+        400.0,
+        925.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        11.209277485313123,
+        51.862363622491785
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000012_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000012.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000012.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          320,
+          512
+        ],
+        "knownRejectedPatches": 473,
+        "activeBefore": 3687,
+        "activeRemoved": 262,
+        "activeAfter": 3425,
+        "unknownPatches": 3623,
+        "unprovenRetainedActive": 3425,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 372,
+          "GSTS_ALL_BIT5": 466,
+          "GSTS_ALL_BIT7_POINTS": 392,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3623
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 170,
+          "GSTS_ALL_BIT5": 258,
+          "GSTS_ALL_BIT7_POINTS": 187
+        }
+      },
+      "activeCells": 3425
+    },
+    {
+      "name": "1300000013",
+      "sourceMin": [
+        525.0,
+        925.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -55.62829022659639,
+        86.94285496299676
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000013_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000013.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000013.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          320,
+          576
+        ],
+        "knownRejectedPatches": 2212,
+        "activeBefore": 1919,
+        "activeRemoved": 207,
+        "activeAfter": 1712,
+        "unknownPatches": 1884,
+        "unprovenRetainedActive": 1712,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2158,
+          "GSTS_ALL_BIT5": 2210,
+          "GSTS_ALL_BIT7_POINTS": 2170,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1884
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 159,
+          "GSTS_ALL_BIT5": 206,
+          "GSTS_ALL_BIT7_POINTS": 168
+        }
+      },
+      "activeCells": 1712
+    },
+    {
+      "name": "1300000018",
+      "sourceMin": [
+        400.0,
+        1050.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -79.93286030365448,
+        79.13786526283661
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000018_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000018.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000018.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          384,
+          512
+        ],
+        "knownRejectedPatches": 822,
+        "activeBefore": 2810,
+        "activeRemoved": 272,
+        "activeAfter": 2538,
+        "unknownPatches": 3274,
+        "unprovenRetainedActive": 2538,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 659,
+          "GSTS_ALL_BIT5": 794,
+          "GSTS_ALL_BIT7_POINTS": 711,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3274
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 141,
+          "GSTS_ALL_BIT5": 250,
+          "GSTS_ALL_BIT7_POINTS": 180
+        }
+      },
+      "activeCells": 2538
+    },
+    {
+      "name": "1300000019",
+      "sourceMin": [
+        525.0,
+        1050.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -79.93286030365448,
+        47.64934767681393
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000019_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000019.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000019.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          384,
+          576
+        ],
+        "knownRejectedPatches": 3053,
+        "activeBefore": 1077,
+        "activeRemoved": 206,
+        "activeAfter": 871,
+        "unknownPatches": 1043,
+        "unprovenRetainedActive": 871,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2930,
+          "GSTS_ALL_BIT5": 3045,
+          "GSTS_ALL_BIT7_POINTS": 2945,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1043
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 92,
+          "GSTS_ALL_BIT5": 200,
+          "GSTS_ALL_BIT7_POINTS": 104
+        }
+      },
+      "activeCells": 871
+    },
+    {
+      "name": "130000001A",
+      "sourceMin": [
+        400.0,
+        1175.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -78.55649652857255,
+        140.99031052109558
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/130000001A_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000001A.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000001A.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          448,
+          512
+        ],
+        "knownRejectedPatches": 1120,
+        "activeBefore": 3183,
+        "activeRemoved": 523,
+        "activeAfter": 2660,
+        "unknownPatches": 2976,
+        "unprovenRetainedActive": 2660,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 778,
+          "GSTS_ALL_BIT5": 1086,
+          "GSTS_ALL_BIT7_POINTS": 842,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2976
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 217,
+          "GSTS_ALL_BIT5": 497,
+          "GSTS_ALL_BIT7_POINTS": 272
+        }
+      },
+      "activeCells": 2660
+    },
+    {
+      "name": "130000001B",
+      "sourceMin": [
+        525.0,
+        1175.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -59.035629816128676,
+        142.75272755016408
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/130000001B_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000001B.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000001B.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          448,
+          576
+        ],
+        "knownRejectedPatches": 1547,
+        "activeBefore": 2694,
+        "activeRemoved": 520,
+        "activeAfter": 2174,
+        "unknownPatches": 2549,
+        "unprovenRetainedActive": 2174,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1186,
+          "GSTS_ALL_BIT5": 1485,
+          "GSTS_ALL_BIT7_POINTS": 1289,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2549
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 230,
+          "GSTS_ALL_BIT5": 469,
+          "GSTS_ALL_BIT7_POINTS": 306
+        }
+      },
+      "activeCells": 2174
+    },
+    {
+      "name": "1300000021",
+      "sourceMin": [
+        25.0,
+        1300.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -20.24567025253691,
+        -0.03662165255218497
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000021_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000021.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000021.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          512,
+          320
+        ],
+        "knownRejectedPatches": 205,
+        "activeBefore": 2124,
+        "activeRemoved": 49,
+        "activeAfter": 2075,
+        "unknownPatches": 3891,
+        "unprovenRetainedActive": 2075,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 181,
+          "GSTS_ALL_BIT5": 204,
+          "GSTS_ALL_BIT7_POINTS": 183,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3891
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 29,
+          "GSTS_ALL_BIT5": 49,
+          "GSTS_ALL_BIT7_POINTS": 30
+        }
+      },
+      "activeCells": 2075
+    },
+    {
+      "name": "1300000023",
+      "sourceMin": [
+        25.0,
+        1425.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -63.09758144502939,
+        50.95597772182805
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000023_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000023.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000023.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          576,
+          320
+        ],
+        "knownRejectedPatches": 1843,
+        "activeBefore": 1519,
+        "activeRemoved": 246,
+        "activeAfter": 1273,
+        "unknownPatches": 2253,
+        "unprovenRetainedActive": 1273,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1565,
+          "GSTS_ALL_BIT5": 1781,
+          "GSTS_ALL_BIT7_POINTS": 1675,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2253
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 79,
+          "GSTS_ALL_BIT5": 226,
+          "GSTS_ALL_BIT7_POINTS": 130
+        }
+      },
+      "activeCells": 1273
+    },
+    {
+      "name": "1300000024",
+      "sourceMin": [
+        150.0,
+        1300.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -65.1117723353932,
+        171.18638895246818
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000024_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000024.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000024.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          512,
+          384
+        ],
+        "knownRejectedPatches": 3176,
+        "activeBefore": 704,
+        "activeRemoved": 52,
+        "activeAfter": 652,
+        "unknownPatches": 920,
+        "unprovenRetainedActive": 652,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 3129,
+          "GSTS_ALL_BIT5": 3143,
+          "GSTS_ALL_BIT7_POINTS": 3166,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 920
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 41,
+          "GSTS_ALL_BIT5": 47,
+          "GSTS_ALL_BIT7_POINTS": 46
+        }
+      },
+      "activeCells": 652
+    },
+    {
+      "name": "1300000025",
+      "sourceMin": [
+        275.0,
+        1300.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -61.9226367589838,
+        632.0500495918213
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000025_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000025.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000025.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          512,
+          448
+        ],
+        "knownRejectedPatches": 1381,
+        "activeBefore": 3083,
+        "activeRemoved": 486,
+        "activeAfter": 2597,
+        "unknownPatches": 2715,
+        "unprovenRetainedActive": 2597,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1159,
+          "GSTS_ALL_BIT5": 1313,
+          "GSTS_ALL_BIT7_POINTS": 1252,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2715
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 326,
+          "GSTS_ALL_BIT5": 423,
+          "GSTS_ALL_BIT7_POINTS": 409
+        }
+      },
+      "activeCells": 2597
+    },
+    {
+      "name": "1300000026",
+      "sourceMin": [
+        150.0,
+        1425.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -69.42549782558945,
+        630.5058365758755
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000026_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000026.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000026.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          576,
+          384
+        ],
+        "knownRejectedPatches": 3922,
+        "activeBefore": 169,
+        "activeRemoved": 45,
+        "activeAfter": 124,
+        "unknownPatches": 174,
+        "unprovenRetainedActive": 124,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 3888,
+          "GSTS_ALL_BIT5": 3911,
+          "GSTS_ALL_BIT7_POINTS": 3903,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 174
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 16,
+          "GSTS_ALL_BIT5": 37,
+          "GSTS_ALL_BIT7_POINTS": 28
+        }
+      },
+      "activeCells": 124
+    },
+    {
+      "name": "1300000027",
+      "sourceMin": [
+        275.0,
+        1425.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -71.94323643854432,
+        897.9736018921185
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000027_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000027.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000027.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          576,
+          448
+        ],
+        "knownRejectedPatches": 1902,
+        "activeBefore": 2005,
+        "activeRemoved": 209,
+        "activeAfter": 1796,
+        "unknownPatches": 2194,
+        "unprovenRetainedActive": 1796,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1792,
+          "GSTS_ALL_BIT5": 1889,
+          "GSTS_ALL_BIT7_POINTS": 1812,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2194
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 124,
+          "GSTS_ALL_BIT5": 197,
+          "GSTS_ALL_BIT7_POINTS": 143
+        }
+      },
+      "activeCells": 1796
+    },
+    {
+      "name": "1300000029",
+      "sourceMin": [
+        25.0,
+        1550.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -68.43518730449387,
+        57.01533531700625
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000029_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000029.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000029.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          640,
+          320
+        ],
+        "knownRejectedPatches": 2609,
+        "activeBefore": 1478,
+        "activeRemoved": 198,
+        "activeAfter": 1280,
+        "unknownPatches": 1487,
+        "unprovenRetainedActive": 1280,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2489,
+          "GSTS_ALL_BIT5": 2584,
+          "GSTS_ALL_BIT7_POINTS": 2530,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1487
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 123,
+          "GSTS_ALL_BIT5": 184,
+          "GSTS_ALL_BIT7_POINTS": 141
+        }
+      },
+      "activeCells": 1280
+    },
+    {
+      "name": "130000002C",
+      "sourceMin": [
+        150.0,
+        1550.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -71.97680628671696,
+        17.000076295109466
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/130000002C_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000002C.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000002C.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          640,
+          384
+        ],
+        "knownRejectedPatches": 1476,
+        "activeBefore": 2338,
+        "activeRemoved": 168,
+        "activeAfter": 2170,
+        "unknownPatches": 2620,
+        "unprovenRetainedActive": 2170,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1358,
+          "GSTS_ALL_BIT5": 1464,
+          "GSTS_ALL_BIT7_POINTS": 1375,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2620
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 117,
+          "GSTS_ALL_BIT5": 163,
+          "GSTS_ALL_BIT7_POINTS": 124
+        }
+      },
+      "activeCells": 2170
+    },
+    {
+      "name": "130000002D",
+      "sourceMin": [
+        275.0,
+        1550.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -71.97680628671696,
+        937.4685282673381
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/130000002D_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000002D.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/130000002D.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          640,
+          448
+        ],
+        "knownRejectedPatches": 2148,
+        "activeBefore": 1841,
+        "activeRemoved": 839,
+        "activeAfter": 1002,
+        "unknownPatches": 1948,
+        "unprovenRetainedActive": 1002,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1459,
+          "GSTS_ALL_BIT5": 2121,
+          "GSTS_ALL_BIT7_POINTS": 1515,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1948
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 307,
+          "GSTS_ALL_BIT5": 816,
+          "GSTS_ALL_BIT7_POINTS": 357
+        }
+      },
+      "activeCells": 1002
+    },
+    {
+      "name": "1300000030",
+      "sourceMin": [
+        400.0,
+        1300.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -60.69733730067901,
+        170.74998092622263
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000030_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000030.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000030.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          512,
+          512
+        ],
+        "knownRejectedPatches": 2593,
+        "activeBefore": 2022,
+        "activeRemoved": 575,
+        "activeAfter": 1447,
+        "unknownPatches": 1503,
+        "unprovenRetainedActive": 1447,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2345,
+          "GSTS_ALL_BIT5": 2521,
+          "GSTS_ALL_BIT7_POINTS": 2451,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1503
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 341,
+          "GSTS_ALL_BIT5": 510,
+          "GSTS_ALL_BIT7_POINTS": 437
+        }
+      },
+      "activeCells": 1447
+    },
+    {
+      "name": "1300000031",
+      "sourceMin": [
+        525.0,
+        1300.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -57.47463187609674,
+        61.11085679407961
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000031_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000031.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000031.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          512,
+          576
+        ],
+        "knownRejectedPatches": 1133,
+        "activeBefore": 2954,
+        "activeRemoved": 247,
+        "activeAfter": 2707,
+        "unknownPatches": 2963,
+        "unprovenRetainedActive": 2707,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1023,
+          "GSTS_ALL_BIT5": 1089,
+          "GSTS_ALL_BIT7_POINTS": 1084,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2963
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 158,
+          "GSTS_ALL_BIT5": 214,
+          "GSTS_ALL_BIT7_POINTS": 207
+        }
+      },
+      "activeCells": 2707
+    },
+    {
+      "name": "1300000032",
+      "sourceMin": [
+        400.0,
+        1425.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -57.49141680018306,
+        171.505302510109
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000032_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000032.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000032.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          576,
+          512
+        ],
+        "knownRejectedPatches": 1979,
+        "activeBefore": 2852,
+        "activeRemoved": 806,
+        "activeAfter": 2046,
+        "unknownPatches": 2117,
+        "unprovenRetainedActive": 2046,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1317,
+          "GSTS_ALL_BIT5": 1968,
+          "GSTS_ALL_BIT7_POINTS": 1343,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2117
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 147,
+          "GSTS_ALL_BIT5": 797,
+          "GSTS_ALL_BIT7_POINTS": 171
+        }
+      },
+      "activeCells": 2046
+    },
+    {
+      "name": "1300000033",
+      "sourceMin": [
+        525.0,
+        1425.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -53.899443045700764,
+        110.10605020218213
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000033_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000033.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000033.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          576,
+          576
+        ],
+        "knownRejectedPatches": 3302,
+        "activeBefore": 893,
+        "activeRemoved": 162,
+        "activeAfter": 731,
+        "unknownPatches": 794,
+        "unprovenRetainedActive": 731,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 3207,
+          "GSTS_ALL_BIT5": 3271,
+          "GSTS_ALL_BIT7_POINTS": 3247,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 794
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 70,
+          "GSTS_ALL_BIT5": 132,
+          "GSTS_ALL_BIT7_POINTS": 108
+        }
+      },
+      "activeCells": 731
+    },
+    {
+      "name": "1300000038",
+      "sourceMin": [
+        400.0,
+        1550.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -61.58693827725642,
+        935.8236057068743
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000038_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000038.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000038.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          640,
+          512
+        ],
+        "knownRejectedPatches": 1920,
+        "activeBefore": 2215,
+        "activeRemoved": 556,
+        "activeAfter": 1659,
+        "unknownPatches": 2176,
+        "unprovenRetainedActive": 1659,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1589,
+          "GSTS_ALL_BIT5": 1849,
+          "GSTS_ALL_BIT7_POINTS": 1686,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2176
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 333,
+          "GSTS_ALL_BIT5": 504,
+          "GSTS_ALL_BIT7_POINTS": 405
+        }
+      },
+      "activeCells": 1659
+    },
+    {
+      "name": "1300000039",
+      "sourceMin": [
+        525.0,
+        1550.0
+      ],
+      "size": 125.0,
+      "unityYRange": [
+        -50.25711451895927,
+        406.35996032654293
+      ],
+      "heightNormalAsset": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Grass/Blade/Textures/1300000039_HeightNormal.asset",
+      "mate": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000039.mate.rgba8",
+      "activeMask": "output/GreatSkyIslandCenter/Grass/TurfInstanced/1300000039.active.u8",
+      "nativeEligibility": {
+        "kind": "turf_blade",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          640,
+          576
+        ],
+        "knownRejectedPatches": 1195,
+        "activeBefore": 3044,
+        "activeRemoved": 476,
+        "activeAfter": 2568,
+        "unknownPatches": 2901,
+        "unprovenRetainedActive": 2568,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 950,
+          "GSTS_ALL_BIT5": 1137,
+          "GSTS_ALL_BIT7_POINTS": 1041,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2901
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 291,
+          "GSTS_ALL_BIT5": 428,
+          "GSTS_ALL_BIT7_POINTS": 362
+        }
+      },
+      "activeCells": 2568
+    }
+  ],
+  "patchSize": 1.953125,
+  "gridAnchor": [
+    -600,
+    300
+  ],
+  "drawDistance": 35,
+  "fadeStart": 25,
+  "fadeEnd": 35,
+  "sourceBladeTexture": "output/GreatSkyIslandCenter/Grass/Textures/GrassBladeAlb_Layer000.png",
+  "textureSRGB": false,
+  "nativeEligibility": {
+    "source": "work/great_sky_island/grass_deep/gsts/StartIslandGSTS.npz",
+    "flagsU16LESha256": "77b94b0c5737698362db7cbe196ae8b47a1f3f617c36a1a660bb465eb30db8e5",
+    "flagsShapeZX": [
+      1024,
+      1024
+    ],
+    "sourceAnchorXZ": [
+      -600.0,
+      300.0
+    ],
+    "sourceCellMeters": 1.953125,
+    "layerStageCounts": [
+      10,
+      5,
+      6
+    ],
+    "reasonBits": {
+      "GSTS_ALL_BIT4": 1,
+      "GSTS_ALL_BIT5": 2,
+      "GSTS_ALL_BIT7_POINTS": 4,
+      "SOURCE_UNAVAILABLE": 8,
+      "RUNTIME_INPUTS_REQUIRED": 16
+    },
+    "totals": {
+      "patches": 122880,
+      "knownRejectedPatches": 60589,
+      "activeBefore": 60991,
+      "activeRemoved": 8977,
+      "activeAfter": 52014,
+      "unknownPatches": 62291,
+      "unprovenRetainedActive": 52014,
+      "reasonCounts": {
+        "GSTS_ALL_BIT4": 55365,
+        "GSTS_ALL_BIT5": 59717,
+        "GSTS_ALL_BIT7_POINTS": 56701,
+        "SOURCE_UNAVAILABLE": 0,
+        "RUNTIME_INPUTS_REQUIRED": 62291
+      },
+      "removedActiveByReason": {
+        "GSTS_ALL_BIT4": 4714,
+        "GSTS_ALL_BIT5": 8313,
+        "GSTS_ALL_BIT7_POINTS": 5748
+      }
+    },
+    "evidence": "work/great_sky_island/grass_deep/stair_native/stats/Findings.json",
+    "nativeRVA": {
+      "update": "0xa51fe0",
+      "sceneConstructor": "0xffd5d8",
+      "genericBladeDraw": "0x1888ce8",
+      "genericCrossDraw": "0x188a9dc",
+      "turfBladeDraw": "0x7fd6ac"
+    },
+    "limitation": "Only sufficient rejection branches derived from original GSTS are applied. None/unknown candidates retain the existing coverage path; their visibility is not proved. Original Height/MATE/MapGrass streaming and GPU Mow/capture timing are not reconstructed by this mask."
+  },
+  "configuration": {
+    "file": "output/GreatSkyIslandCenter/Grass/TurfInstanced/TurfConfig.rgba32f",
+    "width": 128,
+    "height": 2,
+    "row0": "TopColor.rgb, Width",
+    "row1": "Height, DensityMin, DensityMax, DistributionType",
+    "materialResources": {
+      "0": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_020.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 1.0,
+          "DensityMin": 0.0,
+          "DistributionType": 0,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.07999999821186066,
+            "G": 0.25,
+            "R": 0.15000000596046448
+          },
+          "Width": 0.019999999552965164
+        }
+      },
+      "5": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_000.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.6000000238418579,
+          "DensityMin": 0.30000001192092896,
+          "DistributionType": 3,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.07699999958276749,
+            "G": 0.3140000104904175,
+            "R": 0.18700000643730164
+          },
+          "Width": 0.012000000104308128
+        }
+      },
+      "6": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_004.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.18000000715255737,
+          "DensityMin": 0.0,
+          "DistributionType": 3,
+          "Height": 0.11999999731779099,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.1720000058412552,
+            "G": 0.28299999237060547,
+            "R": 0.3240000009536743
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "8": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_002.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.12999999523162842,
+          "DensityMin": 0.0,
+          "DistributionType": 2,
+          "Height": 0.20000000298023224,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.800000011920929,
+            "G": 0.800000011920929,
+            "R": 0.800000011920929
+          },
+          "Width": 0.017000000923871994
+        }
+      },
+      "11": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_001.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.25,
+          "DensityMin": 0.0,
+          "DistributionType": 3,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.02800000086426735,
+            "G": 0.2199999988079071,
+            "R": 0.10000000149011612
+          },
+          "Width": 0.012000000104308128
+        }
+      },
+      "14": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_048.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.10000000149011612,
+          "DensityMin": 0.0,
+          "DistributionType": 0,
+          "Height": 0.10999999940395355,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.003000000026077032,
+            "G": 0.08900000154972076,
+            "R": 0.07500000298023224
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "32": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_018.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.3499999940395355,
+          "DensityMin": 0.009999999776482582,
+          "DistributionType": 0,
+          "Height": 0.1599999964237213,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.009999999776482582,
+            "G": 0.07999999821186066,
+            "R": 0.07000000029802322
+          },
+          "Width": 0.01600000075995922
+        }
+      },
+      "39": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_049.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.20000000298023224,
+          "DensityMin": 0.0,
+          "DistributionType": 3,
+          "Height": 0.07999999821186066,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.05000000074505806,
+            "G": 0.10999999940395355,
+            "R": 0.05999999865889549
+          },
+          "Width": 0.02500000037252903
+        }
+      },
+      "40": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_049.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.20000000298023224,
+          "DensityMin": 0.0,
+          "DistributionType": 3,
+          "Height": 0.07999999821186066,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.05000000074505806,
+            "G": 0.10999999940395355,
+            "R": 0.05999999865889549
+          },
+          "Width": 0.02500000037252903
+        }
+      },
+      "41": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_010.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 1.0,
+          "DensityMin": 0.0,
+          "DistributionType": 1,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.05999999865889549,
+            "G": 0.20000000298023224,
+            "R": 0.10000000149011612
+          },
+          "Width": 0.029999999329447746
+        }
+      },
+      "42": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_023.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 1.0,
+          "DensityMin": 0.0,
+          "DistributionType": 1,
+          "Height": 0.07999999821186066,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.03999999910593033,
+            "G": 0.11999999731779099,
+            "R": 0.10000000149011612
+          },
+          "Width": 0.02500000037252903
+        }
+      },
+      "43": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_008.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.550000011920929,
+          "DensityMin": 0.0,
+          "DistributionType": 0,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.10000000149011612,
+            "G": 0.18000000715255737,
+            "R": 0.20999999344348907
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "47": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_001.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.25,
+          "DensityMin": 0.0,
+          "DistributionType": 3,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.02800000086426735,
+            "G": 0.2199999988079071,
+            "R": 0.10000000149011612
+          },
+          "Width": 0.012000000104308128
+        }
+      },
+      "52": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_001.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.25,
+          "DensityMin": 0.0,
+          "DistributionType": 3,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.02800000086426735,
+            "G": 0.2199999988079071,
+            "R": 0.10000000149011612
+          },
+          "Width": 0.012000000104308128
+        }
+      },
+      "53": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_002.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.12999999523162842,
+          "DensityMin": 0.0,
+          "DistributionType": 2,
+          "Height": 0.20000000298023224,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.800000011920929,
+            "G": 0.800000011920929,
+            "R": 0.800000011920929
+          },
+          "Width": 0.017000000923871994
+        }
+      },
+      "54": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_002.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.12999999523162842,
+          "DensityMin": 0.0,
+          "DistributionType": 2,
+          "Height": 0.20000000298023224,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.800000011920929,
+            "G": 0.800000011920929,
+            "R": 0.800000011920929
+          },
+          "Width": 0.017000000923871994
+        }
+      },
+      "56": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_008.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.550000011920929,
+          "DensityMin": 0.0,
+          "DistributionType": 0,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.10000000149011612,
+            "G": 0.18000000715255737,
+            "R": 0.20999999344348907
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "58": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_006.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.6000000238418579,
+          "DensityMin": 0.4000000059604645,
+          "DistributionType": 1,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.050999999046325684,
+            "G": 0.11100000143051147,
+            "R": 0.07199999690055847
+          },
+          "Width": 0.012000000104308128
+        }
+      },
+      "62": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_008.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.550000011920929,
+          "DensityMin": 0.0,
+          "DistributionType": 0,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.10000000149011612,
+            "G": 0.18000000715255737,
+            "R": 0.20999999344348907
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "67": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_015.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 1.0,
+          "DensityMin": 0.03999999910593033,
+          "DistributionType": 0,
+          "Height": 0.07999999821186066,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.08900000154972076,
+            "G": 0.10980399698019028,
+            "R": 0.10100000351667404
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "69": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_031.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 1.0,
+          "DensityMin": 0.0,
+          "DistributionType": 1,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.054999999701976776,
+            "G": 0.17800000309944153,
+            "R": 0.10999999940395355
+          },
+          "Width": 0.02500000037252903
+        }
+      },
+      "73": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_036.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.4000000059604645,
+          "DensityMin": 0.0,
+          "DistributionType": 0,
+          "Height": 0.03999999910593033,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.06499999761581421,
+            "G": 0.3100000023841858,
+            "R": 0.18700000643730164
+          },
+          "Width": 0.014000000432133675
+        }
+      },
+      "77": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_024.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 1.0,
+          "DensityMin": 0.019999999552965164,
+          "DistributionType": 0,
+          "Height": 0.07999999821186066,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.061000000685453415,
+            "G": 0.20399999618530273,
+            "R": 0.12999999523162842
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "78": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_008.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.550000011920929,
+          "DensityMin": 0.0,
+          "DistributionType": 0,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.10000000149011612,
+            "G": 0.18000000715255737,
+            "R": 0.20999999344348907
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "79": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_054.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 1.0,
+          "DensityMin": 0.07999999821186066,
+          "DistributionType": 0,
+          "Height": 0.10000000149011612,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.019999999552965164,
+            "G": 0.13500000536441803,
+            "R": 0.05999999865889549
+          },
+          "Width": 0.019999999552965164
+        }
+      },
+      "80": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_037.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.10000000149011612,
+          "DensityMin": 0.0,
+          "DistributionType": 0,
+          "Height": 0.12999999523162842,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 0.800000011920929,
+            "B": 0.027000000700354576,
+            "G": 0.01600000075995922,
+            "R": 0.06499999761581421
+          },
+          "Width": 0.029999999329447746
+        }
+      },
+      "85": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_038.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.44999998807907104,
+          "DensityMin": 0.0,
+          "DistributionType": 3,
+          "Height": 0.05999999865889549,
+          "IsEdgeDensity": false,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.1080000028014183,
+            "G": 0.2709999978542328,
+            "R": 0.23899999260902405
+          },
+          "Width": 0.012000000104308128
+        }
+      },
+      "91": {
+        "vegeSet": "Grass/ResVegeSet/SkyIslandVege_001.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.800000011920929,
+          "DensityMin": 0.10000000149011612,
+          "DistributionType": 1,
+          "Height": 0.11999999731779099,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.0,
+            "G": 0.20000000298023224,
+            "R": 0.29019609093666077
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "99": {
+        "vegeSet": "Grass/ResVegeSet/Prequel_052.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.800000011920929,
+          "DensityMin": 0.0,
+          "DistributionType": 1,
+          "Height": 0.07000000029802322,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.019999999552965164,
+            "G": 0.054999999701976776,
+            "R": 0.07000000029802322
+          },
+          "Width": 0.02500000037252903
+        }
+      },
+      "100": {
+        "vegeSet": "Grass/ResVegeSet/SkyIslandVege_001.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.800000011920929,
+          "DensityMin": 0.10000000149011612,
+          "DistributionType": 1,
+          "Height": 0.11999999731779099,
+          "IsEdgeDensity": true,
+          "IsUniformDistribution": true,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.0,
+            "G": 0.20000000298023224,
+            "R": 0.29019609093666077
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "104": {
+        "vegeSet": "Grass/ResVegeSet/MinusField_004.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.10000000149011612,
+          "DistributionType": 1,
+          "Height": 0.10000000149011612,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.2666667103767395,
+            "G": 0.30980390310287476,
+            "R": 0.23529410362243652
+          },
+          "Width": 0.019999999552965164
+        }
+      },
+      "106": {
+        "vegeSet": "Grass/ResVegeSet/MinusField_003.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.550000011920929,
+          "DistributionType": 1,
+          "Height": 0.15000000596046448,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.3803921937942505,
+            "G": 0.250980406999588,
+            "R": 0.18431369960308075
+          },
+          "Width": 0.014999999664723873
+        }
+      },
+      "108": {
+        "vegeSet": "Grass/ResVegeSet/MinusField_005.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.4000000059604645,
+          "DensityMin": 0.0,
+          "DistributionType": 1,
+          "Height": 0.15000000596046448,
+          "IsUniformDistribution": false,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.20000000298023224,
+            "G": 0.12941180169582367,
+            "R": 0.2588235139846802
+          },
+          "Width": 0.013000000268220901
+        }
+      },
+      "110": {
+        "vegeSet": "Grass/ResVegeSet/MinusField_001.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.15000000596046448,
+          "DistributionType": 1,
+          "Height": 0.20000000298023224,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.6352940797805786,
+            "G": 0.6352940797805786,
+            "R": 0.6823530197143555
+          },
+          "Width": 0.019999999552965164
+        }
+      },
+      "111": {
+        "vegeSet": "Grass/ResVegeSet/MinusField_002.game__grass__ResVegeSet.bgyml",
+        "turf": {
+          "DensityMax": 0.10000000149011612,
+          "DistributionType": 1,
+          "Height": 0.15000000596046448,
+          "TopColor": {
+            "A": 1.0,
+            "B": 0.43137261271476746,
+            "G": 0.2549020051956177,
+            "R": 0.384313702583313
+          },
+          "Width": 0.019999999552965164
+        }
+      }
+    }
+  },
+  "densityField": {
+    "file": "output/GreatSkyIslandCenter/Grass/TurfInstanced/selection0.u8",
+    "width": 64,
+    "height": 64,
+    "worldPeriod": 125,
+    "sha256": "138516fcbbf2aa921d35c91dc5c79ef97a0a0555e8a6d37f82cc4ce7503fca2e"
+  },
+  "attributes": {
+    "position": "original normalized root.xz, source X/Z row order",
+    "uv0": "native width remap [0,1,.5], native length [0,0,1]; no PNG V flip on numeric profiles",
+    "uv1": "native Gaussian inputs from original rootHalf.zw",
+    "uv2": "all four original per-leaf uint8 random channels normalized by255"
+  },
+  "nativeEvidence": [
+    "work/great_sky_island/grass_deep/implementation/turf/TurfMeshREA.json",
+    "work/great_sky_island/grass_deep/implementation/turf/TurfInitREA.json",
+    "work/great_sky_island/grass_deep/implementation/turf/TurfDensityFieldsREA.json"
+  ],
+  "limitations": [
+    "Native base spacing1.953125 and grid anchor(-600,300) are source-bound. All first-pool leaves are retained without stride thinning.",
+    "Original GSTS generic-invalid branches and stage4 bit5 Turf mask reject known-invalid layer0 patches. Unknown candidates retain existing MATE/height coverage and are not proved visible.",
+    "Runtime source index subrange/checker/mirrored pool selection is approximated by per-patch parity and leaf probability.",
+    "Density=Dmin+(Dmax-Dmin)*original selection0 field(sourceXZ/125), then*.8, compared to original leaf random.w. Field world phase125m is an explicit preview adapter.",
+    "MATE nearest samples retain both IDs, weights and high bits. Hidden/cave regions are excluded; live cave/eco/GrassField/Mow surface queries are not recreated.",
+    "Height/normal assets are reused from the generic Blade import. Numeric source rows increase Z and are not PNG flipped.",
+    "25-35m fade is a preview distance carrier. Full source pools are drawn only near the camera to keep memory independent of island area.",
+    "Original isolated ARM64 pool generation uses host libm with stripped trig interpreted as cos; no live game-frame capture is claimed."
+  ]
+}

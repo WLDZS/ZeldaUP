@@ -29,9 +29,15 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _CameraMetric: 0.46631
     - _Cutoff: 0.5
-    - _FadeEnd: 120
-    - _FadeStart: 80
+    - _DirectLightScale: 0.11111111
+    - _FadeEnd: 50.8
+    - _FadeInEnd: 15.51
+    - _FadeInStart: 8
+    - _FadeStart: 30.8
+    - _ModuleHeight: 1.56
+    - _WindStrength: 0
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

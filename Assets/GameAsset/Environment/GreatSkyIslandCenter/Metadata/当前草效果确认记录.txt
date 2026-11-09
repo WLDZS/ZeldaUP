@@ -1,0 +1,22 @@
+当前草效果确认记录（2026-11-08）
+
+用户确认“现在好很多了，就这样吧”。本次到此停止，不继续调整已导入的外观和分布。
+
+当前已导入
+原GSTS分层资格：Blade layer0单格bit4/四角bit7；Turf另有bit5；Cross layer2整4×4与五点判断。未知条件不伪装为原版可见。
+原低4bit quarter Mow.G：半径.75、值4、MIN混合。Blade按原randomXY偏移采样；静态Cross每顶点采连续G。
+Blade保留原MowS世界格点相位、UNORM8与原双线性采样。原采样器与S/L选择有REA和原ARM64执行证据。
+旧Unity renderMesh点射线排草已不参与渲染，相关临时mask资产清理不改变效果。
+
+验证与边界
+24个原始阶梯漏点在真实Blade/Turf组件activeMask中全部拒绝；仍保留52582/52014个候选格，未全清。
+原S相位下两个具体阶梯/路面例子的完整顶点均低于实际石面。左前石块例子仍有约.27m穿面；反例保留，不声称全岛已无穿草或整体1:1。
+最近一次实际Unity完整截图检查为0 Shader error、0 missing materials；相位更新后另有已保存材质/纹理字节核对。后续全量scene重扫曾因Editor进入Play终止，没有为测试打断用户运行。
+
+未继续实装
+Cross改用原S纹理格点的离线导出未导入，当前源导出已对齐获确认的连续场资产（248912 clumps / 1018839 vertices / 521015 triangles）。
+原GrassLie物理body压草链、MowL→S重印历史、完整CPU索引前后缀与cachedDistance、完整原Blade弯折有研究记录；未以猜测规则继续改变当前效果。
+
+证据
+work/great_sky_island/grass_deep/stair_native/stats、capture、mow_phase、lie、current、view。
+所有REA会话均已导出证据并关闭。初始原NSO SHA256为529c01b70ac0ecc4c6c7aed73be7f998d5e3680a5b657712409cb1bb1980133b。

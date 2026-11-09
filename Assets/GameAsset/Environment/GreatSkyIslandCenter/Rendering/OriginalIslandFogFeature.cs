@@ -6,8 +6,12 @@ namespace Zelda.OriginalPreview
     {
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
         {
-            if (OriginalIslandToneFeature.IsIslandCamera(renderingData.cameraData.camera))
-                base.AddRenderPasses(renderer, ref renderingData);
+            var bindings = OriginalIslandFogBindings.ForCamera(renderingData.cameraData.camera);
+            if (!bindings || !bindings.Parameters) return;
+            var material = passMaterial;
+            passMaterial = bindings.Parameters;
+            try { base.AddRenderPasses(renderer, ref renderingData); }
+            finally { passMaterial = material; }
         }
     }
 }

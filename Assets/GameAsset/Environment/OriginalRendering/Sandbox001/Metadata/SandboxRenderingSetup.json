@@ -1,0 +1,165 @@
+{
+  "scene": "Assets/GameAsset/Scenes/sandBox001.unity",
+  "sky": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Materials/OriginalSkyNative.mat",
+  "fog": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Materials/OriginalScatterFog.mat",
+  "tone": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Materials/OriginalHdrCompose.mat",
+  "sourceSunDirectionAdapter": [
+    0.39380682,
+    0.6691307,
+    -0.6302225
+  ],
+  "unitySunIntensity": 9.0,
+  "rendererAssets": [
+    {
+      "path": "Assets/Settings/PC_Renderer.asset",
+      "fogFeatures": 1,
+      "toneFeatures": 1
+    },
+    {
+      "path": "Assets/Settings/Mobile_Renderer.asset",
+      "fogFeatures": 1,
+      "toneFeatures": 1
+    }
+  ],
+  "nativeProfile": "BeginningSkyClimate / Noon",
+  "limitations": "Corrected native sky/scatter/HDR, field_hybrid background response, material GBuffer encoding and Product system character-main equations are ported. Unity carries geometry, scene-depth neighborhood sampling, shadows, camera transforms and cubemap filtering. Source half-depth filtering, per-frame shadow/cube statistics, original FX, bloom and live climate/quest changes are not reproduced. Source constructor statistics and neutral volume/height inputs are explicit controlled states. No original runtime frame was captured, so this is not a pixel-exact image-equivalence claim.",
+  "characterLighting": {
+    "cube": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Lighting/OriginalSkyReflectionHDR.asset",
+    "cubeFormat": "R16G16B16A16_SFloat",
+    "model": "AglShader scene_shading_analyzer STEP0, native constructor defaults, mip 3 samples",
+    "mainLight": {
+      "rgb": [
+        9.0,
+        8.294121,
+        6.74118
+      ],
+      "paletteColor": {
+        "A": 0.0,
+        "B": 0.749019980430603,
+        "G": 0.9215689897537231,
+        "R": 1.0
+      },
+      "paletteIntensity": 9.0,
+      "units": "Native Env[5] = source DiffuseColor * Intensity; no gamma conversion or division by PI",
+      "cpuEvidence": "0xb27284 palette evaluate; 0xb2ef50 directional light update; 0x707d20 RGB upload; 0xe41b38 field6 offset80 = Env[5]",
+      "runtimeState": "BeginningSkyClimate Noon, neutral weather/demo/global color modifiers; not a captured original runtime frame"
+    },
+    "cameraCarrier": "Unity cameraToWorldMatrix for cGSysCtxInvView. Native FovyParam CPU layout is confirmed: (aspect*tan(fovy/2),tan(fovy/2),fovyRadians,0); actual Unity projection supplies positive inverse scales and 2*atan(y).",
+    "skyVisibility": 1,
+    "shadowBias": 1,
+    "shadowStatistics": "SSBO20/21=1 are source constructor initial values; native GPU STEP1 shadow-statistics feedback is not reproduced",
+    "baseLightRatio": 1,
+    "sceneAdjust": [
+      1,
+      1,
+      1
+    ],
+    "cubeSixAxisMean": [
+      1.4860433,
+      1.8600565,
+      1.8938395
+    ],
+    "sourceMeanLuminance": 1.7519428,
+    "ambientTopAtMainCamera": [
+      0.059984352,
+      0.2800526,
+      0.7956997
+    ],
+    "ambientBottomAtMainCamera": [
+      1.4838457,
+      2.0201743,
+      1.2312272
+    ],
+    "materialCount": 23,
+    "deferredFamilies": [
+      "skin",
+      "hair",
+      "eye",
+      "cloth/ornaments/markings",
+      "metal"
+    ],
+    "sourcePrograms": "system.Product: exact SystemModel.DeferredMain main selections3/6/12/15/18, gsys_deferred_shading_type0; local GBuffer payload replayed in Unity ForwardOnly",
+    "blend": "Native One/SrcAlpha: MainRGB + MainAlpha * G5Emission for this sandbox without original world FX",
+    "specSrtBoundary": "Source p_tex_srt3 scales and rotations retained. CPU Maya SRT center/order and NVN cubemap seam filtering remain Unity adapters.",
+    "nativeMathAudit": "Earlier forward GLSL parity is withdrawn as native-GPU evidence: its local GLSL emitter omitted parentheses around negation. Corrected Product deferred programs and payload codec are the implementation authority."
+  },
+  "backgroundLighting": {
+    "materials": [
+      {
+        "source": "Assets/GameAsset/Environment/Materials/DarkStone.mat",
+        "clone": "Assets/GameAsset/Environment/OriginalRendering/Sandbox001/Materials/DarkStone.mat",
+        "shader": "Zelda/Original/Sandbox Surface",
+        "cubeApplied": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Lighting/OriginalSkyReflectionHDR.asset",
+        "factorsApplied": [
+          0.44406104,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "source": "Assets/GameAsset/Environment/Materials/WarmStone.mat",
+        "clone": "Assets/GameAsset/Environment/OriginalRendering/Sandbox001/Materials/WarmStone.mat",
+        "shader": "Zelda/Original/Sandbox Surface",
+        "cubeApplied": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Lighting/OriginalSkyReflectionHDR.asset",
+        "factorsApplied": [
+          0.44406104,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "source": "Assets/GameAsset/Environment/Materials/CheckerGrid.mat",
+        "clone": "Assets/GameAsset/Environment/OriginalRendering/Sandbox001/Materials/CheckerGrid.mat",
+        "shader": "Zelda/Original/Sandbox Surface",
+        "cubeApplied": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Lighting/OriginalSkyReflectionHDR.asset",
+        "factorsApplied": [
+          0.44406104,
+          0.5,
+          1.0
+        ]
+      }
+    ],
+    "renderersReassigned": 0,
+    "connectedSceneRenderers": 17,
+    "environmentFactors": [
+      0.44406104,
+      0.5,
+      1.0,
+      0.0
+    ],
+    "hemiTop": [
+      0.16180466,
+      0.16180466,
+      0.16180466
+    ],
+    "hemiBottom": [
+      0.7716984,
+      0.7716984,
+      0.7716984
+    ],
+    "ambient": "Source environment_renderer_env_02 + scene_shading_analyzer STEP0, neutral environment masks and native constructor defaults",
+    "boundaries": "Test surface assets are clones. Field_hybrid main diffuse/specular and corrected environment equations are ported; geometry, shadow maps and cubemap filtering are Unity carriers. GPU cube-response statistics use source constructor state0; no-local-light layers0/1=0. This is not an original-frame image-equivalence claim."
+  },
+  "sharedConfiguration": {
+    "referenceScene": "Assets/GameAsset/Scenes/w.unity",
+    "sameRenderSettings": true,
+    "sameSunDirectionAndRenderingParameters": true,
+    "sameBindingParameters": true,
+    "sharedVolumeProfile": "Assets/GameAsset/Environment/GreatSkyIslandCenter/Lighting/OriginalPostProcessing.asset",
+    "alignmentReport": "work/validation/sandbox_native_render/EnvironmentAlignment.json"
+  },
+  "brightnessCalibration": {
+    "exposureCompensationEV": -1.0,
+    "stage": "Linear HDR scene color before native HDR compose; shared by both scenes",
+    "purpose": "Explicit Unity visual calibration from user feedback; not an original runtime exposure measurement",
+    "nativeInputLightingChanged": false
+  },
+  "characterSunlightCalibration": {
+    "scale": 0.6,
+    "materialCount": 23,
+    "stage": "Character-only SceneAdjust main-light multiplier",
+    "purpose": "Explicit Unity visual calibration; not an original runtime measurement",
+    "actorAmbientInputChanged": false,
+    "sharedAcrossScenes": true
+  }
+}

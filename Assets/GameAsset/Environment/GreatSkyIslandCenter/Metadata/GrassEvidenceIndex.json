@@ -1,0 +1,738 @@
+{
+  "sources": [
+    {
+      "path": "work/research/OriginalLocomotion/main.uncompressed.nso",
+      "sha256": "529c01b70ac0ecc4c6c7aed73be7f998d5e3680a5b657712409cb1bb1980133b"
+    },
+    {
+      "path": "work/romfs/Pack/Grass.pack.zs",
+      "sha256": "d0751d0e95dbfe287ce7123cc8b93c348aa67503b12e0a7758d8c308d26e95d6"
+    },
+    {
+      "path": "work/romfs/TerrainArc/StartIsland.tscb",
+      "sha256": "ccb39593706b85a9efd8e52004f56a4cab4745fab9f8b8642f76286341db9af3"
+    },
+    {
+      "path": "work/romfs/Shader/grass.Product.100.product.Nin_NX_NVN.bfsha.zs",
+      "sha256": "a6282c4fbe9ad244eab2dce4f7c5c7db60f6985b290acd78e8dc4c90b13180b9"
+    }
+  ],
+  "REAQueries": [
+    {
+      "path": "work/great_sky_island/grass_deep/gpu/BladeMeshREA.json",
+      "sha256": "9cdf8b6b72fe127bb62b40a35160bd7d12f8e724c5cee6c2227fb7af2cbebf20",
+      "evidenceId": "ev_811fb75db5777694f0a87efd7e711b97aa55b2cd4b0ef13e83264265f37ab420",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x118c064"
+        ]
+      },
+      "target": {
+        "name": "GrassBladeCPUMesh.elf",
+        "digest": {
+          "sha256": "abac8c3c13fade0b29ea020f2d94b4a7f36697173a50b8d2dae46a578aae5ae4"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gpu/GrassBladeCPUMesh.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gpu/BuildGeometryREA.json",
+      "sha256": "4353df9852fdccb42ec52377506c6c9509ee9a5d02aea2e98ce0aa4a0d68af04",
+      "evidenceId": "ev_236f61385fa7865ca5ed661dd98e7ec4376c99c902208bf99b0a2a410d6993d9",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0xf6c8b8",
+          "0x188a6f4",
+          "0x188ba70",
+          "0x277a7b0",
+          "0x277b058",
+          "0xf42dc0",
+          "0x277b5bc"
+        ]
+      },
+      "target": {
+        "name": "GrassGeometryBuild.elf",
+        "digest": {
+          "sha256": "c7cac0168ebe44fa4e4aa2854251d590aac474154e5bdac61e86f8da8c8e3e13"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gpu/GrassGeometryBuild.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gpu/CPUProceduralMeshREA.json",
+      "sha256": "13b346c428517e4ea7f18d521ba4a249f74044966cb9339ab7aa8f8668be98ea",
+      "evidenceId": "ev_c9317039b171e130d7682fcb5fe99d465a7a52ee2b0ff0aad8cab0c8497c6a4e",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x1894c50",
+          "0x1896068"
+        ]
+      },
+      "target": {
+        "name": "GrassCPUProceduralMesh.elf",
+        "digest": {
+          "sha256": "cfbf1cd6dd5bf1e4d3c85dc9e704448eb5d10d6f89288b03857feaa5072ec111"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gpu/GrassCPUProceduralMesh.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gpu/GeometryCallbacksREA.json",
+      "sha256": "329cc438237f380f545f7558e2a6b54d21feffc057f261e4716ce67e75622184",
+      "evidenceId": "ev_596debe621961f8f289305d8d78d70f72c2893c9cbc40295df51fe5730f59b8c",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0xa50f64",
+          "0xd001c4"
+        ]
+      },
+      "target": {
+        "name": "GrassGeometryCallbacks.elf",
+        "digest": {
+          "sha256": "cac0308768aaf27120a508cad961d45f7fa55a1b3aa3cc1eaad72ba22c791654"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gpu/GrassGeometryCallbacks.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gpu/MeshSubmitREA.json",
+      "sha256": "1956ee94329f90377357ba3079e98f01d963134e11cbe030b32bfa0239394351",
+      "evidenceId": "ev_61fc5b8827f7443a624deb3797c734bb9bd78c39b07865a1d3075457ef7b21e8",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x188b538",
+          "0x188b65c",
+          "0x1889908",
+          "0x188c7c8"
+        ]
+      },
+      "target": {
+        "name": "GrassMeshSubmit.elf",
+        "digest": {
+          "sha256": "203949f3c3194d7f88417c61c94cbdd9a68cedad5e61c690476855ee28d18beb"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gpu/GrassMeshSubmit.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gpu/PointDistributionREA.json",
+      "sha256": "3939e0d7aaf6ddd78dbb987caab1b0e76cb06d68c9f1e63bea8508b950a77ae6",
+      "evidenceId": "ev_ab08ca1835a71654937f4f7ac557d9f7ab4adbe66b2eb7a8a7eacbef1af70303",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x118c8f8",
+          "0x10f75fc"
+        ]
+      },
+      "target": {
+        "name": "GrassCPUProceduralMesh.elf",
+        "digest": {
+          "sha256": "cfbf1cd6dd5bf1e4d3c85dc9e704448eb5d10d6f89288b03857feaa5072ec111"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gpu/GrassCPUProceduralMesh.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gpu/TypeNamesREA.json",
+      "sha256": "1ac65e4d169f2e9662acf94c086ebcc6caba34fb5529bb0d131f177d9dae106c",
+      "evidenceId": "ev_87a7e1af45384b0835a412cd02c7050c2b83bfd6d1f845ac6f567f0f6b164316",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x277acc4",
+          "0x277b048",
+          "0x277b52c",
+          "0x277b5a4",
+          "0x277b77c"
+        ]
+      },
+      "target": {
+        "name": "GrassTypeConstructors.elf",
+        "digest": {
+          "sha256": "1a5292313730ab4a5a84bc6256ba7b17e5ce41b867e82102534d868cdfd35126"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gpu/GrassTypeConstructors.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gsts/ActualDecodeREA.json",
+      "sha256": "8159c0f71292b090fd04d9e7cf88c2d1404ecbf7425d45c69f02401c1c08fee6",
+      "evidenceId": "ev_07ceba0a5fbb1ee673198990c5a6911d2c4e5835e9ebb6a78566a3f469f81e3c",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0xa51fe0",
+          "0xa51ebc"
+        ]
+      },
+      "target": {
+        "name": "StatsConsumers.elf",
+        "digest": {
+          "sha256": "14715be351fef827bfae471de82a59ad26cb4dfc9098b6c1244eedd1e51ccbe6"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gsts/StatsConsumers.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gsts/ConsumersREA.json",
+      "sha256": "66e83e1bd5a86e4e4ebafd1f7d5724bfffcfa21755ca7058d17935c53967eca8",
+      "evidenceId": "ev_89f76c688e32d9bc7616ccac48aae79c6fed1b72f4436fd6683ab493380c7fa3",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x189ecf0",
+          "0xa50f64",
+          "0xa79b90"
+        ]
+      },
+      "target": {
+        "name": "StatsConsumers.elf",
+        "digest": {
+          "sha256": "14715be351fef827bfae471de82a59ad26cb4dfc9098b6c1244eedd1e51ccbe6"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gsts/StatsConsumers.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gsts/GSTSEvaluateHelpersREA.json",
+      "sha256": "0832037fb150f2940eb122ba54c5dfce1724dc4c81c12620ea833d74ece0dde8",
+      "evidenceId": "ev_d67a445621f2f2dc8cf55418b59264b77f11e616a56b07f5445707210fcca4a7",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0xa59ddc",
+          "0xa59fd4"
+        ]
+      },
+      "target": {
+        "name": "GSTSEvaluate.elf",
+        "digest": {
+          "sha256": "f24244c92e99d22f95b4da822085a21ec57c864f8847055249a93ab38611df94"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gsts/GSTSEvaluate.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gsts/GSTSEvaluateREA.json",
+      "sha256": "99a43812c49cbe048c7574928612fd933cbc83aa01778225d124cab8a460aed5",
+      "evidenceId": "ev_942f3030e682d80256fea7c9ced9be3b5cb15303e0254fb2b3701174f7044d8c",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0xa59514",
+          "0xa58534"
+        ]
+      },
+      "target": {
+        "name": "GSTSEvaluate.elf",
+        "digest": {
+          "sha256": "f24244c92e99d22f95b4da822085a21ec57c864f8847055249a93ab38611df94"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gsts/GSTSEvaluate.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gsts/GSTSHelpersREA.json",
+      "sha256": "67be88c5d36a2acde377113615520ccf333e4407cf2de4b24e3c72b6573b7dbc",
+      "evidenceId": "ev_5cffeb12df87b6e12809160ff08ed1262b6289ae01265c84acc6651e731ca9b4",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0xa581c4",
+          "0xa582b0",
+          "0xa58614"
+        ]
+      },
+      "target": {
+        "name": "GSTSDecode.elf",
+        "digest": {
+          "sha256": "121b19a15643be873f9ad56020a99150fe26ae1533f5d61e415cf88362384012"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gsts/GSTSDecode.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gsts/RecordWalkerREA.json",
+      "sha256": "1e599120add5ff46d7c679a6255a2dc05ff1ccfccf4369730bfc27a18f8aa22f",
+      "evidenceId": "ev_cf1fe03b89d66470a74f048d9133f2106b4265cf9738d843480136e305575aea",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0xa7bc1c",
+          "0xa7a604"
+        ]
+      },
+      "target": {
+        "name": "StatsConsumers.elf",
+        "digest": {
+          "sha256": "14715be351fef827bfae471de82a59ad26cb4dfc9098b6c1244eedd1e51ccbe6"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gsts/StatsConsumers.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/gsts/SampleHelpersREA.json",
+      "sha256": "708ae471e7b25b583adabaf539a88b7bbb240dc35845d77858913a856ca98dba",
+      "evidenceId": "ev_b0669b9d99281817ada184d98e8d77af57f7d30215bb182c61961e45cbe01c82",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x95f90c",
+          "0x189f150"
+        ]
+      },
+      "target": {
+        "name": "StatsConsumers.elf",
+        "digest": {
+          "sha256": "14715be351fef827bfae471de82a59ad26cb4dfc9098b6c1244eedd1e51ccbe6"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/gsts/StatsConsumers.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/map/TerrainRenderConsumerREA.json",
+      "sha256": "183e4dd0976a35dac387f500e8414cd51a124ac9bb6c46c0db8cd596cc9ac495",
+      "evidenceId": "ev_58fa9d3708691a0b39ae92ac9169de2f9ac26071dc05ca613e56e0d0ad895829",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x19de198",
+          "0x100b7e0"
+        ]
+      },
+      "target": {
+        "name": "TerrainRenderConsumer.elf",
+        "digest": {
+          "sha256": "c815b7b921b7a0356d2025e102555d93171c9f15381a166174aaeec281d7c072"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/map/TerrainRenderConsumer.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/map/TerrainSceneAndTurfREA.json",
+      "sha256": "d5510712aa01f4ef7fc9b126f71cc55df80a6e4b9dba7bf2f370e6e7d7daa022",
+      "evidenceId": "ev_2eaea4e28fe010765a4f55a3efb8e246a47b08a1338ba01b454625fcedba2a4f",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x1ebe558",
+          "0x208c95c",
+          "0x277898c"
+        ]
+      },
+      "target": {
+        "name": "TerrainSceneAndTurf.elf",
+        "digest": {
+          "sha256": "b8775b5981dfe780143dff1646b40a5e36ff962ea05e2c6fc197b6221fb0bdba"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/map/TerrainSceneAndTurf.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/runtime/FactoryREA.json",
+      "sha256": "b096907e55a66207faf2c920f1a5d8bda15374e22027431254c34604e92e8113",
+      "evidenceId": "ev_f9f71c65590b9fcb4a2bebb12b9bf213a6db7c320b804aeb9fdd3e49c6a4980e",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0xfcc340",
+          "0xfcc6e8"
+        ]
+      },
+      "target": {
+        "name": "GrassModule.elf",
+        "digest": {
+          "sha256": "6c0bd0f9761fdcbdf54e09e47b839d9742303677ba5043f3eed32eeef5728eb4"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/runtime/GrassModule.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/runtime/ForestFallbackREA.json",
+      "sha256": "0db1b557e116b292d77af03935df012b39c61ebddb2f257bef9d61c9a7accb48",
+      "evidenceId": "ev_763e717512c1aed94b9bc1a033ff9b8f732643d7c1c1b511eb674ec52c921ea0",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x27733d4"
+        ]
+      },
+      "target": {
+        "name": "ForestFallback.elf",
+        "digest": {
+          "sha256": "77cad0bfba819cf6a44c92f9a122d5f3f458d7992d3d0c8cbc17cf5ebb4ff6e3"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/runtime/ForestFallback.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/runtime/GrassFactoryCompleteREA.json",
+      "sha256": "e282227102709dff0e92bc885f76787b04a5028a18e1d82ca36ebfd82a0b804d",
+      "evidenceId": "ev_2a59b528891b150c61cde5f1dd7461f4186d1d5cd6dcd7ee6f3929823eb277cf",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0xfcc340",
+          "0xfcc5e0"
+        ]
+      },
+      "target": {
+        "name": "GrassFactory.elf",
+        "digest": {
+          "sha256": "7d942c49b80c4e983199aa3cb0c4ce0f0affe03c635dab6b69ad489ced84c843"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/runtime/GrassFactory.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/runtime/GrassModuleREA.json",
+      "sha256": "31a3b7eb93ea019c35828f00d1b364016ffc6a29394822281f25de145649fbd0",
+      "evidenceId": "ev_44b5f2eb1f80fea6bcf91b2fdb240ea0ad8c38cb325f132d84479c04d0c6a01a",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0xfcc200",
+          "0xfcbe88",
+          "0xdcacd0"
+        ]
+      },
+      "target": {
+        "name": "GrassModule.elf",
+        "digest": {
+          "sha256": "6c0bd0f9761fdcbdf54e09e47b839d9742303677ba5043f3eed32eeef5728eb4"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/runtime/GrassModule.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/runtime/GrassResourceFieldsREA.json",
+      "sha256": "61846c0808b11327540a88639e0d7540931f382c2ad52da8a311f04d90a7c3a7",
+      "evidenceId": "ev_a99232bba63e126d48f403465937b91e4e52e2d60802dfe88c7200d564b7e18b",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x100ec30",
+          "0x100b67c",
+          "0xa59ddc"
+        ]
+      },
+      "target": {
+        "name": "GrassResourceFields.elf",
+        "digest": {
+          "sha256": "17272c8e77731e7afe38d0468ab61e480122a13d17097a85b4ffddf757e91fda"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/runtime/GrassResourceFields.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/runtime/GrassRuntimeInitREA.json",
+      "sha256": "c799142e25bf823413c00f26bfb6e9c40ed968b33f4f43de424426d8dc3f3cc0",
+      "evidenceId": "ev_0b354e2de87a741d4e9aa30f3db9db4f992745123ade97da12f2d85ae7c7c746",
+      "operation": "batch_decompile",
+      "parameters": {
+        "addresses": [
+          "0x1002368",
+          "0xdc6348",
+          "0x277b5a4"
+        ]
+      },
+      "target": {
+        "name": "GrassRuntimeInit.elf",
+        "digest": {
+          "sha256": "95d981b62d6e67a682caa463058f0f1d26749b5374429b9311f4b94b9bba5d8a"
+        },
+        "local_path": "/Users/my/Projects/Zelda/work/great_sky_island/grass_deep/runtime/GrassRuntimeInit.elf",
+        "format": "elf",
+        "architecture": "arm64"
+      }
+    }
+  ],
+  "scope": "Saved actual REA observations, not runtime draw-call captures. Fixtures preserve original selected function bytes and RVAs; manifests identify all coverage limits. DensityREA acoustic investigation excluded as unrelated.",
+  "StairAndSurfaceInvestigation": [
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/CaptureProducersREA.json",
+      "sha256": "55a3bd9c3d68450258260be324953a57207b77190879fad7bc8f7bb898fbe750",
+      "evidenceId": "ev_d28b9fcd5b28872c4c2dec8659c55b59c24531d90772eb18e8f158a5c4b58970",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/GrassSamplerSetupREA.json",
+      "sha256": "3868934c9a8d1fe3a02904c3feccf37d97e72e37f73b3302f78d60b51a9874df",
+      "evidenceId": "ev_5f8abc292985bb6c35fc263f07eb34b0a77ed83e7f10a6b5965a09700b7a9cd0",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/InteractionBindingsREA.json",
+      "sha256": "7f549df2d05c7bf33c94690191a7684a451a87e4ee996bdf3fc8da11a86a046b",
+      "evidenceId": "ev_4d5da141585b3541483daf7f7b5d9a687f2871aa051a132ca7c803a5f82e032b",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowBlendREA.json",
+      "sha256": "36854f1a9c7c4753399f660f25377f64efb0c6cdc9b331ba024215e4cf3581ed",
+      "evidenceId": "ev_b789bd70e745ea9277231e2be88c0a65177bfd26da162b8096e8304586d8fd4b",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowConsumerPhaseFindings.txt",
+      "sha256": "d20c763db8c16059a43bd059158198dda1a5dcf7441fc7307712709660ba676b"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowConsumersREA.json",
+      "sha256": "4485432b2a122e454e07634229645ff3ac91e0ca2d4e3480a94ff4de7a3ac658",
+      "evidenceId": "ev_00367194002521d88b28fcc69987201a82d8392f9935a5b6a8fd23b1447b3892",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowContextWritersREA.json",
+      "sha256": "c315af4a928b1d5b4a65cdd37671ffceeacd67c56f1dd2d3bd06ba8508fa458d",
+      "evidenceId": "ev_f1de43403a0f0fc79caa143a078c69bfe33507935456b09178255a138259e32b",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowDrawCandidatesREA.json",
+      "sha256": "f9922d40db5798d9b22c7e7029081bb2bc2cb18af4cbf9ab54027b0e32fa7ba5",
+      "evidenceId": "ev_eda118562bca0ed997ffc3b10477f671f3d4a28fd7520e31b133d65977b30689",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowExclusionFindings.txt",
+      "sha256": "5b0b8a112d77829f32ec7a2a0a34c94e839a74ae7cf63318713d4a526b8bb71a"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowFrameSelectorREA.json",
+      "sha256": "15eb587add0575394e7a8b25227d8dcfb5871f118bf22eac5d57d59ae89a8af1",
+      "evidenceId": "ev_bf71d0c26290d2d9d8acb1f258f414263635f5848f2e28aef9764840a573d937",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowRenderREA.json",
+      "sha256": "e7700cc1b0306d055c6a81ea3147a845c2b0ff670b9a67620666ef52edb0d5d1",
+      "evidenceId": "ev_d1433072bbe27fb3f3696321e0643ea43d3f07bff2f80972de082fd021ca2faf",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowSamplerBindingREA.json",
+      "sha256": "38c3515b394f2b40261e92ddd0fdfe40d13b91c7cd240ff9f66b939cbf504ea1",
+      "evidenceId": "ev_78fcffe87944c8d4c07a6e0f803e10182e568716c77148ec97a3cf31965349f9",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowSamplerFindings.txt",
+      "sha256": "fcadadefc19274c123d5493efc0b328a3aabe83ccbe1f449a6cc7b37c4b95048"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/MowSamplerREA.json",
+      "sha256": "90c85534ef8d2fa3b50ce26f6aba93232e5c6e818e78c55eff877b6009e340dc",
+      "evidenceId": "ev_c35ce3c4541eac13a3b6c114c6348d954efcee30caaaa4a4a9298dfc5480fcaa",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/NVNSamplerBuildersREA.json",
+      "sha256": "484a5849550afe6212bbbb8e00a135468ae1a4b0e530af933fd1e4de81bf3746",
+      "evidenceId": "ev_35a4564a8f764ecdf273f7dec79b42144278404a62f30e8bc779361ec89ed497",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/OriginalMowSamplerNativeCalls.json",
+      "sha256": "6be939ef5eb7ee274b281fcb212fb272f45e92cd576165abdd311f850bc0a0b4"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/capture/SamplerBankOwnershipREA.json",
+      "sha256": "71ae8fe61e87d62c070fc1b40bc3f0adb5221422ec79d72af41080250fe7ecc6",
+      "evidenceId": "ev_4dee82ac7bca0ae205ae3c4552156f39fe6ac36c39f442abcddd82adf428a08d",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/current/ActualImportedPhaseSerializedTextureChecks.json",
+      "sha256": "09fdb829d117e4ca81f8ef0ff3ce6016dd3057b8194124c401d73098a55a1bbb"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/current/CurrentStairFindings.txt",
+      "sha256": "f4157e386fe8c036f31de55d9e141ef9bbc4597ac8d8c1a0338905e8847c662d"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/current/CurrentStairGrassGSTSEligibility.json",
+      "sha256": "d1599b7064892eb0143090f78a1b4df56dd3b0652016008c3d0f74ab0a059403"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/current/GlobalNativeMowPhaseFindings.txt",
+      "sha256": "7b41163fa3715a49aa917912d50c51e38407a4660fb6ab4338d62e37e0d75a29"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/current/NativeBladeDistanceStoreInstructionREA.json",
+      "sha256": "df2ae396c0b0c16a9d0a7ce8345bb99f98b0ffa7fcd0085d94aabff8969cf707",
+      "evidenceId": "ev_a542a86999b52fe670aeff9ce1a123f5c9d9a67502139acfb39d3e97d390b63b",
+      "operation": "inspect_native_instruction"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/current/NativeBladeDistanceWriterREA.json",
+      "sha256": "7e320e18b4bad46919821871a729c4a266bb461a4f5ef2711d73d0cf0bd1631f",
+      "evidenceId": "ev_19f98a7a44ce1644fee2ca013bd0c575cd484d6c3e18b102cdaca299b3c2b26a",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/current/PostMowQAFindings.txt",
+      "sha256": "6c402957e5abb553252a0b726e68f734f5206faf32fd2a874ad96c88c1008ea9"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/lie/Findings.json",
+      "sha256": "a5ff0eb3dbbb16708305fc7d2c922ae1c383aed159422de7285ad5fad1f112a2"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/lie/LieBodyDispatchREA.json",
+      "sha256": "902311aa93a08d481f11b8e2ee09bb7918f52dae38c9c272b04daa2723100c9d",
+      "evidenceId": "ev_87a0e06c592dd4b7c45aed62124b389ca386fa40632233b14d23b05cfaf4ca0d",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/lie/LieBodySkipREA.json",
+      "sha256": "05dc07020b23ea4a1fbe8f88becfa731a6ee835120fae7a2a8cac568fbcc7948",
+      "evidenceId": "ev_ea692e6eec848b73a124133b088f5ddcafdb8c45b747957c41faf5a371eb43a3",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/lie/LieInputREA.json",
+      "sha256": "1aa4ce45ee4dfe1ecc4d84182220931050c8043c06a691598d779d9a1ad53941",
+      "evidenceId": "ev_1cd33d5ba5ca98310b7e9946a3adc7ea5b7a078a27ec6b27cdb4b3004ad6d26a",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/lie/LiePhysicsQueriesREA.json",
+      "sha256": "5d71f43d4a6d75805b374e8df5842a81748fcb009bf1ed421d6c41dc6cfc7cee",
+      "evidenceId": "ev_94b18f25b9f5d4739d66baca0df6a11cb0eb9cf49468c34de582817e6cb24ea0",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/material/DynamicPassFindings.json",
+      "sha256": "9dff6c03a19d6a043c522c526171291ae537c6f906ddadceaf0019d7cb3a3b02"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/material/GroundHintREA.json",
+      "sha256": "656be7df4900ba93433103042658cc9567a293b0a541f61a0d9ba6fce8f9ec96",
+      "evidenceId": "ev_78a155bb4fe4dce201ef5b1578c76933da338a1273b69a9d6c4dab94fa7d7cf3",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/mow_phase/MowPhaseREA.json",
+      "sha256": "a018ec8639eea94a8d61dbba8edbffdab0d7d9ec5eb40eb5423426d89eb4391a",
+      "evidenceId": "ev_ea1898ee5f1e87acfc42eacb998458c764a0561090de74da23e37aed767587df",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/mow_phase/NativeWindowValidation.json",
+      "sha256": "7400cf16b0a4fcfab24e6bfb7d004853bf76053d66bca6d3617ce6ece074e4cd"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/mow_phase/PhaseFindings.json",
+      "sha256": "687fe73bdbfb4d3e9e0ef7c0785c6f9859d38a7340ff46c7510126996b0d1b97"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/stats/Findings.json",
+      "sha256": "fa02e87fa2a6ff332c1627eae8e3eb17199a1225d85cf396ed6332ba6c3afd48"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/stats/MaterialEligibilityFindings.json",
+      "sha256": "cde6c8ae3658b5aa07f0dfbae509dd9105ba82cc733a4edf237299a8f85b1727"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/stats/MaterialEligibilityREA.json",
+      "sha256": "ef398c06d59ada82f1ceb34f1d241d9bf1c2102e716c9fc374ebc3015f323302",
+      "evidenceId": "ev_3fb0c2020c6901cb896238b61e75904a643cf854027a89c6345c7a8f99a14f90",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/stats/StatsNativeAuxREA.json",
+      "sha256": "eeec7d1e9e2bd1b13fb62f025683a2d4c7902cead146b017b87746c9c6770746",
+      "evidenceId": "ev_09723ae3c2c26784e0f25d3a61739304000487f9299efc083c995fa319fbd7f6",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/stats/StatsNativeConsumersREA.json",
+      "sha256": "fcc1a7a6b34c886a56323e0f5187e0cf20712b20fed550aaf3675e61fd86d1d0",
+      "evidenceId": "ev_54faee051c594df6b0dd613667d333d7c7ec5f60effec15bef4a6525157be13a",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/stats/StatsNativeQueriesREA.json",
+      "sha256": "56681e509cab7abe2d7ce7cf6e77472f42afd6b5188e6699788ba14c2571f0eb",
+      "evidenceId": "ev_e7c2e2be80416c5eb3461705845a57b31eb63bac288061098609d2d28ec5100d",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/view/BladeNeutralGeometryFindings.txt",
+      "sha256": "4ffdb4308643ba198732c7f04ecdf7d437aba8106ac1c90177f136f88b722e0a"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/view/MowActorCallersREA.json",
+      "sha256": "a0a8c496fed272c25c3247535deeb64214535c14fd96e614a4c73ab6593ab5cc",
+      "evidenceId": "ev_f5c3e3a1619e96fdcde4e37c63b62045f53b00e9fc90c3ded6e1223010b3942d",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/view/MowActorCutREA.json",
+      "sha256": "b940d42f8b32a369475f4964c2e08d8e29f6cd3f96ef65332027eb9dac56f71c",
+      "evidenceId": "ev_ac9dafe0b188089adb1667ecd4bdade8a6f0d284a16a4d34fdd9aa744337c590",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/view/MowViewContextREA.json",
+      "sha256": "35ab7eb30e16b9adfc9451dfe8fa2f41bc55bcab3668a4e94653d4ffc07a4800",
+      "evidenceId": "ev_f1ca30052200d9bf30e5d35be736c04a7f6959db0a61f5fc1044aa63bebd9f90",
+      "operation": "batch_decompile"
+    },
+    {
+      "path": "work/great_sky_island/grass_deep/stair_native/view/NativeMowPortValidation.json",
+      "sha256": "c6c6a4f62ac0ebaa2941a4c39246fcecbc12919f1539198664bb4040a8b1e0e8"
+    }
+  ],
+  "acceptedStateNotes": "output/GreatSkyIslandCenter/Grass/Analysis/当前草效果确认记录.txt"
+}

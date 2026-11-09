@@ -1,0 +1,89 @@
+当前实现更正（2026-11-09）
+
+当前主路径已替换为修正工具导出的 Product deferred 五族公式和原GBuffer。下文保留此前调查记录，其中旧forward主路径、INV_PI平台主光、未闭合Fovy与早期CPU对照不再代表当前实现。
+当前说明请见 Assets/GameAsset/Environment/OriginalRendering/Sandbox001/Metadata/RenderingPortNotes.txt。旧本地GLSL负号括号错误已修复，原程序已重新提取；原运行帧与动态光照统计尚未抓取。
+
+以下为历史记录：
+
+Link 人物材质：原程序证据、Unity实现与适配边界
+
+交付
+  Shader：ZeldaUP/Assets/GameAsset/Characters/Link/Shaders/OriginalCharacter.shader
+  工具：ZeldaUP/Assets/Scripts/Editor/Characters/LinkCharacterMaterialSetup.cs
+  入口：LinkCharacterMaterialSetup.Build()；Tools/Zelda/角色/应用 Link 原版材质。
+  输入：output/Link/CharacterShader/CharacterMaterialPlan.json，23份既有人物材质、40张原贴图。
+  工具仅显式执行；不加Play/构建钩子，不改共享模拟、角色装配、场景、武器或粒子。
+  工具用Unity API修改原.mat而不重建，保留GUID及_BaseMap/_BumpMap/既有闪色属性。
+  同一份计划通过Editor导入到Link/Metadata/CharacterMaterialPlan.json；没有工作区output时从该元数据重跑。
+  重新运行旧AdditionalCharacterAssets角色导入工具会重置成其原URP/Lit设置，此后需再次显式应用本工具。
+
+实际REA证据
+  ev_7fd67699208a5fcd6be402a9b248776e0ff12feaaecc9b0d482aec9267fe4b88：REA捕获ShaderProbe对原BFSHA的解析、静态选项匹配、程序导出和GLSL反编译。
+  source：work/great_sky_island/shader_analysis/archives/material.Product.100.product.Nin_NX_NVN.bfsha。
+  archive SHA256：21f721e67ed76018db3c2e66f0a3a61951b584de6aa996b064fc3627ee9a31b1。
+  原work/romfs压缩包经dictId1(zs.zsdic)重新解压逐字节一致；压缩包SHA与字典SHA见ArchiveIdentity.json，不只相信已有研究文件名。
+  模型material有22888个程序；23份材质的gbuffer和material pass，46/46均精确匹配静态选项，无partial-default回退。
+  每个材质保留全部动态weight候选；部分材质的material pass有2种不同片元字节，不能声明已观察到游戏实际绘制使用哪一个。
+  Programs/保留原顶点/片元NVN字节、control、反编译GLSL、反射和SHA；CharacterPrograms.json保留选项、候选和原材质。
+  REA进程退出0，333个文件均纳入快照并完成哈希；原始终端文本完整。合并终端画面超预算、短进程树采样部分未完成，详见REA_CharacterProgramCapture.json；没有假称原游戏运行。
+  ev_387ac224914f9999c35f50c1fc7f4c4335d0cc10fed44ac74183c4f08c534607：首轮CPU有限公式验证，8项/8007输入；不是GPU渲染验证。
+  最终ev_e041df0400c40e0a4f3bba56a94b3c191307ff727084b78752204f8e4e706e5a：加入40张原TXTG格式/SHA核对后，9项/8047有限输入通过，进程退出0；详见REA_FinalMathCapture.json和MathAudit.json。
+
+当前URP/Lit遗漏
+  AdditionalCharacterAssets原流程只采用BaseMap、部分BumpMap（强度0.4）、统一Smoothness0.25/眼睛0.7，关闭普通高光。
+  SourceMaterials并未保留ShaderAssign对应；本次重新读取原BFRES，OriginalBindings.json记录真实sampler/attribute绑定。
+  原_s0打包材质数据、皮肤_ao0打包数据、面部红晕mask、UV1纹身、眼球Shadow_Alb、头发切向高光均不能由这组Lit参数表达。
+  最关键的颜色空间不同：原Head_Alb是ASTC_UNORM，衣服/头发Alb是BC1_UNORM，旧导入器按Alb后缀一概sRGB。
+  40张本次实际引用图按原TXTG格式有38张线性UNORM、2张SRGB。纹身Gn5是0x109(ASTC_SRGB)，不能用颜色贴图名称或sampler角色覆盖。
+  plan.textureColorSpaces逐张保存uint16@60、源路径、SHA256、srgb；同一图只有一个源格式，未做角色冲突推测。
+  格式表依据Switch-Toolbox TXTG.cs（work/research/LinkEffects/FormatProbe/TXTG.cs:397-415）；导入器不进行原法线二次重打包。
+
+已直接恢复的材质公式
+  法线：N.xy=T_n0.rg*(255/127)-(128/127)，N.z=sqrt(saturate(1-dot(N.xy,N.xy)))，随后按原TBN转换。
+  不能按常见2T-1或强度0.4冒充原式。法线、Spm、皮肤数据采用哪套UV由原shader options及顶点程序核对。
+  Face/Head/LowerSkin：C=lerp(Albedo,p_const_color1,(1-RedMask)*p_const_value1)。默认value1=0，不擅自增加默认红晕。
+  RaulSkin：先按saturate(RedMask+Tattoo.a)取染色，再用UV1的Tattoo.rgba混合；四份相关皮肤共用此式。
+  Eye：RGB=Albedo*Shadow_Alb；源眼高光有两组程序圆形mask。原常量池证明系数为0.3，阈值0.666670024、斜率12、底色0.2均来自原指令。
+  Hair：源GBuffer采用切向Kajiya-Kay形式，包含sqrt(1-a²)*sqrt(1-b²)-a*b，原指数60；不是随意添加的Phong参数。
+  Ornaments_Time：原顶点红通道控制p_const_color2/3/4与基础albedo、normal、Spm混合。默认p_const_value3=1时该变化关闭。
+  特定Monyou发光：采用原mask幂、const_color0/1和const_value0/4/7表达式；默认源参数使其关闭。
+  皮肤_ao0是打包数据：原GBuffer R经saturate(2R-1)写传输相关标志，A进入材质mask；不能凭AO名字直接乘环境亮度。
+  SourceHighlightColor是原max/min、0.6指数的色度/亮度高光响应的一部分；spec<=0直接返回albedo，避免闪色/HDR无高光时被截断。
+  最终高光适配复用_SourceFlags.y传入原GBuffer out_attr1.w高5位字段的gate模式：0=字段零、1=皮肤_ao0.a、2=_s0.g、3=头发自计算、4=眼自计算、5=字段满值。
+  plan逐材质保存sourceSpecMaskMode及原pass/program/完整输出表达式，不按材质名硬编码。Head/LowerSkin为4/255、RaulSkin为5/255，高5位均零；当前通用适配不再额外制造亮膝光斑。
+  边界：原LowerSkin material前向程序仍有指数20与其他响应，不能据此声称原游戏任何情境都无皮肤高光；本gate仅约束本次不完整的Unity高光适配。
+
+方向光、阴影及尚未闭合的部分
+  原片元程序含Env/SceneMat、天空、地形前向光、屏幕/级联阴影、每Actor SSBO光照、湿润/特殊状态与曝光；不能只用静态材质恢复所有最终像素。
+  原clamp((x-.35)*8)作用于四次PCF后的阴影可见度，不是NdotL。Unity仅把这个原式应用到其阴影可见度。
+  原式为saturate((lerp(PCF4,1,p_dynamic_depth_shadow_off)*p_dynamic_depth_shadow_scale-.35)*8)。
+  根代理REA ev_5d079c535d123a56efdfb8c61a1c0484c8a7d81a194f32eadd82b4d5d740985f，sourceRVA0xb3c3fc，证实动态setter：off=1-param1，scale=1-param2。
+  根代理又确认世界sourceRVA0xb2ef50：base_light_change_ratio=1-min(1,owner914c+9480)，不同于独立预览上下文。不能把off0/scale1当作原游戏世界静态默认。
+  Unity平台适配显式采用其灯光色、连续NdotL、SH和阴影；没有为NdotL猜测toon分段。off0/scale1只是当前适配初始值。
+  主光/附加光统一乘INV_PI作为显式的平台入射强度归一。该桥接不属于原Env常量，也不是补漏URP/Lit：本地Lighting.hlsl的Lambert同样没有显式除pi，其lightColor使用Unity自身约定。
+  预览固定key3.5/fill2的首轮LDR图出现裁白，统一单位桥接后由根代理重拍同光照；没有逐材质压暗tint或只降低After灯光来掩盖差异。
+  普通材质/皮肤的方向高光、间接光强度以及原最终曝光/色彩变换未全部移植；程序表达式中指数6/20已有原指令依据，但方向映射仍用Unity约定。
+  Eye使用原SRT数值和圆mask公式，CPU原SRT矩阵生成/视线动态未验证；不宣称已恢复眼球完整原运行时。
+  化学/任务/装备状态引起的材质参数变化未加入运行时驱动；本任务先复刻当前默认RaulSkin+1043外观。
+  不声明原游戏逐像素一致。模型美术、环境光、原阴影/曝光/大气同样影响人物观感。
+
+闪色兼容
+  保留_BaseColor、_EmissionMap、_EmissionColor及_EMISSION局部变体。
+  HitFlashView原有MaterialPropertyBlock与运行时克隆流程仍直接生效；未把表现逻辑加入服务器组件。
+
+实际Unity/GPU验证（根代理执行）
+  work/validation/shader_parity/CharacterVerify.json成功：23材质GUID、Base/Bump原引用、原sampler绑定和UV通道均通过，40张原TXTG格式/SHA与Importer配置均通过。
+  VerifyCharacter.cs只建隔离PreviewRenderUtility场景，克隆真实Face材质，在手工quad上使用MPB设置颜色/发光；ARGBFloat线性目标、RGBAFloat读回，保存5份浮点EXR。
+  红色_BaseColor平均RGB差0.2877432，G下降0.1539722、B下降0.13301143，证明颜色实际影响GPU像素。
+  _EMISSION关闭时发光误差0；开启后MPB.SetColor(.25)的三通道增量约(.050863,.050866,.050868)，与Linear项目GammaToLinear(.25)=.05087609吻合。
+  同一属性改用MPB.SetVector(.25)的增量约(.250006,.249984,.249987)，与raw线性值.25吻合。该控制证明差异来自颜色上传桥接，不是RT丢HDR或shader关键词无效。
+  因此原数值常量使用Vector属性+SetVector；HitFlash现有Color属性/API语义保留。白色1不受该转换影响，不据此更改生产闪色逻辑。
+  CharacterFlashMetrics.json保留每case的MPB实际向量、RT格式/sRGB、cameraHDR和像素均值；验证后恢复Editor场景/dirty/Play/RT/随机状态。
+  本验证仍不证明原游戏运行时所有材质状态或逐像素相同。
+
+复现与验证
+  dotnet build work/research/ShaderParity20261108/Character/ShaderProbe/ShaderProbe.csproj
+  dotnet work/research/ShaderParity20261108/Character/ShaderProbe/bin/Debug/net10.0/ShaderProbe.dll work/great_sky_island/shader_analysis/archives/material.Product.100.product.Nin_NX_NVN.bfsha output/Link/SourceMaterials.json work/research/ShaderParity20261108/Character/Programs
+  tools/runtime/research-venv/bin/python work/research/ShaderParity20261108/Character/make_material_plan.py
+  tools/runtime/research-venv/bin/python work/research/ShaderParity20261108/Character/verify_material_math.py
+  Unity导入、实际编译、三面光照/阴影和闪色QA由根代理统一执行；本子任务从未控制Editor。

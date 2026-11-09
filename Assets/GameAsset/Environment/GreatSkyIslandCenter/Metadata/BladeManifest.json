@@ -1,0 +1,1628 @@
+{
+  "sourceOrigin": [
+    375,
+    1500,
+    1325
+  ],
+  "pools": [
+    {
+      "variant": 0,
+      "quadrant": 0,
+      "file": "work/great_sky_island/grass_deep/implementation/blade/Blade_0_0.bladepool.bin",
+      "vertices": 960,
+      "indices": 960,
+      "sha256": "335ce22386ecf499f4b68261d7a03824cdf0dc8053a3615a0f0b2561c210dd79"
+    },
+    {
+      "variant": 0,
+      "quadrant": 1,
+      "file": "work/great_sky_island/grass_deep/implementation/blade/Blade_0_1.bladepool.bin",
+      "vertices": 960,
+      "indices": 960,
+      "sha256": "aa4a8c46df7b7171ab1f4f376277cbe231e9f3774b1d264a35efe388f955e981"
+    },
+    {
+      "variant": 0,
+      "quadrant": 2,
+      "file": "work/great_sky_island/grass_deep/implementation/blade/Blade_0_2.bladepool.bin",
+      "vertices": 960,
+      "indices": 960,
+      "sha256": "6d69536a9f381246fa90fafb0f617221deb984ae2af0a12ff350d6fbde957bf3"
+    },
+    {
+      "variant": 0,
+      "quadrant": 3,
+      "file": "work/great_sky_island/grass_deep/implementation/blade/Blade_0_3.bladepool.bin",
+      "vertices": 960,
+      "indices": 960,
+      "sha256": "98569255a212c553c89853ee41afe9e1d4bc04f5d111389b7e906148c683a423"
+    },
+    {
+      "variant": 1,
+      "quadrant": 0,
+      "file": "work/great_sky_island/grass_deep/implementation/blade/Blade_1_0.bladepool.bin",
+      "vertices": 368,
+      "indices": 552,
+      "sha256": "71a6be3c9804c7a0a0fead43cc43547866c495f5fdc4f3f04455536e38b2fbcc"
+    },
+    {
+      "variant": 1,
+      "quadrant": 1,
+      "file": "work/great_sky_island/grass_deep/implementation/blade/Blade_1_1.bladepool.bin",
+      "vertices": 368,
+      "indices": 552,
+      "sha256": "9750252213260c32436fcae8e4904715bdde44a5f090f54f80787b5e5b3ca2e4"
+    },
+    {
+      "variant": 1,
+      "quadrant": 2,
+      "file": "work/great_sky_island/grass_deep/implementation/blade/Blade_1_2.bladepool.bin",
+      "vertices": 368,
+      "indices": 552,
+      "sha256": "dffe993c539d01d23abe03d7b4d9d9ef0538d31edec49e5f93767a60d1fb6611"
+    },
+    {
+      "variant": 1,
+      "quadrant": 3,
+      "file": "work/great_sky_island/grass_deep/implementation/blade/Blade_1_3.bladepool.bin",
+      "vertices": 368,
+      "indices": 552,
+      "sha256": "c112ade0efa319ba7446bb916e6dd4f7c1e38ba7d34bb48371f7e85352dc442a"
+    }
+  ],
+  "tiles": [
+    {
+      "name": "1300000003",
+      "sourceMin": [
+        25.0,
+        925.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000003.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000003.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000003.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999999432,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000003.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          320,
+          320
+        ],
+        "knownRejectedPatches": 3314,
+        "activeBefore": 770,
+        "activeRemoved": 112,
+        "activeAfter": 658,
+        "unknownPatches": 782,
+        "unprovenRetainedActive": 658,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 3289,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 3314,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 782
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 102,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 112
+        }
+      },
+      "unityYRange": [
+        -57.84390020599676,
+        30.931563286793335
+      ]
+    },
+    {
+      "name": "1300000006",
+      "sourceMin": [
+        150.0,
+        925.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000006.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000006.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000006.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.10000000000002274,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000006.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          320,
+          384
+        ],
+        "knownRejectedPatches": 2559,
+        "activeBefore": 1340,
+        "activeRemoved": 70,
+        "activeAfter": 1270,
+        "unknownPatches": 1537,
+        "unprovenRetainedActive": 1270,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2544,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 2559,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1537
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 61,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 70
+        }
+      },
+      "unityYRange": [
+        -79.93286030365448,
+        30.931563286793335
+      ]
+    },
+    {
+      "name": "1300000007",
+      "sourceMin": [
+        275.0,
+        925.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000007.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000007.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000007.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000007.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          320,
+          448
+        ],
+        "knownRejectedPatches": 2691,
+        "activeBefore": 1315,
+        "activeRemoved": 95,
+        "activeAfter": 1220,
+        "unknownPatches": 1405,
+        "unprovenRetainedActive": 1220,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2672,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 2689,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1405
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 81,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 95
+        }
+      },
+      "unityYRange": [
+        -79.98321507591368,
+        48.8075074387732
+      ]
+    },
+    {
+      "name": "1300000009",
+      "sourceMin": [
+        25.0,
+        1050.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000009.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000009.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000009.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999999432,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000009.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          384,
+          320
+        ],
+        "knownRejectedPatches": 1594,
+        "activeBefore": 3018,
+        "activeRemoved": 679,
+        "activeAfter": 2339,
+        "unknownPatches": 2502,
+        "unprovenRetainedActive": 2339,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1551,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1594,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2502
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 652,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 679
+        }
+      },
+      "unityYRange": [
+        -55.426871137560056,
+        38.870832379644526
+      ]
+    },
+    {
+      "name": "130000000B",
+      "sourceMin": [
+        25.0,
+        1175.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/130000000B.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/130000000B.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/130000000B.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999999432,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/130000000B.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          448,
+          320
+        ],
+        "knownRejectedPatches": 801,
+        "activeBefore": 3484,
+        "activeRemoved": 439,
+        "activeAfter": 3045,
+        "unknownPatches": 3295,
+        "unprovenRetainedActive": 3045,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 717,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 801,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3295
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 365,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 439
+        }
+      },
+      "unityYRange": [
+        -9.285114824139782,
+        39.29045548180352
+      ]
+    },
+    {
+      "name": "130000000C",
+      "sourceMin": [
+        150.0,
+        1050.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/130000000C.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/130000000C.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/130000000C.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.10000000000002274,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/130000000C.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          384,
+          384
+        ],
+        "knownRejectedPatches": 1731,
+        "activeBefore": 2445,
+        "activeRemoved": 199,
+        "activeAfter": 2246,
+        "unknownPatches": 2365,
+        "unprovenRetainedActive": 2246,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1714,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1731,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2365
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 187,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 199
+        }
+      },
+      "unityYRange": [
+        -79.76501106279079,
+        57.45174334325179
+      ]
+    },
+    {
+      "name": "130000000D",
+      "sourceMin": [
+        275.0,
+        1050.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/130000000D.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/130000000D.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/130000000D.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/130000000D.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          384,
+          448
+        ],
+        "knownRejectedPatches": 1547,
+        "activeBefore": 2262,
+        "activeRemoved": 166,
+        "activeAfter": 2096,
+        "unknownPatches": 2549,
+        "unprovenRetainedActive": 2096,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1527,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1547,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2549
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 151,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 166
+        }
+      },
+      "unityYRange": [
+        -58.22995345998311,
+        123.16472114137491
+      ]
+    },
+    {
+      "name": "130000000E",
+      "sourceMin": [
+        150.0,
+        1175.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/130000000E.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/130000000E.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/130000000E.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.10000000000002274,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/130000000E.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          448,
+          384
+        ],
+        "knownRejectedPatches": 2405,
+        "activeBefore": 1836,
+        "activeRemoved": 199,
+        "activeAfter": 1637,
+        "unknownPatches": 1691,
+        "unprovenRetainedActive": 1637,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2391,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 2405,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1691
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 186,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 199
+        }
+      },
+      "unityYRange": [
+        -79.84893568322263,
+        60.07019150072483
+      ]
+    },
+    {
+      "name": "130000000F",
+      "sourceMin": [
+        275.0,
+        1175.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/130000000F.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/130000000F.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/130000000F.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/130000000F.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          448,
+          448
+        ],
+        "knownRejectedPatches": 3451,
+        "activeBefore": 412,
+        "activeRemoved": 69,
+        "activeAfter": 343,
+        "unknownPatches": 645,
+        "unprovenRetainedActive": 343,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 3426,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 3449,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 645
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 55,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 68
+        }
+      },
+      "unityYRange": [
+        -62.359044785229344,
+        82.69626916914626
+      ]
+    },
+    {
+      "name": "1300000012",
+      "sourceMin": [
+        400.0,
+        925.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000012.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000012.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000012.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000012.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          320,
+          512
+        ],
+        "knownRejectedPatches": 392,
+        "activeBefore": 3862,
+        "activeRemoved": 261,
+        "activeAfter": 3601,
+        "unknownPatches": 3704,
+        "unprovenRetainedActive": 3601,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 372,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 392,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3704
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 243,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 261
+        }
+      },
+      "unityYRange": [
+        11.209277485313123,
+        51.862363622491785
+      ]
+    },
+    {
+      "name": "1300000013",
+      "sourceMin": [
+        525.0,
+        925.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000013.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000013.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000013.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000013.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          320,
+          576
+        ],
+        "knownRejectedPatches": 2170,
+        "activeBefore": 2198,
+        "activeRemoved": 290,
+        "activeAfter": 1908,
+        "unknownPatches": 1926,
+        "unprovenRetainedActive": 1908,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2158,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 2170,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1926
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 282,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 290
+        }
+      },
+      "unityYRange": [
+        -55.62829022659639,
+        86.94285496299676
+      ]
+    },
+    {
+      "name": "1300000018",
+      "sourceMin": [
+        400.0,
+        1050.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000018.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000018.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000018.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000018.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          384,
+          512
+        ],
+        "knownRejectedPatches": 711,
+        "activeBefore": 3256,
+        "activeRemoved": 201,
+        "activeAfter": 3055,
+        "unknownPatches": 3385,
+        "unprovenRetainedActive": 3055,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 659,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 711,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3385
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 166,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 201
+        }
+      },
+      "unityYRange": [
+        -79.93286030365448,
+        79.13786526283661
+      ]
+    },
+    {
+      "name": "1300000019",
+      "sourceMin": [
+        525.0,
+        1050.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000019.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000019.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000019.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000019.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          384,
+          576
+        ],
+        "knownRejectedPatches": 2945,
+        "activeBefore": 1070,
+        "activeRemoved": 128,
+        "activeAfter": 942,
+        "unknownPatches": 1151,
+        "unprovenRetainedActive": 942,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2930,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 2945,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1151
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 117,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 128
+        }
+      },
+      "unityYRange": [
+        -79.93286030365448,
+        47.64934767681393
+      ]
+    },
+    {
+      "name": "130000001A",
+      "sourceMin": [
+        400.0,
+        1175.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/130000001A.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/130000001A.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/130000001A.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/130000001A.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          448,
+          512
+        ],
+        "knownRejectedPatches": 842,
+        "activeBefore": 3155,
+        "activeRemoved": 280,
+        "activeAfter": 2875,
+        "unknownPatches": 3254,
+        "unprovenRetainedActive": 2875,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 778,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 842,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3254
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 238,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 280
+        }
+      },
+      "unityYRange": [
+        -78.55649652857255,
+        140.99031052109558
+      ]
+    },
+    {
+      "name": "130000001B",
+      "sourceMin": [
+        525.0,
+        1175.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/130000001B.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/130000001B.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/130000001B.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/130000001B.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          448,
+          576
+        ],
+        "knownRejectedPatches": 1289,
+        "activeBefore": 1911,
+        "activeRemoved": 345,
+        "activeAfter": 1566,
+        "unknownPatches": 2807,
+        "unprovenRetainedActive": 1566,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1186,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1289,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2807
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 293,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 345
+        }
+      },
+      "unityYRange": [
+        -59.035629816128676,
+        142.75272755016408
+      ]
+    },
+    {
+      "name": "1300000021",
+      "sourceMin": [
+        25.0,
+        1300.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000021.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000021.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000021.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999999432,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000021.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          512,
+          320
+        ],
+        "knownRejectedPatches": 183,
+        "activeBefore": 3001,
+        "activeRemoved": 160,
+        "activeAfter": 2841,
+        "unknownPatches": 3913,
+        "unprovenRetainedActive": 2841,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 181,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 183,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3913
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 158,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 160
+        }
+      },
+      "unityYRange": [
+        -20.24567025253691,
+        -0.03662165255218497
+      ]
+    },
+    {
+      "name": "1300000023",
+      "sourceMin": [
+        25.0,
+        1425.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000023.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000023.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000023.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999999432,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000023.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          576,
+          320
+        ],
+        "knownRejectedPatches": 1675,
+        "activeBefore": 2506,
+        "activeRemoved": 424,
+        "activeAfter": 2082,
+        "unknownPatches": 2421,
+        "unprovenRetainedActive": 2082,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1565,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1675,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2421
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 342,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 424
+        }
+      },
+      "unityYRange": [
+        -63.09758144502939,
+        50.95597772182805
+      ]
+    },
+    {
+      "name": "1300000024",
+      "sourceMin": [
+        150.0,
+        1300.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000024.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000024.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000024.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.10000000000002274,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000024.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          512,
+          384
+        ],
+        "knownRejectedPatches": 3166,
+        "activeBefore": 1250,
+        "activeRemoved": 345,
+        "activeAfter": 905,
+        "unknownPatches": 930,
+        "unprovenRetainedActive": 905,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 3129,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 3166,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 930
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 321,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 345
+        }
+      },
+      "unityYRange": [
+        -65.1117723353932,
+        171.18638895246818
+      ]
+    },
+    {
+      "name": "1300000025",
+      "sourceMin": [
+        275.0,
+        1300.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000025.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000025.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000025.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000025.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          512,
+          448
+        ],
+        "knownRejectedPatches": 1252,
+        "activeBefore": 2778,
+        "activeRemoved": 363,
+        "activeAfter": 2415,
+        "unknownPatches": 2844,
+        "unprovenRetainedActive": 2415,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1159,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1252,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2844
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 297,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 363
+        }
+      },
+      "unityYRange": [
+        -61.9226367589838,
+        632.0500495918213
+      ]
+    },
+    {
+      "name": "1300000026",
+      "sourceMin": [
+        150.0,
+        1425.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000026.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000026.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000026.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.10000000000002274,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000026.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          576,
+          384
+        ],
+        "knownRejectedPatches": 3903,
+        "activeBefore": 170,
+        "activeRemoved": 16,
+        "activeAfter": 154,
+        "unknownPatches": 193,
+        "unprovenRetainedActive": 154,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 3888,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 3903,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 193
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 12,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 16
+        }
+      },
+      "unityYRange": [
+        -69.42549782558945,
+        630.5058365758755
+      ]
+    },
+    {
+      "name": "1300000027",
+      "sourceMin": [
+        275.0,
+        1425.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000027.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000027.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000027.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000027.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          576,
+          448
+        ],
+        "knownRejectedPatches": 1812,
+        "activeBefore": 1954,
+        "activeRemoved": 166,
+        "activeAfter": 1788,
+        "unknownPatches": 2284,
+        "unprovenRetainedActive": 1788,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1792,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1812,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2284
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 158,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 166
+        }
+      },
+      "unityYRange": [
+        -71.94323643854432,
+        897.9736018921185
+      ]
+    },
+    {
+      "name": "1300000029",
+      "sourceMin": [
+        25.0,
+        1550.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000029.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000029.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000029.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999999432,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000029.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          640,
+          320
+        ],
+        "knownRejectedPatches": 2530,
+        "activeBefore": 1801,
+        "activeRemoved": 282,
+        "activeAfter": 1519,
+        "unknownPatches": 1566,
+        "unprovenRetainedActive": 1519,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2489,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 2530,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1566
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 254,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 282
+        }
+      },
+      "unityYRange": [
+        -68.43518730449387,
+        57.01533531700625
+      ]
+    },
+    {
+      "name": "130000002C",
+      "sourceMin": [
+        150.0,
+        1550.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/130000002C.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/130000002C.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/130000002C.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.10000000000002274,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/130000002C.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          640,
+          384
+        ],
+        "knownRejectedPatches": 1375,
+        "activeBefore": 2691,
+        "activeRemoved": 199,
+        "activeAfter": 2492,
+        "unknownPatches": 2721,
+        "unprovenRetainedActive": 2492,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1358,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1375,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2721
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 188,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 199
+        }
+      },
+      "unityYRange": [
+        -71.97680628671696,
+        17.000076295109466
+      ]
+    },
+    {
+      "name": "130000002D",
+      "sourceMin": [
+        275.0,
+        1550.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/130000002D.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/130000002D.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/130000002D.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/130000002D.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          640,
+          448
+        ],
+        "knownRejectedPatches": 1515,
+        "activeBefore": 2675,
+        "activeRemoved": 574,
+        "activeAfter": 2101,
+        "unknownPatches": 2581,
+        "unprovenRetainedActive": 2101,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1459,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1515,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2581
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 539,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 574
+        }
+      },
+      "unityYRange": [
+        -71.97680628671696,
+        937.4685282673381
+      ]
+    },
+    {
+      "name": "1300000030",
+      "sourceMin": [
+        400.0,
+        1300.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000030.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000030.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000030.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000030.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          512,
+          512
+        ],
+        "knownRejectedPatches": 2451,
+        "activeBefore": 1837,
+        "activeRemoved": 424,
+        "activeAfter": 1413,
+        "unknownPatches": 1645,
+        "unprovenRetainedActive": 1413,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 2345,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 2451,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 1645
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 378,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 424
+        }
+      },
+      "unityYRange": [
+        -60.69733730067901,
+        170.74998092622263
+      ]
+    },
+    {
+      "name": "1300000031",
+      "sourceMin": [
+        525.0,
+        1300.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000031.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000031.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000031.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000031.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          512,
+          576
+        ],
+        "knownRejectedPatches": 1084,
+        "activeBefore": 324,
+        "activeRemoved": 167,
+        "activeAfter": 157,
+        "unknownPatches": 3012,
+        "unprovenRetainedActive": 157,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1023,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1084,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3012
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 138,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 167
+        }
+      },
+      "unityYRange": [
+        -57.47463187609674,
+        61.11085679407961
+      ]
+    },
+    {
+      "name": "1300000032",
+      "sourceMin": [
+        400.0,
+        1425.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000032.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000032.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000032.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000032.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          576,
+          512
+        ],
+        "knownRejectedPatches": 1343,
+        "activeBefore": 2659,
+        "activeRemoved": 188,
+        "activeAfter": 2471,
+        "unknownPatches": 2753,
+        "unprovenRetainedActive": 2471,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1317,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1343,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2753
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 167,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 188
+        }
+      },
+      "unityYRange": [
+        -57.49141680018306,
+        171.505302510109
+      ]
+    },
+    {
+      "name": "1300000033",
+      "sourceMin": [
+        525.0,
+        1425.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000033.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000033.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000033.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000033.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          576,
+          576
+        ],
+        "knownRejectedPatches": 3247,
+        "activeBefore": 186,
+        "activeRemoved": 4,
+        "activeAfter": 182,
+        "unknownPatches": 849,
+        "unprovenRetainedActive": 182,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 3207,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 3247,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 849
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 4,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 4
+        }
+      },
+      "unityYRange": [
+        -53.899443045700764,
+        110.10605020218213
+      ]
+    },
+    {
+      "name": "1300000038",
+      "sourceMin": [
+        400.0,
+        1550.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000038.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000038.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000038.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000038.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          640,
+          512
+        ],
+        "knownRejectedPatches": 1686,
+        "activeBefore": 2776,
+        "activeRemoved": 546,
+        "activeAfter": 2230,
+        "unknownPatches": 2410,
+        "unprovenRetainedActive": 2230,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 1589,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1686,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 2410
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 473,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 546
+        }
+      },
+      "unityYRange": [
+        -61.58693827725642,
+        935.8236057068743
+      ]
+    },
+    {
+      "name": "1300000039",
+      "sourceMin": [
+        525.0,
+        1550.0
+      ],
+      "size": 125.0,
+      "heightNormal": "output/GreatSkyIslandCenter/Grass/Blade/1300000039.heightnormal.f32",
+      "grass": "output/GreatSkyIslandCenter/Grass/Blade/1300000039.grass.rgba8",
+      "mowGreen": "output/GreatSkyIslandCenter/Grass/Blade/1300000039.mow_g.u8",
+      "mowTexelOffsetXZ": [
+        0.09999999999990905,
+        -0.3000000000001819
+      ],
+      "activeMask": "output/GreatSkyIslandCenter/Grass/Blade/1300000039.active.u8",
+      "nativeEligibility": {
+        "kind": "generic",
+        "layer": 0,
+        "patches": 4096,
+        "sourceFirstCellZX": [
+          640,
+          576
+        ],
+        "knownRejectedPatches": 1041,
+        "activeBefore": 1246,
+        "activeRemoved": 215,
+        "activeAfter": 1031,
+        "unknownPatches": 3055,
+        "unprovenRetainedActive": 1031,
+        "reasonCounts": {
+          "GSTS_ALL_BIT4": 950,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 1041,
+          "SOURCE_UNAVAILABLE": 0,
+          "RUNTIME_INPUTS_REQUIRED": 3055
+        },
+        "removedActiveByReason": {
+          "GSTS_ALL_BIT4": 179,
+          "GSTS_ALL_BIT5": 0,
+          "GSTS_ALL_BIT7_POINTS": 215
+        }
+      },
+      "unityYRange": [
+        -50.25711451895927,
+        406.35996032654293
+      ]
+    }
+  ],
+  "mow": {
+    "source": "work/great_sky_island/grass_deep/gsts/StartIslandGSTS.npz",
+    "flagsU16LESha256": "77b94b0c5737698362db7cbe196ae8b47a1f3f617c36a1a660bb465eb30db8e5",
+    "sourceAnchorXZ": [
+      -600.0,
+      300.0
+    ],
+    "sourceCellMeters": 1.953125,
+    "quarterCenters": [
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.25,
+        0.75
+      ],
+      [
+        0.75,
+        0.75
+      ]
+    ],
+    "radius": 0.75,
+    "value": 4.0,
+    "channel": "G",
+    "clearRGB": [
+      1,
+      1,
+      1
+    ],
+    "nativeBlendEquation": [
+      4,
+      4
+    ],
+    "blend": "MIN",
+    "formula": "G=min(G,saturate(1-4*(1-distance/.75)))",
+    "crossGrowth": "G*max(R,.349999994)",
+    "bladeGrowth": "R*G",
+    "turfBladeGrowth": "Mow does not multiply original TurfBlade geometry",
+    "evidence": "work/great_sky_island/grass_deep/stair_native/capture/MowExclusionFindings.txt",
+    "limitation": "Only deterministic low4 G stamps. R/B are neutral placeholders, not recovered runtime values. Other static/runtime stamps, source availability/queue acceptance, temporal recovery and moving capture raster phase remain unimplemented.",
+    "grid": {
+      "resolution": 512,
+      "border": 2,
+      "globalTexelCenters": "(integer+.5)*.244140625, per-axis offset=.5-frac(tileMin/spacing)",
+      "metersPerTexel": 0.244140625,
+      "sample": "rootXZ + (.8 * original randomXY - .4)"
+    },
+    "selector": "Original clamp(.46630767/max(cameraMetric,.24542241),1,1.9)>1 selects L, otherwise S. Current normal-view carrier uses S; zoom L switching is not implemented.",
+    "rasterAdapter": "Native S world phase/UNORM8/bilinear reconstructed from original writers; dynamic reprint/recovery and GPU point-raster precision are not replayed."
+  },
+  "nativeEligibility": {
+    "source": "work/great_sky_island/grass_deep/gsts/StartIslandGSTS.npz",
+    "flagsU16LESha256": "77b94b0c5737698362db7cbe196ae8b47a1f3f617c36a1a660bb465eb30db8e5",
+    "flagsShapeZX": [
+      1024,
+      1024
+    ],
+    "sourceAnchorXZ": [
+      -600.0,
+      300.0
+    ],
+    "sourceCellMeters": 1.953125,
+    "layerStageCounts": [
+      10,
+      5,
+      6
+    ],
+    "reasonBits": {
+      "GSTS_ALL_BIT4": 1,
+      "GSTS_ALL_BIT5": 2,
+      "GSTS_ALL_BIT7_POINTS": 4,
+      "SOURCE_UNAVAILABLE": 8,
+      "RUNTIME_INPUTS_REQUIRED": 16
+    },
+    "totals": {
+      "patches": 122880,
+      "knownRejectedPatches": 56705,
+      "activeBefore": 60188,
+      "activeRemoved": 7606,
+      "activeAfter": 52582,
+      "unknownPatches": 66175,
+      "unprovenRetainedActive": 52582,
+      "reasonCounts": {
+        "GSTS_ALL_BIT4": 55365,
+        "GSTS_ALL_BIT5": 0,
+        "GSTS_ALL_BIT7_POINTS": 56701,
+        "SOURCE_UNAVAILABLE": 0,
+        "RUNTIME_INPUTS_REQUIRED": 66175
+      },
+      "removedActiveByReason": {
+        "GSTS_ALL_BIT4": 6787,
+        "GSTS_ALL_BIT5": 0,
+        "GSTS_ALL_BIT7_POINTS": 7605
+      }
+    },
+    "evidence": "work/great_sky_island/grass_deep/stair_native/stats/Findings.json",
+    "nativeRVA": {
+      "update": "0xa51fe0",
+      "sceneConstructor": "0xffd5d8",
+      "genericBladeDraw": "0x1888ce8",
+      "genericCrossDraw": "0x188a9dc",
+      "turfBladeDraw": "0x7fd6ac"
+    },
+    "limitation": "Only sufficient rejection branches derived from original GSTS are applied. None/unknown candidates retain the existing coverage path; their visibility is not proved. Original Height/MATE/MapGrass streaming and GPU Mow/capture timing are not reconstructed by this mask."
+  },
+  "patchSize": 1.953125,
+  "gridAnchor": [
+    -600,
+    300
+  ],
+  "variantLayers": [
+    0,
+    0
+  ],
+  "fadeBands": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "sourceBladeTexture": "output/GreatSkyIslandCenter/Grass/Textures/GrassBladeAlb_Layer000.png",
+  "limitations": [
+    "Native StartIsland base spacing is 2000/1024; both Blade geometry variants use layer0 span1.953125m.",
+    "Original GSTS stage4 bit4 and stage5 corner bit7 reject known-invalid layer0 patches. Unknown candidates retain existing MapGrass/height coverage; GSTS alone does not prove visibility.",
+    "Native inverse-distance index-density formulas are preserved; camera metric .466309994 is the original reference rather than a proven Unity FOV mapping.",
+    "Shared pool selection uses source-grid parity; complete native camera-driven index subrange selection is not reproduced.",
+    "Height/normal data come from original heightfield, not a reconstruction of cave capture.",
+    "Raw numeric map rows increase source Z; unlike PNG albedo, numeric map UVs are not flipped.",
+    "Native source pool algorithms executed in isolation; host libm and stripped trig assumptions recorded in pool metadata."
+  ]
+}

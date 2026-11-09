@@ -5,19 +5,71 @@
     1325
   ],
   "unityMirrorX": true,
-  "uvConvention": "PNG top-left; importer flips V once",
-  "texture": {
-    "file": "Textures/GrassCrossAlb_Layer000.png",
-    "sRGB": true,
-    "source": "TexToGo/GrassCrossAlb.txtg",
-    "sourceSha256": "e0a58906c7389baf3e022dec0c4ee7e1978b1bad373acf7676f80ffc5e1ad35f",
-    "layer": 0,
-    "size": [
-      256,
-      128
-    ],
-    "format": "0x505",
-    "bc1AlphaRestored": false
+  "uvConvention": "Original final shader UV exported in source row order; importer flips V once",
+  "format": "GSGR v2: p3,n3,uv2,color4,uv1(rootWeight,response), followed by u32 indices; separate source roots float3",
+  "materials": {
+    "crossNear": {
+      "name": "OriginalGrass",
+      "shader": {
+        "source": "/Users/my/Projects/Zelda/ZeldaUP/Assets/GameAsset/Environment/GreatSkyIslandCenter/Shaders/OriginalGrass.shader",
+        "name": "Zelda/GreatSkyIsland/OriginalGrass"
+      },
+      "texture": {
+        "file": "Textures/GrassCrossAlb_Layer000.png",
+        "sRGB": true,
+        "source": "TexToGo/GrassCrossAlb.txtg",
+        "sourceSha256": "e0a58906c7389baf3e022dec0c4ee7e1978b1bad373acf7676f80ffc5e1ad35f",
+        "layer": 0,
+        "size": [
+          256,
+          128
+        ],
+        "format": "0x505",
+        "bc1AlphaRestored": false
+      },
+      "floats": {
+        "_Cutoff": 0.5,
+        "_FadeInStart": 8,
+        "_FadeInEnd": 15.51,
+        "_FadeStart": 30.8,
+        "_FadeEnd": 50.8,
+        "_ModuleHeight": 1.56,
+        "_CameraMetric": 0.46631,
+        "_DirectLightScale": 0.1111111111111111,
+        "_WindStrength": 0
+      }
+    },
+    "crossFar": {
+      "name": "OriginalGrassFar",
+      "shader": {
+        "source": "/Users/my/Projects/Zelda/ZeldaUP/Assets/GameAsset/Environment/GreatSkyIslandCenter/Shaders/OriginalGrass.shader",
+        "name": "Zelda/GreatSkyIsland/OriginalGrass"
+      },
+      "texture": {
+        "file": "Textures/GrassCrossAlb_Layer000.png",
+        "sRGB": true,
+        "source": "TexToGo/GrassCrossAlb.txtg",
+        "sourceSha256": "e0a58906c7389baf3e022dec0c4ee7e1978b1bad373acf7676f80ffc5e1ad35f",
+        "layer": 0,
+        "size": [
+          256,
+          128
+        ],
+        "format": "0x505",
+        "bc1AlphaRestored": false
+      },
+      "floats": {
+        "_Cutoff": 0.5,
+        "_FadeInStart": 14,
+        "_FadeInEnd": 22.5,
+        "_FadeStart": 96,
+        "_FadeEnd": 120,
+        "_ModuleHeight": 1.44,
+        "_CameraMetric": 0.46631,
+        "_DirectLightScale": 0.1111111111111111,
+        "_WindStrength": 0
+      }
+    }
   },
   "textures": [
     {
@@ -73,615 +125,1864 @@
       "bc1AlphaRestored": false
     }
   ],
-  "shader": {
-    "source": "/Users/my/Projects/Zelda/ZeldaUP/Assets/GameAsset/Environment/GreatSkyIslandCenter/Shaders/OriginalGrass.shader",
-    "name": "Zelda/GreatSkyIsland/OriginalGrass"
-  },
-  "material": {
-    "floats": {
-      "_Cutoff": 0.5,
-      "_FadeStart": 80,
-      "_FadeEnd": 120
-    }
-  },
   "meshes": [
     {
       "name": "1300000003",
       "meshData": "Meshes/1300000003.grass.bin",
-      "vertices": 5360,
-      "indices": 8040,
-      "triangles": 2680,
-      "clumps": 670,
+      "rootData": "Meshes/1300000003.roots.bin",
+      "vertices": 3102,
+      "indices": 6204,
+      "triangles": 2068,
+      "clumps": 517,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 184,
+        "allBit4": 180,
+        "allBit7Points": 184,
+        "remainingRuntimeInputsUnknown": 72
+      },
       "boundsSource": {
         "min": [
-          100.0835952758789,
-          1517.100830078125,
-          1000.0836181640625
+          99.93814849853516,
+          1517.05126953125,
+          999.478515625
         ],
         "max": [
-          149.92819213867188,
-          1524.817626953125,
-          1049.8717041015625
+          150.362548828125,
+          1525.6209716796875,
+          1050.732177734375
         ]
       }
     },
     {
-      "name": "1300000007",
-      "meshData": "Meshes/1300000007.grass.bin",
-      "vertices": 10496,
-      "indices": 15744,
-      "triangles": 5248,
-      "clumps": 1312,
+      "name": "1300000003_CrossFar",
+      "meshData": "Meshes/1300000003_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000003_CrossFar.roots.bin",
+      "vertices": 2751,
+      "indices": 2751,
+      "triangles": 917,
+      "clumps": 917,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 184,
+        "allBit4": 180,
+        "allBit7Points": 184,
+        "remainingRuntimeInputsUnknown": 72
+      },
       "boundsSource": {
         "min": [
-          365.2861633300781,
-          1526.9031982421875,
-          1000.1941528320312
+          99.46733856201172,
+          1517.091064453125,
+          999.39990234375
         ],
         "max": [
-          400.073486328125,
-          1535.3822021484375,
-          1050.1116943359375
+          150.73329162597656,
+          1525.4324951171875,
+          1050.5211181640625
         ]
       }
     },
     {
       "name": "1300000006",
       "meshData": "Meshes/1300000006.grass.bin",
-      "vertices": 4128,
-      "indices": 6192,
-      "triangles": 2064,
-      "clumps": 516,
+      "rootData": "Meshes/1300000006.roots.bin",
+      "vertices": 2574,
+      "indices": 5148,
+      "triangles": 1716,
+      "clumps": 429,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 144,
+        "allBit4": 142,
+        "allBit7Points": 144,
+        "remainingRuntimeInputsUnknown": 112
+      },
       "boundsSource": {
         "min": [
-          150.05592346191406,
-          1516.5301513671875,
-          1000.274169921875
+          149.52198791503906,
+          1516.53662109375,
+          999.4566650390625
         ],
         "max": [
-          213.0218048095703,
-          1522.0933837890625,
-          1049.8717041015625
+          213.78302001953125,
+          1522.594482421875,
+          1050.7037353515625
+        ]
+      }
+    },
+    {
+      "name": "1300000006_CrossFar",
+      "meshData": "Meshes/1300000006_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000006_CrossFar.roots.bin",
+      "vertices": 2364,
+      "indices": 2364,
+      "triangles": 788,
+      "clumps": 788,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 144,
+        "allBit4": 142,
+        "allBit7Points": 144,
+        "remainingRuntimeInputsUnknown": 112
+      },
+      "boundsSource": {
+        "min": [
+          149.53965759277344,
+          1516.7127685546875,
+          999.3905029296875
+        ],
+        "max": [
+          214.23960876464844,
+          1522.4677734375,
+          1050.5313720703125
+        ]
+      }
+    },
+    {
+      "name": "1300000007",
+      "meshData": "Meshes/1300000007.grass.bin",
+      "rootData": "Meshes/1300000007.roots.bin",
+      "vertices": 6510,
+      "indices": 13020,
+      "triangles": 4340,
+      "clumps": 1085,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 139,
+        "allBit4": 138,
+        "allBit7Points": 138,
+        "remainingRuntimeInputsUnknown": 117
+      },
+      "boundsSource": {
+        "min": [
+          363.6974182128906,
+          1526.8714599609375,
+          999.4727783203125
+        ],
+        "max": [
+          400.3842468261719,
+          1536.146240234375,
+          1050.6884765625
+        ]
+      }
+    },
+    {
+      "name": "1300000007_CrossFar",
+      "meshData": "Meshes/1300000007_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000007_CrossFar.roots.bin",
+      "vertices": 5793,
+      "indices": 5793,
+      "triangles": 1931,
+      "clumps": 1931,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 139,
+        "allBit4": 138,
+        "allBit7Points": 138,
+        "remainingRuntimeInputsUnknown": 117
+      },
+      "boundsSource": {
+        "min": [
+          363.5450439453125,
+          1527.0489501953125,
+          999.4136962890625
+        ],
+        "max": [
+          400.72802734375,
+          1535.942626953125,
+          1050.4969482421875
         ]
       }
     },
     {
       "name": "1300000009",
       "meshData": "Meshes/1300000009.grass.bin",
-      "vertices": 37376,
-      "indices": 56064,
-      "triangles": 18688,
-      "clumps": 4672,
+      "rootData": "Meshes/1300000009.roots.bin",
+      "vertices": 17610,
+      "indices": 35220,
+      "triangles": 11740,
+      "clumps": 2935,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 56,
+        "allBit4": 48,
+        "allBit7Points": 56,
+        "remainingRuntimeInputsUnknown": 200
+      },
       "boundsSource": {
         "min": [
-          100.0835952758789,
-          1515.187255859375,
-          1050.038818359375
+          99.93814849853516,
+          1515.234619140625,
+          1049.469482421875
         ],
         "max": [
-          150.11172485351562,
-          1533.1417236328125,
-          1174.7054443359375
+          150.362548828125,
+          1532.7532958984375,
+          1175.69091796875
+        ]
+      }
+    },
+    {
+      "name": "1300000009_CrossFar",
+      "meshData": "Meshes/1300000009_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000009_CrossFar.roots.bin",
+      "vertices": 15420,
+      "indices": 15420,
+      "triangles": 5140,
+      "clumps": 5140,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 56,
+        "allBit4": 48,
+        "allBit7Points": 56,
+        "remainingRuntimeInputsUnknown": 200
+      },
+      "boundsSource": {
+        "min": [
+          99.45812225341797,
+          1515.2813720703125,
+          1049.702880859375
+        ],
+        "max": [
+          150.7386474609375,
+          1532.71044921875,
+          1175.4969482421875
         ]
       }
     },
     {
       "name": "130000000B",
       "meshData": "Meshes/130000000B.grass.bin",
-      "vertices": 30816,
-      "indices": 46224,
-      "triangles": 15408,
-      "clumps": 3852,
+      "rootData": "Meshes/130000000B.roots.bin",
+      "vertices": 15720,
+      "indices": 31440,
+      "triangles": 10480,
+      "clumps": 2620,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 4,
+        "allBit4": 1,
+        "allBit7Points": 4,
+        "remainingRuntimeInputsUnknown": 252
+      },
       "boundsSource": {
         "min": [
-          100.0835952758789,
-          1495.0789794921875,
-          1175.1529541015625
+          99.83802795410156,
+          1494.9947509765625,
+          1174.472412109375
         ],
         "max": [
-          150.11172485351562,
-          1538.613037109375,
-          1300.1116943359375
+          150.4505157470703,
+          1539.347412109375,
+          1300.7518310546875
+        ]
+      }
+    },
+    {
+      "name": "130000000B_CrossFar",
+      "meshData": "Meshes/130000000B_CrossFar.grass.bin",
+      "rootData": "Meshes/130000000B_CrossFar.roots.bin",
+      "vertices": 13713,
+      "indices": 13713,
+      "triangles": 4571,
+      "clumps": 4571,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 4,
+        "allBit4": 1,
+        "allBit7Points": 4,
+        "remainingRuntimeInputsUnknown": 252
+      },
+      "boundsSource": {
+        "min": [
+          99.44024658203125,
+          1495.095947265625,
+          1174.7042236328125
+        ],
+        "max": [
+          150.8092803955078,
+          1539.0780029296875,
+          1300.5233154296875
         ]
       }
     },
     {
       "name": "130000000C",
       "meshData": "Meshes/130000000C.grass.bin",
-      "vertices": 64656,
-      "indices": 96984,
-      "triangles": 32328,
-      "clumps": 8082,
+      "rootData": "Meshes/130000000C.roots.bin",
+      "vertices": 36402,
+      "indices": 72804,
+      "triangles": 24268,
+      "clumps": 6067,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 79,
+        "allBit4": 73,
+        "allBit7Points": 79,
+        "remainingRuntimeInputsUnknown": 177
+      },
       "boundsSource": {
         "min": [
-          149.88827514648438,
-          1504.8646240234375,
-          1050.1282958984375
+          149.19686889648438,
+          1504.83447265625,
+          1049.39404296875
         ],
         "max": [
-          275.1117248535156,
-          1555.2537841796875,
-          1174.834228515625
+          275.362548828125,
+          1555.9495849609375,
+          1175.6920166015625
         ]
       }
     },
     {
-      "name": "130000000F",
-      "meshData": "Meshes/130000000F.grass.bin",
-      "vertices": 9520,
-      "indices": 14280,
-      "triangles": 4760,
-      "clumps": 1190,
+      "name": "130000000C_CrossFar",
+      "meshData": "Meshes/130000000C_CrossFar.grass.bin",
+      "rootData": "Meshes/130000000C_CrossFar.roots.bin",
+      "vertices": 32109,
+      "indices": 32109,
+      "triangles": 10703,
+      "clumps": 10703,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 79,
+        "allBit4": 73,
+        "allBit7Points": 79,
+        "remainingRuntimeInputsUnknown": 177
+      },
       "boundsSource": {
         "min": [
-          294.96392822265625,
-          1504.3778076171875,
-          1186.2017822265625
+          149.4311065673828,
+          1505.0491943359375,
+          1049.691650390625
         ],
         "max": [
-          400.1117248535156,
-          1579.8953857421875,
-          1300.0811767578125
+          275.7333068847656,
+          1555.7900390625,
+          1175.50537109375
         ]
       }
     },
     {
       "name": "130000000D",
       "meshData": "Meshes/130000000D.grass.bin",
-      "vertices": 52120,
-      "indices": 78180,
-      "triangles": 26060,
-      "clumps": 6515,
+      "rootData": "Meshes/130000000D.roots.bin",
+      "vertices": 31338,
+      "indices": 62676,
+      "triangles": 20892,
+      "clumps": 5223,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 64,
+        "allBit4": 61,
+        "allBit7Points": 64,
+        "remainingRuntimeInputsUnknown": 192
+      },
       "boundsSource": {
         "min": [
-          274.900634765625,
-          1506.173828125,
-          1049.8883056640625
+          274.3739318847656,
+          1506.1173095703125,
+          1049.395263671875
         ],
         "max": [
-          400.08349609375,
-          1623.734130859375,
-          1171.5828857421875
+          400.43109130859375,
+          1624.5064697265625,
+          1172.19287109375
+        ]
+      }
+    },
+    {
+      "name": "130000000D_CrossFar",
+      "meshData": "Meshes/130000000D_CrossFar.grass.bin",
+      "rootData": "Meshes/130000000D_CrossFar.roots.bin",
+      "vertices": 27507,
+      "indices": 27507,
+      "triangles": 9169,
+      "clumps": 9169,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 64,
+        "allBit4": 61,
+        "allBit7Points": 64,
+        "remainingRuntimeInputsUnknown": 192
+      },
+      "boundsSource": {
+        "min": [
+          274.5117492675781,
+          1506.0615234375,
+          1049.679931640625
+        ],
+        "max": [
+          400.81103515625,
+          1624.31494140625,
+          1173.9674072265625
         ]
       }
     },
     {
       "name": "130000000E",
       "meshData": "Meshes/130000000E.grass.bin",
-      "vertices": 46960,
-      "indices": 70440,
-      "triangles": 23480,
-      "clumps": 5870,
+      "rootData": "Meshes/130000000E.roots.bin",
+      "vertices": 27186,
+      "indices": 54372,
+      "triangles": 18124,
+      "clumps": 4531,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 121,
+        "allBit4": 121,
+        "allBit7Points": 121,
+        "remainingRuntimeInputsUnknown": 135
+      },
       "boundsSource": {
         "min": [
-          149.88827514648438,
-          1498.53662109375,
-          1175.1282958984375
+          149.5057373046875,
+          1484.912109375,
+          1174.4075927734375
         ],
         "max": [
-          254.02198791503906,
-          1559.954833984375,
-          1300.1116943359375
+          254.8367462158203,
+          1560.525390625,
+          1300.9482421875
         ]
       }
     },
     {
-      "name": "1300000013",
-      "meshData": "Meshes/1300000013.grass.bin",
-      "vertices": 7432,
-      "indices": 11148,
-      "triangles": 3716,
-      "clumps": 929,
+      "name": "130000000E_CrossFar",
+      "meshData": "Meshes/130000000E_CrossFar.grass.bin",
+      "rootData": "Meshes/130000000E_CrossFar.roots.bin",
+      "vertices": 23946,
+      "indices": 23946,
+      "triangles": 7982,
+      "clumps": 7982,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 121,
+        "allBit4": 121,
+        "allBit7Points": 121,
+        "remainingRuntimeInputsUnknown": 135
+      },
       "boundsSource": {
         "min": [
-          525.1282958984375,
-          1511.293212890625,
-          1000.3236083984375
+          149.48483276367188,
+          1478.533447265625,
+          1174.6900634765625
         ],
         "max": [
-          595.9807739257812,
-          1522.6187744140625,
-          1024.1793212890625
+          254.70416259765625,
+          1560.3504638671875,
+          1300.568359375
+        ]
+      }
+    },
+    {
+      "name": "130000000F",
+      "meshData": "Meshes/130000000F.grass.bin",
+      "rootData": "Meshes/130000000F.roots.bin",
+      "vertices": 5442,
+      "indices": 10884,
+      "triangles": 3628,
+      "clumps": 907,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 193,
+        "allBit4": 189,
+        "allBit7Points": 193,
+        "remainingRuntimeInputsUnknown": 63
+      },
+      "boundsSource": {
+        "min": [
+          295.7275390625,
+          1503.9093017578125,
+          1185.806884765625
+        ],
+        "max": [
+          400.45208740234375,
+          1579.412841796875,
+          1300.7088623046875
+        ]
+      }
+    },
+    {
+      "name": "130000000F_CrossFar",
+      "meshData": "Meshes/130000000F_CrossFar.grass.bin",
+      "rootData": "Meshes/130000000F_CrossFar.roots.bin",
+      "vertices": 4773,
+      "indices": 4773,
+      "triangles": 1591,
+      "clumps": 1591,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 193,
+        "allBit4": 189,
+        "allBit7Points": 193,
+        "remainingRuntimeInputsUnknown": 63
+      },
+      "boundsSource": {
+        "min": [
+          294.2861328125,
+          1503.711669921875,
+          1186.3057861328125
+        ],
+        "max": [
+          400.7774658203125,
+          1580.1708984375,
+          1300.504150390625
         ]
       }
     },
     {
       "name": "1300000012",
       "meshData": "Meshes/1300000012.grass.bin",
-      "vertices": 43456,
-      "indices": 65184,
-      "triangles": 21728,
-      "clumps": 5432,
+      "rootData": "Meshes/1300000012.roots.bin",
+      "vertices": 23868,
+      "indices": 47736,
+      "triangles": 15912,
+      "clumps": 3978,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 3,
+        "allBit4": 2,
+        "allBit7Points": 3,
+        "remainingRuntimeInputsUnknown": 253
+      },
       "boundsSource": {
         "min": [
-          399.9094543457031,
-          1513.441650390625,
-          1000.1141967773438
+          399.60064697265625,
+          1512.935302734375,
+          999.2655029296875
         ],
         "max": [
-          524.8717041015625,
-          1535.471923828125,
-          1050.073486328125
+          525.362548828125,
+          1536.2874755859375,
+          1050.707763671875
+        ]
+      }
+    },
+    {
+      "name": "1300000012_CrossFar",
+      "meshData": "Meshes/1300000012_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000012_CrossFar.roots.bin",
+      "vertices": 20904,
+      "indices": 20904,
+      "triangles": 6968,
+      "clumps": 6968,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 3,
+        "allBit4": 2,
+        "allBit7Points": 3,
+        "remainingRuntimeInputsUnknown": 253
+      },
+      "boundsSource": {
+        "min": [
+          399.4888610839844,
+          1512.8848876953125,
+          999.2979125976562
+        ],
+        "max": [
+          525.7310791015625,
+          1536.076171875,
+          1050.5006103515625
+        ]
+      }
+    },
+    {
+      "name": "1300000013",
+      "meshData": "Meshes/1300000013.grass.bin",
+      "rootData": "Meshes/1300000013.roots.bin",
+      "vertices": 3708,
+      "indices": 7416,
+      "triangles": 2472,
+      "clumps": 618,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 115,
+        "allBit4": 110,
+        "allBit7Points": 115,
+        "remainingRuntimeInputsUnknown": 141
+      },
+      "boundsSource": {
+        "min": [
+          524.6001586914062,
+          1511.294189453125,
+          999.4598388671875
+        ],
+        "max": [
+          595.5661010742188,
+          1522.5576171875,
+          1023.2465209960938
+        ]
+      }
+    },
+    {
+      "name": "1300000013_CrossFar",
+      "meshData": "Meshes/1300000013_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000013_CrossFar.roots.bin",
+      "vertices": 3273,
+      "indices": 3273,
+      "triangles": 1091,
+      "clumps": 1091,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 115,
+        "allBit4": 110,
+        "allBit7Points": 115,
+        "remainingRuntimeInputsUnknown": 141
+      },
+      "boundsSource": {
+        "min": [
+          524.5422973632812,
+          1511.3558349609375,
+          999.3849487304688
+        ],
+        "max": [
+          594.1337890625,
+          1522.6707763671875,
+          1023.9351196289062
         ]
       }
     },
     {
       "name": "1300000018",
       "meshData": "Meshes/1300000018.grass.bin",
-      "vertices": 82800,
-      "indices": 124200,
-      "triangles": 41400,
-      "clumps": 10350,
+      "rootData": "Meshes/1300000018.roots.bin",
+      "vertices": 47658,
+      "indices": 95316,
+      "triangles": 31772,
+      "clumps": 7943,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 4,
+        "allBit4": 0,
+        "allBit7Points": 4,
+        "remainingRuntimeInputsUnknown": 252
+      },
       "boundsSource": {
         "min": [
-          399.9288635253906,
-          1518.1917724609375,
-          1049.9212646484375
+          399.45941162109375,
+          1518.2154541015625,
+          1049.270263671875
         ],
         "max": [
-          525.1116943359375,
-          1578.960205078125,
-          1175.1116943359375
+          525.5946044921875,
+          1579.052734375,
+          1175.691650390625
         ]
       }
     },
     {
-      "name": "130000001A",
-      "meshData": "Meshes/130000001A.grass.bin",
-      "vertices": 83712,
-      "indices": 125568,
-      "triangles": 41856,
-      "clumps": 10464,
+      "name": "1300000018_CrossFar",
+      "meshData": "Meshes/1300000018_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000018_CrossFar.roots.bin",
+      "vertices": 41598,
+      "indices": 41598,
+      "triangles": 13866,
+      "clumps": 13866,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 4,
+        "allBit4": 0,
+        "allBit7Points": 4,
+        "remainingRuntimeInputsUnknown": 252
+      },
       "boundsSource": {
         "min": [
-          399.8882751464844,
-          1515.1536865234375,
-          1174.8883056640625
+          399.516357421875,
+          1518.2086181640625,
+          1049.6219482421875
         ],
         "max": [
-          525.1116943359375,
-          1641.0042724609375,
-          1300.1116943359375
+          525.7113037109375,
+          1579.028564453125,
+          1175.5267333984375
         ]
       }
     },
     {
       "name": "1300000019",
       "meshData": "Meshes/1300000019.grass.bin",
-      "vertices": 28056,
-      "indices": 42084,
-      "triangles": 14028,
-      "clumps": 3507,
+      "rootData": "Meshes/1300000019.roots.bin",
+      "vertices": 13488,
+      "indices": 26976,
+      "triangles": 8992,
+      "clumps": 2248,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 161,
+        "allBit4": 157,
+        "allBit7Points": 161,
+        "remainingRuntimeInputsUnknown": 95
+      },
       "boundsSource": {
         "min": [
-          524.8883056640625,
-          1507.583740234375,
-          1061.091064453125
+          524.6138305664062,
+          1507.5728759765625,
+          1059.51904296875
         ],
         "max": [
-          596.8947143554688,
-          1528.348876953125,
-          1175.090576171875
+          598.0527954101562,
+          1526.9439697265625,
+          1175.7464599609375
+        ]
+      }
+    },
+    {
+      "name": "1300000019_CrossFar",
+      "meshData": "Meshes/1300000019_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000019_CrossFar.roots.bin",
+      "vertices": 11583,
+      "indices": 11583,
+      "triangles": 3861,
+      "clumps": 3861,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 161,
+        "allBit4": 157,
+        "allBit7Points": 161,
+        "remainingRuntimeInputsUnknown": 95
+      },
+      "boundsSource": {
+        "min": [
+          524.5394287109375,
+          1507.6590576171875,
+          1059.7191162109375
+        ],
+        "max": [
+          598.4541625976562,
+          1526.8079833984375,
+          1175.5133056640625
+        ]
+      }
+    },
+    {
+      "name": "130000001A",
+      "meshData": "Meshes/130000001A.grass.bin",
+      "rootData": "Meshes/130000001A.roots.bin",
+      "vertices": 43422,
+      "indices": 86844,
+      "triangles": 28948,
+      "clumps": 7237,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 18,
+        "allBit4": 6,
+        "allBit7Points": 18,
+        "remainingRuntimeInputsUnknown": 238
+      },
+      "boundsSource": {
+        "min": [
+          399.61834716796875,
+          1515.0626220703125,
+          1174.1361083984375
+        ],
+        "max": [
+          525.4672241210938,
+          1641.26171875,
+          1300.69091796875
+        ]
+      }
+    },
+    {
+      "name": "130000001A_CrossFar",
+      "meshData": "Meshes/130000001A_CrossFar.grass.bin",
+      "rootData": "Meshes/130000001A_CrossFar.roots.bin",
+      "vertices": 37572,
+      "indices": 37572,
+      "triangles": 12524,
+      "clumps": 12524,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 18,
+        "allBit4": 6,
+        "allBit7Points": 18,
+        "remainingRuntimeInputsUnknown": 238
+      },
+      "boundsSource": {
+        "min": [
+          399.54473876953125,
+          1515.1025390625,
+          1174.413330078125
+        ],
+        "max": [
+          525.7883911132812,
+          1641.1959228515625,
+          1300.4969482421875
         ]
       }
     },
     {
       "name": "130000001B",
       "meshData": "Meshes/130000001B.grass.bin",
-      "vertices": 48424,
-      "indices": 72636,
-      "triangles": 24212,
-      "clumps": 6053,
+      "rootData": "Meshes/130000001B.roots.bin",
+      "vertices": 20310,
+      "indices": 40620,
+      "triangles": 13540,
+      "clumps": 3385,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 24,
+        "allBit4": 15,
+        "allBit7Points": 24,
+        "remainingRuntimeInputsUnknown": 232
+      },
       "boundsSource": {
         "min": [
-          524.8883056640625,
-          1521.1962890625,
-          1174.909423828125
+          524.5501708984375,
+          1521.394775390625,
+          1174.4447021484375
         ],
         "max": [
-          613.391357421875,
-          1533.9820556640625,
-          1300.1116943359375
+          614.5930786132812,
+          1535.4310302734375,
+          1300.7344970703125
+        ]
+      }
+    },
+    {
+      "name": "130000001B_CrossFar",
+      "meshData": "Meshes/130000001B_CrossFar.grass.bin",
+      "rootData": "Meshes/130000001B_CrossFar.roots.bin",
+      "vertices": 17370,
+      "indices": 17370,
+      "triangles": 5790,
+      "clumps": 5790,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 24,
+        "allBit4": 15,
+        "allBit7Points": 24,
+        "remainingRuntimeInputsUnknown": 232
+      },
+      "boundsSource": {
+        "min": [
+          524.5105590820312,
+          1521.3441162109375,
+          1174.6927490234375
+        ],
+        "max": [
+          615.0631103515625,
+          1534.92822265625,
+          1300.4969482421875
         ]
       }
     },
     {
       "name": "1300000021",
       "meshData": "Meshes/1300000021.grass.bin",
-      "vertices": 36936,
-      "indices": 55404,
-      "triangles": 18468,
-      "clumps": 4617,
+      "rootData": "Meshes/1300000021.roots.bin",
+      "vertices": 22632,
+      "indices": 45264,
+      "triangles": 15088,
+      "clumps": 3772,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 0,
+        "allBit4": 0,
+        "allBit7Points": 0,
+        "remainingRuntimeInputsUnknown": 256
+      },
       "boundsSource": {
         "min": [
-          100.0835952758789,
-          1480.1907958984375,
-          1299.8883056640625
+          99.89155578613281,
+          1480.5419921875,
+          1299.3726806640625
         ],
         "max": [
-          150.11172485351562,
-          1499.9591064453125,
-          1424.6978759765625
+          150.3966522216797,
+          1500.7996826171875,
+          1425.7314453125
+        ]
+      }
+    },
+    {
+      "name": "1300000021_CrossFar",
+      "meshData": "Meshes/1300000021_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000021_CrossFar.roots.bin",
+      "vertices": 20004,
+      "indices": 20004,
+      "triangles": 6668,
+      "clumps": 6668,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 0,
+        "allBit4": 0,
+        "allBit7Points": 0,
+        "remainingRuntimeInputsUnknown": 256
+      },
+      "boundsSource": {
+        "min": [
+          99.4462890625,
+          1480.5264892578125,
+          1299.694580078125
+        ],
+        "max": [
+          150.7537841796875,
+          1500.61669921875,
+          1425.5128173828125
         ]
       }
     },
     {
       "name": "1300000023",
       "meshData": "Meshes/1300000023.grass.bin",
-      "vertices": 13048,
-      "indices": 19572,
-      "triangles": 6524,
-      "clumps": 1631,
+      "rootData": "Meshes/1300000023.roots.bin",
+      "vertices": 7026,
+      "indices": 14052,
+      "triangles": 4684,
+      "clumps": 1171,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 78,
+        "allBit4": 59,
+        "allBit7Points": 78,
+        "remainingRuntimeInputsUnknown": 178
+      },
       "boundsSource": {
         "min": [
-          100.0835952758789,
-          1479.871826171875,
-          1425.2977294921875
+          99.90921020507812,
+          1479.87841796875,
+          1424.5184326171875
         ],
         "max": [
-          149.6175994873047,
-          1501.032958984375,
-          1549.6917724609375
+          147.0503692626953,
+          1501.539794921875,
+          1500.5731201171875
+        ]
+      }
+    },
+    {
+      "name": "1300000023_CrossFar",
+      "meshData": "Meshes/1300000023_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000023_CrossFar.roots.bin",
+      "vertices": 6222,
+      "indices": 6222,
+      "triangles": 2074,
+      "clumps": 2074,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 78,
+        "allBit4": 59,
+        "allBit7Points": 78,
+        "remainingRuntimeInputsUnknown": 178
+      },
+      "boundsSource": {
+        "min": [
+          99.44791412353516,
+          1479.8721923828125,
+          1424.71923828125
+        ],
+        "max": [
+          146.65597534179688,
+          1504.926513671875,
+          1549.8812255859375
         ]
       }
     },
     {
       "name": "1300000024",
       "meshData": "Meshes/1300000024.grass.bin",
-      "vertices": 28328,
-      "indices": 42492,
-      "triangles": 14164,
-      "clumps": 3541,
+      "rootData": "Meshes/1300000024.roots.bin",
+      "vertices": 14976,
+      "indices": 29952,
+      "triangles": 9984,
+      "clumps": 2496,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 183,
+        "allBit4": 171,
+        "allBit7Points": 183,
+        "remainingRuntimeInputsUnknown": 73
+      },
       "boundsSource": {
         "min": [
-          149.88827514648438,
-          1478.5626220703125,
-          1299.8883056640625
+          149.32565307617188,
+          1478.564697265625,
+          1299.4091796875
         ],
         "max": [
-          273.59075927734375,
-          1670.28515625,
-          1424.6917724609375
+          274.6473083496094,
+          1670.3115234375,
+          1423.677734375
         ]
       }
     },
     {
-      "name": "1300000027",
-      "meshData": "Meshes/1300000027.grass.bin",
-      "vertices": 37920,
-      "indices": 56880,
-      "triangles": 18960,
-      "clumps": 4740,
+      "name": "1300000024_CrossFar",
+      "meshData": "Meshes/1300000024_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000024_CrossFar.roots.bin",
+      "vertices": 13137,
+      "indices": 13137,
+      "triangles": 4379,
+      "clumps": 4379,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 183,
+        "allBit4": 171,
+        "allBit7Points": 183,
+        "remainingRuntimeInputsUnknown": 73
+      },
       "boundsSource": {
         "min": [
-          274.9229736328125,
-          1465.6717529296875,
-          1424.964111328125
+          149.51356506347656,
+          1478.5789794921875,
+          1299.6748046875
         ],
         "max": [
-          400.0564270019531,
-          1677.1407470703125,
-          1550.06640625
+          275.1744384765625,
+          1670.2081298828125,
+          1424.06103515625
         ]
       }
     },
     {
       "name": "1300000025",
       "meshData": "Meshes/1300000025.grass.bin",
-      "vertices": 62040,
-      "indices": 93060,
-      "triangles": 31020,
-      "clumps": 7755,
+      "rootData": "Meshes/1300000025.roots.bin",
+      "vertices": 33798,
+      "indices": 67596,
+      "triangles": 22532,
+      "clumps": 5633,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 25,
+        "allBit4": 15,
+        "allBit7Points": 25,
+        "remainingRuntimeInputsUnknown": 231
+      },
       "boundsSource": {
         "min": [
-          279.33807373046875,
-          1503.857421875,
-          1299.9188232421875
+          277.7599182128906,
+          1503.636474609375,
+          1299.3875732421875
         ],
         "max": [
-          400.0599670410156,
-          1677.7667236328125,
-          1425.0576171875
+          400.38519287109375,
+          1678.4923095703125,
+          1425.959716796875
+        ]
+      }
+    },
+    {
+      "name": "1300000025_CrossFar",
+      "meshData": "Meshes/1300000025_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000025_CrossFar.roots.bin",
+      "vertices": 29583,
+      "indices": 29583,
+      "triangles": 9861,
+      "clumps": 9861,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 25,
+        "allBit4": 15,
+        "allBit7Points": 25,
+        "remainingRuntimeInputsUnknown": 231
+      },
+      "boundsSource": {
+        "min": [
+          277.953369140625,
+          1503.6844482421875,
+          1299.68798828125
+        ],
+        "max": [
+          400.7381896972656,
+          1678.3040771484375,
+          1425.5509033203125
         ]
       }
     },
     {
       "name": "1300000026",
       "meshData": "Meshes/1300000026.grass.bin",
-      "vertices": 3336,
-      "indices": 5004,
-      "triangles": 1668,
-      "clumps": 417,
+      "rootData": "Meshes/1300000026.roots.bin",
+      "vertices": 2052,
+      "indices": 4104,
+      "triangles": 1368,
+      "clumps": 342,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 233,
+        "allBit4": 231,
+        "allBit7Points": 233,
+        "remainingRuntimeInputsUnknown": 23
+      },
       "boundsSource": {
         "min": [
-          150.3811492919922,
-          1470.01904296875,
-          1425.3082275390625
+          228.3557891845703,
+          1469.88134765625,
+          1524.1702880859375
         ],
         "max": [
-          275.076416015625,
-          1497.8056640625,
-          1549.8717041015625
+          275.36865234375,
+          1498.542236328125,
+          1550.7506103515625
+        ]
+      }
+    },
+    {
+      "name": "1300000026_CrossFar",
+      "meshData": "Meshes/1300000026_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000026_CrossFar.roots.bin",
+      "vertices": 1800,
+      "indices": 1800,
+      "triangles": 600,
+      "clumps": 600,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 233,
+        "allBit4": 231,
+        "allBit7Points": 233,
+        "remainingRuntimeInputsUnknown": 23
+      },
+      "boundsSource": {
+        "min": [
+          229.0750732421875,
+          1470.0472412109375,
+          1523.7576904296875
+        ],
+        "max": [
+          275.7340087890625,
+          1498.3663330078125,
+          1550.4866943359375
+        ]
+      }
+    },
+    {
+      "name": "1300000027",
+      "meshData": "Meshes/1300000027.grass.bin",
+      "rootData": "Meshes/1300000027.roots.bin",
+      "vertices": 20310,
+      "indices": 40620,
+      "triangles": 13540,
+      "clumps": 3385,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 76,
+        "allBit4": 67,
+        "allBit7Points": 76,
+        "remainingRuntimeInputsUnknown": 180
+      },
+      "boundsSource": {
+        "min": [
+          274.60601806640625,
+          1465.377685546875,
+          1424.5006103515625
+        ],
+        "max": [
+          400.392578125,
+          1677.9801025390625,
+          1550.737548828125
+        ]
+      }
+    },
+    {
+      "name": "1300000027_CrossFar",
+      "meshData": "Meshes/1300000027_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000027_CrossFar.roots.bin",
+      "vertices": 17874,
+      "indices": 17874,
+      "triangles": 5958,
+      "clumps": 5958,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 76,
+        "allBit4": 67,
+        "allBit7Points": 76,
+        "remainingRuntimeInputsUnknown": 180
+      },
+      "boundsSource": {
+        "min": [
+          274.5316162109375,
+          1465.7530517578125,
+          1424.7149658203125
+        ],
+        "max": [
+          400.7449645996094,
+          1677.77685546875,
+          1550.5167236328125
         ]
       }
     },
     {
       "name": "1300000029",
       "meshData": "Meshes/1300000029.grass.bin",
-      "vertices": 22808,
-      "indices": 34212,
-      "triangles": 11404,
-      "clumps": 2851,
+      "rootData": "Meshes/1300000029.roots.bin",
+      "vertices": 12378,
+      "indices": 24756,
+      "triangles": 8252,
+      "clumps": 2063,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 140,
+        "allBit4": 128,
+        "allBit7Points": 140,
+        "remainingRuntimeInputsUnknown": 116
+      },
       "boundsSource": {
         "min": [
-          100.0835952758789,
-          1479.7711181640625,
-          1550.3082275390625
+          99.78536987304688,
+          1453.0977783203125,
+          1549.714111328125
         ],
         "max": [
-          150.11172485351562,
-          1500.0091552734375,
-          1649.7210693359375
+          150.41896057128906,
+          1499.456298828125,
+          1650.3870849609375
+        ]
+      }
+    },
+    {
+      "name": "1300000029_CrossFar",
+      "meshData": "Meshes/1300000029_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000029_CrossFar.roots.bin",
+      "vertices": 10674,
+      "indices": 10674,
+      "triangles": 3558,
+      "clumps": 3558,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 140,
+        "allBit4": 128,
+        "allBit7Points": 140,
+        "remainingRuntimeInputsUnknown": 116
+      },
+      "boundsSource": {
+        "min": [
+          99.40061950683594,
+          1475.3939208984375,
+          1551.66162109375
+        ],
+        "max": [
+          150.73895263671875,
+          1499.5167236328125,
+          1650.614990234375
         ]
       }
     },
     {
       "name": "130000002C",
       "meshData": "Meshes/130000002C.grass.bin",
-      "vertices": 56304,
-      "indices": 84456,
-      "triangles": 28152,
-      "clumps": 7038,
+      "rootData": "Meshes/130000002C.roots.bin",
+      "vertices": 32934,
+      "indices": 65868,
+      "triangles": 21956,
+      "clumps": 5489,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 52,
+        "allBit4": 50,
+        "allBit7Points": 52,
+        "remainingRuntimeInputsUnknown": 204
+      },
       "boundsSource": {
         "min": [
-          149.88827514648438,
-          1469.1966552734375,
-          1550.087646484375
+          149.1571502685547,
+          1469.2757568359375,
+          1549.445068359375
         ],
         "max": [
-          274.8717041015625,
-          1513.8482666015625,
-          1649.7210693359375
+          275.35845947265625,
+          1514.074951171875,
+          1650.3975830078125
+        ]
+      }
+    },
+    {
+      "name": "130000002C_CrossFar",
+      "meshData": "Meshes/130000002C_CrossFar.grass.bin",
+      "rootData": "Meshes/130000002C_CrossFar.roots.bin",
+      "vertices": 28965,
+      "indices": 28965,
+      "triangles": 9655,
+      "clumps": 9655,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 52,
+        "allBit4": 50,
+        "allBit7Points": 52,
+        "remainingRuntimeInputsUnknown": 204
+      },
+      "boundsSource": {
+        "min": [
+          149.5387420654297,
+          1469.1630859375,
+          1549.701904296875
+        ],
+        "max": [
+          275.7318115234375,
+          1514.023681640625,
+          1650.6246337890625
         ]
       }
     },
     {
       "name": "130000002D",
       "meshData": "Meshes/130000002D.grass.bin",
-      "vertices": 40288,
-      "indices": 60432,
-      "triangles": 20144,
-      "clumps": 5036,
+      "rootData": "Meshes/130000002D.roots.bin",
+      "vertices": 16662,
+      "indices": 33324,
+      "triangles": 11108,
+      "clumps": 2777,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 50,
+        "allBit4": 33,
+        "allBit7Points": 50,
+        "remainingRuntimeInputsUnknown": 206
+      },
       "boundsSource": {
         "min": [
-          275.12652587890625,
-          1464.37939453125,
-          1549.952392578125
+          274.6099853515625,
+          1464.37255859375,
+          1549.472900390625
         ],
         "max": [
-          352.67730712890625,
-          1531.3021240234375,
-          1649.510498046875
+          353.487548828125,
+          1531.4310302734375,
+          1650.3677978515625
         ]
       }
     },
     {
-      "name": "1300000032",
-      "meshData": "Meshes/1300000032.grass.bin",
-      "vertices": 64912,
-      "indices": 97368,
-      "triangles": 32456,
-      "clumps": 8114,
+      "name": "130000002D_CrossFar",
+      "meshData": "Meshes/130000002D_CrossFar.grass.bin",
+      "rootData": "Meshes/130000002D_CrossFar.roots.bin",
+      "vertices": 13998,
+      "indices": 13998,
+      "triangles": 4666,
+      "clumps": 4666,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 50,
+        "allBit4": 33,
+        "allBit7Points": 50,
+        "remainingRuntimeInputsUnknown": 206
+      },
       "boundsSource": {
         "min": [
-          399.91888427734375,
-          1544.39306640625,
-          1424.8883056640625
+          274.5396423339844,
+          1464.4581298828125,
+          1549.7149658203125
         ],
         "max": [
-          525.0270385742188,
-          1671.8446044921875,
-          1549.872314453125
+          353.8583068847656,
+          1531.3341064453125,
+          1650.6075439453125
         ]
       }
     },
     {
       "name": "1300000030",
       "meshData": "Meshes/1300000030.grass.bin",
-      "vertices": 45040,
-      "indices": 67560,
-      "triangles": 22520,
-      "clumps": 5630,
+      "rootData": "Meshes/1300000030.roots.bin",
+      "vertices": 21024,
+      "indices": 42048,
+      "triangles": 14016,
+      "clumps": 3504,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 113,
+        "allBit4": 99,
+        "allBit7Points": 113,
+        "remainingRuntimeInputsUnknown": 143
+      },
       "boundsSource": {
         "min": [
-          399.97064208984375,
-          1521.750244140625,
-          1299.8883056640625
+          399.6109619140625,
+          1521.7198486328125,
+          1299.393310546875
         ],
         "max": [
-          525.1116943359375,
-          1656.6749267578125,
-          1425.1116943359375
+          525.253662109375,
+          1657.4141845703125,
+          1425.7294921875
         ]
       }
     },
     {
-      "name": "1300000033",
-      "meshData": "Meshes/1300000033.grass.bin",
-      "vertices": 3848,
-      "indices": 5772,
-      "triangles": 1924,
-      "clumps": 481,
+      "name": "1300000030_CrossFar",
+      "meshData": "Meshes/1300000030_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000030_CrossFar.roots.bin",
+      "vertices": 18189,
+      "indices": 18189,
+      "triangles": 6063,
+      "clumps": 6063,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 113,
+        "allBit4": 99,
+        "allBit7Points": 113,
+        "remainingRuntimeInputsUnknown": 143
+      },
       "boundsSource": {
         "min": [
-          524.9806518554688,
-          1544.5106201171875,
-          1486.917724609375
+          399.4997253417969,
+          1521.7333984375,
+          1299.68994140625
         ],
         "max": [
-          538.3635864257812,
-          1545.2486572265625,
-          1542.77685546875
+          525.7332763671875,
+          1657.032958984375,
+          1425.5203857421875
         ]
       }
     },
     {
       "name": "1300000031",
       "meshData": "Meshes/1300000031.grass.bin",
-      "vertices": 8096,
-      "indices": 12144,
-      "triangles": 4048,
-      "clumps": 1012,
+      "rootData": "Meshes/1300000031.roots.bin",
+      "vertices": 2430,
+      "indices": 4860,
+      "triangles": 1620,
+      "clumps": 405,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 35,
+        "allBit4": 25,
+        "allBit7Points": 35,
+        "remainingRuntimeInputsUnknown": 221
+      },
       "boundsSource": {
         "min": [
-          524.8883056640625,
-          1512.4681396484375,
-          1299.8883056640625
+          524.6183471679688,
+          1512.884521484375,
+          1299.609130859375
         ],
         "max": [
-          567.487060546875,
-          1525.5225830078125,
-          1336.6788330078125
+          564.425048828125,
+          1526.2567138671875,
+          1338.2943115234375
+        ]
+      }
+    },
+    {
+      "name": "1300000031_CrossFar",
+      "meshData": "Meshes/1300000031_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000031_CrossFar.roots.bin",
+      "vertices": 2055,
+      "indices": 2055,
+      "triangles": 685,
+      "clumps": 685,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 35,
+        "allBit4": 25,
+        "allBit7Points": 35,
+        "remainingRuntimeInputsUnknown": 221
+      },
+      "boundsSource": {
+        "min": [
+          524.768310546875,
+          1436.1959228515625,
+          1299.7149658203125
+        ],
+        "max": [
+          564.7958374023438,
+          1526.0360107421875,
+          1338.1075439453125
+        ]
+      }
+    },
+    {
+      "name": "1300000032",
+      "meshData": "Meshes/1300000032.grass.bin",
+      "rootData": "Meshes/1300000032.roots.bin",
+      "vertices": 32214,
+      "indices": 64428,
+      "triangles": 21476,
+      "clumps": 5369,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 45,
+        "allBit4": 42,
+        "allBit7Points": 45,
+        "remainingRuntimeInputsUnknown": 211
+      },
+      "boundsSource": {
+        "min": [
+          399.440673828125,
+          1544.4288330078125,
+          1425.413818359375
+        ],
+        "max": [
+          525.3822021484375,
+          1672.3331298828125,
+          1550.69091796875
+        ]
+      }
+    },
+    {
+      "name": "1300000032_CrossFar",
+      "meshData": "Meshes/1300000032_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000032_CrossFar.roots.bin",
+      "vertices": 27915,
+      "indices": 27915,
+      "triangles": 9305,
+      "clumps": 9305,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 45,
+        "allBit4": 42,
+        "allBit7Points": 45,
+        "remainingRuntimeInputsUnknown": 211
+      },
+      "boundsSource": {
+        "min": [
+          399.51446533203125,
+          1540.9339599609375,
+          1424.8590087890625
+        ],
+        "max": [
+          525.738525390625,
+          1672.1424560546875,
+          1550.4969482421875
+        ]
+      }
+    },
+    {
+      "name": "1300000033",
+      "meshData": "Meshes/1300000033.grass.bin",
+      "rootData": "Meshes/1300000033.roots.bin",
+      "vertices": 2094,
+      "indices": 4188,
+      "triangles": 1396,
+      "clumps": 349,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 177,
+        "allBit4": 172,
+        "allBit7Points": 177,
+        "remainingRuntimeInputsUnknown": 79
+      },
+      "boundsSource": {
+        "min": [
+          524.5707397460938,
+          1544.5106201171875,
+          1486.0107421875
+        ],
+        "max": [
+          539.8826904296875,
+          1545.88671875,
+          1543.651123046875
+        ]
+      }
+    },
+    {
+      "name": "1300000033_CrossFar",
+      "meshData": "Meshes/1300000033_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000033_CrossFar.roots.bin",
+      "vertices": 1869,
+      "indices": 1869,
+      "triangles": 623,
+      "clumps": 623,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 177,
+        "allBit4": 172,
+        "allBit7Points": 177,
+        "remainingRuntimeInputsUnknown": 79
+      },
+      "boundsSource": {
+        "min": [
+          524.5386352539062,
+          1544.5106201171875,
+          1485.8465576171875
+        ],
+        "max": [
+          539.9027099609375,
+          1545.702880859375,
+          1543.6109619140625
         ]
       }
     },
     {
       "name": "1300000038",
       "meshData": "Meshes/1300000038.grass.bin",
-      "vertices": 33448,
-      "indices": 50172,
-      "triangles": 16724,
-      "clumps": 4181,
+      "rootData": "Meshes/1300000038.roots.bin",
+      "vertices": 15468,
+      "indices": 30936,
+      "triangles": 10312,
+      "clumps": 2578,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 46,
+        "allBit4": 25,
+        "allBit7Points": 46,
+        "remainingRuntimeInputsUnknown": 210
+      },
       "boundsSource": {
         "min": [
-          405.27227783203125,
-          1491.0169677734375,
-          1550.1282958984375
+          405.24151611328125,
+          1491.038818359375,
+          1549.444091796875
         ],
         "max": [
-          517.8001708984375,
-          1598.6876220703125,
-          1649.7210693359375
+          525.2958984375,
+          1598.910400390625,
+          1650.5780029296875
+        ]
+      }
+    },
+    {
+      "name": "1300000038_CrossFar",
+      "meshData": "Meshes/1300000038_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000038_CrossFar.roots.bin",
+      "vertices": 13248,
+      "indices": 13248,
+      "triangles": 4416,
+      "clumps": 4416,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 46,
+        "allBit4": 25,
+        "allBit7Points": 46,
+        "remainingRuntimeInputsUnknown": 210
+      },
+      "boundsSource": {
+        "min": [
+          404.3635559082031,
+          1491.1409912109375,
+          1549.7073974609375
+        ],
+        "max": [
+          525.6973266601562,
+          1598.874267578125,
+          1650.7113037109375
         ]
       }
     },
     {
       "name": "1300000039",
       "meshData": "Meshes/1300000039.grass.bin",
-      "vertices": 22488,
-      "indices": 33732,
-      "triangles": 11244,
-      "clumps": 2811,
+      "rootData": "Meshes/1300000039.roots.bin",
+      "vertices": 9870,
+      "indices": 19740,
+      "triangles": 6580,
+      "clumps": 1645,
+      "material": "crossNear",
+      "nativeVariant": 0,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 20,
+        "allBit4": 13,
+        "allBit7Points": 20,
+        "remainingRuntimeInputsUnknown": 236
+      },
       "boundsSource": {
         "min": [
-          525.3471069335938,
-          1547.951416015625,
-          1552.41845703125
+          524.6183471679688,
+          1547.96826171875,
+          1550.4814453125
         ],
         "max": [
-          630.0175170898438,
-          1606.9359130859375,
-          1649.6905517578125
+          631.371337890625,
+          1607.188232421875,
+          1650.376220703125
+        ]
+      }
+    },
+    {
+      "name": "1300000039_CrossFar",
+      "meshData": "Meshes/1300000039_CrossFar.grass.bin",
+      "rootData": "Meshes/1300000039_CrossFar.roots.bin",
+      "vertices": 8424,
+      "indices": 8424,
+      "triangles": 2808,
+      "clumps": 2808,
+      "material": "crossFar",
+      "nativeVariant": 1,
+      "nativeEligibility": {
+        "layer": 2,
+        "sourcePatches": 256,
+        "rejectedPatches": 20,
+        "allBit4": 13,
+        "allBit7Points": 20,
+        "remainingRuntimeInputsUnknown": 236
+      },
+      "boundsSource": {
+        "min": [
+          524.5396728515625,
+          1547.96044921875,
+          1550.5888671875
+        ],
+        "max": [
+          631.969482421875,
+          1607.2103271484375,
+          1650.614990234375
         ]
       }
     }
@@ -690,205 +1991,231 @@
     {
       "archive": "TerrainArc/StartIsland/400000030.grass.extm.ta.zs",
       "member": "1300000003.grass.extm",
-      "bytes": 18496,
       "sha256": "35c315a84c3d4267d795d3ef1d6ffcae7fd95999c5f32ee6e427c78ebe2d72ad"
     },
     {
       "archive": "TerrainArc/StartIsland/400000034.grass.extm.ta.zs",
       "member": "1300000007.grass.extm",
-      "bytes": 18496,
       "sha256": "cff6d0e33388ae58afcfa5f4b12855d550da3b9d0ca4e7d0d0a3a1e29ac5915b"
     },
     {
       "archive": "TerrainArc/StartIsland/400000034.grass.extm.ta.zs",
       "member": "1300000006.grass.extm",
-      "bytes": 18496,
       "sha256": "57adb8d4d834977f7272ef4916a49d1a989442167c02c7d6fbb4caed31d4d49d"
     },
     {
       "archive": "TerrainArc/StartIsland/400000038.grass.extm.ta.zs",
       "member": "1300000009.grass.extm",
-      "bytes": 18496,
       "sha256": "d924f363fb1bf1f5ce28c385e4369280d03aedff95c53811edf2ed0063f01a31"
     },
     {
       "archive": "TerrainArc/StartIsland/400000038.grass.extm.ta.zs",
       "member": "130000000B.grass.extm",
-      "bytes": 18496,
       "sha256": "fc275ab5fe973c4d8af000d835bdf39e42807fbd098422f1421d2e7a685995cb"
     },
     {
       "archive": "TerrainArc/StartIsland/40000003C.grass.extm.ta.zs",
       "member": "130000000C.grass.extm",
-      "bytes": 18496,
       "sha256": "2427304534e0d8c9d8921e29b5a072a001fae2462756419374bab05ba0ed15ce"
     },
     {
       "archive": "TerrainArc/StartIsland/40000003C.grass.extm.ta.zs",
       "member": "130000000F.grass.extm",
-      "bytes": 18496,
       "sha256": "c1da37a17c6521a19d071e7aab38a066b9f043837e1e17bb35a94de5391d83c5"
     },
     {
       "archive": "TerrainArc/StartIsland/40000003C.grass.extm.ta.zs",
       "member": "130000000D.grass.extm",
-      "bytes": 18496,
       "sha256": "dd18e5e8ac7a36177ad3510bfa04f3710269dc9c82fe2b73f5df1334efda4ec1"
     },
     {
       "archive": "TerrainArc/StartIsland/40000003C.grass.extm.ta.zs",
       "member": "130000000E.grass.extm",
-      "bytes": 18496,
       "sha256": "ac1aa0b71aecdfa35a8b17d43b05779f4c9fabb81d73edc23bbef36aa63e02a1"
     },
     {
       "archive": "TerrainArc/StartIsland/400000060.grass.extm.ta.zs",
       "member": "1300000013.grass.extm",
-      "bytes": 18496,
       "sha256": "5919f2fc23ae32727d246bd8ec7b461a240054f65c74c074a694f3e09950b256"
     },
     {
       "archive": "TerrainArc/StartIsland/400000060.grass.extm.ta.zs",
       "member": "1300000012.grass.extm",
-      "bytes": 18496,
       "sha256": "b97f750039e1c985327ccbbfc514b9a666bd10407eb41811c3bdde8bf6446be7"
     },
     {
       "archive": "TerrainArc/StartIsland/400000068.grass.extm.ta.zs",
       "member": "1300000018.grass.extm",
-      "bytes": 18496,
       "sha256": "bb586c28fd9525e21db6bcf23ca7ab014be0a9b28b2c88831e286d12ca6996dd"
     },
     {
       "archive": "TerrainArc/StartIsland/400000068.grass.extm.ta.zs",
       "member": "130000001A.grass.extm",
-      "bytes": 18496,
       "sha256": "61f4cfe972da7e8209930e04cae59f67609888a1dcaca8532c9f74d70c93c865"
     },
     {
       "archive": "TerrainArc/StartIsland/400000068.grass.extm.ta.zs",
       "member": "1300000019.grass.extm",
-      "bytes": 18496,
       "sha256": "8deffa564f77eb57de5af74774235922c6614affbe00ee8b0f7dab40d7c36da6"
     },
     {
       "archive": "TerrainArc/StartIsland/400000068.grass.extm.ta.zs",
       "member": "130000001B.grass.extm",
-      "bytes": 18496,
       "sha256": "a00d99e7ea020ff51eba3d707076e2fe56cd559813c9e0fac0611c7a5d5d0668"
     },
     {
       "archive": "TerrainArc/StartIsland/400000090.grass.extm.ta.zs",
       "member": "1300000021.grass.extm",
-      "bytes": 18496,
       "sha256": "db8cbca3d4ba715f9596131de50e5e248b6c68efb2e6ba2f39f1121a21aa7574"
     },
     {
       "archive": "TerrainArc/StartIsland/400000090.grass.extm.ta.zs",
       "member": "1300000023.grass.extm",
-      "bytes": 18496,
       "sha256": "eacb686383d17b4e0bf0e873a85859d8425f5815d33e86a295324c010382917f"
     },
     {
       "archive": "TerrainArc/StartIsland/400000094.grass.extm.ta.zs",
       "member": "1300000024.grass.extm",
-      "bytes": 18496,
       "sha256": "329be6c957dab793f61cff351dd63a2e8815d966e143fa0523eaf7d834a943c9"
     },
     {
       "archive": "TerrainArc/StartIsland/400000094.grass.extm.ta.zs",
       "member": "1300000027.grass.extm",
-      "bytes": 18496,
       "sha256": "5ec21ccfa07f17db6caecce059ac04184b7fdbd8760fa20bd87162f1a8b85a1d"
     },
     {
       "archive": "TerrainArc/StartIsland/400000094.grass.extm.ta.zs",
       "member": "1300000025.grass.extm",
-      "bytes": 18496,
       "sha256": "e0331f8d86f91a84bcc994ff65c5e9d66e135d2ed460c70d5579d8136ebc0720"
     },
     {
       "archive": "TerrainArc/StartIsland/400000094.grass.extm.ta.zs",
       "member": "1300000026.grass.extm",
-      "bytes": 18496,
       "sha256": "1c6c3ff585db15a9938f1109fc2a0b483a99d46f35857be7af95c017544b5aaa"
     },
     {
       "archive": "TerrainArc/StartIsland/400000098.grass.extm.ta.zs",
       "member": "1300000029.grass.extm",
-      "bytes": 18496,
       "sha256": "26f55278b3d8a1e68c20c497df7b2ad9fdbe7e694b2eb876664835ebc9b5e1c5"
     },
     {
       "archive": "TerrainArc/StartIsland/40000009C.grass.extm.ta.zs",
       "member": "130000002C.grass.extm",
-      "bytes": 18496,
       "sha256": "22440c411c8ff721b575d743dfe0829f5432f46375ee4c7ebe44d953f497b282"
     },
     {
       "archive": "TerrainArc/StartIsland/40000009C.grass.extm.ta.zs",
       "member": "130000002D.grass.extm",
-      "bytes": 18496,
       "sha256": "f4aa3e568e4e069f23d02cb0e1961c492d46dffcec34942880c58e16d06921c0"
     },
     {
       "archive": "TerrainArc/StartIsland/4000000C0.grass.extm.ta.zs",
       "member": "1300000032.grass.extm",
-      "bytes": 18496,
       "sha256": "c773c181939c73f4381267f5f98322abf38edc88881a4cce7dc51d48975285e5"
     },
     {
       "archive": "TerrainArc/StartIsland/4000000C0.grass.extm.ta.zs",
       "member": "1300000030.grass.extm",
-      "bytes": 18496,
       "sha256": "299a9699cacaecf6017b7e49db05d2fc096c92d84207ed0685e928d861b4c86b"
     },
     {
       "archive": "TerrainArc/StartIsland/4000000C0.grass.extm.ta.zs",
       "member": "1300000033.grass.extm",
-      "bytes": 18496,
       "sha256": "b0fa01e64b279c8c356e777de9dc449b38a08f4cc7c61e581c08dd66a33678dc"
     },
     {
       "archive": "TerrainArc/StartIsland/4000000C0.grass.extm.ta.zs",
       "member": "1300000031.grass.extm",
-      "bytes": 18496,
       "sha256": "75081533d2e2138888bbbbe82f05249cb5e90336e8131786f4e3587de3635be0"
     },
     {
       "archive": "TerrainArc/StartIsland/4000000C8.grass.extm.ta.zs",
       "member": "1300000038.grass.extm",
-      "bytes": 18496,
       "sha256": "d9c6a161df54efa0516c9551f922027bfc2afa74ad8862cbe5068e5f4035bf7f"
     },
     {
       "archive": "TerrainArc/StartIsland/4000000C8.grass.extm.ta.zs",
       "member": "1300000039.grass.extm",
-      "bytes": 18496,
       "sha256": "3c71912cc54fd9be32a228b9f99d6b95ef36287dcb3c012976e7b11063157190"
     }
   ],
   "heightSource": "work/great_sky_island/terrain/HeightFieldManifest.json",
   "confirmed": [
-    "Original grass raw RGBA color and alpha field; no fabricated density map",
-    "TSCB grass64 plus border2 and independent source height field256 plus border2",
-    "Native alpha ramps .3/.3/.4 at .45/.65/.85 and slope suppression sat(Ny*10-6.2)",
-    "Original GrassCrossAlb layer0 RGBA texture, BC3 sRGB with original alpha"
+    "Native Cross six/three vertex topology and index pools",
+    "Original 1024-point stratified sequence and native 52/92 direction angles",
+    "Independent height/normal/TeraGrass samples at every original template vertex",
+    "Native alpha height ramps and slope response",
+    "Native final UV=(profileU,H*profileV) with recovered reciprocal distance band in shader",
+    "Native world span7.8125 from base1.953125 and layer2 multiplier4",
+    "Native GSTS layer2 patch rejection: ALL bit4 over4x4 cells, or bit7 at four corners and centre",
+    "Separate original root coordinates retained for source audits"
   ],
+  "gsts": {
+    "source": "work/great_sky_island/grass_deep/gsts/StartIslandGSTS.npz",
+    "flagsSha256": "77b94b0c5737698362db7cbe196ae8b47a1f3f617c36a1a660bb465eb30db8e5",
+    "implementation": "scripts/asset_extraction/original_grass_eligibility.py",
+    "unknownPolicy": "Keep existing source-field path where GSTS alone cannot establish a rejection; this does not prove runtime visibility"
+  },
+  "mow": {
+    "source": "work/great_sky_island/grass_deep/gsts/StartIslandGSTS.npz",
+    "flagsU16LESha256": "77b94b0c5737698362db7cbe196ae8b47a1f3f617c36a1a660bb465eb30db8e5",
+    "sourceAnchorXZ": [
+      -600.0,
+      300.0
+    ],
+    "sourceCellMeters": 1.953125,
+    "quarterCenters": [
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.25,
+        0.75
+      ],
+      [
+        0.75,
+        0.75
+      ]
+    ],
+    "radius": 0.75,
+    "value": 4.0,
+    "channel": "G",
+    "clearRGB": [
+      1,
+      1,
+      1
+    ],
+    "nativeBlendEquation": [
+      4,
+      4
+    ],
+    "blend": "MIN",
+    "formula": "G=min(G,saturate(1-4*(1-distance/.75)))",
+    "crossGrowth": "G*max(R,.349999994)",
+    "bladeGrowth": "R*G",
+    "turfBladeGrowth": "Mow does not multiply original TurfBlade geometry",
+    "evidence": "work/great_sky_island/grass_deep/stair_native/capture/MowExclusionFindings.txt",
+    "limitation": "Only deterministic low4 G stamps. R/B are neutral placeholders, not recovered runtime values. Other static/runtime stamps, source availability/queue acceptance, temporal recovery and moving capture raster phase remain unimplemented.",
+    "sample": "Accepted static Cross export uses per-vertex original XZ continuous low4 G. Native MowS raster/UNORM8/bilinear is separately established, but was not imported into the accepted Cross meshes; zoom-triggered MowL switching and live recovery remain unimplemented"
+  },
   "adapter": {
-    "gridSamplesPerSourceCell": 2,
-    "maximumHeightMeters": 0.6,
-    "geometry": "Two perpendicular quads, source texture aspect2:1; original runtime grass custom vertex stream is not reproduced",
-    "densityMeaning": "Original alpha response scales quad height/width; zero response generates no geometry",
-    "fade": "Unity distance fade80-120m; original draw-distance and wind/interaction are not ported",
-    "lighting": "Original neutral GrassCross material core; URP lighting, neutral field/bake context",
-    "normal": "Source height derivatives carry terrain normals; native generated normal-texture pipeline is separate",
-    "absentHeight": "Do not generate grass where the independent original height sample is zero; cave-rendered height capture is not reconstructed"
+    "nativePatchWorldSpan": 7.8125,
+    "moduleHeight": "Original static data defaults 1.56/1.44; dynamic override not captured",
+    "distanceBandsMeters": "Original reciprocal ramps v0 near8/15.51 far30.8/50.8, v1 near14/22.5 far96/120; reference projection .46631, pixel dither replaces native index submission",
+    "fieldAndMow": "Original GSTS low4 static Mow.G stamps; other Mow channels/GrassField neutral, no synthetic painted field",
+    "wind": "Neutral/static; optional shader wind carrier defaults0",
+    "surface": "Original source height and finite-difference normals; dynamic cave height capture not reproduced",
+    "precision": "Recovered semantic Cross stream; native libm orientation/F16 rounding not byte-exact"
   },
   "totals": {
-    "tiles": 30,
-    "clumps": 129269,
-    "vertices": 1034152,
-    "triangles": 517076
+    "tiles": 60,
+    "clumps": 248912,
+    "vertices": 1018839,
+    "triangles": 521015
   }
 }

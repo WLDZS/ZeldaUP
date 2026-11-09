@@ -1,0 +1,44 @@
+sandBox001 / 初始空岛原版渲染接入记录（2026-11-09）
+
+这是 BeginningSkyClimate / Noon 的受控静态移植。没有原版运行帧抓取，不能据此声明逐像素一致。
+
+共享配置
+- 两场景引用 GreatSkyIslandCenter/Materials 的 OriginalSkyNative、OriginalScatterFog、OriginalHdrCompose 原材质。
+- Sandbox 从当前 w.unity 的实际 RenderSettings/Sun 复制：太阳42/328/0、强度9、阴影强度0.75，环境强度1、Skybox模式。
+- 共用 Lighting/OriginalSkyReflectionHDR.asset（128边长、可读RGBAHalf线性HDR）和 OriginalPostProcessing.asset；Unity雾关闭，不叠加ACES或URP Volume额外曝光/调色。共享HDR合成前的Unity视觉曝光校准现为-1EV，默认0保留原公式输入。
+- 以 OriginalIslandFogBindings.ToneParameters 作为场景启用标记，不依赖场景文件名。初始空岛重命名为w后也能接入。
+- AlignSandboxWithIslandRendering 在编辑模式读取w、同步两场景并保存，恢复Sandbox；BakeSandboxOriginalLighting 在共享原天空下重烘同一HDR资产。手动运行这些外部Editor脚本才会重新生成，没有后台自动烘焙。
+
+角色与背景
+- Link既有23张角色材质采用原GBuffer编码和真正Product SystemModel.DeferredMain的皮肤、头发、眼球、布料/纹样、金属公式；原发光按 MainRGB + MainAlpha*G5Emission 合成。
+- 原PreShadow中间蓝通道必须经过局部光过滤。当前局部光为0、构造阈值0，严格比较0<0为假，最终Blue=0。曾直接使用1-slope²造成背光面也强受光，现已修正。
+- 原环境分析公式从线性天空cube计算Actor上下两色和背景归一化。屏幕渐变逐像素执行；FovyParam由实际相机投影提供正的逆尺度和2*atan(y)。
+- Native Env[5]=DiffuseColor*Intensity，固定Noon中性条件RGB=(9,8.2941209,6.7411798)，CPU链0xb27284→0xb2ef50→0x707d20及layout0xe41b38支持；不擅自除PI或9。
+- 三张Sandbox表面材质使用原field_hybrid及环境公式，保留原测试纹理/颜色/tiling，17个场景渲染器引用克隆材质。
+- Unity负责几何、阴影、相机、深度纹理与立方体载体；PC/Mobile各安装一份fog/tone feature。角色opaque前通过URP声明Depth输入，复用URP RenderGraph资源与调度。
+
+验证与证据范围
+- 修正本地Ryujinx GLSL emitter负号括号错误后，重新从Product提取原程序。旧12500组forward对照撤回作为原GPU语义证据；修正deferred数学1000组和5组退化输入、GBuffer编码/解码对照通过。这些是数学验证，不是原游戏图像等价验证。
+- 编辑模式实际渲染场景/Link正反/背光面/受光面五个视角；受影响Shader无编译错误。临时角色和相机截图后删除，不启动Play。
+- MainOnly/AmbientOnly诊断仅临时覆盖角色供光全局量，不更改场景和统计参数；自发光、天空、雾、HDR仍保留，三图不能线性相加。MainOnly受光面仍发白，而AmbientOnly没有这一现象，当前主要发白不来自环境强度单项。见ActorLightingDiagnosticFindings.txt。
+- 配置对齐、Shader检查、材质保存后读回和相机保留结果见同目录 EnvironmentAlignment.json、AfterValidation.json、actor_lighting_diagnostic/ActorLightingDiagnostics.json、FinalReadback.json。
+
+尚未闭合
+- 原运行帧的天气/亮度比例、场景阴影与cube统计反馈尚未抓取；SSBO20/21等使用已证实的原构造初态，中性局部光/体积/高度输入明确固定。
+- 当前cube只包含天空，没有原关卡地面、遮挡和反弹辐射；Unity mip与面接缝过滤不等于原NVN实测。
+- 原半分辨率深度过滤、切线_t0、Maya SRT转换中心/顺序仍有适配边界；武器和剑鞘材质不在这23张角色材质范围。
+- 原动态天气、任务材质状态、世界FX与bloom未复刻。当前受光高光仍需原运行帧数据进一步核验，不以降低环境强度掩盖未闭合输入。
+- 原始EXR磁盘文件是HALF RGB；共享RGBAHalf .asset绕过其旧导入/编码链，不能把EXR文件本身说成8bit。
+
+研究位置
+work/research/ShaderParity20261108/DeferredCharacter/
+work/research/ShaderParity20261108/DeferredLightingInputs/PreShadowFilterFindings.md
+work/research/ShaderParity20261108/SandboxActorLighting/NativeMainLightFindings.md
+work/great_sky_island/sandbox_render/hdr_exposure/ExposureFindings.md
+
+整体亮度修订（2026-11-09）
+用户进一步指出天空和整体都太亮。共用OriginalHdrCompose材质的Unity brightness adjustment现为-1EV：在原非线性HDR曲线之前把线性场景颜色乘0.5，天空、雾、地面和Link统一生效。主光9和环境分析输入没有改动。此参数是明确的Unity视觉校准，不声称来自原版运行帧。旧认可参考图及改前五视角仍保存在AcceptedLook.png和brightness_before/；新图见After_*.png。
+
+角色迎光亮度修订（2026-11-09）
+用户指出面朝太阳时仍过亮。23份角色材质增加显式Unity视觉校准_CharacterMainLightScale，默认1，当前0.6；只乘原角色SceneAdjust主光项，不修改源Env5=9、Actor环境输入、天空或共用曝光-1EV。原主光参与的皮肤暖色/透光也会下降，不能声称所有背光像素逐值不变。这不是原版运行帧CharMainLightScale测量值。
+CalibrateLinkSunlight显式运行时保存23份资产；若当前在Play，也同步现有Renderer的命中闪色材质副本，不切换Play状态。实际本次应用时已在编辑模式，liveMaterialCount=0；后续角色实例从持久材质继承0.6。前后固定视角见character_sunlight/；五视角实渲Shader无错误。

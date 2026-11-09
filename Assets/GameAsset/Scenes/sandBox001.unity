@@ -14,29 +14,29 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 1
-  m_FogColor: {r: 0.56, g: 0.62, b: 0.69, a: 1}
+  m_Fog: 0
+  m_FogColor: {r: 0.68, g: 0.79, b: 0.84, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
-  m_LinearFogStart: 25
-  m_LinearFogEnd: 80
-  m_AmbientSkyColor: {r: 0.7, g: 0.75, b: 0.82, a: 1}
-  m_AmbientEquatorColor: {r: 0.55, g: 0.58, b: 0.62, a: 1}
-  m_AmbientGroundColor: {r: 0.28, g: 0.3, b: 0.32, a: 1}
+  m_LinearFogStart: 650
+  m_LinearFogEnd: 2800
+  m_AmbientSkyColor: {r: 0.55, g: 0.67, b: 0.79, a: 1}
+  m_AmbientEquatorColor: {r: 0.43, g: 0.49, b: 0.52, a: 1}
+  m_AmbientGroundColor: {r: 0.28, g: 0.3, b: 0.25, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 1
+  m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: a94621f6c0fd447efa65119e564a8e5d, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
   m_HaloTexture: {fileID: 0}
   m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
-  m_DefaultReflectionMode: 0
+  m_DefaultReflectionMode: 1
   m_DefaultReflectionResolution: 128
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 1
-  m_CustomReflection: {fileID: 0}
+  m_CustomReflection: {fileID: 8900000, guid: a44020d7eb47b40a2a7eb13a6e3819ae, type: 2}
   m_Sun: {fileID: 1541514455}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
@@ -558,7 +558,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -621,6 +621,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -650,6 +652,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -665,6 +679,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -694,6 +710,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &103689531
@@ -1592,7 +1620,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1655,6 +1683,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -1684,6 +1714,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -1699,6 +1741,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -1728,6 +1772,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &488154530
@@ -1789,7 +1845,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1852,6 +1908,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -1881,6 +1939,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -1896,6 +1966,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -1925,8 +1997,93 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
+--- !u!1 &583790709
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 583790712}
+  - component: {fileID: 583790711}
+  - component: {fileID: 583790710}
+  m_Layer: 0
+  m_Name: Original Rendering
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &583790710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 583790709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 1000
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: cff5bf0caaf784d6d9c9aa4aa43c894a, type: 2}
+  m_SceneObjectReference:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
+--- !u!114 &583790711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 583790709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cf3abed7b32f4feca6a17697d6ec5b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Zelda.OriginalPreview.OriginalIslandFogBindings
+  Parameters: {fileID: 2100000, guid: 336c912ed35ef4def9f94981e03ad0d4, type: 2}
+  ToneParameters: {fileID: 2100000, guid: 7cc43f3a395a5495b9f1a92164d436fb, type: 2}
+  CharacterLightingCube: {fileID: 8900000, guid: a44020d7eb47b40a2a7eb13a6e3819ae, type: 2}
+  MainLightColor: {x: 9, y: 8.294121, z: 6.74118}
+  CharacterSkyVisibility: 1
+  CharacterShadowBias: 1
+  CharacterBaseLightRatio: 1
+  CharacterSceneAdjust: {x: 1, y: 1, z: 1}
+--- !u!4 &583790712
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 583790709}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &612268904
 GameObject:
   m_ObjectHideFlags: 0
@@ -1986,7 +2143,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a1de031694c7df3559877caa28291f18, type: 2}
+  - {fileID: 2100000, guid: a21b1d596c0314411ab5b452c3170536, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2049,6 +2206,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -2078,6 +2237,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2093,6 +2264,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -2122,6 +2295,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &619087064
@@ -2366,7 +2551,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2429,6 +2614,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -2458,6 +2645,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2473,6 +2672,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -2502,6 +2703,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &703231438
@@ -2537,7 +2750,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 1
-  m_RequiresDepthTextureOption: 2
+  m_RequiresDepthTextureOption: 1
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 0
   m_Cameras: []
@@ -2547,7 +2760,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -2585,7 +2798,7 @@ Camera:
   m_GameObject: {fileID: 703231438}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 2
+  m_ClearFlags: 1
   m_BackGroundColor: {r: 0.56, g: 0.62, b: 0.69, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
@@ -2733,7 +2946,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 457b0bbc9d02b56378480a30c3b4279d, type: 2}
+  - {fileID: 2100000, guid: c20b12befe7864889815b5d917fa0eb3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2796,6 +3009,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -2825,6 +3040,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2840,6 +3067,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -2869,6 +3098,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &793727867
@@ -2930,7 +3171,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2993,6 +3234,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -3022,6 +3265,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3037,6 +3292,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -3066,6 +3323,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &869283510
@@ -3127,7 +3396,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3190,6 +3459,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -3219,6 +3490,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3234,6 +3517,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -3263,6 +3548,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!114 &877504727
@@ -3338,7 +3635,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3401,6 +3698,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -3430,6 +3729,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3445,6 +3756,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -3474,6 +3787,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!114 &1005013758
@@ -3760,7 +4085,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3823,6 +4148,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -3852,6 +4179,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3867,6 +4206,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -3896,6 +4237,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1314006654
@@ -3957,7 +4310,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a1de031694c7df3559877caa28291f18, type: 2}
+  - {fileID: 2100000, guid: a21b1d596c0314411ab5b452c3170536, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4020,6 +4373,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -4049,6 +4404,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -4064,6 +4431,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -4093,6 +4462,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1399499981
@@ -4535,7 +4916,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a1de031694c7df3559877caa28291f18, type: 2}
+  - {fileID: 2100000, guid: a21b1d596c0314411ab5b452c3170536, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4598,6 +4979,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -4627,6 +5010,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -4642,6 +5037,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -4671,6 +5068,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1457741343
@@ -4732,7 +5141,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4795,6 +5204,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -4824,6 +5235,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -4839,6 +5262,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -4868,6 +5293,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1521493276
@@ -5081,8 +5518,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 1, g: 0.98, b: 0.95, a: 1}
-  m_Intensity: 1.3
+  m_Color: {r: 1, g: 0.921569, b: 0.74902, a: 1}
+  m_Intensity: 9
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -5091,7 +5528,7 @@ Light:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.75
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -5144,7 +5581,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1541514454}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.39098036, y: -0.25180724, z: 0.112111814, w: 0.87815624}
+  m_LocalRotation: {x: 0.3444854, y: -0.25732967, z: 0.098779604, w: 0.8974151}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5239,7 +5676,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5302,6 +5739,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -5331,6 +5770,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -5346,6 +5797,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -5375,6 +5828,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!114 &1647660415
@@ -5677,7 +6142,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a1de031694c7df3559877caa28291f18, type: 2}
+  - {fileID: 2100000, guid: a21b1d596c0314411ab5b452c3170536, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5740,6 +6205,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -5769,6 +6236,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -5784,6 +6263,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -5813,6 +6294,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1819187044
@@ -6240,7 +6733,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a1de031694c7df3559877caa28291f18, type: 2}
+  - {fileID: 2100000, guid: a21b1d596c0314411ab5b452c3170536, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6303,6 +6796,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -6332,6 +6827,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -6347,6 +6854,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -6376,6 +6885,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1881248598
@@ -6620,7 +7141,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20abab2b02942514cb0da591fccd9cef, type: 2}
+  - {fileID: 2100000, guid: 0bd2562813d51400ebb783b9eefe3009, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6683,6 +7204,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -6712,6 +7235,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -6727,6 +7262,8 @@ MonoBehaviour:
           TerminalFallSpeedRaw: 214748364800
       Prefab:
         PrefabKey: 
+      Hurtbox:
+        Bodies: []
       BoxCollider:
         Enabled: 1
         Categories: 1
@@ -6756,6 +7293,18 @@ MonoBehaviour:
       SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        NodeKey: 
+        LaunchNodeKey: 
+        FaceSource: 0
+        DeathAudioKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &2091806827
@@ -7166,3 +7715,4 @@ SceneRoots:
   - {fileID: 1420757619}
   - {fileID: 94066726982396961}
   - {fileID: 2091806830}
+  - {fileID: 583790712}

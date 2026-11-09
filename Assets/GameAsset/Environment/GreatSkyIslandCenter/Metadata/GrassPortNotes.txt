@@ -1,0 +1,85 @@
+初始空岛草：原版生成流程移植（2026-11-08）
+
+当前场景组成
+
+Original Terrain Grass：60块原GrassCross源模板网格（六顶点/三顶点两模块），替换旧规则两正交矩形。
+Original Terrain Grass Blade：8份原近景GrassBlade网格池，共5312顶点/6048索引，按相机附近source patch实例化。
+Original Terrain Turf Blade：4份原TurfBlade完整first pools，共4096叶/12288顶点，GPU按地表配置与原随机量选择；没有stride16静态降密度。
+近景叶片共享高度/法线/草图与材质图；不生成逐叶GameObject，也不把全岛数百万叶片展开成静态资产。
+
+已经查实并使用的原参数
+
+StartIsland原总宽2000m，GridSetup反复二分得到baseSpacing1.953125m；anchor=(-600,300)，scene center=(400,1300)。
+GrassBlade两geometry variant与TurfBlade使用layer0，span=1.953125m；GrassCross两variant使用layer2，span=7.8125m。
+原Cross模板、52/92份点方向来自原CPU0x1894c50与原1024点分层序列；每个草片顶点分别采原height/normal/grass，不共用虚构根点高度。
+原Blade、Turf源池由隔离执行原ARM64生成器0x118c064、0xb0f080恢复。原PRNG与half数据保留；替代的分配器/libm及其精度边界见相应emulation manifest。
+
+通用GrassBlade/Cross存在响应：
+H=(.3*sat(10A-4.5)+.3*sat(10A-6.5)+.4*sat(10A-8.5))*sat(Ny*10-6.2)。
+没有降低A阈值补矮草；也没有由空VegeSet删除独立通用高草。
+Cross高度初始值1.56/1.44，Blade width=.077/.099、height=1.152，最终高度还受H、随机量和通道因素影响。
+原Cross倒数距离带：near(8,15.51)/far(30.8,50.8)，第二模块near(14,22.5)/far(96,120)，参考projectionMetric=.466309994。
+Cross shader分开处理geometry/UV band=nearRamp*(1-farRamp)和density=.9216*(1-farRamp)。
+Blade按原inverse(A,B)=(.52305,.17156)/(.16246,.08578)裁整片叶，不把密度再次乘叶长，也不添加原本没有的fade-in。
+原cameraMetric最小值.24542241；当前用原referenceMetric承载，没有假称已经等价映射Unity全部FOV/纵横比约定。
+
+按资源选择的矮草
+
+原MATE低7位作为TeraMat ID，不把纹理数组layer当ID。91/100→SkyIslandVege_001，99→Prequel_052等均逐ID取原配置。
+TurfSet TopColor/Height/Width/DensityMin/Max来自原Grass.pack；如material100为(.29019609,.2,0), Height.12,Width.015,Dmin.1,Dmax.8。
+Turf GPU逐叶按原随机量选择双材质贡献和density，而不是给全岛一个固定草高、固定颜色或统一覆盖概率。
+原CPU selection0字段已恢复，密度采用Dmin+(Dmax-Dmin)*selection0，再乘.8。
+selection0的125m周期/世界phase是明确静态适配，未宣称重放原全部distributionType/生态覆盖与上传过程。
+原GSTS资格与局部排草
+
+资格更新0xa51fe0与真实draw消费者已通过REA闭合。原scene constructor覆盖后stageCount为[10,5,6]，不是通用constructor默认5。
+Generic layer0按单格、Cross layer2按4×4源格聚合bit4 ALL；完成原层所有阶段后置runtime invalid。
+layer0四角bit7全置、layer2四角加中心五点bit7全置，也会置invalid；源格缺失/越界不wrap或clip为有效。
+TurfBlade还单独拒绝整patch GSTS bit5 ALL产生的runtime bit6，不能共用Generic Alpha bit4判断。
+original_grass_eligibility.py仅输出已证明拒绝False或未知None；没有把未查明条件伪装成原版允许。
+Blade/Turf activeMask与Cross导出均接入原层级规则，manifest记录原flags SHA与每原因计数。
+
+原GSTS低4bit在每源格四个quarter中心写Mow.G：radius=.75,value4，MIN混合；G=sat(1-4*(1-distance/.75))。
+此链由原a51fe0→a58534→a593fc队列→d022c4 GPU上传→bef564→interact_cut_array实际draw闭合，不是静态碰撞射线。
+Cross逐原顶点sourceXZ采G，高度和UV响应乘G*max(R,.35)；当前其余R/B保持中性1。
+Blade按原rootXZ+(.8*randomXY-.4)采G，长度乘R*G；randomXY保留在原pool，不能错用Gaussian数据。
+原Mow world UV与S/L选择也已闭合：正常视角scale=1时用S；zoom使clamp(.46630767/max(cameraMetric,.24542241),1,1.9)>1时改用L，不是根据草的位置选择。
+原world UV=world/W+.5-Cwrap/W，Cwrap为整W移动；像素中心固定为(k+.5)*W/N。Blade G采用线性R8、125m/512px、2像素边框，每轴offset=.5-frac(tileMin/spacing)且读取UV同步减offset，保留原MowS世界相位。
+原BFRES grass_mow sampler及实际ARM64 NVN builder调用确认min/mag Linear、mip Point、UV Repeat、Average reduction。Blade已经接入原S格点/UNORM8/双线性；当前获确认的静态Cross资产仍用连续低4bit圆印，不假称已换成原纹理采样。其原相位格点导出曾离线核对，但未继续导入或改变用户已接受的效果。
+TurfBlade原几何不乘Mow.G，因此不把Generic高度计算套给Turf；矮草使用其原CPU资格规则。
+byte1关联的ForestOverwrite.List不是矮草类型；未闭合flag不当作随意“有草”蒙版。
+
+着色和纹理
+
+使用原GrassCrossAlb（BC3,sRGB=true）与GrassBladeAlb（BC1,sRGB=false）。原Blade纹理无透明轮廓；叶形由真实三角几何承担。
+Cross保留原中性FS颜色、负tint分支、坡度alpha判定；Turf/Blade保留各自原纹理采样与中性颜色路径。
+原BgDifIntensity9与Unity光照单位尚未闭合；首轮纯Lambert直接沿用9会使草色饱和，当前草材质以_DirectLightScale=1/9校准直接光承载，保留原albedo和环境光。
+该比例是Unity查看效果的光照适配，不是原NSO常量或已证明的π换算；全局主光与曝光保持原值。
+GPU高度/法线/grass/MATE/config均为原数值数据，source+Z增加时UV同步增加，不做PNG行翻转。
+Cross导出最终sourceUV=(profileU,H*profileV)，Unity导入V只翻一次，shader再乘原距离band；Blade/Turf的PNG采样各按其原VS/FS约定。
+全部新草写深度并有匹配DepthOnly pass，使用现有不透明散射雾；没有重复调用透明物体雾函数。
+
+明确保留的适配边界
+
+WindLUT、GrassField动态场与角色压草/割草交互未重放，当前风默认0；已复现GSTS低4bit静态Mow.G及正常视角S的相位/采样，其余Mow写入、zoom切L、队列时序与时间恢复未重放，不能宣称1:1。
+原heightfield导数作为normal输入，未复现原cave最上层surface/height capture；Turf在MATE高位隐藏区保持不生成。
+GrassBlade四源池以source格网奇偶选择；完整原view-dependent index-subrange、生态覆盖与Flower/GrassCover/TurfCross通道仍未完整移植。
+Cross用像素抖动近似CPU索引前缀减密；Turf25—35m查看距离仍为Unity适配。
+原先基于Unity楼梯renderMesh射线的GeometryMask已移除。它在采样缝隙与立面会漏判，不是原排草机制；其旧audit仅归档到work/.../stair_native/superseded_ray_adapter，不再影响资产。
+
+复现顺序（均显式执行，非进入Play或构建时自动提取）
+
+1. inspect_original_grass_geometry.py与原ARM64 emulation脚本生成/校验原source pools。
+2. prepare_great_sky_island_grass.py --patch-size 7.8125
+3. prepare_great_sky_island_blade.py
+4. prepare_great_sky_island_turf_instanced.py
+5. Unity Editor API：ImportGreatSkyIslandGrass.Run → ImportGreatSkyIslandBlade.Run → ImportGreatSkyIslandTurfInstanced.Run
+6. FinalizeGreatSkyIslandGrass.Run → ValidateGreatSkyIslandGrass相关只读检查 → ValidateGreatSkyIsland.Run。
+Unity场景资源和.meta均由Editor/API维护，原GUID保留。OriginalGrassBladeRenderer在Edit/Game/SceneView相机渲染时仅提交附近patch，不会重新提取文件。
+
+源证据
+
+work/great_sky_island/grass_deep/implementation/scale/PatchScale.json、NativeLOD.json、ScaleAndLODFindings.txt。
+work/great_sky_island/grass_deep/gpu 与 implementation/blade、turf、shader 保留原函数/指令/hash/REA bundle及隔离执行边界。
+work/great_sky_island/grass_deep/stair_native/stats/Findings.json、capture/MowExclusionFindings.txt为本轮CPU资格/Mow消费者证据；current目录保存具体漏草叶根与石面三角、修复后实际组件验证。
+原main SHA256=529c01b70ac0ecc4c6c7aed73be7f998d5e3680a5b657712409cb1bb1980133b。
