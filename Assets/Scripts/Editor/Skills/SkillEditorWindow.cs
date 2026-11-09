@@ -23,8 +23,10 @@ namespace Zelda.Editor.Skills
         private const string EditorDirectory = "Assets/Scripts/Editor/Skills/";
         [NoAutoStaticsCleanup]
         internal static readonly SkillModuleGroup[] ModuleGroups = (SkillModuleGroup[])Enum.GetValues(typeof(SkillModuleGroup));
+        private enum LibraryCategory { All, Character = 1, OneHanded = 2, TwoHanded = 4, Spear = 8, Unclassified = 16 }
         [SerializeField] private bool graphMode, loaded;
         [SerializeField] private string filePath = "", search = "";
+        [SerializeField] private LibraryCategory libraryCategory;
         [SerializeField] private string savedJson = "", savedLayout = "", loadedText = "";
         [SerializeField] private SkillEditorDraft draft;
         private string key { get => draft.Key; set => draft.Key = value; }
@@ -36,11 +38,14 @@ namespace Zelda.Editor.Skills
         private Dictionary<string, SkillConfigData> skills = new(StringComparer.Ordinal);
         private Dictionary<string, SkillGraphConfigData> graphs = new(StringComparer.Ordinal);
         private Dictionary<string, HitDetectorData> detectors = new(StringComparer.Ordinal);
+        private Dictionary<string, LibraryCategory> skillCategories = new(StringComparer.Ordinal), graphCategories = new(StringComparer.Ordinal);
         private List<string> visibleSkills = new(), visibleGraphs = new();
         private CharacterAnimSet[] animationSets = Array.Empty<CharacterAnimSet>();
         private string libraryError = "";
         private bool refreshingLists;
         private ListView skillList, graphList;
+        private DropdownField categoryFilter;
+        private Label libraryCount;
         private readonly List<(ListView View, int[] Indices)> moduleLists = new();
         private readonly HashSet<SkillModuleGroup> collapsedModuleGroups = new();
         private VisualElement workspace;
@@ -53,6 +58,7 @@ namespace Zelda.Editor.Skills
         [SerializeField] private int previewTick;
         [SerializeField] private SkillPreviewProfile previewProfile;
         [SerializeField] private bool showHurtboxes;
+        [SerializeField] private bool previewSound = true;
         [SerializeField] private string previewHurtbox = "";
         [SerializeField] private HitDetectorEditorWindow detectorEditor;
         private SkillHitPreview skillPreview;
@@ -64,6 +70,7 @@ namespace Zelda.Editor.Skills
         private Button previewPlayButton;
         private bool previewPlaying;
         private double previewTime, previewRemainder;
+        private int PreviewDuration => SkillAudioWindow.PreviewDuration(skill);
 
         [MenuItem("Tools/Zelda/Skill 配置")]
         public static void OpenWindow() => GetWindow<SkillEditorWindow>().Show();
@@ -86,6 +93,9 @@ namespace Zelda.Editor.Skills
             saveChangesMessage = "Skill 配置有未保存的修改。";
             Undo.undoRedoPerformed += OnUndoRedo;
             EditorApplication.update += UpdatePreviewClock;
+            EditorApplication.projectChanged += OnProjectChanged;
+            EditorApplication.playModeStateChanged += OnPreviewPlayModeChanged;
+            RestorePreviewProfile();
             LoadLibrary();
             detectorDraft = null;
             detectorDraftKey = null;
@@ -96,18 +106,17 @@ namespace Zelda.Editor.Skills
                 detectorEditor.PreviewTargetChanged += OnPreviewTargetChanged;
                 OnDetectorChanged(detectorEditor.SelectedKey, detectorEditor.PreviewData);
             }
-            if (!loaded)
-            {
-                string first = skills.Keys.OrderBy(value => value, StringComparer.Ordinal).FirstOrDefault();
-                if (first != null) LoadDocument(false, first);
-                else NewDocument(false, confirm: false);
-            }
+            ReconcileDocument();
+            SelectSkillPreviewProfile();
+            if (workspace != null) RefreshDocument();
         }
 
         private void OnDisable()
         {
             Undo.undoRedoPerformed -= OnUndoRedo;
             EditorApplication.update -= UpdatePreviewClock;
+            EditorApplication.projectChanged -= OnProjectChanged;
+            EditorApplication.playModeStateChanged -= OnPreviewPlayModeChanged;
             if (detectorEditor != null)
             {
                 detectorEditor.Saved -= OnDetectorsSaved;
@@ -182,9 +191,25 @@ namespace Zelda.Editor.Skills
             var filter = new ToolbarSearchField(); filter.SetValueWithoutNotify(search);
             filter.AddToClassList("skill-search"); filter.tooltip = "搜索名称或 Key";
             filter.RegisterValueChangedCallback(evt => { search = evt.newValue; RefreshLists(); }); pane.Add(filter);
-            pane.Add(LibraryHeading("技能库", "将技能拖入连携图创建节点；双击打开技能。", "新建技能", () => NewDocument(false)));
+            var categories = ((LibraryCategory[])Enum.GetValues(typeof(LibraryCategory))).ToList();
+            var choices = categories.Select(CategoryName).ToList();
+            categoryFilter = new DropdownField(choices, categories.IndexOf(libraryCategory))
+            {
+                name = "skill-library-category",
+                tooltip = "按已保存的武器图与角色受击引用分类，与名称/Key搜索同时生效。新建且未被引用的配置归入“未分类”；筛选不切换当前文档或修改草稿。"
+            };
+            categoryFilter.AddToClassList("skill-category-filter");
+            categoryFilter.RegisterValueChangedCallback(evt =>
+            {
+                libraryCategory = categories[choices.IndexOf(evt.newValue)];
+                RefreshLists();
+            });
+            pane.Add(categoryFilter);
+            libraryCount = new Label { name = "libraryCount" }; libraryCount.AddToClassList("skill-library-count"); pane.Add(libraryCount);
+            pane.Add(LibraryHeading("技能库", "将技能拖入连携图创建节点；双击打开技能。", "新建技能；保存后未被引用时归入“未分类”。", () => NewDocument(false)));
             skillList = new ListView { fixedItemHeight = 40, selectionType = SelectionType.Single };
             skillList.AddToClassList("skill-library-list");
+            skillList.AddToClassList("skill-library-skills");
             skillList.AddToClassList("editor-button-list");
             skillList.makeItem = () =>
             {
@@ -218,7 +243,7 @@ namespace Zelda.Editor.Skills
                 if (value != null && (graphMode || value != key) && ConfirmSwitch()) LoadDocument(false, value);
             };
             pane.Add(skillList);
-            pane.Add(LibraryHeading("连携图", "选择并编辑连携图。", "新建连携图", () => NewDocument(true)));
+            pane.Add(LibraryHeading("连携图", "选择并编辑连携图。", "新建连携图；保存后未被武器定义引用时归入“未分类”。", () => NewDocument(true)));
             graphList = new ListView { fixedItemHeight = 32, selectionType = SelectionType.Single };
             graphList.AddToClassList("skill-library-list");
             graphList.AddToClassList("editor-button-list");
@@ -259,6 +284,7 @@ namespace Zelda.Editor.Skills
 
         private void RefreshDocument()
         {
+            StopPreviewClock();
             if (workspace == null) return;
             workspace.Clear(); timeline = null; graphView = null; moduleLists.Clear();
             if (graphMode) CloseSkillPreview();
@@ -281,22 +307,43 @@ namespace Zelda.Editor.Skills
             profile.RegisterValueChangedCallback(evt =>
             {
                 previewProfile = evt.newValue as SkillPreviewProfile;
+                RememberPreviewProfile();
                 if (detectorEditor != null) detectorEditor.SetPreviewTarget(previewProfile);
                 RefreshDocument();
             });
             target.Add(profile);
             previewPane.Add(target);
             var controls = new Toolbar();
+            controls.AddToClassList("skill-workbar");
             previewPlayButton = new ToolbarButton(() =>
             {
-                if (previewTick >= skill.DurationTicks) SetPreviewTick(0);
-                previewPlaying = !previewPlaying; previewTime = EditorApplication.timeSinceStartup; previewRemainder = 0;
+                if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+                if (previewPlaying)
+                {
+                    UpdatePreviewClock();
+                    previewPlaying = false;
+                    skillPreview.PauseAudio();
+                }
+                else
+                {
+                    if (previewTick >= PreviewDuration) SetPreviewTick(0);
+                    previewPlaying = true; previewTime = EditorApplication.timeSinceStartup;
+                    if (previewSound) skillPreview.BeginAudio();
+                }
                 previewPlayButton.text = previewPlaying ? "Ⅱ" : "▶";
-            }) { text = previewPlaying ? "Ⅱ" : "▶", tooltip = "播放 / 暂停" };
+            }) { text = previewPlaying ? "Ⅱ" : "▶", tooltip = "播放 / 暂停（仅编辑模式可播放）" };
             controls.Add(previewPlayButton);
             controls.Add(new ToolbarButton(() => SetPreviewTick(previewTick - 1)) { text = "‹", tooltip = "上一 Tick" });
             controls.Add(new ToolbarButton(() => SetPreviewTick(previewTick + 1)) { text = "›", tooltip = "下一 Tick" });
             controls.Add(new ToolbarButton(() => { skillPreview.FrameModel(); previewViewport.MarkDirtyRepaint(); }) { text = "框选", tooltip = "框选模型，重置预览视角" });
+            var sound = new ToolbarToggle { name = "skill-preview-sound", text = "音效", value = previewSound, tooltip = "播放时按技能时间轴以近距离音量试听音效与语音；拖动时间轴或逐帧查看保持静音。" };
+            sound.RegisterValueChangedCallback(evt =>
+            {
+                previewSound = evt.newValue;
+                if (!previewSound) skillPreview.StopAudio();
+                else if (previewPlaying) skillPreview.BeginAudio();
+            });
+            controls.Add(sound);
             var hurtboxes = new ToolbarToggle { text = "受击范围", value = showHurtboxes, tooltip = "显示当前角色受击体。无技能时使用固定参考姿态；技能按主绑定采样，上身动作使用固定参考底层，不还原走跑混合。" };
             hurtboxes.RegisterValueChangedCallback(evt => { showHurtboxes = evt.newValue; RefreshSkillPreview(); });
             controls.Add(hurtboxes);
@@ -339,7 +386,7 @@ namespace Zelda.Editor.Skills
             var timelineHeader = new VisualElement(); timelineHeader.AddToClassList("skill-timeline-heading");
             timelineHeader.Add(Heading("时间轴"));
             timing = new Label(); timing.AddToClassList("skill-timing"); timelineHeader.Add(timing); scroll.Add(timelineHeader);
-            previewTick = Mathf.Clamp(previewTick, 0, Mathf.Max(1, skill.DurationTicks));
+            previewTick = Mathf.Clamp(previewTick, 0, PreviewDuration);
             var playhead = new IntegerField("预览 Tick") { value = previewTick };
             previewTickField = playhead;
             playhead.RegisterValueChangedCallback(evt => SetPreviewTick(evt.newValue));
@@ -462,7 +509,7 @@ namespace Zelda.Editor.Skills
             selectedNode = source; selectedTransition = -1; RefreshSelection();
             var choices = graph.Nodes.Where(value => value != null).Select(value => value.Key ?? "")
                 .Append(node.OnCompletedNodeKey ?? "").Distinct(StringComparer.Ordinal).OrderBy(value => value, StringComparer.Ordinal).ToList();
-            new KeyDropdown("完成后前往", choices, target => SetCompletionTarget(source, target)).Show(rect);
+            new KeyDropdown("完成后前往", choices, target => SetCompletionTarget(source, target), NodeName).Show(rect);
         }
 
         private void SetCompletionTarget(string source, string target)
@@ -486,6 +533,15 @@ namespace Zelda.Editor.Skills
                 };
                 waitForGrounded.RegisterValueChangedCallback(evt => Edit("修改接地等待", () => skill.WaitForGrounded = evt.newValue, refresh: false));
                 inspector.Add(waitForGrounded);
+                AddNonNegative("蓄力体力/秒", skill.ChargeStaminaPerSecondRaw, value => skill.ChargeStaminaPerSecondRaw = value,
+                    "按住攻击且进入输入驱动的位移窗口后消耗体力，乘当前武器的蓄力消耗倍率；0表示不使用此规则。");
+                var suppressRecovery = new Toggle("阻止体力恢复")
+                {
+                    value = skill.SuppressStaminaRecovery,
+                    tooltip = "武器技能活动期间持续延后体力恢复，用于蓄力结束或疲劳收尾。"
+                };
+                suppressRecovery.RegisterValueChangedCallback(evt => Edit("修改体力恢复规则", () => skill.SuppressStaminaRecovery = evt.newValue, refresh: false));
+                inspector.Add(suppressRecovery);
                 if (selectedModule < 0 || selectedModule >= skill.Modules.Count) return;
                 var module = skill.Modules[selectedModule];
                 inspector.Add(Heading(ModuleName(module.Type)));
@@ -529,14 +585,29 @@ namespace Zelda.Editor.Skills
                 else if (module.Type == "Vfx" || module.Type == "Audio")
                 {
                     var cues = GetPreviewCueLibrary();
-                    AddCueChoice("资源 Key", module.CueKey, cues, module.Type == "Audio", value => module.CueKey = value);
-                    var loop = new Toggle("循环播放")
+                    AddCueChoice("资源 Key", module.CueKey, cues, module.Type == "Audio", value =>
+                    {
+                        module.CueKey = value;
+                        var binding = cues?.Find(value);
+                        if (module.Type == "Vfx" && !module.Loop && binding?.Prefab != null
+                            && string.IsNullOrEmpty(binding.TrailStartSocket) && module.StartTick < skill.DurationTicks)
+                            module.EndTick = module.StartTick + SkillVfxWindow.DurationTicks(binding, skill.DurationTicks - module.StartTick);
+                        else if (module.Type == "Audio" && !module.Loop && module.StartTick < skill.DurationTicks)
+                            module.EndTick = module.StartTick + SkillAudioWindow.DurationTicks(
+                                previewProfile.Prefab.GetComponentInChildren<ActorCueView>(true), value);
+                    });
+                    var loop = new Toggle(module.Type == "Vfx" ? "循环发射" : "循环播放")
                     {
                         value = module.Loop,
-                        tooltip = "循环时持续整个模块窗口，窗口结束或技能中断时停止；关闭时只在开始 Tick 触发一次。"
+                        tooltip = module.Type == "Vfx"
+                            ? "开启时在条带内循环发射；关闭时按资源播放一次。结束 Tick 清除特效，刀光消退包含在条带内。"
+                            : "在条带内单次播放或循环，到结束 Tick 停止。范围可超过动作时长，不改变动作与判定。"
                     };
                     loop.RegisterValueChangedCallback(evt => Edit("修改循环播放", () => module.Loop = evt.newValue));
                     inspector.Add(loop);
+                    if (module.Type == "Vfx")
+                        inspector.Add(new HelpBox("条带包含特效播放与消退；结束 Tick 起不再显示此特效。", HelpBoxMessageType.Info));
+                    else inspector.Add(new HelpBox("条带为声音完整播放范围，可延至动作结束后；结束 Tick 起停止声音。", HelpBoxMessageType.Info));
                     var confirmed = new Toggle("等待权威确认")
                     {
                         value = module.ConfirmedOnly,
@@ -589,7 +660,9 @@ namespace Zelda.Editor.Skills
                 AddInt("开始 Tick", module.StartTick, value => module.StartTick = value, refreshWorkspace: true,
                     tooltip: "包含此 Tick。每秒 64 Tick。");
                 AddInt("结束 Tick", module.EndTick, value => module.EndTick = value, refreshWorkspace: true,
-                    tooltip: "不包含此 Tick，必须大于开始 Tick。");
+                    tooltip: module.Type == "Vfx" ? "完整播放范围的终点，不包含此 Tick。到达时清除粒子和刀光；消退时间也应包含在条带内。"
+                        : module.Type == "Audio" ? "声音播放范围的终点，不包含此 Tick。到达时停止片段或循环声音。"
+                        : "不包含此 Tick，必须大于开始 Tick。");
                 return;
             }
             SkillNodeData node = graph.Nodes.FirstOrDefault(value => value.Key == selectedNode);
@@ -597,7 +670,7 @@ namespace Zelda.Editor.Skills
             {
                 AddDefinitionFields();
                 AddChoice("入口节点", graph.EntryNodeKey, IdleKeys(), value => graph.EntryNodeKey = value,
-                    "入口必须为空闲节点。");
+                    "入口必须为空闲节点。", NodeName);
             }
             else if (selectedTransition >= 0 && selectedTransition < node.Transitions.Count)
                 DrawTransition(node, node.Transitions[selectedTransition]);
@@ -634,14 +707,14 @@ namespace Zelda.Editor.Skills
                     foreach (var edge in node.Transitions) { edge.BufferStartTick = 0; edge.TransitionStartTick = 0; }
                 }
                 else if (wasIdle) node.IsHead = node.IsTail = true;
-            });
+            }, format: value => skills.TryGetValue(value, out var definition) ? DisplayName(definition.DisplayName, value) : value);
             if (!string.IsNullOrEmpty(node.SkillKey))
             {
                 var head = new Toggle("连招头节点") { value = node.IsHead, tooltip = "路由和其他连招只能从头节点进入这条链" };
                 head.RegisterValueChangedCallback(evt => Edit("修改连招头节点", () => node.IsHead = evt.newValue)); inspector.Add(head);
                 var tail = new Toggle("连招尾节点") { value = node.IsTail, tooltip = "尾节点不能继续进入中段；单节点连招可以同时是头和尾" };
                 tail.RegisterValueChangedCallback(evt => Edit("修改连招尾节点", () => node.IsTail = evt.newValue)); inspector.Add(tail);
-                AddChoice("完成后前往", node.OnCompletedNodeKey, graph.Nodes.Select(value => value.Key), value => node.OnCompletedNodeKey = value);
+                AddChoice("完成后前往", node.OnCompletedNodeKey, graph.Nodes.Select(value => value.Key), value => node.OnCompletedNodeKey = value, format: NodeName);
                 inspector.Add(new Button(() => { if (ConfirmSwitch()) LoadDocument(false, node.SkillKey); }) { text = "打开引用的技能" });
             }
             inspector.Add(Heading("后续转换"));
@@ -649,7 +722,7 @@ namespace Zelda.Editor.Skills
             {
                 int index = i; var edge = node.Transitions[i];
                 var button = new Button(() => { selectedTransition = index; RefreshSelection(); })
-                    { text = $"{(edge.Automatic ? "自动" : edge.Input)} → {edge.ToNodeKey}", tooltip = $"顺序 {i + 1}，优先级 {edge.Priority}" };
+                    { text = $"{(edge.Automatic ? "自动" : edge.Input)} → {NodeName(edge.ToNodeKey)}", tooltip = $"{edge.ToNodeKey} · 顺序 {i + 1}，优先级 {edge.Priority}" };
                 button.AddToClassList("skill-transition-row"); inspector.Add(button);
             }
         }
@@ -657,8 +730,8 @@ namespace Zelda.Editor.Skills
         private void DrawTransition(SkillNodeData node, SkillTransitionData edge)
         {
             inspector.Add(Heading("转换"));
-            var source = new Label(node.Key + " → " + edge.ToNodeKey); source.AddToClassList("skill-subtitle"); inspector.Add(source);
-            AddChoice("目标节点", edge.ToNodeKey, graph.Nodes.Select(value => value.Key), value => edge.ToNodeKey = value);
+            var source = new Label(NodeName(node.Key) + " → " + NodeName(edge.ToNodeKey)); source.AddToClassList("skill-subtitle"); inspector.Add(source);
+            AddChoice("目标节点", edge.ToNodeKey, graph.Nodes.Select(value => value.Key), value => edge.ToNodeKey = value, format: NodeName);
             var automatic = new Toggle("自动转换") { value = edge.Automatic, tooltip = "窗口内条件满足时自动转换，不需要新的输入。" };
             automatic.RegisterValueChangedCallback(evt => Edit("修改转换触发", () => edge.Automatic = evt.newValue));
             inspector.Add(automatic);
@@ -722,12 +795,14 @@ namespace Zelda.Editor.Skills
             inspector.Add(field);
         }
 
-        private void AddChoice(string label, string value, IEnumerable<string> values, Action<string> assign, string tooltip = "")
+        private string NodeName(string nodeKey) => DisplayName(graph.Nodes.FirstOrDefault(node => node.Key == nodeKey)?.DisplayName, nodeKey);
+
+        private void AddChoice(string label, string value, IEnumerable<string> values, Action<string> assign, string tooltip = "", Func<string, string> format = null)
         {
             var choices = values.Append(value ?? "").Distinct(StringComparer.Ordinal).OrderBy(item => item, StringComparer.Ordinal).ToList();
             var row = new VisualElement { tooltip = tooltip }; row.AddToClassList("skill-choice"); row.Add(new Label(label));
-            var button = new Button { text = string.IsNullOrEmpty(value) ? "（无） ▾" : value + " ▾" };
-            button.clicked += () => new KeyDropdown(label, choices, selected => Edit("修改" + label, () => assign(selected)))
+            var button = new Button { text = string.IsNullOrEmpty(value) ? "（无） ▾" : (format?.Invoke(value) ?? value) + " ▾", tooltip = value };
+            button.clicked += () => new KeyDropdown(label, choices, selected => Edit("修改" + label, () => assign(selected)), format)
                 .Show(button.worldBound);
             row.Add(button); inspector.Add(row);
         }
@@ -785,13 +860,57 @@ namespace Zelda.Editor.Skills
 
         private void OnPreviewTargetChanged(SkillPreviewProfile profile)
         {
-            previewProfile = profile; RefreshDocument();
+            previewProfile = profile; RememberPreviewProfile(); RefreshDocument();
+        }
+
+        private string PreviewProfilePreference => "Zelda.SkillPreviewProfile." + Application.dataPath;
+
+        private void RememberPreviewProfile()
+        {
+            if (previewProfile == null) EditorPrefs.DeleteKey(PreviewProfilePreference);
+            else EditorPrefs.SetString(PreviewProfilePreference, AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(previewProfile)));
+        }
+
+        private void RestorePreviewProfile()
+        {
+            if (previewProfile == null)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(EditorPrefs.GetString(PreviewProfilePreference, ""));
+                if (!string.IsNullOrEmpty(path)) previewProfile = AssetDatabase.LoadAssetAtPath<SkillPreviewProfile>(path);
+                if (previewProfile == null)
+                {
+                    var profiles = AssetDatabase.FindAssets("t:SkillPreviewProfile")
+                        .Select(guid => AssetDatabase.LoadAssetAtPath<SkillPreviewProfile>(AssetDatabase.GUIDToAssetPath(guid)))
+                        .Where(profile => !profile.PreviewOnly).ToArray();
+                    if (profiles.Length == 1) previewProfile = profiles[0];
+                }
+            }
+            if (previewProfile != null) RememberPreviewProfile();
+        }
+
+        private void SelectSkillPreviewProfile()
+        {
+            if (graphMode || previewProfile?.ActorConfig == null || !skillCategories.TryGetValue(key, out var category)) return;
+            WeaponKind? kind = category switch
+            {
+                LibraryCategory.OneHanded => WeaponKind.OneHanded,
+                LibraryCategory.TwoHanded => WeaponKind.TwoHanded,
+                LibraryCategory.Spear => WeaponKind.Spear,
+                _ => null
+            };
+            if (!kind.HasValue) return;
+            var profiles = AssetDatabase.FindAssets("t:SkillPreviewProfile")
+                .Select(guid => AssetDatabase.LoadAssetAtPath<SkillPreviewProfile>(AssetDatabase.GUIDToAssetPath(guid)))
+                .Where(profile => profile.ActorConfig == previewProfile.ActorConfig && profile.WeaponKind == kind.Value).ToArray();
+            if (profiles.Length != 1 || previewProfile == profiles[0]) return;
+            previewProfile = profiles[0]; RememberPreviewProfile();
+            if (detectorEditor != null) detectorEditor.SetPreviewTarget(previewProfile);
         }
 
         private void SetPreviewTick(int tick, bool stopPlayback = true)
         {
             if (stopPlayback) StopPreviewClock();
-            previewTick = Mathf.Clamp(tick, 0, Mathf.Max(1, skill.DurationTicks));
+            previewTick = Mathf.Clamp(tick, 0, PreviewDuration);
             previewTickField?.SetValueWithoutNotify(previewTick);
             timeline?.SetPlayhead(previewTick);
             if (detectorEditor != null) detectorEditor.SetTick(previewTick);
@@ -818,6 +937,9 @@ namespace Zelda.Editor.Skills
                 ? detector.Data == null && skill.Modules.Any(m => m.Type == "Hit") ? "请选择命中检测器"
                     : $"{previewTick} Tick · {(skillPreview.IsHitActive ? "Hit 生效" : "Hit 未生效")}" : skillPreview.Status;
             if (previewStatus != null && string.IsNullOrEmpty(skillPreview.Status)
+                && previewTick >= skill.DurationTicks && PreviewDuration > skill.DurationTicks)
+                previewStatus.text += " · 音效尾部";
+            if (previewStatus != null && string.IsNullOrEmpty(skillPreview.Status)
                 && previewProfile?.AnimationSet?.SkillAnimations?.Any(binding => !string.IsNullOrEmpty(binding.MovingState)
                     && skill.Modules.Any(module => module.Type == "Animation" && module.AnimationKey == binding.Key)) == true)
                 previewStatus.text += " · 主状态预览";
@@ -830,22 +952,33 @@ namespace Zelda.Editor.Skills
             skillPreview?.Dispose(); skillPreview = null;
         }
 
-        private void StopPreviewClock()
+        private void StopPreviewClock(bool finishAudio = false)
         {
             previewPlaying = false;
+            previewRemainder = 0;
+            if (finishAudio) skillPreview?.FinishAudio();
+            else skillPreview?.StopAudio();
             if (previewPlayButton != null) previewPlayButton.text = "▶";
+        }
+
+        private void OnPreviewPlayModeChanged(PlayModeStateChange state)
+        {
+            if (state == PlayModeStateChange.ExitingEditMode) StopPreviewClock();
         }
 
         private void UpdatePreviewClock()
         {
+            skillPreview?.UpdateAudio();
             if (!previewPlaying || graphMode || skillPreview == null) return;
             double now = EditorApplication.timeSinceStartup;
             previewRemainder += (now - previewTime) * 64; previewTime = now;
             int ticks = (int)previewRemainder;
             if (ticks <= 0) return;
             previewRemainder -= ticks;
-            SetPreviewTick(previewTick + ticks, false);
-            if (previewTick >= skill.DurationTicks) StopPreviewClock();
+            int targetTick = Mathf.Min(previewTick + ticks, PreviewDuration);
+            if (previewSound) skillPreview.AdvanceAudio(targetTick);
+            SetPreviewTick(targetTick, false);
+            if (previewTick >= PreviewDuration) StopPreviewClock(finishAudio: true);
         }
         private static string DisplayName(string name, string fallback) => string.IsNullOrWhiteSpace(name) ? fallback : name;
 
@@ -888,7 +1021,7 @@ namespace Zelda.Editor.Skills
             Edit("添加" + ModuleName(type) + "模块", () =>
             {
                 skill.Modules.Add(new SkillModuleData { Type = type, StartTick = 0,
-                    EndTick = type == "Weapon" || type == "Vfx" || type == "Audio" ? 1 : Mathf.Max(1, skill.DurationTicks) });
+                    EndTick = type == "Weapon" ? 1 : Mathf.Max(1, skill.DurationTicks) });
                 selectedModule = skill.Modules.Count - 1;
             });
         }
@@ -949,6 +1082,7 @@ namespace Zelda.Editor.Skills
 
         private void Edit(string undoName, Action change, bool refresh = true)
         {
+            StopPreviewClock();
             Undo.RecordObject(draft, undoName); change();
             if (graphMode && graphView != null)
             {
@@ -977,7 +1111,9 @@ namespace Zelda.Editor.Skills
             configKey.text = name == key ? "" : key;
             configKey.EnableInClassList("skill-hidden", name == key);
             skillTab.SetValueWithoutNotify(!graphMode); graphTab.SetValueWithoutNotify(graphMode);
-            if (!graphMode && timing != null) timing.text = $"{skill.DurationTicks} Tick · {skill.DurationTicks / 64d:0.###} 秒";
+            if (!graphMode && timing != null) timing.text = PreviewDuration > skill.DurationTicks
+                ? $"动作 {skill.DurationTicks} Tick · 音效至 {PreviewDuration} Tick"
+                : $"{skill.DurationTicks} Tick · {skill.DurationTicks / 64d:0.###} 秒";
             ShowError(ValidateDocument());
         }
 
@@ -986,6 +1122,8 @@ namespace Zelda.Editor.Skills
             try
             {
                 if (!string.IsNullOrEmpty(libraryError)) return libraryError;
+                if (!string.IsNullOrEmpty(filePath) && !File.Exists(filePath))
+                    return "配置文件已被外部删除，当前草稿已保留；请重新载入或复制为新配置。";
                 SkillConfigFiles.ValidateKey(key);
                 var allSkills = new Dictionary<string, SkillConfigData>(skills, StringComparer.Ordinal);
                 var allGraphs = new Dictionary<string, SkillGraphConfigData>(graphs, StringComparer.Ordinal);
@@ -1002,15 +1140,38 @@ namespace Zelda.Editor.Skills
             validation.text = error; validation.EnableInClassList("skill-hidden", string.IsNullOrEmpty(error));
         }
 
+        private void OnProjectChanged()
+        {
+            StopPreviewClock();
+            if (!LoadLibrary()) return;
+            ReconcileDocument();
+            RefreshHeader();
+        }
+
+        private void ReconcileDocument()
+        {
+            if (!string.IsNullOrEmpty(libraryError) || (loaded && (hasUnsavedChanges || string.IsNullOrEmpty(filePath)))) return;
+            if (loaded && File.Exists(filePath) && File.ReadAllText(filePath) == loadedText) return;
+            IEnumerable<string> keys = graphMode ? graphs.Keys : skills.Keys;
+            string target = loaded && keys.Contains(key) ? key : keys.OrderBy(value => value, StringComparer.Ordinal).FirstOrDefault();
+            if (target == null) NewDocument(graphMode, confirm: false);
+            else LoadDocument(graphMode, target);
+        }
+
         private bool LoadLibrary()
         {
             try
             {
                 var newSkills = SkillConfigFiles.LoadSkills(); var newGraphs = SkillConfigFiles.LoadGraphs();
                 var newDetectors = SkillConfigFiles.LoadDetectors();
+                var newActors = SkillConfigFiles.LoadActors();
+                var categories = BuildLibraryCategories(newActors.Values, newGraphs);
                 animationSets = AssetDatabase.FindAssets("t:CharacterAnimSet")
                     .Select(guid => AssetDatabase.LoadAssetAtPath<CharacterAnimSet>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
-                skills = newSkills; graphs = newGraphs; detectors = newDetectors; libraryError = "";
+                skills = newSkills; graphs = newGraphs; detectors = newDetectors;
+                skillCategories = categories.Skills; graphCategories = categories.Graphs; libraryError = "";
+                if (!Enum.IsDefined(typeof(LibraryCategory), libraryCategory)) libraryCategory = LibraryCategory.All;
+                categoryFilter?.SetValueWithoutNotify(CategoryName(libraryCategory));
                 RefreshLists(); return true;
             }
             catch (Exception error)
@@ -1024,8 +1185,11 @@ namespace Zelda.Editor.Skills
             if (skillList == null) return;
             bool Match(string entryKey, string name) => entryKey.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0
                 || (name ?? "").IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
-            visibleSkills = skills.Where(pair => Match(pair.Key, pair.Value.DisplayName)).Select(pair => pair.Key).OrderBy(value => value, StringComparer.Ordinal).ToList();
-            visibleGraphs = graphs.Where(pair => Match(pair.Key, pair.Value.DisplayName)).Select(pair => pair.Key).OrderBy(value => value, StringComparer.Ordinal).ToList();
+            visibleSkills = skills.Where(pair => MatchCategory(skillCategories, pair.Key) && Match(pair.Key, pair.Value.DisplayName))
+                .Select(pair => pair.Key).OrderBy(value => value, StringComparer.Ordinal).ToList();
+            visibleGraphs = graphs.Where(pair => MatchCategory(graphCategories, pair.Key) && Match(pair.Key, pair.Value.DisplayName))
+                .Select(pair => pair.Key).OrderBy(value => value, StringComparer.Ordinal).ToList();
+            libraryCount.text = $"技能 {visibleSkills.Count}/{skills.Count} · 图 {visibleGraphs.Count}/{graphs.Count}";
             refreshingLists = true;
             try
             {
@@ -1035,6 +1199,60 @@ namespace Zelda.Editor.Skills
                 graphList.SetSelectionWithoutNotify(graphIndex < 0 ? Array.Empty<int>() : new[] { graphIndex });
             }
             finally { refreshingLists = false; }
+        }
+
+        private static string CategoryName(LibraryCategory category) => category switch
+        {
+            LibraryCategory.Character => "角色通用",
+            LibraryCategory.OneHanded => "单手武器",
+            LibraryCategory.TwoHanded => "双手武器",
+            LibraryCategory.Spear => "长枪",
+            LibraryCategory.Unclassified => "未分类",
+            _ => "全部类型"
+        };
+
+        private static (Dictionary<string, LibraryCategory> Skills, Dictionary<string, LibraryCategory> Graphs) BuildLibraryCategories(
+            IEnumerable<ActorConfig> actors, IDictionary<string, SkillGraphConfigData> graphs)
+        {
+            var skillCategories = new Dictionary<string, LibraryCategory>(StringComparer.Ordinal);
+            var graphCategories = new Dictionary<string, LibraryCategory>(StringComparer.Ordinal);
+            void Mark(Dictionary<string, LibraryCategory> entries, string entryKey, LibraryCategory category)
+            {
+                if (string.IsNullOrEmpty(entryKey) || category == LibraryCategory.All) return;
+                entries.TryGetValue(entryKey, out var previous); entries[entryKey] = previous | category;
+            }
+            foreach (var component in actors.SelectMany(actor => actor.Components))
+            {
+                if (component.Type == nameof(WeaponPickupComp) && component.WeaponPickup != null)
+                {
+                    var weapon = component.WeaponPickup;
+                    var category = weapon.Kind switch
+                    {
+                        WeaponKind.OneHanded => LibraryCategory.OneHanded,
+                        WeaponKind.TwoHanded => LibraryCategory.TwoHanded,
+                        WeaponKind.Spear => LibraryCategory.Spear,
+                        _ => LibraryCategory.All
+                    };
+                    Mark(graphCategories, weapon.SkillGraphKey, category);
+                }
+                else if (component.Type == nameof(CombatStateComp))
+                {
+                    var combat = component.CombatState ?? new CombatStateConfig();
+                    foreach (string skillKey in new[] { combat.HitSkillKey, combat.LaunchSkillKey, combat.GetUpSkillKey })
+                        Mark(skillCategories, skillKey, LibraryCategory.Character);
+                }
+            }
+            foreach (var entry in graphCategories)
+                if (graphs.TryGetValue(entry.Key, out var graph))
+                    foreach (var node in graph.Nodes) Mark(skillCategories, node.SkillKey, entry.Value);
+            return (skillCategories, graphCategories);
+        }
+
+        private bool MatchCategory(Dictionary<string, LibraryCategory> categories, string entryKey)
+        {
+            if (libraryCategory == LibraryCategory.All) return true;
+            bool classified = categories.TryGetValue(entryKey, out var category);
+            return libraryCategory == LibraryCategory.Unclassified ? !classified : classified && (category & libraryCategory) != 0;
         }
 
         private void SwitchMode(bool value)
@@ -1065,6 +1283,7 @@ namespace Zelda.Editor.Skills
                 if (isGraph) InitializeLayout();
                 selectedModule = 0; selectedNode = ""; selectedTransition = -1; loaded = true;
                 savedJson = ConfigJson(); savedLayout = LayoutJson(); hasUnsavedChanges = false;
+                SelectSkillPreviewProfile();
                 RefreshLists(); RefreshDocument();
             }
             catch (Exception error) { RefreshLists(); ShowError("打开失败：" + error.Message); }
@@ -1156,7 +1375,7 @@ namespace Zelda.Editor.Skills
         }
 
         private void OnUndoRedo() => RefreshDocument();
-        private void OnProjectChange() { LoadLibrary(); RefreshHeader(); RefreshSkillPreview(); }
+        private void OnProjectChange() { StopPreviewClock(); LoadLibrary(); RefreshHeader(); RefreshSkillPreview(); }
 
         /// <summary>使用编辑器自带的可搜索选择器，引用仍只写入稳定 Key。</summary>
         private sealed class KeyDropdown : AdvancedDropdown
@@ -1164,21 +1383,23 @@ namespace Zelda.Editor.Skills
             private sealed class KeyItem : AdvancedDropdownItem
             {
                 public readonly string Key;
-                public KeyItem(string key) : base(string.IsNullOrEmpty(key) ? "（无）" : key) => Key = key;
+                public KeyItem(string key, string text) : base(text) => Key = key;
             }
 
             private readonly string label;
             private readonly List<string> choices;
             private readonly Action<string> select;
-            public KeyDropdown(string label, List<string> choices, Action<string> select) : base(new AdvancedDropdownState())
+            private readonly Func<string, string> format;
+            public KeyDropdown(string label, List<string> choices, Action<string> select, Func<string, string> format = null) : base(new AdvancedDropdownState())
             {
-                this.label = label; this.choices = choices; this.select = select;
+                this.label = label; this.choices = choices; this.select = select; this.format = format;
                 minimumSize = new Vector2(280, 240);
             }
             protected override AdvancedDropdownItem BuildRoot()
             {
                 var root = new AdvancedDropdownItem(label);
-                foreach (string choice in choices) root.AddChild(new KeyItem(choice));
+                foreach (string choice in choices)
+                    root.AddChild(new KeyItem(choice, string.IsNullOrEmpty(choice) ? "（无）" : format == null ? choice : format(choice) + " · " + choice));
                 return root;
             }
             protected override void ItemSelected(AdvancedDropdownItem item)

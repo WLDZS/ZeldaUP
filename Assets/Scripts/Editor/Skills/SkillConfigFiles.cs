@@ -22,6 +22,11 @@ namespace Zelda.Editor.Skills
         public static Dictionary<string, SkillGraphConfigData> LoadGraphs() => Load<SkillGraphConfigData>(GraphsDirectory);
         public static Dictionary<string, HitDetectorData> LoadDetectors() => Load<HitDetectorData>(DetectorsDirectory);
         public static Dictionary<string, HitTrackSetData> LoadTracks() => Load<HitTrackSetData>(TracksDirectory);
+        public static Dictionary<string, ActorConfig> LoadActors() => Load<ActorConfig>(Path.Combine(ConfigBuildProcessor.ConfigDirectory, "Actors"));
+
+        public static WeaponDefinition[] LoadWeapons() => LoadActors()
+            .Values.SelectMany(actor => actor.Components).Where(component => component.Type == nameof(WeaponPickupComp))
+            .Select(component => component.WeaponPickup).ToArray();
 
         public static SkillLibrary BuildLibrary(IDictionary<string, SkillConfigData> skills,
             IDictionary<string, SkillGraphConfigData> graphs, IDictionary<string, HitDetectorData> detectors = null,
@@ -38,7 +43,7 @@ namespace Zelda.Editor.Skills
                 includeTracks ? LoadTracks().Values : null);
         }
 
-        public static void ValidateActorGraphs(IEnumerable<ActorConfig> actors, SkillLibrary library)
+        public static void ValidateActorSkills(IEnumerable<ActorConfig> actors, SkillLibrary library)
         {
             foreach (ActorConfig actor in actors)
             {
@@ -46,11 +51,21 @@ namespace Zelda.Editor.Skills
                 foreach (CompConfig component in actor.Components)
                 {
                     if (component == null) throw new InvalidDataException("Actor 配置包含空组件。");
-                    if (component.Type != nameof(SkillComp) || string.IsNullOrEmpty(component.SkillGraphKey)) continue;
-                    try { library.GetGraph(component.SkillGraphKey); }
-                    catch (KeyNotFoundException error)
+                    if (component.Type == nameof(WeaponPickupComp))
                     {
-                        throw new InvalidDataException($"Actor 引用的技能连携图不存在：{component.SkillGraphKey}", error);
+                        component.WeaponPickup.Validate();
+                        try { library.GetGraph(component.WeaponPickup.SkillGraphKey); }
+                        catch (KeyNotFoundException error)
+                        {
+                            throw new InvalidDataException($"武器引用的连携图不存在：{component.WeaponPickup.SkillGraphKey}", error);
+                        }
+                    }
+                    else if (component.Type == nameof(CombatStateComp))
+                    {
+                        var combat = component.CombatState ?? new CombatStateConfig();
+                        foreach (string key in new[] { combat.HitSkillKey, combat.LaunchSkillKey, combat.GetUpSkillKey }.Where(key => !string.IsNullOrEmpty(key)))
+                            try { library.Get(key); }
+                            catch (KeyNotFoundException error) { throw new InvalidDataException($"角色引用的受击技能不存在：{key}", error); }
                     }
                 }
             }

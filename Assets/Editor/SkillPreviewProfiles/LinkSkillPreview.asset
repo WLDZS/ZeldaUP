@@ -12,13 +12,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24dc41d655bcd4634a24bf953af4e4cc, type: 3}
   m_Name: LinkSkillPreview
   m_EditorClassIdentifier: Assembly-CSharp-Editor::Zelda.Editor.Skills.SkillPreviewProfile
+  WeaponKind: 0
   ActorConfig: {fileID: 4900000, guid: 3621dbe4466174f48bfdd88e893fdb61, type: 3}
+  PreviewOnly: 0
   Prefab: {fileID: 4928633374776575341, guid: 96bc0ab73801a4ba2aa47ff0c3338028, type: 3}
   AnimationSet: {fileID: 11400000, guid: 2fecc3daf121c43b3b1835df90b84f1f, type: 2}
   ReferenceClip: {fileID: 7400000, guid: 7fe8a009959d6ce5eb3d67478d61f8ae, type: 2}
   ReferencePhase: 0
   Weapons:
-  - ObjectPath: Link/Link_Rig/Root/Skl_Root/Spine_1/Spine_2/Pod_A/SwordSheathSocket/MasterSwordIntensify
+  - Prefab: {fileID: 4073147310453466080, guid: f1ec25e1f9a06440689fcf45a10612d3, type: 3}
+    Kind: 0
+    ObjectPath: 
     DrawnParentPath: Link/Link_Rig/Root/Skl_Root/Spine_1/Spine_2/Clavicle_R/Arm_1_R/Arm_2_R/Wrist_R/Weapon_R
-    StoredParentPath: Link/Link_Rig/Root/Skl_Root/Spine_1/Spine_2/Pod_A/SwordSheathSocket
+    StoredParentPath: Link/Link_Rig/Root/Skl_Root/Spine_1/Spine_2/Pod_A
+    InitiallyDrawn: 1
+  - Prefab: {fileID: 7756441193170175181, guid: 7fbc095a20f9f4d6fa00828c5813cde5, type: 3}
+    Kind: 1
+    ObjectPath: 
+    DrawnParentPath: Link/Link_Rig/Root/Skl_Root/Spine_1/Spine_2/Clavicle_R/Arm_1_R/Arm_2_R/Wrist_R/Weapon_R
+    StoredParentPath: Link/Link_Rig/Root/Skl_Root/Spine_1/Spine_2/Pod_A
+    InitiallyDrawn: 1
+  - Prefab: {fileID: 3990902336485659832, guid: e84a7ed3edc4344568388602952d4102, type: 3}
+    Kind: 2
+    ObjectPath: 
+    DrawnParentPath: Link/Link_Rig/Root/Skl_Root/Spine_1/Spine_2/Clavicle_R/Arm_1_R/Arm_2_R/Wrist_R/Weapon_R
+    StoredParentPath: Link/Link_Rig/Root/Skl_Root/Spine_1/Spine_2/Pod_A
     InitiallyDrawn: 1

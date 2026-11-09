@@ -17,7 +17,6 @@ public static class LinkChargeEffectSetup
     private const float StepsPerSecond = 30f, UnitsToMeters = 1f;
     private const int CurveSamples = 128;
 
-    [MenuItem("Tools/Zelda/特效/重建蓄力与旋斩")]
     private static void BuildFromMenu() => Build();
 
     public static object Build()

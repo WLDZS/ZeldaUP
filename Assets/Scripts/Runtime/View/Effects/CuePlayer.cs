@@ -14,6 +14,9 @@ public sealed class CuePlayer : IDisposable
         private readonly AudioSource audio;
         private bool loop;
         private bool finishing;
+        private bool manualWindow;
+        private float windowTime = -1f;
+        private readonly uint[] particleSeeds;
         private readonly RibbonTrail ribbon;
         private readonly Transform trailStart, trailEnd;
         private readonly float finishTime;
@@ -21,6 +24,9 @@ public sealed class CuePlayer : IDisposable
         private readonly Transform anchor;
         private readonly Func<string, Transform> resolveSocket;
         private readonly Vector3? hitPosition, hitNormal;
+        private SwordBlurData.Animation windowAnimation;
+        private float windowAnimationPhase;
+        private Matrix4x4 windowAnimationBasis;
         internal string AudioChannel { get; set; }
         internal string ReplacementKey { get; set; }
 
@@ -28,6 +34,7 @@ public sealed class CuePlayer : IDisposable
             CueBinding binding, Transform anchor, Func<string, Transform> resolveSocket, Vector3? hitPosition, Vector3? hitNormal)
         {
             this.instance = instance; this.particles = particles; this.audio = audio; this.loop = loop;
+            particleSeeds = Array.ConvertAll(particles, particle => particle.randomSeed);
             if (binding.Follow && (!string.IsNullOrEmpty(binding.BasisSocket) || binding.IgnoreAnchorScale))
             {
                 followBinding = binding; this.anchor = anchor; this.resolveSocket = resolveSocket;
@@ -46,6 +53,7 @@ public sealed class CuePlayer : IDisposable
             get
             {
                 if (instance == null) return true;
+                if (manualWindow) return false;
                 if (ribbon != null) return ribbon.IsFinished;
                 if (loop) return false;
                 if (audio != null && audio.isPlaying) return false;
@@ -59,6 +67,7 @@ public sealed class CuePlayer : IDisposable
         public void Stop()
         {
             if (instance == null) return;
+            instance.SetActive(false);
             if (ribbon != null) { ribbon.Dispose(); instance = null; return; }
             if (audio != null) audio.Stop();
             foreach (ParticleSystem particle in particles)
@@ -71,6 +80,7 @@ public sealed class CuePlayer : IDisposable
         /// <summary>结束正常窗口的发射，已有粒子或尾迹继续自然消退。</summary>
         public void Finish()
         {
+            if (manualWindow) { Stop(); return; }
             loop = false;
             finishing = true;
             if (ribbon != null) { ribbon.Finish(Time.time); return; }
@@ -87,6 +97,7 @@ public sealed class CuePlayer : IDisposable
                 if (anchor == null) { Stop(); return; }
                 Place(instance.transform, followBinding, anchor, resolveSocket, hitPosition, hitNormal);
             }
+            if (manualWindow) return;
             if (ribbon == null) return;
             if (trailStart == null || trailEnd == null) { Stop(); return; }
             if (!loop && time >= finishTime) ribbon.Finish(time);
@@ -94,10 +105,79 @@ public sealed class CuePlayer : IDisposable
             ribbon.Evaluate(time);
         }
 
-        internal void SetTrailAnimation(SwordBlurData.Animation animation, float phase, Transform basis)
+        internal void SetWindowTrailAnimation(SwordBlurData.Animation animation, float phase, Transform basis)
         {
-            float frame = Mathf.Clamp01(phase) * animation.FrameCount;
-            ribbon.SetAnimation(animation, frame, basis.localToWorldMatrix, Time.time);
+            windowAnimation = animation;
+            windowAnimationPhase = phase;
+            windowAnimationBasis = basis.localToWorldMatrix;
+        }
+
+        /// <summary>按技能轨道相对时间采样；轨道外由持有者立即 Stop，不交给墙上时钟延长。</summary>
+        public void SampleWindow(float elapsedSeconds, float emissionSeconds)
+        {
+            if (instance == null) return;
+            bool reset = !manualWindow || elapsedSeconds < windowTime;
+            manualWindow = true;
+            Update(0f);
+            if (instance == null) return;
+            elapsedSeconds = Mathf.Max(0f, elapsedSeconds);
+            if (ribbon != null)
+            {
+                if (trailStart == null || trailEnd == null) { Stop(); return; }
+                if (windowAnimation != null)
+                {
+                    ribbon.Reset();
+                    ribbon.SetAnimation(windowAnimation, Mathf.Clamp01(windowAnimationPhase) * windowAnimation.FrameCount,
+                        windowAnimationBasis, Mathf.Min(elapsedSeconds, emissionSeconds));
+                }
+                else
+                {
+                    if (reset) ribbon.Reset();
+                    if (elapsedSeconds < emissionSeconds)
+                        ribbon.Sample(elapsedSeconds, trailStart.position, trailEnd.position);
+                }
+                if (elapsedSeconds >= emissionSeconds) ribbon.Finish(emissionSeconds);
+                ribbon.Evaluate(elapsedSeconds);
+            }
+            else
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    ParticleSystem particle = particles[i];
+                    particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    particle.useAutoRandomSeed = false;
+                    particle.randomSeed = particleSeeds[i];
+                    particle.Simulate(elapsedSeconds, false, true, false);
+                    particle.Pause(false);
+                }
+            windowTime = elapsedSeconds;
+        }
+
+        /// <summary>音频仅在首次进入或时间回退时定位；正常推进保持连续播放，窗口结束由持有者 Stop。</summary>
+        public void SampleAudioWindow(float elapsedSeconds)
+        {
+            // 通道替换会销毁实例；旧窗口仍保留身份，不能因回退或刷新重新发声。
+            if (instance == null || audio == null) return;
+            bool seek = !manualWindow || elapsedSeconds < windowTime || windowTime < 0f;
+            manualWindow = true;
+            if (elapsedSeconds < 0f)
+            {
+                audio.Pause();
+                windowTime = elapsedSeconds;
+                return;
+            }
+            if (seek)
+            {
+                AudioClip clip = audio.clip;
+                float position = elapsedSeconds * audio.pitch;
+                audio.Stop();
+                if (clip != null && clip.length > 0f && (audio.loop || position < clip.length))
+                {
+                    if (audio.loop) position %= clip.length;
+                    audio.timeSamples = Mathf.Min(clip.samples - 1, Mathf.FloorToInt(position * clip.frequency));
+                    audio.Play();
+                }
+            }
+            windowTime = elapsedSeconds;
         }
     }
 
@@ -109,7 +189,7 @@ public sealed class CuePlayer : IDisposable
         => Play(binding, kind, anchor, null, null, null, loop);
 
     public Playback Play(CueBinding binding, SkillCueKind kind, Transform anchor,
-        Func<string, Transform> resolveSocket, Vector3? hitPosition, Vector3? hitNormal, bool loop = false)
+        Func<string, Transform> resolveSocket, Vector3? hitPosition, Vector3? hitNormal, bool loop = false, bool startAudio = true)
     {
         if (binding == null || anchor == null) return null;
         if (kind == SkillCueKind.Vfx && !string.IsNullOrEmpty(binding.TrailStartSocket)
@@ -174,7 +254,7 @@ public sealed class CuePlayer : IDisposable
         foreach (ParticleEffectPlayer effect in instance.GetComponentsInChildren<ParticleEffectPlayer>(true))
             effect.Play(false);
         foreach (ParticleSystem particle in particles) particle.Play(false);
-        if (audio != null) audio.Play();
+        if (audio != null && startAudio) audio.Play();
         var playback = new Playback(instance, particles, audio, loop, binding, anchor, resolveSocket, hitPosition, hitNormal);
         if (kind == SkillCueKind.Audio && !string.IsNullOrEmpty(binding.AudioChannel))
         {
@@ -224,7 +304,7 @@ public sealed class CuePlayer : IDisposable
         return Quaternion.LookRotation(normal, up);
     }
 
-    private static AudioClip SelectClip(AudioClip[] clips)
+    public static AudioClip SelectClip(AudioClip[] clips)
     {
         if (clips == null || clips.Length == 0) return null;
         int start = UnityEngine.Random.Range(0, clips.Length);

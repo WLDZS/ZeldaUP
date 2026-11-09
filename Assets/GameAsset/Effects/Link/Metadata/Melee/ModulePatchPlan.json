@@ -4,7 +4,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 58,
         "CueKey": "weapon.lsword.draw",
         "Loop": false
       }
@@ -13,7 +13,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 58,
         "CueKey": "weapon.lsword.draw",
         "Loop": false
       }
@@ -22,7 +22,7 @@
       {
         "Type": "Audio",
         "StartTick": 5,
-        "EndTick": 6,
+        "EndTick": 23,
         "CueKey": "weapon.lsword.sheath",
         "Loop": false
       }
@@ -31,7 +31,7 @@
       {
         "Type": "Audio",
         "StartTick": 5,
-        "EndTick": 6,
+        "EndTick": 23,
         "CueKey": "weapon.lsword.sheath",
         "Loop": false
       }
@@ -40,7 +40,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 38,
         "CueKey": "weapon.spear.draw",
         "Loop": false
       }
@@ -49,7 +49,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 38,
         "CueKey": "weapon.spear.draw",
         "Loop": false
       }
@@ -58,7 +58,7 @@
       {
         "Type": "Audio",
         "StartTick": 5,
-        "EndTick": 6,
+        "EndTick": 24,
         "CueKey": "weapon.spear.sheath",
         "Loop": false
       }
@@ -67,7 +67,7 @@
       {
         "Type": "Audio",
         "StartTick": 5,
-        "EndTick": 6,
+        "EndTick": 24,
         "CueKey": "weapon.spear.sheath",
         "Loop": false
       }
@@ -76,7 +76,7 @@
       {
         "Type": "Audio",
         "StartTick": 5,
-        "EndTick": 6,
+        "EndTick": 21,
         "CueKey": "weapon.sword.sheath",
         "Loop": false
       }
@@ -85,14 +85,14 @@
       {
         "Type": "Audio",
         "StartTick": 15,
-        "EndTick": 16,
+        "EndTick": 59,
         "CueKey": "weapon.lsword.swing",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 13,
-        "EndTick": 28,
+        "EndTick": 36,
         "CueKey": "weapon.lsword.slash",
         "Loop": true
       }
@@ -101,14 +101,14 @@
       {
         "Type": "Audio",
         "StartTick": 24,
-        "EndTick": 25,
+        "EndTick": 66,
         "CueKey": "weapon.lsword.finish",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 22,
-        "EndTick": 43,
+        "EndTick": 51,
         "CueKey": "weapon.lsword.slash",
         "Loop": true
       }
@@ -117,14 +117,14 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 44,
         "CueKey": "weapon.lsword.swing",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 0,
-        "EndTick": 32,
+        "EndTick": 40,
         "CueKey": "weapon.lsword.slash",
         "Loop": true
       }
@@ -133,14 +133,14 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 37,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 13,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -149,14 +149,14 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 37,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 13,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -165,14 +165,14 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 37,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 13,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -181,14 +181,14 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 37,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 13,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -197,14 +197,14 @@
       {
         "Type": "Audio",
         "StartTick": 13,
-        "EndTick": 14,
+        "EndTick": 57,
         "CueKey": "weapon.spear.finish",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 13,
-        "EndTick": 14,
+        "EndTick": 26,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -213,14 +213,14 @@
       {
         "Type": "Audio",
         "StartTick": 7,
-        "EndTick": 8,
+        "EndTick": 44,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 7,
-        "EndTick": 8,
+        "EndTick": 20,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -229,14 +229,14 @@
       {
         "Type": "Audio",
         "StartTick": 96,
-        "EndTick": 97,
+        "EndTick": 257,
         "CueKey": "weapon.lsword.charging",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 128,
-        "EndTick": 129,
+        "EndTick": 289,
         "CueKey": "weapon.lsword.charging",
         "Loop": false
       }
@@ -245,14 +245,14 @@
       {
         "Type": "Audio",
         "StartTick": 96,
-        "EndTick": 97,
+        "EndTick": 257,
         "CueKey": "weapon.lsword.charging",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 128,
-        "EndTick": 129,
+        "EndTick": 289,
         "CueKey": "weapon.lsword.charging",
         "Loop": false
       }
@@ -261,7 +261,7 @@
       {
         "Type": "Audio",
         "StartTick": 22,
-        "EndTick": 23,
+        "EndTick": 183,
         "CueKey": "weapon.lsword.charging",
         "Loop": false
       }
@@ -270,14 +270,14 @@
       {
         "Type": "Audio",
         "StartTick": 24,
-        "EndTick": 25,
+        "EndTick": 66,
         "CueKey": "weapon.lsword.charge",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 0,
-        "EndTick": 32,
+        "EndTick": 40,
         "CueKey": "weapon.lsword.slash",
         "Loop": true
       }
@@ -286,14 +286,14 @@
       {
         "Type": "Audio",
         "StartTick": 22,
-        "EndTick": 23,
+        "EndTick": 64,
         "CueKey": "weapon.lsword.charge",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 20,
-        "EndTick": 32,
+        "EndTick": 40,
         "CueKey": "weapon.lsword.slash",
         "Loop": true
       }
@@ -302,28 +302,28 @@
       {
         "Type": "Audio",
         "StartTick": 5,
-        "EndTick": 6,
+        "EndTick": 40,
         "CueKey": "weapon.spear.setup",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 28,
-        "EndTick": 29,
+        "EndTick": 63,
         "CueKey": "weapon.spear.setup",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 58,
         "CueKey": "weapon.spear.charge.1",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 108,
         "CueKey": "weapon.spear.charge.level.1",
         "Loop": false
       }
@@ -332,28 +332,28 @@
       {
         "Type": "Audio",
         "StartTick": 5,
-        "EndTick": 6,
+        "EndTick": 40,
         "CueKey": "weapon.spear.setup",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 28,
-        "EndTick": 29,
+        "EndTick": 63,
         "CueKey": "weapon.spear.setup",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 58,
         "CueKey": "weapon.spear.charge.1",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 108,
         "CueKey": "weapon.spear.charge.level.1",
         "Loop": false
       }
@@ -362,28 +362,28 @@
       {
         "Type": "Audio",
         "StartTick": 5,
-        "EndTick": 6,
+        "EndTick": 40,
         "CueKey": "weapon.spear.setup",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 28,
-        "EndTick": 29,
+        "EndTick": 63,
         "CueKey": "weapon.spear.setup",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 58,
         "CueKey": "weapon.spear.charge.1",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 108,
         "CueKey": "weapon.spear.charge.level.1",
         "Loop": false
       }
@@ -392,28 +392,28 @@
       {
         "Type": "Audio",
         "StartTick": 5,
-        "EndTick": 6,
+        "EndTick": 40,
         "CueKey": "weapon.spear.setup",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 28,
-        "EndTick": 29,
+        "EndTick": 63,
         "CueKey": "weapon.spear.setup",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 58,
         "CueKey": "weapon.spear.charge.1",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 108,
         "CueKey": "weapon.spear.charge.level.1",
         "Loop": false
       }
@@ -422,28 +422,28 @@
       {
         "Type": "Audio",
         "StartTick": 5,
-        "EndTick": 6,
+        "EndTick": 40,
         "CueKey": "weapon.spear.setup",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 32,
-        "EndTick": 33,
+        "EndTick": 67,
         "CueKey": "weapon.spear.setup",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 35,
-        "EndTick": 36,
+        "EndTick": 63,
         "CueKey": "weapon.spear.charge.1",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 35,
-        "EndTick": 36,
+        "EndTick": 113,
         "CueKey": "weapon.spear.charge.level.1",
         "Loop": false
       }
@@ -452,56 +452,56 @@
       {
         "Type": "Audio",
         "StartTick": 9,
-        "EndTick": 10,
+        "EndTick": 46,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 20,
-        "EndTick": 21,
+        "EndTick": 57,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 67,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 41,
-        "EndTick": 42,
+        "EndTick": 78,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 9,
-        "EndTick": 10,
+        "EndTick": 22,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 20,
-        "EndTick": 21,
+        "EndTick": 33,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 43,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 41,
-        "EndTick": 42,
+        "EndTick": 52,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -510,112 +510,112 @@
       {
         "Type": "Audio",
         "StartTick": 9,
-        "EndTick": 10,
+        "EndTick": 46,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 20,
-        "EndTick": 21,
+        "EndTick": 57,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 67,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 41,
-        "EndTick": 42,
+        "EndTick": 78,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 52,
-        "EndTick": 53,
+        "EndTick": 89,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 62,
-        "EndTick": 63,
+        "EndTick": 99,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 73,
-        "EndTick": 74,
+        "EndTick": 110,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 84,
-        "EndTick": 85,
+        "EndTick": 121,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 9,
-        "EndTick": 10,
+        "EndTick": 22,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 20,
-        "EndTick": 21,
+        "EndTick": 33,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 43,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 41,
-        "EndTick": 42,
+        "EndTick": 54,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 52,
-        "EndTick": 53,
+        "EndTick": 65,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 62,
-        "EndTick": 63,
+        "EndTick": 75,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 73,
-        "EndTick": 74,
+        "EndTick": 86,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 84,
-        "EndTick": 85,
+        "EndTick": 94,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -624,168 +624,168 @@
       {
         "Type": "Audio",
         "StartTick": 9,
-        "EndTick": 10,
+        "EndTick": 46,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 20,
-        "EndTick": 21,
+        "EndTick": 57,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 67,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 41,
-        "EndTick": 42,
+        "EndTick": 78,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 52,
-        "EndTick": 53,
+        "EndTick": 89,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 62,
-        "EndTick": 63,
+        "EndTick": 99,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 73,
-        "EndTick": 74,
+        "EndTick": 110,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 84,
-        "EndTick": 85,
+        "EndTick": 121,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 94,
-        "EndTick": 95,
+        "EndTick": 131,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 105,
-        "EndTick": 106,
+        "EndTick": 142,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 116,
-        "EndTick": 117,
+        "EndTick": 153,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 126,
-        "EndTick": 127,
+        "EndTick": 163,
         "CueKey": "weapon.spear.swing",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 9,
-        "EndTick": 10,
+        "EndTick": 22,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 20,
-        "EndTick": 21,
+        "EndTick": 33,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 43,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 41,
-        "EndTick": 42,
+        "EndTick": 54,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 52,
-        "EndTick": 53,
+        "EndTick": 65,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 62,
-        "EndTick": 63,
+        "EndTick": 75,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 73,
-        "EndTick": 74,
+        "EndTick": 86,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 84,
-        "EndTick": 85,
+        "EndTick": 97,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 94,
-        "EndTick": 95,
+        "EndTick": 107,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 105,
-        "EndTick": 106,
+        "EndTick": 118,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 116,
-        "EndTick": 117,
+        "EndTick": 129,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 126,
-        "EndTick": 127,
+        "EndTick": 137,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -794,14 +794,14 @@
       {
         "Type": "Audio",
         "StartTick": 13,
-        "EndTick": 14,
+        "EndTick": 57,
         "CueKey": "weapon.spear.finish",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 13,
-        "EndTick": 14,
+        "EndTick": 26,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -810,7 +810,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 42,
         "CueKey": "weapon.lsword.jump",
         "Loop": false
       }
@@ -819,7 +819,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 42,
         "CueKey": "weapon.lsword.jump",
         "Loop": false
       },
@@ -844,7 +844,7 @@
       {
         "Type": "Vfx",
         "StartTick": 0,
-        "EndTick": 7,
+        "EndTick": 15,
         "CueKey": "weapon.lsword.slash",
         "Loop": true
       }
@@ -853,14 +853,14 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 32,
         "CueKey": "weapon.spear.jump",
         "Loop": false
       },
       {
         "Type": "Vfx",
         "StartTick": 4,
-        "EndTick": 5,
+        "EndTick": 17,
         "CueKey": "weapon.spear.thrust",
         "Loop": false
       }
@@ -869,14 +869,14 @@
       {
         "Type": "Vfx",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 58,
         "CueKey": "weapon.spear.charge.2",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 104,
         "CueKey": "weapon.spear.charge.level.2",
         "Loop": false
       }
@@ -885,14 +885,14 @@
       {
         "Type": "Vfx",
         "StartTick": 35,
-        "EndTick": 36,
+        "EndTick": 63,
         "CueKey": "weapon.spear.charge.2",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 35,
-        "EndTick": 36,
+        "EndTick": 109,
         "CueKey": "weapon.spear.charge.level.2",
         "Loop": false
       }
@@ -901,14 +901,14 @@
       {
         "Type": "Vfx",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 28,
         "CueKey": "weapon.spear.charge.3",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 70,
         "CueKey": "weapon.spear.charge.level.3",
         "Loop": false
       }
@@ -917,14 +917,14 @@
       {
         "Type": "Vfx",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 28,
         "CueKey": "weapon.spear.charge.3",
         "Loop": false
       },
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 70,
         "CueKey": "weapon.spear.charge.level.3",
         "Loop": false
       }
@@ -1880,10 +1880,14 @@
   "unmappedSoundTypes": [],
   "sourceTimebase": 30,
   "simulationTickRate": 64,
+  "vfxWindowSemanticsVersion": 2,
+  "audioWindowSemanticsVersion": 1,
+  "audioWindowSemantics": "Nonloop Audio EndTick uses measured maximum clip length/pitch across equipment and speed variants, capped only by the next same-channel start. Audio may extend beyond Skill.DurationTicks without extending the action; StartTick stays inside the action. Loop Audio keeps its authored window.",
   "limits": [
-    "Modules are patches; append after existing modules then bake affected tracks.",
+    "Modules are patches; update Vfx windows in place to preserve module indices, then bake affected tracks.",
+    "Vfx StartTick/EndTick is the complete visible range with a hard end, capped by the current Skill.DurationTicks; no implicit post-window tail. Particle ranges use the current single-burst prefab lifetimes (SpearThrust 13 ticks; charge levels 28 ticks); ribbon ranges add 8 ticks to the source emission end before capping. Audio trigger timing is unchanged.",
     "Sound size derives from source shape resource boxes and native Fan flag/thresholds; no Atk capsule or weapon-type guess.",
-    "SpearAttack triggers with Player spear attack-body activation (native1755e0c→163e808), mapped to each shared Hit.StartTick. Native stop -1 is represented by stopping emission with finite live-particle tails.",
+    "SpearAttack starts with Player spear attack-body activation (native1755e0c→163e808), mapped to each shared Hit.StartTick. Its visible range includes the finite particle lifetime and ends at EndTick.",
     "Spear levels use native210b724/210b948 default-rate generic timer; first AS ready -> Lv1, +30 source frames -> Lv2, +90 -> Lv3; hold nodes intentionally do not repeat. ChargeSetup is a called key without a matching Player ELink/SLink resource."
   ]
 }

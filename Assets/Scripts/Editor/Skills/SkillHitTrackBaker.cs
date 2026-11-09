@@ -18,6 +18,7 @@ namespace Zelda.Editor.Skills
     {
         public static string Bake(SkillPreviewProfile profile)
         {
+            profile = BakingProfile(profile);
             string actorKey = ActorKey(profile);
             AssetDatabase.SaveAssetIfDirty(profile);
             var skills = SkillsFor(profile);
@@ -58,6 +59,21 @@ namespace Zelda.Editor.Skills
             return $"已烘焙 {output.Tracks.Count} 条命中轨迹及 {anchors.Tracks.Count} 条挂点轨迹：{actorKey}";
         }
 
+        public static SkillPreviewProfile BakingProfile(SkillPreviewProfile profile)
+        {
+            if (profile == null || !profile.PreviewOnly) return profile;
+            if (profile.ActorConfig == null)
+                throw new InvalidDataException($"仅预览配置 {profile.name} 未指定角色配置，无法查找正式轨迹来源。");
+            var sources = AssetDatabase.FindAssets("t:SkillPreviewProfile")
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<SkillPreviewProfile>)
+                .Where(source => !source.PreviewOnly && source.ActorConfig == profile.ActorConfig).ToArray();
+            if (sources.Length == 0)
+                throw new InvalidDataException($"角色 {profile.ActorConfig.name} 没有正式轨迹来源，请保留一份未勾选“仅用于预览”的完整配置。");
+            if (sources.Length > 1)
+                throw new InvalidDataException($"角色 {profile.ActorConfig.name} 配置了多个正式轨迹来源，请只保留一份未勾选“仅用于预览”的完整配置。");
+            return sources[0];
+        }
+
         public static void ValidateProfiles()
         {
             var tracks = SkillConfigFiles.LoadTracks().Values.ToDictionary(t => t.ActorConfigKey, StringComparer.Ordinal);
@@ -65,7 +81,7 @@ namespace Zelda.Editor.Skills
             foreach (string guid in AssetDatabase.FindAssets("t:SkillPreviewProfile"))
             {
                 var profile = AssetDatabase.LoadAssetAtPath<SkillPreviewProfile>(AssetDatabase.GUIDToAssetPath(guid));
-                if (profile.ActorConfig == null) continue;
+                if (profile.PreviewOnly || profile.ActorConfig == null) continue;
                 if (EditorUtility.IsDirty(profile)) throw new InvalidDataException($"{profile.name} 存在未保存的预览配置，请保存并重新烘焙命中轨迹。");
                 string key = ActorKey(profile);
                 if (!seen.Add(key)) throw new InvalidDataException($"角色 {key} 配置了多个轨迹来源，请只保留一份。 ");
@@ -92,16 +108,25 @@ namespace Zelda.Editor.Skills
         {
             ActorKey(profile);
             var actor = JsonUtility.FromJson<ActorConfig>(profile.ActorConfig.text);
-            var skillComp = actor.Components.SingleOrDefault(c => c.Type == nameof(SkillComp));
             var result = new SortedDictionary<string, SkillConfigData>(StringComparer.Ordinal);
-            if (skillComp == null) return result;
-            if (string.IsNullOrEmpty(skillComp.SkillGraphKey))
-                throw new InvalidDataException("技能轨迹烘焙需要为 SkillComp 指定连携图。");
-            var graph = SkillConfigFiles.LoadGraphs()[skillComp.SkillGraphKey];
             var skills = SkillConfigFiles.LoadSkills();
-            foreach (string key in graph.Nodes.Where(n => !string.IsNullOrEmpty(n.SkillKey)).Select(n => n.SkillKey).Distinct())
-                result.Add(key, skills[key]);
+            foreach (var graph in GraphsFor(actor))
+                foreach (string key in graph.Value.Nodes.Where(n => !string.IsNullOrEmpty(n.SkillKey)).Select(n => n.SkillKey))
+                    result[key] = skills[key];
+            var combat = actor.Components.SingleOrDefault(c => c.Type == nameof(CombatStateComp))?.CombatState;
+            if (combat != null)
+                foreach (string key in new[] { combat.HitSkillKey, combat.LaunchSkillKey, combat.GetUpSkillKey }.Where(key => !string.IsNullOrEmpty(key)))
+                    result[key] = skills[key];
             return result;
+        }
+
+        private static IEnumerable<KeyValuePair<string, SkillGraphConfigData>> GraphsFor(ActorConfig actor)
+        {
+            if (!actor.Components.Any(c => c.Type == nameof(WeaponComp))) yield break;
+            var graphs = SkillConfigFiles.LoadGraphs();
+            foreach (string key in SkillConfigFiles.LoadWeapons().Select(weapon => weapon.SkillGraphKey)
+                .Distinct(StringComparer.Ordinal).OrderBy(key => key, StringComparer.Ordinal))
+                yield return new KeyValuePair<string, SkillGraphConfigData>(key, graphs[key]);
         }
 
         internal static string SourceHash(SkillPreviewProfile profile)
@@ -113,6 +138,8 @@ namespace Zelda.Editor.Skills
             var detectors = SkillConfigFiles.LoadDetectors();
             var shapes = PhysicsConfigFiles.LoadShapes();
             var actor = JsonUtility.FromJson<ActorConfig>(profile.ActorConfig.text);
+            foreach (var graph in GraphsFor(actor))
+                text.Append(graph.Key).Append(JsonUtility.ToJson(graph.Value));
             foreach (var body in actor.Components.Where(c => c.Type == nameof(HurtboxComp)).SelectMany(c => c.Hurtbox.Bodies))
                 text.Append(body.ShapeKey).Append(JsonUtility.ToJson(shapes[body.ShapeKey]));
             foreach (var skill in SkillsFor(profile))

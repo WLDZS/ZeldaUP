@@ -70,7 +70,7 @@ namespace Zelda.Editor.Catalogs
                 ? Directory.GetFiles(actorDirectory, "*.json", SearchOption.TopDirectoryOnly)
                 : Array.Empty<string>()).ToDictionary(file => "Actors/" + Path.GetFileName(file),
                     file => JsonUtility.FromJson<ActorConfig>(File.ReadAllText(file)), StringComparer.Ordinal);
-            SkillConfigFiles.ValidateActorGraphs(actors.Values, library);
+            SkillConfigFiles.ValidateActorSkills(actors.Values, library);
             SkillHitTrackBaker.ValidateProfiles();
             string anchorsDirectory = Path.Combine(ConfigDirectory, "AnchorTracks");
             var anchors = Directory.Exists(anchorsDirectory)

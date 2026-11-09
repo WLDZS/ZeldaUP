@@ -38,7 +38,6 @@ public static class LinkEffectAssetBuilder
     }
 #pragma warning restore CS0649
 
-    [MenuItem("Tools/Zelda/特效/导入 Link 特效与音效")]
     private static void BuildFromMenu() => Build();
 
     public static object Build()
@@ -115,7 +114,6 @@ public static class LinkEffectAssetBuilder
         return new { textures = textures.Count, audio = clips.Count, prefabs = paths, output = Target };
     }
 
-    [MenuItem("Tools/Zelda/音频/导入 Link 人声")]
     private static void ImportVoiceFromMenu() => ImportVoice();
 
     public static object ImportVoice()

@@ -1,0 +1,2456 @@
+{
+  "version": 1,
+  "simulationTickRate": 64,
+  "sourceLibrary": "Assets/GameAsset/Effects/Link/LinkCueLibrary.asset",
+  "cues": {
+    "combat.hit.body": {
+      "durationTicks": 22,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "combat.hit.body",
+          "pitch": 1.0,
+          "volume": 0.85,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Hits/Hit_Player_damage_01.wav",
+              "samples": 15758,
+              "frequency": 48000,
+              "seconds": 0.32829166666666665
+            }
+          ]
+        }
+      ]
+    },
+    "movement.jump": {
+      "durationTicks": 38,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "movement.jump",
+          "pitch": 1.0,
+          "volume": 0.5,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/StoneLight/Mt_StoneLight_Pl_Jump_00.wav",
+              "samples": 21000,
+              "frequency": 48000,
+              "seconds": 0.4375
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/StoneLight/Mt_StoneLight_Pl_Jump_01.wav",
+              "samples": 28224,
+              "frequency": 48000,
+              "seconds": 0.588
+            }
+          ]
+        }
+      ]
+    },
+    "movement.land": {
+      "durationTicks": 32,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "movement.land",
+          "pitch": 1.0,
+          "volume": 0.6,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/Stone/Mt_Stone_Pl_LandWeak_00.wav",
+              "samples": 15190,
+              "frequency": 48000,
+              "seconds": 0.31645833333333334
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/Stone/Mt_Stone_Pl_LandWeak_01.wav",
+              "samples": 23436,
+              "frequency": 48000,
+              "seconds": 0.48825
+            }
+          ]
+        }
+      ]
+    },
+    "movement.run.left": {
+      "durationTicks": 3,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "movement.run.left",
+          "pitch": 1.0,
+          "volume": 0.55,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_HeelL00.wav",
+              "samples": 1487,
+              "frequency": 48000,
+              "seconds": 0.030979166666666665
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_HeelL01.wav",
+              "samples": 1885,
+              "frequency": 48000,
+              "seconds": 0.03927083333333333
+            }
+          ]
+        }
+      ]
+    },
+    "movement.run.right": {
+      "durationTicks": 4,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "movement.run.right",
+          "pitch": 1.0,
+          "volume": 0.55,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_HeelR00.wav",
+              "samples": 1804,
+              "frequency": 48000,
+              "seconds": 0.03758333333333334
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/Stone/Mt_Stone_Pl_MoveFast_HeelR01.wav",
+              "samples": 2313,
+              "frequency": 48000,
+              "seconds": 0.0481875
+            }
+          ]
+        }
+      ]
+    },
+    "movement.walk.left": {
+      "durationTicks": 4,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "movement.walk.left",
+          "pitch": 1.0,
+          "volume": 0.45,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_HeelL00.wav",
+              "samples": 2577,
+              "frequency": 48000,
+              "seconds": 0.0536875
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_HeelL01.wav",
+              "samples": 2755,
+              "frequency": 48000,
+              "seconds": 0.05739583333333333
+            }
+          ]
+        }
+      ]
+    },
+    "movement.walk.right": {
+      "durationTicks": 4,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "movement.walk.right",
+          "pitch": 1.0,
+          "volume": 0.45,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_HeelR00.wav",
+              "samples": 2950,
+              "frequency": 48000,
+              "seconds": 0.06145833333333333
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Movement/Stone/Mt_Stone_Pl_MoveSlow_HeelR01.wav",
+              "samples": 2787,
+              "frequency": 48000,
+              "seconds": 0.0580625
+            }
+          ]
+        }
+      ]
+    },
+    "voice.attack": {
+      "durationTicks": 24,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.attack",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV000/PV000_00.wav",
+              "samples": 14381,
+              "frequency": 48000,
+              "seconds": 0.29960416666666667
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV000/PV000_01.wav",
+              "samples": 13414,
+              "frequency": 48000,
+              "seconds": 0.2794583333333333
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV000/PV000_02.wav",
+              "samples": 17459,
+              "frequency": 48000,
+              "seconds": 0.36372916666666666
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV000/PV000_03.wav",
+              "samples": 12938,
+              "frequency": 48000,
+              "seconds": 0.2695416666666667
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV000/PV000_04.wav",
+              "samples": 13921,
+              "frequency": 48000,
+              "seconds": 0.29002083333333334
+            }
+          ]
+        }
+      ]
+    },
+    "voice.attack.finish": {
+      "durationTicks": 19,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.attack.finish",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV001/PV001_00.wav",
+              "samples": 13243,
+              "frequency": 48000,
+              "seconds": 0.27589583333333334
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV001/PV001_01.wav",
+              "samples": 13987,
+              "frequency": 48000,
+              "seconds": 0.29139583333333335
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV001/PV001_02.wav",
+              "samples": 13558,
+              "frequency": 48000,
+              "seconds": 0.2824583333333333
+            }
+          ]
+        }
+      ]
+    },
+    "voice.attack.jump": {
+      "durationTicks": 30,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.attack.jump",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV015/PV015_01.wav",
+              "samples": 22415,
+              "frequency": 48000,
+              "seconds": 0.46697916666666667
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV015/PV015_02.wav",
+              "samples": 19780,
+              "frequency": 48000,
+              "seconds": 0.41208333333333336
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV015/PV015_03.wav",
+              "samples": 14988,
+              "frequency": 48000,
+              "seconds": 0.31225
+            }
+          ]
+        }
+      ]
+    },
+    "voice.charge.finish": {
+      "durationTicks": 35,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.charge.finish",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV013/PV013_00.wav",
+              "samples": 25940,
+              "frequency": 48000,
+              "seconds": 0.5404166666666667
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV013/PV013_01.wav",
+              "samples": 22368,
+              "frequency": 48000,
+              "seconds": 0.466
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV013/PV013_02.wav",
+              "samples": 21383,
+              "frequency": 48000,
+              "seconds": 0.44547916666666665
+            }
+          ]
+        }
+      ]
+    },
+    "voice.charge.tired": {
+      "durationTicks": 56,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.charge.tired",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV014/PV014_00.wav",
+              "samples": 17093,
+              "frequency": 48000,
+              "seconds": 0.35610416666666667
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV014/PV014_01.wav",
+              "samples": 41471,
+              "frequency": 48000,
+              "seconds": 0.8639791666666666
+            }
+          ]
+        }
+      ]
+    },
+    "voice.death": {
+      "durationTicks": 212,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.death",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV313/PV313_00.wav",
+              "samples": 119125,
+              "frequency": 48000,
+              "seconds": 2.4817708333333335
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV313/PV313_01.wav",
+              "samples": 158543,
+              "frequency": 48000,
+              "seconds": 3.302979166666667
+            }
+          ]
+        }
+      ]
+    },
+    "voice.getup": {
+      "durationTicks": 62,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.getup",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV316/PV316_00.wav",
+              "samples": 45950,
+              "frequency": 48000,
+              "seconds": 0.9572916666666667
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV316/PV316_01.wav",
+              "samples": 40142,
+              "frequency": 48000,
+              "seconds": 0.8362916666666667
+            }
+          ]
+        }
+      ]
+    },
+    "voice.hit.heavy": {
+      "durationTicks": 45,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.hit.heavy",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV303/PV303_00.wav",
+              "samples": 28912,
+              "frequency": 48000,
+              "seconds": 0.6023333333333334
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV303/PV303_01.wav",
+              "samples": 33665,
+              "frequency": 48000,
+              "seconds": 0.7013541666666666
+            }
+          ]
+        }
+      ]
+    },
+    "voice.hit.light": {
+      "durationTicks": 36,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.hit.light",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV300/PV300_00.wav",
+              "samples": 14138,
+              "frequency": 48000,
+              "seconds": 0.29454166666666665
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV300/PV300_01.wav",
+              "samples": 14049,
+              "frequency": 48000,
+              "seconds": 0.2926875
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV300/PV300_02.wav",
+              "samples": 26672,
+              "frequency": 48000,
+              "seconds": 0.5556666666666666
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV300/PV300_03.wav",
+              "samples": 21176,
+              "frequency": 48000,
+              "seconds": 0.44116666666666665
+            }
+          ]
+        }
+      ]
+    },
+    "voice.jump.run": {
+      "durationTicks": 29,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.jump.run",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV406/PV406_00.wav",
+              "samples": 14395,
+              "frequency": 48000,
+              "seconds": 0.2998958333333333
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV406/PV406_01.wav",
+              "samples": 18695,
+              "frequency": 48000,
+              "seconds": 0.38947916666666665
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV406/PV406_02.wav",
+              "samples": 21113,
+              "frequency": 48000,
+              "seconds": 0.43985416666666666
+            }
+          ]
+        }
+      ]
+    },
+    "voice.jump.stand": {
+      "durationTicks": 29,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.jump.stand",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV405/PV405_00.wav",
+              "samples": 17829,
+              "frequency": 48000,
+              "seconds": 0.3714375
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV405/PV405_01.wav",
+              "samples": 14737,
+              "frequency": 48000,
+              "seconds": 0.30702083333333335
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV405/PV405_02.wav",
+              "samples": 21120,
+              "frequency": 48000,
+              "seconds": 0.44
+            }
+          ]
+        }
+      ]
+    },
+    "voice.lsword.attack": {
+      "durationTicks": 25,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.lsword.attack",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV002/PV002_00.wav",
+              "samples": 15562,
+              "frequency": 48000,
+              "seconds": 0.3242083333333333
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV002/PV002_01.wav",
+              "samples": 14795,
+              "frequency": 48000,
+              "seconds": 0.30822916666666667
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV002/PV002_02.wav",
+              "samples": 18292,
+              "frequency": 48000,
+              "seconds": 0.38108333333333333
+            }
+          ]
+        }
+      ]
+    },
+    "voice.lsword.charge.prepare": {
+      "durationTicks": 20,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.lsword.charge.prepare",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV008/PV008_00.wav",
+              "samples": 12948,
+              "frequency": 48000,
+              "seconds": 0.26975
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV008/PV008_01.wav",
+              "samples": 14919,
+              "frequency": 48000,
+              "seconds": 0.3108125
+            }
+          ]
+        }
+      ]
+    },
+    "voice.lsword.finish": {
+      "durationTicks": 29,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.lsword.finish",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV003/PV003_00.wav",
+              "samples": 21234,
+              "frequency": 48000,
+              "seconds": 0.442375
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV003/PV003_01.wav",
+              "samples": 18991,
+              "frequency": 48000,
+              "seconds": 0.3956458333333333
+            }
+          ]
+        }
+      ]
+    },
+    "voice.lsword.jump": {
+      "durationTicks": 59,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.lsword.jump",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV016/PV016_00.wav",
+              "samples": 33327,
+              "frequency": 48000,
+              "seconds": 0.6943125
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV016/PV016_01.wav",
+              "samples": 43681,
+              "frequency": 48000,
+              "seconds": 0.9100208333333333
+            }
+          ]
+        }
+      ]
+    },
+    "voice.spear.attack": {
+      "durationTicks": 23,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.spear.attack",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV004/PV004_00.wav",
+              "samples": 14893,
+              "frequency": 48000,
+              "seconds": 0.31027083333333333
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV004/PV004_01.wav",
+              "samples": 16957,
+              "frequency": 48000,
+              "seconds": 0.3532708333333333
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV004/PV004_02.wav",
+              "samples": 12686,
+              "frequency": 48000,
+              "seconds": 0.26429166666666665
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV004/PV004_03.wav",
+              "samples": 13313,
+              "frequency": 48000,
+              "seconds": 0.2773541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "voice.spear.charge.attack": {
+      "durationTicks": 19,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.spear.charge.attack",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV012/PV012_00.wav",
+              "samples": 12969,
+              "frequency": 48000,
+              "seconds": 0.2701875
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV012/PV012_01.wav",
+              "samples": 12189,
+              "frequency": 48000,
+              "seconds": 0.2539375
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV012/PV012_02.wav",
+              "samples": 13990,
+              "frequency": 48000,
+              "seconds": 0.2914583333333333
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV012/PV012_03.wav",
+              "samples": 11953,
+              "frequency": 48000,
+              "seconds": 0.24902083333333333
+            }
+          ]
+        }
+      ]
+    },
+    "voice.spear.charge.prepare": {
+      "durationTicks": 26,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.spear.charge.prepare",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV011/PV011_00.wav",
+              "samples": 19256,
+              "frequency": 48000,
+              "seconds": 0.40116666666666667
+            }
+          ]
+        }
+      ]
+    },
+    "voice.spear.finish": {
+      "durationTicks": 15,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.spear.finish",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV005/PV005_00.wav",
+              "samples": 9539,
+              "frequency": 48000,
+              "seconds": 0.19872916666666668
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV005/PV005_01.wav",
+              "samples": 11154,
+              "frequency": 48000,
+              "seconds": 0.232375
+            }
+          ]
+        }
+      ]
+    },
+    "voice.spear.jump": {
+      "durationTicks": 23,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.spear.jump",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV017/PV017_00.wav",
+              "samples": 16363,
+              "frequency": 48000,
+              "seconds": 0.34089583333333334
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV017/PV017_01.wav",
+              "samples": 16746,
+              "frequency": 48000,
+              "seconds": 0.348875
+            }
+          ]
+        }
+      ]
+    },
+    "voice.sword.charge.attack": {
+      "durationTicks": 59,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.sword.charge.attack",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV007/PV007_00.wav",
+              "samples": 38330,
+              "frequency": 48000,
+              "seconds": 0.7985416666666667
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV007/PV007_01.wav",
+              "samples": 42305,
+              "frequency": 48000,
+              "seconds": 0.8813541666666667
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV007/PV007_02.wav",
+              "samples": 43880,
+              "frequency": 48000,
+              "seconds": 0.9141666666666667
+            }
+          ]
+        }
+      ]
+    },
+    "voice.sword.charge.prepare": {
+      "durationTicks": 29,
+      "channel": "Voice",
+      "bindings": [
+        {
+          "key": "voice.sword.charge.prepare",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV006/PV006_00.wav",
+              "samples": 18416,
+              "frequency": 48000,
+              "seconds": 0.38366666666666666
+            },
+            {
+              "path": "Assets/GameAsset/Characters/Link/Audio/Voice/PV006/PV006_01.wav",
+              "samples": 21202,
+              "frequency": 48000,
+              "seconds": 0.4417083333333333
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.charge": {
+      "durationTicks": 42,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.charge.m",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Blunt_Wood_00.wav",
+              "samples": 31310,
+              "frequency": 48000,
+              "seconds": 0.6522916666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.charge.m": {
+      "durationTicks": 42,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.charge.m",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Blunt_Wood_00.wav",
+              "samples": 31310,
+              "frequency": 48000,
+              "seconds": 0.6522916666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.charging": {
+      "durationTicks": 161,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.charging.stationary",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingStart_M_00.wav",
+              "samples": 88192,
+              "frequency": 48000,
+              "seconds": 1.8373333333333333
+            }
+          ]
+        },
+        {
+          "key": "weapon.lsword.charging.moving",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_00.wav",
+              "samples": 120227,
+              "frequency": 48000,
+              "seconds": 2.5047291666666665
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_01.wav",
+              "samples": 52948,
+              "frequency": 48000,
+              "seconds": 1.1030833333333334
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_02.wav",
+              "samples": 113361,
+              "frequency": 48000,
+              "seconds": 2.3616875
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.charging.moving": {
+      "durationTicks": 161,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.charging.moving",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_00.wav",
+              "samples": 120227,
+              "frequency": 48000,
+              "seconds": 2.5047291666666665
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_01.wav",
+              "samples": 52948,
+              "frequency": 48000,
+              "seconds": 1.1030833333333334
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_02.wav",
+              "samples": 113361,
+              "frequency": 48000,
+              "seconds": 2.3616875
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.charging.stationary": {
+      "durationTicks": 118,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.charging.stationary",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingStart_M_00.wav",
+              "samples": 88192,
+              "frequency": 48000,
+              "seconds": 1.8373333333333333
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.draw": {
+      "durationTicks": 58,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.draw.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip00.wav",
+              "samples": 37000,
+              "frequency": 48000,
+              "seconds": 0.7708333333333334
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip01.wav",
+              "samples": 40012,
+              "frequency": 48000,
+              "seconds": 0.8335833333333333
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip02.wav",
+              "samples": 43361,
+              "frequency": 48000,
+              "seconds": 0.9033541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.draw.source": {
+      "durationTicks": 58,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.draw.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip00.wav",
+              "samples": 37000,
+              "frequency": 48000,
+              "seconds": 0.7708333333333334
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip01.wav",
+              "samples": 40012,
+              "frequency": 48000,
+              "seconds": 0.8335833333333333
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip02.wav",
+              "samples": 43361,
+              "frequency": 48000,
+              "seconds": 0.9033541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.finish": {
+      "durationTicks": 42,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.finish.m",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Blunt_Wood_00.wav",
+              "samples": 31310,
+              "frequency": 48000,
+              "seconds": 0.6522916666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.finish.m": {
+      "durationTicks": 42,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.finish.m",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Blunt_Wood_00.wav",
+              "samples": 31310,
+              "frequency": 48000,
+              "seconds": 0.6522916666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.jump": {
+      "durationTicks": 42,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.jump.m",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Blunt_Wood_00.wav",
+              "samples": 31310,
+              "frequency": 48000,
+              "seconds": 0.6522916666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.jump.m": {
+      "durationTicks": 42,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.jump.m",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Blunt_Wood_00.wav",
+              "samples": 31310,
+              "frequency": 48000,
+              "seconds": 0.6522916666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.setup.source": {
+      "durationTicks": 20,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.setup.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Lsword_Metal_SetUp00.wav",
+              "samples": 11615,
+              "frequency": 48000,
+              "seconds": 0.24197916666666666
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Lsword_Metal_SetUp01.wav",
+              "samples": 14301,
+              "frequency": 48000,
+              "seconds": 0.2979375
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Lsword_Metal_SetUp02.wav",
+              "samples": 13422,
+              "frequency": 48000,
+              "seconds": 0.279625
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.sheath": {
+      "durationTicks": 18,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.sheath.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip00.wav",
+              "samples": 12240,
+              "frequency": 48000,
+              "seconds": 0.255
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip01.wav",
+              "samples": 13280,
+              "frequency": 48000,
+              "seconds": 0.27666666666666667
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip02.wav",
+              "samples": 11648,
+              "frequency": 48000,
+              "seconds": 0.24266666666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.sheath.source": {
+      "durationTicks": 18,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.sheath.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip00.wav",
+              "samples": 12240,
+              "frequency": 48000,
+              "seconds": 0.255
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip01.wav",
+              "samples": 13280,
+              "frequency": 48000,
+              "seconds": 0.27666666666666667
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip02.wav",
+              "samples": 11648,
+              "frequency": 48000,
+              "seconds": 0.24266666666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.swing": {
+      "durationTicks": 44,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.swing.m",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_00.wav",
+              "samples": 30684,
+              "frequency": 48000,
+              "seconds": 0.63925
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_01.wav",
+              "samples": 32994,
+              "frequency": 48000,
+              "seconds": 0.687375
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_02.wav",
+              "samples": 29145,
+              "frequency": 48000,
+              "seconds": 0.6071875
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.lsword.swing.m": {
+      "durationTicks": 44,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.lsword.swing.m",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_00.wav",
+              "samples": 30684,
+              "frequency": 48000,
+              "seconds": 0.63925
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_01.wav",
+              "samples": 32994,
+              "frequency": 48000,
+              "seconds": 0.687375
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_02.wav",
+              "samples": 29145,
+              "frequency": 48000,
+              "seconds": 0.6071875
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.scimitar.charge.s": {
+      "durationTicks": 66,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.scimitar.charge.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_AttackChargeFinish_S_Sharp_Metal_00.wav",
+              "samples": 48817,
+              "frequency": 48000,
+              "seconds": 1.0170208333333333
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.scimitar.draw.source": {
+      "durationTicks": 38,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.scimitar.draw.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip00.wav",
+              "samples": 24402,
+              "frequency": 48000,
+              "seconds": 0.508375
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip01.wav",
+              "samples": 17630,
+              "frequency": 48000,
+              "seconds": 0.3672916666666667
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip02.wav",
+              "samples": 28364,
+              "frequency": 48000,
+              "seconds": 0.5909166666666666
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.scimitar.finish.s": {
+      "durationTicks": 58,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.scimitar.finish.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+              "samples": 43025,
+              "frequency": 48000,
+              "seconds": 0.8963541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.scimitar.jump.s": {
+      "durationTicks": 58,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.scimitar.jump.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+              "samples": 43025,
+              "frequency": 48000,
+              "seconds": 0.8963541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.scimitar.setup.source": {
+      "durationTicks": 15,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.scimitar.setup.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp00.wav",
+              "samples": 9504,
+              "frequency": 48000,
+              "seconds": 0.198
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp01.wav",
+              "samples": 10702,
+              "frequency": 48000,
+              "seconds": 0.22295833333333334
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp02.wav",
+              "samples": 10206,
+              "frequency": 48000,
+              "seconds": 0.212625
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.scimitar.sheath.source": {
+      "durationTicks": 16,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.scimitar.sheath.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip00.wav",
+              "samples": 11704,
+              "frequency": 48000,
+              "seconds": 0.24383333333333335
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip01.wav",
+              "samples": 11760,
+              "frequency": 48000,
+              "seconds": 0.245
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip02.wav",
+              "samples": 8586,
+              "frequency": 48000,
+              "seconds": 0.178875
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.scimitar.swing.s": {
+      "durationTicks": 59,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.scimitar.swing.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_00.wav",
+              "samples": 30400,
+              "frequency": 48000,
+              "seconds": 0.6333333333333333
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_01.wav",
+              "samples": 35568,
+              "frequency": 48000,
+              "seconds": 0.741
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_02.wav",
+              "samples": 44175,
+              "frequency": 48000,
+              "seconds": 0.9203125
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.charge.l": {
+      "durationTicks": 44,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.charge.l",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_L_00.wav",
+              "samples": 32779,
+              "frequency": 48000,
+              "seconds": 0.6828958333333334
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.charge.level.1": {
+      "durationTicks": 78,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.charge.level.1",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_Charge_Lv1.wav",
+              "samples": 58241,
+              "frequency": 48000,
+              "seconds": 1.2133541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.charge.level.2": {
+      "durationTicks": 74,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.charge.level.2",
+          "pitch": 1.05,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_Charge_Lv1.wav",
+              "samples": 58241,
+              "frequency": 48000,
+              "seconds": 1.2133541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.charge.level.3": {
+      "durationTicks": 70,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.charge.level.3",
+          "pitch": 1.12,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_Charge_Lv1.wav",
+              "samples": 58241,
+              "frequency": 48000,
+              "seconds": 1.2133541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.draw": {
+      "durationTicks": 38,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.draw.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip00.wav",
+              "samples": 23040,
+              "frequency": 48000,
+              "seconds": 0.48
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip01.wav",
+              "samples": 28123,
+              "frequency": 48000,
+              "seconds": 0.5858958333333333
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip02.wav",
+              "samples": 28210,
+              "frequency": 48000,
+              "seconds": 0.5877083333333334
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.draw.source": {
+      "durationTicks": 38,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.draw.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip00.wav",
+              "samples": 23040,
+              "frequency": 48000,
+              "seconds": 0.48
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip01.wav",
+              "samples": 28123,
+              "frequency": 48000,
+              "seconds": 0.5858958333333333
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip02.wav",
+              "samples": 28210,
+              "frequency": 48000,
+              "seconds": 0.5877083333333334
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.finish": {
+      "durationTicks": 44,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.finish.l",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_L_00.wav",
+              "samples": 32779,
+              "frequency": 48000,
+              "seconds": 0.6828958333333334
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.finish.l": {
+      "durationTicks": 44,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.finish.l",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_L_00.wav",
+              "samples": 32779,
+              "frequency": 48000,
+              "seconds": 0.6828958333333334
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.jump": {
+      "durationTicks": 32,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.jump.l",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_M_00.wav",
+              "samples": 23348,
+              "frequency": 48000,
+              "seconds": 0.48641666666666666
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.jump.l": {
+      "durationTicks": 32,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.jump.l",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_M_00.wav",
+              "samples": 23348,
+              "frequency": 48000,
+              "seconds": 0.48641666666666666
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.setup": {
+      "durationTicks": 35,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.setup.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp00.wav",
+              "samples": 25784,
+              "frequency": 48000,
+              "seconds": 0.5371666666666667
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp01.wav",
+              "samples": 11445,
+              "frequency": 48000,
+              "seconds": 0.2384375
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp02.wav",
+              "samples": 17010,
+              "frequency": 48000,
+              "seconds": 0.354375
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.setup.source": {
+      "durationTicks": 35,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.setup.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp00.wav",
+              "samples": 25784,
+              "frequency": 48000,
+              "seconds": 0.5371666666666667
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp01.wav",
+              "samples": 11445,
+              "frequency": 48000,
+              "seconds": 0.2384375
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp02.wav",
+              "samples": 17010,
+              "frequency": 48000,
+              "seconds": 0.354375
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.sheath": {
+      "durationTicks": 19,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.sheath.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip00.wav",
+              "samples": 12054,
+              "frequency": 48000,
+              "seconds": 0.251125
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip01.wav",
+              "samples": 13950,
+              "frequency": 48000,
+              "seconds": 0.290625
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip02.wav",
+              "samples": 11583,
+              "frequency": 48000,
+              "seconds": 0.2413125
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.sheath.source": {
+      "durationTicks": 19,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.sheath.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip00.wav",
+              "samples": 12054,
+              "frequency": 48000,
+              "seconds": 0.251125
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip01.wav",
+              "samples": 13950,
+              "frequency": 48000,
+              "seconds": 0.290625
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip02.wav",
+              "samples": 11583,
+              "frequency": 48000,
+              "seconds": 0.2413125
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.swing": {
+      "durationTicks": 37,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.swing.l",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_00.wav",
+              "samples": 27716,
+              "frequency": 48000,
+              "seconds": 0.5774166666666667
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_01.wav",
+              "samples": 24273,
+              "frequency": 48000,
+              "seconds": 0.5056875
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_02.wav",
+              "samples": 19656,
+              "frequency": 48000,
+              "seconds": 0.4095
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.spear.swing.l": {
+      "durationTicks": 37,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.spear.swing.l",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_00.wav",
+              "samples": 27716,
+              "frequency": 48000,
+              "seconds": 0.5774166666666667
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_01.wav",
+              "samples": 24273,
+              "frequency": 48000,
+              "seconds": 0.5056875
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_02.wav",
+              "samples": 19656,
+              "frequency": 48000,
+              "seconds": 0.4095
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.charge.1": {
+      "durationTicks": 78,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.charge.1",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_Charge_Lv1.wav",
+              "samples": 58241,
+              "frequency": 48000,
+              "seconds": 1.2133541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.charge.2": {
+      "durationTicks": 74,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.charge.2",
+          "pitch": 1.05,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_Charge_Lv1.wav",
+              "samples": 58241,
+              "frequency": 48000,
+              "seconds": 1.2133541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.charge.3": {
+      "durationTicks": 70,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.charge.3",
+          "pitch": 1.12,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_Charge_Lv1.wav",
+              "samples": 58241,
+              "frequency": 48000,
+              "seconds": 1.2133541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.charge.s": {
+      "durationTicks": 66,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.charge.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_AttackChargeFinish_S_Sharp_Metal_00.wav",
+              "samples": 48817,
+              "frequency": 48000,
+              "seconds": 1.0170208333333333
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.draw": {
+      "durationTicks": 38,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.draw",
+          "pitch": 1.0,
+          "volume": 0.8,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip00.wav",
+              "samples": 24402,
+              "frequency": 48000,
+              "seconds": 0.508375
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip01.wav",
+              "samples": 17630,
+              "frequency": 48000,
+              "seconds": 0.3672916666666667
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip02.wav",
+              "samples": 28364,
+              "frequency": 48000,
+              "seconds": 0.5909166666666666
+            }
+          ]
+        },
+        {
+          "key": "weapon.sword.draw.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip00.wav",
+              "samples": 24402,
+              "frequency": 48000,
+              "seconds": 0.508375
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip01.wav",
+              "samples": 17630,
+              "frequency": 48000,
+              "seconds": 0.3672916666666667
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip02.wav",
+              "samples": 28364,
+              "frequency": 48000,
+              "seconds": 0.5909166666666666
+            }
+          ]
+        },
+        {
+          "key": "weapon.scimitar.draw.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip00.wav",
+              "samples": 24402,
+              "frequency": 48000,
+              "seconds": 0.508375
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip01.wav",
+              "samples": 17630,
+              "frequency": 48000,
+              "seconds": 0.3672916666666667
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip02.wav",
+              "samples": 28364,
+              "frequency": 48000,
+              "seconds": 0.5909166666666666
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.draw.source": {
+      "durationTicks": 38,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.draw.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip00.wav",
+              "samples": 24402,
+              "frequency": 48000,
+              "seconds": 0.508375
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip01.wav",
+              "samples": 17630,
+              "frequency": 48000,
+              "seconds": 0.3672916666666667
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip02.wav",
+              "samples": 28364,
+              "frequency": 48000,
+              "seconds": 0.5909166666666666
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.finish": {
+      "durationTicks": 75,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.finish",
+          "pitch": 1.0,
+          "volume": 0.9,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_M_Sharp_Metal_00.wav",
+              "samples": 55516,
+              "frequency": 48000,
+              "seconds": 1.1565833333333333
+            }
+          ]
+        },
+        {
+          "key": "weapon.sword.finish.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+              "samples": 43025,
+              "frequency": 48000,
+              "seconds": 0.8963541666666667
+            }
+          ]
+        },
+        {
+          "key": "weapon.scimitar.finish.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+              "samples": 43025,
+              "frequency": 48000,
+              "seconds": 0.8963541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.finish.s": {
+      "durationTicks": 58,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.finish.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+              "samples": 43025,
+              "frequency": 48000,
+              "seconds": 0.8963541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.jump.s": {
+      "durationTicks": 58,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.jump.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+              "samples": 43025,
+              "frequency": 48000,
+              "seconds": 0.8963541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.jump.swing": {
+      "durationTicks": 82,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.jump.swing",
+          "pitch": 1.0,
+          "volume": 0.8,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+              "samples": 43025,
+              "frequency": 48000,
+              "seconds": 0.8963541666666667
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_M_Sharp_Metal_00.wav",
+              "samples": 55516,
+              "frequency": 48000,
+              "seconds": 1.1565833333333333
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_L_Sharp_Metal_00.wav",
+              "samples": 57539,
+              "frequency": 48000,
+              "seconds": 1.1987291666666666
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_XL_Sharp_Metal_00.wav",
+              "samples": 60796,
+              "frequency": 48000,
+              "seconds": 1.2665833333333334
+            }
+          ]
+        },
+        {
+          "key": "weapon.sword.jump.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+              "samples": 43025,
+              "frequency": 48000,
+              "seconds": 0.8963541666666667
+            }
+          ]
+        },
+        {
+          "key": "weapon.scimitar.jump.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+              "samples": 43025,
+              "frequency": 48000,
+              "seconds": 0.8963541666666667
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.setup.source": {
+      "durationTicks": 15,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.setup.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp00.wav",
+              "samples": 9504,
+              "frequency": 48000,
+              "seconds": 0.198
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp01.wav",
+              "samples": 10702,
+              "frequency": 48000,
+              "seconds": 0.22295833333333334
+            },
+            {
+              "path": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp02.wav",
+              "samples": 10206,
+              "frequency": 48000,
+              "seconds": 0.212625
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.sheath": {
+      "durationTicks": 16,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.sheath",
+          "pitch": 1.0,
+          "volume": 0.8,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip00.wav",
+              "samples": 11704,
+              "frequency": 48000,
+              "seconds": 0.24383333333333335
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip01.wav",
+              "samples": 11760,
+              "frequency": 48000,
+              "seconds": 0.245
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip02.wav",
+              "samples": 8586,
+              "frequency": 48000,
+              "seconds": 0.178875
+            }
+          ]
+        },
+        {
+          "key": "weapon.sword.sheath.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip00.wav",
+              "samples": 11704,
+              "frequency": 48000,
+              "seconds": 0.24383333333333335
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip01.wav",
+              "samples": 11760,
+              "frequency": 48000,
+              "seconds": 0.245
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip02.wav",
+              "samples": 8586,
+              "frequency": 48000,
+              "seconds": 0.178875
+            }
+          ]
+        },
+        {
+          "key": "weapon.scimitar.sheath.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip00.wav",
+              "samples": 11704,
+              "frequency": 48000,
+              "seconds": 0.24383333333333335
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip01.wav",
+              "samples": 11760,
+              "frequency": 48000,
+              "seconds": 0.245
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip02.wav",
+              "samples": 8586,
+              "frequency": 48000,
+              "seconds": 0.178875
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.sheath.source": {
+      "durationTicks": 16,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.sheath.source",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip00.wav",
+              "samples": 11704,
+              "frequency": 48000,
+              "seconds": 0.24383333333333335
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip01.wav",
+              "samples": 11760,
+              "frequency": 48000,
+              "seconds": 0.245
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip02.wav",
+              "samples": 8586,
+              "frequency": 48000,
+              "seconds": 0.178875
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.spin": {
+      "durationTicks": 66,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.spin",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_AttackChargeFinish_M_Sharp_Metal_00.wav",
+              "samples": 49217,
+              "frequency": 48000,
+              "seconds": 1.0253541666666666
+            }
+          ]
+        },
+        {
+          "key": "weapon.sword.charge.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_AttackChargeFinish_S_Sharp_Metal_00.wav",
+              "samples": 48817,
+              "frequency": 48000,
+              "seconds": 1.0170208333333333
+            }
+          ]
+        },
+        {
+          "key": "weapon.scimitar.charge.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_AttackChargeFinish_S_Sharp_Metal_00.wav",
+              "samples": 48817,
+              "frequency": 48000,
+              "seconds": 1.0170208333333333
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.swing": {
+      "durationTicks": 68,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.swing",
+          "pitch": 1.0,
+          "volume": 0.8,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_M_Sharp_Metal_00.wav",
+              "samples": 40136,
+              "frequency": 48000,
+              "seconds": 0.8361666666666666
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_M_Sharp_Metal_01.wav",
+              "samples": 50625,
+              "frequency": 48000,
+              "seconds": 1.0546875
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_M_Sharp_Metal_02.wav",
+              "samples": 44678,
+              "frequency": 48000,
+              "seconds": 0.9307916666666667
+            }
+          ]
+        },
+        {
+          "key": "weapon.sword.swing.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_00.wav",
+              "samples": 30400,
+              "frequency": 48000,
+              "seconds": 0.6333333333333333
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_01.wav",
+              "samples": 35568,
+              "frequency": 48000,
+              "seconds": 0.741
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_02.wav",
+              "samples": 44175,
+              "frequency": 48000,
+              "seconds": 0.9203125
+            }
+          ]
+        },
+        {
+          "key": "weapon.scimitar.swing.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_00.wav",
+              "samples": 30400,
+              "frequency": 48000,
+              "seconds": 0.6333333333333333
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_01.wav",
+              "samples": 35568,
+              "frequency": 48000,
+              "seconds": 0.741
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_02.wav",
+              "samples": 44175,
+              "frequency": 48000,
+              "seconds": 0.9203125
+            }
+          ]
+        }
+      ]
+    },
+    "weapon.sword.swing.s": {
+      "durationTicks": 59,
+      "channel": "",
+      "bindings": [
+        {
+          "key": "weapon.sword.swing.s",
+          "pitch": 1.0,
+          "volume": 1.0,
+          "clips": [
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_00.wav",
+              "samples": 30400,
+              "frequency": 48000,
+              "seconds": 0.6333333333333333
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_01.wav",
+              "samples": 35568,
+              "frequency": 48000,
+              "seconds": 0.741
+            },
+            {
+              "path": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_02.wav",
+              "samples": 44175,
+              "frequency": 48000,
+              "seconds": 0.9203125
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

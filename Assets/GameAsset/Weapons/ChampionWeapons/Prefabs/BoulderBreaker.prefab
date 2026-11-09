@@ -55,5 +55,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 43a816c9a74a34e71b1c875182faa222, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6131917284843467679}
   m_SourcePrefab: {fileID: 100100000, guid: 43a816c9a74a34e71b1c875182faa222, type: 3}
+--- !u!1 &7756441193170175181 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 43a816c9a74a34e71b1c875182faa222, type: 3}
+  m_PrefabInstance: {fileID: 7450365533449402780}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6131917284843467679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7756441193170175181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7386d17a7ac684e2099c57dd68516dba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquippedWeaponView
+  SheathPrefab: {fileID: 8739452000698341812, guid: f788990baf57b445eba94b6470ce542c, type: 3}
+  StoredPosition: {x: -0.16, y: -0.07, z: -0.1}
+  StoredRotation: {x: -0.49992386, y: -0.015114207, z: -0.8658935, w: 0.008726166}

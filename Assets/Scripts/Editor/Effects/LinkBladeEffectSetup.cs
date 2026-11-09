@@ -13,7 +13,6 @@ public static class LinkBladeEffectSetup
 {
     private const string Target = "Assets/GameAsset/Effects/Link";
 
-    [MenuItem("Tools/Zelda/特效/重建原始刀光材质")]
     private static void BuildFromMenu() => Build();
 
     public static object Build()

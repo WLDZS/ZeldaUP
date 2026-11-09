@@ -10,7 +10,6 @@ public static class LinkRagdollSetup
     public const string CorpsePath = "Assets/GameAsset/Characters/Link/Prefabs/LinkRagdoll.prefab";
     private const string ClothCachePath = "Assets/GameAsset/Characters/Link/Cloth/LinkRagdollCloth.asset";
 
-    [MenuItem("Tools/Zelda/角色/配置 Link 死亡布娃娃")]
     public static void Apply()
     {
         var root = PrefabUtility.LoadPrefabContents(PlayerPath);

@@ -14,7 +14,6 @@ public static class LinkMeleeCueSetup
     const string Target = "Assets/GameAsset/Effects/Link";
     static string Source => Path.GetFullPath(Path.Combine(Application.dataPath, "../../output/Link/MeleeEffects"));
 
-    [MenuItem("Tools/Zelda/音频/接入近战Link人声")]
     public static object BuildVoices()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请在编辑模式接入近战人声。");
@@ -48,7 +47,6 @@ public static class LinkMeleeCueSetup
         return new { audioBindings = keys.Count, keys = keys.ToArray() };
     }
 
-    [MenuItem("Tools/Zelda/特效/接入近战类型音效与刀光")]
     public static object Build()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请在编辑模式构建近战资源。");

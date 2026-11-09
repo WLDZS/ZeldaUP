@@ -24,6 +24,11 @@ namespace Zelda.Editor.Skills
         private readonly Dictionary<string, Transform> anchors = new(StringComparer.Ordinal);
         private GameObject model, sourcePrefab;
         private ActorCueView cueView;
+        private readonly SkillPreviewAudio audio = new();
+        private bool audioStarted;
+        private int audioTick;
+        private string skillKey, equipmentKey = "";
+        private float planarSpeed;
         private bool showEffects;
         private sealed class PreviewEffect
         {
@@ -41,7 +46,7 @@ namespace Zelda.Editor.Skills
         private string profileContent;
         private string bindingError;
         private string hurtboxError;
-        private readonly List<(Transform Object, Transform Parent, Transform Drawn, Transform Stored, bool InitiallyDrawn)> weapons = new();
+        private readonly List<(Transform Object, Transform Parent, Transform Drawn, Transform Stored, bool InitiallyDrawn, WeaponKind? Kind, string EquipmentKey)> weapons = new();
         private SkillConfigData skill;
         private HitDetectorData detector;
         private string detectorKey;
@@ -73,11 +78,13 @@ namespace Zelda.Editor.Skills
             string detectorKey, HitDetectorData detector, int tick, bool showEffects = false)
         {
             string content = profile != null ? JsonUtility.ToJson(profile) : "";
-            bool changed = this.profile != profile || profileContent != content || sourcePrefab != (profile != null ? profile.Prefab : null);
+            bool changed = this.profile != profile || profileContent != content || sourcePrefab != (profile != null ? profile.Prefab : null)
+                || (model == null && profile != null && profile.Prefab != null);
+            if (changed || this.skillKey != skillKey || this.skill != skill) StopAudio();
             this.profile = profile; profileContent = content; sourcePrefab = profile != null ? profile.Prefab : null;
-            this.skill = skill; this.detectorKey = detectorKey;
+            this.skillKey = skillKey; this.skill = skill; this.detectorKey = detectorKey;
             this.showEffects = showEffects;
-            this.detector = detector; this.tick = Mathf.Clamp(tick, 0, Mathf.Max(0, skill?.DurationTicks ?? tick));
+            this.detector = detector; this.tick = Mathf.Max(0, tick);
             if (disposed) return;
             if (changed) BuildModel();
             hurtboxes.Clear();
@@ -100,12 +107,51 @@ namespace Zelda.Editor.Skills
 
         public string[] GetAnchorPaths() => anchors.Keys.OrderBy(path => path, StringComparer.Ordinal).ToArray();
 
+        public void BeginAudio()
+        {
+            if (audioStarted) { audio.Resume(); return; }
+            StopAudio();
+            if (disposed || skill == null || cueView == null || !string.IsNullOrEmpty(Status)) return;
+            audioStarted = true;
+            audioTick = -1;
+            AdvanceAudio(tick);
+        }
+
+        public void PauseAudio() => audio.Pause();
+        public void StopAudio() { audio.Dispose(); audioStarted = false; }
+        public void FinishAudio() => StopAudio();
+        public void UpdateAudio() => audio.Update();
+
+        public void AdvanceAudio(int targetTick)
+        {
+            if (!audioStarted || targetTick <= audioTick) return;
+            audio.EndWindows(targetTick);
+            int displayTick = tick;
+            try
+            {
+                foreach (var module in skill.Modules.Where(m => m.Type == "Audio" && m.StartTick > audioTick && m.StartTick <= targetTick)
+                    .OrderBy(m => m.StartTick))
+                {
+                    if (targetTick >= module.EndTick) continue;
+                    tick = module.StartTick;
+                    Sample();
+                    var binding = ResolveCue(module.CueKey);
+                    audio.Play(binding, cueView.ResolveSocket(binding?.Socket), cueView.ResolveSocket,
+                        module.Loop, module.EndTick, (targetTick - module.StartTick) / 64f);
+                }
+                audioTick = targetTick;
+            }
+            finally { tick = displayTick; Sample(); }
+        }
+
+        private CueBinding ResolveCue(string key) => cueView?.ResolveBinding(key, equipmentKey, planarSpeed * planarSpeed);
+
         public void FrameModel()
         {
             Bounds bounds = new Bounds(Vector3.up, Vector3.one * 2f);
             if (model != null)
             {
-                var renderers = model.GetComponentsInChildren<Renderer>(true);
+                var renderers = model.GetComponentsInChildren<Renderer>();
                 if (renderers.Length > 0)
                 {
                     bounds = renderers[0].bounds;
@@ -119,6 +165,7 @@ namespace Zelda.Editor.Skills
         {
             if (disposed) return;
             disposed = true;
+            StopAudio();
             ClearEffects();
             if (model != null) UnityEngine.Object.DestroyImmediate(model);
             model = null;
@@ -127,6 +174,7 @@ namespace Zelda.Editor.Skills
 
         private void BuildModel()
         {
+            StopAudio();
             ClearEffects();
             if (model != null) UnityEngine.Object.DestroyImmediate(model);
             model = null; animator = null; bindingError = ""; weapons.Clear();
@@ -150,16 +198,31 @@ namespace Zelda.Editor.Skills
                 string path = AnimationUtility.CalculateTransformPath(bone, model.transform);
                 anchors.Add(path, bone);
             }
+            var definitions = SkillConfigFiles.LoadWeapons();
             foreach (var binding in profile.Weapons ?? Array.Empty<PreviewWeaponBinding>())
             {
-                if (binding == null || string.IsNullOrEmpty(binding.ObjectPath)
-                    || !anchors.TryGetValue(binding.ObjectPath, out var item)
-                    || !anchors.TryGetValue(binding.DrawnParentPath ?? "", out var drawn)
+                if (binding == null || !anchors.TryGetValue(binding.DrawnParentPath ?? "", out var drawn)
                     || !anchors.TryGetValue(binding.StoredParentPath ?? "", out var stored))
                 {
                     bindingError = "预览配置的武器对象或挂点不存在。"; continue;
                 }
-                weapons.Add((item, item.parent, drawn, stored, binding.InitiallyDrawn));
+                if (binding.Prefab != null)
+                {
+                    var instance = UnityEngine.Object.Instantiate(binding.Prefab, model.transform);
+                    var attachment = instance.GetComponent<EquippedWeaponView>();
+                    if (attachment == null)
+                    {
+                        UnityEngine.Object.DestroyImmediate(instance);
+                        bindingError = "预览武器缺少装备表现配置。"; continue;
+                    }
+                    attachment.Bind(drawn, stored);
+                    string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(binding.Prefab));
+                    string key = definitions.FirstOrDefault(definition => definition.PrefabKey == guid)?.Key ?? "";
+                    weapons.Add((instance.transform, attachment.StoredSocket, drawn, attachment.StoredSocket, binding.InitiallyDrawn, binding.Kind, key));
+                }
+                else if (anchors.TryGetValue(binding.ObjectPath ?? "", out var item))
+                    weapons.Add((item, item.parent, drawn, stored, binding.InitiallyDrawn, null, ""));
+                else bindingError = "预览配置的武器对象不存在。";
             }
         }
 
@@ -180,12 +243,10 @@ namespace Zelda.Editor.Skills
             for (int index = 0; index < skill.Modules.Count; index++)
             {
                 var module = skill.Modules[index];
-                if (module.Type != "Vfx" || tick < module.StartTick) continue;
-                var binding = cueView.Library.Find(module.CueKey);
+                if (module.Type != "Vfx" || tick < module.StartTick || tick >= module.EndTick) continue;
+                var binding = ResolveCue(module.CueKey);
                 if (binding?.Prefab == null) continue;
                 bool ribbon = !string.IsNullOrEmpty(binding.TrailStartSocket) && !string.IsNullOrEmpty(binding.TrailEndSocket);
-                if (ribbon ? tick >= module.EndTick + Mathf.CeilToInt(binding.TrailLifetime * 64f)
-                    : module.Loop && tick >= module.EndTick) continue;
                 if (!effects.TryGetValue(index, out var effect) || effect.Key != module.CueKey
                     || effect.Prefab != binding.Prefab || ribbon != (effect.Trail != null))
                 {
@@ -241,20 +302,24 @@ namespace Zelda.Editor.Skills
             // 每次从窗口内重建最近的历史，拖动、倒放和切换技能都不复用旧姿态。
             effect.Trail.Reset();
             int displayTick = tick;
+            int emissionEnd = module.StartTick + binding.TrailEmissionTicks(module.EndTick - module.StartTick);
             int first = Math.Max(module.StartTick, tick - Mathf.CeilToInt(binding.TrailLifetime * 64f) - 1);
-            int last = Math.Min(tick, module.EndTick - 1);
+            int last = Math.Min(tick, emissionEnd - 1);
             try
             {
                 var animationModule = skill.Modules.FirstOrDefault(m => m.Type == "Animation");
                 var original = binding.SwordBlur?.Find(animationModule?.AnimationKey);
                 if (original != null)
                 {
-                    tick = Math.Min(displayTick, module.EndTick - 1);
+                    tick = Math.Min(displayTick, emissionEnd - 1);
                     Sample();
                     float frame = NormalizedPhase.GetValueOrDefault() * original.FrameCount;
+                    // 尾衰冻结发射几何，相对挂点空间仍跟随当前角色，与运行时窗口求值一致。
+                    tick = displayTick;
+                    Sample();
                     effect.Trail.SetAnimation(original, frame,
                         cueView.ResolveSocket(binding.TrailBaseSocket).localToWorldMatrix, tick / 64f);
-                    if (displayTick >= module.EndTick) effect.Trail.Finish(module.EndTick / 64f);
+                    if (displayTick >= emissionEnd) effect.Trail.Finish(emissionEnd / 64f);
                     effect.Trail.Evaluate(displayTick / 64f);
                     return;
                 }
@@ -265,7 +330,7 @@ namespace Zelda.Editor.Skills
                     effect.Trail.Sample(sample / 64f, cueView.ResolveSocket(binding.TrailStartSocket).position,
                         cueView.ResolveSocket(binding.TrailEndSocket).position);
                 }
-                if (displayTick >= module.EndTick) effect.Trail.Finish(module.EndTick / 64f);
+                if (displayTick >= emissionEnd) effect.Trail.Finish(emissionEnd / 64f);
                 effect.Trail.Evaluate(displayTick / 64f);
             }
             finally { tick = displayTick; Sample(); }
@@ -274,6 +339,7 @@ namespace Zelda.Editor.Skills
         private void Sample()
         {
             Status = ""; NormalizedPhase = null;
+            equipmentKey = ""; planarSpeed = 0f;
             validShape = false;
             if (model == null) { Status = "请选择包含模型的预览配置。"; return; }
             if (!string.IsNullOrEmpty(bindingError)) { Status = bindingError; return; }
@@ -293,13 +359,15 @@ namespace Zelda.Editor.Skills
             {
                 bones[i].localPosition = positions[i]; bones[i].localRotation = rotations[i]; bones[i].localScale = scales[i];
             }
-            var active = skill?.Modules?.Where(m => m.Type == "Animation" && tick >= m.StartTick && tick < m.EndTick).ToArray()
+            int poseTick = Math.Min(tick, skill?.DurationTicks ?? tick);
+            var active = skill?.Modules?.Where(m => m.Type == "Animation" && poseTick >= m.StartTick && poseTick < m.EndTick).ToArray()
                 ?? Array.Empty<SkillModuleData>();
             if (profile.ReferenceClip != null && animator != null)
                 profile.ReferenceClip.SampleAnimation(animator.gameObject, Mathf.Clamp01(profile.ReferencePhase) * profile.ReferenceClip.length);
             // 时间轴终点显示片段末姿势，Hit 窗口仍遵守半开区间。
-            if (active.Length == 0 && skill != null && tick == skill.DurationTicks)
-                active = skill.Modules.Where(m => m.Type == "Animation" && m.EndTick == tick).ToArray();
+            if (active.Length == 0 && skill != null && poseTick == skill.DurationTicks)
+                active = skill.Modules.Where(m => m.Type == "Animation" && m.EndTick == poseTick).ToArray();
+            WeaponKind previewKind = default;
             if (active.Length > 1) Status = "多个动画同时生效；当前预览不能还原混合。";
             else if (active.Length == 1)
             {
@@ -310,9 +378,11 @@ namespace Zelda.Editor.Skills
                 else
                 {
                     var b = binding.Value; AnimationClip clip = b.Clip;
+                    previewKind = b.WeaponKind;
                     foreach (var slot in selectedSet.Clips ?? Array.Empty<CharacterAnimSet.ClipBinding>())
                         if (slot.Original == clip && slot.Replacement != null) { clip = slot.Replacement; break; }
-                    int sampleTick = skill.WaitForGrounded ? Math.Min(tick, skill.DurationTicks - 1) : tick;
+                    int sampleTick = skill.WaitForGrounded || module.AnimationLoopTicks > 0
+                        ? Math.Min(poseTick, skill.DurationTicks - 1) : poseTick;
                     int localTick = sampleTick - module.StartTick;
                     float phase = module.AnimationLoopTicks > 0
                         ? (float)((module.AnimationLoopOffsetTicks + localTick) % module.AnimationLoopTicks) / module.AnimationLoopTicks
@@ -388,11 +458,19 @@ namespace Zelda.Editor.Skills
                 }
                 Vector3 forward = Vector3.ProjectOnPlane(model.transform.forward, Vector3.up).normalized;
                 model.transform.position += forward * distance.ToFloat() + Vector3.up * height.ToFloat();
+                planarSpeed = previousSpeed.ToFloat();
             }
             var weaponModule = skill?.Modules?.Where(m => m.Type == "Weapon" && m.StartTick <= tick)
                 .OrderBy(m => m.StartTick).LastOrDefault();
             foreach (var weapon in weapons)
             {
+                if (weapon.Kind.HasValue)
+                {
+                    bool visible = skill != null && weapon.Kind.Value == previewKind;
+                    if (visible) equipmentKey = weapon.EquipmentKey;
+                    weapon.Object.gameObject.SetActive(visible);
+                    weapon.Stored.gameObject.SetActive(visible);
+                }
                 bool drawn = weaponModule != null ? weaponModule.WeaponDrawn : weapon.InitiallyDrawn;
                 weapon.Object.SetParent(drawn ? weapon.Drawn : weapon.Stored, false);
                 weapon.Object.localPosition = Vector3.zero; weapon.Object.localRotation = Quaternion.identity; weapon.Object.localScale = Vector3.one;

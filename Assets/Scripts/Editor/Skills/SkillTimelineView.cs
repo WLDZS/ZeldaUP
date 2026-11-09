@@ -17,7 +17,7 @@ namespace Zelda.Editor.Skills
         private IReadOnlyList<SkillModuleData> modules = Array.Empty<SkillModuleData>();
         private readonly List<(SkillModuleGroup Group, int ModuleIndex, float Y, int Ordinal)> rows = new();
         private readonly VisualElement trackLabels = new() { name = "timelineLabels", pickingMode = PickingMode.Ignore };
-        private int duration = 1, selected = -1;
+        private int duration = 1, skillDuration = 1, selected = -1;
         private int dragged = -1, pointerId, originalStart, originalEnd, previewStart, previewEnd, dragMode;
         private float pointerStart;
         private int playhead;
@@ -33,7 +33,7 @@ namespace Zelda.Editor.Skills
             trackLabels.AddToClassList("skill-timeline-labels");
             trackLabels.style.width = LabelWidth;
             Add(trackLabels);
-            tooltip = "拖动标尺预览技能；拖动条带或两端调整窗口，时间吸附到整数 Tick。";
+            tooltip = "拖动标尺预览技能；拖动条带或两端调整窗口，时间吸附到整数 Tick。特效与音效条带均为完整播放范围，终点后停止。";
             generateVisualContent += Draw;
             RegisterCallback<CustomStyleResolvedEvent>(evt =>
             {
@@ -51,7 +51,8 @@ namespace Zelda.Editor.Skills
         public void Bind(SkillConfigData config, int selectedIndex)
         {
             modules = config.Modules;
-            duration = Mathf.Max(1, config.DurationTicks);
+            skillDuration = Mathf.Max(1, config.DurationTicks);
+            duration = SkillAudioWindow.PreviewDuration(config);
             selected = selectedIndex;
             rows.Clear();
             float y = RulerHeight;
@@ -120,6 +121,17 @@ namespace Zelda.Editor.Skills
                 if (duration - tick <= step) break;
             }
             DrawTick(duration, true);
+            if (skillDuration < duration)
+            {
+                float x = X(skillDuration);
+                painter.lineWidth = 2;
+                painter.strokeColor = moduleColor;
+                painter.BeginPath(); painter.MoveTo(new Vector2(x, RulerHeight));
+                painter.LineTo(new Vector2(x, contentRect.height)); painter.Stroke();
+                float labelX = Mathf.Clamp(x + 4, LabelWidth, Mathf.Max(LabelWidth, contentRect.width - fontSize * 4));
+                context.DrawText("动作结束", new Vector2(labelX, RulerHeight + 2), drawFontSize, text, null);
+                painter.lineWidth = 1;
+            }
             context.DrawText("Tick", new Vector2(8, (RulerHeight - fontSize) * .5f), drawFontSize, text, null);
             foreach (var row in rows)
             {
@@ -172,7 +184,8 @@ namespace Zelda.Editor.Skills
             ModuleSelected?.Invoke(index);
             var module = modules[index];
             float x = evt.localPosition.x, startX = X(module.StartTick), endX = X(module.EndTick);
-            if (module.StartTick < 0 || module.EndTick > duration || module.StartTick >= module.EndTick
+            if (module.StartTick < 0 || module.StartTick >= skillDuration || module.EndTick > duration
+                || (module.Type != "Audio" && module.EndTick > skillDuration) || module.StartTick >= module.EndTick
                 || x < startX - 6 || x > endX + 6) { MarkDirtyRepaint(); return; }
             dragged = index; pointerId = evt.pointerId; pointerStart = x;
             originalStart = previewStart = module.StartTick; originalEnd = previewEnd = module.EndTick;
@@ -187,11 +200,13 @@ namespace Zelda.Editor.Skills
             if (scrubbing && evt.pointerId == pointerId) { Scrub(evt.localPosition.x); evt.StopPropagation(); return; }
             if (dragged < 0 || evt.pointerId != pointerId) return;
             int delta = Mathf.RoundToInt((evt.localPosition.x - pointerStart) / TrackWidth * duration);
-            if (dragMode < 0) previewStart = Mathf.Clamp(originalStart + delta, 0, originalEnd - 1);
-            else if (dragMode > 0) previewEnd = Mathf.Clamp(originalEnd + delta, originalStart + 1, duration);
+            bool audio = modules[dragged].Type == "Audio";
+            int maxEnd = audio ? duration : skillDuration;
+            if (dragMode < 0) previewStart = Mathf.Clamp(originalStart + delta, 0, Mathf.Min(originalEnd - 1, skillDuration - 1));
+            else if (dragMode > 0) previewEnd = Mathf.Clamp(originalEnd + delta, originalStart + 1, maxEnd);
             else
             {
-                delta = Mathf.Clamp(delta, -originalStart, duration - originalEnd);
+                delta = Mathf.Clamp(delta, -originalStart, Mathf.Min(maxEnd - originalEnd, skillDuration - 1 - originalStart));
                 previewStart = originalStart + delta; previewEnd = originalEnd + delta;
             }
             MarkDirtyRepaint();

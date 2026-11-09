@@ -35,7 +35,6 @@ public static class MeleeWeaponActionSetup
         { Key = key; Template = template; Loop = loop; Moving = moving; Segments = segments; }
     }
 
-    [MenuItem("Zelda/角色/接入双手剑与长枪动作")]
     public static void Build()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)

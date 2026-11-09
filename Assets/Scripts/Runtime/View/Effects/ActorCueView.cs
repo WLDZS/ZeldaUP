@@ -34,12 +34,16 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
         var velocity = Timeline != null ? Timeline.Current.Velocity : default;
         if (Timeline == null && Actor?.Components.Get<PlayerMoveComp>() is PlayerMoveComp movement)
             velocity = new Vector3(movement.Velocity.X.ToFloat(), 0f, movement.Velocity.Z.ToFloat());
-        float speedSquared = velocity.x * velocity.x + velocity.z * velocity.z;
+        return ResolveBinding(key, equipmentKey, velocity.x * velocity.x + velocity.z * velocity.z);
+    }
+
+    public CueBinding ResolveBinding(string key, string equipmentKey, float planarSpeedSquared)
+    {
         foreach (var variant in variants)
         {
             if (variant.EquipmentKey != equipmentKey || variant.CueKey != key) continue;
-            if (speedSquared < variant.MinPlanarSpeed * variant.MinPlanarSpeed
-                || (variant.MaxPlanarSpeed > 0f && speedSquared >= variant.MaxPlanarSpeed * variant.MaxPlanarSpeed)) continue;
+            if (planarSpeedSquared < variant.MinPlanarSpeed * variant.MinPlanarSpeed
+                || (variant.MaxPlanarSpeed > 0f && planarSpeedSquared >= variant.MaxPlanarSpeed * variant.MaxPlanarSpeed)) continue;
             key = variant.VariantKey;
             break;
         }
@@ -48,20 +52,17 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
 
     private readonly CuePlayer player = new CuePlayer();
     private readonly Dictionary<SkillCueId, SkillCue> pending = new Dictionary<SkillCueId, SkillCue>();
-    private readonly Dictionary<SkillCueId, CuePlayer.Playback> oneShots = new Dictionary<SkillCueId, CuePlayer.Playback>();
-    private readonly Dictionary<int, (CuePlayer.Playback Playback, int EndTick)> loops
-        = new Dictionary<int, (CuePlayer.Playback, int)>();
-    private readonly HashSet<int> desiredLoops = new HashSet<int>();
-    private readonly List<CuePlayer.Playback> finishingLoops = new List<CuePlayer.Playback>();
+    private readonly Dictionary<SkillCueId, (CuePlayer.Playback Playback, long StartFrame, long EndFrame)> oneShots
+        = new Dictionary<SkillCueId, (CuePlayer.Playback, long, long)>();
+    private readonly Dictionary<int, (CuePlayer.Playback Playback, CueBinding Binding)> windows
+        = new Dictionary<int, (CuePlayer.Playback, CueBinding)>();
+    private readonly HashSet<int> desiredWindows = new HashSet<int>();
     private Func<long, ActorCueView> findView;
     private SkillComp skill, displayedSkill;
     private PlayerAnimView animationView;
     private byte[] displayedSnapshot;
-    private long loopExecution, loopStart;
-    private string loopSkillKey;
-    private long loopFrame;
-    private int loopElapsed;
-    private int loopDuration;
+    private long windowExecution, windowStart;
+    private string windowSkillKey;
     internal long ConfirmedFrame { private get; set; }
 
     public void Configure(CueLibrary value, CueSocketBinding[] bindings)
@@ -96,7 +97,6 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
         if (skill != null)
         {
             displayedSkill = new SkillComp();
-            displayedSkill.ApplyConfig(new CompConfig { SkillGraphKey = skill.StateMachine?.Config.Key });
             displayedSkill.Init(actor);
         }
         base.Init(actor);
@@ -107,16 +107,20 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
     internal void Cancel(SkillCueId id)
     {
         pending.Remove(id);
-        if (oneShots.TryGetValue(id, out CuePlayer.Playback playback)) playback.Stop();
+        if (oneShots.TryGetValue(id, out var record)) record.Playback.Stop();
         oneShots.Remove(id);
     }
 
     private void LateUpdate()
     {
         if (Actor == null) return;
+        long cursor = Timeline?.ReferenceFrame ?? Actor.World.Frame;
         foreach (var entry in pending)
         {
             SkillCue cue = entry.Value;
+            bool boundedAudio = cue.Kind == SkillCueKind.Audio && cue.PlaybackWindowTicks > 0;
+            long endFrame = boundedAudio ? cue.Frame + cue.PlaybackWindowTicks : 0;
+            if (boundedAudio && cursor >= endFrame) continue;
             CueBinding binding = FindBinding(cue.Key);
             Transform anchor = ResolveSocket(binding?.Socket);
             ActorCueView owner = this;
@@ -139,72 +143,106 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
                     hitNormal = rotation * new Vector3(cue.LocalNormal.X.ToFloat(), cue.LocalNormal.Y.ToFloat(), cue.LocalNormal.Z.ToFloat());
                 }
             }
-            CuePlayer.Playback playback = player.Play(binding, cue.Kind, anchor, owner.ResolveSocket, hitPosition, hitNormal);
-            if (playback != null) oneShots.Add(entry.Key, playback);
+            CuePlayer.Playback playback = player.Play(binding, cue.Kind, anchor, owner.ResolveSocket, hitPosition, hitNormal,
+                cue.Loop, startAudio: !boundedAudio);
+            if (playback != null) oneShots.Add(entry.Key, (playback, cue.Frame, endFrame));
         }
         pending.Clear();
-        ReconcileLoops();
+        foreach (var entry in oneShots.ToArray())
+        {
+            var record = entry.Value;
+            if (record.EndFrame == 0) continue;
+            if (cursor >= record.EndFrame)
+            {
+                record.Playback.Stop();
+                oneShots.Remove(entry.Key);
+            }
+            else record.Playback.SampleAudioWindow((cursor - record.StartFrame) / 64f);
+        }
+        ReconcileWindows();
         player.Update();
-        finishingLoops.RemoveAll(playback => playback.IsFinished);
-        foreach (SkillCueId id in oneShots.Where(pair => pair.Value.IsFinished).Select(pair => pair.Key).ToArray())
+        foreach (SkillCueId id in oneShots.Where(pair => pair.Value.Playback.IsFinished).Select(pair => pair.Key).ToArray())
             oneShots.Remove(id);
     }
 
-    private void ReconcileLoops()
+    private void ReconcileWindows()
     {
         Skill current = ReadDisplayedSkill();
-        long cursor = Timeline?.ReferenceFrame ?? Actor.World.Frame;
-        if (current == null || current.ExecutionId != loopExecution || current.StartFrame != loopStart
-            || current.Config.Key != loopSkillKey)
+        if (current == null || current.ExecutionId != windowExecution || current.StartFrame != windowStart
+            || current.Config.Key != windowSkillKey)
         {
-            int elapsed = loopElapsed + (int)Math.Max(0, cursor - loopFrame);
-            if (elapsed < loopDuration)
-            {
-                foreach (CuePlayer.Playback tail in finishingLoops) tail.Stop();
-                finishingLoops.Clear();
-                StopLoops(-1);
-            }
-            else StopLoops(elapsed);
-            loopExecution = current?.ExecutionId ?? 0;
-            loopStart = current?.StartFrame ?? 0;
-            loopSkillKey = current?.Config.Key;
+            foreach (var window in windows.Values) window.Playback.Stop();
+            windows.Clear();
+            windowExecution = current?.ExecutionId ?? 0;
+            windowStart = current?.StartFrame ?? 0;
+            windowSkillKey = current?.Config.Key;
         }
-        desiredLoops.Clear();
+        desiredWindows.Clear();
         if (current != null && library != null)
-            for (int i = 0; i < current.Config.Modules.Count; i++)
-                if (current.Config.Modules[i] is CueModuleConfig cue && cue.Loop
-                    && current.ElapsedTicks > cue.StartTick && (current.ElapsedTicks < cue.EndTick
-                        || (current.Config.WaitForGrounded && current.ElapsedTicks == current.Config.DurationTicks
-                            && cue.EndTick == current.Config.DurationTicks))
-                    && (!cue.ConfirmedOnly || current.StartFrame + cue.StartTick <= ConfirmedFrame))
-                {
-                    desiredLoops.Add(i);
-                    if (loops.ContainsKey(i)) continue;
-                    CueBinding binding = FindBinding(cue.CueKey);
-                    CuePlayer.Playback playback = player.Play(binding, cue.Kind, ResolveSocket(binding?.Socket),
-                        ResolveSocket, null, null, true);
-                    if (playback != null) loops.Add(i, (playback, cue.EndTick));
-                }
-        // 使用动画播放器实际提交的相位，远端、预测与回滚不再靠显示帧积累刀光历史。
-        foreach (var loop in loops)
         {
-            var cue = (CueModuleConfig)current.Config.Modules[loop.Key];
-            CueBinding binding = FindBinding(cue.CueKey);
-            if (binding?.SwordBlur == null || animationView == null) continue;
+            int displayTick = current.Config.WaitForGrounded && current.ElapsedTicks == current.Config.DurationTicks
+                ? current.ElapsedTicks : Math.Max(0, current.ElapsedTicks - 1);
+            for (int i = 0; i < current.Config.Modules.Count; i++)
+            {
+                if (!(current.Config.Modules[i] is CueModuleConfig cue) || cue.Kind != SkillCueKind.Vfx) continue;
+                bool active = current.ElapsedTicks > 0 && displayTick >= cue.StartTick && displayTick < cue.EndTick;
+                if (!active || (cue.ConfirmedOnly && current.StartFrame + cue.StartTick > ConfirmedFrame)) continue;
+                desiredWindows.Add(i);
+                if (!windows.TryGetValue(i, out var window))
+                {
+                    CueBinding binding = FindBinding(cue.CueKey);
+                    // 构造刀光的随机外观不推进游戏与音效使用的随机序列。
+                    var random = UnityEngine.Random.state;
+                    CuePlayer.Playback playback;
+                    try
+                    {
+                        playback = player.Play(binding, cue.Kind, ResolveSocket(binding?.Socket),
+                            ResolveSocket, null, null, cue.Loop);
+                    }
+                    finally { UnityEngine.Random.state = random; }
+                    if (playback == null) continue;
+                    window = (playback, binding);
+                    windows.Add(i, window);
+                }
+                SampleVfxWindow(current, cue, window.Binding, window.Playback, displayTick);
+            }
+        }
+        foreach (int index in windows.Keys.Where(index => !desiredWindows.Contains(index)).ToArray())
+        {
+            windows[index].Playback.Stop();
+            windows.Remove(index);
+        }
+    }
+
+    private void SampleVfxWindow(Skill current, CueModuleConfig cue, CueBinding binding,
+        CuePlayer.Playback playback, int displayTick)
+    {
+        int duration = cue.EndTick - cue.StartTick;
+        bool ribbon = !string.IsNullOrEmpty(binding.TrailStartSocket) && !string.IsNullOrEmpty(binding.TrailEndSocket);
+        int emissionTicks = ribbon ? binding.TrailEmissionTicks(duration) : duration;
+        if (ribbon && binding.SwordBlur != null && animationView != null)
+        {
             var animation = binding.SwordBlur.Find(animationView.SkillAnimationKey);
             if (animation != null)
-                loop.Value.Playback.SetTrailAnimation(animation, animationView.SkillAnimationPhase,
-                    ResolveSocket(binding.TrailBaseSocket));
+            {
+                float phase = animationView.SkillAnimationPhase;
+                int emissionEnd = cue.StartTick + emissionTicks;
+                if (displayTick >= emissionEnd)
+                {
+                    var module = current.Modules.OfType<AnimationModule>()
+                        .FirstOrDefault(value => value.Config.AnimationKey == animationView.SkillAnimationKey);
+                    if (module != null)
+                    {
+                        int localTick = Math.Max(0, emissionEnd - 1 - module.Config.StartTick);
+                        if (module.Config.LoopTicks > 0) localTick %= module.Config.LoopTicks;
+                        phase = (float)localTick / (module.Config.EndTick - module.Config.StartTick);
+                    }
+                }
+                playback.SetWindowTrailAnimation(animation, phase, ResolveSocket(binding.TrailBaseSocket));
+            }
         }
-        foreach (int index in loops.Keys.Where(index => !desiredLoops.Contains(index)).ToArray())
-        {
-            if (current != null && current.ElapsedTicks >= loops[index].EndTick) FinishLoop(loops[index].Playback);
-            else loops[index].Playback.Stop();
-            loops.Remove(index);
-        }
-        loopFrame = cursor;
-        loopElapsed = current?.ElapsedTicks ?? 0;
-        loopDuration = current?.Config.DurationTicks ?? 0;
+        float elapsed = (ribbon ? displayTick - cue.StartTick : current.ElapsedTicks - cue.StartTick) / 64f;
+        playback.SampleWindow(elapsed, emissionTicks / 64f);
     }
 
     private Skill ReadDisplayedSkill()
@@ -222,31 +260,15 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
         return displayedSkill.CurrentSkill as Skill;
     }
 
-    private void StopLoops(int elapsed)
-    {
-        foreach (var loop in loops.Values)
-            if (elapsed >= loop.EndTick) FinishLoop(loop.Playback);
-            else loop.Playback.Stop();
-        loops.Clear();
-    }
-
-    private void FinishLoop(CuePlayer.Playback playback)
-    {
-        playback.Finish();
-        finishingLoops.Add(playback);
-    }
-
     public void ResetPresentation()
     {
         pending.Clear();
         oneShots.Clear();
-        loops.Clear();
-        finishingLoops.Clear();
+        windows.Clear();
+        desiredWindows.Clear();
         player.Dispose();
-        loopExecution = loopStart = 0;
-        loopSkillKey = null;
-        loopFrame = loopElapsed = 0;
-        loopDuration = 0;
+        windowExecution = windowStart = 0;
+        windowSkillKey = null;
         displayedSnapshot = null;
     }
 

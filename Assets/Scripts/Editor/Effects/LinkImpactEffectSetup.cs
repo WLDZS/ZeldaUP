@@ -18,7 +18,6 @@ public static class LinkImpactEffectSetup
     private const float SourceStepsPerSecond = 60f, UnitsToMeters = .25f;
     private const int CurveSamples = 128;
 
-    [MenuItem("Tools/Zelda/特效/重建普通剑命中")]
     private static void BuildFromMenu() => Build();
 
     public static object Build()

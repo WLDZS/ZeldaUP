@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -26,6 +27,7 @@ namespace Zelda.Editor.Skills
         private static readonly CustomStyleProperty<Color> TextColor = new CustomStyleProperty<Color>("--graph-text-color");
         private static readonly CustomStyleProperty<Color> WarningColor = new CustomStyleProperty<Color>("--graph-warning-color");
         private static readonly CustomStyleProperty<Color> GridColor = new CustomStyleProperty<Color>("--graph-grid-color");
+        private static readonly CustomStyleProperty<Color> EdgeColor = new CustomStyleProperty<Color>("--graph-edge-color");
 
         public event Action<string> NodeSelected;
         public event Action<string, int> TransitionSelected;
@@ -57,7 +59,7 @@ namespace Zelda.Editor.Skills
         private Vector2 connectionEnd;
         private bool connectionDragging;
         private float duplicateRight, duplicateBottom;
-        private Color selectionColor, textColor, warningColor, gridColor;
+        private Color selectionColor, textColor, warningColor, gridColor, edgeColor;
 
         private sealed class Edge
         {
@@ -86,6 +88,18 @@ namespace Zelda.Editor.Skills
                 return u * u * u * Start + 3f * u * u * t * Control1
                     + 3f * u * t * t * Control2 + t * t * t * End;
             }
+        }
+
+        private readonly struct EdgePath
+        {
+            public readonly Curve First, Middle, Last;
+            public readonly int Count;
+
+            public EdgePath(Curve curve) { First = Last = curve; Middle = default; Count = 1; }
+            public EdgePath(Curve first, Curve middle, Curve last)
+            { First = first; Middle = middle; Last = last; Count = 3; }
+
+            public Curve Segment(int index) => index == 0 ? First : index == 1 ? Middle : Last;
         }
 
         public SkillGraphView()
@@ -258,7 +272,7 @@ namespace Zelda.Editor.Skills
                         AddDuplicateNode(node, DefaultPosition(index));
                         continue;
                     }
-                    AddNode(node, graph.EntryNodeKey);
+                    AddNode(node, graph);
                 }
             }
 
@@ -294,16 +308,22 @@ namespace Zelda.Editor.Skills
             canvas.Add(element);
         }
 
-        private void AddNode(SkillNodeData node, string entryNodeKey)
+        private void AddNode(SkillNodeData node, SkillGraphConfigData graph)
         {
             string key = node.Key ?? "";
+            string NodeName(string target)
+            {
+                var definition = graph.Nodes.FirstOrDefault(value => value?.Key == target);
+                return string.IsNullOrEmpty(definition?.DisplayName) ? target : definition.DisplayName;
+            }
             var element = new Box { name = "skill-node", tooltip = key, usageHints = UsageHints.DynamicTransform };
             element.AddToClassList("skill-graph-node");
             if (selectedNodeKey == key && selectedTransitionIndex < 0) element.AddToClassList("selected");
             element.style.translate = new Translate(positions[key].x, positions[key].y);
             element.style.height = GetNodeSize(node).y;
             string title = string.IsNullOrEmpty(node.DisplayName) ? key : node.DisplayName;
-            if (entryNodeKey == key) title += " · 入口";
+            if (graph.EntryNodeKey == key) title += " · 入口";
+            element.tooltip = title + "\n" + key;
             var header = new VisualElement(); header.AddToClassList("skill-graph-node-header");
             var titleLabel = new Label(title) { pickingMode = PickingMode.Ignore };
             titleLabel.AddToClassList("skill-graph-node-title"); header.Add(titleLabel);
@@ -328,8 +348,8 @@ namespace Zelda.Editor.Skills
                     var row = new VisualElement(); row.AddToClassList("skill-graph-row");
                     string name = transition?.Automatic == true ? "自动" : string.IsNullOrEmpty(transition?.Input) ? "未设置输入" : transition.Input;
                     var button = new Button(() => TransitionSelected?.Invoke(key, index))
-                    { text = name + " → " + (missing ? "缺失: " : "") + (string.IsNullOrEmpty(target) ? "未设置" : target),
-                        tooltip = "点击编辑转换，拖动右侧端口重连目标" };
+                    { text = name + " → " + (missing ? "缺失: " : "") + (string.IsNullOrEmpty(target) ? "未设置" : NodeName(target)),
+                        tooltip = NodeName(target) + " · " + target + "\n点击编辑转换，拖动右侧端口重连目标" };
                     button.AddToClassList("skill-graph-transition");
                     if (missing) button.AddToClassList("missing");
                     if (selectedNodeKey == key && selectedTransitionIndex == index) button.AddToClassList("selected");
@@ -351,8 +371,8 @@ namespace Zelda.Editor.Skills
                 bool missing = !string.IsNullOrEmpty(target) && !positions.ContainsKey(target);
                 var row = new VisualElement(); row.AddToClassList("skill-graph-row");
                 var complete = new Button();
-                complete.text = "完成 → " + (missing ? "缺失: " : "") + (string.IsNullOrEmpty(target) ? "无" : target) + " ▾";
-                complete.tooltip = "选择完成目标，或拖动右侧端口重连";
+                complete.text = "完成 → " + (missing ? "缺失: " : "") + (string.IsNullOrEmpty(target) ? "无" : NodeName(target)) + " ▾";
+                complete.tooltip = NodeName(target) + " · " + target + "\n选择完成目标，或拖动右侧端口重连";
                 complete.clicked += () => CompletionTargetRequested?.Invoke(key, complete.worldBound);
                 complete.AddToClassList("skill-graph-completion"); if (missing) complete.AddToClassList("missing");
                 row.Add(complete);
@@ -371,10 +391,11 @@ namespace Zelda.Editor.Skills
             textColor = evt.customStyle.TryGetValue(TextColor, out Color text) ? text : fallback;
             selectionColor = evt.customStyle.TryGetValue(SelectionColor, out Color selection) ? selection : fallback;
             warningColor = evt.customStyle.TryGetValue(WarningColor, out Color warning) ? warning : fallback;
+            edgeColor = evt.customStyle.TryGetValue(EdgeColor, out Color edge) ? edge : textColor;
             canvas.MarkDirtyRepaint();
         }
 
-        private Curve GetCurve(Edge edge)
+        private EdgePath GetPath(Edge edge)
         {
             Vector2 source = positions[edge.Source];
             Vector2 target = default;
@@ -383,51 +404,83 @@ namespace Zelda.Editor.Skills
 
             Vector2 from = source + new Vector2(NodeWidth - 11f, edge.SourceY);
             Vector2 to = target + new Vector2(11f, InputY);
-            // Separate parallel curves while keeping each endpoint on its port.
-            float lane = edge.Completion ? 0f : edge.Index * 36f;
-            if (edge.Source == edge.Target)
-                return new Curve(from, from + new Vector2(90f, 120f + lane),
-                    to + new Vector2(-90f, 120f + lane), to);
-            if (to.x > from.x + 30f)
+            if (edge.Source != edge.Target && to.x > from.x + 30f)
             {
-                float reach = Mathf.Max(55f, (to.x - from.x) * 0.5f);
-                return new Curve(from, from + new Vector2(reach, lane), to + new Vector2(-reach, lane), to);
+                float reach = Mathf.Clamp((to.x - from.x) * .45f, 24f, 140f);
+                return new EdgePath(new Curve(from, from + new Vector2(reach, 0f), to - new Vector2(reach, 0f), to));
             }
-            float bend = Mathf.Max(from.y, to.y) + 100f + lane;
-            return new Curve(from, new Vector2(from.x + 85f, bend), new Vector2(to.x - 85f, bend), to);
+            // Back links leave and enter horizontally, then travel outside both endpoint cards.
+            float lane = edge.Completion ? 0f : (edge.Index % 4 + 1) * 6f;
+            float clearance = 30f + lane;
+            float targetHeight = targetExists ? heights[edge.Target] : InputY * 2f;
+            float above = Mathf.Min(source.y, target.y) - clearance;
+            float below = Mathf.Max(source.y + heights[edge.Source], target.y + targetHeight) + clearance;
+            float bend = Mathf.Abs(from.y - above) + Mathf.Abs(to.y - above)
+                < Mathf.Abs(from.y - below) + Mathf.Abs(to.y - below) ? above : below;
+            float exit = Mathf.Max(source.x + NodeWidth, target.x + NodeWidth) + clearance;
+            float enter = Mathf.Min(source.x, target.x) - clearance;
+            var outerStart = new Vector2(exit - 14f, bend);
+            var outerEnd = new Vector2(enter + 14f, bend);
+            float span = (outerStart.x - outerEnd.x) / 3f;
+            return new EdgePath(
+                new Curve(from, new Vector2(exit, from.y), new Vector2(exit, bend), outerStart),
+                new Curve(outerStart, outerStart - new Vector2(span, 0f), outerEnd + new Vector2(span, 0f), outerEnd),
+                new Curve(outerEnd, new Vector2(enter, bend), new Vector2(enter, to.y), to));
         }
+
+        private bool IsEdgeRelated(Edge edge) => !string.IsNullOrEmpty(selectedNodeKey)
+            && (edge.Source == selectedNodeKey || edge.Target == selectedNodeKey);
 
         private bool IsEdgeVisible(Edge edge) =>
             (edge.Source != entryNodeKey && !heads.Contains(edge.Target))
-            || (edge.Source == selectedNodeKey && (edge.Completion ? selectedTransitionIndex < 0 : edge.Index == selectedTransitionIndex));
+            || IsEdgeRelated(edge);
+
+        private int EdgeEmphasis(Edge edge)
+        {
+            if (selectedTransitionIndex >= 0)
+                return edge.Source == selectedNodeKey && !edge.Completion && edge.Index == selectedTransitionIndex ? 2 : 0;
+            return IsEdgeRelated(edge) ? 1 : 0;
+        }
 
         private void DrawEdges(MeshGenerationContext context)
         {
             Painter2D painter = context.painter2D;
+            float screenScale = Mathf.Lerp(.6f, 1f, Mathf.InverseLerp(.25f, 1f, zoom));
+            painter.lineCap = LineCap.Round;
+            painter.lineJoin = LineJoin.Round;
+            // Keep contextual links behind incident links and the explicitly selected transition.
+            for (int emphasis = 0; emphasis <= 2; emphasis++)
             foreach (Edge edge in edges)
             {
-                bool selected = edge.Source == selectedNodeKey && (edge.Completion ? selectedTransitionIndex < 0 : edge.Index == selectedTransitionIndex);
-                if (!IsEdgeVisible(edge)) continue;
-                Curve curve = GetCurve(edge);
+                if (!IsEdgeVisible(edge) || EdgeEmphasis(edge) != emphasis) continue;
+                EdgePath path = GetPath(edge);
                 bool missing = string.IsNullOrWhiteSpace(edge.Target) || !positions.ContainsKey(edge.Target);
-                painter.lineWidth = (selected ? 3f : 2f) / zoom;
-                painter.strokeColor = missing ? warningColor : selected ? selectionColor : textColor;
+                Color color = missing ? warningColor : emphasis > 0 ? selectionColor : edgeColor;
+                color.a *= emphasis == 2 ? 1f : emphasis == 1 ? .8f : string.IsNullOrEmpty(selectedNodeKey) ? .38f : .14f;
+                painter.lineWidth = (emphasis == 2 ? 2.2f : emphasis == 1 ? 1.5f : 1f) * screenScale / zoom;
+                painter.strokeColor = color;
                 painter.BeginPath();
-                painter.MoveTo(curve.Start);
-                painter.BezierCurveTo(curve.Control1, curve.Control2, curve.End);
+                painter.MoveTo(path.First.Start);
+                for (int segment = 0; segment < path.Count; segment++)
+                {
+                    Curve curve = path.Segment(segment);
+                    painter.BezierCurveTo(curve.Control1, curve.Control2, curve.End);
+                }
                 painter.Stroke();
-                Vector2 tip = curve.At(0.9f);
-                Vector2 direction = tip - curve.At(0.86f);
+                Vector2 tip = path.Last.At(.85f);
+                Vector2 direction = tip - path.Last.At(.81f);
                 if (direction.sqrMagnitude > 0.001f)
                 {
                     direction.Normalize();
-                    Vector2 back = tip - direction * (9f / zoom);
-                    Vector2 side = new Vector2(-direction.y, direction.x) * (4f / zoom);
+                    Vector2 back = tip - direction * (6.5f * screenScale / zoom);
+                    Vector2 side = new Vector2(-direction.y, direction.x) * (2.8f * screenScale / zoom);
+                    painter.fillColor = color;
                     painter.BeginPath();
-                    painter.MoveTo(back + side);
-                    painter.LineTo(tip);
+                    painter.MoveTo(tip);
+                    painter.LineTo(back + side);
                     painter.LineTo(back - side);
-                    painter.Stroke();
+                    painter.ClosePath();
+                    painter.Fill();
                 }
             }
 
@@ -449,17 +502,22 @@ namespace Zelda.Editor.Skills
             Vector2 point = canvas.WorldToLocal(evt.position);
             Edge closest = null;
             float closestDistance = 9f / zoom;
+            for (int emphasis = 2; emphasis >= 0; emphasis--)
             foreach (Edge edge in edges)
             {
-                if (!IsEdgeVisible(edge)) continue;
-                Curve curve = GetCurve(edge);
-                Vector2 previous = curve.Start;
-                for (int i = 1; i <= 24; i++)
+                if (!IsEdgeVisible(edge) || EdgeEmphasis(edge) != emphasis) continue;
+                EdgePath path = GetPath(edge);
+                for (int segment = 0; segment < path.Count; segment++)
                 {
-                    Vector2 next = curve.At(i / 24f);
-                    float distance = DistanceToSegment(point, previous, next);
-                    if (distance < closestDistance) { closestDistance = distance; closest = edge; }
-                    previous = next;
+                    Curve curve = path.Segment(segment);
+                    Vector2 previous = curve.Start;
+                    for (int i = 1; i <= 24; i++)
+                    {
+                        Vector2 next = curve.At(i / 24f);
+                        float distance = DistanceToSegment(point, previous, next);
+                        if (distance < closestDistance) { closestDistance = distance; closest = edge; }
+                        previous = next;
+                    }
                 }
             }
             if (closest != null)

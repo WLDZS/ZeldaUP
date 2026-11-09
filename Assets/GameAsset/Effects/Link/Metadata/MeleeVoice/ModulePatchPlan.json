@@ -4,7 +4,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 24,
         "CueKey": "voice.attack",
         "Loop": false
       }
@@ -13,7 +13,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 24,
         "CueKey": "voice.attack",
         "Loop": false
       }
@@ -22,7 +22,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 24,
         "CueKey": "voice.attack",
         "Loop": false
       }
@@ -31,7 +31,7 @@
       {
         "Type": "Audio",
         "StartTick": 20,
-        "EndTick": 21,
+        "EndTick": 39,
         "CueKey": "voice.attack.finish",
         "Loop": false
       }
@@ -40,7 +40,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 24,
         "CueKey": "voice.attack",
         "Loop": false
       }
@@ -49,7 +49,7 @@
       {
         "Type": "Audio",
         "StartTick": 15,
-        "EndTick": 16,
+        "EndTick": 40,
         "CueKey": "voice.lsword.attack",
         "Loop": false
       }
@@ -58,7 +58,7 @@
       {
         "Type": "Audio",
         "StartTick": 26,
-        "EndTick": 27,
+        "EndTick": 55,
         "CueKey": "voice.lsword.finish",
         "Loop": false
       }
@@ -67,7 +67,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 25,
         "CueKey": "voice.lsword.attack",
         "Loop": false
       }
@@ -76,7 +76,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 23,
         "CueKey": "voice.spear.attack",
         "Loop": false
       }
@@ -85,7 +85,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 23,
         "CueKey": "voice.spear.attack",
         "Loop": false
       }
@@ -94,7 +94,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 23,
         "CueKey": "voice.spear.attack",
         "Loop": false
       }
@@ -103,7 +103,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 23,
         "CueKey": "voice.spear.attack",
         "Loop": false
       }
@@ -112,7 +112,7 @@
       {
         "Type": "Audio",
         "StartTick": 13,
-        "EndTick": 14,
+        "EndTick": 28,
         "CueKey": "voice.spear.finish",
         "Loop": false
       }
@@ -121,7 +121,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 23,
         "CueKey": "voice.spear.attack",
         "Loop": false
       }
@@ -130,7 +130,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 59,
         "CueKey": "voice.lsword.jump",
         "Loop": false
       }
@@ -139,7 +139,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 23,
         "CueKey": "voice.spear.jump",
         "Loop": false
       }
@@ -148,7 +148,7 @@
       {
         "Type": "Audio",
         "StartTick": 35,
-        "EndTick": 36,
+        "EndTick": 64,
         "CueKey": "voice.sword.charge.prepare",
         "Loop": false
       }
@@ -157,7 +157,7 @@
       {
         "Type": "Audio",
         "StartTick": 35,
-        "EndTick": 36,
+        "EndTick": 64,
         "CueKey": "voice.sword.charge.prepare",
         "Loop": false
       }
@@ -166,7 +166,7 @@
       {
         "Type": "Audio",
         "StartTick": 35,
-        "EndTick": 36,
+        "EndTick": 64,
         "CueKey": "voice.sword.charge.prepare",
         "Loop": false
       }
@@ -175,7 +175,7 @@
       {
         "Type": "Audio",
         "StartTick": 3,
-        "EndTick": 4,
+        "EndTick": 62,
         "CueKey": "voice.sword.charge.attack",
         "Loop": false
       }
@@ -184,7 +184,7 @@
       {
         "Type": "Audio",
         "StartTick": 3,
-        "EndTick": 4,
+        "EndTick": 62,
         "CueKey": "voice.sword.charge.attack",
         "Loop": false
       }
@@ -193,7 +193,7 @@
       {
         "Type": "Audio",
         "StartTick": 35,
-        "EndTick": 36,
+        "EndTick": 55,
         "CueKey": "voice.lsword.charge.prepare",
         "Loop": false
       }
@@ -202,7 +202,7 @@
       {
         "Type": "Audio",
         "StartTick": 35,
-        "EndTick": 36,
+        "EndTick": 55,
         "CueKey": "voice.lsword.charge.prepare",
         "Loop": false
       }
@@ -211,7 +211,7 @@
       {
         "Type": "Audio",
         "StartTick": 24,
-        "EndTick": 25,
+        "EndTick": 59,
         "CueKey": "voice.charge.finish",
         "Loop": false
       }
@@ -220,7 +220,7 @@
       {
         "Type": "Audio",
         "StartTick": 20,
-        "EndTick": 21,
+        "EndTick": 76,
         "CueKey": "voice.charge.tired",
         "Loop": false
       }
@@ -229,7 +229,7 @@
       {
         "Type": "Audio",
         "StartTick": 13,
-        "EndTick": 14,
+        "EndTick": 48,
         "CueKey": "voice.charge.finish",
         "Loop": false
       }
@@ -238,7 +238,7 @@
       {
         "Type": "Audio",
         "StartTick": 3,
-        "EndTick": 4,
+        "EndTick": 62,
         "CueKey": "voice.sword.charge.attack",
         "Loop": false
       }
@@ -247,7 +247,7 @@
       {
         "Type": "Audio",
         "StartTick": 3,
-        "EndTick": 4,
+        "EndTick": 62,
         "CueKey": "voice.sword.charge.attack",
         "Loop": false
       }
@@ -256,7 +256,7 @@
       {
         "Type": "Audio",
         "StartTick": 3,
-        "EndTick": 4,
+        "EndTick": 62,
         "CueKey": "voice.sword.charge.attack",
         "Loop": false
       }
@@ -265,7 +265,7 @@
       {
         "Type": "Audio",
         "StartTick": 3,
-        "EndTick": 4,
+        "EndTick": 62,
         "CueKey": "voice.sword.charge.attack",
         "Loop": false
       }
@@ -275,7 +275,7 @@
       {
         "Type": "Audio",
         "StartTick": 0,
-        "EndTick": 1,
+        "EndTick": 30,
         "CueKey": "voice.attack.jump",
         "Loop": false
       }
@@ -284,7 +284,7 @@
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 56,
         "CueKey": "voice.spear.charge.prepare",
         "Loop": false
       }
@@ -293,7 +293,7 @@
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 56,
         "CueKey": "voice.spear.charge.prepare",
         "Loop": false
       }
@@ -302,7 +302,7 @@
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 56,
         "CueKey": "voice.spear.charge.prepare",
         "Loop": false
       }
@@ -311,7 +311,7 @@
       {
         "Type": "Audio",
         "StartTick": 30,
-        "EndTick": 31,
+        "EndTick": 56,
         "CueKey": "voice.spear.charge.prepare",
         "Loop": false
       }
@@ -320,7 +320,7 @@
       {
         "Type": "Audio",
         "StartTick": 13,
-        "EndTick": 14,
+        "EndTick": 32,
         "CueKey": "voice.spear.charge.attack",
         "Loop": false
       }
@@ -329,7 +329,7 @@
       {
         "Type": "Audio",
         "StartTick": 13,
-        "EndTick": 14,
+        "EndTick": 32,
         "CueKey": "voice.spear.charge.attack",
         "Loop": false
       }
@@ -338,12 +338,14 @@
       {
         "Type": "Audio",
         "StartTick": 13,
-        "EndTick": 14,
+        "EndTick": 32,
         "CueKey": "voice.spear.charge.attack",
         "Loop": false
       }
     ]
   },
   "source": "VoiceContract.json",
-  "scope": "ordinary combo/run/jump and charge prepare/release/finish/tired; bounded spear prepare/rush adapters explicitly recorded"
+  "scope": "ordinary combo/run/jump and charge prepare/release/finish/tired; bounded spear prepare/rush adapters explicitly recorded",
+  "audioWindowSemanticsVersion": 1,
+  "audioWindowSemantics": "Nonloop Audio EndTick uses measured maximum clip length/pitch across equipment and speed variants, capped only by the next same-channel start. Audio may extend beyond Skill.DurationTicks without extending the action; StartTick stays inside the action. Loop Audio keeps its authored window."
 }

@@ -8,6 +8,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Zelda.Editor.Catalogs;
+using Zelda.Editor.Skills;
+using Zelda.Simulation.Configs;
 
 namespace Zelda.Editor.Characters
 {
@@ -20,8 +22,19 @@ namespace Zelda.Editor.Characters
         private static string Research => Path.GetFullPath(Path.Combine(Application.dataPath,
             "../../work/research/MeleePickup20261109/Pickup"));
 
-        [MenuItem("Tools/Zelda/角色/接入近战武器拾取")]
         public static void Rebuild() => Debug.Log(Build());
+
+        public static void RebuildEquipment() => Debug.Log(BuildEquipment());
+
+        public static string BuildEquipment()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("武器装备资源须在停止 Play 后更新。");
+            var plan = JObject.Parse(File.ReadAllText(Path.Combine(Research, "EquipmentAssetPlan.json")));
+            ConfigureEquipment(plan["weapons"].Cast<JObject>().ToArray());
+            PrefabCatalogBuilder.Build();
+            return "已更新六件独立武器资源、空手角色及编辑器预览挂载。";
+        }
 
         public static string Build()
         {
@@ -48,8 +61,7 @@ namespace Zelda.Editor.Characters
             try
             {
                 foreach (var row in weapons) BuildWorldPrefab(row, preview);
-                ConfigureCharacter(PlayerPrefab, weapons, (string)plan["initialWeapon"]);
-                ConfigureCharacter(RagdollPrefab, weapons, (string)plan["initialWeapon"]);
+                ConfigureEquipment(weapons);
             }
             finally
             {
@@ -62,7 +74,7 @@ namespace Zelda.Editor.Characters
                         ?.Invoke(null, new object[] { active });
             }
 
-            WriteConfigs(weapons, (string)plan["initialWeapon"]);
+            WriteConfigs(weapons);
             ConfigureOrdinarySlash();
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             PrefabCatalogBuilder.Build();
@@ -160,7 +172,49 @@ namespace Zelda.Editor.Characters
             }
         }
 
-        private static void ConfigureCharacter(string path, JObject[] weapons, string initial)
+        private static void ConfigureEquipment(JObject[] weapons)
+        {
+            foreach (var row in weapons)
+            {
+                string path = (string)row["sourcePrefab"];
+                GameObject root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var view = root.GetComponent<EquippedWeaponView>() ?? root.AddComponent<EquippedWeaponView>();
+                    Vector3 position = Vector(row["sourceTranslation"]);
+                    Vector3 degrees = Vector(row["sourceRotationDegrees"]);
+                    Quaternion rotation = Quaternion.AngleAxis(degrees.z, Vector3.forward)
+                        * Quaternion.AngleAxis(degrees.y, Vector3.up) * Quaternion.AngleAxis(degrees.x, Vector3.right);
+                    view.StoredPosition = new Vector3(-position.x, position.y, position.z);
+                    view.StoredRotation = new Quaternion(rotation.x, -rotation.y, -rotation.z, rotation.w);
+                    view.SheathPrefab = LoadPrefab((string)row["sourceSheathPrefab"]);
+                    PrefabUtility.SaveAsPrefabAsset(root, path);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            ConfigureCharacter(PlayerPrefab, weapons);
+            ConfigureCharacter(RagdollPrefab, weapons);
+            foreach (string guid in AssetDatabase.FindAssets("t:SkillPreviewProfile"))
+            {
+                var profile = AssetDatabase.LoadAssetAtPath<SkillPreviewProfile>(AssetDatabase.GUIDToAssetPath(guid));
+                if (AssetDatabase.GetAssetPath(profile.Prefab) != PlayerPrefab) continue;
+                profile.Weapons = weapons.GroupBy(row => (int)row["kind"]).Select(group =>
+                {
+                    var row = group.FirstOrDefault(item => (string)item["key"] == "MasterSwordIntensify") ?? group.First();
+                    return new PreviewWeaponBinding
+                    {
+                        Prefab = LoadPrefab((string)row["sourcePrefab"]), Kind = (WeaponKind)(int)row["kind"],
+                        DrawnParentPath = AnimationUtility.CalculateTransformPath(Unique(profile.Prefab.transform, "Weapon_R"), profile.Prefab.transform),
+                        StoredParentPath = AnimationUtility.CalculateTransformPath(Unique(profile.Prefab.transform, (string)row["storedBone"]), profile.Prefab.transform),
+                        InitiallyDrawn = true
+                    };
+                }).ToArray();
+                EditorUtility.SetDirty(profile);
+                AssetDatabase.SaveAssetIfDirty(profile);
+            }
+        }
+
+        private static void ConfigureCharacter(string path, JObject[] weapons)
         {
             GameObject root = PrefabUtility.LoadPrefabContents(path);
             try
@@ -168,52 +222,17 @@ namespace Zelda.Editor.Characters
                 Transform hand = Unique(root.transform, "Weapon_R");
                 var view = root.GetComponent<PlayerAnimView>();
                 SerializedObject serialized = view == null ? null : new SerializedObject(view);
-                SerializedProperty bindings = serialized?.FindProperty("weapons");
-                if (bindings != null) bindings.arraySize = weapons.Length;
-                Transform initialWeapon = null, initialSocket = null;
-                for (int i = 0; i < weapons.Length; i++)
-                {
-                    JObject row = weapons[i];
-                    string key = (string)row["key"];
-                    string socketName = key == initial ? "SwordSheathSocket" : "WeaponStored_" + key;
-                    Transform socket = root.GetComponentsInChildren<Transform>(true).SingleOrDefault(t => t.name == socketName);
-                    if (socket == null)
-                    {
-                        socket = new GameObject(socketName).transform;
-                        SceneManager.MoveGameObjectToScene(socket.gameObject, root.scene);
-                    }
-                    socket.SetParent(Unique(root.transform, (string)row["storedBone"]), false);
-                    Vector3 position = Vector(row["sourceTranslation"]);
-                    Vector3 degrees = Vector(row["sourceRotationDegrees"]);
-                    Quaternion sourceRotation = Quaternion.AngleAxis(degrees.z, Vector3.forward)
-                        * Quaternion.AngleAxis(degrees.y, Vector3.up) * Quaternion.AngleAxis(degrees.x, Vector3.right);
-                    Quaternion localRotation = new Quaternion(sourceRotation.x, -sourceRotation.y, -sourceRotation.z, sourceRotation.w);
-                    socket.SetLocalPositionAndRotation(new Vector3(-position.x, position.y, position.z), localRotation);
-                    socket.localScale = Vector3.one;
-                    for (int child = socket.childCount - 1; child >= 0; child--)
-                        UnityEngine.Object.DestroyImmediate(socket.GetChild(child).gameObject);
-                    var weapon = InstantiateVisual((string)row["sourcePrefab"], socket, key);
-                    var sheath = InstantiateVisual((string)row["sourceSheathPrefab"], socket, "Sheath_" + key);
-                    weapon.SetActive(key == initial);
-                    sheath.SetActive(key == initial);
-                    if (bindings != null)
-                    {
-                        var binding = bindings.GetArrayElementAtIndex(i);
-                        binding.FindPropertyRelative("Key").stringValue = key;
-                        binding.FindPropertyRelative("Weapon").objectReferenceValue = weapon.transform;
-                        binding.FindPropertyRelative("StoredSocket").objectReferenceValue = socket;
-                        binding.FindPropertyRelative("Sheath").objectReferenceValue = sheath;
-                    }
-                    if (key == initial) { initialWeapon = weapon.transform; initialSocket = socket; }
-                    row["unityStoredTranslation"] = Array(socket.localPosition);
-                    row["unityStoredRotation"] = new JArray(localRotation.x, localRotation.y, localRotation.z, localRotation.w);
-                    row["storedSocketName"] = socketName;
-                }
+                var names = new HashSet<string>(weapons.Select(row => (string)row["key"]), StringComparer.Ordinal);
+                foreach (Transform child in root.GetComponentsInChildren<Transform>(true).Where(child => names.Contains(child.name)
+                    || names.Any(key => child.name == "Sheath_" + key)).ToArray())
+                    UnityEngine.Object.DestroyImmediate(child.gameObject);
+                foreach (Transform socket in root.GetComponentsInChildren<Transform>(true).Where(child => child.name == "SwordSheathSocket"
+                    || child.name.StartsWith("WeaponStored_", StringComparison.Ordinal)).ToArray())
+                    UnityEngine.Object.DestroyImmediate(socket.gameObject);
                 if (serialized != null)
                 {
-                    serialized.FindProperty("weapon").objectReferenceValue = initialWeapon;
                     serialized.FindProperty("handSocket").objectReferenceValue = hand;
-                    serialized.FindProperty("sheathSocket").objectReferenceValue = initialSocket;
+                    serialized.FindProperty("storedParent").objectReferenceValue = Unique(root.transform, "Pod_A");
                     serialized.ApplyModifiedPropertiesWithoutUndo();
                 }
                 PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -221,7 +240,7 @@ namespace Zelda.Editor.Characters
             finally { PrefabUtility.UnloadPrefabContents(root); }
         }
 
-        private static void WriteConfigs(JObject[] weapons, string initial)
+        private static void WriteConfigs(JObject[] weapons)
         {
             string directory = ConfigBuildProcessor.ConfigDirectory;
             foreach (var row in weapons)
@@ -238,7 +257,8 @@ namespace Zelda.Editor.Characters
             var weapon = components.Cast<JObject>().SingleOrDefault(c => (string)c["Type"] == "WeaponComp");
             if (weapon == null) { weapon = new JObject { ["Type"] = "WeaponComp" }; components.Add(weapon); }
             var settings = weapon["Weapon"] as JObject ?? new JObject();
-            settings["InitialWeapon"] = Definition(weapons.Single(w => (string)w["key"] == initial));
+            settings.Remove("InitialWeapon");
+            foreach (var component in components.Cast<JObject>()) component.Remove("SkillGraphKey");
             if (settings["ReachRaw"] == null) settings["ReachRaw"] = Scale * 5 / 2;
             if (settings["VerticalReachRaw"] == null) settings["VerticalReachRaw"] = Scale * 3 / 2;
             weapon["Weapon"] = settings;
@@ -311,7 +331,8 @@ namespace Zelda.Editor.Characters
         }
 
         private static JObject Definition(JObject row) => new JObject { ["Key"] = row["key"].DeepClone(),
-            ["Kind"] = row["kind"].DeepClone(), ["PrefabKey"] = row["sourceGuid"].DeepClone() };
+            ["Kind"] = row["kind"].DeepClone(), ["PrefabKey"] = row["sourceGuid"].DeepClone(),
+            ["SkillGraphKey"] = (int)row["kind"] switch { 0 => "one_handed", 1 => "two_handed", 2 => "spear", _ => throw new InvalidDataException("未知武器类型。") } };
         private static Transform Unique(Transform root, string name) =>
             root.GetComponentsInChildren<Transform>(true).Single(t => t.name == name);
         private static GameObject Source(JObject row, string pathKey, string guidKey)

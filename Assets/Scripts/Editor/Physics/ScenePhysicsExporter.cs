@@ -15,7 +15,6 @@ namespace Zelda.Editor.Physics
     {
         private static string DirectoryPath => ConfigBuildProcessor.ConfigDirectory + "/Worlds";
 
-        [MenuItem("Tools/Zelda/物理/导出当前场景碰撞")]
         public static void ExportCurrentScene()
         {
             Scene scene = SceneManager.GetActiveScene();

@@ -16,6 +16,7 @@
     left: 0;
     top: 0;
     --graph-text-color: var(--unity-colors-default-text);
+    --graph-edge-color: var(--unity-colors-default-text);
     --graph-selection-color: var(--unity-colors-input_field-border-focus);
     --graph-warning-color: var(--unity-colors-warning-text);
     color: var(--unity-colors-default-text);
@@ -58,6 +59,7 @@
     -unity-font-style: bold;
     -unity-text-align: middle-left;
     overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
 }
 

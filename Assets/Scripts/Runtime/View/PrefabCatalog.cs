@@ -21,6 +21,6 @@ public sealed class PrefabCatalog : ScriptableObject
         foreach (Entry entry in Entries)
             if (entry.Key == key) return entry.Prefab;
 
-        throw new KeyNotFoundException($"Actor 预制体未登记：{key}");
+        throw new KeyNotFoundException($"预制体未登记：{key}");
     }
 }

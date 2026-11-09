@@ -70,12 +70,12 @@ Editor/：仅编辑器使用的工具。
   Physics/    物理 Inspector、Actor 配置预览与场景碰撞导出。
   Characters/ 角色资源导入与设置。
   Animation/  动画配置 Inspector 与动画导入工具。
-  Effects/    LinkEffectAssetBuilder 通过菜单 Tools/Zelda/特效/导入 Link 特效与音效，将 output/Link/Effects 的离线资源导入 Assets/GameAsset/Effects/Link。
-                 菜单 Tools/Zelda/音频/导入 Link 人声，将 output/Link/Voice 的340条完整人声/口哨及动作来源索引导入 Assets/GameAsset/Characters/Link/Audio/Voice；保留原声道，供现有CueLibrary配置，不自动改变技能触发。
+  Effects/    显式调用 LinkEffectAssetBuilder.Build，将 output/Link/Effects 的离线资源导入 Assets/GameAsset/Effects/Link。
+                 显式调用 LinkEffectAssetBuilder.ImportVoice，将 output/Link/Voice 的340条完整人声/口哨及动作来源索引导入 Assets/GameAsset/Characters/Link/Audio/Voice；保留原声道，供现有CueLibrary配置，不自动改变技能触发。
                  Prefabs/Attack、Movement 保存45个独立预制体，其中43个配置音效；同目录保存280条完整音效、97组纹理及材质、元数据。
-                 Tools/Zelda/特效/重建蓄力与旋斩单独更新SwordChargeLevel1/2/3和SwordChargedSpin，保留GUID；移植原网格、顶点色、UV1、离散帧表及发射器曲线。原30源步/秒、默认尺寸比例1及旋斩EAER矩阵链已有静态证据，完整运行uniform和最终图像仍有适配边界。开始/保持阶段的原生粒子或材质链尚未确认，不自动改技能。
+                 显式调用 LinkChargeEffectSetup.Build 单独更新SwordChargeLevel1/2/3和SwordChargedSpin，保留GUID；移植原网格、顶点色、UV1、离散帧表及发射器曲线。原30源步/秒、默认尺寸比例1及旋斩EAER矩阵链已有静态证据，完整运行uniform和最终图像仍有适配边界。开始/保持阶段的原生粒子或材质链尚未确认，不自动改技能。
                  当前角色的声画与人声由CueLibrary、角色预制体和共享技能JSON绑定；普通剑命中通过LinkImpactEffectSetup按原12层记录重建，并按源ShaderIndex配置已解码的颜色/透明度公式、原RGBA纹理、UV、颜色倍率与中心偏移。原图以线性数据导入并关闭透明边缘RGB膨胀；未启用速度拉伸的层保留自身quad，避免静止时退化。
-                 资源仅显式执行导入/重建时生成，进入Play或构建不会重新提取。Tools/Zelda/特效/重建普通剑命中更新Effects/Link/Materials/Impact与Prefabs/Attack/HitSpark，保留资源GUID；原时钟、尺寸标定及部分随机/几何模式仍为适配。提取说明见output/Link/Effects/README.txt。
+                 资源仅显式执行导入/重建时生成，进入Play或构建不会重新提取。显式调用 LinkImpactEffectSetup.Build 更新Effects/Link/Materials/Impact与Prefabs/Attack/HitSpark，保留资源GUID；原时钟、尺寸标定及部分随机/几何模式仍为适配。提取说明见output/Link/Effects/README.txt。
   Networking/ 弱网模拟设置窗口。
 
 依赖方向
@@ -127,7 +127,7 @@ Editor/：仅编辑器使用的工具。
   技能结束按接地与移动输入直接退出到 Walk、Idle 或空中状态；持剑上层的右臂、两节脊柱以同一进度恢复权重，不在移动中先绕回 Idle。退出与上层过渡时间由动画 SO 配置，原始数据与映射限制见适配记录。
   武器表现按模拟的持刀状态切换预制体中配置的手部和收纳挂点。CharacterAnimSet 配置武器主层、空/待机/移动状态路径和各层的持武器/技能权重；Controller 配置遮罩、同步来源与转换，不限制固定层名、层数或角色骨骼。Link 的右臂与两节脊柱当前分别使用 1/0.125/0.25 的持武器权重，参数保存在角色 SO；大师剑原版收刀偏移保存在预制体挂点。通用编辑器不再提供角色专用的一键重建脚本。技能动画使用原地片段，所有技能位移由共享 Move 模块和角色控制器驱动。
   静止拔刀未配置 Move 锁速模块，因此可直接响应移动与转向；该技能动画绑定通过 MovingState/MovingLayer 配置移动时的状态与层，继续使用同一个技能相位，停下后也不重启拔刀。
-  动作图包含拔刀、移动拔刀、高速收刀、跑攻、四连击和普通受击；静止收刀时第一次攻击只拔刀，高速收刀时新攻击直接跑攻。该跑攻规则按用户描述适配，尚未通过实机视频确认；来源、映射和待调参数见 work/research/OneHandSword/IntegrationNotes.txt。Hit 执行共享重叠检测并触发配置的受击 Skill。
+  单手动作图包含拔刀、移动拔刀、高速收刀、跑攻和四连击；普通受击、击飞、起身由角色独立技能驱动，不属于武器图。静止收刀时第一次攻击只拔刀，高速收刀时新攻击直接跑攻。该跑攻规则按用户描述适配，尚未通过实机视频确认；来源、映射和待调参数见 work/research/OneHandSword/IntegrationNotes.txt。Hit 执行共享重叠检测并触发配置的受击 Skill。
 
 大师剑蓄力与跳跃攻击
   蓄力准备按原AttackCombo选择：第1/3击后为_L，第2击后为S3准备并回普通保持；空闲默认普通。已有charge_start_attack_02/03/04及跑攻节点分别绑定Left/S3/Left，Left等待/等级/保持/释放沿独立配置链和既有节点快照延续；无需新增姿势协议字段。Left移动片段沿原上身遮罩预合成，S3共享普通移动Motion但保留自己的相位状态。左右释放命中及受击挂点已通过同一Profile烘焙到共享HitTracks/AnchorTracks。
@@ -150,17 +150,17 @@ Editor/：仅编辑器使用的工具。
 
 近战武器拾取与类型动作
   靠近地面武器按 E，经 PlayerInputReader → InputProc → MoveInput.InteractSequence → 共享 PickupSystem 结算；后续 UI 可调用 PlayerInputReader.RequestInteract，当前不新增交互面板或背包菜单。
-  X 经独立 SheathSequence 请求收刀，后续 UI 可调用 RequestSheath；三类均有自然/移动收刀片段，按源 F4 的 WeaponHold 切回背挂。协议 v31 同步该序号，忙碌请求消费后不延迟触发。
+  X 经独立 SheathSequence 请求收刀，后续 UI 可调用 RequestSheath；三类均有自然/移动收刀片段，按源 F4 的 WeaponHold 切回背挂。协议 v32 包含装备连携图、独立技能执行模式及输入消费序号，须两端配套；忙碌请求消费后不延迟触发。
   成功后移除地面 Actor，直接装备并收起新武器。WeaponComp 的已取得 Key、当前装备与消费序号均进入快照；旧武器不自动丢到地上。
   sandBox001 的共享 Items 包含三个大师剑版本、七宝匕首、碎岩巨剑与光鳞之枪；弓箭与盾牌未接入拾取。
   WorldWeaponView 显示共享定点位姿；落地姿态在显式编辑器作者流程中烘焙，不使用客户端自由刚体结果决定拾取位置。碰撞导出保留已有 Items。
-  PlayerAnimView 按装备 Key 切换六套模型/鞘/挂点；远端读取确认时间线的 WeaponKey、WeaponKind 与 WeaponDrawn，尸体复制当前模型状态。
-  PlayerSkillComp 按 OneHanded/TwoHanded/Spear 路由同一连携图；普攻分别四/二/五段，双手蓄力持续旋转，枪蓄力按等级四/八/十二连刺。Animator 的 WeaponKind 为 Float 0/1/2。
+  角色出生无武器、无连携图，角色预制体不预埋武器模型、鞘或各武器收纳偏移。WeaponDefinition.SkillGraphKey 选择 one_handed / two_handed / spear，WeaponComp.Equip/Unequip 负责装卸图；PlayerSkillComp 统一提交 Attack/Draw/RunAttack/AirAttack/Sheath 信号，无类型前缀，不缓存旧图引用。普攻分别四/二/五段，双手蓄力持续旋转，枪蓄力按等级四/八/十二连刺。Animator 的 WeaponKind 为 Float 0/1/2。
+  PlayerAnimView 按当前装备 PrefabKey 从既有 PrefabCatalog 创建唯一 EquippedWeaponView；武器资源自带鞘与收纳偏移，角色只提供 Weapon_R / Pod_A 通用骨骼。换装释放旧模型与鞘，空手不创建；远端读取确认时间线的 WeaponKey、WeaponPrefabKey、WeaponKind、WeaponDrawn，临时受击预测不提前切换装备。尸体只按骨骼路径复制死亡时当前唯一装备，空手尸体不补默认武器。
   双手/枪另启用 WeaponLeft 左臂层；所有同步武器层必须显式绑定各主状态的 OverrideMotion，只有同步索引和层权重不能证明姿态有效。SkillHitPreview 按同一武器类型过滤，实际骨矩阵与命中轨迹需一致。
-  双手蓄力使用原 F9 短按回普攻、F12 就绪、持续旋转/松手/耗尽/疲劳分支；复用 CombatStateComp 的体力快照，默认 1000/每秒300、非空22tick/耗尽64tick恢复延迟。输入移动按幅度平方，移动收尾使用原 Root 速度样本及入口倍率，不读取 Unity 根运动反写模拟。
-  Editor/Characters/MeleePickupAssetSetup.Build 显式生成装备与地面资源、写共享 Items 并重建 PrefabCatalog；Editor/Animation/MeleeWeaponActionSetup.Build 显式维护动作绑定和裁剪片段，之后须重新烘焙命中/挂点轨迹。
+  双手蓄力使用原 F9 短按回普攻、F12 就绪、持续旋转/松手/耗尽/疲劳分支；复用 CombatStateComp 的体力快照，默认 1000/每秒300、非空22tick/耗尽64tick恢复延迟。技能顶层 ChargeStaminaPerSecondRaw / SuppressStaminaRecovery 配置消耗和收尾恢复规则，WeaponComp 按就绪窗口及当前武器倍率执行并维护 ChargeTired/ChargeExhausted；角色输入组件不识别具体武器招式 Key，蓄力状态随武器组件快照恢复。Skill 面板可直接编辑这两项元数据。输入移动按幅度平方，移动收尾使用原 Root 速度样本及入口倍率，不读取 Unity 根运动反写模拟。
+  Editor/Characters/MeleePickupAssetSetup.Build 显式生成装备与地面资源、写共享 Items 并重建 PrefabCatalog；BuildEquipment 只维护六件装备组件、移除角色预埋模型、配置外部预览武器并重建清单，不重做地面物理。PrefabCatalog 同时收集地面 Actor 与装备模型的 GUID。Editor/Animation/MeleeWeaponActionSetup.Build 显式维护动作绑定和裁剪片段，之后须重新烘焙命中/挂点轨迹。
   Editor/Effects/LinkMeleeCueSetup.Build 显式导入类型音效、WBR/刀光材质与枪刺，维护 CueLibrary 和按装备/速度选择的 ActorCueView.variants。源玩家枪分支禁止 WeaponBlur，只发 SpearAttack，不能因资源存在就增加枪 Ribbon；AtSound 触发保留原尾长，不把动画循环当音频循环。
-  三类近战人声复用现有Audio模块、CueLibrary与每Actor的Voice频道，不另加动画事件播放。scripts/asset_extraction/apply_melee_voice.py --apply发布原研究计划并仅更新共享voice模块；Tools/Zelda/音频/接入近战Link人声调用LinkMeleeCueSetup.BuildVoices，引用已导入340声库中的43条录音，维护16条绑定并复制三份来源计划到Effects/Link/Metadata/MeleeVoice。之后显式Bake并ValidateProfiles，Play/构建不自动重提取声库或重建绑定。
+  三类近战人声复用现有Audio模块、CueLibrary与每Actor的Voice频道，不另加动画事件播放。scripts/asset_extraction/apply_melee_voice.py --apply发布原研究计划并仅更新共享voice模块；显式调用 LinkMeleeCueSetup.BuildVoices，引用已导入340声库中的43条录音，维护16条绑定并复制三份来源计划到Effects/Link/Metadata/MeleeVoice。之后显式Bake并ValidateProfiles，Play/构建不自动重提取声库或重建绑定。
   当前39个技能键有38个人声事件（含移除旧jump_start误触发）；保留其它模块值及索引。普攻、跑攻、准备、释放、疲劳、跳攻按原typed BAEV PlayerFace→AS Voice→SLink映射，不把武器AtSound帧当人声帧。枪prepare只用已确认PV011_00，原PV011_0未解析；4/8/12连刺每次释放先播首次请求，原逐刺准入/优先级及随机历史未完整复现。实际触发/快照重放和PCM/频道验证见work/validation/melee_voice_20261109。
   本轮补齐所列主流程，不声称融合、特殊倍率、枪通用体力消费或原版实机逐帧一致性。原始消费证据与实际验证边界见工作区笔记/01 当前工程/近战武器拾取与装备.md、笔记/03 原版研究/近战武器拾取与动作.md。
 
@@ -286,11 +286,18 @@ Editor/：仅编辑器使用的工具。
   时间轴使用紧凑轨道与 12px 逻辑字号；中文簇名、轨道名使用原生 Label 保留字体回退，标尺数字自绘时按面板像素比例处理。检测器编辑草稿只在对应窗口存活且 Key 匹配时覆盖预览，不序列化临时缓存。
   Tools/Zelda/Skill 配置：左侧搜索技能与连携图；技能工作区编辑总时长、添加/排序动画、命中、武器姿态与移动模块和拖动 Tick 窗口；连携工作区拖入技能创建节点，连接端口配置输入、窗口、条件和优先级。连携图以网格为背景，中键自由平移，滚轮围绕鼠标位置缩放；视图变换不修改节点位置，也不会标记配置未保存。节点可配置头尾，单节点可同时是头和尾；“整理链条”按头节点分行，可撤销，“框选全部”仅调整视角。每条转换有独立输出端口，拖动已有端口会重连。节点底部“完成”下拉框及右侧“完成后前往”可选择空闲或技能节点，也可拖动完成端口设置目标；指向技能时自动启动新的执行并显示完成连线，指向空闲时保留紧凑引用。跨链入口选中来源时显示完成连线，输入转换选中时显示对应连线；头尾和独立链归属规则同样约束完成路径。
   配置 Key 是文件名，已保存后保持稳定；“复制为新配置”创建另一个 Key。保存写入共享包 Skills/SkillGraphs/HitDetectors，完整库校验通过才落盘。当前文件在外部被修改时拒绝覆盖；窗口支持 Undo/Redo 与未保存切换提示。
-  技能 Hit 模块选择可复用检测器；检测器窗口编辑模型挂点、局部变换及 Box/Sphere/Capsule 形状。Skill 与检测器窗口通过 PreviewRenderUtility 内嵌预览模型和范围，可旋转、平移、缩放和框选，无需切换 SceneView 舞台。“烘焙命中轨迹”将预览配置对应角色的已保存技能逐 Tick 采样到共享 HitTracks/*.json；进入 Play/构建前检查来源签名，模型、动画、技能或检测器变化需重新烘焙。
-  两个窗口显式选择 SkillPreviewProfile，包含 Actor 配置、模型 Prefab、CharacterAnimSet 和可选武器对象/持武器/收纳挂点路径与初始姿态；通过 Assets/Create/Zelda/技能预览配置 创建，现有角色配置位于 Assets/Editor/SkillPreviewProfiles。预览不默认查找 Player.json、不读取 PlayerAnimView 私有字段，也不因存在 Hit 模块就猜测持武器状态；Weapon 模块覆盖配置中的初始姿态。通用模型无需玩家脚本。
+  Skill 窗口底部校验提示保留完整内容高度，不参与主工作区的压缩；中央模块与时间轴、右侧属性各自滚动。
+  Skill 库可按全部类型、角色通用、单手武器、双手武器、长枪和未分类筛选，并与中文名称/Key搜索取交集；计数显示当前与总技能/图数。类别从武器定义Kind→SkillGraphKey→节点SkillKey和角色直接受击技能引用推导，共享技能去重且可归属多个类别，不移动JSON目录。筛选只改列表，不切换当前文档或丢弃草稿；新建未引用配置归未分类。
+  技能、图节点及图的DisplayName统一使用中文，内部Key保留；当前已实现的大师剑与普通单手武器共用one_handed的28个技能，通用动作显示“单手剑”，装备模型/刀光/音效仍分别配置。工具栏空间不足时换行，搜索与库标题不被纵向压缩。外部修改或删除文档后，干净窗口刷新到现有配置；未保存草稿保留，避免继续编辑已删除的旧图。
+  连携图默认连线细淡，选节点突出其入边/出边，选转换突出对应一条；相关线后绘制，箭头随缩放适度缩小。前向曲线水平出入端口，回连/自连从源目标框外绕行，绘制和点击命中复用同一多段路径；不自动移动节点，也不做全图避障。
+  技能 Hit 模块选择可复用检测器；检测器窗口编辑模型挂点、局部变换及 Box/Sphere/Capsule 形状。Skill 与检测器窗口通过 PreviewRenderUtility 内嵌预览模型和范围，可旋转、平移、缩放和框选，无需切换 SceneView 舞台。“烘焙判定轨迹”先保存当前文档，再将该角色可装备武器的全部连携图及角色独立受击技能按64 Tick采样到共享 HitTracks/*.json 与 AnchorTracks/*.json；角色不用初始图也能烘焙。武器图从共享 WeaponPickup 定义收集，不要求角色配置维护第二份清单。结果供两端确定性命中与受击查询使用，不生成刀光特效。进入 Play/构建前只检查来源签名，不自动重建；模型、动画、技能或检测器变化后需手动重烘。当前整份技能配置及武器图参与签名，只改音效等模块也会使签名过期。
+  2026-11-10 Vfx 时间轴统一为完整播放范围：[StartTick,EndTick) 包含资源播放和消退，预览与 ActorCueView 均在 End 清除。60 段一次性粒子及16段刀光已迁移；刀光发射截止由完整范围扣除 TrailLifetime 推导，尾衰不在条带外继续。普通粒子按轨道年龄和固定实例 seed 求值，回滚重采样；命中火花与 Audio 独立事件不受此范围规则影响。SkillVfxWindow 在选择一次性粒子资源时采样实际粒子覆盖时间填充 End；手动结束点可裁短。正式 build_melee_cue_plan.py 与 ModulePatchPlan 的 vfxWindowSemanticsVersion=2 保持同步；历史配置重建脚本会恢复旧图，不用于当前工程重建。
+  Skill预览按WeaponKind选择角色预览引用：单手沿用强化大师剑，双手/枪分别使用LinkTwoHandedSkillPreview、LinkSpearSkillPreview及对应A_Pose持有参考。类型从武器图的技能归属读取，不按Key前缀；配置GUID按工程记忆，缺失时恢复正式来源。PreviewOnly配置仅用于查看，Bake会转到同Actor唯一正式来源（原LinkSkillPreview保留全部武器挂载），避免覆盖完整命中/受击轨迹。当前Tools/Zelda仅保留Actor配置、Skill配置、弱网模拟，资源重建函数无常驻菜单。
+  Audio时间轴统一为完整播放范围：End按实际clip长度/Pitch及装备、速度变体取最大范围，可跨出动作Duration，尺宽／预览时钟覆盖尾部并标注动作结束，角色保持末姿态。音频开始提示携带明确PlaybackWindowTicks与Loop，ActorCueView按显示游标处理起止；跨技能保留显式尾部，到End停止，独立命中／死亡／PlayLocal不受当前动作结束截断。音频状态不进快照，Cue窗口字段不是协议字段。scripts/asset_extraction/audio_windows.py消费Unity导出的output/Link/AudioWindowDurations.json；元数据及两份ModulePatchPlan已同步到Effects/Link/Metadata，缺失metadata不猜测一Tick。
+  两个窗口显式选择 SkillPreviewProfile，包含 Actor 配置、模型 Prefab、CharacterAnimSet 和可选外部武器 Prefab/类型/持武器/收纳骨骼路径与初始姿态；外部武器只在隔离预览中生成，按动画绑定的武器类型显示，角色预制体无需预埋。通过 Assets/Create/Zelda/技能预览配置 创建，现有配置位于 Assets/Editor/SkillPreviewProfiles。预览不默认查找 Player.json、不读取 PlayerAnimView 私有字段，也不因存在 Hit 模块就猜测持武器状态；Weapon 模块覆盖配置中的初始姿态。通用模型无需玩家脚本。
   主 Skill 窗口按 64 Tick 播放、暂停、逐 Tick，或拖动主时间轴游标；未保存的检测器字段修改即时刷新预览。预览配置属于 Unity 编辑器资源，不进入共享 JSON/配置指纹；游标和选中的预览配置属于窗口状态。Move 预览复用 MoveModuleConfig.GetSpeed，沿初始朝向积分，不模拟地形或输入转向；运行时不读取 Unity 骨骼。
   节点位置仅存本机 EditorPrefs，不进入共享 JSON/指纹，布局不会随 Git 分享；只改布局保存不会重排 JSON。修改配置后须重新加载两端，运行中不会热替换 SkillLibrary。
-  Actor 配置的 SkillComp 可选择连携图并跳转编辑，CombatStateComp 可配置生命、体力及受击入口节点。Player 已装配 sword_combo，普通受击为 48 Tick 的 hit_light，进度由 SkillComp 快照保存；生命、体力、伤害和击飞均由共享逻辑处理。
+  Actor 配置的 SkillComp 不配置初始连携图；WeaponPickup 定义选择武器图并可跳转编辑。CombatStateComp 配置生命、体力及 HitSkillKey/LaunchSkillKey/GetUpSkillKey，空手也通过 SkillComp.TryInterruptSkill 直接受击，击飞接地完成后交接起身；装卸武器图不取消角色独立受击。普通受击为48Tick的hit_light，进度及后续技能由SkillComp快照保存；生命、体力、伤害和击飞均由共享逻辑处理。
   模拟层已有 Math/Fix64.cs 定点数、Math/FixVector3.cs 三维向量和 Actors 分层类型。
   已接入玩家命令同步、组件状态快照，以及纯定点胶囊角色控制器与静态 Box 碰撞。
   物理使用方式、边界和预览入口见 Simulation/Physics/README.txt。
@@ -300,7 +307,7 @@ Editor/：仅编辑器使用的工具。
   Hit 的“受击类型”可选择普通受击或击飞；击飞时配置水平、向上初速度。Actor 的受击组件配置普通入口、击飞入口及是否面向来源。技能“结束后等待接地”在时间轴结束后保持最后逻辑采样姿态，实际接地后才进入配置的完成目标。
   CombatStateComp 统一生命、体力与受击：上限、恢复速率和等待由 CombatStateConfig 配置，Player 的实际值以共享 Actors/Player.json 为准；Hit 模块使用 DamageRaw 配置伤害。ApplyDamage、Heal、TrySpendStamina 供共享逻辑调用；当前值、恢复帧、LastDamageFrame 进入快照。IsDead 由生命值推导；死亡后共享层停止移动、跳跃和技能，退出玩法碰撞及受击查询，不自动移除 Actor；复活流程尚未配置，双手剑蓄力/转圈已通过 TrySpendStamina 消费体力。
   RagdollView 只在确认死亡后创建独立尸体；远端等待自己的显示时间线到达死亡。尸体预制体为 Assets/GameAsset/Characters/Link/Prefabs/LinkRagdoll.prefab，保留当前骨骼姿态和手持/背负挂点，暂停活体动画及布料。RagdollWorld 使用独立客户端 PhysicsScene，从共享静态盒体生成地面/墙体代理，按1/64秒求解11个身体刚体；骨骼运动不进入共享快照或玩法判定。尸体从开始显示计时，实际经过10秒后消失，不因逻辑 Actor 移除而提前销毁；结束世界统一清理。完整快照中的旧死亡不补播尸体。
-  Tools/Zelda/角色/配置 Link 死亡布娃娃 可从现有 LinkPlayer 重新生成尸体资源并绑定 RagdollView，同时将7组布料的绑定姿态预构建数据保存到 Assets/GameAsset/Characters/Link/Cloth/LinkRagdollCloth.asset，避免在死亡姿态重建拓扑时裁掉袖子代理顶点；修改角色或布娃娃资源后，仍需通过既有技能面板重新烘焙 Link 的命中/受击挂点轨迹。
+  显式调用 LinkRagdollSetup.Apply 可从现有 LinkPlayer 重新生成尸体资源并绑定 RagdollView，同时将7组布料的绑定姿态预构建数据保存到 Assets/GameAsset/Characters/Link/Cloth/LinkRagdollCloth.asset，避免在死亡姿态重建拓扑时裁掉袖子代理顶点；修改角色或布娃娃资源后，仍需通过既有技能面板重新烘焙 Link 的命中/受击挂点轨迹。
   每次有效新增命中先独立结算伤害，再选择本Tick的受击反应；正在击飞而拒绝普通硬直时仍可受到伤害。同一Tick伤害可多次结算，闪色合并一次。
   ActorViews 为装配 CombatStateComp 的表现实例在运行时补齐 HitFlashView，不改预制体。闪色默认沿用原版 PlayerGameParam 的 RGBA(1,0.15,0.1,0.5)，A 表示初始混色强度，按24/30=0.8秒线性淡出，保留材质原透明度。通过 MaterialPropertyBlock 调整每个材质槽的 _BaseColor（或 _Color），红闪属于贴图乘色近似；原版使用专用 p_damage_color，尚未复刻其最终像素混合。
   闪色按有效伤害帧去重，远端读取画面所选时间线，本地还登记确认伤害以补足深回滚中漏过的受伤。完整快照屏蔽基准旧记录，但保留快照之后仍要重演的已显示伤害身份。闪色不重施硬直或击飞，不写回模拟。
@@ -310,7 +317,7 @@ Editor/：仅编辑器使用的工具。
   当前第四击使用击飞 → 起身 → 空闲链，复用确定性重力与角色控制器，没有布娃娃。大受击和起身分别使用 Nml_Damage_L_F（32 Tick）、Nml_Damage_L_F_Standup（96 Tick）；根运动关闭，位移只来自共享模拟。初始击退/向上速度为 5/8 米每秒，是本项目的可调近似值，不是已验证的原版常数。
   CharacterAnimSet 的技能绑定可配置进入混合时间，用于击飞到起身的姿态衔接；回滚定位直接恢复相位。远端动画沿确认快照播放，等待接地时保持与共享 AnchorTracks 相同的最后采样点，不读取客户端物理骨骼。
   Actor 配置添加“受击体”组件后，可编辑多个名称、形状引用、骨骼路径、位置/旋转跟随、类别和启用；“物理形状库”独立保存 Box/Sphere/Capsule 的局部变换与尺寸。Player 的 Body_Tgt 绑定 Spine_1，使用原版躯干胶囊的尺寸配置。
-  Actor 预览优先使用关联 SkillPreviewProfile 的参考动画；Skill 配置勾选“受击范围”可随时间轴检查范围。统一“烘焙命中轨迹”同时生成 HitTracks 与 AnchorTracks；参考动画、角色、形状、动作变化后重新烘焙，进入 Play/构建前检查来源签名。上身技能以显式参考动画作固定底层，按配置 AvatarMask/权重采样；普通走跑仍只使用固定参考挂点姿态，不宣称与运行时混合动画逐帧一致。
+  Actor 预览优先使用关联 SkillPreviewProfile 的参考动画；Skill 配置勾选“受击范围”可随时间轴检查范围。统一“烘焙判定轨迹”同时生成 HitTracks 与 AnchorTracks；参考动画、角色、形状、动作变化后重新烘焙，进入 Play/构建前检查来源签名。上身技能以显式参考动画作固定底层，按配置 AvatarMask/权重采样；普通走跑仍只使用固定参考挂点姿态，不宣称与运行时混合动画逐帧一致。
   每次 Move 同步重读碰撞数据，不长期缓存碰撞场景；创建、移除、快照恢复和预览热更新在下一次 Move 生效，不新增编号或快照状态。
 
 Fix64 数值规则

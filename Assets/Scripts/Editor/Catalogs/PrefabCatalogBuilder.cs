@@ -24,12 +24,15 @@ namespace Zelda.Editor.Catalogs
                 var config = JsonUtility.FromJson<ActorConfig>(File.ReadAllText(file));
                 foreach (CompConfig component in config.Components)
                 {
-                    if (component.Type != nameof(PrefabComp)) continue;
-                    string key = component.Prefab?.PrefabKey ?? "";
+                    bool equipment = component.Type == nameof(WeaponPickupComp);
+                    if (component.Type != nameof(PrefabComp) && !equipment) continue;
+                    string key = equipment ? component.WeaponPickup?.PrefabKey ?? "" : component.Prefab?.PrefabKey ?? "";
                     string path = AssetDatabase.GUIDToAssetPath(key);
                     var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                     if (prefab == null || !PrefabUtility.IsPartOfPrefabAsset(prefab))
                         throw new InvalidOperationException($"{file} 的预制体不存在，请在 Actor 配置面板重新选择：{key}");
+                    if (equipment && prefab.GetComponent<EquippedWeaponView>() == null)
+                        throw new InvalidOperationException($"{file} 的装备预制体缺少 EquippedWeaponView：{key}");
                     prefabs[key] = prefab;
                 }
             }

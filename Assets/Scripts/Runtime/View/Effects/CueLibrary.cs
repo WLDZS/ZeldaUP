@@ -40,6 +40,7 @@ public sealed class CueBinding
     public SwordBlurData SwordBlur;
     public string TrailBaseSocket;
     [Min(0.01f)] public float TrailLifetime = 0.12f;
+    public int TrailEmissionTicks(int durationTicks) => Mathf.Max(1, durationTicks - Mathf.CeilToInt(TrailLifetime * 64f));
     [Range(0f, 1f)] public float Volume = 1f;
     [Min(0.01f)] public float Pitch = 1f;
     [Min(0.01f)] public float MinDistance = 1f;

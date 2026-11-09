@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Zelda.Simulation.Actors;
@@ -13,15 +12,6 @@ using Zelda.Simulation.Skills;
 [DefaultExecutionOrder(100)]
 public sealed class PlayerAnimView : ActorView, IDisposable
 {
-    [Serializable]
-    public sealed class MeleeWeaponBinding
-    {
-        public string Key;
-        public Transform Weapon;
-        public Transform StoredSocket;
-        public GameObject Sheath;
-    }
-
     // 动画资源与模型引用
     [SerializeField, InspectorName("模型 Animator")]
     private Animator animator;
@@ -39,23 +29,17 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     [SerializeField, FormerlySerializedAs("settings"), InspectorName("角色动画配置")]
     private CharacterAnimSet animationSet;
 
-    [SerializeField, InspectorName("武器")]
-    private Transform weapon;
-
     [SerializeField, InspectorName("手部挂点")]
     private Transform handSocket;
 
-    [SerializeField, InspectorName("收刀挂点")]
-    private Transform sheathSocket;
+    [SerializeField, InspectorName("收纳骨骼")]
+    private Transform storedParent;
 
-    [SerializeField, InspectorName("近战武器模型与挂点")]
-    private MeleeWeaponBinding[] weapons = Array.Empty<MeleeWeaponBinding>();
+    private PrefabCatalog prefabs;
+    private EquippedWeaponView equippedWeapon;
+    private string presentedWeaponPrefabKey;
 
-    private readonly Dictionary<string, MeleeWeaponBinding> weaponBindings = new(StringComparer.Ordinal);
-    private Transform equippedWeapon;
-    private string presentedWeaponKey;
-
-    internal Transform Weapon => equippedWeapon != null ? equippedWeapon : weapon;
+    internal Transform Weapon => equippedWeapon != null ? equippedWeapon.Weapon : null;
     internal string SkillAnimationKey { get; private set; }
     internal float SkillAnimationPhase { get; private set; }
 
@@ -67,7 +51,6 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     private SkillComp _skill;
     private CombatStateComp _combatState;
     private WeaponComp _weaponState;
-    private bool _weaponConfigured;
 
     // 独立组件解析时间线选出的确认/受击预测快照，只读取，不推进技能。
     private SkillComp _confirmedSkill;
@@ -89,19 +72,17 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         _skill = actor.Components.Get<SkillComp>();
         _combatState = actor.Components.Get<CombatStateComp>();
         _weaponState = actor.Components.Get<WeaponComp>();
-        weaponBindings.Clear();
-        foreach (var binding in weapons) weaponBindings.Add(binding.Key, binding);
-        presentedWeaponKey = null;
-        // 旧预制体三个引用都未配置时沿用旧表现；只配置一部分属于装配错误。
-        _weaponConfigured = weapon != null || handSocket != null || sheathSocket != null;
-        if (_weaponConfigured && (weapon == null || handSocket == null || sheathSocket == null || _weaponState == null))
-            throw new InvalidOperationException("武器表现需要完整的武器、手部与收刀挂点，以及 WeaponComp。 ");
+        if (equippedWeapon != null) equippedWeapon.Release();
+        equippedWeapon = null;
+        presentedWeaponPrefabKey = null;
+        if (handSocket == null || storedParent == null || _weaponState == null)
+            throw new InvalidOperationException("武器表现需要手部、收纳骨骼挂点和 WeaponComp。");
+        prefabs = Resources.Load<PrefabCatalog>(PrefabCatalog.ResourceName);
         _confirmedSkill = null;
         _confirmedSkillSnapshot = null;
         if (_skill != null)
         {
             _confirmedSkill = new SkillComp();
-            _confirmedSkill.ApplyConfig(new CompConfig { SkillGraphKey = _skill.StateMachine?.Config.Key });
             _confirmedSkill.Init(actor);
         }
 
@@ -153,52 +134,30 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         bool drawn = Timeline != null ? Timeline.Current.WeaponDrawn
             : local && _weaponState != null && _weaponState.IsDrawn;
         string key = Timeline != null ? Timeline.Current.WeaponKey ?? "" : local ? _weaponState?.Equipped?.Key ?? "" : "";
+        string prefabKey = Timeline != null ? Timeline.Current.WeaponPrefabKey ?? ""
+            : local ? _weaponState?.Equipped?.PrefabKey ?? "" : "";
         WeaponKind kind = Timeline != null ? Timeline.Current.WeaponKind : local ? _weaponState?.Equipped?.Kind ?? default : default;
-        if (weaponBindings.Count > 0)
+        if (presentedWeaponPrefabKey != prefabKey)
         {
-            if (presentedWeaponKey != key)
+            if (equippedWeapon != null) equippedWeapon.Release();
+            equippedWeapon = null;
+            if (prefabKey.Length != 0)
             {
-                foreach (var binding in weapons)
+                var source = prefabs.Get(prefabKey).GetComponent<EquippedWeaponView>();
+                if (source == null) throw new InvalidOperationException("装备预制体缺少 EquippedWeaponView：" + prefabKey);
+                equippedWeapon = Instantiate(source);
+                equippedWeapon.name = key;
+                try { equippedWeapon.Bind(handSocket, storedParent); }
+                catch
                 {
-                    binding.Weapon.gameObject.SetActive(false);
-                    if (binding.Sheath != null) binding.Sheath.SetActive(false);
-                    // 隐藏装备归回固定层级，尸体按路径复制时才能同步所有旧模型的状态。
-                    binding.Weapon.SetParent(binding.StoredSocket, false);
-                    binding.Weapon.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-                    binding.Weapon.localScale = Vector3.one;
-                }
-                equippedWeapon = null;
-                if (key.Length != 0)
-                {
-                    var selected = weaponBindings[key];
-                    equippedWeapon = selected.Weapon;
-                    equippedWeapon.gameObject.SetActive(true);
-                    if (selected.Sheath != null) selected.Sheath.SetActive(true);
-                }
-                presentedWeaponKey = key;
-            }
-            if (equippedWeapon != null)
-            {
-                Transform target = drawn ? handSocket : weaponBindings[key].StoredSocket;
-                if (equippedWeapon.parent != target)
-                {
-                    equippedWeapon.SetParent(target, false);
-                    equippedWeapon.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-                    equippedWeapon.localScale = Vector3.one;
+                    equippedWeapon.Release();
+                    equippedWeapon = null;
+                    throw;
                 }
             }
+            presentedWeaponPrefabKey = prefabKey;
         }
-        else if (_weaponConfigured)
-        {
-            Transform target = drawn ? handSocket : sheathSocket;
-            if (weapon.parent != target)
-            {
-                weapon.SetParent(target, false);
-                weapon.localPosition = Vector3.zero;
-                weapon.localRotation = Quaternion.identity;
-                weapon.localScale = Vector3.one;
-            }
-        }
+        if (equippedWeapon != null) equippedWeapon.SetDrawn(drawn);
         var direction = Timeline != null ? Timeline.Current.MoveDirection
             : local ? new Vector3(_input.MoveX.ToFloat(), 0f, _input.MoveZ.ToFloat()) : Vector3.zero;
         bool run = Timeline != null ? Timeline.Current.RunPressed : local && _input.RunPressed;
@@ -280,7 +239,10 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         _skill = null;
         _combatState = null;
         _weaponState = null;
-        _weaponConfigured = false;
+        if (equippedWeapon != null) equippedWeapon.Release();
+        equippedWeapon = null;
+        presentedWeaponPrefabKey = null;
+        prefabs = null;
         _confirmedSkill = null;
         _confirmedSkillSnapshot = null;
         ConfirmedReactions = null;

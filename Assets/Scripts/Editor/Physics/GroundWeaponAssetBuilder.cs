@@ -18,7 +18,6 @@ namespace Zelda.Editor.Physics
         private static string Workspace => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
         private static string Research => Path.Combine(Workspace, "work/research/GroundWeapons20261109");
 
-        [MenuItem("Tools/Zelda/物理/重建原版地面武器展示")]
         public static void Rebuild() => Debug.Log(Build());
 
         public static string Build()

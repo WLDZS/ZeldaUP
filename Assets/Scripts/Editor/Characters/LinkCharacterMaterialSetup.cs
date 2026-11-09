@@ -10,7 +10,6 @@ public static class LinkCharacterMaterialSetup
     private const string Root = "Assets/GameAsset/Characters/Link";
     private const string Metadata = Root + "/Metadata/CharacterMaterialPlan.json";
 
-    [MenuItem("Tools/Zelda/角色/应用 Link 原版材质")]
     public static void Build()
     {
         string source = Path.GetFullPath(Path.Combine(Application.dataPath,

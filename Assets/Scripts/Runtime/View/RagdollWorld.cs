@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Zelda.Simulation.Components;
@@ -37,11 +36,8 @@ public sealed class RagdollWorld : IDisposable
         corpse.transform.localScale = source.lossyScale;
         if (weapon != null)
         {
-            // 活体拔剑后武器已经换到手部，先恢复同一挂点，再按相同层级复制姿态。
-            Transform copy = corpse.GetComponentsInChildren<Transform>(true).First(bone => bone.name == weapon.name);
-            var path = new Stack<string>();
-            for (Transform parent = weapon.parent; parent != source; parent = parent.parent) path.Push(parent.name);
-            copy.SetParent(corpse.transform.Find(string.Join("/", path)), false);
+            // 尸体资源不预埋装备；从活体复制当前唯一武器及剑鞘，再复制同层级姿态。
+            weapon.GetComponent<EquippedWeaponView>().CopyTo(source, corpse.transform);
         }
         CopyPose(source, corpse.transform);
         // 动画会改变脊柱等中间骨姿态，连接点以这次死亡姿态为准，避免激活时被拉回绑定姿态。
