@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4211151295324029335
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6626128362780682265}
+  - component: {fileID: 1293589679520436453}
+  m_Layer: 0
+  m_Name: GroundWeaponDemo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6626128362780682265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4211151295324029335}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1293589679520436453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4211151295324029335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b80ebf3d6b5147f8894ef4f7d1c7649, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundWeaponDropDemo
+  scenePhysics: {fileID: 4900000, guid: 3ea59a6b81c46443085f16fd3f164650, type: 3}
+  prefabs:
+  - {fileID: 6905264360117260318, guid: 91b6a36f08c984bd2b68a1c38424f4b9, type: 3}
+  - {fileID: 6235652392088145786, guid: 3bbbe2dfb80e64d15a99774e01077c3a, type: 3}
+  - {fileID: 4654403326007114177, guid: ca8befd1c94da4c70baf0d3935ac4d60, type: 3}
+  - {fileID: 6606024546130336161, guid: 75337d42ee972477d93bef04e262cdcc, type: 3}
+  - {fileID: 8861770114755246765, guid: 9758bd1f6c453420585d1829c012751f, type: 3}
+  - {fileID: 8520351675985607368, guid: 6508ead0f665a4e0b88d4f657517e6f1, type: 3}
+  - {fileID: 3705953411446443048, guid: f20ea59cedd444898879d568de7f72b5, type: 3}
+  - {fileID: 6131962043834264355, guid: 0f6522ec0a36e42b58377a06390a014e, type: 3}
+  groundMaterial: {fileID: 13400000, guid: e852fc32d7a41404787cdb65880aeda8, type: 2}
+  materialPairs:
+  - First: {fileID: 13400000, guid: 4e2386b6033304f09976e8e033f7683d, type: 2}
+    Second: {fileID: 13400000, guid: 4e2386b6033304f09976e8e033f7683d, type: 2}
+    StaticFriction: 0.45
+    DynamicFriction: 0.45
+    Restitution: 0.5
+  - First: {fileID: 13400000, guid: 4e2386b6033304f09976e8e033f7683d, type: 2}
+    Second: {fileID: 13400000, guid: 092224e7160c8485eb2f15fd4aa2a166, type: 2}
+    StaticFriction: 0.63
+    DynamicFriction: 0.63
+    Restitution: 0.35
+  - First: {fileID: 13400000, guid: 4e2386b6033304f09976e8e033f7683d, type: 2}
+    Second: {fileID: 13400000, guid: e852fc32d7a41404787cdb65880aeda8, type: 2}
+    StaticFriction: 0.65
+    DynamicFriction: 0.65
+    Restitution: 0.4
+  - First: {fileID: 13400000, guid: 4e2386b6033304f09976e8e033f7683d, type: 2}
+    Second: {fileID: 13400000, guid: 755133813151e479fae1c8a47f5b757b, type: 2}
+    StaticFriction: 0.65
+    DynamicFriction: 0.65
+    Restitution: 0.2
+  - First: {fileID: 13400000, guid: 4e2386b6033304f09976e8e033f7683d, type: 2}
+    Second: {fileID: 13400000, guid: dc6fd82518aa944598a5134540d33521, type: 2}
+    StaticFriction: 0.65
+    DynamicFriction: 0.65
+    Restitution: 0.2
+  - First: {fileID: 13400000, guid: 092224e7160c8485eb2f15fd4aa2a166, type: 2}
+    Second: {fileID: 13400000, guid: 092224e7160c8485eb2f15fd4aa2a166, type: 2}
+    StaticFriction: 0.7
+    DynamicFriction: 0.7
+    Restitution: 0.35
+  - First: {fileID: 13400000, guid: 092224e7160c8485eb2f15fd4aa2a166, type: 2}
+    Second: {fileID: 13400000, guid: e852fc32d7a41404787cdb65880aeda8, type: 2}
+    StaticFriction: 0.68
+    DynamicFriction: 0.68
+    Restitution: 0.3
+  - First: {fileID: 13400000, guid: 092224e7160c8485eb2f15fd4aa2a166, type: 2}
+    Second: {fileID: 13400000, guid: 755133813151e479fae1c8a47f5b757b, type: 2}
+    StaticFriction: 0.67
+    DynamicFriction: 0.67
+    Restitution: 0.25
+  - First: {fileID: 13400000, guid: 092224e7160c8485eb2f15fd4aa2a166, type: 2}
+    Second: {fileID: 13400000, guid: dc6fd82518aa944598a5134540d33521, type: 2}
+    StaticFriction: 0.66
+    DynamicFriction: 0.66
+    Restitution: 0.15
+  - First: {fileID: 13400000, guid: e852fc32d7a41404787cdb65880aeda8, type: 2}
+    Second: {fileID: 13400000, guid: e852fc32d7a41404787cdb65880aeda8, type: 2}
+    StaticFriction: 0.7
+    DynamicFriction: 0.7
+    Restitution: 0.1
+  - First: {fileID: 13400000, guid: e852fc32d7a41404787cdb65880aeda8, type: 2}
+    Second: {fileID: 13400000, guid: 755133813151e479fae1c8a47f5b757b, type: 2}
+    StaticFriction: 0.68
+    DynamicFriction: 0.68
+    Restitution: 0.2
+  - First: {fileID: 13400000, guid: e852fc32d7a41404787cdb65880aeda8, type: 2}
+    Second: {fileID: 13400000, guid: dc6fd82518aa944598a5134540d33521, type: 2}
+    StaticFriction: 0.67
+    DynamicFriction: 0.67
+    Restitution: 0.2
+  - First: {fileID: 13400000, guid: 755133813151e479fae1c8a47f5b757b, type: 2}
+    Second: {fileID: 13400000, guid: 755133813151e479fae1c8a47f5b757b, type: 2}
+    StaticFriction: 0.65
+    DynamicFriction: 0.65
+    Restitution: 0.25
+  - First: {fileID: 13400000, guid: 755133813151e479fae1c8a47f5b757b, type: 2}
+    Second: {fileID: 13400000, guid: dc6fd82518aa944598a5134540d33521, type: 2}
+    StaticFriction: 0.7
+    DynamicFriction: 0.7
+    Restitution: 0.15
+  - First: {fileID: 13400000, guid: dc6fd82518aa944598a5134540d33521, type: 2}
+    Second: {fileID: 13400000, guid: dc6fd82518aa944598a5134540d33521, type: 2}
+    StaticFriction: 0.65
+    DynamicFriction: 0.65
+    Restitution: 0.1
+  gravity: {x: 0, y: -29, z: 0}
+  maxLinearVelocity: 90
+  maxAngularVelocity: 100
+  sleepThreshold: 0.005
+  spacing: 3
+  dropHeight: 2
+  initialEuler: {x: 28, y: 0, z: 17}
+  linearVelocity: {x: 0, y: 0, z: 0}
+  angularVelocity: {x: 1, y: 2, z: 0.5}
