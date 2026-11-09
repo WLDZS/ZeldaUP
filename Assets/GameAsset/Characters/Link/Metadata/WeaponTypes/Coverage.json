@@ -1,0 +1,128 @@
+{
+  "requiredCoreRoles": {
+    "TwoHanded": {
+      "equip": [
+        "Equip_Lsword_On_Natural",
+        "Equip_Lsword_Off_Natural",
+        "Equip_Lsword_On_Run",
+        "Equip_Lsword_Off_Run"
+      ],
+      "combo": [
+        "Lsword_Attack_S1",
+        "Lsword_Attack_SF"
+      ],
+      "charge": [
+        "Lsword_Charge",
+        "Lsword_Charge_Wait",
+        "Lsword_Attack_Charge"
+      ],
+      "aerial": [
+        "Lsword_Attack_Jump",
+        "Lsword_Attack_Jump_Loop",
+        "Lsword_Attack_Jump_Land"
+      ],
+      "guard": [
+        "Lsword_Guard_Wait",
+        "Lsword_Guard_Hit",
+        "Lsword_Guard_Just"
+      ],
+      "heldMovement": [
+        "A_Pose_Lsword_Wait",
+        "Lsword_Move_Run_Upper"
+      ]
+    },
+    "Spear": {
+      "equip": [
+        "Equip_Spear_On_Natural",
+        "Equip_Spear_Off_Natural",
+        "Equip_Spear_On_Run",
+        "Equip_Spear_Off_Run"
+      ],
+      "combo": [
+        "Spear_Attack_S1",
+        "Spear_Attack_S2",
+        "Spear_Attack_SF"
+      ],
+      "charge": [
+        "Spear_Charge",
+        "Spear_Charge_Wait",
+        "Spear_Attack_Charge_Rush"
+      ],
+      "aerial": [
+        "Spear_Attack_Fall_St",
+        "Spear_Attack_Fall",
+        "Spear_Attack_Fall_Ed",
+        "Spear_Attack_Jump_D30",
+        "Spear_Attack_Jump_D60"
+      ],
+      "guard": [
+        "Spear_Guard_Wait",
+        "Spear_Guard_Hit",
+        "Spear_Guard_Just"
+      ],
+      "heldMovement": [
+        "A_Pose_Spear_Wait",
+        "Spear_Move_Run_Upper"
+      ]
+    },
+    "Bow": {
+      "equip": [
+        "Equip_Bow_On_Natural",
+        "Equip_Bow_Off_Natural",
+        "Equip_BowNoArrow_On_Natural",
+        "Equip_BowNoArrow_Off_Natural"
+      ],
+      "shoot": [
+        "Bow_Attack_Load",
+        "Bow_Attack_Charge",
+        "Bow_Attack_Shoot"
+      ],
+      "airShoot": [
+        "Bow_Attack_Float_Load",
+        "Bow_Attack_Float_Charge",
+        "Bow_Attack_Float_ChargeLoop",
+        "Bow_Attack_Float_Shoot"
+      ],
+      "heldMovement": [
+        "A_Pose_Bow_Wait",
+        "Bow_Lockon_Wait",
+        "Bow_Move_Run_Upper"
+      ]
+    },
+    "Shield": {
+      "equip": [
+        "Equip_Shield_On",
+        "Equip_Shield_Off_Natural"
+      ],
+      "guard": [
+        "Shield_Guard_Wait",
+        "Shield_Guard_Hit",
+        "Shield_Guard_Break",
+        "Shield_Guard_Just"
+      ],
+      "surf": [
+        "Shield_Board_ON",
+        "Shield_Board_OFF",
+        "Shield_Board_Jump",
+        "Shield_Board_Land",
+        "Shield_Board_Attack"
+      ]
+    }
+  },
+  "missingRequiredSources": [],
+  "separateSetupNeeded": [
+    {
+      "role": "Ground held-weapon locomotion",
+      "reason": "Combine existing base movement with original upper-body/pose layers and masks; no standalone full-body held-weapon walking clip is invented."
+    },
+    {
+      "role": "Ground bow fully-drawn hold",
+      "reason": "Bow_Attack_Charge is a non-looping 18-source-frame clip; no separately named ground ChargeLoop source was found. Preserve its original AS controls and configure actual hold state separately."
+    },
+    {
+      "role": "Weapon bow flex/string motion",
+      "reason": "Independent weapon skeleton/curves belong to weapon-model resources, not the Link skeleton extraction."
+    }
+  ],
+  "scope": "Coverage of extracted source roles; not proof that gameplay/Animator transitions are implemented."
+}

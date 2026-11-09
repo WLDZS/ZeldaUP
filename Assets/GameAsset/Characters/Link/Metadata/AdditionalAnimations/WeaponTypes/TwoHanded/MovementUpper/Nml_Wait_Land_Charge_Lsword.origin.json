@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Nml_Wait_Land_Charge_Lsword.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Nml_Wait_Land_Charge_LswordInfo.json",
+    "sourceFbxSha256": "107263dceb58603172c9b778ba2c94e7c5ee137d745964247be3fec18fe4a78f",
+    "sourceInfoSha256": "bded69532afa3537c17dc758d43461e0809a0fc36e92c069bcc9511ab44b7741",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/MovementUpper/Nml_Wait_Land_Charge_Lsword.anim"
+}

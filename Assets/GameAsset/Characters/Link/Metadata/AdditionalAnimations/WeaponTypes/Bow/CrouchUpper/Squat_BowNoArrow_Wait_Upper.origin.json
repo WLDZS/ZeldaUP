@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Squat_BowNoArrow_Wait_Upper.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Squat_BowNoArrow_Wait_UpperInfo.json",
+    "sourceFbxSha256": "cb4de9f212b16761a085449192179a1efbe343d4db7d1f8d3f4ebb0d9ec63c14",
+    "sourceInfoSha256": "ba6d1f0696768b875ab36ffce680892d2cad629b28ec951777866dadcf22f094",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/CrouchUpper/Squat_BowNoArrow_Wait_Upper.anim"
+}

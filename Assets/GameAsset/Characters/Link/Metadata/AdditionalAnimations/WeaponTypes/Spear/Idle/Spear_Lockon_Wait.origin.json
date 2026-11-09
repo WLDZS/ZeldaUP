@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Spear_Lockon_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Spear_Lockon_WaitInfo.json",
+    "sourceFbxSha256": "f5a89a91247c29166a2fcca4bd12627ede017938703581705572f7936e2a22a1",
+    "sourceInfoSha256": "169ad6a16b8229a1d588f436429459f0829414d9d4c291cf281cb4d74a8b9024",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/Idle/Spear_Lockon_Wait.anim"
+}

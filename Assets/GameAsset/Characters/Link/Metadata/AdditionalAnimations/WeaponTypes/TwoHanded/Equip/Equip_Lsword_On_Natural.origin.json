@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Lsword_On_Natural.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Lsword_On_NaturalInfo.json",
+    "sourceFbxSha256": "505c66fbdd80aaae1a1e47a895e2a11d9a1d0d540ddac4ee886b0305f23d519d",
+    "sourceInfoSha256": "a8b98d104304c291042d1161edacae1279a7a0566e160ef6aa4d9247df0ec5c2",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Equip/Equip_Lsword_On_Natural.anim"
+}

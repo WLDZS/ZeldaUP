@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Lsword_On_Squat.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Lsword_On_SquatInfo.json",
+    "sourceFbxSha256": "869ca7e9d7b7c1e2364e61210f2d58ef6cbbc2b42e7b975214a2d4a568fa3975",
+    "sourceInfoSha256": "db9201d237daf349d333c5da090e53b8afd71445f3c34000a86ab54351f29276",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Equip/Equip_Lsword_On_Squat.anim"
+}

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Spear_Attack_Charge_Tired.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Spear_Attack_Charge_TiredInfo.json",
+    "sourceFbxSha256": "38c2364fe45790e2aa1c4591eb011a71dae04bda60512ac2c91689f1563760c0",
+    "sourceInfoSha256": "7ae58c986e4c28cd06dcc57f4591ba2663d0d669bca44067a0da94867a3dd035",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/Attack/Charged/Spear_Attack_Charge_Tired.anim"
+}

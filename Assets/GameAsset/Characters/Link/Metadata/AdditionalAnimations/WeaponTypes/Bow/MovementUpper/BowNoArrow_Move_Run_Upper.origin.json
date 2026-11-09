@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_BowNoArrow_Move_Run_Upper.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/BowNoArrow_Move_Run_UpperInfo.json",
+    "sourceFbxSha256": "3d641ac78568c5188560a7504eb4a98d59f8e0e2296a7f66ed6429f8a2d3be13",
+    "sourceInfoSha256": "bf817f1746c575572a624f183d8b94d7fa97da42be3c8f910b71b792c69c9b4e",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/MovementUpper/BowNoArrow_Move_Run_Upper.anim"
+}

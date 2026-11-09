@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_A_Pose_BowNoArrow_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/A_Pose_BowNoArrow_WaitInfo.json",
+    "sourceFbxSha256": "a3e9358c26e6edb164cb1c5bbe40e6b49a1369ddca2330305252b86cedfe06fb",
+    "sourceInfoSha256": "26e8701ba4e984a794b4105fdc36ff5f1ece427ba8730caf7f75af41c95400e1",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/Idle/A_Pose_BowNoArrow_Wait.anim"
+}

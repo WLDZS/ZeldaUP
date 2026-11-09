@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Squat_Lsword_Move_Upper.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Squat_Lsword_Move_UpperInfo.json",
+    "sourceFbxSha256": "94180956f4e463beef356745e8b9b824ee3c2839fa0ea9c2e3e7eb5fa8a5c49d",
+    "sourceInfoSha256": "69b55115f268841c17fc5efd7f320695a67ad7bb5769c0867901e56995079f56",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/CrouchUpper/Squat_Lsword_Move_Upper.anim"
+}

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Lsword_Attack_SF_Advance.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Lsword_Attack_SF_AdvanceInfo.json",
+    "sourceFbxSha256": "7fc210e0e8cb81769a421696b9837977bdb757bb84f473cb41fb8df89c2f0b7a",
+    "sourceInfoSha256": "1632c362bff8746cce1b453b9b09f7371244b61ae1c34bc625ecec00b050c6d2",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Attack/Combo/Lsword_Attack_SF_Advance.anim"
+}

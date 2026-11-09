@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_BowNoArrow_On_Run.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_BowNoArrow_On_RunInfo.json",
+    "sourceFbxSha256": "b3af64eb9a839e4f442270d90cb661e73690785ac0e0b18ffa37d14ba47b02af",
+    "sourceInfoSha256": "532d3b3e7be48079b978623401ee59d11d7bfeeb05a8af512ef571cfde22263f",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/Equip/Equip_BowNoArrow_On_Run.anim"
+}

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Shield_Guard_Hit.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Shield_Guard_HitInfo.json",
+    "sourceFbxSha256": "a30c0fa9d38173795cd3f3e46e7eb7cf0938dbab1f6f1f2eebd14d7b15b8cfbb",
+    "sourceInfoSha256": "5e5054f5b9f67e9f3164ffd9dce560ab296988c27a4d1dba377f3650ae571fb7",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Shield/Guard/Shield_Guard_Hit.anim"
+}

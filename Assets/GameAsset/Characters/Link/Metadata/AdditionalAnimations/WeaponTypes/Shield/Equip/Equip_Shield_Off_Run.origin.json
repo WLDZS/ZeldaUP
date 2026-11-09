@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Shield_Off_Run.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Shield_Off_RunInfo.json",
+    "sourceFbxSha256": "c20326bc9599bca4c61e1b7e5a3e3bc3ab1a29a4e46331a07de1fa243d5172a1",
+    "sourceInfoSha256": "b6473864826d5c243ef68c11118bc412627da5f983a7dbf248ce36514c32ed50",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Shield/Equip/Equip_Shield_Off_Run.anim"
+}

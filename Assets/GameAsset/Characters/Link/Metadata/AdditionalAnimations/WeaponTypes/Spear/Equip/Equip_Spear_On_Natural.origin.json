@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Spear_On_Natural.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Spear_On_NaturalInfo.json",
+    "sourceFbxSha256": "36b2c5b5ad285fdd771765bf373fc7d3c48772dbeed4ea13616a799857ada938",
+    "sourceInfoSha256": "5fca6acd6a1f2c5d0e881f1a5c4ff2d7abd49334101741e3b91e49ade24ff16b",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/Equip/Equip_Spear_On_Natural.anim"
+}

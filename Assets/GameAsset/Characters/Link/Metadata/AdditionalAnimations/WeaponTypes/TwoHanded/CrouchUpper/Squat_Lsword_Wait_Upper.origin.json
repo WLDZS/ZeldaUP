@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Squat_Lsword_Wait_Upper.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Squat_Lsword_Wait_UpperInfo.json",
+    "sourceFbxSha256": "8ab82b719939c716393ba35f3a89286f03d4a00c180fb839fb747782e7407ef7",
+    "sourceInfoSha256": "23c2e637dc041e3150ee88801e0191ccbf0bcf493f8e6cebf8b87e1f1b25fef5",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/CrouchUpper/Squat_Lsword_Wait_Upper.anim"
+}

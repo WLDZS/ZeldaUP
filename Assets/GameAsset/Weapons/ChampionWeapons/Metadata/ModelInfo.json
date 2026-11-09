@@ -1,0 +1,641 @@
+{
+  "models": [
+    {
+      "name": "ScimitarOfTheSeven",
+      "weapon": "ScimitarOfTheSeven",
+      "weaponKey": "ScimitarOfTheSeven",
+      "source_model": "Weapon_Sword_052",
+      "actor": "Weapon_Sword_052",
+      "role": "primary",
+      "fbx": "ScimitarOfTheSeven.fbx",
+      "fbx_sha256": "3a3f234baf1dd4591ecc4cfa0176595df8218eef87e336565dc01ed0b0d0c12a",
+      "bones": 6,
+      "meshes": [
+        {
+          "name": "Weapon_Sword_052_Blade__Mt_Blade_Hide",
+          "vertices": 220,
+          "triangles": 200,
+          "referenced_vertices": 220,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.0972900390625,
+              0.397705078125
+            ],
+            [
+              -0.94970703125,
+              -0.1475830078125
+            ],
+            [
+              -0.023284830152988434,
+              0.023284994065761566
+            ]
+          ],
+          "materials": [
+            "Weapon_Sword_052__Mt_Blade_Hide"
+          ],
+          "uv_layers": [
+            "_u0",
+            "_u1"
+          ]
+        },
+        {
+          "name": "Weapon_Sword_052__Mt_Sword_052",
+          "vertices": 605,
+          "triangles": 552,
+          "referenced_vertices": 605,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.1336669921875,
+              0.129638671875
+            ],
+            [
+              -0.2061767578125,
+              0.2489013671875
+            ],
+            [
+              -0.0781860277056694,
+              0.0781860426068306
+            ]
+          ],
+          "materials": [
+            "Weapon_Sword_052__Mt_Sword_052"
+          ],
+          "uv_layers": [
+            "_u0",
+            "_u1"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0
+    },
+    {
+      "name": "BoulderBreaker",
+      "weapon": "BoulderBreaker",
+      "weaponKey": "BoulderBreaker",
+      "source_model": "Weapon_Lsword_054",
+      "actor": "Weapon_Lsword_054",
+      "role": "primary",
+      "fbx": "BoulderBreaker.fbx",
+      "fbx_sha256": "be4180b69bbfca1af0b672e5496f390ddef10ddb39633365e2d20521a6e11bc2",
+      "bones": 6,
+      "meshes": [
+        {
+          "name": "Weapon_Lsword_054_Blade__Mt_Blade_Hide",
+          "vertices": 788,
+          "triangles": 500,
+          "referenced_vertices": 622,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.392822265625,
+              0.392822265625
+            ],
+            [
+              -1.5009765625,
+              -0.250244140625
+            ],
+            [
+              -0.10742172598838806,
+              0.10742203891277313
+            ]
+          ],
+          "materials": [
+            "Weapon_Lsword_054__Mt_Blade_Hide"
+          ],
+          "uv_layers": [
+            "_u0",
+            "_u1"
+          ]
+        },
+        {
+          "name": "Weapon_Lsword_054__Mt_Lsword_054",
+          "vertices": 826,
+          "triangles": 502,
+          "referenced_vertices": 568,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.2305908203125,
+              0.2305908203125
+            ],
+            [
+              -0.322998046875,
+              0.58154296875
+            ],
+            [
+              -0.1034545749425888,
+              0.1034546047449112
+            ]
+          ],
+          "materials": [
+            "Weapon_Lsword_054__Mt_Lsword_054"
+          ],
+          "uv_layers": [
+            "_u0",
+            "_u1"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0
+    },
+    {
+      "name": "LightscaleTrident",
+      "weapon": "LightscaleTrident",
+      "weaponKey": "LightscaleTrident",
+      "source_model": "Weapon_Spear_050",
+      "actor": "Weapon_Spear_050",
+      "role": "primary",
+      "fbx": "LightscaleTrident.fbx",
+      "fbx_sha256": "59208c532551e2b38587bc5502a86cc56ddf3fbc746ae6a7b7e985ba7cbd3f60",
+      "bones": 9,
+      "meshes": [
+        {
+          "name": "Weapon_Spear_050_Blade__Mt_Blade_Hide",
+          "vertices": 1049,
+          "triangles": 720,
+          "referenced_vertices": 617,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.036895751953125,
+              0.036895751953125
+            ],
+            [
+              -2.224874258041382,
+              -1.6422479152679443
+            ],
+            [
+              -0.2648923993110657,
+              0.2648927569389343
+            ]
+          ],
+          "materials": [
+            "Weapon_Spear_050__Mt_Blade_Hide"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        },
+        {
+          "name": "Weapon_Spear_050__Mt_Spear_050",
+          "vertices": 1579,
+          "triangles": 990,
+          "referenced_vertices": 1102,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.042205810546875,
+              0.042205810546875
+            ],
+            [
+              -1.6741845607757568,
+              0.40354371070861816
+            ],
+            [
+              -0.15808086097240448,
+              0.15808124840259552
+            ]
+          ],
+          "materials": [
+            "Weapon_Spear_050__Mt_Spear_050"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0
+    },
+    {
+      "name": "GreatEagleBow",
+      "weapon": "GreatEagleBow",
+      "weaponKey": "GreatEagleBow",
+      "source_model": "Weapon_Bow_028_NoScarf",
+      "actor": "Weapon_Bow_028",
+      "role": "primary",
+      "fbx": "GreatEagleBow.fbx",
+      "fbx_sha256": "55b92d8c41db6180668657a5dcf5f9f0f935268885bcf01c415f087bddadcb5a",
+      "bones": 15,
+      "meshes": [
+        {
+          "name": "Weapon_Bow_028__Mt_Bow_028",
+          "vertices": 2605,
+          "triangles": 1554,
+          "referenced_vertices": 1762,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.5439453125,
+              0.2474365234375
+            ],
+            [
+              -0.8857421875,
+              0.8857421875
+            ],
+            [
+              -0.044036865234375,
+              0.044036865234375
+            ]
+          ],
+          "materials": [
+            "Weapon_Bow_028_NoScarf__Mt_Bow_028"
+          ],
+          "uv_layers": [
+            "_u0",
+            "_u1"
+          ]
+        },
+        {
+          "name": "Weapon_Bow_028__Mt_Bow_028_NoScarf",
+          "vertices": 164,
+          "triangles": 165,
+          "referenced_vertices": 134,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.273681640625,
+              -0.0118408203125
+            ],
+            [
+              0.279296875,
+              0.5322265625
+            ],
+            [
+              -0.0855712890625,
+              0.046844482421875
+            ]
+          ],
+          "materials": [
+            "Weapon_Bow_028_NoScarf__Mt_Bow_028_NoScarf"
+          ],
+          "uv_layers": [
+            "_u0",
+            "_u1"
+          ]
+        }
+      ],
+      "animations_exported": 14,
+      "lod": 0,
+      "scale": 1.0
+    },
+    {
+      "name": "Daybreaker",
+      "weapon": "Daybreaker",
+      "weaponKey": "Daybreaker",
+      "source_model": "Weapon_Shield_037",
+      "actor": "Weapon_Shield_037",
+      "role": "primary",
+      "fbx": "Daybreaker.fbx",
+      "fbx_sha256": "2e81e7a864d54e31702bc1c33c9b9c89f0c1d41a492fad18f4baaa5b27628baf",
+      "bones": 6,
+      "meshes": [
+        {
+          "name": "Weapon_Shield_037__Mt_Shield_037",
+          "vertices": 1932,
+          "triangles": 1176,
+          "referenced_vertices": 1372,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.1995849609375,
+              0.4736328125
+            ],
+            [
+              -0.336669921875,
+              0.336669921875
+            ],
+            [
+              -0.18408203125,
+              0.062347412109375
+            ]
+          ],
+          "materials": [
+            "Weapon_Shield_037__Mt_Shield_037"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0
+    },
+    {
+      "name": "ScimitarOfTheSevenSheath",
+      "weapon": "ScimitarOfTheSeven",
+      "weaponKey": "ScimitarOfTheSeven",
+      "source_model": "Weapon_Sheath_052",
+      "actor": "Weapon_Sheath_052",
+      "role": "sheath",
+      "fbx": "ScimitarOfTheSevenSheath.fbx",
+      "fbx_sha256": "364155e576f27e78a100caa66b9e0b555310f83f609277c838c418dab8fd12fb",
+      "bones": 1,
+      "meshes": [
+        {
+          "name": "Sheath_052__Mt_Sheath_052",
+          "vertices": 1127,
+          "triangles": 706,
+          "referenced_vertices": 810,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.1607666015625,
+              0.44091796875
+            ],
+            [
+              -0.96240234375,
+              -0.132080078125
+            ],
+            [
+              -0.04907220974564552,
+              0.04907233268022537
+            ]
+          ],
+          "materials": [
+            "Weapon_Sheath_052__Mt_Sheath_052"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0
+    },
+    {
+      "name": "BoulderBreakerSheath",
+      "weapon": "BoulderBreaker",
+      "weaponKey": "BoulderBreaker",
+      "source_model": "Weapon_Lsheath_054",
+      "actor": "Weapon_Lsheath_054",
+      "role": "sheath",
+      "fbx": "BoulderBreakerSheath.fbx",
+      "fbx_sha256": "0d42d7d0dfac130632db1845c335c7a91f6c26805e974917a7fbe6a06ad799b6",
+      "bones": 1,
+      "meshes": [
+        {
+          "name": "Body__Mt_Lsheath_054",
+          "vertices": 511,
+          "triangles": 376,
+          "referenced_vertices": 347,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.189453125,
+              0.189453125
+            ],
+            [
+              -0.450927734375,
+              -0.144287109375
+            ],
+            [
+              -0.10351560264825821,
+              0.06408696621656418
+            ]
+          ],
+          "materials": [
+            "Weapon_Lsheath_054__Mt_Lsheath_054"
+          ],
+          "uv_layers": [
+            "_u0",
+            "_u1"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0
+    },
+    {
+      "name": "LightscaleTridentSheath",
+      "weapon": "LightscaleTrident",
+      "weaponKey": "LightscaleTrident",
+      "source_model": "Weapon_SpearSheath_028",
+      "actor": "Weapon_SpearSheath_028",
+      "role": "sheath",
+      "fbx": "LightscaleTridentSheath.fbx",
+      "fbx_sha256": "33fc10cfb4df4e1711301fa1fc3f502344d6c92d663b112a1b03cee7c06a9e96",
+      "bones": 1,
+      "meshes": [
+        {
+          "name": "SpearSheath_028__Mt_SpearSheath_028",
+          "vertices": 784,
+          "triangles": 370,
+          "referenced_vertices": 562,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.039581298828125,
+              0.039581298828125
+            ],
+            [
+              -1.033203125,
+              -0.771484375
+            ],
+            [
+              -0.04211416468024254,
+              0.04211438074707985
+            ]
+          ],
+          "materials": [
+            "Weapon_SpearSheath_028__Mt_SpearSheath_028"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0
+    },
+    {
+      "name": "GreatEagleBowQuiver",
+      "weapon": "GreatEagleBow",
+      "weaponKey": "GreatEagleBow",
+      "source_model": "Weapon_Quiver_001",
+      "actor": "Weapon_Quiver_001",
+      "role": "quiver",
+      "fbx": "GreatEagleBowQuiver.fbx",
+      "fbx_sha256": "d5707d73f6ac133f50e2b51769fe542f8099f8bc416328accf2f60a10cb15518",
+      "bones": 5,
+      "meshes": [
+        {
+          "name": "Body__Mt_Leather",
+          "vertices": 2633,
+          "triangles": 1980,
+          "referenced_vertices": 1841,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.06927490234375,
+              0.06927490234375
+            ],
+            [
+              -0.1588134914636612,
+              0.45361328125
+            ],
+            [
+              -0.2058105319738388,
+              0.023300165310502052
+            ]
+          ],
+          "materials": [
+            "Weapon_Quiver_001__Mt_Leather"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        },
+        {
+          "name": "Arrow_01__Mt_Arrow_002",
+          "vertices": 269,
+          "triangles": 124,
+          "referenced_vertices": 164,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.0731201171875,
+              0.009063720703125
+            ],
+            [
+              -0.342529296875,
+              0.298583984375
+            ],
+            [
+              -0.2178954780101776,
+              -0.09423831850290298
+            ]
+          ],
+          "materials": [
+            "Weapon_Quiver_001__Mt_Arrow_002"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        },
+        {
+          "name": "Arrow_02__Mt_Arrow_002",
+          "vertices": 273,
+          "triangles": 124,
+          "referenced_vertices": 164,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.023223876953125,
+              0.04644775390625
+            ],
+            [
+              -0.346923828125,
+              0.298095703125
+            ],
+            [
+              -0.1903075873851776,
+              -0.09552005678415298
+            ]
+          ],
+          "materials": [
+            "Weapon_Quiver_001__Mt_Arrow_002"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        },
+        {
+          "name": "Arrow_03__Mt_Arrow_002",
+          "vertices": 277,
+          "triangles": 124,
+          "referenced_vertices": 164,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.06915283203125,
+              0.01436614990234375
+            ],
+            [
+              -0.338623046875,
+              0.307373046875
+            ],
+            [
+              -0.1606445014476776,
+              -0.08392331749200821
+            ]
+          ],
+          "materials": [
+            "Weapon_Quiver_001__Mt_Arrow_002"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        },
+        {
+          "name": "Arrow_04__Mt_Arrow_002",
+          "vertices": 1064,
+          "triangles": 496,
+          "referenced_vertices": 656,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.0938720703125,
+              0.059600830078125
+            ],
+            [
+              -0.352783203125,
+              0.324951171875
+            ],
+            [
+              -0.1704101264476776,
+              0.007518804632127285
+            ]
+          ],
+          "materials": [
+            "Weapon_Quiver_001__Mt_Arrow_002"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0
+    },
+    {
+      "name": "NormalArrow",
+      "weapon": "GreatEagleBow",
+      "weaponKey": "GreatEagleBow",
+      "source_model": "Weapon_Arrow_001",
+      "actor": "NormalArrow",
+      "role": "arrow",
+      "fbx": "NormalArrow.fbx",
+      "fbx_sha256": "bd739ace10e7359539b779680030bbdfff5009eed6d4d3b6673e739ae97f5854",
+      "bones": 1,
+      "meshes": [
+        {
+          "name": "Weapon_Arrow_001__Mt_Arrow_001",
+          "vertices": 178,
+          "triangles": 136,
+          "referenced_vertices": 178,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.0278472900390625,
+              0.0543212890625
+            ],
+            [
+              -0.86083984375,
+              0.0855712890625
+            ],
+            [
+              -0.0470275916159153,
+              0.0470275841653347
+            ]
+          ],
+          "materials": [
+            "Weapon_Arrow_001__Mt_Arrow_001"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0
+    }
+  ],
+  "coordinate_convention": "Original source to Blender C=RotX(+90deg); FBX forward=-Z up=Y, meter scale1, source origin and bones preserved.",
+  "scope": "Five Link-equippable actors and referenced sheath/quiver/arrow models only; no Sage NPC/scarf variants. Native material behavior and gameplay are not reconstructed."
+}

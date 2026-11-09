@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Lsword_Off_Run.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Lsword_Off_RunInfo.json",
+    "sourceFbxSha256": "e19f0f171af592fe6fe46b1d4fff1ea2385af0c2d8c7d14e8d0b6b8b8e5ba556",
+    "sourceInfoSha256": "f34b154c9e4db8d1f61d90d3c41fc88069b599184665755c197da8129eb2959b",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Equip/Equip_Lsword_Off_Run.anim"
+}

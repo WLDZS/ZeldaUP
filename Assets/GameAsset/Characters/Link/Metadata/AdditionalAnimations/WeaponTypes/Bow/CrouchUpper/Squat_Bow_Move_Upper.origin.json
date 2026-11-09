@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Squat_Bow_Move_Upper.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Squat_Bow_Move_UpperInfo.json",
+    "sourceFbxSha256": "4fb79afe80b23766c06a1df5f4ec5d4e3b3ef42e6d33942947fb83ffd9b10d78",
+    "sourceInfoSha256": "86a27ad91af9de7f4f785513f654656d0ab9d968a93235e38c668d2fb315df96",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/CrouchUpper/Squat_Bow_Move_Upper.anim"
+}

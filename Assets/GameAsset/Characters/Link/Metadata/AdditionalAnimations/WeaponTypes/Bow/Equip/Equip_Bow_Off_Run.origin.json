@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Bow_Off_Run.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Bow_Off_RunInfo.json",
+    "sourceFbxSha256": "0d5bb1eb45ee7a0b40314c0d7bb6a9796d76b58b3eefa5a5b06369c7ad490776",
+    "sourceInfoSha256": "cd55f8d27cb2dc978506e5b6156414f00bd61b740ee145bc9e474c0d744787bf",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/Equip/Equip_Bow_Off_Run.anim"
+}

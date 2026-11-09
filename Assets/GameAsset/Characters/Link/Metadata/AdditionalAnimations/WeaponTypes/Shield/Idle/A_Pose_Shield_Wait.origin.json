@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_A_Pose_Shield_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/A_Pose_Shield_WaitInfo.json",
+    "sourceFbxSha256": "53f105dfdaf6521926ff49807b1b3ae7ef6fbebb33f131b3c62cacfa1ddf0f9c",
+    "sourceInfoSha256": "e730ebd926c9309f6dc3883e2a9be59b2a925a128c7e0dd169f51b8dd9ceb1ca",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Shield/Idle/A_Pose_Shield_Wait.anim"
+}

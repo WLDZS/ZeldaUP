@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Spear_Jump_Upper.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Spear_Jump_UpperInfo.json",
+    "sourceFbxSha256": "724c5943f58053b46246e51f625a803e7274593d4857617e950c66bf3b9fa709",
+    "sourceInfoSha256": "b11fdff5d224b0d1a523911b80f11b3ab2a2e1f9704bfd69f46c2f1f64e0a96e",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/MovementUpper/Spear_Jump_Upper.anim"
+}

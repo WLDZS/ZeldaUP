@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Nml_Wait_Land_Charge_Bow.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Nml_Wait_Land_Charge_BowInfo.json",
+    "sourceFbxSha256": "88c1bf7679eb071106001542890da67ac3e62a963142dc40750e0e81c7791586",
+    "sourceInfoSha256": "711a8b5919d16952a5e93c57830483097e8de40bf82dd678cccccd97a7484177",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/MovementUpper/Nml_Wait_Land_Charge_Bow.anim"
+}

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Lsword_Throw_Charge_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Lsword_Throw_Charge_WaitInfo.json",
+    "sourceFbxSha256": "eb52464a58ed02d391a72aa9e4310978bfe04d85b31afcbab8c84925fac0b6b4",
+    "sourceInfoSha256": "076bcd7a2412681e776c44a4ef62096e2041bdb97b1c9b483499cb70c19c72b5",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Throw/Lsword_Throw_Charge_Wait.anim"
+}

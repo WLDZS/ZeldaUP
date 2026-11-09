@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "position_tolerance_m": 1e-05,
+  "models": [
+    {
+      "name": "ScimitarOfTheSeven",
+      "meshes": 2,
+      "bones": 6,
+      "triangles": 752,
+      "max_vertex_distance_m": 1.547269334878365e-07,
+      "max_bone_distance_m": 1.466286101310172e-07,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "BoulderBreaker",
+      "meshes": 2,
+      "bones": 6,
+      "triangles": 1002,
+      "max_vertex_distance_m": 2.4586915969848633e-07,
+      "max_bone_distance_m": 2.4309520700335926e-07,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "LightscaleTrident",
+      "meshes": 2,
+      "bones": 9,
+      "triangles": 1710,
+      "max_vertex_distance_m": 3.6630908084589464e-07,
+      "max_bone_distance_m": 3.520399332046509e-07,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "GreatEagleBow",
+      "meshes": 2,
+      "bones": 15,
+      "triangles": 1719,
+      "max_vertex_distance_m": 1.448206603527069e-07,
+      "max_bone_distance_m": 1.6675990621492602e-06,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "Daybreaker",
+      "meshes": 1,
+      "bones": 6,
+      "triangles": 1176,
+      "max_vertex_distance_m": 6.006850128414953e-08,
+      "max_bone_distance_m": 3.111904105537562e-08,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "ScimitarOfTheSevenSheath",
+      "meshes": 1,
+      "bones": 1,
+      "triangles": 706,
+      "max_vertex_distance_m": 1.5739351511001587e-07,
+      "max_bone_distance_m": 0.0,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "BoulderBreakerSheath",
+      "meshes": 1,
+      "bones": 1,
+      "triangles": 376,
+      "max_vertex_distance_m": 7.450580596923828e-08,
+      "max_bone_distance_m": 0.0,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "LightscaleTridentSheath",
+      "meshes": 1,
+      "bones": 1,
+      "triangles": 370,
+      "max_vertex_distance_m": 1.684892652065173e-07,
+      "max_bone_distance_m": 0.0,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "GreatEagleBowQuiver",
+      "meshes": 5,
+      "bones": 5,
+      "triangles": 2848,
+      "max_vertex_distance_m": 8.024520781191313e-08,
+      "max_bone_distance_m": 0.0,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "NormalArrow",
+      "meshes": 1,
+      "bones": 1,
+      "triangles": 136,
+      "max_vertex_distance_m": 1.402486304868944e-07,
+      "max_bone_distance_m": 0.0,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    }
+  ]
+}

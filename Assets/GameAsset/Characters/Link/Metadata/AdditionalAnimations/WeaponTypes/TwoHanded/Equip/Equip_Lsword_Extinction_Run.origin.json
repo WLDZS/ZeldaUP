@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Lsword_Extinction_Run.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Lsword_Extinction_RunInfo.json",
+    "sourceFbxSha256": "fe0e062600df22d3a41b16e80a68eb8dd6d90e00ae622dbfac13458ccea7a780",
+    "sourceInfoSha256": "d52a35a5e2e45ec9fc5eadb705dd4d140bb6bf2b8db24c80fbe9e81005a81b78",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Equip/Equip_Lsword_Extinction_Run.anim"
+}

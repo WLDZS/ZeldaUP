@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Spear_Attack_Fall.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Spear_Attack_FallInfo.json",
+    "sourceFbxSha256": "ed71be11f7d5bae1662e3a20ba14b63308436ab6ca8fd1238c1914b22cbfc053",
+    "sourceInfoSha256": "87f944a1f3512dc4f0c14ee27263835230bfc2a7816f35aa7893fd0e0249357b",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/Attack/Aerial/Spear_Attack_Fall.anim"
+}

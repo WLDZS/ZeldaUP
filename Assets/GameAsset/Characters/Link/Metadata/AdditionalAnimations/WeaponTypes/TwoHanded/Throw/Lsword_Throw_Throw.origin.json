@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Lsword_Throw_Throw.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Lsword_Throw_ThrowInfo.json",
+    "sourceFbxSha256": "0aac8d8c8d9d96dc7c102f30d3f0f5957cb5f6dfe40015a4b1171abe43511719",
+    "sourceInfoSha256": "49b5e0219cc0986d5ea05db422f5fc31073afd45fdc534585e306add8cbed815",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Throw/Lsword_Throw_Throw.anim"
+}

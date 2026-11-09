@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Lsword_Guard_Hit.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Lsword_Guard_HitInfo.json",
+    "sourceFbxSha256": "0cd009a95e08030ec72f145c6f62d4fc5a93ca0df01e371c715e0f5a4a21f511",
+    "sourceInfoSha256": "a105e3788d8db1efc03ac66d6586c19bbc97285fd9e27a9dfcab73d7e88fa50b",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Guard/Lsword_Guard_Hit.anim"
+}

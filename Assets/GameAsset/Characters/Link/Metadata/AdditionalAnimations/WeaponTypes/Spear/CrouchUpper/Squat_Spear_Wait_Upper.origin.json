@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Squat_Spear_Wait_Upper.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Squat_Spear_Wait_UpperInfo.json",
+    "sourceFbxSha256": "36ed83ea10495d9b6c50574643b3b88a203be01c871115d7341ccc5327e05c37",
+    "sourceInfoSha256": "20ae30c2f0365dd486c785a6a1cfb9c537ff8a041c70244dd6a434f4023a9b9d",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/CrouchUpper/Squat_Spear_Wait_Upper.anim"
+}

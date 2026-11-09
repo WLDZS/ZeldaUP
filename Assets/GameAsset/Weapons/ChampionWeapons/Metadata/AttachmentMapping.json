@@ -1,0 +1,3260 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-09",
+  "scope": "Link player-equippable representatives and their ordinary accessories only",
+  "dictionarySource": {
+    "path": "work/romfs/Pack/ZsDic.pack.zs",
+    "bytes": 108344,
+    "sha256": "b3fe439759d4ea1786d1ab8c62b75d6f713ac65ebf35c7d734f2ddfcc7a931d3"
+  },
+  "weapons": [
+    {
+      "key": "ScimitarOfTheSeven",
+      "displayName": "七宝匕首",
+      "actor": "Weapon_Sword_052",
+      "type": "SmallSword",
+      "actorParentChain": [
+        {
+          "actor": "Weapon_Sword_052",
+          "member": "Actor/Weapon_Base.engine__actor__ActorParam.bgyml"
+        },
+        {
+          "actor": "Weapon_Sword_052",
+          "member": "Actor/Weapon_Sword_Base.engine__actor__ActorParam.bgyml"
+        },
+        {
+          "actor": "Weapon_Sword_052",
+          "member": "Actor/Weapon_Sword_Metal_Base.engine__actor__ActorParam.bgyml"
+        },
+        {
+          "actor": "Weapon_Sword_052",
+          "member": "Actor/Weapon_Sword_052.engine__actor__ActorParam.bgyml"
+        }
+      ],
+      "resolvedActorCategory": "Weapon",
+      "components": {
+        "ModelInfoRef": {
+          "reference": "Component/ModelInfo/Weapon_Sword_052.engine__component__ModelInfo.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Sword_052",
+              "member": "Component/ModelInfo/Weapon_Sword_052.engine__component__ModelInfo.bgyml"
+            }
+          ],
+          "resolved": {
+            "DebugModelScale": {
+              "X": 1.0,
+              "Y": 1.0,
+              "Z": 1.0
+            },
+            "FmdbName": "Weapon_Sword_052",
+            "ModelProjectName": "Weapon_Sword_052",
+            "ModelVariationAnims": [
+              {
+                "Fmab": "Work/Model/Weapon/Weapon_Sword_052/output/Dm_HighResolutionTex.fmab"
+              }
+            ]
+          }
+        },
+        "WeaponRef": {
+          "reference": "Component/WeaponParam/Weapon_Sword_052.game__component__WeaponParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Sword_052",
+              "member": "Component/WeaponParam/Default.game__component__WeaponParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Sword_052",
+              "member": "Component/WeaponParam/Weapon_Sword_Base.game__component__WeaponParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Sword_052",
+              "member": "Component/WeaponParam/Weapon_Sword_052.game__component__WeaponParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/DynamicEquipment.engine__component__BlackboardParamTable.gyml",
+            "HiddenMaterialGroupList": [
+              {
+                "GroupName": "G_ScraBuildHide_SmallSword",
+                "MaterialNameList": [
+                  "Mt_Blade_Hide",
+                  "Mt_Blade_Hide_Seal"
+                ]
+              }
+            ],
+            "MaxRecordExtraLife": 25,
+            "AngleOfPouchPop": {
+              "X": -45.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "ReplaceSheathNameBindZ": "Work/Actor/Weapon_Sheath_115.engine__actor__ActorParam.gyml",
+            "StandEquipRotOffset": {
+              "X": -83.0,
+              "Y": 180.0,
+              "Z": 0.0
+            },
+            "StandEquipTransOffset": {
+              "X": 0.0,
+              "Y": 0.38499999046325684,
+              "Z": -0.11150000244379044
+            },
+            "AttachMulAttackValue": 2.0,
+            "BaseAttack": 28,
+            "CrouchingRotateOffset": {
+              "X": 0.0,
+              "Y": 4.0,
+              "Z": -5.0
+            },
+            "CrouchingTransOffset": {
+              "X": -0.019999999552965164,
+              "Y": -0.029999999329447746,
+              "Z": 0.0
+            },
+            "DrawRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "DrawTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "EnemyDrawRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "EnemyDrawTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "EnemyEquipScale": 1.5,
+            "GuardBreakPower": 30,
+            "Impulse": 1500.0,
+            "ImpulseLarge": 1500.0,
+            "IsNotSupportedForScrabuild": false,
+            "IsThrowableWeapon": true,
+            "Level": 0,
+            "NPCDrawRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "NPCDrawTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "NPCSheathRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "NPCSheathTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "OneTouchSheathRotateOffset": {
+              "X": 0.0,
+              "Y": 10.0,
+              "Z": 0.0
+            },
+            "PlayerEquipScale": 1.0,
+            "Range": 1.600000023841858,
+            "ReplaceSheathName": "Work/Actor/Weapon_Sheath_050.engine__actor__ActorParam.gyml",
+            "RideRotateOffset": {
+              "X": 0.0,
+              "Y": 10.0,
+              "Z": 0.0
+            },
+            "RideTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "RotateOffsetAffectToBow": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": -4.0
+            },
+            "RotateOffsetAffectToShield": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "ScraSheathRotateOffsetShieldA": {
+              "X": -6.0,
+              "Y": -5.0,
+              "Z": 0.0
+            },
+            "ScraSheathRotateOffsetShieldC": {
+              "X": -8.0,
+              "Y": 0.0,
+              "Z": 1.5
+            },
+            "ScraSheathTransOffsetShieldA": {
+              "X": 0.0,
+              "Y": -0.03500000014901161,
+              "Z": 0.0
+            },
+            "ScraSheathTransOffsetShieldB": {
+              "X": 0.0,
+              "Y": -0.029999999329447746,
+              "Z": 0.0
+            },
+            "ScraSheathTransOffsetShieldC": {
+              "X": 0.03999999910593033,
+              "Y": -0.09780000150203705,
+              "Z": 0.0
+            },
+            "ScraSheathTransOffsetShieldW": {
+              "X": 0.0,
+              "Y": -0.029999999329447746,
+              "Z": 0.0
+            },
+            "ScraSheathTransOffsetShieldZ": {
+              "X": 0.0,
+              "Y": -0.04500000178813934,
+              "Z": 0.0
+            },
+            "SheathName": "Work/Actor/Weapon_Sheath_052.engine__actor__ActorParam.gyml",
+            "SheathRotateOffset": {
+              "X": 180.0,
+              "Y": 120.0,
+              "Z": 0.0
+            },
+            "SheathTransOffset": {
+              "X": 0.1599999964237213,
+              "Y": -0.014999999664723873,
+              "Z": -0.10000000149011612
+            },
+            "SubType": [
+              "AttachmentDamageUp"
+            ],
+            "ThrownAngularVelocity": 50.0,
+            "ThrownDistance": 5.0,
+            "ThrownRange": 5.0,
+            "ThrownSpeed": 1.0,
+            "TransOffsetAffectToBow": {
+              "X": -0.10000000149011612,
+              "Y": -0.009999999776482582,
+              "Z": -0.05999999865889549
+            },
+            "TransOffsetAffectToShield": {
+              "X": 0.0,
+              "Y": -0.029999999329447746,
+              "Z": 0.0
+            },
+            "WeaponType": "SmallSword"
+          }
+        },
+        "AnimationRef": {
+          "reference": "Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml"
+            }
+          ],
+          "resolved": {}
+        },
+        "AttachmentRef": {
+          "reference": "Component/AttachmentParam/Weapon_Sword_052.game__component__AttachmentParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/AttachmentParam/General.game__component__AttachmentParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Sword_052",
+              "member": "Component/AttachmentParam/Weapon_Sword_Base.game__component__AttachmentParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Sword_052",
+              "member": "Component/AttachmentParam/Weapon_Sword_052.game__component__AttachmentParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "AdditionalLifeForShield": 0,
+            "AdditionalLifeForWeapon": 0,
+            "AdditionalSubType": [
+              "ShieldSurfingslipperinessDown",
+              "ShieldBash",
+              "ShieldBashAnmChange"
+            ],
+            "AttachParamLSword_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.0,
+                "Y": 0.04602215066552162,
+                "Z": 1.0218970262326015e-17
+              }
+            },
+            "AttachParamShield": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 90.0,
+                "Z": 90.0
+              },
+              "TransOffset": {
+                "X": 0.06038907170295715,
+                "Y": 0.06623533368110657,
+                "Z": 7.44993667425433e-17
+              }
+            },
+            "AttachParamSpear_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 90.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.0,
+                "Y": 0.04602215066552162,
+                "Z": 1.0218970262326015e-17
+              }
+            },
+            "AttachParamSword_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.0,
+                "Y": 0.04602215066552162,
+                "Z": 1.0218970262326015e-17
+              }
+            },
+            "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/Attachment.engine__component__BlackboardParamTable.gyml",
+            "CommonName": "IronBall",
+            "IsOverrideDamageAttribute": true,
+            "IsUseCommonName": false,
+            "LifeConsumptionRate": 2.0,
+            "ReductionOfShootRange": "None",
+            "ReuseInitCoolTime": 40.0,
+            "SheathedScale": 1.0,
+            "AttachTransOffsetArrow": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 1.100000023841858
+            },
+            "IsEditAttachParamForArrow": true,
+            "ShieldBashDamage": 28,
+            "AdditionalDamage": 28
+          }
+        },
+        "ModelBindRef": {
+          "reference": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml"
+            }
+          ],
+          "resolved": {}
+        }
+      },
+      "model": {
+        "project": "Weapon_Sword_052",
+        "name": "Weapon_Sword_052",
+        "source": {
+          "path": "work/romfs/Model/Weapon_Sword_052.Weapon_Sword_052.bfres.mc",
+          "bytes": 13584,
+          "sha256": "434ae933778963bf563cfdbb4d2fa8c5d672a76e74902c1a1b6a5ca129a41772"
+        }
+      },
+      "equipmentOffsets": {
+        "StandEquipRotOffset": {
+          "X": -83.0,
+          "Y": 180.0,
+          "Z": 0.0
+        },
+        "StandEquipTransOffset": {
+          "X": 0.0,
+          "Y": 0.38499999046325684,
+          "Z": -0.11150000244379044
+        },
+        "CrouchingRotateOffset": {
+          "X": 0.0,
+          "Y": 4.0,
+          "Z": -5.0
+        },
+        "CrouchingTransOffset": {
+          "X": -0.019999999552965164,
+          "Y": -0.029999999329447746,
+          "Z": 0.0
+        },
+        "DrawRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "DrawTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EnemyDrawRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EnemyDrawTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EnemyEquipScale": 1.5,
+        "NPCDrawRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "NPCDrawTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "NPCSheathRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "NPCSheathTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "OneTouchSheathRotateOffset": {
+          "X": 0.0,
+          "Y": 10.0,
+          "Z": 0.0
+        },
+        "PlayerEquipScale": 1.0,
+        "RideRotateOffset": {
+          "X": 0.0,
+          "Y": 10.0,
+          "Z": 0.0
+        },
+        "RideTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "RotateOffsetAffectToBow": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": -4.0
+        },
+        "RotateOffsetAffectToShield": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "ScraSheathRotateOffsetShieldA": {
+          "X": -6.0,
+          "Y": -5.0,
+          "Z": 0.0
+        },
+        "ScraSheathRotateOffsetShieldC": {
+          "X": -8.0,
+          "Y": 0.0,
+          "Z": 1.5
+        },
+        "ScraSheathTransOffsetShieldA": {
+          "X": 0.0,
+          "Y": -0.03500000014901161,
+          "Z": 0.0
+        },
+        "ScraSheathTransOffsetShieldB": {
+          "X": 0.0,
+          "Y": -0.029999999329447746,
+          "Z": 0.0
+        },
+        "ScraSheathTransOffsetShieldC": {
+          "X": 0.03999999910593033,
+          "Y": -0.09780000150203705,
+          "Z": 0.0
+        },
+        "ScraSheathTransOffsetShieldW": {
+          "X": 0.0,
+          "Y": -0.029999999329447746,
+          "Z": 0.0
+        },
+        "ScraSheathTransOffsetShieldZ": {
+          "X": 0.0,
+          "Y": -0.04500000178813934,
+          "Z": 0.0
+        },
+        "SheathRotateOffset": {
+          "X": 180.0,
+          "Y": 120.0,
+          "Z": 0.0
+        },
+        "SheathTransOffset": {
+          "X": 0.1599999964237213,
+          "Y": -0.014999999664723873,
+          "Z": -0.10000000149011612
+        },
+        "TransOffsetAffectToBow": {
+          "X": -0.10000000149011612,
+          "Y": -0.009999999776482582,
+          "Z": -0.05999999865889549
+        },
+        "TransOffsetAffectToShield": {
+          "X": 0.0,
+          "Y": -0.029999999329447746,
+          "Z": 0.0
+        }
+      },
+      "relatedActors": {
+        "SheathName": "Weapon_Sheath_052",
+        "ReplaceSheathName": "Weapon_Sheath_050",
+        "ReplaceSheathNameBindZ": "Weapon_Sheath_115"
+      }
+    },
+    {
+      "key": "BoulderBreaker",
+      "displayName": "碎岩巨剑",
+      "actor": "Weapon_Lsword_054",
+      "type": "LargeSword",
+      "actorParentChain": [
+        {
+          "actor": "Weapon_Lsword_054",
+          "member": "Actor/Weapon_Base.engine__actor__ActorParam.bgyml"
+        },
+        {
+          "actor": "Weapon_Lsword_054",
+          "member": "Actor/Weapon_Lsword_Base.engine__actor__ActorParam.bgyml"
+        },
+        {
+          "actor": "Weapon_Lsword_054",
+          "member": "Actor/Weapon_Lsword_Metal_Base.engine__actor__ActorParam.bgyml"
+        },
+        {
+          "actor": "Weapon_Lsword_054",
+          "member": "Actor/Weapon_Lsword_054.engine__actor__ActorParam.bgyml"
+        }
+      ],
+      "resolvedActorCategory": "Weapon",
+      "components": {
+        "ModelInfoRef": {
+          "reference": "Component/ModelInfo/Weapon_Lsword_054.engine__component__ModelInfo.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Lsword_054",
+              "member": "Component/ModelInfo/Weapon_Lsword_054.engine__component__ModelInfo.bgyml"
+            }
+          ],
+          "resolved": {
+            "DebugModelScale": {
+              "X": 1.0,
+              "Y": 1.0,
+              "Z": 1.0
+            },
+            "FmdbName": "Weapon_Lsword_054",
+            "ModelProjectName": "Weapon_Lsword_054",
+            "ModelVariationAnims": [
+              {
+                "Fmab": "Work/Model/Weapon/Weapon_Lsword_054/output/Dm_HighResolutionTex.fmab"
+              }
+            ]
+          }
+        },
+        "WeaponRef": {
+          "reference": "Component/WeaponParam/Weapon_Lsword_054.game__component__WeaponParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Lsword_054",
+              "member": "Component/WeaponParam/Default.game__component__WeaponParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Lsword_054",
+              "member": "Component/WeaponParam/Weapon_Lsword_Base.game__component__WeaponParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Lsword_054",
+              "member": "Component/WeaponParam/Weapon_Lsword_054.game__component__WeaponParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/DynamicEquipment.engine__component__BlackboardParamTable.gyml",
+            "HiddenMaterialGroupList": [
+              {
+                "GroupName": "G_ScraBuildHide_LargeSword",
+                "MaterialNameList": [
+                  "Mt_Blade_Hide",
+                  "Mt_Blade_Hide_Seal"
+                ]
+              }
+            ],
+            "MaxRecordExtraLife": 25,
+            "AngleOfPouchPop": {
+              "X": -30.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "ReplaceSheathNameBindZ": "Work/Actor/Weapon_Sheath_115.engine__actor__ActorParam.gyml",
+            "StandEquipRotOffset": {
+              "X": -83.0,
+              "Y": 180.0,
+              "Z": 0.0
+            },
+            "StandEquipTransOffset": {
+              "X": 0.0,
+              "Y": 0.38499999046325684,
+              "Z": -0.11500000208616257
+            },
+            "BaseAttack": 40,
+            "CrouchingRotateOffset": {
+              "X": 0.0,
+              "Y": -3.0,
+              "Z": -5.0
+            },
+            "CrouchingTransOffset": {
+              "X": -0.10000000149011612,
+              "Y": -0.02500000037252903,
+              "Z": 0.0
+            },
+            "EnemyEquipScale": 1.7999999523162842,
+            "GuardBreakPower": 72,
+            "Impulse": 3000.0,
+            "ImpulseLarge": 3000.0,
+            "IsNotSupportedForScrabuild": false,
+            "IsThrowableWeapon": true,
+            "Level": 0,
+            "OneTouchSheathRotateOffset": {
+              "X": 0.0,
+              "Y": -13.5,
+              "Z": 0.0
+            },
+            "OneTouchSheathTransOffset": {
+              "X": -0.019999999552965164,
+              "Y": 0.0,
+              "Z": -0.03500000014901161
+            },
+            "PlayerEquipScale": 1.0,
+            "Range": 1.7999999523162842,
+            "RideRotateOffset": {
+              "X": 0.0,
+              "Y": -12.0,
+              "Z": -3.0
+            },
+            "RideTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "RotateOffsetAffectToBow": {
+              "X": 0.0,
+              "Y": 8.0,
+              "Z": 3.0
+            },
+            "RotateOffsetAffectToShield": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 5.0
+            },
+            "ScraDrawnAddRotOffsetShieldZ": {
+              "X": 3.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "ScraDrawnAddTransOffsetShieldZ": {
+              "X": 0.0,
+              "Y": 0.08799999952316284,
+              "Z": 0.0
+            },
+            "ScraSheathRotateOffsetShieldA": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 5.0
+            },
+            "ScraSheathRotateOffsetShieldB": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 5.0
+            },
+            "ScraSheathRotateOffsetShieldC": {
+              "X": -9.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "ScraSheathRotateOffsetShieldW": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 5.0
+            },
+            "ScraSheathRotateOffsetShieldZ": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 5.0
+            },
+            "ScraSheathTransOffsetShieldA": {
+              "X": 0.0,
+              "Y": -0.11999999731779099,
+              "Z": 0.0
+            },
+            "ScraSheathTransOffsetShieldB": {
+              "X": 0.0,
+              "Y": -0.11999999731779099,
+              "Z": 0.0
+            },
+            "ScraSheathTransOffsetShieldC": {
+              "X": 0.0,
+              "Y": -0.1550000011920929,
+              "Z": 0.0
+            },
+            "ScraSheathTransOffsetShieldW": {
+              "X": 0.0,
+              "Y": -0.11999999731779099,
+              "Z": 0.0
+            },
+            "ScraSheathTransOffsetShieldZ": {
+              "X": 0.0,
+              "Y": -0.11999999731779099,
+              "Z": 0.0
+            },
+            "SheathName": "Work/Actor/Weapon_Lsheath_054.engine__actor__ActorParam.gyml",
+            "SheathRotateOffset": {
+              "X": 2.0,
+              "Y": 60.0,
+              "Z": 180.0
+            },
+            "SheathTransOffset": {
+              "X": 0.1599999964237213,
+              "Y": -0.07000000029802322,
+              "Z": -0.10000000149011612
+            },
+            "SubType": [
+              "ShatterLevelUp",
+              "Blunt"
+            ],
+            "ThrownAngularVelocity": 50.0,
+            "ThrownDistance": 5.0,
+            "ThrownRange": 5.0,
+            "ThrownSpeed": 0.699999988079071,
+            "TransOffsetAffectToBow": {
+              "X": -0.05000000074505806,
+              "Y": 0.019999999552965164,
+              "Z": -0.05000000074505806
+            },
+            "TransOffsetAffectToShield": {
+              "X": 0.0,
+              "Y": -0.11999999731779099,
+              "Z": 0.0
+            },
+            "WeaponType": "LargeSword"
+          }
+        },
+        "AnimationRef": {
+          "reference": "Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml"
+            }
+          ],
+          "resolved": {}
+        },
+        "AttachmentRef": {
+          "reference": "Component/AttachmentParam/Weapon_Lsword_054.game__component__AttachmentParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/AttachmentParam/General.game__component__AttachmentParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Lsword_054",
+              "member": "Component/AttachmentParam/Weapon_Lsword_Base.game__component__AttachmentParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Lsword_054",
+              "member": "Component/AttachmentParam/Weapon_Lsword_054.game__component__AttachmentParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "AdditionalLifeForShield": 0,
+            "AdditionalLifeForWeapon": 0,
+            "AdditionalSubType": [
+              "Blunt",
+              "ShieldSurfingslipperinessDown",
+              "AtExpandLarge",
+              "ShieldBash",
+              "ShieldBashAnmChange",
+              "ShatterWeapon"
+            ],
+            "AttachParamLSword_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.0,
+                "Y": 0.3948518931865692,
+                "Z": 5.029141902923584e-08
+              }
+            },
+            "AttachParamShield": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": 90.0,
+                "Y": 90.0,
+                "Z": -90.0
+              },
+              "TransOffset": {
+                "X": 0.13101179897785187,
+                "Y": 0.08655925840139389,
+                "Z": 1.2103390102681646e-16
+              }
+            },
+            "AttachParamSpear_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 90.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.0,
+                "Y": 0.3948518931865692,
+                "Z": 5.029141902923584e-08
+              }
+            },
+            "AttachParamSword_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.0,
+                "Y": 0.3948518931865692,
+                "Z": 5.029141902923584e-08
+              }
+            },
+            "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/Attachment.engine__component__BlackboardParamTable.gyml",
+            "CommonName": "IronBall",
+            "IsOverrideDamageAttribute": true,
+            "IsUseCommonName": false,
+            "LifeConsumptionRate": 2.0,
+            "ReductionOfShootRange": "None",
+            "ReuseInitCoolTime": 40.0,
+            "SheathedScale": 1.0,
+            "AttachTransOffsetArrow": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 1.5499999523162842
+            },
+            "IsEditAttachParamForArrow": true,
+            "AdditionalDamage": 38,
+            "ShieldBashDamage": 38
+          }
+        },
+        "ModelBindRef": {
+          "reference": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml"
+            }
+          ],
+          "resolved": {}
+        }
+      },
+      "model": {
+        "project": "Weapon_Lsword_054",
+        "name": "Weapon_Lsword_054",
+        "source": {
+          "path": "work/romfs/Model/Weapon_Lsword_054.Weapon_Lsword_054.bfres.mc",
+          "bytes": 19184,
+          "sha256": "5cf2754c04f754b71fa6311213c08a5e6cf8e66a632ffee440e1611da07c4485"
+        }
+      },
+      "equipmentOffsets": {
+        "StandEquipRotOffset": {
+          "X": -83.0,
+          "Y": 180.0,
+          "Z": 0.0
+        },
+        "StandEquipTransOffset": {
+          "X": 0.0,
+          "Y": 0.38499999046325684,
+          "Z": -0.11500000208616257
+        },
+        "CrouchingRotateOffset": {
+          "X": 0.0,
+          "Y": -3.0,
+          "Z": -5.0
+        },
+        "CrouchingTransOffset": {
+          "X": -0.10000000149011612,
+          "Y": -0.02500000037252903,
+          "Z": 0.0
+        },
+        "EnemyEquipScale": 1.7999999523162842,
+        "OneTouchSheathRotateOffset": {
+          "X": 0.0,
+          "Y": -13.5,
+          "Z": 0.0
+        },
+        "OneTouchSheathTransOffset": {
+          "X": -0.019999999552965164,
+          "Y": 0.0,
+          "Z": -0.03500000014901161
+        },
+        "PlayerEquipScale": 1.0,
+        "RideRotateOffset": {
+          "X": 0.0,
+          "Y": -12.0,
+          "Z": -3.0
+        },
+        "RideTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "RotateOffsetAffectToBow": {
+          "X": 0.0,
+          "Y": 8.0,
+          "Z": 3.0
+        },
+        "RotateOffsetAffectToShield": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 5.0
+        },
+        "ScraDrawnAddRotOffsetShieldZ": {
+          "X": 3.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "ScraDrawnAddTransOffsetShieldZ": {
+          "X": 0.0,
+          "Y": 0.08799999952316284,
+          "Z": 0.0
+        },
+        "ScraSheathRotateOffsetShieldA": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 5.0
+        },
+        "ScraSheathRotateOffsetShieldB": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 5.0
+        },
+        "ScraSheathRotateOffsetShieldC": {
+          "X": -9.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "ScraSheathRotateOffsetShieldW": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 5.0
+        },
+        "ScraSheathRotateOffsetShieldZ": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 5.0
+        },
+        "ScraSheathTransOffsetShieldA": {
+          "X": 0.0,
+          "Y": -0.11999999731779099,
+          "Z": 0.0
+        },
+        "ScraSheathTransOffsetShieldB": {
+          "X": 0.0,
+          "Y": -0.11999999731779099,
+          "Z": 0.0
+        },
+        "ScraSheathTransOffsetShieldC": {
+          "X": 0.0,
+          "Y": -0.1550000011920929,
+          "Z": 0.0
+        },
+        "ScraSheathTransOffsetShieldW": {
+          "X": 0.0,
+          "Y": -0.11999999731779099,
+          "Z": 0.0
+        },
+        "ScraSheathTransOffsetShieldZ": {
+          "X": 0.0,
+          "Y": -0.11999999731779099,
+          "Z": 0.0
+        },
+        "SheathRotateOffset": {
+          "X": 2.0,
+          "Y": 60.0,
+          "Z": 180.0
+        },
+        "SheathTransOffset": {
+          "X": 0.1599999964237213,
+          "Y": -0.07000000029802322,
+          "Z": -0.10000000149011612
+        },
+        "TransOffsetAffectToBow": {
+          "X": -0.05000000074505806,
+          "Y": 0.019999999552965164,
+          "Z": -0.05000000074505806
+        },
+        "TransOffsetAffectToShield": {
+          "X": 0.0,
+          "Y": -0.11999999731779099,
+          "Z": 0.0
+        }
+      },
+      "relatedActors": {
+        "SheathName": "Weapon_Lsheath_054",
+        "ReplaceSheathNameBindZ": "Weapon_Sheath_115"
+      }
+    },
+    {
+      "key": "LightscaleTrident",
+      "displayName": "光鳞之枪",
+      "actor": "Weapon_Spear_050",
+      "type": "Spear",
+      "actorParentChain": [
+        {
+          "actor": "Weapon_Spear_050",
+          "member": "Actor/Weapon_Base.engine__actor__ActorParam.bgyml"
+        },
+        {
+          "actor": "Weapon_Spear_050",
+          "member": "Actor/Weapon_Spear_Base.engine__actor__ActorParam.bgyml"
+        },
+        {
+          "actor": "Weapon_Spear_050",
+          "member": "Actor/Weapon_Spear_Metal_Base.engine__actor__ActorParam.bgyml"
+        },
+        {
+          "actor": "Weapon_Spear_050",
+          "member": "Actor/Weapon_Spear_050.engine__actor__ActorParam.bgyml"
+        }
+      ],
+      "resolvedActorCategory": "Weapon",
+      "components": {
+        "ModelInfoRef": {
+          "reference": "Component/ModelInfo/Weapon_Spear_050.engine__component__ModelInfo.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Spear_050",
+              "member": "Component/ModelInfo/Weapon_Spear_050.engine__component__ModelInfo.bgyml"
+            }
+          ],
+          "resolved": {
+            "DebugModelScale": {
+              "X": 1.0,
+              "Y": 1.0,
+              "Z": 1.0
+            },
+            "FmdbName": "Weapon_Spear_050",
+            "ModelProjectName": "Weapon_Spear_050"
+          }
+        },
+        "WeaponRef": {
+          "reference": "Component/WeaponParam/Weapon_Spear_050.game__component__WeaponParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Spear_050",
+              "member": "Component/WeaponParam/Default.game__component__WeaponParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Spear_050",
+              "member": "Component/WeaponParam/Weapon_Spear_Base.game__component__WeaponParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Spear_050",
+              "member": "Component/WeaponParam/Weapon_Spear_050.game__component__WeaponParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/DynamicEquipment.engine__component__BlackboardParamTable.gyml",
+            "HiddenMaterialGroupList": [
+              {
+                "GroupName": "G_ScraBuildHide_Spear",
+                "MaterialNameList": [
+                  "Mt_Blade_Hide",
+                  "Mt_Blade_Hide_Seal"
+                ]
+              }
+            ],
+            "MaxRecordExtraLife": 25,
+            "AngleOfPouchPop": {
+              "X": -10.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "StandEquipRotOffset": {
+              "X": 0.0,
+              "Y": 97.0,
+              "Z": 90.0
+            },
+            "StandEquipTransOffset": {
+              "X": 0.0,
+              "Y": 0.19499999284744263,
+              "Z": -0.0949999988079071
+            },
+            "BaseAttack": 16,
+            "CrouchingRotateOffset": {
+              "X": 3.0,
+              "Y": 0.0,
+              "Z": -10.0
+            },
+            "CrouchingTransOffset": {
+              "X": -0.019999999552965164,
+              "Y": 0.10999999940395355,
+              "Z": -0.029999999329447746
+            },
+            "EnemyEquipScale": 2.0,
+            "GuardBreakPower": 18,
+            "Impulse": 2000.0,
+            "ImpulseLarge": 2000.0,
+            "IsNotSupportedForScrabuild": false,
+            "IsThrowableWeapon": true,
+            "Level": 0,
+            "LiftingAffectRotOffsetShield": {
+              "X": -3.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "LiftingAffectTransOffsetShield": {
+              "X": 0.0,
+              "Y": -0.029999999329447746,
+              "Z": 0.0
+            },
+            "LiftingSheathRotateOffset": {
+              "X": -38.0,
+              "Y": 1.5,
+              "Z": -90.0
+            },
+            "LiftingSheathTransOffset": {
+              "X": -0.6650000214576721,
+              "Y": 0.029999999329447746,
+              "Z": -0.6700000166893005
+            },
+            "NPCSheathTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "PlayerEquipScale": 1.0,
+            "Range": 5.0,
+            "RideRotateOffset": {
+              "X": 6.699999809265137,
+              "Y": 1.399999976158142,
+              "Z": -6.699999809265137
+            },
+            "RideTransOffset": {
+              "X": 0.02500000037252903,
+              "Y": 0.09000000357627869,
+              "Z": -0.09000000357627869
+            },
+            "RotateOffsetAffectToBow": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": -2.0
+            },
+            "RotateOffsetAffectToShield": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "ScraSheathRotateOffsetShieldC": {
+              "X": 1.0,
+              "Y": 0.0,
+              "Z": 3.0
+            },
+            "ScraSheathTransOffsetShieldA": {
+              "X": 0.0,
+              "Y": -0.019999999552965164,
+              "Z": 0.029999999329447746
+            },
+            "ScraSheathTransOffsetShieldB": {
+              "X": 0.0,
+              "Y": -0.019999999552965164,
+              "Z": 0.029999999329447746
+            },
+            "ScraSheathTransOffsetShieldC": {
+              "X": 0.0,
+              "Y": -0.06400000303983688,
+              "Z": 0.0
+            },
+            "ScraSheathTransOffsetShieldW": {
+              "X": 0.0,
+              "Y": -0.019999999552965164,
+              "Z": 0.029999999329447746
+            },
+            "ScraSheathTransOffsetShieldZ": {
+              "X": 0.0,
+              "Y": -0.019999999552965164,
+              "Z": 0.029999999329447746
+            },
+            "SheathName": "Work/Actor/Weapon_SpearSheath_028.engine__actor__ActorParam.gyml",
+            "SheathRotateOffset": {
+              "X": -60.0,
+              "Y": 1.0,
+              "Z": -90.0
+            },
+            "SheathTransOffset": {
+              "X": -0.8700000047683716,
+              "Y": 0.029999999329447746,
+              "Z": -0.3799999952316284
+            },
+            "SubType": [
+              "WaterDamageUp"
+            ],
+            "ThrownAngularVelocity": 100.0,
+            "ThrownDistance": 5.0,
+            "ThrownRange": 5.0,
+            "ThrownSpeed": 1.5,
+            "TransOffsetAffectToBow": {
+              "X": -0.019999999552965164,
+              "Y": -0.019999999552965164,
+              "Z": -0.019999999552965164
+            },
+            "TransOffsetAffectToShield": {
+              "X": 0.0,
+              "Y": -0.019999999552965164,
+              "Z": 0.029999999329447746
+            },
+            "WeaponType": "Spear"
+          }
+        },
+        "AnimationRef": {
+          "reference": "Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml"
+            }
+          ],
+          "resolved": {}
+        },
+        "AttachmentRef": {
+          "reference": "Component/AttachmentParam/Weapon_Spear_050.game__component__AttachmentParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/AttachmentParam/General.game__component__AttachmentParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Spear_050",
+              "member": "Component/AttachmentParam/Weapon_Spear_Base.game__component__AttachmentParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Spear_050",
+              "member": "Component/AttachmentParam/Weapon_Spear_050.game__component__AttachmentParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "AdditionalLifeForShield": 0,
+            "AdditionalLifeForWeapon": 0,
+            "AdditionalSubType": [
+              "ShieldSurfingslipperinessDown",
+              "AtExpandLarge",
+              "ShieldBash",
+              "ShieldBashAnmChange"
+            ],
+            "AttachParamLSword_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": -90.0,
+                "Z": -5.4292901012671646e-14
+              },
+              "TransOffset": {
+                "X": 0.0,
+                "Y": 0.14555850625038147,
+                "Z": 4.079055902348044e-18
+              }
+            },
+            "AttachParamShield": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 0.0,
+                "Z": 90.0
+              },
+              "TransOffset": {
+                "X": 0.3354783058166504,
+                "Y": 0.019999999552965164,
+                "Z": 7.354832741378903e-17
+              }
+            },
+            "AttachParamSpear_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.0,
+                "Y": 0.14555850625038147,
+                "Z": 4.079055902348044e-18
+              }
+            },
+            "AttachParamSword_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": -90.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.0,
+                "Y": 0.14555850625038147,
+                "Z": 4.079055902348044e-18
+              }
+            },
+            "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/Attachment.engine__component__BlackboardParamTable.gyml",
+            "CommonName": "IronBall",
+            "IsOverrideDamageAttribute": true,
+            "IsUseCommonName": false,
+            "LifeConsumptionRate": 2.0,
+            "ReductionOfShootRange": "None",
+            "ReuseInitCoolTime": 40.0,
+            "SheathedScale": 1.0,
+            "AttachTransOffsetArrow": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 1.25
+            },
+            "IsEditAttachParamForArrow": true,
+            "ShieldBashDamage": 22,
+            "AdditionalDamage": 22
+          }
+        },
+        "ModelBindRef": {
+          "reference": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml"
+            }
+          ],
+          "resolved": {}
+        }
+      },
+      "model": {
+        "project": "Weapon_Spear_050",
+        "name": "Weapon_Spear_050",
+        "source": {
+          "path": "work/romfs/Model/Weapon_Spear_050.Weapon_Spear_050.bfres.mc",
+          "bytes": 20071,
+          "sha256": "a9f315e8c0a112e3c559137fa3296aeae264f6f36fa5836fd746432352c8c070"
+        }
+      },
+      "equipmentOffsets": {
+        "StandEquipRotOffset": {
+          "X": 0.0,
+          "Y": 97.0,
+          "Z": 90.0
+        },
+        "StandEquipTransOffset": {
+          "X": 0.0,
+          "Y": 0.19499999284744263,
+          "Z": -0.0949999988079071
+        },
+        "CrouchingRotateOffset": {
+          "X": 3.0,
+          "Y": 0.0,
+          "Z": -10.0
+        },
+        "CrouchingTransOffset": {
+          "X": -0.019999999552965164,
+          "Y": 0.10999999940395355,
+          "Z": -0.029999999329447746
+        },
+        "EnemyEquipScale": 2.0,
+        "LiftingAffectRotOffsetShield": {
+          "X": -3.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "LiftingAffectTransOffsetShield": {
+          "X": 0.0,
+          "Y": -0.029999999329447746,
+          "Z": 0.0
+        },
+        "LiftingSheathRotateOffset": {
+          "X": -38.0,
+          "Y": 1.5,
+          "Z": -90.0
+        },
+        "LiftingSheathTransOffset": {
+          "X": -0.6650000214576721,
+          "Y": 0.029999999329447746,
+          "Z": -0.6700000166893005
+        },
+        "NPCSheathTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "PlayerEquipScale": 1.0,
+        "RideRotateOffset": {
+          "X": 6.699999809265137,
+          "Y": 1.399999976158142,
+          "Z": -6.699999809265137
+        },
+        "RideTransOffset": {
+          "X": 0.02500000037252903,
+          "Y": 0.09000000357627869,
+          "Z": -0.09000000357627869
+        },
+        "RotateOffsetAffectToBow": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": -2.0
+        },
+        "RotateOffsetAffectToShield": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "ScraSheathRotateOffsetShieldC": {
+          "X": 1.0,
+          "Y": 0.0,
+          "Z": 3.0
+        },
+        "ScraSheathTransOffsetShieldA": {
+          "X": 0.0,
+          "Y": -0.019999999552965164,
+          "Z": 0.029999999329447746
+        },
+        "ScraSheathTransOffsetShieldB": {
+          "X": 0.0,
+          "Y": -0.019999999552965164,
+          "Z": 0.029999999329447746
+        },
+        "ScraSheathTransOffsetShieldC": {
+          "X": 0.0,
+          "Y": -0.06400000303983688,
+          "Z": 0.0
+        },
+        "ScraSheathTransOffsetShieldW": {
+          "X": 0.0,
+          "Y": -0.019999999552965164,
+          "Z": 0.029999999329447746
+        },
+        "ScraSheathTransOffsetShieldZ": {
+          "X": 0.0,
+          "Y": -0.019999999552965164,
+          "Z": 0.029999999329447746
+        },
+        "SheathRotateOffset": {
+          "X": -60.0,
+          "Y": 1.0,
+          "Z": -90.0
+        },
+        "SheathTransOffset": {
+          "X": -0.8700000047683716,
+          "Y": 0.029999999329447746,
+          "Z": -0.3799999952316284
+        },
+        "TransOffsetAffectToBow": {
+          "X": -0.019999999552965164,
+          "Y": -0.019999999552965164,
+          "Z": -0.019999999552965164
+        },
+        "TransOffsetAffectToShield": {
+          "X": 0.0,
+          "Y": -0.019999999552965164,
+          "Z": 0.029999999329447746
+        }
+      },
+      "relatedActors": {
+        "SheathName": "Weapon_SpearSheath_028"
+      }
+    },
+    {
+      "key": "GreatEagleBow",
+      "displayName": "大鹫弓",
+      "actor": "Weapon_Bow_028",
+      "type": "Bow",
+      "actorParentChain": [
+        {
+          "actor": "Weapon_Bow_028",
+          "member": "Actor/Weapon_Bow_028.engine__actor__ActorParam.bgyml"
+        }
+      ],
+      "resolvedActorCategory": "Bow",
+      "components": {
+        "ModelInfoRef": {
+          "reference": "Component/ModelInfo/Weapon_Bow_129.engine__component__ModelInfo.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Bow_028",
+              "member": "Component/ModelInfo/Weapon_Bow_028.engine__component__ModelInfo.bgyml"
+            },
+            {
+              "actor": "Weapon_Bow_028",
+              "member": "Component/ModelInfo/Weapon_Bow_129.engine__component__ModelInfo.bgyml"
+            }
+          ],
+          "resolved": {
+            "DebugModelScale": {
+              "X": 1.0,
+              "Y": 1.0,
+              "Z": 1.0
+            },
+            "FmdbName": "Weapon_Bow_028_NoScarf",
+            "ModelProjectName": "Weapon_Bow_028"
+          }
+        },
+        "BowRef": {
+          "reference": "Component/BowParam/Weapon_Bow_028.game__component__BowParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Bow_028",
+              "member": "Component/BowParam/Default.game__component__BowParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Bow_028",
+              "member": "Component/BowParam/Weapon_Bow_028.game__component__BowParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/DynamicEquipment.engine__component__BlackboardParamTable.gyml",
+            "ArrowAcceleration": -0.10000000149011612,
+            "ArrowFallAcceleration": -0.20000000298023224,
+            "ArrowFallSpeed": 1.0,
+            "ArrowInitialSpeed": 4.5,
+            "ArrowTerminalSpeed": 3.0,
+            "AutoInterval": 0.0,
+            "AutoNum": 0,
+            "BaseAttack": 28,
+            "CriticalHitDamageRate": 2.0,
+            "CrouchingRotateOffset": {
+              "X": 0.0,
+              "Y": 7.0,
+              "Z": -3.0
+            },
+            "CrouchingTransOffset": {
+              "X": -0.029999999329447746,
+              "Y": -0.009999999776482582,
+              "Z": 0.0
+            },
+            "DrawRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "DrawTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "DrawingTime": 1.7999999523162842,
+            "EnemyDrawRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "EnemyDrawTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "EnemyEquipScale": 1.399999976158142,
+            "GravitationalAcceleration": -9.800000190734863,
+            "IsAutoBow": false,
+            "IsDisappearByRangeOver": false,
+            "IsLongRangeBow": false,
+            "IsRandomShot": false,
+            "IsRapidBow": false,
+            "IsShotBow": true,
+            "NPCDrawRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "NPCDrawTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "NPCSheathRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "NPCSheathTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "PlayerEquipScale": 1.0,
+            "QuiverName": "Work/Actor/Weapon_Quiver_001.engine__actor__ActorParam.gyml",
+            "Range": 40.0,
+            "RapidInterval": 0.0,
+            "RapidNum": 0,
+            "ReloadTime": 1.0,
+            "SheathRotateOffset": {
+              "X": -3.0,
+              "Y": -52.0,
+              "Z": -3.0
+            },
+            "SheathTransOffset": {
+              "X": -0.10000000149011612,
+              "Y": 0.0,
+              "Z": 0.05000000074505806
+            },
+            "ShotAngle": 3.0,
+            "ShotAngleFluctuation": 0.0,
+            "ShotInterval": 2.0,
+            "ShotNum": 3,
+            "SoundMaterial": "WoodWithMetal"
+          }
+        },
+        "AnimationRef": {
+          "reference": "Component/AnimationParam/Bow.engine__component__AnimationParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Bow_028",
+              "member": "Component/AnimationParam/Bow.engine__component__AnimationParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "AnimationResources": [
+              {
+                "ModelProjectName": "Weapon_Bow_Common_Animation"
+              }
+            ]
+          }
+        },
+        "ASInfoRef": {
+          "reference": "Component/ASInfo/Weapon_Bow.engine__component__ASInfo.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/ASInfo/Default.engine__component__ASInfo.bgyml"
+            },
+            {
+              "actor": "Weapon_Bow_028",
+              "member": "Component/ASInfo/Weapon_Bow.engine__component__ASInfo.bgyml"
+            }
+          ],
+          "resolved": {
+            "ConcurrentTagMax": 1,
+            "EnableInertialBlend": false,
+            "NumController": 2,
+            "NumEventBuffer": 1,
+            "NumExecuteEventNodeBuffer": 1,
+            "NumFrameController": 4,
+            "NumMaterialSlot": 1,
+            "NumParallelNode": 6,
+            "NumResultMaterial": 4,
+            "NumResultShape": 0,
+            "NumResultSkeletal": 8,
+            "NumSelfEventBuffer": 1,
+            "NumShapeSlot": 0,
+            "NumSkeltalSlot": 4,
+            "DefaultMorphFrame": 0.0
+          }
+        },
+        "AttachmentRef": {
+          "reference": "Component/AttachmentParam/Weapon_Bow_028.game__component__AttachmentParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/AttachmentParam/General.game__component__AttachmentParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Bow_028",
+              "member": "Component/AttachmentParam/Weapon_Bow_Base.game__component__AttachmentParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Bow_028",
+              "member": "Component/AttachmentParam/Weapon_Bow_028.game__component__AttachmentParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "AdditionalLifeForShield": 0,
+            "AdditionalLifeForWeapon": 0,
+            "AdditionalSubType": [
+              "Blunt",
+              "ShieldSurfingslipperinessDown",
+              "ShieldBashAnmChange"
+            ],
+            "AttachParamLSword_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 180.0,
+                "Z": 180.0
+              },
+              "TransOffset": {
+                "X": -0.15250949561595917,
+                "Y": 0.6742625832557678,
+                "Z": -2.436848938290598e-17
+              }
+            },
+            "AttachParamShield": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": 90.0,
+                "Y": 90.0,
+                "Z": -90.0
+              },
+              "TransOffset": {
+                "X": -0.09099999815225601,
+                "Y": 0.029999999329447746,
+                "Z": 0.0
+              }
+            },
+            "AttachParamSpear_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": 90.0,
+                "Y": 90.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.0,
+                "Y": 0.6808974146842957,
+                "Z": 0.15154559910297394
+              }
+            },
+            "AttachParamSword_": {
+              "BoneName": "Bind_W",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": 180.0,
+                "Z": 180.0
+              },
+              "TransOffset": {
+                "X": -0.15250949561595917,
+                "Y": 0.6742625832557678,
+                "Z": -2.436848938290598e-17
+              }
+            },
+            "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/Attachment.engine__component__BlackboardParamTable.gyml",
+            "CommonName": "IronBall",
+            "IsOverrideDamageAttribute": true,
+            "IsUseCommonName": false,
+            "LifeConsumptionRate": 2.0,
+            "ReductionOfShootRange": "None",
+            "ReuseInitCoolTime": 40.0,
+            "SheathedScale": 1.0,
+            "AttachRotateOffsetArrow": {
+              "X": 90.0,
+              "Y": -90.0,
+              "Z": 0.0
+            },
+            "AttachTransOffsetArrow": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.8500000238418579
+            },
+            "IsEditAttachParamForArrow": true,
+            "AdditionalDamage": 7
+          }
+        },
+        "ModelBindRef": {
+          "reference": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml"
+            }
+          ],
+          "resolved": {}
+        }
+      },
+      "model": {
+        "project": "Weapon_Bow_028",
+        "name": "Weapon_Bow_028_NoScarf",
+        "source": {
+          "path": "work/romfs/Model/Weapon_Bow_028.Weapon_Bow_028_NoScarf.bfres.mc",
+          "bytes": 31296,
+          "sha256": "ba2e1e13af7e1e0677f24fdd53daa30ff2a3f48ae2a645f50c5ba3dd10319eb7"
+        }
+      },
+      "equipmentOffsets": {
+        "CrouchingRotateOffset": {
+          "X": 0.0,
+          "Y": 7.0,
+          "Z": -3.0
+        },
+        "CrouchingTransOffset": {
+          "X": -0.029999999329447746,
+          "Y": -0.009999999776482582,
+          "Z": 0.0
+        },
+        "DrawRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "DrawTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EnemyDrawRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EnemyDrawTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EnemyEquipScale": 1.399999976158142,
+        "NPCDrawRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "NPCDrawTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "NPCSheathRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "NPCSheathTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "PlayerEquipScale": 1.0,
+        "SheathRotateOffset": {
+          "X": -3.0,
+          "Y": -52.0,
+          "Z": -3.0
+        },
+        "SheathTransOffset": {
+          "X": -0.10000000149011612,
+          "Y": 0.0,
+          "Z": 0.05000000074505806
+        }
+      },
+      "relatedActors": {
+        "QuiverName": "Weapon_Quiver_001"
+      }
+    },
+    {
+      "key": "Daybreaker",
+      "displayName": "七宝盾",
+      "actor": "Weapon_Shield_037",
+      "type": "Shield",
+      "actorParentChain": [
+        {
+          "actor": "Weapon_Shield_037",
+          "member": "Actor/Weapon_Shield_037.engine__actor__ActorParam.bgyml"
+        }
+      ],
+      "resolvedActorCategory": "Shield",
+      "components": {
+        "ModelInfoRef": {
+          "reference": "Component/ModelInfo/Weapon_Shield_037.engine__component__ModelInfo.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Shield_037",
+              "member": "Component/ModelInfo/Weapon_Shield_037.engine__component__ModelInfo.bgyml"
+            }
+          ],
+          "resolved": {
+            "DebugModelScale": {
+              "X": 1.0,
+              "Y": 1.0,
+              "Z": 1.0
+            },
+            "FmdbName": "Weapon_Shield_037",
+            "ModelProjectName": "Weapon_Shield_037"
+          }
+        },
+        "ShieldRef": {
+          "reference": "Component/ShieldParam/Weapon_Shield_037.game__component__ShieldParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "Weapon_Shield_037",
+              "member": "Component/ShieldParam/Default.game__component__ShieldParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Shield_037",
+              "member": "Component/ShieldParam/Weapon_Shield_037.game__component__ShieldParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/DynamicEquipment.engine__component__BlackboardParamTable.gyml",
+            "AngleOfPouchPop": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 116.0
+            },
+            "CrouchingRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": -5.0
+            },
+            "CrouchingTransOffset": {
+              "X": -0.029999999329447746,
+              "Y": -0.009999999776482582,
+              "Z": 0.0
+            },
+            "DrawRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "DrawTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "EnemyDrawRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "EnemyDrawTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "EnemyEquipScale": 1.5,
+            "GuardPower": 48,
+            "NPCDrawRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "NPCDrawTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "NPCSheathRotateOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "NPCSheathTransOffset": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "PlayerEquipScale": 1.0,
+            "Range": 0.5,
+            "ReflectionLevel": 0,
+            "SheathRotateOffset": {
+              "X": 0.0,
+              "Y": 120.0,
+              "Z": -5.0
+            },
+            "SheathTransOffset": {
+              "X": -0.12999999523162842,
+              "Y": 0.009999999776482582,
+              "Z": 0.20999999344348907
+            },
+            "ShieldSurfingDamageRatio": 0.5,
+            "ShieldSurfingFriction": 1.0,
+            "SubType": [
+              "Blunt"
+            ]
+          }
+        },
+        "AnimationRef": {
+          "reference": "Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml"
+            }
+          ],
+          "resolved": {}
+        },
+        "AttachmentRef": {
+          "reference": "Component/AttachmentParam/Weapon_Shield_037.game__component__AttachmentParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/AttachmentParam/General.game__component__AttachmentParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Shield_037",
+              "member": "Component/AttachmentParam/Weapon_Shield_Base.game__component__AttachmentParam.bgyml"
+            },
+            {
+              "actor": "Weapon_Shield_037",
+              "member": "Component/AttachmentParam/Weapon_Shield_037.game__component__AttachmentParam.bgyml"
+            }
+          ],
+          "resolved": {
+            "AdditionalLifeForShield": 0,
+            "AdditionalLifeForWeapon": 0,
+            "AdditionalSubType": [
+              "Blunt",
+              "GuardEnhance"
+            ],
+            "AttachParamLSword_": {
+              "BoneName": "Bind_C",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": -180.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.13600000739097595,
+                "Y": 0.19629409909248352,
+                "Z": 0.06576748192310333
+              }
+            },
+            "AttachParamShield": {
+              "BoneName": "Bind_C",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": 180.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": -0.0003147645911667496,
+                "Y": 0.009379221126437187,
+                "Z": 0.004784537013620138
+              }
+            },
+            "AttachParamSpear_": {
+              "BoneName": "Bind_C",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": 90.0,
+                "Y": -90.0,
+                "Z": -180.0
+              },
+              "TransOffset": {
+                "X": 0.06770765781402588,
+                "Y": 0.0018455400131642818,
+                "Z": -0.1366865038871765
+              }
+            },
+            "AttachParamSword_": {
+              "BoneName": "Bind_C",
+              "IsValid": true,
+              "RotateOffset": {
+                "X": -90.0,
+                "Y": -180.0,
+                "Z": 0.0
+              },
+              "TransOffset": {
+                "X": 0.13600000739097595,
+                "Y": 0.17486880719661713,
+                "Z": 0.06703899800777435
+              }
+            },
+            "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/Attachment.engine__component__BlackboardParamTable.gyml",
+            "CommonName": "IronBall",
+            "IsOverrideDamageAttribute": false,
+            "IsUseCommonName": false,
+            "LifeConsumptionRate": 2.0,
+            "ReductionOfShootRange": "None",
+            "ReuseInitCoolTime": 40.0,
+            "SheathedScale": 1.0,
+            "AttachRotateOffsetArrow": {
+              "X": -90.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "AttachTransOffsetArrow": {
+              "X": -0.20000000298023224,
+              "Y": 0.0,
+              "Z": 1.0
+            },
+            "IsEditAttachParamForArrow": true,
+            "AdditionalDamage": 12,
+            "OffsetPatternForLeftHand": "Pattern01"
+          }
+        },
+        "ModelBindRef": {
+          "reference": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml",
+          "parentChain": [
+            {
+              "actor": "ResidentCommon",
+              "member": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml"
+            }
+          ],
+          "resolved": {}
+        }
+      },
+      "model": {
+        "project": "Weapon_Shield_037",
+        "name": "Weapon_Shield_037",
+        "source": {
+          "path": "work/romfs/Model/Weapon_Shield_037.Weapon_Shield_037.bfres.mc",
+          "bytes": 18536,
+          "sha256": "62e85a86cd0163b10b9771826820e91b9a79bcf0416c95c3cd4e362109ad1f22"
+        }
+      },
+      "equipmentOffsets": {
+        "CrouchingRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": -5.0
+        },
+        "CrouchingTransOffset": {
+          "X": -0.029999999329447746,
+          "Y": -0.009999999776482582,
+          "Z": 0.0
+        },
+        "DrawRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "DrawTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EnemyDrawRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EnemyDrawTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EnemyEquipScale": 1.5,
+        "NPCDrawRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "NPCDrawTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "NPCSheathRotateOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "NPCSheathTransOffset": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "PlayerEquipScale": 1.0,
+        "SheathRotateOffset": {
+          "X": 0.0,
+          "Y": 120.0,
+          "Z": -5.0
+        },
+        "SheathTransOffset": {
+          "X": -0.12999999523162842,
+          "Y": 0.009999999776482582,
+          "Z": 0.20999999344348907
+        }
+      },
+      "relatedActors": {}
+    }
+  ],
+  "accessoryActors": [
+    {
+      "actor": "Weapon_Sheath_052",
+      "requestedBy": "Weapon_Sword_052",
+      "role": "SheathName",
+      "actorParentChain": [
+        {
+          "actor": "Weapon_Sheath_052",
+          "member": "Actor/Weapon_Sheath_052.engine__actor__ActorParam.bgyml"
+        }
+      ],
+      "modelInfoReference": "Component/ModelInfo/Weapon_Sheath_052.engine__component__ModelInfo.bgyml",
+      "modelInfoParentChain": [
+        {
+          "actor": "Weapon_Sheath_052",
+          "member": "Component/ModelInfo/Weapon_Sheath_052.engine__component__ModelInfo.bgyml"
+        }
+      ],
+      "modelInfo": {
+        "DebugModelScale": {
+          "X": 1.0,
+          "Y": 1.0,
+          "Z": 1.0
+        },
+        "FmdbName": "Weapon_Sheath_052",
+        "ModelProjectName": "Weapon_Sheath_052"
+      },
+      "model": {
+        "path": "work/romfs/Model/Weapon_Sheath_052.Weapon_Sheath_052.bfres.mc",
+        "bytes": 11180,
+        "sha256": "5bc342d55cd6fa276fb16906c7a3ebb5b2a5ff554964fe3da57a63fe06e18369"
+      }
+    },
+    {
+      "actor": "Weapon_Lsheath_054",
+      "requestedBy": "Weapon_Lsword_054",
+      "role": "SheathName",
+      "actorParentChain": [
+        {
+          "actor": "Weapon_Lsheath_054",
+          "member": "Actor/Weapon_Lsheath_054.engine__actor__ActorParam.bgyml"
+        }
+      ],
+      "modelInfoReference": "Component/ModelInfo/Weapon_Lsheath_054.engine__component__ModelInfo.bgyml",
+      "modelInfoParentChain": [
+        {
+          "actor": "Weapon_Lsheath_054",
+          "member": "Component/ModelInfo/Weapon_Lsheath_054.engine__component__ModelInfo.bgyml"
+        }
+      ],
+      "modelInfo": {
+        "DebugModelScale": {
+          "X": 1.0,
+          "Y": 1.0,
+          "Z": 1.0
+        },
+        "FmdbName": "Weapon_Lsheath_054",
+        "ModelProjectName": "Weapon_Lsheath_054",
+        "ModelVariationAnims": [
+          {
+            "Fmab": "Work/Model/Weapon/Weapon_Lsheath_054/output/Dm_HighResolutionTex.fmab"
+          }
+        ]
+      },
+      "model": {
+        "path": "work/romfs/Model/Weapon_Lsheath_054.Weapon_Lsheath_054.bfres.mc",
+        "bytes": 6862,
+        "sha256": "4920076f14f5e5626962babb1d88aeb4933136c7ebcbf5d989ba20650d7894ee"
+      }
+    },
+    {
+      "actor": "Weapon_SpearSheath_028",
+      "requestedBy": "Weapon_Spear_050",
+      "role": "SheathName",
+      "actorParentChain": [
+        {
+          "actor": "Weapon_SpearSheath_028",
+          "member": "Actor/Weapon_SpearSheath_028.engine__actor__ActorParam.bgyml"
+        }
+      ],
+      "modelInfoReference": "Component/ModelInfo/Weapon_SpearSheath_028.engine__component__ModelInfo.bgyml",
+      "modelInfoParentChain": [
+        {
+          "actor": "Weapon_SpearSheath_028",
+          "member": "Component/ModelInfo/Weapon_SpearSheath_028.engine__component__ModelInfo.bgyml"
+        }
+      ],
+      "modelInfo": {
+        "DebugModelScale": {
+          "X": 1.0,
+          "Y": 1.0,
+          "Z": 1.0
+        },
+        "FmdbName": "Weapon_SpearSheath_028",
+        "ModelProjectName": "Weapon_SpearSheath_028"
+      },
+      "model": {
+        "path": "work/romfs/Model/Weapon_SpearSheath_028.Weapon_SpearSheath_028.bfres.mc",
+        "bytes": 8629,
+        "sha256": "e643ae766ac86593d230684f6381175e4647fc5029a5228c31278d656e65e134"
+      }
+    },
+    {
+      "actor": "Weapon_Quiver_001",
+      "requestedBy": "Weapon_Bow_028",
+      "role": "QuiverName",
+      "actorParentChain": [
+        {
+          "actor": "Weapon_Quiver_001",
+          "member": "Actor/Weapon_Quiver_001.engine__actor__ActorParam.bgyml"
+        }
+      ],
+      "modelInfoReference": "Component/ModelInfo/Weapon_Quiver_001.engine__component__ModelInfo.bgyml",
+      "modelInfoParentChain": [
+        {
+          "actor": "Weapon_Quiver_001",
+          "member": "Component/ModelInfo/Weapon_Quiver_001.engine__component__ModelInfo.bgyml"
+        }
+      ],
+      "modelInfo": {
+        "DebugModelScale": {
+          "X": 1.0,
+          "Y": 1.0,
+          "Z": 1.0
+        },
+        "FmdbName": "Weapon_Quiver_001",
+        "ModelProjectName": "Weapon_Quiver_001"
+      },
+      "model": {
+        "path": "work/romfs/Model/Weapon_Quiver_001.Weapon_Quiver_001.bfres.mc",
+        "bytes": 39701,
+        "sha256": "9561a21350d76d0de38888aee420692c8b914ceecebf161b48b4b3380c330eab"
+      }
+    },
+    {
+      "actor": "NormalArrow",
+      "requestedBy": "Weapon_Bow_028",
+      "role": "ordinary_arrow",
+      "actorParentChain": [
+        {
+          "actor": "NormalArrow",
+          "member": "Actor/NormalArrow.engine__actor__ActorParam.bgyml"
+        }
+      ],
+      "modelInfoReference": "Component/ModelInfo/NormalArrow.engine__component__ModelInfo.bgyml",
+      "modelInfoParentChain": [
+        {
+          "actor": "NormalArrow",
+          "member": "Component/ModelInfo/NormalArrow.engine__component__ModelInfo.bgyml"
+        }
+      ],
+      "modelInfo": {
+        "DebugModelScale": {
+          "X": 1.0,
+          "Y": 1.0,
+          "Z": 1.0
+        },
+        "FmdbName": "Weapon_Arrow_001",
+        "ModelProjectName": "Weapon_Arrow_001"
+      },
+      "model": {
+        "path": "work/romfs/Model/Weapon_Arrow_001.Weapon_Arrow_001.bfres.mc",
+        "bytes": 4464,
+        "sha256": "18735413c0bcd9aba6896f72cd37f4c04c167078895317e7b948de627b5c0dcf"
+      }
+    }
+  ],
+  "playerEquipment": {
+    "parentChain": [
+      {
+        "actor": "ResidentCommon",
+        "member": "Component/EquipmentUserParam/Default.game__component__EquipmentUserParam.bgyml"
+      },
+      {
+        "actor": "Player",
+        "member": "Component/EquipmentUserParam/Player.game__component__EquipmentUserParam.bgyml"
+      }
+    ],
+    "resolvedExplicitFields": {
+      "SubToolEquippedBoneName": "",
+      "ToolEquippedBoneName": "",
+      "AccessoryBindBoneName3": "Pod_C",
+      "AccessoryBindBoneName4": "Pod_C",
+      "ArrowHoldBoneName": "Weapon_R",
+      "HelmetEquippedBoneName": "",
+      "IsQuiverUser": true,
+      "IsSheathUser": true,
+      "ShieldSheathedBoneName": "Pod_A",
+      "SubWeaponEquippedBoneName": ""
+    },
+    "notSerializedInInspectedChain": [
+      "WeaponEquippedBoneName",
+      "BowEquippedBoneName",
+      "ShieldEquippedBoneName",
+      "WeaponSheathedBoneName",
+      "BowSheathedBoneName",
+      "QuiverSheathedBoneName"
+    ]
+  },
+  "pouchActorInfo": {
+    "source": {
+      "path": "work/romfs/RSDB/PouchActorInfo.Product.100.rstbl.byml.zs",
+      "bytes": 30513,
+      "sha256": "45f71ddcedf73c8c96c96ae8c93a611daa8c53b533d2c042fa32b60bb71ce077"
+    },
+    "selectedRows": [
+      {
+        "BowQuiverName": "Work/Actor/Weapon_Quiver_001.engine__actor__ActorParam.gyml",
+        "BowShotNum": 3,
+        "BundleActorNum": 1,
+        "BuyingPrice": 380,
+        "EquipmentPerformance": 28,
+        "PouchCategory": "Bow",
+        "PouchGetType": "Medium",
+        "PouchSpecialDeal": "None",
+        "PouchUseType": "EatFood",
+        "SellingPrice": 120,
+        "WeaponType": "Bow",
+        "__RowId": "Weapon_Bow_028"
+      },
+      {
+        "AttachMulAttackValue": 1.0,
+        "BundleActorNum": 1,
+        "DynamicEquipmentPopRot": {
+          "X": -30.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EquipmentPerformance": 40,
+        "MaxRecordExtraLife": 25,
+        "PouchCategory": "Weapon",
+        "PouchGetType": "Medium",
+        "PouchSpecialDeal": "None",
+        "PouchUseType": "EatFood",
+        "WeaponReplaceSheathNameBindZ": "Work/Actor/Weapon_Sheath_115.engine__actor__ActorParam.gyml",
+        "WeaponSheathName": "Work/Actor/Weapon_Lsheath_054.engine__actor__ActorParam.gyml",
+        "WeaponSubType": "ShatterLevelUp,Blunt",
+        "WeaponType": "LargeSword",
+        "__RowId": "Weapon_Lsword_054"
+      },
+      {
+        "AttachMulGuardValue": 1.0,
+        "BundleActorNum": 1,
+        "BuyingPrice": 390,
+        "DynamicEquipmentPopRot": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 116.0
+        },
+        "EquipmentPerformance": 48,
+        "PouchCategory": "Shield",
+        "PouchGetType": "Medium",
+        "PouchSpecialDeal": "None",
+        "PouchUseType": "EatFood",
+        "SellingPrice": 98,
+        "__RowId": "Weapon_Shield_037"
+      },
+      {
+        "AttachMulAttackValue": 1.0,
+        "BundleActorNum": 1,
+        "DynamicEquipmentPopRot": {
+          "X": -10.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EquipmentPerformance": 16,
+        "MaxRecordExtraLife": 25,
+        "PouchCategory": "Weapon",
+        "PouchGetType": "Medium",
+        "PouchSpecialDeal": "None",
+        "PouchUseType": "EatFood",
+        "WeaponSheathName": "Work/Actor/Weapon_SpearSheath_028.engine__actor__ActorParam.gyml",
+        "WeaponSubType": "WaterDamageUp",
+        "WeaponType": "Spear",
+        "__RowId": "Weapon_Spear_050"
+      },
+      {
+        "AttachMulAttackValue": 2.0,
+        "BundleActorNum": 1,
+        "DynamicEquipmentPopRot": {
+          "X": -45.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "EquipmentPerformance": 28,
+        "MaxRecordExtraLife": 25,
+        "PouchCategory": "Weapon",
+        "PouchGetType": "Medium",
+        "PouchSpecialDeal": "None",
+        "PouchUseType": "EatFood",
+        "WeaponReplaceSheathName": "Work/Actor/Weapon_Sheath_050.engine__actor__ActorParam.gyml",
+        "WeaponReplaceSheathNameBindZ": "Work/Actor/Weapon_Sheath_115.engine__actor__ActorParam.gyml",
+        "WeaponSheathName": "Work/Actor/Weapon_Sheath_052.engine__actor__ActorParam.gyml",
+        "WeaponSubType": "AttachmentDamageUp",
+        "WeaponType": "SmallSword",
+        "__RowId": "Weapon_Sword_052"
+      }
+    ]
+  },
+  "modelAnimationSources": [
+    {
+      "path": "work/romfs/Model/Weapon_Bow_028.anim.bfres.zs",
+      "bytes": 2715,
+      "sha256": "c19ed89e620ba605af2385debabf113c9fb358546ce936f73b241337eecc148c"
+    },
+    {
+      "path": "work/romfs/Model/Weapon_Bow_Common_Animation.anim.bfres.zs",
+      "bytes": 2998,
+      "sha256": "c41bd249a09690fcf8cd17c5f7a438ede3c864119ca4d0a4a9f6fdda06df4243"
+    },
+    {
+      "path": "work/romfs/Model/Weapon_Lsheath_054.anim.bfres.zs",
+      "bytes": 501,
+      "sha256": "ecab7b71226c673e799f3e417e34ef3d4c6990b4de51d1390906ccdbf21f44a6"
+    },
+    {
+      "path": "work/romfs/Model/Weapon_Lsword_054.anim.bfres.zs",
+      "bytes": 617,
+      "sha256": "2868e710d842eb3454c6bce62947fb6855f47b19979bb243e6df6444ee639147"
+    },
+    {
+      "path": "work/romfs/Model/Weapon_Quiver_001.anim.bfres.zs",
+      "bytes": 277,
+      "sha256": "f1f4612a494abfe2120f9458e51e828a942bd0b029fd003a399c54f49f4c0d3b"
+    },
+    {
+      "path": "work/romfs/Model/Weapon_Sword_052.anim.bfres.zs",
+      "bytes": 614,
+      "sha256": "08e7a9db08b0347d98624649d92af0908f4bdb5d790fa9edad838ae44c9b108c"
+    }
+  ],
+  "archives": [
+    {
+      "path": "work/romfs/Pack/Actor/NormalArrow.pack.zs",
+      "bytes": 4839,
+      "sha256": "3d4eace4cba7ebd180b7d8e31cffb8adf48b340e53a724054f5a8de60af79735",
+      "decodedSha256": "23b98b068323b46b4af079f1395c190e5a8db243f1863b00d79fa82ae1308a88",
+      "memberCount": 47,
+      "dictionaryId": 3,
+      "actor": "NormalArrow"
+    },
+    {
+      "path": "work/romfs/Pack/Actor/Player.pack.zs",
+      "bytes": 168730,
+      "sha256": "04864dc9adbd4fd7cc26094e409899f65df3a99fd1a8871bed17f4db093a18e4",
+      "decodedSha256": "2e406f99ea835f684241f68f9d86c56b59b74d7a90d162692783dc4d755d604e",
+      "memberCount": 332,
+      "dictionaryId": 3,
+      "actor": "Player"
+    },
+    {
+      "path": "work/romfs/Pack/ResidentCommon.pack.zs",
+      "bytes": 54378,
+      "sha256": "b53421eae4d260e3140ba5e31977610a7ea12aae94a0937deb32bec490f1491d",
+      "decodedSha256": "42be8c9c92185acad05e20c36ba3862a39283da700b7e1d8eee5cf8275bf2d50",
+      "memberCount": 204,
+      "dictionaryId": 3,
+      "actor": "ResidentCommon"
+    },
+    {
+      "path": "work/romfs/Pack/Actor/Weapon_Bow_028.pack.zs",
+      "bytes": 5000,
+      "sha256": "a816669fc5ce0d2a56a16443c49a7631c5554846092693b9d12a1e669e5dbe6e",
+      "decodedSha256": "2b6ab5c553a019fe255f6d80f2ba52455e23223068d437895a9b1d21c6987cf3",
+      "memberCount": 39,
+      "dictionaryId": 3,
+      "actor": "Weapon_Bow_028"
+    },
+    {
+      "path": "work/romfs/Pack/Actor/Weapon_Lsheath_054.pack.zs",
+      "bytes": 618,
+      "sha256": "7f2d67ae375a3467135915f0803294bc3eef9f46d12eb00dde3a39f663119a34",
+      "decodedSha256": "2b3f0ac7597a951da2a4d1dd89a29720e2751067593b0d7a001441de44407491",
+      "memberCount": 8,
+      "dictionaryId": 3,
+      "actor": "Weapon_Lsheath_054"
+    },
+    {
+      "path": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "bytes": 6532,
+      "sha256": "2347d66cbafbe2538ced23a73b8275b7e52cf3b82961b19181d8039cbaea007b",
+      "decodedSha256": "63d944ed2bfa939c4d87798da7bd3769de93f769ba41c3714a627a69fba13230",
+      "memberCount": 39,
+      "dictionaryId": 3,
+      "actor": "Weapon_Lsword_054"
+    },
+    {
+      "path": "work/romfs/Pack/Actor/Weapon_Quiver_001.pack.zs",
+      "bytes": 1647,
+      "sha256": "73889e03e0fba452b48b02d1887133216a07a51a67c4f213544c81c85ae3a6c2",
+      "decodedSha256": "8f19e0ebbcad0be45ab9e7e16a529cf99c16250d3024692b36739a5b5431e726",
+      "memberCount": 9,
+      "dictionaryId": 3,
+      "actor": "Weapon_Quiver_001"
+    },
+    {
+      "path": "work/romfs/Pack/Actor/Weapon_Sheath_052.pack.zs",
+      "bytes": 476,
+      "sha256": "e02ffffd30b4f538a0acbcb2c1877b4541ce852155c23ae36006de066a3b472e",
+      "decodedSha256": "67e63d0e9d47bb9e0d1ecd1d5cc14cfa25a89fbd4c8136b1760c9a73ba26ac89",
+      "memberCount": 7,
+      "dictionaryId": 3,
+      "actor": "Weapon_Sheath_052"
+    },
+    {
+      "path": "work/romfs/Pack/Actor/Weapon_Shield_037.pack.zs",
+      "bytes": 4785,
+      "sha256": "b0715ae92ad759099478b97baa21be49d4c07d1209ef072bf377dfbd3fea3eb0",
+      "decodedSha256": "3432fb8e4250b68b63d053fae8e5385a4e3b58f4bd77b5469f893c82b4777d9e",
+      "memberCount": 37,
+      "dictionaryId": 3,
+      "actor": "Weapon_Shield_037"
+    },
+    {
+      "path": "work/romfs/Pack/Actor/Weapon_SpearSheath_028.pack.zs",
+      "bytes": 485,
+      "sha256": "31fae65529347efb23db7218fcce828364499aaf1c33a87f148c7c8842879107",
+      "decodedSha256": "7602dd3940aaa051018c06118b2f5c2ee73a90283083a366c37e630577d1a336",
+      "memberCount": 7,
+      "dictionaryId": 3,
+      "actor": "Weapon_SpearSheath_028"
+    },
+    {
+      "path": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "bytes": 15059,
+      "sha256": "4800d7c6e1ec3e72e719b49d6d664f9f0f788fba7e5183b7f57657892863e0b5",
+      "decodedSha256": "bfad37b3cba6908376325e4e63f42e1b836b41a56f8ea0ea7eccb56746453218",
+      "memberCount": 43,
+      "dictionaryId": 3,
+      "actor": "Weapon_Spear_050"
+    },
+    {
+      "path": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "bytes": 6548,
+      "sha256": "3071761dbb77d179e8ece915c895c158f7e776d5dafa0dc72ae485bb7b7312a1",
+      "decodedSha256": "f4e8365ee288c7b36f59baafe5bc3d1c678ef9c0dfcfd0d08a6af455f4e74786",
+      "memberCount": 39,
+      "dictionaryId": 3,
+      "actor": "Weapon_Sword_052"
+    }
+  ],
+  "resources": [
+    {
+      "actor": "Weapon_Sword_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "member": "Actor/Weapon_Sword_052.engine__actor__ActorParam.bgyml",
+      "bytes": 1612,
+      "sha256": "1284a2d5569ecc6963aaae285d51f8aee26060c561eff01e0b345d16c48fc9f2",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sword_052/Actor/Weapon_Sword_052.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sword_052/Actor/Weapon_Sword_052.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sword_052/Actor/Weapon_Sword_052.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sword_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "member": "Actor/Weapon_Sword_Metal_Base.engine__actor__ActorParam.bgyml",
+      "bytes": 468,
+      "sha256": "e28406919ff1eaaa39a9cff43bfee0a172b4e8e9f97aea9390139e9eeb165ec3",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sword_052/Actor/Weapon_Sword_Metal_Base.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sword_052/Actor/Weapon_Sword_Metal_Base.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sword_052/Actor/Weapon_Sword_Metal_Base.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sword_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "member": "Actor/Weapon_Sword_Base.engine__actor__ActorParam.bgyml",
+      "bytes": 556,
+      "sha256": "fcfee44773a81444163aaddaf3b74b95a80e1a93399a06646aab99120d6e4b63",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sword_052/Actor/Weapon_Sword_Base.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sword_052/Actor/Weapon_Sword_Base.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sword_052/Actor/Weapon_Sword_Base.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sword_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "member": "Actor/Weapon_Base.engine__actor__ActorParam.bgyml",
+      "bytes": 3560,
+      "sha256": "a0c8b0acc91fec934f6c70b04f6d64f1d91f14ff836d93b7e2efb48d8c9c642a",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sword_052/Actor/Weapon_Base.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sword_052/Actor/Weapon_Base.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sword_052/Actor/Weapon_Base.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sword_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "member": "Component/AttachmentParam/Weapon_Sword_052.game__component__AttachmentParam.bgyml",
+      "bytes": 696,
+      "sha256": "f5e92b1977b41d3aa5446dd2a9dd48d1fec2f91542dcb6e8cc4e4b53d36eafe2",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sword_052/Component/AttachmentParam/Weapon_Sword_052.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sword_052/Component/AttachmentParam/Weapon_Sword_052.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sword_052/Component/AttachmentParam/Weapon_Sword_052.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sword_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "member": "Component/AttachmentParam/Weapon_Sword_Base.game__component__AttachmentParam.bgyml",
+      "bytes": 940,
+      "sha256": "7a980defac604c94ead1a6d987687cc31064f4a19d3a3115ff3b6237ae7761c3",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sword_052/Component/AttachmentParam/Weapon_Sword_Base.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sword_052/Component/AttachmentParam/Weapon_Sword_Base.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sword_052/Component/AttachmentParam/Weapon_Sword_Base.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sword_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "member": "Component/ModelInfo/Weapon_Sword_052.engine__component__ModelInfo.bgyml",
+      "bytes": 324,
+      "sha256": "456d86bd56605bb745c7d637a3df150f6fcfee123ca8cafea72d6317d93f4ecf",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sword_052/Component/ModelInfo/Weapon_Sword_052.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sword_052/Component/ModelInfo/Weapon_Sword_052.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sword_052/Component/ModelInfo/Weapon_Sword_052.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sword_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "member": "Component/WeaponParam/Default.game__component__WeaponParam.bgyml",
+      "bytes": 544,
+      "sha256": "ec531dbe698cc59a6b3c4eb2c5386b55530ba9c31aad183583ca86a6a431a10a",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sword_052/Component/WeaponParam/Default.game__component__WeaponParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sword_052/Component/WeaponParam/Default.game__component__WeaponParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sword_052/Component/WeaponParam/Default.game__component__WeaponParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sword_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "member": "Component/WeaponParam/Weapon_Sword_052.game__component__WeaponParam.bgyml",
+      "bytes": 2480,
+      "sha256": "6c59a89d31d9f2f98ef26c330e2fab3417b14bd54121e9d690c1ccc0308fe4ed",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sword_052/Component/WeaponParam/Weapon_Sword_052.game__component__WeaponParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sword_052/Component/WeaponParam/Weapon_Sword_052.game__component__WeaponParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sword_052/Component/WeaponParam/Weapon_Sword_052.game__component__WeaponParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sword_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sword_052.pack.zs",
+      "member": "Component/WeaponParam/Weapon_Sword_Base.game__component__WeaponParam.bgyml",
+      "bytes": 620,
+      "sha256": "871a74dcb9dbeb2f14063e83954de03fe9936ac9f6d78eef07c3de9ac02c6cbc",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sword_052/Component/WeaponParam/Weapon_Sword_Base.game__component__WeaponParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sword_052/Component/WeaponParam/Weapon_Sword_Base.game__component__WeaponParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sword_052/Component/WeaponParam/Weapon_Sword_Base.game__component__WeaponParam.bgyml.json"
+    },
+    {
+      "actor": "ResidentCommon",
+      "archive": "work/romfs/Pack/ResidentCommon.pack.zs",
+      "member": "Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml",
+      "bytes": 20,
+      "sha256": "772db48fa359cb08355688946e8d0eb21fee33b280342360deb3edc6b94e0552",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/ResidentCommon/Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/ResidentCommon/Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml",
+      "sourceJson": "Sources/Attachments/ResidentCommon/Component/AnimationParam/EquipItemCommon.engine__component__AnimationParam.bgyml.json"
+    },
+    {
+      "actor": "ResidentCommon",
+      "archive": "work/romfs/Pack/ResidentCommon.pack.zs",
+      "member": "Component/AttachmentParam/General.game__component__AttachmentParam.bgyml",
+      "bytes": 832,
+      "sha256": "d3b4737dd6eb6a7fd225f3ee722ab24f0c743516ac3323aabe900f12fb97bd6e",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/ResidentCommon/Component/AttachmentParam/General.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/ResidentCommon/Component/AttachmentParam/General.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/ResidentCommon/Component/AttachmentParam/General.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "ResidentCommon",
+      "archive": "work/romfs/Pack/ResidentCommon.pack.zs",
+      "member": "Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml",
+      "bytes": 20,
+      "sha256": "772db48fa359cb08355688946e8d0eb21fee33b280342360deb3edc6b94e0552",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/ResidentCommon/Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/ResidentCommon/Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml",
+      "sourceJson": "Sources/Attachments/ResidentCommon/Component/ModelBindParam/EquipmentCommon.engine__component__ModelBindParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sheath_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sheath_052.pack.zs",
+      "member": "Actor/Weapon_Sheath_052.engine__actor__ActorParam.bgyml",
+      "bytes": 1408,
+      "sha256": "90011c7b28f53d79873e01997a754f4a351d5308d070f9e91beab9691e27a91b",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sheath_052/Actor/Weapon_Sheath_052.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sheath_052/Actor/Weapon_Sheath_052.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sheath_052/Actor/Weapon_Sheath_052.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Sheath_052",
+      "archive": "work/romfs/Pack/Actor/Weapon_Sheath_052.pack.zs",
+      "member": "Component/ModelInfo/Weapon_Sheath_052.engine__component__ModelInfo.bgyml",
+      "bytes": 184,
+      "sha256": "8b8670a365e72bac665a9ec37ea95b3847cb13bbf0b59b00dbb521b9e930e02b",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Sheath_052/Component/ModelInfo/Weapon_Sheath_052.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Sheath_052/Component/ModelInfo/Weapon_Sheath_052.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Sheath_052/Component/ModelInfo/Weapon_Sheath_052.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsword_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "member": "Actor/Weapon_Lsword_054.engine__actor__ActorParam.bgyml",
+      "bytes": 1528,
+      "sha256": "23fcd44cdabad8cdc3d669895716a3890844d7551797cb4cfc4f68efb1050b16",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsword_054/Actor/Weapon_Lsword_054.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsword_054/Actor/Weapon_Lsword_054.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsword_054/Actor/Weapon_Lsword_054.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsword_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "member": "Actor/Weapon_Lsword_Metal_Base.engine__actor__ActorParam.bgyml",
+      "bytes": 564,
+      "sha256": "dde3b321a84e70945da2e4b7ce9b1b056de7286846f2ca596384289e43aad2c5",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsword_054/Actor/Weapon_Lsword_Metal_Base.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsword_054/Actor/Weapon_Lsword_Metal_Base.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsword_054/Actor/Weapon_Lsword_Metal_Base.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsword_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "member": "Actor/Weapon_Lsword_Base.engine__actor__ActorParam.bgyml",
+      "bytes": 552,
+      "sha256": "2fd7da50be70e08e551dc28f3349a8cb7c33a322d86a1914f865439662245f62",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsword_054/Actor/Weapon_Lsword_Base.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsword_054/Actor/Weapon_Lsword_Base.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsword_054/Actor/Weapon_Lsword_Base.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsword_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "member": "Actor/Weapon_Base.engine__actor__ActorParam.bgyml",
+      "bytes": 3560,
+      "sha256": "a0c8b0acc91fec934f6c70b04f6d64f1d91f14ff836d93b7e2efb48d8c9c642a",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsword_054/Actor/Weapon_Base.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsword_054/Actor/Weapon_Base.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsword_054/Actor/Weapon_Base.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsword_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "member": "Component/AttachmentParam/Weapon_Lsword_054.game__component__AttachmentParam.bgyml",
+      "bytes": 760,
+      "sha256": "6d40313c4b4485520d5d76feb69e221bec4e2b4ecc0a34908397f534c54c9e67",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsword_054/Component/AttachmentParam/Weapon_Lsword_054.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsword_054/Component/AttachmentParam/Weapon_Lsword_054.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsword_054/Component/AttachmentParam/Weapon_Lsword_054.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsword_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "member": "Component/AttachmentParam/Weapon_Lsword_Base.game__component__AttachmentParam.bgyml",
+      "bytes": 936,
+      "sha256": "cce31b4a4fbe172bd4ab48e0967712338f2ebd51190357c0c0ffbc423a9efa00",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsword_054/Component/AttachmentParam/Weapon_Lsword_Base.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsword_054/Component/AttachmentParam/Weapon_Lsword_Base.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsword_054/Component/AttachmentParam/Weapon_Lsword_Base.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsword_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "member": "Component/ModelInfo/Weapon_Lsword_054.engine__component__ModelInfo.bgyml",
+      "bytes": 324,
+      "sha256": "9f0bb44711a24eb65a10fd28eb1b006e93b11a3383d1bd31f289ec8b7a2c97f1",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsword_054/Component/ModelInfo/Weapon_Lsword_054.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsword_054/Component/ModelInfo/Weapon_Lsword_054.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsword_054/Component/ModelInfo/Weapon_Lsword_054.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsword_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "member": "Component/WeaponParam/Default.game__component__WeaponParam.bgyml",
+      "bytes": 544,
+      "sha256": "ec531dbe698cc59a6b3c4eb2c5386b55530ba9c31aad183583ca86a6a431a10a",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsword_054/Component/WeaponParam/Default.game__component__WeaponParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsword_054/Component/WeaponParam/Default.game__component__WeaponParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsword_054/Component/WeaponParam/Default.game__component__WeaponParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsword_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "member": "Component/WeaponParam/Weapon_Lsword_054.game__component__WeaponParam.bgyml",
+      "bytes": 2300,
+      "sha256": "01885c7bdf268789da8642f2e88648d2e7dcba37306dca53cd50ca6d29045462",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsword_054/Component/WeaponParam/Weapon_Lsword_054.game__component__WeaponParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsword_054/Component/WeaponParam/Weapon_Lsword_054.game__component__WeaponParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsword_054/Component/WeaponParam/Weapon_Lsword_054.game__component__WeaponParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsword_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsword_054.pack.zs",
+      "member": "Component/WeaponParam/Weapon_Lsword_Base.game__component__WeaponParam.bgyml",
+      "bytes": 620,
+      "sha256": "f756c558b2cc2c5e583b367945801fd343200177325d3e21b3d805ab355848ac",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsword_054/Component/WeaponParam/Weapon_Lsword_Base.game__component__WeaponParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsword_054/Component/WeaponParam/Weapon_Lsword_Base.game__component__WeaponParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsword_054/Component/WeaponParam/Weapon_Lsword_Base.game__component__WeaponParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsheath_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsheath_054.pack.zs",
+      "member": "Actor/Weapon_Lsheath_054.engine__actor__ActorParam.bgyml",
+      "bytes": 1552,
+      "sha256": "dd2e182f1ca305d13021959caaa022eb73d2da52ed5ee5a6abf5f8be57b1cf50",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsheath_054/Actor/Weapon_Lsheath_054.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsheath_054/Actor/Weapon_Lsheath_054.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsheath_054/Actor/Weapon_Lsheath_054.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Lsheath_054",
+      "archive": "work/romfs/Pack/Actor/Weapon_Lsheath_054.pack.zs",
+      "member": "Component/ModelInfo/Weapon_Lsheath_054.engine__component__ModelInfo.bgyml",
+      "bytes": 328,
+      "sha256": "abfc842e18efd0a063fd8d4752c982874e55bdf4bb650ca40b7cfadff61259a5",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Lsheath_054/Component/ModelInfo/Weapon_Lsheath_054.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Lsheath_054/Component/ModelInfo/Weapon_Lsheath_054.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Lsheath_054/Component/ModelInfo/Weapon_Lsheath_054.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Spear_050",
+      "archive": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "member": "Actor/Weapon_Spear_050.engine__actor__ActorParam.bgyml",
+      "bytes": 1380,
+      "sha256": "71e4e690f856d8c4beda6104a1aecc7ed6029a065b1030bcf0bfe48b35b74147",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Spear_050/Actor/Weapon_Spear_050.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Spear_050/Actor/Weapon_Spear_050.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Spear_050/Actor/Weapon_Spear_050.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Spear_050",
+      "archive": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "member": "Actor/Weapon_Spear_Metal_Base.engine__actor__ActorParam.bgyml",
+      "bytes": 564,
+      "sha256": "2c694448a0bb10e8daf25f80bbc528f65f47a66529c42b0625edd775754b0b80",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Spear_050/Actor/Weapon_Spear_Metal_Base.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Spear_050/Actor/Weapon_Spear_Metal_Base.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Spear_050/Actor/Weapon_Spear_Metal_Base.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Spear_050",
+      "archive": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "member": "Actor/Weapon_Spear_Base.engine__actor__ActorParam.bgyml",
+      "bytes": 552,
+      "sha256": "982f0d7f9bbe55b6c378b198fdf95a31d0ba33ab29836f871ac24087e0e1ed58",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Spear_050/Actor/Weapon_Spear_Base.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Spear_050/Actor/Weapon_Spear_Base.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Spear_050/Actor/Weapon_Spear_Base.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Spear_050",
+      "archive": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "member": "Actor/Weapon_Base.engine__actor__ActorParam.bgyml",
+      "bytes": 3560,
+      "sha256": "a0c8b0acc91fec934f6c70b04f6d64f1d91f14ff836d93b7e2efb48d8c9c642a",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Spear_050/Actor/Weapon_Base.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Spear_050/Actor/Weapon_Base.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Spear_050/Actor/Weapon_Base.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Spear_050",
+      "archive": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "member": "Component/AttachmentParam/Weapon_Spear_050.game__component__AttachmentParam.bgyml",
+      "bytes": 668,
+      "sha256": "4d88199881f7ec617fde38e3c79d225d4475f604568958c5861d3be541edf473",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Spear_050/Component/AttachmentParam/Weapon_Spear_050.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Spear_050/Component/AttachmentParam/Weapon_Spear_050.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Spear_050/Component/AttachmentParam/Weapon_Spear_050.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Spear_050",
+      "archive": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "member": "Component/AttachmentParam/Weapon_Spear_Base.game__component__AttachmentParam.bgyml",
+      "bytes": 968,
+      "sha256": "b717aa4cf95e680d52bc886b7c91503e5c2eabdb5ff39a54515ccda0e312dc34",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Spear_050/Component/AttachmentParam/Weapon_Spear_Base.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Spear_050/Component/AttachmentParam/Weapon_Spear_Base.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Spear_050/Component/AttachmentParam/Weapon_Spear_Base.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Spear_050",
+      "archive": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "member": "Component/ModelInfo/Weapon_Spear_050.engine__component__ModelInfo.bgyml",
+      "bytes": 184,
+      "sha256": "90ebe0beb3f84e984d1539416b0c5e62323ff5dce26f99b41f4df1e385e1965a",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Spear_050/Component/ModelInfo/Weapon_Spear_050.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Spear_050/Component/ModelInfo/Weapon_Spear_050.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Spear_050/Component/ModelInfo/Weapon_Spear_050.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Spear_050",
+      "archive": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "member": "Component/WeaponParam/Default.game__component__WeaponParam.bgyml",
+      "bytes": 544,
+      "sha256": "ec531dbe698cc59a6b3c4eb2c5386b55530ba9c31aad183583ca86a6a431a10a",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Spear_050/Component/WeaponParam/Default.game__component__WeaponParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Spear_050/Component/WeaponParam/Default.game__component__WeaponParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Spear_050/Component/WeaponParam/Default.game__component__WeaponParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Spear_050",
+      "archive": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "member": "Component/WeaponParam/Weapon_Spear_050.game__component__WeaponParam.bgyml",
+      "bytes": 2060,
+      "sha256": "5e7e166e2707f5e344eaedd7e52c9fd4a188e55cc2123f302b65ac3de108d7ef",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Spear_050/Component/WeaponParam/Weapon_Spear_050.game__component__WeaponParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Spear_050/Component/WeaponParam/Weapon_Spear_050.game__component__WeaponParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Spear_050/Component/WeaponParam/Weapon_Spear_050.game__component__WeaponParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Spear_050",
+      "archive": "work/romfs/Pack/Actor/Weapon_Spear_050.pack.zs",
+      "member": "Component/WeaponParam/Weapon_Spear_Base.game__component__WeaponParam.bgyml",
+      "bytes": 512,
+      "sha256": "230241cf2a5f700310fd0b49567ade25755277f8374d476a03e3efbf1e7aa656",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Spear_050/Component/WeaponParam/Weapon_Spear_Base.game__component__WeaponParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Spear_050/Component/WeaponParam/Weapon_Spear_Base.game__component__WeaponParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Spear_050/Component/WeaponParam/Weapon_Spear_Base.game__component__WeaponParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_SpearSheath_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_SpearSheath_028.pack.zs",
+      "member": "Actor/Weapon_SpearSheath_028.engine__actor__ActorParam.bgyml",
+      "bytes": 1420,
+      "sha256": "8e73b8c2ce845e196a6c0e5bf6b81207a7349036b195735db2601d38fe4c3ce9",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_SpearSheath_028/Actor/Weapon_SpearSheath_028.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_SpearSheath_028/Actor/Weapon_SpearSheath_028.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_SpearSheath_028/Actor/Weapon_SpearSheath_028.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_SpearSheath_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_SpearSheath_028.pack.zs",
+      "member": "Component/ModelInfo/Weapon_SpearSheath_028.engine__component__ModelInfo.bgyml",
+      "bytes": 188,
+      "sha256": "e4c664c01e0ffa956fe5a6f54426fa23909fe78f10e80eae23a7a70bc6db51ec",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_SpearSheath_028/Component/ModelInfo/Weapon_SpearSheath_028.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_SpearSheath_028/Component/ModelInfo/Weapon_SpearSheath_028.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_SpearSheath_028/Component/ModelInfo/Weapon_SpearSheath_028.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Bow_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_Bow_028.pack.zs",
+      "member": "Actor/Weapon_Bow_028.engine__actor__ActorParam.bgyml",
+      "bytes": 3960,
+      "sha256": "5c88572707c52b32a9592a3cc661524adf378641f8557f786bcd327a331b62fc",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Bow_028/Actor/Weapon_Bow_028.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Bow_028/Actor/Weapon_Bow_028.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Bow_028/Actor/Weapon_Bow_028.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Bow_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_Bow_028.pack.zs",
+      "member": "Component/ASInfo/Weapon_Bow.engine__component__ASInfo.bgyml",
+      "bytes": 428,
+      "sha256": "67366ecd1c91d2b2fa14868f09f8e0b98d483688141c9f75bffa4da069d6294b",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Bow_028/Component/ASInfo/Weapon_Bow.engine__component__ASInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Bow_028/Component/ASInfo/Weapon_Bow.engine__component__ASInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Bow_028/Component/ASInfo/Weapon_Bow.engine__component__ASInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Bow_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_Bow_028.pack.zs",
+      "member": "Component/AnimationParam/Bow.engine__component__AnimationParam.bgyml",
+      "bytes": 144,
+      "sha256": "682eb77bcf0935e0eb02f81685d9ef667a83e69dc65c618f30ca34a9545ef795",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Bow_028/Component/AnimationParam/Bow.engine__component__AnimationParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Bow_028/Component/AnimationParam/Bow.engine__component__AnimationParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Bow_028/Component/AnimationParam/Bow.engine__component__AnimationParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Bow_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_Bow_028.pack.zs",
+      "member": "Component/AttachmentParam/Weapon_Bow_028.game__component__AttachmentParam.bgyml",
+      "bytes": 656,
+      "sha256": "6f2f1a79dbae6d63f0690ad7a815a814da35c0ea799f8d701d5d2dbdffb90364",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Bow_028/Component/AttachmentParam/Weapon_Bow_028.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Bow_028/Component/AttachmentParam/Weapon_Bow_028.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Bow_028/Component/AttachmentParam/Weapon_Bow_028.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Bow_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_Bow_028.pack.zs",
+      "member": "Component/AttachmentParam/Weapon_Bow_Base.game__component__AttachmentParam.bgyml",
+      "bytes": 952,
+      "sha256": "4cf7ec5a24e439102a190d3bc88a74c5f6518e16875188c4557c05d9dae0b946",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Bow_028/Component/AttachmentParam/Weapon_Bow_Base.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Bow_028/Component/AttachmentParam/Weapon_Bow_Base.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Bow_028/Component/AttachmentParam/Weapon_Bow_Base.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Bow_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_Bow_028.pack.zs",
+      "member": "Component/BowParam/Default.game__component__BowParam.bgyml",
+      "bytes": 184,
+      "sha256": "47c5570b973fba3378f84c06f827b0330b6e3a4db9f0e3bac331fb49f00253ed",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Bow_028/Component/BowParam/Default.game__component__BowParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Bow_028/Component/BowParam/Default.game__component__BowParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Bow_028/Component/BowParam/Default.game__component__BowParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Bow_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_Bow_028.pack.zs",
+      "member": "Component/BowParam/Weapon_Bow_028.game__component__BowParam.bgyml",
+      "bytes": 1708,
+      "sha256": "32aa67f710c0c4f608b2e4b541fe4b42883ad71cbe226b41174c85e7e268c79c",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Bow_028/Component/BowParam/Weapon_Bow_028.game__component__BowParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Bow_028/Component/BowParam/Weapon_Bow_028.game__component__BowParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Bow_028/Component/BowParam/Weapon_Bow_028.game__component__BowParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Bow_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_Bow_028.pack.zs",
+      "member": "Component/ModelInfo/Weapon_Bow_028.engine__component__ModelInfo.bgyml",
+      "bytes": 180,
+      "sha256": "ebbcfb043135562657221b191aa107b21bbae348b183a0fb86491d1c422cb820",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Bow_028/Component/ModelInfo/Weapon_Bow_028.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Bow_028/Component/ModelInfo/Weapon_Bow_028.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Bow_028/Component/ModelInfo/Weapon_Bow_028.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Bow_028",
+      "archive": "work/romfs/Pack/Actor/Weapon_Bow_028.pack.zs",
+      "member": "Component/ModelInfo/Weapon_Bow_129.engine__component__ModelInfo.bgyml",
+      "bytes": 232,
+      "sha256": "961c7eab462076933824c3a3c2205e9aeb3ddaeda51f64c9c9a2340b85e6412b",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Bow_028/Component/ModelInfo/Weapon_Bow_129.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Bow_028/Component/ModelInfo/Weapon_Bow_129.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Bow_028/Component/ModelInfo/Weapon_Bow_129.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "ResidentCommon",
+      "archive": "work/romfs/Pack/ResidentCommon.pack.zs",
+      "member": "Component/ASInfo/Default.engine__component__ASInfo.bgyml",
+      "bytes": 440,
+      "sha256": "4ab0ccc8867206744e146f47da03a1f734c73fc56e52fba2e285aa42a838dde6",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/ResidentCommon/Component/ASInfo/Default.engine__component__ASInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/ResidentCommon/Component/ASInfo/Default.engine__component__ASInfo.bgyml",
+      "sourceJson": "Sources/Attachments/ResidentCommon/Component/ASInfo/Default.engine__component__ASInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Quiver_001",
+      "archive": "work/romfs/Pack/Actor/Weapon_Quiver_001.pack.zs",
+      "member": "Actor/Weapon_Quiver_001.engine__actor__ActorParam.bgyml",
+      "bytes": 1648,
+      "sha256": "c4e20bd23002617b7b972cc669cec1aa94683cbe4f63babec83709b41719a3e3",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Quiver_001/Actor/Weapon_Quiver_001.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Quiver_001/Actor/Weapon_Quiver_001.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Quiver_001/Actor/Weapon_Quiver_001.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Quiver_001",
+      "archive": "work/romfs/Pack/Actor/Weapon_Quiver_001.pack.zs",
+      "member": "Component/ModelInfo/Weapon_Quiver_001.engine__component__ModelInfo.bgyml",
+      "bytes": 184,
+      "sha256": "98e5236180d9decbf3d6c0b580dffeb263bfa0d59e1b3d3a0fa69caeab6ab302",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Quiver_001/Component/ModelInfo/Weapon_Quiver_001.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Quiver_001/Component/ModelInfo/Weapon_Quiver_001.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Quiver_001/Component/ModelInfo/Weapon_Quiver_001.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Shield_037",
+      "archive": "work/romfs/Pack/Actor/Weapon_Shield_037.pack.zs",
+      "member": "Actor/Weapon_Shield_037.engine__actor__ActorParam.bgyml",
+      "bytes": 3896,
+      "sha256": "2afbca7546e2b62eb102d77f09a5f86d6058c6bbf376d4d98dcff1c3386f142a",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Shield_037/Actor/Weapon_Shield_037.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Shield_037/Actor/Weapon_Shield_037.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Shield_037/Actor/Weapon_Shield_037.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Shield_037",
+      "archive": "work/romfs/Pack/Actor/Weapon_Shield_037.pack.zs",
+      "member": "Component/AttachmentParam/Weapon_Shield_037.game__component__AttachmentParam.bgyml",
+      "bytes": 548,
+      "sha256": "e26696930b0deb438b588d4fd4b217b1cb9c7b9ce2563e72e9343901a4a1882e",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Shield_037/Component/AttachmentParam/Weapon_Shield_037.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Shield_037/Component/AttachmentParam/Weapon_Shield_037.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Shield_037/Component/AttachmentParam/Weapon_Shield_037.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Shield_037",
+      "archive": "work/romfs/Pack/Actor/Weapon_Shield_037.pack.zs",
+      "member": "Component/AttachmentParam/Weapon_Shield_Base.game__component__AttachmentParam.bgyml",
+      "bytes": 948,
+      "sha256": "76d9a88f8a2d69c71cd35f1c40ffeaab06aea90601f4205f4aed7009eadd1cf8",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Shield_037/Component/AttachmentParam/Weapon_Shield_Base.game__component__AttachmentParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Shield_037/Component/AttachmentParam/Weapon_Shield_Base.game__component__AttachmentParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Shield_037/Component/AttachmentParam/Weapon_Shield_Base.game__component__AttachmentParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Shield_037",
+      "archive": "work/romfs/Pack/Actor/Weapon_Shield_037.pack.zs",
+      "member": "Component/ModelInfo/Weapon_Shield_037.engine__component__ModelInfo.bgyml",
+      "bytes": 184,
+      "sha256": "52f2bfa20bf69095d5b7153129e794184d3cf13600a23c68d1270f4f86fe1627",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Shield_037/Component/ModelInfo/Weapon_Shield_037.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Shield_037/Component/ModelInfo/Weapon_Shield_037.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Shield_037/Component/ModelInfo/Weapon_Shield_037.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Shield_037",
+      "archive": "work/romfs/Pack/Actor/Weapon_Shield_037.pack.zs",
+      "member": "Component/ShieldParam/Default.game__component__ShieldParam.bgyml",
+      "bytes": 184,
+      "sha256": "47c5570b973fba3378f84c06f827b0330b6e3a4db9f0e3bac331fb49f00253ed",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Shield_037/Component/ShieldParam/Default.game__component__ShieldParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Shield_037/Component/ShieldParam/Default.game__component__ShieldParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Shield_037/Component/ShieldParam/Default.game__component__ShieldParam.bgyml.json"
+    },
+    {
+      "actor": "Weapon_Shield_037",
+      "archive": "work/romfs/Pack/Actor/Weapon_Shield_037.pack.zs",
+      "member": "Component/ShieldParam/Weapon_Shield_037.game__component__ShieldParam.bgyml",
+      "bytes": 1164,
+      "sha256": "4cb5dcf6acf6e1ad82a8767da16d9d12bf93c2b3d21ee30c3ac8ac082499cadb",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Weapon_Shield_037/Component/ShieldParam/Weapon_Shield_037.game__component__ShieldParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Weapon_Shield_037/Component/ShieldParam/Weapon_Shield_037.game__component__ShieldParam.bgyml",
+      "sourceJson": "Sources/Attachments/Weapon_Shield_037/Component/ShieldParam/Weapon_Shield_037.game__component__ShieldParam.bgyml.json"
+    },
+    {
+      "actor": "NormalArrow",
+      "archive": "work/romfs/Pack/Actor/NormalArrow.pack.zs",
+      "member": "Actor/NormalArrow.engine__actor__ActorParam.bgyml",
+      "bytes": 2988,
+      "sha256": "2ffefe9ce5063bf40ca766e3ded48484d85dceade265c6c308e109e54951a5f2",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/NormalArrow/Actor/NormalArrow.engine__actor__ActorParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/NormalArrow/Actor/NormalArrow.engine__actor__ActorParam.bgyml",
+      "sourceJson": "Sources/Attachments/NormalArrow/Actor/NormalArrow.engine__actor__ActorParam.bgyml.json"
+    },
+    {
+      "actor": "NormalArrow",
+      "archive": "work/romfs/Pack/Actor/NormalArrow.pack.zs",
+      "member": "Component/ModelInfo/NormalArrow.engine__component__ModelInfo.bgyml",
+      "bytes": 184,
+      "sha256": "6e05fcb53a0d684d225b12e15e23d60534341873c3d999404e5a7e6d06b436f7",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/NormalArrow/Component/ModelInfo/NormalArrow.engine__component__ModelInfo.bgyml.json",
+      "sourceBinary": "Sources/Attachments/NormalArrow/Component/ModelInfo/NormalArrow.engine__component__ModelInfo.bgyml",
+      "sourceJson": "Sources/Attachments/NormalArrow/Component/ModelInfo/NormalArrow.engine__component__ModelInfo.bgyml.json"
+    },
+    {
+      "actor": "Player",
+      "archive": "work/romfs/Pack/Actor/Player.pack.zs",
+      "member": "Component/EquipmentUserParam/Player.game__component__EquipmentUserParam.bgyml",
+      "bytes": 2188,
+      "sha256": "53d832232852c773f539f5bab757b3c48f575c328ee2cd2746afc1dbf4ed4554",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/Player/Component/EquipmentUserParam/Player.game__component__EquipmentUserParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/Player/Component/EquipmentUserParam/Player.game__component__EquipmentUserParam.bgyml",
+      "sourceJson": "Sources/Attachments/Player/Component/EquipmentUserParam/Player.game__component__EquipmentUserParam.bgyml.json"
+    },
+    {
+      "actor": "ResidentCommon",
+      "archive": "work/romfs/Pack/ResidentCommon.pack.zs",
+      "member": "Component/EquipmentUserParam/Default.game__component__EquipmentUserParam.bgyml",
+      "bytes": 272,
+      "sha256": "5da8659e784c8897cb2df6836f14a0caaffaaa46e469c7838a79cde281e6b559",
+      "decodedJson": "work/research/ChampionWeapons20261109/Decoded/ResidentCommon/Component/EquipmentUserParam/Default.game__component__EquipmentUserParam.bgyml.json",
+      "sourceBinary": "Sources/Attachments/ResidentCommon/Component/EquipmentUserParam/Default.game__component__EquipmentUserParam.bgyml",
+      "sourceJson": "Sources/Attachments/ResidentCommon/Component/EquipmentUserParam/Default.game__component__EquipmentUserParam.bgyml.json"
+    }
+  ],
+  "limitations": [
+    "AttachmentParam/AttachParamSword_/LSword_/Spear_/Shield describes Fuse material attachment, not the player's hand socket.",
+    "Player serializes ArrowHoldBoneName=Weapon_R and ShieldSheathedBoneName=Pod_A; omitted generated/native defaults remain unknown in this artifact audit.",
+    "Draw/Sheath offsets are original values, not converted Unity Euler angles. No runtime composition/order or final posed attachment parity is claimed.",
+    "NPC Sage-only actors/models/animations are excluded from delivered sources and import entries.",
+    "GreatEagleBow uses the resolved Actor ModelInfoRef129 FmdbName Weapon_Bow_028_NoScarf, not the similarly named optional scarf model.",
+    "Equipping, firing arrows, guard logic, material shader recreation and audio playback are outside this resource-only mapping."
+  ]
+}

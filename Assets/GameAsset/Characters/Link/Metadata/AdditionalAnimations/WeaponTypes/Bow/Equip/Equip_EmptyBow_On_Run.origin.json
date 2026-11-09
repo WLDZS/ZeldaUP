@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_EmptyBow_On_Run.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_EmptyBow_On_RunInfo.json",
+    "sourceFbxSha256": "f91155f6ce1ff27ec18fccd478a1677a54efa96706717e2affd90b2a93ff28ef",
+    "sourceInfoSha256": "cbd40c9ce6e7d14db72e6de064bc7b477f87e37162546f6a59b2dc2ff3427c64",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/Equip/Equip_EmptyBow_On_Run.anim"
+}

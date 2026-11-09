@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Bow_Lockon_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Bow_Lockon_WaitInfo.json",
+    "sourceFbxSha256": "067fce9d5ffa48a032eeed35f126e888a114fb06eeebab8eff8b5fca6955f057",
+    "sourceInfoSha256": "b30b3910d472f1d308d2bbf35a9d8b75c7e4b1de6554e6d2fa3308da9e6a27e4",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/Idle/Bow_Lockon_Wait.anim"
+}

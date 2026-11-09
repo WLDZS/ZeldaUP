@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_A_Pose_Lsword_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/A_Pose_Lsword_WaitInfo.json",
+    "sourceFbxSha256": "a1be442d37898e16a0145c9a3c14e840fd0dd8e018df5fecbef8f6eca9011567",
+    "sourceInfoSha256": "6aba3acc25fe269cae8d7ca958d937f6a2798b6472556d5c4fb62f1bd243af56",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Idle/A_Pose_Lsword_Wait.anim"
+}

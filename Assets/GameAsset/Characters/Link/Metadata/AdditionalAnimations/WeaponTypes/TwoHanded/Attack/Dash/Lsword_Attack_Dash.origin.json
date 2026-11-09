@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Lsword_Attack_Dash.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Lsword_Attack_DashInfo.json",
+    "sourceFbxSha256": "b24a13b691c1bb11e3fcb93f9fc7eb12cf7b432d5c4c4bed08d8fd81409be190",
+    "sourceInfoSha256": "a5020ece2840ffb8a3dd8a03d4f94bd207e85527612de0583ebc3af1c1f504dd",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Attack/Dash/Lsword_Attack_Dash.anim"
+}

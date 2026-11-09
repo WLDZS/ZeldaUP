@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Bow_On_Natural.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Bow_On_NaturalInfo.json",
+    "sourceFbxSha256": "dbed5591d794e88d82c8ba0609da8557dc93ec059a7531ad600c82eaa6bd6b42",
+    "sourceInfoSha256": "75b2923ea9829151944c92ccb552f2e39ea6ab8e9b9400ba30684c720694d870",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/Equip/Equip_Bow_On_Natural.anim"
+}

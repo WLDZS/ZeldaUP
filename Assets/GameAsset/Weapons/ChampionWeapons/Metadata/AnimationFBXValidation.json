@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "position_tolerance_m": 2e-05,
+  "animations": [
+    {
+      "name": "Common_Weapon_Bow_Attack_Draw",
+      "sourceFrames": 18,
+      "samples": 3,
+      "animatedBones": 10,
+      "max_pose_error_m": 1.5916409065418903e-06,
+      "source_sample_motion_m": 0.6384610766217813,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Common_Weapon_Bow_Attack_Shoot",
+      "sourceFrames": 10,
+      "samples": 3,
+      "animatedBones": 10,
+      "max_pose_error_m": 1.6682702767367504e-07,
+      "source_sample_motion_m": 0.0,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Common_Weapon_Bow_End",
+      "sourceFrames": 8,
+      "samples": 3,
+      "animatedBones": 10,
+      "max_pose_error_m": 7.563690053694024e-07,
+      "source_sample_motion_m": 0.5236197454631318,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Common_Weapon_Bow_Equiped",
+      "sourceFrames": 0,
+      "samples": 2,
+      "animatedBones": 10,
+      "max_pose_error_m": 1.6682702767367504e-07,
+      "source_sample_motion_m": 0.0,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Common_Weapon_Bow_Loop",
+      "sourceFrames": 0,
+      "samples": 2,
+      "animatedBones": 10,
+      "max_pose_error_m": 1.2611084341861871e-07,
+      "source_sample_motion_m": 0.0,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Common_Weapon_Bow_Neutral",
+      "sourceFrames": 0,
+      "samples": 2,
+      "animatedBones": 10,
+      "max_pose_error_m": 1.6682702767367504e-07,
+      "source_sample_motion_m": 0.0,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Common_Weapon_Bow_Start",
+      "sourceFrames": 19,
+      "samples": 3,
+      "animatedBones": 10,
+      "max_pose_error_m": 3.4713354619942873e-07,
+      "source_sample_motion_m": 0.5214711429563649,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Weapon_Bow_Attack_Draw",
+      "sourceFrames": 18,
+      "samples": 3,
+      "animatedBones": 10,
+      "max_pose_error_m": 1.0308171751226702e-06,
+      "source_sample_motion_m": 0.6373903072929159,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Weapon_Bow_Attack_Shoot",
+      "sourceFrames": 8,
+      "samples": 3,
+      "animatedBones": 10,
+      "max_pose_error_m": 5.013050846336451e-07,
+      "source_sample_motion_m": 0.5245820757585107,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Weapon_Bow_End",
+      "sourceFrames": 8,
+      "samples": 3,
+      "animatedBones": 10,
+      "max_pose_error_m": 5.013050846336451e-07,
+      "source_sample_motion_m": 0.5245820757585107,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Weapon_Bow_Equiped",
+      "sourceFrames": 0,
+      "samples": 2,
+      "animatedBones": 10,
+      "max_pose_error_m": 2.7541780069870856e-07,
+      "source_sample_motion_m": 0.0,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Weapon_Bow_Loop",
+      "sourceFrames": 0,
+      "samples": 2,
+      "animatedBones": 10,
+      "max_pose_error_m": 1.806427798658465e-06,
+      "source_sample_motion_m": 0.0,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Weapon_Bow_Neutral",
+      "sourceFrames": 1,
+      "samples": 3,
+      "animatedBones": 10,
+      "max_pose_error_m": 2.7541780069870856e-07,
+      "source_sample_motion_m": 0.0,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    },
+    {
+      "name": "Weapon_Bow_Start",
+      "sourceFrames": 19,
+      "samples": 3,
+      "animatedBones": 10,
+      "max_pose_error_m": 4.460943360220915e-06,
+      "source_sample_motion_m": 0.5219398075595283,
+      "fbx_start_frame": 1.0,
+      "passed": true
+    }
+  ],
+  "scope": "Reimport each exported bow-only FBX in Blender and compare 10 animated bone world positions at start/middle/end; not a gameplay or native-engine timing test."
+}

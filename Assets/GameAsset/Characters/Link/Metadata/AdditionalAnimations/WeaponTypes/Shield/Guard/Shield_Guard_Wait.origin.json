@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Shield_Guard_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Shield_Guard_WaitInfo.json",
+    "sourceFbxSha256": "c380a2586b63c83a593df8abdc5f3f93e8ff829c557dffaf5d4efd757fc2a534",
+    "sourceInfoSha256": "d785de632e162fca57b9fbfd45029137f70aa4fe12831d6bb7ec8e2359c06896",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Shield/Guard/Shield_Guard_Wait.anim"
+}

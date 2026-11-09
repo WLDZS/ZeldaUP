@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Spear_Guard_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Spear_Guard_WaitInfo.json",
+    "sourceFbxSha256": "2ae8b9982af06df32373d984654f30dd961a45404fb442604ab399615c3ef10e",
+    "sourceInfoSha256": "1221cc3f5fef8dc44d8196f5214d3e52d58ea620df45fe110fafbbc26aacf9bd",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/Guard/Spear_Guard_Wait.anim"
+}

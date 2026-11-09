@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Shield_On.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Shield_OnInfo.json",
+    "sourceFbxSha256": "49a8dbf8efb6b394aca51e5e42efb2a786b3497ab81b008cf8efdf3c145cfb94",
+    "sourceInfoSha256": "4fd0b476f9f57ad82448332e0fc231ab55f403bab8575e055c7286a1eeebc360",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Shield/Equip/Equip_Shield_On.anim"
+}

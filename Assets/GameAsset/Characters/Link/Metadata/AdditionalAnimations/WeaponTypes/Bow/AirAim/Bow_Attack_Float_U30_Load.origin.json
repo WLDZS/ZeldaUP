@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Bow_Attack_Float_U30_Load.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Bow_Attack_Float_U30_LoadInfo.json",
+    "sourceFbxSha256": "d01a23d69c98871e6f91b3cb05155f42dd0284a14aecaa6e7998fa3d60ed3d74",
+    "sourceInfoSha256": "3fa861849f767f23100a0b9dd536754ea126ec6b8526a160e6b9e6a494f4fb02",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/AirAim/Bow_Attack_Float_U30_Load.anim"
+}

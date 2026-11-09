@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Bow_Wait_JumpHigh.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Bow_Wait_JumpHighInfo.json",
+    "sourceFbxSha256": "37ee1b1d8455bbed1e22d590008116132b283cb5ca4577a9c81f422d99d8d770",
+    "sourceInfoSha256": "e6f50d522e52992062abfb87bcee5125bff2e63e1fdfe7aa17c259a531fff15e",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/MovementUpper/Bow_Wait_JumpHigh.anim"
+}

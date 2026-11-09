@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_BowNoArrow_On_Squat.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_BowNoArrow_On_SquatInfo.json",
+    "sourceFbxSha256": "1c3a0c25639ab8fd72ebe4fa386120f6bcfe0a56659d4e7ce8d0edff084df092",
+    "sourceInfoSha256": "3d768e91bb020090cac4f75092172de9b705fdb01159566636b1a3812c58d239",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/Equip/Equip_BowNoArrow_On_Squat.anim"
+}

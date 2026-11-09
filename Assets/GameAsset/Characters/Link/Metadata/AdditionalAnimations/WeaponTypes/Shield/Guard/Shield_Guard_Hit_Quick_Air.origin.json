@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Shield_Guard_Hit_Quick_Air.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Shield_Guard_Hit_Quick_AirInfo.json",
+    "sourceFbxSha256": "bf7e4f5241b397b2186f1997af3e6b195084d715b811fa6bac8c074708ada3ab",
+    "sourceInfoSha256": "6c6b697d531360b0daf41992a553808d135edba239fdb4d22dde23a1fd3f71cb",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Shield/Guard/Shield_Guard_Hit_Quick_Air.anim"
+}

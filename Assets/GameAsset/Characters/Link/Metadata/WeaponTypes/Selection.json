@@ -1,0 +1,2384 @@
+{
+  "catalogPath": "work/link/animations/animation_catalog.json",
+  "catalogSha256": "46a4ed7aaa198aa2d4a4102a4deb49d9d9cb0c866ecf09110f4d7c286f8649a5",
+  "catalogCount": 1560,
+  "selected": [
+    {
+      "name": "A_Pose_BowNoArrow_Wait",
+      "frames": 100,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/Idle"
+    },
+    {
+      "name": "A_Pose_Bow_Wait",
+      "frames": 100,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/Idle"
+    },
+    {
+      "name": "A_Pose_Lsword_Wait",
+      "frames": 100,
+      "loop": true,
+      "bones": 63,
+      "group": "TwoHanded/Idle"
+    },
+    {
+      "name": "A_Pose_Shield_Wait",
+      "frames": 0,
+      "loop": true,
+      "bones": 63,
+      "group": "Shield/Idle"
+    },
+    {
+      "name": "A_Pose_Spear_Wait",
+      "frames": 100,
+      "loop": true,
+      "bones": 63,
+      "group": "Spear/Idle"
+    },
+    {
+      "name": "BowNoArrorw_Lockon_Wait",
+      "frames": 36,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/Idle"
+    },
+    {
+      "name": "BowNoArrow_Move_Run_Upper",
+      "frames": 24,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/MovementUpper"
+    },
+    {
+      "name": "BowNoArrow_Tired_Wait",
+      "frames": 44,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/Tired"
+    },
+    {
+      "name": "BowNoArrow_Tired_Wait_Ed",
+      "frames": 70,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Tired"
+    },
+    {
+      "name": "BowNoArrow_Tired_Wait_St",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Tired"
+    },
+    {
+      "name": "Bow_Attack_Charge",
+      "frames": 18,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Aim"
+    },
+    {
+      "name": "Bow_Attack_Float_Charge",
+      "frames": 18,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/AirAim"
+    },
+    {
+      "name": "Bow_Attack_Float_ChargeLoop",
+      "frames": 160,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/AirAim"
+    },
+    {
+      "name": "Bow_Attack_Float_Load",
+      "frames": 6,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/AirAim"
+    },
+    {
+      "name": "Bow_Attack_Float_N_Charge",
+      "frames": 18,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/AirAim"
+    },
+    {
+      "name": "Bow_Attack_Float_N_Load",
+      "frames": 6,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/AirAim"
+    },
+    {
+      "name": "Bow_Attack_Float_N_Shoot",
+      "frames": 11,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/AirAim"
+    },
+    {
+      "name": "Bow_Attack_Float_Shoot",
+      "frames": 11,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/AirAim"
+    },
+    {
+      "name": "Bow_Attack_Float_U30_Charge",
+      "frames": 18,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/AirAim"
+    },
+    {
+      "name": "Bow_Attack_Float_U30_Load",
+      "frames": 6,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/AirAim"
+    },
+    {
+      "name": "Bow_Attack_Float_U30_Shoot",
+      "frames": 11,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/AirAim"
+    },
+    {
+      "name": "Bow_Attack_Load",
+      "frames": 6,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Aim"
+    },
+    {
+      "name": "Bow_Attack_Shoot",
+      "frames": 10,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Aim"
+    },
+    {
+      "name": "Bow_Jump_Upper",
+      "frames": 10,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/MovementUpper"
+    },
+    {
+      "name": "Bow_Lockon_Wait",
+      "frames": 36,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/Idle"
+    },
+    {
+      "name": "Bow_Move_Run_JumpHigh_FootL",
+      "frames": 90,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/MovementUpper"
+    },
+    {
+      "name": "Bow_Move_Run_JumpHigh_FootR",
+      "frames": 90,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/MovementUpper"
+    },
+    {
+      "name": "Bow_Move_Run_Upper",
+      "frames": 24,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/MovementUpper"
+    },
+    {
+      "name": "Bow_Tired_Wait",
+      "frames": 44,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/Tired"
+    },
+    {
+      "name": "Bow_Tired_Wait_Ed",
+      "frames": 70,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Tired"
+    },
+    {
+      "name": "Bow_Tired_Wait_St",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Tired"
+    },
+    {
+      "name": "Bow_Wait_JumpHigh",
+      "frames": 90,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/MovementUpper"
+    },
+    {
+      "name": "Equip_BowNoArrow_Off_Lockon",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_BowNoArrow_Off_Natural",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_BowNoArrow_Off_Squat",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Air",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Float_Attack",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Lockon",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Natural",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Run",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Squat",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Bow_Off_Lockon",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Bow_Off_Natural",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Bow_Off_Run",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Bow_Off_Squat",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Bow_On_Air",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Bow_On_Diving",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Bow_On_Lockon",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Bow_On_Natural",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Bow_On_Run",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Bow_On_Squat",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_EmptyBow_On_Lockon",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_EmptyBow_On_Natural",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_EmptyBow_On_Run",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_EmptyBow_On_Squat",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/Equip"
+    },
+    {
+      "name": "Equip_Empty_On_Lockon_Shield_Guard",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Equip"
+    },
+    {
+      "name": "Equip_Lsword_Extinction_Natural",
+      "frames": 12,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_Lsword_Extinction_Run",
+      "frames": 12,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_Lsword_Extinction_Squat",
+      "frames": 12,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_Lsword_Off_Lockon",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_Lsword_Off_Natural",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_Lsword_Off_Run",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_Lsword_Off_Squat",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_Lsword_On_Lockon",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_Lsword_On_Natural",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_Lsword_On_Run",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_Lsword_On_Squat",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_ShieldLsword_On",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Equip"
+    },
+    {
+      "name": "Equip_ShieldSpear_On",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_ShieldSword_On",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Equip"
+    },
+    {
+      "name": "Equip_Shield_Off_Lockon",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Equip"
+    },
+    {
+      "name": "Equip_Shield_Off_Natural",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Equip"
+    },
+    {
+      "name": "Equip_Shield_Off_Run",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Equip"
+    },
+    {
+      "name": "Equip_Shield_Off_Squat",
+      "frames": 8,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Equip"
+    },
+    {
+      "name": "Equip_Shield_On",
+      "frames": 16,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Equip"
+    },
+    {
+      "name": "Equip_Shield_On_Float_B",
+      "frames": 16,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Equip"
+    },
+    {
+      "name": "Equip_Spear_Extinction_Natural",
+      "frames": 12,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_Spear_Extinction_Run",
+      "frames": 12,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_Spear_Extinction_Squat",
+      "frames": 12,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_Spear_Off_Lockon",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_Spear_Off_Natural",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_Spear_Off_Run",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_Spear_Off_Squat",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_Spear_On_Lockon",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_Spear_On_Natural",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_Spear_On_Run",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Equip_Spear_On_Squat",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Equip"
+    },
+    {
+      "name": "Lsword_Attack_Charge",
+      "frames": 45,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Charged"
+    },
+    {
+      "name": "Lsword_Attack_Charge_Tired",
+      "frames": 75,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Charged"
+    },
+    {
+      "name": "Lsword_Attack_Dash",
+      "frames": 42,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Dash"
+    },
+    {
+      "name": "Lsword_Attack_Jump",
+      "frames": 39,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Aerial"
+    },
+    {
+      "name": "Lsword_Attack_Jump_Land",
+      "frames": 30,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Aerial"
+    },
+    {
+      "name": "Lsword_Attack_Jump_Loop",
+      "frames": 24,
+      "loop": true,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Aerial"
+    },
+    {
+      "name": "Lsword_Attack_Just",
+      "frames": 54,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/FlurryRush"
+    },
+    {
+      "name": "Lsword_Attack_Just_Advance",
+      "frames": 54,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/FlurryRush"
+    },
+    {
+      "name": "Lsword_Attack_Just_Finish",
+      "frames": 68,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/FlurryRush"
+    },
+    {
+      "name": "Lsword_Attack_Just_Rush1",
+      "frames": 60,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/FlurryRush"
+    },
+    {
+      "name": "Lsword_Attack_Just_Rush2",
+      "frames": 58,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/FlurryRush"
+    },
+    {
+      "name": "Lsword_Attack_S1",
+      "frames": 60,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Combo"
+    },
+    {
+      "name": "Lsword_Attack_S1_Advance",
+      "frames": 60,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Combo"
+    },
+    {
+      "name": "Lsword_Attack_SF",
+      "frames": 60,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Combo"
+    },
+    {
+      "name": "Lsword_Attack_SF_Advance",
+      "frames": 60,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Combo"
+    },
+    {
+      "name": "Lsword_Attack_Step_R",
+      "frames": 58,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Attack/Step"
+    },
+    {
+      "name": "Lsword_Charge",
+      "frames": 60,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Charge"
+    },
+    {
+      "name": "Lsword_Charge_Wait",
+      "frames": 12,
+      "loop": true,
+      "bones": 63,
+      "group": "TwoHanded/Charge"
+    },
+    {
+      "name": "Lsword_Guard_Break",
+      "frames": 42,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Guard"
+    },
+    {
+      "name": "Lsword_Guard_Hit",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Guard"
+    },
+    {
+      "name": "Lsword_Guard_Hit_Quick",
+      "frames": 7,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Guard"
+    },
+    {
+      "name": "Lsword_Guard_Just",
+      "frames": 25,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Guard"
+    },
+    {
+      "name": "Lsword_Guard_Wait",
+      "frames": 36,
+      "loop": true,
+      "bones": 63,
+      "group": "TwoHanded/Guard"
+    },
+    {
+      "name": "Lsword_Jump_Upper",
+      "frames": 0,
+      "loop": true,
+      "bones": 63,
+      "group": "TwoHanded/MovementUpper"
+    },
+    {
+      "name": "Lsword_Lockon_Wait",
+      "frames": 36,
+      "loop": true,
+      "bones": 63,
+      "group": "TwoHanded/Idle"
+    },
+    {
+      "name": "Lsword_Move_Run_Upper",
+      "frames": 24,
+      "loop": true,
+      "bones": 63,
+      "group": "TwoHanded/MovementUpper"
+    },
+    {
+      "name": "Lsword_Throw_Catch",
+      "frames": 27,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Throw"
+    },
+    {
+      "name": "Lsword_Throw_Charge",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Throw"
+    },
+    {
+      "name": "Lsword_Throw_Charge_Wait",
+      "frames": 36,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Throw"
+    },
+    {
+      "name": "Lsword_Throw_Throw",
+      "frames": 34,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Throw"
+    },
+    {
+      "name": "Lsword_Tired_Wait",
+      "frames": 44,
+      "loop": true,
+      "bones": 63,
+      "group": "TwoHanded/Tired"
+    },
+    {
+      "name": "Lsword_Tired_Wait_Ed",
+      "frames": 70,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Tired"
+    },
+    {
+      "name": "Lsword_Tired_Wait_St",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/Tired"
+    },
+    {
+      "name": "Nml_Wait_Land_Charge_Bow",
+      "frames": 14,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/MovementUpper"
+    },
+    {
+      "name": "Nml_Wait_Land_Charge_BowNoArrow",
+      "frames": 14,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/MovementUpper"
+    },
+    {
+      "name": "Nml_Wait_Land_Charge_Lsword",
+      "frames": 14,
+      "loop": false,
+      "bones": 63,
+      "group": "TwoHanded/MovementUpper"
+    },
+    {
+      "name": "Shield_Board_Attack",
+      "frames": 53,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Brake",
+      "frames": 1,
+      "loop": true,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Ed",
+      "frames": 12,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Fall",
+      "frames": 10,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Fall_Loop",
+      "frames": 30,
+      "loop": true,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Go2",
+      "frames": 1,
+      "loop": true,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Go_Curve2_L",
+      "frames": 1,
+      "loop": true,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Go_Curve2_R",
+      "frames": 1,
+      "loop": true,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Go_NG",
+      "frames": 30,
+      "loop": true,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Jump",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Jump_L",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Jump_R",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Land",
+      "frames": 14,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_OFF",
+      "frames": 10,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_ON",
+      "frames": 12,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_ON_Ex",
+      "frames": 12,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Board_Wait",
+      "frames": 1,
+      "loop": true,
+      "bones": 63,
+      "group": "Shield/Surf"
+    },
+    {
+      "name": "Shield_Guard_Break",
+      "frames": 42,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Guard"
+    },
+    {
+      "name": "Shield_Guard_Hit",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Guard"
+    },
+    {
+      "name": "Shield_Guard_Hit_Air",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Guard"
+    },
+    {
+      "name": "Shield_Guard_Hit_Quick",
+      "frames": 7,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Guard"
+    },
+    {
+      "name": "Shield_Guard_Hit_Quick_Air",
+      "frames": 7,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Guard"
+    },
+    {
+      "name": "Shield_Guard_Just",
+      "frames": 25,
+      "loop": false,
+      "bones": 63,
+      "group": "Shield/Guard"
+    },
+    {
+      "name": "Shield_Guard_Wait",
+      "frames": 48,
+      "loop": true,
+      "bones": 63,
+      "group": "Shield/Guard"
+    },
+    {
+      "name": "Spear_Attack_Charge_Rush",
+      "frames": 42,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Charged"
+    },
+    {
+      "name": "Spear_Attack_Charge_Tired",
+      "frames": 60,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Charged"
+    },
+    {
+      "name": "Spear_Attack_Dash",
+      "frames": 42,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Dash"
+    },
+    {
+      "name": "Spear_Attack_Fall",
+      "frames": 24,
+      "loop": true,
+      "bones": 63,
+      "group": "Spear/Attack/Aerial"
+    },
+    {
+      "name": "Spear_Attack_Fall_Ed",
+      "frames": 50,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Aerial"
+    },
+    {
+      "name": "Spear_Attack_Fall_St",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Aerial"
+    },
+    {
+      "name": "Spear_Attack_Jump_D30",
+      "frames": 35,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Aerial"
+    },
+    {
+      "name": "Spear_Attack_Jump_D60",
+      "frames": 35,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Aerial"
+    },
+    {
+      "name": "Spear_Attack_Jump_F_Ed",
+      "frames": 32,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Aerial"
+    },
+    {
+      "name": "Spear_Attack_Just",
+      "frames": 25,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/FlurryRush"
+    },
+    {
+      "name": "Spear_Attack_Just_Advance",
+      "frames": 25,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/FlurryRush"
+    },
+    {
+      "name": "Spear_Attack_Just_Finish",
+      "frames": 41,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/FlurryRush"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush1",
+      "frames": 21,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/FlurryRush"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush2",
+      "frames": 21,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/FlurryRush"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush3",
+      "frames": 21,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/FlurryRush"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush4",
+      "frames": 21,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/FlurryRush"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush5",
+      "frames": 21,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/FlurryRush"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush6",
+      "frames": 21,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/FlurryRush"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush7",
+      "frames": 23,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/FlurryRush"
+    },
+    {
+      "name": "Spear_Attack_S1",
+      "frames": 21,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Combo"
+    },
+    {
+      "name": "Spear_Attack_S1_Advance",
+      "frames": 21,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Combo"
+    },
+    {
+      "name": "Spear_Attack_S2",
+      "frames": 21,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Combo"
+    },
+    {
+      "name": "Spear_Attack_S2_Advance",
+      "frames": 21,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Combo"
+    },
+    {
+      "name": "Spear_Attack_SF",
+      "frames": 41,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Combo"
+    },
+    {
+      "name": "Spear_Attack_SF_Advance",
+      "frames": 41,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Combo"
+    },
+    {
+      "name": "Spear_Attack_Step_R",
+      "frames": 46,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Attack/Step"
+    },
+    {
+      "name": "Spear_Charge",
+      "frames": 30,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Charge"
+    },
+    {
+      "name": "Spear_Charge_S2",
+      "frames": 30,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Charge"
+    },
+    {
+      "name": "Spear_Charge_SF",
+      "frames": 30,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Charge"
+    },
+    {
+      "name": "Spear_Charge_Wait",
+      "frames": 48,
+      "loop": true,
+      "bones": 63,
+      "group": "Spear/Charge"
+    },
+    {
+      "name": "Spear_Guard_Break",
+      "frames": 42,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Guard"
+    },
+    {
+      "name": "Spear_Guard_Hit",
+      "frames": 24,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Guard"
+    },
+    {
+      "name": "Spear_Guard_Hit_Quick",
+      "frames": 7,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Guard"
+    },
+    {
+      "name": "Spear_Guard_Just",
+      "frames": 25,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Guard"
+    },
+    {
+      "name": "Spear_Guard_Wait",
+      "frames": 36,
+      "loop": true,
+      "bones": 63,
+      "group": "Spear/Guard"
+    },
+    {
+      "name": "Spear_Jump_Upper",
+      "frames": 0,
+      "loop": true,
+      "bones": 63,
+      "group": "Spear/MovementUpper"
+    },
+    {
+      "name": "Spear_Lockon_Wait",
+      "frames": 36,
+      "loop": true,
+      "bones": 63,
+      "group": "Spear/Idle"
+    },
+    {
+      "name": "Spear_Move_Run_Upper",
+      "frames": 24,
+      "loop": true,
+      "bones": 63,
+      "group": "Spear/MovementUpper"
+    },
+    {
+      "name": "Spear_Throw_Charge",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Throw"
+    },
+    {
+      "name": "Spear_Throw_Charge_Wait",
+      "frames": 36,
+      "loop": true,
+      "bones": 63,
+      "group": "Spear/Throw"
+    },
+    {
+      "name": "Spear_Throw_Throw",
+      "frames": 28,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Throw"
+    },
+    {
+      "name": "Spear_Tired_Wait",
+      "frames": 44,
+      "loop": true,
+      "bones": 63,
+      "group": "Spear/Tired"
+    },
+    {
+      "name": "Spear_Tired_Wait_Ed",
+      "frames": 70,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Tired"
+    },
+    {
+      "name": "Spear_Tired_Wait_St",
+      "frames": 20,
+      "loop": false,
+      "bones": 63,
+      "group": "Spear/Tired"
+    },
+    {
+      "name": "Squat_BowNoArrow_Wait_Upper",
+      "frames": 0,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/CrouchUpper"
+    },
+    {
+      "name": "Squat_Bow_Move_Upper",
+      "frames": 0,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/CrouchUpper"
+    },
+    {
+      "name": "Squat_Bow_Turn_L",
+      "frames": 24,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/CrouchUpper"
+    },
+    {
+      "name": "Squat_Bow_Turn_R",
+      "frames": 24,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/CrouchUpper"
+    },
+    {
+      "name": "Squat_Bow_Wait",
+      "frames": 36,
+      "loop": true,
+      "bones": 63,
+      "group": "Bow/CrouchUpper"
+    },
+    {
+      "name": "Squat_Bow_Wait_Upper",
+      "frames": 0,
+      "loop": false,
+      "bones": 63,
+      "group": "Bow/CrouchUpper"
+    },
+    {
+      "name": "Squat_Lsword_Move_Upper",
+      "frames": 0,
+      "loop": true,
+      "bones": 63,
+      "group": "TwoHanded/CrouchUpper"
+    },
+    {
+      "name": "Squat_Lsword_Wait_Upper",
+      "frames": 100,
+      "loop": true,
+      "bones": 63,
+      "group": "TwoHanded/CrouchUpper"
+    },
+    {
+      "name": "Squat_Spear_Wait_Upper",
+      "frames": 0,
+      "loop": true,
+      "bones": 63,
+      "group": "Spear/CrouchUpper"
+    }
+  ],
+  "categoryCounts": {
+    "Bow/Aim": 3,
+    "Bow/AirAim": 10,
+    "Bow/CrouchUpper": 6,
+    "Bow/Equip": 23,
+    "Bow/Idle": 4,
+    "Bow/MovementUpper": 8,
+    "Bow/Tired": 6,
+    "Shield/Equip": 8,
+    "Shield/Guard": 7,
+    "Shield/Idle": 1,
+    "Shield/Surf": 17,
+    "Spear/Attack/Aerial": 6,
+    "Spear/Attack/Charged": 2,
+    "Spear/Attack/Combo": 6,
+    "Spear/Attack/Dash": 1,
+    "Spear/Attack/FlurryRush": 10,
+    "Spear/Attack/Step": 1,
+    "Spear/Charge": 4,
+    "Spear/CrouchUpper": 1,
+    "Spear/Equip": 12,
+    "Spear/Guard": 5,
+    "Spear/Idle": 2,
+    "Spear/MovementUpper": 2,
+    "Spear/Throw": 3,
+    "Spear/Tired": 3,
+    "TwoHanded/Attack/Aerial": 3,
+    "TwoHanded/Attack/Charged": 2,
+    "TwoHanded/Attack/Combo": 4,
+    "TwoHanded/Attack/Dash": 1,
+    "TwoHanded/Attack/FlurryRush": 5,
+    "TwoHanded/Attack/Step": 1,
+    "TwoHanded/Charge": 2,
+    "TwoHanded/CrouchUpper": 2,
+    "TwoHanded/Equip": 12,
+    "TwoHanded/Guard": 5,
+    "TwoHanded/Idle": 2,
+    "TwoHanded/MovementUpper": 3,
+    "TwoHanded/Throw": 4,
+    "TwoHanded/Tired": 3
+  },
+  "selectionScope": "Explicit Link body core weapon families; excludes horse, heat/cold/burning, fused Build variants, facial/cutscene/menu/showcase and specialized katana/fan/rod variants. Flurry rush, normal throws, airborne bow and basic shield surfing are retained.",
+  "layering": "Upper/pose tracks remain original partial animation sources. Locomotion uses existing shared movement clips and must be mixed with appropriate bone masks; no full-body movement is fabricated.",
+  "excludedWeaponNamed": [
+    {
+      "name": "A_Pose_BowNoArrow_Cold_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_BowNoArrow_Hot_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_BowNoArrow_Squat_To_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Build_LockOn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Build_Move",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Build_Run",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Build_Squat_Move",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Build_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Build_Wait_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Cold_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Hot_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Run_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Squat_To_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Wait_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Wait_RaumiGolem_Ride",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Bow_Wait_RaumiGolem_Ride_F",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_BackJump",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_BackJumpLand",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_BackJumpLand_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_BackJump_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Build_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Cold_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Cold_Wait_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Cold_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Hot_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Hot_Wait_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Hot_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Lockon_Wait_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Move_Run_Upper_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Run_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Slide_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Slide_To_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Squat_To_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Squat_To_Wait_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Squat_To_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Step",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Step_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Lsword_Wait_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_BackJump",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Cold_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Cold_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Hot_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Hot_Wait_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Hot_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_LockonBattle_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Run_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Slide",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Slide_Brake",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Slide_To_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Slide_To_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Squat_To_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Squat_To_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Spear_Wait_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Squat_Lsword_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_Squat_Spear_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_SwordNoShield_Build_Wait_forTalk",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_SwordNoShield_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_SwordNoShield_Wait_forTalk",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "A_Pose_SwordNoShield_Wait_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Bow_Attack_Board_Draw_Lower",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Bow_Attack_Horse_Draw_Lower_B",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Bow_Attack_Horse_Draw_Lower_B_Turn_L",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Bow_Attack_Horse_Draw_Lower_B_Turn_R",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Bow_Attack_Horse_Draw_Lower_F",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Bow_Attack_Horse_Draw_Lower_F_Turn_L",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Bow_Attack_Horse_Draw_Lower_F_Turn_R",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Bow_Attack_Horse_Draw_Turn_BtoF",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Bow_Attack_Horse_End",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Build_Lsword_Get",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Build_Shield_Get",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Build_Spear_Get",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Build_SwordNoShield_Get",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Equip_Lsword_On_Lockon_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Equip_Lsword_On_Natural_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Equip_Lsword_On_Run_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Equip_Lsword_On_Squat_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Equip_Shield_On_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Face_Equip_EmptyBow_On_Natural",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Face_SageSkill_Zora_Lsword_Get_Lockon",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Face_SageSkill_Zora_Lsword_Get_Nml",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Face_SageSkill_Zora_Spear_Get_Lockon",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Face_SageSkill_Zora_Spear_Get_Nml",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Face_Talk_Weapon_Show_Bow",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Face_Talk_Weapon_Show_Lsword",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Face_Talk_Weapon_Show_Spear",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Charge_Tired_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Dash_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Horse_L",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Horse_L_D",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Horse_L_D30",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Horse_L_U",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Horse_L_U30",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Horse_R",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Horse_R_D",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Horse_R_D30",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Horse_R_U",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Horse_R_U30",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Just_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Just_Build_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Just_Finish_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Just_Rush1_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Just_Rush2_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Ninja",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Ninja_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Ninja_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Ninja_Build_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_Rodeo",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_S1_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_S1_Build_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_SF_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Attack_SF_Build_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Blunt_Attack_Ninja",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Blunt_Attack_Ninja_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Charge_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Charge_Horse_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Jump_Upper_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Katana_Attack_Charge",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Katana_Charge",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Katana_Charge_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Throw_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Throw_Horse_Uchiwa",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Tired_Wait_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Tired_Wait_Build_Ed",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Tired_Wait_Build_St",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Tired_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Tired_Wait_Burn_Ed",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Tired_Wait_Burn_St",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Uchiwa_Attack_Charge",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Uchiwa_Charge",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Lsword_Uchiwa_Charge_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Nml_Talk_Weapon_Show_Bow",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Nml_Talk_Weapon_Show_Lsword",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Nml_Talk_Weapon_Show_Spear",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "PauseMenu_Equip_Lsword",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "PauseMenu_Equip_Lsword_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "PauseMenu_Equip_Shield",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "PauseMenu_Equip_Spear",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "PauseMenu_Equip_Spear_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "PauseMenu_Equip_SwordNoShield",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Rito_Shield_Board",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_Lsword_Get_Lockon",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_Lsword_Get_Lockon_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_Lsword_Get_Nml",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_Lsword_Get_Nml_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_Spear_Get_Lockon",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_Spear_Get_Lockon_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_Spear_Get_Nml",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_SwordNoShield_Get_Lockon",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_SwordNoShield_Get_Lockon_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_SwordNoShield_Get_Nml",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SageSkill_Zora_SwordNoShield_Get_Nml_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SelfCameraPose_Bow",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SelfCameraPose_Lsword",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SelfCameraPose_Spear",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SelfCameraPose_SwordNoShield",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Brake_Curve_L_Para_FullBody",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Brake_Curve_R_Para_FullBody",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Brake_Para_FullBody",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Curve_L_Para_FullBody",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Curve_R_Para_FullBody",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Equip_Para_Fall",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Go_Curve_L_Para_FullBody",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Go_Curve_R_Para_FullBody",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Go_Para_FullBody",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Ground_Stagger_Air",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Ground_Stagger_Slope_0",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Ground_Stagger_Slope_45",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_ON_Para",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Rail_Go_Curve2_L",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Rail_Go_Curve2_R",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Stagger_Air",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Stagger_Slope_0",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Stagger_Slope_45",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Wait_Para_FullBody",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Board_Wait_Para_FullBody_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Shield_Guard_Just_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Charge_Rush_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Fall_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Fall_Build_Ed",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Fall_Build_St",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Horse_L120_D40",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Horse_L120_U40",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Horse_L30_D40",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Horse_L30_U40",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Horse_R120_D40",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Horse_R120_U40",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Horse_R30",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Horse_R30_D40",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Horse_R30_U40",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Jump_Horse_St",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Ninja",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Ninja_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_Rodeo",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_S1_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_S1_Build_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_S2_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_S2_Build_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_SF_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Attack_SF_Build_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Charge_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Charge_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Charge_Horse_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Charge_S2_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Charge_SF_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Charge_Wait_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Lockon_Wait_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Rod_Attack_S1",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Throw_Charge_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Throw_Charge_Wait_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Throw_Horse",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Throw_Throw_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Tired_Wait_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Tired_Wait_Build_Ed",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Tired_Wait_Build_St",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Tired_Wait_Burn",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Tired_Wait_Burn_Ed",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Spear_Tired_Wait_Burn_St",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Squat_Lsword_Move_Upper_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Squat_Lsword_Wait_Upper_Build",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SwordNoShield_Attack_Ninja",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SwordNoShield_Attack_Ninja_Advance",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SwordNoShield_GuardJust",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SwordNoShield_Guard_Hit",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SwordNoShield_Guard_Hit_Quick",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SwordNoShield_Guard_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "SwordNoShield_Lockon_Wait",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Sword_Attack_Fall_Ed_EquipShield",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "Sword_Blunt_Attack_Fall_Ed_EquipShield",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "TrampolineJump_St_Bow",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "TrampolineJump_St_BowNoArrow",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    },
+    {
+      "name": "TrampolineJump_St_Lsword",
+      "reason": "Outside the selected base-family scope or already covered by the existing single-handed set"
+    }
+  ]
+}

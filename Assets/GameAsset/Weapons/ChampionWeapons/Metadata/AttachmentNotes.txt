@@ -1,0 +1,47 @@
+Link 代表武器的原始装备引用核查（2026-11-09）
+
+五件主资源
+  七宝匕首 Weapon_Sword_052：SmallSword，原手持偏移为零，PlayerEquipScale=1。
+  碎岩巨剑 Weapon_Lsword_054：LargeSword，PlayerEquipScale=1。
+  光鳞之枪 Weapon_Spear_050：Spear，PlayerEquipScale=1。
+  大鹫弓 Weapon_Bow_028：Bow；实际根Actor的ModelInfoRef为Weapon_Bow_129。
+    129继承028，再明确将FmdbName改成Weapon_Bow_028_NoScarf。完整递归合并保存在AttachmentMapping.json。
+    没有将同project的披巾版本或贤者专用Weapon_Bow_128当成Link的主模型。
+  七宝盾 Weapon_Shield_037：Shield，原手持偏移为零，PlayerEquipScale=1。
+
+配件来自上述玩家参数的引用
+  Weapon_Sheath_052：七宝匕首的主鞘。
+  Weapon_Lsheath_054：碎岩巨剑主鞘/背部携带附件。
+  Weapon_SpearSheath_028：光鳞之枪主携带附件。
+  Weapon_Quiver_001：大鹫弓的普通箭袋。
+  NormalArrow Actor的ModelInfo明确引用Weapon_Arrow_001；只补这支普通箭，没有扩大到元素箭。
+  ReplaceSheathName/BindZ等条件替代引用仍记录原值，不把它们全部变成默认配件或新装备。
+
+挂点证据边界
+  Player序列化明确ArrowHoldBoneName=Weapon_R、ShieldSheathedBoneName=Pod_A。
+  Player与ResidentCommon EquipmentUserParam父链未显式序列化Weapon/Bow/Shield手持骨和多数收纳骨；
+  这类生成参数/原生缺省值不由名称猜测替代。字段原值和缺省未闭合列表均在Mapping。
+  AttachmentParam的AttachParamSword_/LSword_/Spear_/Shield是余料建造附着数据，不是玩家握持挂点。
+  当前武器Draw偏移为零，不等于已验证全部动作的持握、背挂、盾牌/弓相互避让和运行时变换组合。
+  Sheath/Draw角度保留原始值，没有当作Unity Euler直接应用；本次不修改现有玩家装备或挂点组件。
+
+弓动画
+  Bow的AnimationParam明确引用Weapon_Bow_Common_Animation，包含7段10骨FSKA：
+    Attack_Draw18、Attack_Shoot10、End8、Equiped0、Loop0、Neutral0、Start19源帧。
+  ModelProject Weapon_Bow_028自身也有同名7段FSKA；Shoot8、Neutral1，其余帧数相同。
+  这两套不能混为同一原素材；它们的运行时优先级没有在本次资源提取中闭合。
+  弓对象动画与Link身体的拉弓/瞄准/射击动画分开，导入不代表玩法已接入。
+
+来源和校验
+  AttachmentMapping.json保留5件主武器与5个配件、12个原包、61份原BYML成员的hash/parent链/完整字段。
+  原字段字节与JSON位于output/ChampionWeapons/Sources/Attachments，不包含NPC贤者专用源包或模型。
+  PouchActorInfo.SelectedRows.json交叉确认SmallSword/LargeSword/Spear/Bow/Shield分类；原数值不自动等于界面显示数值。
+  字典包来源及hash也保留，所有61份成员的原字节hash已逐项校验。
+  REA当前过程证据ev_325eb9a98a5651e76a9e190ed962af12058aff2dd3485a7ba9ade9b739cfd87f：
+    原包解析脚本退出0，188个已选输出路径完成文件快照。短命进程树采样有未完成观察，不据此宣称完整进程轨迹。
+    完整证据work/research/ChampionWeapons20261109/REA_AttachmentCurrentCapture.json。
+
+外部Unity验证入口
+  work/research/ChampionWeapons20261109/VerifyChampionWeapons.cs，VerifyChampionWeapons.Run()。
+  只检查正式导入资源和隔离PreviewScene的弓骨架/蒙皮变形，不进入Play，不装备玩家。
+  验证执行与结果由root统一进行；本子任务没有驱动Editor。

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Lsword_Attack_Jump_Land.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Lsword_Attack_Jump_LandInfo.json",
+    "sourceFbxSha256": "5cb8a73cc298130c5af1c3aeb54564abf6ce55d5f90951c459889373c3852970",
+    "sourceInfoSha256": "f8214fc9fca0a314953c8a6e2ddf62b4ea24225c12e59ef100db40d5a30e2700",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Attack/Aerial/Lsword_Attack_Jump_Land.anim"
+}

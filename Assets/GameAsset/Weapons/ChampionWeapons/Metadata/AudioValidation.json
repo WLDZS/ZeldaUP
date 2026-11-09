@@ -1,0 +1,3686 @@
+{
+  "passed": true,
+  "checkedClips": 214,
+  "newWavs": 183,
+  "reusedClips": 31,
+  "checks": [
+    {
+      "name": "ArrowBounceCommon",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/FlyImpact/ArrowBounceCommon.wav",
+      "samples": 12480,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "296a5fa15f045eab6ca281655374d437b16adf3d57d20bf226701249a8798ea6",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Arrow_Hit_DamageAdd_WeakHit",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Arrow_Hit_DamageAdd_WeakHit.wav",
+      "samples": 98064,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "fdf387d0fe9478afc459ea669911cf4ed31efb72ff622540b730504bf700c8d0",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Assassin_Senior_BarrierHit",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Assassin_Senior_BarrierHit.wav",
+      "samples": 124771,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "18e6efc53152ed7a655f08c1f764d9fad7fc390ee53edf419f4f49bb8e5e1ec8",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Bow_Draw0",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/DrawRelease/Bow_Draw0.wav",
+      "samples": 34316,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "7770e6ea58cbbdc496aa1bc3397747b8fc712f209926ff45aa13802ce0e553ce",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Bow_Draw1",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/DrawRelease/Bow_Draw1.wav",
+      "samples": 35168,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "1bf629717596497871827439c40c10727d46ef168ea757d747ff4b9a95fa2fa2",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Bow_Release1",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/DrawRelease/Bow_Release1.wav",
+      "samples": 31049,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e72bd27775bc60fdcd0433bdce07584e45a6aa97cefe41f784fe2ea5dcddcdee",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Bow_Release2",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/DrawRelease/Bow_Release2.wav",
+      "samples": 20831,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "44b37e9e4242b8a86aeada54a3c9ad799656b3e61b898e5afcb84ca05f5c3237",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Bow_Release3",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/DrawRelease/Bow_Release3.wav",
+      "samples": 19721,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "cd029b9b2316eb8d1e9a63dfa394988025d6f9da7128724a0464c54ec5fd0ee4",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Bow_Release5",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/DrawRelease/Bow_Release5.wav",
+      "samples": 23976,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "287f1b3439dfeae4cd8289b7be76f5baebffd7ea77a12d7feffb6e26e83704d3",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "EnemyHit_Critical",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Hits/EnemyHit_Critical.wav",
+      "samples": 86337,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "386807ef0ec4ef70dd7c85a4ac1bd8ab680d8b2585272894f30e7b68c30fe9b4",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_BonePile_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_BonePile_00.wav",
+      "samples": 19499,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "af59ce573e4d6aba4c7283d0cb26c8288785275a239db4589a08e0cca0e534c0",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_BonePile_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_BonePile_01.wav",
+      "samples": 16324,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "98209464ea36ca16065c9d74813d09baccf4a9345a0452743e869c38f453c768",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_BonePile_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_BonePile_02.wav",
+      "samples": 19625,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "2bf563d59198c92c96db35f9926e0bad309637e7431f0de0db94353c803ce506",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Bone_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Bone_00.wav",
+      "samples": 30335,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c92531c35bd0d20c4c556731d9581e31ca373b99de23040aba8d87cadf190807",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Bone_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Bone_01.wav",
+      "samples": 32917,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "043278bd318d02944b3f7766218d94348a8b913f609ac708cd3879a4968f15f9",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Bone_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Bone_02.wav",
+      "samples": 26454,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "7de1b203bb021b513faebcf56fd2a3fc15817874524db3f523dd3bec1b74c8fb",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Cloth_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Cloth_00.wav",
+      "samples": 15909,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "f25aec2529ad3a3234c9eeea61e61e8224e6ea20759c84f48a8f1a2f3d427166",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Cloth_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Cloth_01.wav",
+      "samples": 22512,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "80c7abb4fdcfd85d818da18b050406f457f182a248f750fddc3ca52311f1ae22",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Cloth_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Cloth_02.wav",
+      "samples": 19754,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c0fcfed06540e1ff5947841f5854e1fbee98d92c9275267311b11d920277b38e",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Grass_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Grass_00.wav",
+      "samples": 15594,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "88358453bc4fc5e3e1314d2826cbc7bdd89ced24ad6655e7b9dc4ccb925830a0",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Grass_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Grass_01.wav",
+      "samples": 17342,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "bac1dc2eb0546f6e05bfc102c39fb03b47d2e6c8bfdae6da8016d6f4970820dc",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Grass_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Grass_02.wav",
+      "samples": 17116,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "acc10e1220b6c0c032201af29998f69c477f97cbe1d5868a3e23331547231362",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_IceHard_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_IceHard_00.wav",
+      "samples": 20552,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "2dab28119494a0a3c652fed25b989d11ac7aa46426d92bf9aadadaee6453197b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_IceHard_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_IceHard_01.wav",
+      "samples": 20254,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "19ec02a301f5ec08fd7b548fe6af934b11a85c149070764b6932f5a896f538bc",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_IceHard_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_IceHard_02.wav",
+      "samples": 21763,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "90bf055e4d3dcce7dc8ee13dd7581fce93d3393fb3e92a2028d6261695a2c43b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Metal_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Metal_00.wav",
+      "samples": 21276,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "11c9397cecac8afd4662521bbe1acd85d69c2d2a2e0f3f10e9c66e8aa2c37b8a",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Metal_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Metal_01.wav",
+      "samples": 22765,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "ee71d1332bbde53292998d6628fce9333bb6a5390ab147906bcc3c9f7e63c099",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Metal_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Metal_02.wav",
+      "samples": 21736,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "ca24c3517c94d73127e6eb030dfb2ada62f2b1eb3ab5856dcf854ba013dc9f61",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Sand_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Sand_00.wav",
+      "samples": 14520,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4c8e5d20b302b463dd505365632ba98e1ee5a9889740454f5ba8dead4f556555",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Sand_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Sand_01.wav",
+      "samples": 17818,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "44672681e66ae82b6a7a6c704734c97290f813b0f39624fd62999bd105f34027",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Sand_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Sand_02.wav",
+      "samples": 14625,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "78472fb2aba1f9bf402e6578228c15c954e8b14daf2c782676c688707ee6c74d",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Sludge_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Sludge_00.wav",
+      "samples": 19573,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "400f846ecf2244f494505a7ac871271c75175d18bb722a2b8543a079cad07c63",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Sludge_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Sludge_01.wav",
+      "samples": 19351,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "06e51660f43ed840c4775dc4bfa45638bb2cbff86ccd1d7af12c7ff1406cbb6d",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Sludge_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Sludge_02.wav",
+      "samples": 18216,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "700fa7db04172ebabf7773300cae03b10b0a574c98398ca290e242ede9b71d4b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Snow_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Snow_00.wav",
+      "samples": 13981,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "732db4aaf76127f1269ffb20f3a95314cda7fc1f6a8119b0ff9755658e832668",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Snow_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Snow_01.wav",
+      "samples": 18367,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "f87a447eaa3a679ba01d588d9cf00a8316129a18b87c3535ea5491d58b4654c3",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Snow_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Snow_02.wav",
+      "samples": 17316,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "36b7de854b78a7a0ddc1028c1ea8f8f2fb3905bc63198880d6bcb6dc37dd3a15",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Soil_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Soil_00.wav",
+      "samples": 13738,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "31ad56ec9c21211ed22ddd027586ca3eed95eed76a0c7d0afcd0b327f9ff85ee",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Soil_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Soil_01.wav",
+      "samples": 16800,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "97d0123da71f873fca3c64420e63091126b719679ac617bbcdbefb0764c9152c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Soil_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Soil_02.wav",
+      "samples": 17151,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "5dd103c66476ee0deade95a5efe82e1792843dd72760cdbf0f35a13c43a20439",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Stone_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Stone_00.wav",
+      "samples": 36688,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "9b8d24dfbe00204e52ae0f641ea4a7f2aa157aca2f5d3d3b1154d8b184157d6f",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Stone_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Stone_01.wav",
+      "samples": 20942,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "2b6b5a4907ff0decac959672bbd498855944db54ec8fc99c4e804d8aa2066d16",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Stone_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Stone_02.wav",
+      "samples": 21719,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c614b7ca74d7bca9ef1c891eec56dc96c71949972748052a1118832353137af2",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_WireNet_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_WireNet_00.wav",
+      "samples": 27634,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "b1f7ecbdc354c4ac29bfcb019ef14eb8e859945717a7d0725f63c8ba8e308109",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_WireNet_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_WireNet_01.wav",
+      "samples": 23171,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "2aed204955200cb55c88f1bd56b792df6c4ad352c596009d7d5ea87000d1f480",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_WireNet_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_WireNet_02.wav",
+      "samples": 26600,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e9dd7da74b32ed047050e588399b9395fddadd257ce8ea5daf520bcd2481628f",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_WoodThin_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_WoodThin_00.wav",
+      "samples": 20817,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "f130496ee9dfbec205571c6319b7fcbd6cacffad2c0034201afe858716763220",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_WoodThin_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_WoodThin_01.wav",
+      "samples": 17594,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "fbaf072d4a327cb4eb6fe41c1eb0e5450864a927d1b30295ae98b1ffda61512b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_WoodThin_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_WoodThin_02.wav",
+      "samples": 21306,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c160b24347c1d5989f984f335d4e6c29628d571a64db2177689606f0741ea354",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Wood_00.wav",
+      "samples": 15765,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e616daf354084f5c1606cc4ded2a1ce413ee0fffb332438bd6079ab499882849",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Wood_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Wood_01.wav",
+      "samples": 21832,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "a9a3ac0246813282a429ccdf969a8c29107297ca7365d505cd01977d77a8e64b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Arrow_Hit_Wood_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Fol_Arrow_Hit_Wood_02.wav",
+      "samples": 20383,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "8cfc741a044a65266737cd64d7370e10155e530f37441379a075d257788f7b53",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Obj_Arrow_Land_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/FlyImpact/Fol_Obj_Arrow_Land_00.wav",
+      "samples": 22873,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "b23452eccbd885b01d0826c9113c3b71da128966676bb69c378e9c12acb25c92",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Obj_Arrow_Land_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/FlyImpact/Fol_Obj_Arrow_Land_01.wav",
+      "samples": 29672,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "7b77ab90501eb88570c7b9916e46df96b2d3ef56ec983e0442bfbeaf9218db30",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Fol_Obj_Arrow_Land_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/FlyImpact/Fol_Obj_Arrow_Land_02.wav",
+      "samples": 34052,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c2812c980dc7ca6526e460ef7bbebde1d6ba474859a287572670781cff2c9877",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_00.wav",
+      "samples": 26423,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "aa5d1be3c1ee65988b7eec76ab439c66113da37767d15c16f9b31522eedf1740",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_01.wav",
+      "samples": 27638,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "68552040a5694173a5ca9e0b406396ba979a4a67766b06cab49af31ee5e44e6b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_02.wav",
+      "samples": 28759,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "cef31f948fa3de9056115d93559edb4ab6b3b8b8eb739e169498ec22d4fcc946",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_03",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_03.wav",
+      "samples": 27456,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "bad194bc5f6ac735ba7d54de5a5d53d7c930ff16ccfdaf9b1f5628e0ced881bb",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_Metal_Metal_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_Metal_Metal_00.wav",
+      "samples": 31721,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "6962f3792bedecfe161d5836491587411a413a4687a44a299cdeca3055f2802a",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_Metal_Metal_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_Metal_Metal_01.wav",
+      "samples": 30221,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c44a72be6751539ee3f8a444e504b2cc6243d07f6fda1537473e391ce29756d1",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_Metal_Metal_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_Metal_Metal_02.wav",
+      "samples": 31042,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "837f4e60f263277d0b11207a2e8855b81cc88eb6cff316d81ed88120eb69d789",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_Metal_Metal_03",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_Metal_Metal_03.wav",
+      "samples": 30068,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "6b4a289443c151dac4df0cb1f8a190831a1df12ca4620803d2bafd7f380c8456",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_Metal_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_Metal_Wood_00.wav",
+      "samples": 16163,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "3ac30a8d81a55e0e7b9f13c3126394e3ff8379f0e8ae156d8ef1ad56a6e13561",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_Metal_Wood_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_Metal_Wood_01.wav",
+      "samples": 18455,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "0f9ecc4f719d8d2f6a549cf511c069170e214e24564c3acfb17eb840f44e1306",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_Metal_Wood_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_Metal_Wood_02.wav",
+      "samples": 19188,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "dece5dbcb835e8b9bccb0a592813ae9c6403c8397d0e375d3fa81f25e03846a3",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Guard_Metal_Wood_03",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Guard_Metal_Wood_03.wav",
+      "samples": 18183,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "a4c3f6abef2e9d54e974ba6e0603888d3d27e0669169ccfcb675e82e51a54736",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Hit_Enemy_Arrow_Hit_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Hit_Enemy_Arrow_Hit_01.wav",
+      "samples": 16385,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "6f70ac2885429be86bdc239454150c7b6fd7721da30a3e4994b1ba2a2efc2703",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Hit_Obj_Metal_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Hits/Hit_Obj_Metal_Metal_00.wav",
+      "samples": 16448,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "1e59a3871e4ab225243d50878d1c0cf3fdcaa1adfe5204b26c336d7418b2c88e",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Hit_Obj_Metal_Metal_01",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Hits/Hit_Obj_Metal_Metal_01.wav",
+      "samples": 15004,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "3c6267e5458d11bbc47dd2dc79e6a776ac75f391d4e5a711097db30aa0277019",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Hit_Obj_Metal_Metal_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Hits/Hit_Obj_Metal_Metal_02.wav",
+      "samples": 19899,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "ff4510950b7b7192e8ebce874d3d0eb18803e770013851be6c93c786c5612c67",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "LSword_AttackChargingLoop_L_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_L_00.wav",
+      "samples": 120227,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "fc9c31d3041bece5bbf979a0d84635c6732afda9c708b223371824505c3949d6",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "LSword_AttackChargingLoop_L_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_L_01.wav",
+      "samples": 113361,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "0e40142a96e98559211b17fe7662db9ec20b3eddf75300e5d1bf8fa90f0dff74",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "LSword_AttackChargingLoop_L_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_L_02.wav",
+      "samples": 52948,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c64dae6b1f1a69204c9950b448f6f4c7f14cc1ef7a5a453beff9c8c0fc3e6cde",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "LSword_AttackChargingLoop_M_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_00.wav",
+      "samples": 120227,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "84dd9436ff21fce3233b670fd511fce7d0a62730ef8ded279dd7ca9059f40faa",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "LSword_AttackChargingLoop_M_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_01.wav",
+      "samples": 52948,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "bfcf28dc8acde49877c74d4eadb85bb528bd56946e1eb7235b2549a11b87fd5c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "LSword_AttackChargingLoop_M_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_02.wav",
+      "samples": 113361,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "b00af7a7bd947f880971babecb0a473e6a0d763ea4fae861511b9fbf813db5af",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "LSword_AttackChargingStart_L_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingStart_L_00.wav",
+      "samples": 88192,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "a4a53e7cafc0fb3afaf09298fade52523a57f7ddeae84522e5d13e3d69b8508f",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "LSword_AttackChargingStart_M_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingStart_M_00.wav",
+      "samples": 88192,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c87221f3c21ed56ca39956e69392eae814f7e2446b99d50d5259164bb60e249e",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "LSword_Metal_Equip",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/LSword_Metal_Equip.wav",
+      "samples": 36848,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c061326a88e9c2898b4ba4992d00a4d6cbe7df761663b1ed0574dd2aa05cb4cc",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "LSword_Metal_UnEquip",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/LSword_Metal_UnEquip.wav",
+      "samples": 41002,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "1d28b3cedae782f19013f4fe14ff06d3ccad577e6c8a6ab0c6d2bd4aad8a7f1b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Low_Damage_Hit_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Hits/Low_Damage_Hit_00.wav",
+      "samples": 10868,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4dcd03daf3747cfa3c3c81030389ef85049c965c4e92fdfb721781c3962db486",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Low_Damage_Hit_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Hits/Low_Damage_Hit_01.wav",
+      "samples": 10780,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "a29059dd9c79e9e4525439a2660467cb57004c4881a19b64ceccffa43f414a38",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Low_Damage_Hit_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Hits/Low_Damage_Hit_02.wav",
+      "samples": 10879,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "894c8165197a4c6d3ea0459fe31f96f2882e485ed0e3c659ba4d895fea43ad0e",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_AttackChargeFinish_L_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_AttackChargeFinish_L_Blunt_Wood_00.wav",
+      "samples": 54910,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "b0a32d64a8ccdc7f02480ffa71bac37f7fff2d43069762b0dc0c5d7e9da35054",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_AttackChargeFinish_L_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_AttackChargeFinish_L_Sharp_Metal_00.wav",
+      "samples": 55843,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "fcdc708703e3c789718765fa23741428e8f5c694a96965bd573ae83c7d89cba7",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_AttackChargeFinish_L_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_AttackChargeFinish_L_Sharp_Wood_00.wav",
+      "samples": 55843,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "788ac00e2bb0fbf998bf99667d4153f769c0d4c54725a2526472b216e9ec76f7",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_AttackChargeFinish_M_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_AttackChargeFinish_M_Blunt_Wood_00.wav",
+      "samples": 51258,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c40b65764d34108e2a8a9ce762da7cef4069aff5852ff7e4286274dd26dd5151",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_AttackChargeFinish_M_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_AttackChargeFinish_M_Sharp_Metal_00.wav",
+      "samples": 49217,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "14c632d934a4e5dc59ed4dd7c746c51329fb04b07acb3a959a073c4c5d0b7c43",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_AttackChargeFinish_M_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_AttackChargeFinish_M_Sharp_Wood_00.wav",
+      "samples": 53066,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "b440de0743d8fde0d5ef269404ba930446998939d6a8a496bea0ebc93fb3197b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_AttackChargeFinish_S_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_AttackChargeFinish_S_Blunt_Wood_00.wav",
+      "samples": 47511,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "b136fa7ab72ec75293050e7f38ff31cb1dcb1b71ed71e3fe335387a64067e4bd",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_AttackChargeFinish_S_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_AttackChargeFinish_S_Sharp_Metal_00.wav",
+      "samples": 48817,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "9cfaeae40d4bda630bd042f8c5cb4fe143d298c3cd4e0b641027f4d01472172a",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_AttackChargeFinish_S_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_AttackChargeFinish_S_Sharp_Wood_00.wav",
+      "samples": 48817,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "8f6f010c39ac167ee2125b83c395624f0e523b1c872f67df0b7612a3b8d8de69",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Charge_Lv1",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_Charge_Lv1.wav",
+      "samples": 58241,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "a812bcf3eda18558818be0ef672f62bc1e4a18046f7ec0bdc4f4188750e06f51",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_L_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_L_Blunt_Wood_00.wav",
+      "samples": 52881,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "8a3d8b77ceb200279d83b12f4abdf1db2fb50bca15ee62c5d9c87a3c82164c86",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_L_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_L_Sharp_Metal_00.wav",
+      "samples": 57539,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "6340eba799a3ffe4674b30a9912a0d9f17976ece25c5f1e3b07f7fbdbee55e5c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_L_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_L_Sharp_Wood_00.wav",
+      "samples": 46452,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "d08164c377177906629fb5430aa4339ca255085d48247986a8607ff49f587196",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_M_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Blunt_Wood_00.wav",
+      "samples": 31310,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "cc105b15123c5b69d76e82f9dac39ec5e8231bedb94f0a44a000fa042dc61668",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_M_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_M_Sharp_Metal_00.wav",
+      "samples": 55516,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "1c02fcc693f871f26caaae0974c8e6a3101b0fee7df0a28a0d3cfd8d20e0da0e",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_M_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Sharp_Wood_00.wav",
+      "samples": 27566,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "42ee715c0d6fc46e2f0fd00aa8ff342d24630d14285b4f946022c518f75eec8d",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_S_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_S_Blunt_Wood_00.wav",
+      "samples": 19216,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "b8cec99fc966ae3108a1d6f579663906859bfd6c59b7a081e3a576ec0c097371",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_S_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav",
+      "samples": 43025,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "a41d6b54a94bae00d2d3e423a0985a67d49ad2436750ed5790c61ca451dd1ba7",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_S_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_S_Sharp_Wood_00.wav",
+      "samples": 17061,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "fa03e273ea6b8199a80d3409164e1a0be1439ea4e548b4834e5291ed4683c116",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_XL_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_XL_Blunt_Wood_00.wav",
+      "samples": 41892,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "8582c053fb1f1b2a76a828de1da3ccb409d4f1deb4eb0323ea60c7cad5e73409",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_XL_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_XL_Sharp_Metal_00.wav",
+      "samples": 60796,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "ed7159d61a98af8e45840c782689c13dfc69956d0b19f1bfa8e73fae3ce7cfc0",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_WhooshFinish_Player_XL_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_XL_Sharp_Wood_00.wav",
+      "samples": 47996,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "12cfadcf03c7f742a84bdaa265843e18e6b24252c884ae267bba8ef585c16198",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_L_Blunt_Wood_00.wav",
+      "samples": 68666,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "5c39da8c6041e8f7a462167c68fb4d89ddae95dd2437b9b71a2890a7831d4e2c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Blunt_Wood_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_L_Blunt_Wood_01.wav",
+      "samples": 71619,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "5001305d6d65fefc30be177ed80dccf5873b48517cac31e0e3e7fa2988be067c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Blunt_Wood_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_L_Blunt_Wood_02.wav",
+      "samples": 69730,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "3d7ca635c0c6f1f0360152d05ec943bb689989dadc1984362ca5372887dc85c0",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_L_Sharp_Metal_00.wav",
+      "samples": 44340,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e043f941f3434f4129ec038e3aa87fbd6453f90630f9180667ad5dd63cfdddcd",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Sharp_Metal_01",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_L_Sharp_Metal_01.wav",
+      "samples": 50833,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "5fad085d77eb410934812d484e1b751d4cef26aff9b64c6d025e15230c0c9cdf",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Sharp_Metal_02",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_L_Sharp_Metal_02.wav",
+      "samples": 44299,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "1acd6c1f88171e07b39a4118ee0c611aa894e077a1a2a6445bd636d92bf2962c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_L_Sharp_Wood_00.wav",
+      "samples": 41721,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "f9e3a4c2b7702b2c3b30d9ab794b5b5c0bb95cf22dc4a4b842c9c934f0e53df3",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Sharp_Wood_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_L_Sharp_Wood_01.wav",
+      "samples": 39694,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "fb5d5b600855dab0b2ada7c8a31819c58e870be641117c2f829a5243b93fda79",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_L_Sharp_Wood_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_L_Sharp_Wood_02.wav",
+      "samples": 41666,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "f6066d42e5b1ec25f26ff3a7f8e129a96e98dad3d2f4a28cfaa0e94ec5f31754",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_00.wav",
+      "samples": 30684,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "da547d2d1266f0d7d92c99240ebe57a1a8a9a8c46acca0a603132871f21eec3c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Blunt_Wood_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_01.wav",
+      "samples": 32994,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "de99c65ea8e5f04b7c317c27e3dfe14c1b416ec795805855fe1c6c4f7c0f2b99",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Blunt_Wood_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_02.wav",
+      "samples": 29145,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "3830506f3ed76f6e238f9146083b3b52338b3186c2f762369049ecb2b1f60a52",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_M_Sharp_Metal_00.wav",
+      "samples": 40136,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "9904f9c12ae0ed0e42a3303081a48957b63959bcd483710504398348bb36d34f",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Sharp_Metal_01",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_M_Sharp_Metal_01.wav",
+      "samples": 50625,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "1f6c4b8bcb2a09966335d9158c8afc98edacbf660283d298cd6a16a38b41f72d",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Sharp_Metal_02",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_M_Sharp_Metal_02.wav",
+      "samples": 44678,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "8fad1b2b9763e6e6837a83cf7fb53093add6bbf312fd808354187ac3f6aff3bf",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Sharp_Wood_00.wav",
+      "samples": 26521,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "0c858ee69715fd9713e44903d800e3678f3ffc7ead7826ecbc938925fcac7b4d",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Sharp_Wood_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Sharp_Wood_01.wav",
+      "samples": 28766,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e6430454888f6e76abcdbcdf03065610dbf2533c0df841de03ce9a66def8b1d2",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_M_Sharp_Wood_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Sharp_Wood_02.wav",
+      "samples": 25718,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4fac8afcdf3ad01dd16f18aa06eb6d3e622f3228ae3f97e512c3ea22e6524db2",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_S_Blunt_Wood_00.wav",
+      "samples": 21150,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "91dd814ab12e9834b380215e65686e4181c9b105083171f3ab0097a000b11f0b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Blunt_Wood_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_S_Blunt_Wood_01.wav",
+      "samples": 21551,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "344ad4bbdc4f9c88a9392f505fc46ac300ad7803008291287c30708da58a7194",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Blunt_Wood_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_S_Blunt_Wood_02.wav",
+      "samples": 19889,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "cee3bc5fec1245cfb16f9ffc279188bd2a8f26e2d25b351a8cfb53672112c3fa",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_00.wav",
+      "samples": 30400,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "9588bda3ac5895b1f556b248602b62adb0d291caf5d4e9aa47b6ab8bbc7cce48",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Sharp_Metal_01",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_01.wav",
+      "samples": 35568,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "42b7853ad36572d2932aba1be7841d7229a6a943e13ebd0966f5ff411ad948e3",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Sharp_Metal_02",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_02.wav",
+      "samples": 44175,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "9d4e47b69654115ff9c3650b0c17299613645e1128fb197b0b82332700457a3b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_S_Sharp_Wood_00.wav",
+      "samples": 16770,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "3c91ef18ad1a34f7ac8e86b661767333a407724879fac5f081269ff93a06bb6c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Sharp_Wood_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_S_Sharp_Wood_01.wav",
+      "samples": 16337,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "8d2fb71092305a33d70369d56ac607ae6d9fbc7ceb28dc4a2fa994c50338f3a1",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_S_Sharp_Wood_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_S_Sharp_Wood_02.wav",
+      "samples": 16287,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "019a9deb6928655cf4b3033151202b25cfd4cd2d566cd067c710268b972ef1bc",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Blunt_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_XL_Blunt_Wood_00.wav",
+      "samples": 41892,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "8582c053fb1f1b2a76a828de1da3ccb409d4f1deb4eb0323ea60c7cad5e73409",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Blunt_Wood_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_XL_Blunt_Wood_01.wav",
+      "samples": 39035,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "9fdd244f462bb5fa4f3b161bcaa4599e3a8804b3a199398118f5f9b0e477cdc1",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Blunt_Wood_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_XL_Blunt_Wood_02.wav",
+      "samples": 40819,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "13d13d316be33f5d87a9d1d5941668e7289113a2ed50fa08b7dec954b1e15ac5",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Sharp_Metal_00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_XL_Sharp_Metal_00.wav",
+      "samples": 60796,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "ed7159d61a98af8e45840c782689c13dfc69956d0b19f1bfa8e73fae3ce7cfc0",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Sharp_Metal_01",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_XL_Sharp_Metal_01.wav",
+      "samples": 58202,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4eeaf7aa31b31b7ad1c1e1bb8e1c94514361146b41834cd7ed9d7649d2c59d7b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Sharp_Metal_02",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_XL_Sharp_Metal_02.wav",
+      "samples": 69919,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e446f375a12a5bf75b8d4cb41a16c5bf51c90a9fd48f7e3651a1d7b31d2c5b99",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Sharp_Wood_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_XL_Sharp_Wood_00.wav",
+      "samples": 47996,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "12cfadcf03c7f742a84bdaa265843e18e6b24252c884ae267bba8ef585c16198",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Sharp_Wood_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_XL_Sharp_Wood_01.wav",
+      "samples": 48033,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "0a04075fc60b0c75d2a60b4e7c7b9311ef29ea81d7ad8303db2729a3b4dccae0",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "NSword_Whoosh_Player_XL_Sharp_Wood_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_XL_Sharp_Wood_02.wav",
+      "samples": 51659,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4b8a19d55279bd3f7313d18d5bb9d1b2494a500febc72ef40f819a41d2ac495e",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Pl_Equip_Bow00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/Equip/Pl_Equip_Bow00.wav",
+      "samples": 25451,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "830546a1c0755c7c2c4d5fadbbc47ccc9e1aa1d21b0a208cd5ed9bbc8503c3fe",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Pl_Equip_Bow01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/Equip/Pl_Equip_Bow01.wav",
+      "samples": 24715,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "ad16b0de5b86a034316250c693c0c448b5d4a076cfdddbe5e8a051a1c022f169",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Pl_Equip_Bow02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/Equip/Pl_Equip_Bow02.wav",
+      "samples": 33132,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "cba26c8c382af07faed6527410028d16ea2b4b609fe6138e1293e54233c0600d",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Pl_UnEquip_Bow00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/Equip/Pl_UnEquip_Bow00.wav",
+      "samples": 27742,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "220ab308421f9805c130f251a1d18b168c8e5c91d2f5284736725bf2737a3b0f",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Pl_UnEquip_Bow01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/Equip/Pl_UnEquip_Bow01.wav",
+      "samples": 25752,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "030f563d190c16bc90e3a8dc99d298fb046e92bf6b86fc5bd4e81f02fcee444f",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Pl_UnEquip_Bow02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/Equip/Pl_UnEquip_Bow02.wav",
+      "samples": 27220,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "2c5776eba6bab7cb0183b5d2d35538254951080753e551eb49118854139bc470",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "SE_BW_SHOT_EMPTY",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Bow/DrawRelease/SE_BW_SHOT_EMPTY.wav",
+      "samples": 17568,
+      "sampleRate": 32000,
+      "channels": 1,
+      "pcmSha256": "ca8cc8bea42689388914fad6d84afd3e0ff4a133a051dc7dd6a3a450b7756ba6",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "SE_Cmn_Damage3",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Hits/SE_Cmn_Damage3.wav",
+      "samples": 18023,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c987302016badce7f40a1654f0a4655146db159941777f5e6c16352ee512768a",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "SE_Cmn_Damage3_2",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Hits/SE_Cmn_Damage3_2.wav",
+      "samples": 14838,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "0189f87a815523384eed5f0562807c800fe9d52a6a9313dbbc1e2d720953c94c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "SE_Cmn_Damage3_3",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Hits/SE_Cmn_Damage3_3.wav",
+      "samples": 21033,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4c55e774bf35290593e5c9298eb09023a63a6df10f69c5509296da9ce933e7c9",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "SE_L_SPIN_FLY_WIND_LV",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/FlyImpact/SE_L_SPIN_FLY_WIND_LV.wav",
+      "samples": 45866,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "aa6f3cc60dda1b47cd1bebaed7b7bef83326fa78458faf45be14f959f4ea78f4",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "SE_SH_GIRD_UP",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Equip/SE_SH_GIRD_UP.wav",
+      "samples": 32448,
+      "sampleRate": 32000,
+      "channels": 1,
+      "pcmSha256": "6067f77548bbbad7c2c5a53e5cb00a69a481c74064579337eb6817cfc9ffa1f9",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Shield_JustGird",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Shield_JustGird.wav",
+      "samples": 80234,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "cb35c4835a52c9ef16f7cbd4c549b9eddf2ee4c2d0855d30b8bc966c468663d6",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Spear_Whoosh_Blunt_L_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Blunt_L_00.wav",
+      "samples": 18945,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "95c318295dadc7b0529bb897697c61ee3770062aed8581ea6b28f02195b4c2a4",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Spear_Whoosh_Blunt_M_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Blunt_M_00.wav",
+      "samples": 11768,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4a33a220fb4c96b8549f8f93e91ef90c73edd7b2f6ffd8e19978161837de15f7",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Spear_Whoosh_Blunt_S_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Blunt_S_00.wav",
+      "samples": 14781,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "563c6d67f3e6981ce21fd40663e65628526bcca070f21e6b1183958b9afe0f62",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Spear_Whoosh_Blunt_S_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Blunt_S_01.wav",
+      "samples": 13065,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "2f581f9baa1131cbeb4cd61325438ac6d3356ab1c0a90b2e3b578beb7a75343a",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Spear_Whoosh_Blunt_S_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Blunt_S_02.wav",
+      "samples": 13753,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "0e228de043d691f8a997ae2faf42fec64ced088c1ae54426fcc1d5c83e84d1f7",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Spear_Whoosh_Sharp_L_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_L_00.wav",
+      "samples": 32779,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "67df0c047205d34e3a3ed6168709764a355193dd0ac5123a5d14d8b599c58b8f",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Spear_Whoosh_Sharp_M_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_M_00.wav",
+      "samples": 23348,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "9a843849bf2045e16658e4f9f9cc001e32987d3b51235179aaa4ac979a047969",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Spear_Whoosh_Sharp_S_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_00.wav",
+      "samples": 27716,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "273132cd060390efc72222732d6935dee0b8596c9f832478beaecdfd93051b28",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Spear_Whoosh_Sharp_S_01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_01.wav",
+      "samples": 24273,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4f4018ce79dc38965005713c473b331353ba50c5deafe038862b5e2d9a1ac157",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Spear_Whoosh_Sharp_S_02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_02.wav",
+      "samples": 19656,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "47a8640552077fe8c997bdd094cd6f37f12837fe5bdc377ecffc96062da412c9",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Water_In_Arrow01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Water_In_Arrow01.wav",
+      "samples": 50149,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "d3d9a185e0f4f606a62a3fd1f5018e5adb6a42958c5a6ffb420586ad827019c7",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Water_In_Arrow05",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Water_In_Arrow05.wav",
+      "samples": 12180,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "626a27845a4d00e44f667406bcc438b9d0f5d36bd7ab9ef93517bbc87f6e6a2b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Water_In_Arrow08",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Arrow/Impact/Water_In_Arrow08.wav",
+      "samples": 22167,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e6f5b3210ff74e1e24b296a2bb1ca4e3c39379f19f3d72e23458e54b839fe7ed",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Direct_LongThrow_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Throw/Weapon_Direct_LongThrow_00.wav",
+      "samples": 32717,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "03bd5f63ec36776c96bc4741355e33c3becfcbfe2215b878f16a7c25b6aef3c4",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Direct_ThrownRoll_L_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Throw/Weapon_Direct_ThrownRoll_L_00.wav",
+      "samples": 16992,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "d0c941dab0981aa5ddc9bdfc7708e1a10a9ada3a75fd5540e1acce5d9b37bbdc",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Direct_ThrownRoll_M_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Throw/Weapon_Direct_ThrownRoll_M_00.wav",
+      "samples": 14712,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "aad7926dc185ab7dec705dd046db8666fae62aaca482415dddf4d7765433487e",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Direct_ThrownRoll_S_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Throw/Weapon_Direct_ThrownRoll_S_00.wav",
+      "samples": 16441,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "5a54c96ac58539b228a2cc4e95f4a4a7ad42994fee36c988f13544a9d6f90587",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Direct_ThrownStraight_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Throw/Weapon_Direct_ThrownStraight_00.wav",
+      "samples": 9002,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "3b2dce018e0d60190d73023a2b1355f60034647f28df8729860c53bca119993c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Lsword_Metal_SetUp00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Lsword_Metal_SetUp00.wav",
+      "samples": 11615,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "535fc0d070212a7555dde316add72470737129ba6082ef414f280eccb0785845",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Lsword_Metal_SetUp01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Lsword_Metal_SetUp01.wav",
+      "samples": 14301,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "b2f80d42d5d5f8e49f971f4d7f09cc3f5a1ce2d3ba53de5dca273d6fe178bfa3",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Lsword_Metal_SetUp02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Lsword_Metal_SetUp02.wav",
+      "samples": 13422,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "a42ab162aad6605f8409cf44e2791e150e4e9c4005a18ecf08188265b154dfd1",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Metal_Spear_NoSword_Equip00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Metal_Spear_NoSword_Equip00.wav",
+      "samples": 17582,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4658f3a4f024af33c8a6bbda118096bd309f32551cc21272a946e19a5b25498b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Metal_Spear_NoSword_Equip01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Metal_Spear_NoSword_Equip01.wav",
+      "samples": 30870,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c315c4cbc76df770fac59938a113ac423f5b2a80e92c0f8c21d08744b32965fa",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Metal_Spear_NoSword_Equip02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Metal_Spear_NoSword_Equip02.wav",
+      "samples": 20664,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "2cd7dff4b940735a50d401b7c291651803a6030c6252e928c473a2168721a993",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Shield_Metal_Equip00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Player/Equip/Weapon_Shield_Metal_Equip00.wav",
+      "samples": 16625,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "f53451cd31e869a0a725aa22c1c5e0040fa3488985e1dc15155e1f76934864c9",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Shield_Metal_Equip01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Player/Equip/Weapon_Shield_Metal_Equip01.wav",
+      "samples": 18680,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e06189b4eae56f46661b695a12ca94412394012182978f61d20355e0259431e9",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Shield_Metal_Equip02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Player/Equip/Weapon_Shield_Metal_Equip02.wav",
+      "samples": 11840,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "c42465f78bede02cf4b8dbfb884b4ac077c367e4b9d1ffe4cacd9e83dd0ae53c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Shield_Metal_GuardBroken",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Guard/Weapon_Shield_Metal_GuardBroken.wav",
+      "samples": 70449,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e1833a923b8c92360a4d9bf8579896eca4a41cd00b8863bdd5007de64cb8823c",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Shield_Metal_UnEquip00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Equip/Weapon_Shield_Metal_UnEquip00.wav",
+      "samples": 19845,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "5492973f150442f053e735f6ce5b06f6eda710ef48114463ee722b9455cadec8",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Shield_Metal_UnEquip01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Equip/Weapon_Shield_Metal_UnEquip01.wav",
+      "samples": 13188,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "817f6d9965a169aa895668bf89a2b90339d0bc57da8d060754be27436c2d17ac",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Shield_Metal_UnEquip02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Shield/Equip/Weapon_Shield_Metal_UnEquip02.wav",
+      "samples": 15969,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "00da73ef0b5ae9e6edc2cdc554fa8dde4656fb4d97a781d50a0f62ea5069ba75",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Spear_Metal_Equip00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip00.wav",
+      "samples": 23040,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "7223aa7152cf58d4cc3942b59d4fee352d6dfc2cef90e167f2a65f1f8d75d3c1",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Spear_Metal_Equip01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip01.wav",
+      "samples": 28123,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "ba19342434c7d2a38980022d1f425c317ca5e5250b25791d5592e4d6b0ffeec7",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Spear_Metal_Equip02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip02.wav",
+      "samples": 28210,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "46889bebc1c1bc4063ad4b094e6e8456d807f445337670cc06c8eb8c91bc3f52",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Spear_Metal_SetUp00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp00.wav",
+      "samples": 25784,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "d002847ee6a33d7a8b76dc4be6a41fc65df65d75e4030a69973667e41bed861b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Spear_Metal_SetUp01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp01.wav",
+      "samples": 11445,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "70cc5dcec9e4aad1e8c3743b58b892471a4032000ced5e23de45ff65813c7241",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Spear_Metal_SetUp02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp02.wav",
+      "samples": 17010,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "7282b129146a312d683e6897228ba2bcbc214a4f85caadedfecf3dd958351fa6",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Spear_Thrown_00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Throw/Weapon_Spear_Thrown_00.wav",
+      "samples": 29853,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "803620ad4936a0c4d4fc4deb1575f9ae80667e6f08ab9d70363856511627cb41",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Sword_Metal_Equip00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip00.wav",
+      "samples": 24402,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "9f93b801a1fa6766b683582c6d846e75d68e6abf76451d9f96dddc40161c423d",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Sword_Metal_Equip01",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip01.wav",
+      "samples": 17630,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "60ef2e39542047b1897feea611bbb550a7bfb884073cfd89130a302705db821b",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Sword_Metal_Equip02",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip02.wav",
+      "samples": 28364,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e7d88084938f80af43ec5f35f0707c6e972619b573342d08c30151e258457ea7",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Sword_Metal_SetUp00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp00.wav",
+      "samples": 9504,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "593acff89f23ab6da11a71e8a10dabb1bb614d57d2eb445560b29311e21e744a",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Sword_Metal_SetUp01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp01.wav",
+      "samples": 10702,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "a37bde37c539bb50909794f64dd587a71853df935d2b352ebb4a677a0ae07bef",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Sword_Metal_SetUp02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp02.wav",
+      "samples": 10206,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "8048c7d373c855e9f6539937c6708690bb840efcf129c56333fb24cc9b63c8f9",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Sword_Metal_UnEquip00",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip00.wav",
+      "samples": 11704,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4fd5ba0b0c034bd40687ccaef2fdf685005812b535142481d41f69b1052f7c1a",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Sword_Metal_UnEquip01",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip01.wav",
+      "samples": 11760,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "ecfe3424eda352a7f71b19e22861b2063d60a7f6a3c102adef88c8b6832de1c7",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Sword_Metal_UnEquip02",
+      "unityPath": "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip02.wav",
+      "samples": 8586,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "9e38e8cb48235e570b6cdcf3f2ab105b2dca50803dab74bffdd2275197ff821d",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_WoodWithMetal_Spear_Equip00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip00.wav",
+      "samples": 37000,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "aa29fff2c97e16fb1b46f725860d51bdb6786aa98cf1a2b6c0d2f18640424622",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_WoodWithMetal_Spear_Equip01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip01.wav",
+      "samples": 40012,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "188e86a4a96baf04557809c5109b6b37db481d2d0ddcfe3fd94054477214e0e6",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_WoodWithMetal_Spear_Equip02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip02.wav",
+      "samples": 43361,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "903c9da8f97897b3037635e35758510359a7595865ec7eab8efac527d152959e",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Metal_Spear_NoSword_UnEquip00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Metal_Spear_NoSword_UnEquip00.wav",
+      "samples": 11340,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "dc251b9309f240311d12c52f3141fb8aed75260218a66274e27760f8a21ca557",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Metal_Spear_NoSword_UnEquip01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Metal_Spear_NoSword_UnEquip01.wav",
+      "samples": 8820,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "4213e1dfbdb262f941497c9e1fd84f59cc05b855c6ff432eb4bcbaf1acfcce8d",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Metal_Spear_NoSword_UnEquip02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Metal_Spear_NoSword_UnEquip02.wav",
+      "samples": 10949,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "18cc4d7faf2730be6fcac4a8cbbb2e4131b29a113147ee42aeaaf5bb01dc5534",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Spear_Metal_UnEquip00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip00.wav",
+      "samples": 12054,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "e397a9349afc14aa87967a0dfd4da5236048e3dde82ebca07d26c8a778d367f1",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Spear_Metal_UnEquip01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip01.wav",
+      "samples": 13950,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "396bc1dadf56984c59bd8cc9f6b3818366e92f0d9d50679a1779ef4d4269c167",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_Spear_Metal_UnEquip02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip02.wav",
+      "samples": 11583,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "ee018a1b501ba4f3188cad737ca02d812ae01f944c5b7daaae2cfa2382338883",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_WoodWithMetal_Spear_UnEquip00",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip00.wav",
+      "samples": 12240,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "04f237c797044938bf50f7c4520d605268248003f4a9f2d76257ca7b75e64477",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_WoodWithMetal_Spear_UnEquip01",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip01.wav",
+      "samples": 13280,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "ea80dc6125a70207268fb38827c4339b09034b93fd031435c8334e6dce068ff5",
+      "sourcePcmMatchesWav": true
+    },
+    {
+      "name": "Weapon_WoodWithMetal_Spear_UnEquip02",
+      "unityPath": "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip02.wav",
+      "samples": 11648,
+      "sampleRate": 48000,
+      "channels": 1,
+      "pcmSha256": "2f314b1ed28357cd6e336f307a62e41ae7b0cf0c0c7c7a0dec9a43276a27eef6",
+      "sourcePcmMatchesWav": true
+    }
+  ],
+  "existingCatalogRegression": {
+    "checked": 281,
+    "mono": 280,
+    "stereo": 1,
+    "allPcmHashesUnchanged": true,
+    "clips": [
+      {
+        "name": "Mt_Soil_Pl_Jump_00",
+        "channels": 1,
+        "pcmSha256": "a4a66a6356895ab5938a69c1d1a58b733b1eb4e5c9150fd40bceaa8afd41cdd7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_Jump_01",
+        "channels": 1,
+        "pcmSha256": "bfd53f663a420fcc608d7812b5abdeadfed979c32e125147864239e61af30cb9",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_LandWeak_00",
+        "channels": 1,
+        "pcmSha256": "700d705af4e53b97950afa411a56f408e0adc57ebf2525d3bdcfc82ebbd231ef",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveFast_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "e6dff84632f7d09a0694762292060233ce1f9f9b7eedf98553a23c129be5769d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveFast_HeelL00",
+        "channels": 1,
+        "pcmSha256": "48870c54141f4a9b3e88c5d7528be76f86e5e435624915b4d621295ed54aaed8",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveFast_HeelL01",
+        "channels": 1,
+        "pcmSha256": "3076a904bb70424700f5116ee51e4cacca40488439f7151462cd90a0a090d229",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveFast_HeelR00",
+        "channels": 1,
+        "pcmSha256": "6c6041806d31ea6c17e25f540ba45e2dc6dd37fd8a22eaab789a83a5be766f20",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveFast_HeelR01",
+        "channels": 1,
+        "pcmSha256": "48540afe262534a4f25d88c44790f18e9b87086d28a925436fb1a159a2ef2103",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveFast_ToeL00",
+        "channels": 1,
+        "pcmSha256": "57c358eaf3a3952e27ee07a9b6baa2aaccb058a2321c678309487c5c15f8436e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveFast_ToeL01",
+        "channels": 1,
+        "pcmSha256": "54fd06158bcd2b269e3000ef199d488c14afa4a0c4986427b8cb02fea7b86a02",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveFast_ToeR00",
+        "channels": 1,
+        "pcmSha256": "d0ebbbcb2770aa347ddbe68240a150ad219dbb25750957f3bc52ff5fbdcf9a4e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveFast_ToeR01",
+        "channels": 1,
+        "pcmSha256": "dc221a33916db2b297ea80eca92e137992c9d20095f1106d40e53d4f67b9c713",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveNaked_Accent00",
+        "channels": 1,
+        "pcmSha256": "da63d708b662cfdec7e33de8e123088e4fb14dd8f5cb69c1a9df1423efc9006a",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveNaked_L00",
+        "channels": 1,
+        "pcmSha256": "a30c97cc93e7a682153e5815e0861db72165af00ce6375f7788db74fcce30128",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveNaked_L01",
+        "channels": 1,
+        "pcmSha256": "c82bc96a6382e8c0d144a32561fc238096b2544850db4fb088c6659bf05afe41",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveNaked_R00",
+        "channels": 1,
+        "pcmSha256": "4dad453ed65ec6765f404472aa181c969210c1001075cdbc3d53a6dd40d8314e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveNaked_R01",
+        "channels": 1,
+        "pcmSha256": "66a138cf12684a145075115bccd465f75c1b0350b75a57287e7bafffa4f29bf7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveNormal_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "e4179a94acd8b1cffae258e201d00658323506cc39d136fb8f8a1fbd69605383",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveSlow_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "b88a6a7fe57b6b04bfbfe83f6f0aec43fb035a0eda65d713922736e4cb2a2abd",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveSlow_HeelL00",
+        "channels": 1,
+        "pcmSha256": "469cfe25183516213454a84845d0c2a75c4748b2f7155c77d56f0d19b9a4af53",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveSlow_HeelL01",
+        "channels": 1,
+        "pcmSha256": "76039b8fbe8207ac34c3151d2e008732b3b2447bddbe1222128ee2be0d45016b",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveSlow_HeelR00",
+        "channels": 1,
+        "pcmSha256": "70af44096dc362d163f196e641523d0e0f50c26e2fa1942221c7bcce0ea36afb",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveSlow_HeelR01",
+        "channels": 1,
+        "pcmSha256": "5c4122fd662d19fe26b8f94fd5af1985a0abbb5302f333275ccedcd60164c0c3",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveSlow_ToeL00",
+        "channels": 1,
+        "pcmSha256": "34e64f880be2bd737850134d6dda53294b8307ee87e4f06294fa32097a8a99b9",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveSlow_ToeL01",
+        "channels": 1,
+        "pcmSha256": "d111d2c74719108a4ce059c9f2ca9c04216af8086c0e0dfdfd64fd4dbc065418",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveSlow_ToeR00",
+        "channels": 1,
+        "pcmSha256": "512385d5d770841caee342455c66b400266c736c79b1be60800190095d0d0af6",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Soil_Pl_MoveSlow_ToeR01",
+        "channels": 1,
+        "pcmSha256": "41839d3077f955d1533560d456ffbbebc16c2f7e3b34746be9c83ed09b2f7310",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_Jump_00",
+        "channels": 1,
+        "pcmSha256": "b2f1c1571f629a159ab4791187ae9b3b7a3a2f9c3229477e10d0bcb4e936095c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_Jump_01",
+        "channels": 1,
+        "pcmSha256": "caa73f2524aaebda86d2e89131572e0013b5232fd53de82a67c999045592263c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_LandMiddle_00",
+        "channels": 1,
+        "pcmSha256": "a7d21c4c5d4b80e70a44aeb539f231d9248aee2477ba3feb7c980381871df165",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_LandMiddle_01",
+        "channels": 1,
+        "pcmSha256": "870067c918b3cbcee29cd0d20f005fca0cae668f5745f2258823b1ed4b5b80c2",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_LandStrong_00",
+        "channels": 1,
+        "pcmSha256": "2f1d47dc8e32a6805e1d23f99c4a8d9dd6acd118342a6d8d8cbe6905fbfc7eb7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_LandWeak_00",
+        "channels": 1,
+        "pcmSha256": "c42ac5d3099b8f81935737989ce130732b3fea6685e184a4d48b2b2b43d9a7b0",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_LandWeak_01",
+        "channels": 1,
+        "pcmSha256": "ff7b6b3aa488d8f5c153b2ee6854f2f5572e58ac3220f7922e07bef9eca92281",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveFast_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "f645f4868a20f1b0045bb26695c971b238aed7132cf2aa1b658e8c70efd075ff",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveFast_HeelL00",
+        "channels": 1,
+        "pcmSha256": "0c86a56fc104c3460d446520a653410483aac18943c55437c07f6950b17b1405",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveFast_HeelL01",
+        "channels": 1,
+        "pcmSha256": "f4faae6ba20f34b167b230c1e91b6914dd84d57fcd597a3a7d772d3e5a8b7e92",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveFast_HeelR00",
+        "channels": 1,
+        "pcmSha256": "52358f46575f05bde114e0d324ddd58b1f16a69db6243d329d5a6fdcce7d3353",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveFast_HeelR01",
+        "channels": 1,
+        "pcmSha256": "3cf13e7f89df4326af1dba722e4c3ac3561109d7ae18dd0be3596567a5528cba",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveFast_ToeL00",
+        "channels": 1,
+        "pcmSha256": "b75aa2f7001e1c331a044c002e40e93c2605000a3a1433f04c4dd63289971a88",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveFast_ToeL01",
+        "channels": 1,
+        "pcmSha256": "09994e15d31a452523f31a20cb9726075a939d73d7880e54a9d6a96eec308053",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveFast_ToeR00",
+        "channels": 1,
+        "pcmSha256": "e29791e73b22615328b26d7f667a608a5b1b895306c98fe41d8a412346153464",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveFast_ToeR01",
+        "channels": 1,
+        "pcmSha256": "5d22c05ae21aec73f4a52c852bde92ff1ed33aea66116a7bface910801e9aadd",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveNaked_Accent00",
+        "channels": 1,
+        "pcmSha256": "21db0e18ee8e07710b5c2bc941eed35257e6a136e65fcfb7484cccb3457b0c21",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveNaked_L00",
+        "channels": 1,
+        "pcmSha256": "b383c082925ffbf7eba8cba950a7b3a4aec67002cc604cd5b7ace5643377460d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveNaked_L01",
+        "channels": 1,
+        "pcmSha256": "d1155ad6700722da587c8a68dd9cc389e7d4538f8c0e3adcf9d8a5cfa37cb9d6",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveNaked_R00",
+        "channels": 1,
+        "pcmSha256": "9c2208bc71571a8a5b2585fff8893646b860a474206a53cb0de017007ccb5d69",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveNaked_R01",
+        "channels": 1,
+        "pcmSha256": "e41d8e569df57b07320592fb9ae297cc40f96becc40c9c94e2f769d74a490f11",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveSlow_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "ec6ef69553499b5ebc109bb69780746467dc4689a3492163139b42dbf7a499e5",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveSlow_HeelL00",
+        "channels": 1,
+        "pcmSha256": "7c6587fe21c627108663c04e076a5ced2c5ef665317d73a511fad4905b704ee0",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveSlow_HeelL01",
+        "channels": 1,
+        "pcmSha256": "ef6d0d24e4ad1d4fdcc79cc6821c44962c01d3cfb8ccf300ec1795c70a7a5b9a",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveSlow_HeelR00",
+        "channels": 1,
+        "pcmSha256": "1f6ca405c7fd69f1818b458abd43ea3c2dbcc52878b6d06b225156cecf7edd2f",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveSlow_HeelR01",
+        "channels": 1,
+        "pcmSha256": "139b922cae7f417e5793339045bd2c23f07dde618ffc5ea8ab1a09512fbe91ab",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveSlow_ToeL00",
+        "channels": 1,
+        "pcmSha256": "517996b96c69b83e15b8b3832aab4373636886e84b595d2cdd4e33493f1e9067",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveSlow_ToeL01",
+        "channels": 1,
+        "pcmSha256": "5464a9b1b5cd91092c01f7d41d0f6a4b76f10a22283f45b960d6923f09bd1925",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveSlow_ToeR00",
+        "channels": 1,
+        "pcmSha256": "4c7adaf2cfbb7ba814b46b75cbe85fd10386c597144d0e8516f610da2e43be44",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_SoilSoft_Pl_MoveSlow_ToeR01",
+        "channels": 1,
+        "pcmSha256": "215ebf8278e90c0de36b6d4cd5365233f663fdb6d56bfe99c08e50971c7f9527",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_LandMiddle_00",
+        "channels": 1,
+        "pcmSha256": "2d567ccbb700430c1cd01afc8a2ed87bf2d6814853309c86a74b9bfd2463bf99",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_LandWeak_00",
+        "channels": 1,
+        "pcmSha256": "8359e3745bf124ad5807595c80e88ff2547e164ac299b5f0887f0d9ded884b59",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_LandWeak_01",
+        "channels": 1,
+        "pcmSha256": "19b2d00f421b0c79460ded7e92e93791ab1445f080a1561b6cc65a4cd33ac94a",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveFast_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "ad8ac125d9a3205fc09bdf383b42bc5ea1d2ed9fac5c120a9d6287940f6cc486",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveFast_HeelL00",
+        "channels": 1,
+        "pcmSha256": "0a9f38d12019b1062f82b11aafa180cbec096757dd7b79370ebc811a49c871e6",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveFast_HeelL01",
+        "channels": 1,
+        "pcmSha256": "38821a4013b85cfb27a32f7977085bab3d88e96d807c798bae44628ca69f253d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveFast_HeelR00",
+        "channels": 1,
+        "pcmSha256": "d68bfa549f1242c331b99599b5a82a2eca8d9ca5c341b4fe432e4514d357b87f",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveFast_HeelR01",
+        "channels": 1,
+        "pcmSha256": "4903b05f384cc843b0a7c10d85f378e896b91159ae3c990e561abbad3a63ab03",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveFast_ToeL00",
+        "channels": 1,
+        "pcmSha256": "d9b868e2640a0f392174184ed386316a806a0b856ec0aad6a0178a66dbcdde18",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveFast_ToeL01",
+        "channels": 1,
+        "pcmSha256": "f4a78ba4b505da681f42a039ca615b0477f727df4210b42c733c011cda0a4483",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveFast_ToeR00",
+        "channels": 1,
+        "pcmSha256": "40b47e55ef3400c95920fa155f16052b4066e2a538673acea11d8469ea098f89",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveFast_ToeR01",
+        "channels": 1,
+        "pcmSha256": "d652f7ea3d82668e0faf592cca04aa00aab16467d4c7d970cb997f480b56ea58",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveNaked_Accent00",
+        "channels": 1,
+        "pcmSha256": "d57e3387eaf7ff4aa30b66de4d4d78faeb98ec1f50cade80666337378f119f67",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveNaked_L00",
+        "channels": 1,
+        "pcmSha256": "ec162bf2fff3177d837fff8e0a1715d6976f7505d4fc7bc9d9b8cc4e51a2dc76",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveNaked_L01",
+        "channels": 1,
+        "pcmSha256": "f0b7f66b6e60104712c8ae24153318bbcd78f4ad998d0e8a5baf2f0e54abcd23",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveNaked_R00",
+        "channels": 1,
+        "pcmSha256": "30d5b5439b650b1f3ac27cbdf9849c147895fde8913213c39dc40a2420022d76",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveNaked_R01",
+        "channels": 1,
+        "pcmSha256": "2b1705e491dd7b592a5ea529c38533bd1085df6c7061a41e9c0c35f30f1a285c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveSlow_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "5ce2bd1d8fd6cca4167c290fe4884f11fe0d5c6f5544b495c0b92756396e7037",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveSlow_HeelL00",
+        "channels": 1,
+        "pcmSha256": "b43684c36a234dc38088136426f3bfe69843ae817475970e029affba2a72d7ef",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveSlow_HeelL01",
+        "channels": 1,
+        "pcmSha256": "c2130e9d93c7d4652e271900b0690084ca4fd3f2f777086a92c7b25f6ddfe53d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveSlow_HeelR00",
+        "channels": 1,
+        "pcmSha256": "84c69aa4cf472a85bf9a7906eb7616a6c7c58024cecf2dacfbbd6aa1e6ed0cda",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveSlow_HeelR01",
+        "channels": 1,
+        "pcmSha256": "b9ba025a9dc617f3e01e76d89e41a77900841a81ed5eef63531596c63a30997a",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveSlow_ToeL00",
+        "channels": 1,
+        "pcmSha256": "2ebb7be556cda07fe68464ed0d77842debc9d9fb449fc155fd50f20a3d52042a",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveSlow_ToeL01",
+        "channels": 1,
+        "pcmSha256": "0024147046d7886fb751d728a63a4fac860d1a63476433dd8f38c2434ba5a3e9",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveSlow_ToeR00",
+        "channels": 1,
+        "pcmSha256": "e23e27c8a20735e7dbd979b2f12370d8ecfd7ddd5e8b52f2bc732ffe15593cad",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Stone_Pl_MoveSlow_ToeR01",
+        "channels": 1,
+        "pcmSha256": "2e95c4e13fee510e9e6e8cd53c383879b6c62b85d20a3db9929c03e9aaa11d3d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_Jump_00",
+        "channels": 1,
+        "pcmSha256": "74384eac9e41393bdb223e37f275a9b0c2d6daccb103086cd067cf7698448477",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_Jump_01",
+        "channels": 1,
+        "pcmSha256": "b861b9635ea1c1017e5e16f88f5e5d9724123dbadb77e8b29df882ee2985fe23",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_LandMiddle_00",
+        "channels": 1,
+        "pcmSha256": "5c85f707d7448010e3c554197a50dccf1c7da7051ea30d65c2971784e7ea6929",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_LandMiddle_01",
+        "channels": 1,
+        "pcmSha256": "de516d850e88307d65ad3b3f381c26d1d6e3a5982bace8d69f211a1808a8da18",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_LandStrong_00",
+        "channels": 1,
+        "pcmSha256": "f833c12f17a5738d554c856429406f8fe770674537d613dd58786886e17b53b4",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_LandWeak_00",
+        "channels": 1,
+        "pcmSha256": "c9e47fe1a973e4a1ec8e97f669670757e582afad20a3c64baf1ad8172abcb2ef",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_LandWeak_01",
+        "channels": 1,
+        "pcmSha256": "0446b03e7ee1288581db25caa1763b91d23cf133ed52ac56557f9b4e4ad77876",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveFast_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "f874657ec296f8235fb2a89fdf2e5a49bc82aa831aa7a4229670f545b00f8b2d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveFast_HeelL00",
+        "channels": 1,
+        "pcmSha256": "032eeb5c3d9caad662039bc9a09c4066d26ef30ce2bd5b0fe97b5033bbe68e3d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveFast_HeelL01",
+        "channels": 1,
+        "pcmSha256": "6b38556ee426315371f97d882b6b931a4e4345bfff671f0c0223b7dd41932c88",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveFast_HeelR00",
+        "channels": 1,
+        "pcmSha256": "5f2cb4448c1e53554381cd4341cc6cd1da5d234bf0a95e011768f729d9345abf",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveFast_HeelR01",
+        "channels": 1,
+        "pcmSha256": "500a6792daa8e2e12c4fbc52be5d799d22ac9f23852ec1d2bdaff44126fc80b4",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveFast_ToeL00",
+        "channels": 1,
+        "pcmSha256": "d59dfbbb8ab5e5dc78cb506967e0977d7be8c3e7be2453df86c4d68b5eae81db",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveFast_ToeL01",
+        "channels": 1,
+        "pcmSha256": "1c93d3ceb26bbcd6198f5b055841cfed28bebc312b5553491024cd4ed8febd5e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveFast_ToeR00",
+        "channels": 1,
+        "pcmSha256": "7119a145b96123d54fb06fab327bb71ec61768fe4aff9bb45c832d74c8b94204",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveFast_ToeR01",
+        "channels": 1,
+        "pcmSha256": "64ef83894fffcf87c70702ccd1b0686b7e18b130a5eae2b1edd555098ce01f6d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveNaked_Accent00",
+        "channels": 1,
+        "pcmSha256": "7abb3e466f1626dda5b169f2793fb27e642bff06be6ddba148b0087665132c4d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveNaked_L00",
+        "channels": 1,
+        "pcmSha256": "bf1be617051224689b429004e2c172948b3a8021258f5d6910d15366264cf260",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveNaked_L01",
+        "channels": 1,
+        "pcmSha256": "2a9af791230880ddbd6ddfb85d551386d144e3c6ca09d527033bb2099f05bceb",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveNaked_R00",
+        "channels": 1,
+        "pcmSha256": "02fed892641c300c1515b2624a08bb8180fb3a20c0c80482609a20dc021a73f7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveNaked_R01",
+        "channels": 1,
+        "pcmSha256": "5307814cdfc7bfcc935d5b71a61f5d8c3d737d6c84d17e6b34eaf5e894a27d73",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveSlow_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "491d2588744afae08b3d77acfd7b82a4a32438677a05a2e1d0c8d795b1c8efac",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveSlow_HeelL00",
+        "channels": 1,
+        "pcmSha256": "5bbbc6a94d7e9fa734a413c3db23efb2dac428e1712883bb45a5b20c5e2c507e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveSlow_HeelL01",
+        "channels": 1,
+        "pcmSha256": "3c918ec560c7498ae81822adaf3e79f5f7ab35d1964563a296c259897ba0bae5",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveSlow_HeelR00",
+        "channels": 1,
+        "pcmSha256": "0539ee34b6c6a0a52d3a8f673ba2fd3b84522267bf5657f417f84f9ee2c5c670",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveSlow_HeelR01",
+        "channels": 1,
+        "pcmSha256": "158e1a23fa9a2fd8208bf26d5780a309fb3689af6870b9e0efcacff1d6e8ebc4",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveSlow_ToeL00",
+        "channels": 1,
+        "pcmSha256": "d79732ea9c358a4524f3c4aa21f23ae86c3a608e115cf73140afa0445cc4fd81",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveSlow_ToeL01",
+        "channels": 1,
+        "pcmSha256": "5b47a0211c34bce22ee58462bfb8d12f7c582e15d0e397e2cdef05938d9bb33b",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveSlow_ToeR00",
+        "channels": 1,
+        "pcmSha256": "54645b0b57b3a05fadc841dfbce2c1267f11cacd8657b0d0c68199d918b3a107",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_StoneLight_Pl_MoveSlow_ToeR01",
+        "channels": 1,
+        "pcmSha256": "77578ef9a65aa5fbcccbf18acbbfe9dda6e3849408827ae20a354a2b3a91cd0e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_Jump_00",
+        "channels": 1,
+        "pcmSha256": "6e8ee3200c84463c8586e161fdbbbd958e9ba1f2cb897026f97d4f1a6c39bbb1",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_Jump_01",
+        "channels": 1,
+        "pcmSha256": "b80fdaacf6793042ace60a51b1a28dcea2bcbd5e22031b36b66b0332fe9cd279",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_LandMiddle_00",
+        "channels": 1,
+        "pcmSha256": "114aadd40e45be8c40359886c1248704ecee779470ac328c736d0f330f597089",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_LandMiddle_01",
+        "channels": 1,
+        "pcmSha256": "d1fc6ea58207952f8c96cab09334609e853ab22902e7293c890c8299feab69ab",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_LandStrong_00",
+        "channels": 1,
+        "pcmSha256": "222dac222740136abd2742599f8ceab590c79406bf283ff1f4f456e04abfcaf0",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_LandWeak_00",
+        "channels": 1,
+        "pcmSha256": "98bca92f2c31e10936d8effa688e47b8304966de9d12e2696c036659df8aa45a",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_LandWeak_01",
+        "channels": 1,
+        "pcmSha256": "1bfed6cc0b1028368ff05c77237ac3b06c6a62f7cf03e8b05b14a304c5e5a6f5",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveFast_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "00264dda8b00994cd5941199df45cb5f8d3a4fe8f9c7642ef525ef84b1685c94",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveFast_HeelL00",
+        "channels": 1,
+        "pcmSha256": "80cbcfa309ab615fcb5c50112c1fdd1ba604bf3e384ea44319df93fe04eba804",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveFast_HeelL01",
+        "channels": 1,
+        "pcmSha256": "6bdbb03763b95713f19da33781ecd1c1e6086eb48818a15b1bce8d76f02cdbe7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveFast_HeelR00",
+        "channels": 1,
+        "pcmSha256": "642179990720305c5c04d05ed5fad10829becde063a266a1d1be4a763cb1d52c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveFast_HeelR01",
+        "channels": 1,
+        "pcmSha256": "a53689844a7d24bcd82e4a9c537ee8229afd16c1b2c644433084de54994a8bb7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveFast_ToeL00",
+        "channels": 1,
+        "pcmSha256": "609cb1e2f68d6579ea4e58543641075b031b6893266902496eb715acc956fa07",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveFast_ToeL01",
+        "channels": 1,
+        "pcmSha256": "46e676bda21cef21ef8324364a90964945fc0a57eb1b7611602c58a65e115200",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveFast_ToeR00",
+        "channels": 1,
+        "pcmSha256": "54256702a4bffca5716e867df7de1a579fac655867c727902e613ef883500763",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveFast_ToeR01",
+        "channels": 1,
+        "pcmSha256": "4caa63a0958b8e599e61454217ebbe7ec4bd1b37ecfdd40541f6544da6e80fd7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveNaked_Accent00",
+        "channels": 1,
+        "pcmSha256": "48216429cf2e8c8dd95032dd3caf1e2e578a4a78e67e657d039a5f9da4820415",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveNaked_L00",
+        "channels": 1,
+        "pcmSha256": "a843f0b6800b881b6f37f95aeaa8903a83d8d72b93509eee5ea6a64c5a44c963",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveNaked_L01",
+        "channels": 1,
+        "pcmSha256": "0faf99471484983423197a13b0b12e80a02b57fc875e341506edc314a93f662c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveNaked_R00",
+        "channels": 1,
+        "pcmSha256": "61dc11ee8505af23f2e2c53bae8a802008329435f4799cc9e64e31bd3d39b066",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveNaked_R01",
+        "channels": 1,
+        "pcmSha256": "72e80f765ec3737feab7863a621fb277ef96a6759b0a5f59b857366ec6b040dc",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveSlow_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "53e86d935c89c5b82a124aa47b5a41cbb6b7291a974f069b58a4491d8fd8d9d0",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveSlow_HeelL00",
+        "channels": 1,
+        "pcmSha256": "86db90b36968f376f3945156f2aa02b76fcff20d37845b0d796e34e3fd388dd2",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveSlow_HeelL01",
+        "channels": 1,
+        "pcmSha256": "d5d42bed3238ece968b74b46d6ad77b492b551d83f43f54e0da6e8636bb3889d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveSlow_HeelR00",
+        "channels": 1,
+        "pcmSha256": "86ce930caf93b1933347192bb208d0e0e71dbac51125755d0136e6a9beb1c6e7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveSlow_HeelR01",
+        "channels": 1,
+        "pcmSha256": "d1c75b74256c48a6614fe458c6933d5491b995b0f008347c147f45b543e9ec59",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveSlow_ToeL00",
+        "channels": 1,
+        "pcmSha256": "cbb9610be3dcb44674fcfab4dc2a2d1b62728a4282765f4db35804342d1cb360",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveSlow_ToeL01",
+        "channels": 1,
+        "pcmSha256": "d5661ef679316ec8258b409ebedf584d7665825e766e078de919cfcbc3f3c25e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveSlow_ToeR00",
+        "channels": 1,
+        "pcmSha256": "4261388460c2e9ba338069e15c9245753ef7162a222045a3922b04c1ef73899e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Sand_Pl_MoveSlow_ToeR01",
+        "channels": 1,
+        "pcmSha256": "0dadcb3a6e9ae16c1a3214a8b861dc79ff1c0a5ac8c3144d84d0870234f9b16a",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_Jump_00",
+        "channels": 1,
+        "pcmSha256": "ec5bbd338fd1b006803e2db1091d254267599bad67f9ba69ce0aaca8d9fefae6",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_LandMiddle_00",
+        "channels": 1,
+        "pcmSha256": "0b2582f7bd107c0a277099cb052c4376f83557b18c2b6faa2211f79e803bfa15",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_LandMiddle_01",
+        "channels": 1,
+        "pcmSha256": "68c4a902d76c267541428e390e5e238885616c8b4c20e32d14a9e45c72071bfa",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_LandStrong_00",
+        "channels": 1,
+        "pcmSha256": "41afec60aa7ad27f9945a2095dbd8101735f61597976c02a125499e18311d07d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveFast_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "a2a032a0f4d84dc85cbbd6f1eaa714659a898a7e50e64695a2e98407e89e168e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveFast_HeelL00",
+        "channels": 1,
+        "pcmSha256": "528f26a1a0338ec2ad670f88787e0e36a1cfbf7dfe05e39d32ca503970a3050c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveFast_HeelL01",
+        "channels": 1,
+        "pcmSha256": "1d8953b1e5fea818bd1755c90d76d799745eb3715fc8deb2bb26c48920235ead",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveFast_HeelR00",
+        "channels": 1,
+        "pcmSha256": "b430f1d6d2d45db260c2eee0e856bfb00970e246d3ed37cbf2359df84cd39c64",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveFast_HeelR01",
+        "channels": 1,
+        "pcmSha256": "38853f9b18bfc555158b3e3dae0dd6b72fe3dbe9090a6e224cf6ab9d16bdc179",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveFast_ToeL00",
+        "channels": 1,
+        "pcmSha256": "ab2d387b55abfad18da94d3640a759e4d4bf380f066ba137bc95db12122d7923",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveFast_ToeL01",
+        "channels": 1,
+        "pcmSha256": "955b5f85f85f940f4830bcd9a9a26c9ac293cc55727548500518601d6fd66444",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveFast_ToeR00",
+        "channels": 1,
+        "pcmSha256": "fdbede02daff6417953c549ae3d24169d8b329a40bd13de5038405ddd06979cb",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveFast_ToeR01",
+        "channels": 1,
+        "pcmSha256": "85172e0ee7d022611235460ab5e78f473fa5376eaad75b4f9d38c87121dffe6d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveNaked_Accent00",
+        "channels": 1,
+        "pcmSha256": "41fadf59b35f7232086e0a66ff5dab9dab9c90ec2fe11c64c34828cd619e2696",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveNaked_L00",
+        "channels": 1,
+        "pcmSha256": "5d5f0b16c9157db3dead50e6333183146cd1813a9fd7042f3976936e9df2a91e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveNaked_L01",
+        "channels": 1,
+        "pcmSha256": "9d0a1d9bb7244b8d45013b6dfedd2bf8518847de2067bf0c7721cc4f8de06a8a",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveNaked_R00",
+        "channels": 1,
+        "pcmSha256": "a4ca517c219161855a688c4cdadd1a23d6d3605832f93a94310c6786d8af83b0",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveNaked_R01",
+        "channels": 1,
+        "pcmSha256": "b07839d1aac76bf64e8b651cea449221fd355b79baaa9835fd74a875394a9830",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveSlow_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "2797a808434f7968d4a03f3f6251b2dbb5986c66375065aa45210747c183a790",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveSlow_HeelL00",
+        "channels": 1,
+        "pcmSha256": "de36b450e1b1562105ee2d5102949245b2fb4bdfcd93f418af7cb920c3452ec5",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveSlow_HeelL01",
+        "channels": 1,
+        "pcmSha256": "eff25e54f8987d0882c05bb940e2a36e67985de627b57e7f36142a5e99c54a73",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveSlow_HeelR00",
+        "channels": 1,
+        "pcmSha256": "9c85ce3099a7d16b90cd6004c0c8344570d14cc9c59e9b10542d8cc1db8e3410",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveSlow_HeelR01",
+        "channels": 1,
+        "pcmSha256": "d084872937062fe1dcf12f03989a34df1b7e7cdac4ecde825ba06613919e99dd",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveSlow_ToeL00",
+        "channels": 1,
+        "pcmSha256": "ebc6bfa607397aaeb0e41bc741b63f1e69736bbf5845e9f8d920c45b0319188f",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveSlow_ToeL01",
+        "channels": 1,
+        "pcmSha256": "81a82b63c8800fbefbc52bd896bee3dc248b0defee41ece226fa2b89b725307b",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveSlow_ToeR00",
+        "channels": 1,
+        "pcmSha256": "b61afb1b11e114442fbc15b4733ce8e9a105915be4218de44a0643cb2f5a9307",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Snow_Pl_MoveSlow_ToeR01",
+        "channels": 1,
+        "pcmSha256": "004bffa7ddd7f9adfc55dbaec33e015f564daeac4ecbb5a93eb63446a6a62acf",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_Jump_00",
+        "channels": 1,
+        "pcmSha256": "a3f568e4d1da381f858aeaa9d632024e607e1249c11af4583a2fcffac5a043ba",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_LandMiddle_00",
+        "channels": 1,
+        "pcmSha256": "78a13d0f6eff6a6767b2e35ac30b5817a87cf49f6d1fcecf0681de93cecfd472",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_LandMiddle_01",
+        "channels": 1,
+        "pcmSha256": "8a3aa410d50a73f15f9899ce8fce145c7c46322a7ca5ef272213f6341fd97851",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_LandStrong_00",
+        "channels": 1,
+        "pcmSha256": "2973e2476863c76592c0c21bc3f9a0f68cae5388d87c95ac1e2f532025883cec",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_LandWeak_00",
+        "channels": 1,
+        "pcmSha256": "c7652a770d23b2ca080fff847221411e6285cd4427b33999aa380e814a72e40c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_LandWeak_01",
+        "channels": 1,
+        "pcmSha256": "d823e2bc396af992c34fa10ff0f336a6513d215254597099f204ed7ecf52815e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveFast_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "a282273afbbd00b903d2bb1849900c4c0d067509b1d6290ba768ab63757d97a5",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveFast_HeelL00",
+        "channels": 1,
+        "pcmSha256": "b4909b0e2a8d08774d02b69c7c91b36729d2d61627d0fe54f4ead13f5706d7c2",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveFast_HeelL01",
+        "channels": 1,
+        "pcmSha256": "9b27e86f3a750475a74bbc048b89530c7a2cad5e1a2223ac2be31458cab5843e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveFast_HeelR00",
+        "channels": 1,
+        "pcmSha256": "d0318f29072ea1e1b124c3dfa728297fd37fd28c63ecae46d18ca9cb1af25fcf",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveFast_HeelR01",
+        "channels": 1,
+        "pcmSha256": "da3998a1d1f274a155cd956a36f0a1f903ef78a4ed305bf373ba29ba90bcf352",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveFast_ToeL00",
+        "channels": 1,
+        "pcmSha256": "c53e8d8b24afa3a708ea5ad62167786ccc52fa0eca29bbdb7e3fe19017a567f9",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveFast_ToeL01",
+        "channels": 1,
+        "pcmSha256": "93d36a7c328cc8a4b713d5e79de36716d963c952c28080749d987c5644e793f5",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveFast_ToeR00",
+        "channels": 1,
+        "pcmSha256": "bd6608f10cbc1ceff718293bb7e61654ec2e25b157c9a3df80a4401d37f663c7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveFast_ToeR01",
+        "channels": 1,
+        "pcmSha256": "ffa9656251f74e10e3372528a154e60cbd698cece049e39dee1727490bf05e13",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveNaked_Accent00",
+        "channels": 1,
+        "pcmSha256": "58344c4dacf3802482c07319c44822cd0ee255131161dd9538d0c6ac78b926b9",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveNaked_L00",
+        "channels": 1,
+        "pcmSha256": "281686568962d775d520fca7ae6e9efd1756837fbdfe6d7054ce49a673f45d18",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveNaked_L01",
+        "channels": 1,
+        "pcmSha256": "fe083dc801726eb12811dc75bca2da42e495e37533f00d9e463330f3c4c2b38e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveNaked_R00",
+        "channels": 1,
+        "pcmSha256": "14aeafdc4817a577ba6f4bf7020d4e6a6b2140d266d3ccc969317ecb8ecb1bac",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveNaked_R01",
+        "channels": 1,
+        "pcmSha256": "086a4e4970a1fea1e1785abcf5a7015bac6e1631e34862fac3056260d2c4506b",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveSlow_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "e0dcb8bb0adfce6a5c2e0234f88b9fe4c4024af32566357282328d52903f476e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveSlow_HeelL00",
+        "channels": 1,
+        "pcmSha256": "64414449a9f30e03bc2f76260acfe047622cd8ffb89690cb27ce4de124ee32c3",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveSlow_HeelL01",
+        "channels": 1,
+        "pcmSha256": "72bb4c38a986792bc31e0c36ed451a11ac15ae18c1d6177abca74bff7f14c8c7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveSlow_HeelR00",
+        "channels": 1,
+        "pcmSha256": "b93a9246ddf50069d8e5b818536ffa2e869a2a378f8cdc68d2afb5d6f9f6d54f",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveSlow_HeelR01",
+        "channels": 1,
+        "pcmSha256": "4f1dadc45e8728dd5d7d7ea7466573b229b50e83171bb06a2414eaf8ffc122da",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveSlow_ToeL00",
+        "channels": 1,
+        "pcmSha256": "fd2d31e992156ac25cf4843b4fd05136629d8a948cb8107703b7efc4d76305d2",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveSlow_ToeL01",
+        "channels": 1,
+        "pcmSha256": "4c5f3b1232f55de77e001fa8f17f625479a6fc19f2053bf0dff8f82bbe4f7250",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveSlow_ToeR00",
+        "channels": 1,
+        "pcmSha256": "8aa88810bf14bed18f6e46c916e9176a6c845efca6d8212c4586aa18e287055c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Grass_Pl_MoveSlow_ToeR01",
+        "channels": 1,
+        "pcmSha256": "2466f203281fb21ca44948fde93577d0efcb943ab37210ba9e25c509cf3baa38",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_LandMiddle_00",
+        "channels": 1,
+        "pcmSha256": "25258414fa67ee557cc762f7779d4f6df3277a2716dbbebaed2fee0fc6efa506",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveFast_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "9c995e343ac91a0394a42396d0f30603cb8b1084838532e19982d41234e577f8",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveFast_HeelL00",
+        "channels": 1,
+        "pcmSha256": "f9c46ef433411d683e39d8775a97212f887b294b4a1fb25a6be73ae35b4b473a",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveFast_HeelL01",
+        "channels": 1,
+        "pcmSha256": "372cdc75fec352dee600e5f9f62b3accf00af77e63c2841e704d5e26e3af28db",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveFast_HeelR00",
+        "channels": 1,
+        "pcmSha256": "969ad6a2b2516ee6fef65ca163c1a74e8b189f729df256511c9d0b0169b570f6",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveFast_HeelR01",
+        "channels": 1,
+        "pcmSha256": "6a7addf32cb9b87f6bbd1d3d1c1c361f9265add0701adc83b060ddb8c5e0b29a",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveFast_ToeL00",
+        "channels": 1,
+        "pcmSha256": "884c3d713639d55c7e64a8b1c3da93413cd313a9fb0610d3146344dfe88bcb09",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveFast_ToeL01",
+        "channels": 1,
+        "pcmSha256": "e76b76c36fc2c90bf96efd991669616c0de35591bb77c1d7ae39ec5fb00d231c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveFast_ToeR00",
+        "channels": 1,
+        "pcmSha256": "4e73577416f615f74c670c7334a3314fdc3682ec40e03a8c678d75d009acdd7e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveFast_ToeR01",
+        "channels": 1,
+        "pcmSha256": "aca5bf49836ae74656d6e3fa63eab64924b6aa8375b5d4e0e3981ce30720d0eb",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveNaked_Accent00",
+        "channels": 1,
+        "pcmSha256": "9fecbb11f09e79f4e0d23d25d3ab4debb2730f5663404cac974714ad8048e495",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveNaked_L00",
+        "channels": 1,
+        "pcmSha256": "27e102def034394d969b4b351de61825c53f3f4b29a2e9387e00f8d6da917c04",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveNaked_L01",
+        "channels": 1,
+        "pcmSha256": "24a279e22e3f544fac56eeb99f5e15c5378673b982460234a54b3cdd00cfdc41",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveNaked_R00",
+        "channels": 1,
+        "pcmSha256": "ee27be463ce2577c722c310a2d714c1b410c98c40f3b72c172ccdff05b1bba2f",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveNaked_R01",
+        "channels": 1,
+        "pcmSha256": "eff85a6e212d601fb8bb7df66e00ab3a086c14044d0b6771cffccf70159f2111",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveSlow_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "5116eabca387150191afde9c58c4b1b5d095d918c85e2000458abd5a2775e795",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveSlow_HeelL00",
+        "channels": 1,
+        "pcmSha256": "f5579ecd4c357d12004227422970ecc34e3a5cce063de0bdad7c1ebd5d124b72",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveSlow_HeelL01",
+        "channels": 1,
+        "pcmSha256": "ca2d1ce878971fcde242f40d698d783c5af357213593852896e2a583d207b015",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveSlow_HeelR00",
+        "channels": 1,
+        "pcmSha256": "68e68c1970d5aa006879dc3f4a00766f16bf6f121b2fc87430c6aa52022f8983",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveSlow_HeelR01",
+        "channels": 1,
+        "pcmSha256": "0bbfabe6157abd9505a432e62eb8f107eb7c3fc37933f35494b184d017ffbd0b",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveSlow_ToeL00",
+        "channels": 1,
+        "pcmSha256": "d96b712122f7ee8661c8bd708f5b6df96e80d033a1ab2de6e72b727a3d869a5b",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveSlow_ToeL01",
+        "channels": 1,
+        "pcmSha256": "8d7909a5891f0eff093b7f613eb7c160f2f4f91f7857f3ee68c2f84828bde62c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveSlow_ToeR00",
+        "channels": 1,
+        "pcmSha256": "df48b84bbf1f76c0691f7ebdfa17a061eaf7f1dc976f535777bbd8d2c0f80e30",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Wood_Pl_MoveSlow_ToeR01",
+        "channels": 1,
+        "pcmSha256": "7546e404c3ab1e44895e8880a4ae784efce5db28598a1f9c54994c5c1d2eecba",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveFast_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "8bfd32bd8c396ffa0e383177b21c2d4fd5fd408df6857d17b59e9d201cc9df45",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveFast_HeelL00",
+        "channels": 1,
+        "pcmSha256": "746979af6e330285c6874b3e04d509808f94ec5c9657784a2806a78ce13b8b99",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveFast_HeelL01",
+        "channels": 1,
+        "pcmSha256": "29a03882d9344cf1adaa522be8262a2240b609beaf02f7c0491a248d03fcb898",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveFast_HeelR00",
+        "channels": 1,
+        "pcmSha256": "f3934397efb2ca0560f4636565672a6063b8e31cc72be2abe44eb15e088e219d",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveFast_HeelR01",
+        "channels": 1,
+        "pcmSha256": "dcc24004401c151d0b2156dafd30f47d9dbd9778620e4e389b0bbd748a89a75e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveFast_ToeL00",
+        "channels": 1,
+        "pcmSha256": "537fcd09425001f255b47da81ed17ff52a232dc61eb5122b986f51cec4c239c4",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveFast_ToeL01",
+        "channels": 1,
+        "pcmSha256": "69bd1ea76338473dd50b3d13f6642f5758050c7626ea5c619e4ec9503883ec74",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveFast_ToeR00",
+        "channels": 1,
+        "pcmSha256": "461421f7f618f92a0328f273a1d1b80189582b59abfcf4f5f1b92aea4e14e8d0",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveFast_ToeR01",
+        "channels": 1,
+        "pcmSha256": "42c0dbcf3fed0c4a4f2a03b20b0a5a6c6269c9c14464ea65508534f03e404f72",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveNaked_Accent00",
+        "channels": 1,
+        "pcmSha256": "0d35224b0cd2ad485a939b92bdbcde887bbc82e47e9054c998b9f77af3e01f69",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveNaked_L00",
+        "channels": 1,
+        "pcmSha256": "f64ce45318e1708036b30906d49953084c504b3683fb07147462919d21b4fb55",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveNaked_L01",
+        "channels": 1,
+        "pcmSha256": "7b251748c960b15c82bf633c893f6c97bbed3764a1367a68d81bf4b72e78582e",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveNaked_R00",
+        "channels": 1,
+        "pcmSha256": "7658d86997399f95035259371ad0f216f86382034e1ea6a7ec5fa46407678090",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveNaked_R01",
+        "channels": 1,
+        "pcmSha256": "6032e7ee040091bb372a1ee646696d593f0b283fceceeddc61afbdd1d1e3e2a4",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveSlow_HeelAccent00",
+        "channels": 1,
+        "pcmSha256": "97adc300819884e3b9d6b0e2e9c806fe54bb157330f2dbebe51d9db3658164bf",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveSlow_HeelL00",
+        "channels": 1,
+        "pcmSha256": "0887579bcc79bf1b6c51ee2522795186e962b45958552e1a487d525bacb66e41",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveSlow_HeelL01",
+        "channels": 1,
+        "pcmSha256": "2ce6554e12a58c566635bb89501301d528c5b0814ec42b63b497e4f35166c8b7",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveSlow_HeelR00",
+        "channels": 1,
+        "pcmSha256": "a217b74a2db89a955a0316df882a1cb8167a2722060fa6ee9202231862fd09ad",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveSlow_HeelR01",
+        "channels": 1,
+        "pcmSha256": "e0434190d9a02d465ba4b7876dea01d00447cd1b4b9e07289d9ba6b318df7edc",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveSlow_ToeL00",
+        "channels": 1,
+        "pcmSha256": "164cf1d71c91da424821830c3c4e2d6c3229fcd650c9685fc78cd166371492e5",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveSlow_ToeL01",
+        "channels": 1,
+        "pcmSha256": "5c46b205c240dfd621ccc1a4e580e22dd79474730242ee738dc298d1d3cde56c",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveSlow_ToeR00",
+        "channels": 1,
+        "pcmSha256": "7bbdce40d3c3c02631dfa9dfeb2fe19c30c23ecfe5207006ebb403c1ffcb4508",
+        "unchanged": true
+      },
+      {
+        "name": "Mt_Metal_Pl_MoveSlow_ToeR01",
+        "channels": 1,
+        "pcmSha256": "b363955be87e5bf70f1802641353be01834a08cee331be4b2add2882d5370e7f",
+        "unchanged": true
+      },
+      {
+        "name": "EnemyHit_Critical",
+        "channels": 1,
+        "pcmSha256": "386807ef0ec4ef70dd7c85a4ac1bd8ab680d8b2585272894f30e7b68c30fe9b4",
+        "unchanged": true
+      },
+      {
+        "name": "Hit_Player_damage_01",
+        "channels": 1,
+        "pcmSha256": "bcda188fe3b909e62998f7ad56ee82e15c91ca9f1eff9fa51af24e7f6d877ea2",
+        "unchanged": true
+      },
+      {
+        "name": "Hit_Player_damage_02",
+        "channels": 1,
+        "pcmSha256": "2e564dd18dc7bbe23a367fb76a59d4ac58a8ea8dbe6c05d0768279aa31df7531",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_WhooshFinish_Player_L_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "6340eba799a3ffe4674b30a9912a0d9f17976ece25c5f1e3b07f7fbdbee55e5c",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_WhooshFinish_Player_M_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "1c02fcc693f871f26caaae0974c8e6a3101b0fee7df0a28a0d3cfd8d20e0da0e",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_WhooshFinish_Player_S_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "a41d6b54a94bae00d2d3e423a0985a67d49ad2436750ed5790c61ca451dd1ba7",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_WhooshFinish_Player_XL_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "ed7159d61a98af8e45840c782689c13dfc69956d0b19f1bfa8e73fae3ce7cfc0",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_L_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "e043f941f3434f4129ec038e3aa87fbd6453f90630f9180667ad5dd63cfdddcd",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_L_Sharp_Metal_01",
+        "channels": 1,
+        "pcmSha256": "5fad085d77eb410934812d484e1b751d4cef26aff9b64c6d025e15230c0c9cdf",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_L_Sharp_Metal_02",
+        "channels": 1,
+        "pcmSha256": "1acd6c1f88171e07b39a4118ee0c611aa894e077a1a2a6445bd636d92bf2962c",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_M_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "9904f9c12ae0ed0e42a3303081a48957b63959bcd483710504398348bb36d34f",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_M_Sharp_Metal_01",
+        "channels": 1,
+        "pcmSha256": "1f6c4b8bcb2a09966335d9158c8afc98edacbf660283d298cd6a16a38b41f72d",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_M_Sharp_Metal_02",
+        "channels": 1,
+        "pcmSha256": "8fad1b2b9763e6e6837a83cf7fb53093add6bbf312fd808354187ac3f6aff3bf",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_S_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "9588bda3ac5895b1f556b248602b62adb0d291caf5d4e9aa47b6ab8bbc7cce48",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_S_Sharp_Metal_01",
+        "channels": 1,
+        "pcmSha256": "42b7853ad36572d2932aba1be7841d7229a6a943e13ebd0966f5ff411ad948e3",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_S_Sharp_Metal_02",
+        "channels": 1,
+        "pcmSha256": "9d4e47b69654115ff9c3650b0c17299613645e1128fb197b0b82332700457a3b",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_XL_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "ed7159d61a98af8e45840c782689c13dfc69956d0b19f1bfa8e73fae3ce7cfc0",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_XL_Sharp_Metal_01",
+        "channels": 1,
+        "pcmSha256": "4eeaf7aa31b31b7ad1c1e1bb8e1c94514361146b41834cd7ed9d7649d2c59d7b",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Whoosh_Player_XL_Sharp_Metal_02",
+        "channels": 1,
+        "pcmSha256": "e446f375a12a5bf75b8d4cb41a16c5bf51c90a9fd48f7e3651a1d7b31d2c5b99",
+        "unchanged": true
+      },
+      {
+        "name": "Weapon_Sword_Metal_Equip00",
+        "channels": 1,
+        "pcmSha256": "9f93b801a1fa6766b683582c6d846e75d68e6abf76451d9f96dddc40161c423d",
+        "unchanged": true
+      },
+      {
+        "name": "Weapon_Sword_Metal_Equip01",
+        "channels": 1,
+        "pcmSha256": "60ef2e39542047b1897feea611bbb550a7bfb884073cfd89130a302705db821b",
+        "unchanged": true
+      },
+      {
+        "name": "Weapon_Sword_Metal_Equip02",
+        "channels": 1,
+        "pcmSha256": "e7d88084938f80af43ec5f35f0707c6e972619b573342d08c30151e258457ea7",
+        "unchanged": true
+      },
+      {
+        "name": "Weapon_Sword_Metal_UnEquip00",
+        "channels": 1,
+        "pcmSha256": "4fd5ba0b0c034bd40687ccaef2fdf685005812b535142481d41f69b1052f7c1a",
+        "unchanged": true
+      },
+      {
+        "name": "Weapon_Sword_Metal_UnEquip01",
+        "channels": 1,
+        "pcmSha256": "ecfe3424eda352a7f71b19e22861b2063d60a7f6a3c102adef88c8b6832de1c7",
+        "unchanged": true
+      },
+      {
+        "name": "Weapon_Sword_Metal_UnEquip02",
+        "channels": 1,
+        "pcmSha256": "9e38e8cb48235e570b6cdcf3f2ab105b2dca50803dab74bffdd2275197ff821d",
+        "unchanged": true
+      },
+      {
+        "name": "Hit_Obj_Stone_Metal_00",
+        "channels": 1,
+        "pcmSha256": "dd535af2cd31f820ef09c86b096c8318f3b65b7bfcfe73d3a7c17e4391530326",
+        "unchanged": true
+      },
+      {
+        "name": "Hit_Obj_Wood_Metal_00",
+        "channels": 1,
+        "pcmSha256": "cd35a7a65aa73fb5b6c4f06fa2ec270d86ad79d54a7c74a077d32f043e4f3e51",
+        "unchanged": true
+      },
+      {
+        "name": "Hit_Obj_Wood_Metal_01",
+        "channels": 1,
+        "pcmSha256": "548a24c25f8a09b35d1f4fe8c43fef311a13b5c7949249b119f7c3e7073e02ac",
+        "unchanged": true
+      },
+      {
+        "name": "Hit_Obj_Metal_Metal_00",
+        "channels": 1,
+        "pcmSha256": "1e59a3871e4ab225243d50878d1c0cf3fdcaa1adfe5204b26c336d7418b2c88e",
+        "unchanged": true
+      },
+      {
+        "name": "Hit_Obj_Metal_Metal_01",
+        "channels": 1,
+        "pcmSha256": "3c6267e5458d11bbc47dd2dc79e6a776ac75f391d4e5a711097db30aa0277019",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_Charge_Lv1",
+        "channels": 1,
+        "pcmSha256": "a812bcf3eda18558818be0ef672f62bc1e4a18046f7ec0bdc4f4188750e06f51",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_AttackChargeFinish_S_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "9cfaeae40d4bda630bd042f8c5cb4fe143d298c3cd4e0b641027f4d01472172a",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_AttackChargeFinish_M_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "14c632d934a4e5dc59ed4dd7c746c51329fb04b07acb3a959a073c4c5d0b7c43",
+        "unchanged": true
+      },
+      {
+        "name": "NSword_AttackChargeFinish_L_Sharp_Metal_00",
+        "channels": 1,
+        "pcmSha256": "fcdc708703e3c789718765fa23741428e8f5c694a96965bd573ae83c7d89cba7",
+        "unchanged": true
+      },
+      {
+        "name": "PV319_00",
+        "channels": 2,
+        "pcmSha256": "5f0bf1f9cb4a1af0a61e73a7f10867f70e552bb774d50f0c6d98f9f2708b1061",
+        "unchanged": true
+      }
+    ]
+  },
+  "fullFrameLoopRegression": {
+    "name": "Weapon_Direct_ThrownStraight_00",
+    "legacyAndCurrentPcmIdentical": true,
+    "pcmSha256": "3b2dce018e0d60190d73023a2b1355f60034647f28df8729860c53bca119993c"
+  },
+  "partialDspFrames": [
+    {
+      "name": "SE_L_SPIN_FLY_WIND_LV",
+      "remainderSamples": 2,
+      "requiredLastFrameBytes": 2,
+      "actualSourceBytes": 26338,
+      "requiredSourceBytes": 26338,
+      "unfilledPaddingNotNeeded": true,
+      "removingRequiredByteRejected": true,
+      "paddingUnusedNibblesKeepsPcm": true
+    },
+    {
+      "name": "Weapon_Direct_ThrownRoll_L_00",
+      "remainderSamples": 10,
+      "requiredLastFrameBytes": 6,
+      "actualSourceBytes": 9838,
+      "requiredSourceBytes": 9838,
+      "unfilledPaddingNotNeeded": true,
+      "removingRequiredByteRejected": true,
+      "paddingUnusedNibblesKeepsPcm": true
+    },
+    {
+      "name": "Weapon_Direct_ThrownRoll_M_00",
+      "remainderSamples": 12,
+      "requiredLastFrameBytes": 7,
+      "actualSourceBytes": 8535,
+      "requiredSourceBytes": 8535,
+      "unfilledPaddingNotNeeded": true,
+      "removingRequiredByteRejected": true,
+      "paddingUnusedNibblesKeepsPcm": true
+    },
+    {
+      "name": "Weapon_Direct_ThrownRoll_S_00",
+      "remainderSamples": 5,
+      "requiredLastFrameBytes": 4,
+      "actualSourceBytes": 9524,
+      "requiredSourceBytes": 9524,
+      "unfilledPaddingNotNeeded": true,
+      "removingRequiredByteRejected": true,
+      "paddingUnusedNibblesKeepsPcm": true
+    },
+    {
+      "name": "Weapon_Spear_Thrown_00",
+      "remainderSamples": 5,
+      "requiredLastFrameBytes": 4,
+      "actualSourceBytes": 17188,
+      "requiredSourceBytes": 17188,
+      "unfilledPaddingNotNeeded": true,
+      "removingRequiredByteRejected": true,
+      "paddingUnusedNibblesKeepsPcm": true
+    }
+  ],
+  "missingCompleteSources": []
+}

@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Lsword_Attack_Charge.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Lsword_Attack_ChargeInfo.json",
+    "sourceFbxSha256": "04026dd01b5a0adc905267b1c2fceb54ca71c08931ee43d8c9f3541a2c650255",
+    "sourceInfoSha256": "2bd3a091995e0572dbc3bb05dde546639073b32a4eacaf6a6feb6f06a4aaf4c9",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Attack/Charged/Lsword_Attack_Charge.anim"
+}

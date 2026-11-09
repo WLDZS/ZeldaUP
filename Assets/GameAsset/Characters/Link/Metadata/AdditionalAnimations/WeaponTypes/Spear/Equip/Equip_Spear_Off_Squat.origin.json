@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Spear_Off_Squat.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Spear_Off_SquatInfo.json",
+    "sourceFbxSha256": "f57796e3dc9d8758d902eb2b0e6754b79959e94fbd38efb3e8ebec4a808949d2",
+    "sourceInfoSha256": "28fe417af4ec2862a40866080592c8e3f97192b0e8ea42c81201d29f50c2ff80",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/Equip/Equip_Spear_Off_Squat.anim"
+}

@@ -1,0 +1,159 @@
+{
+  "searchedBanks": 1628,
+  "wanted": [
+    "Weapon_Metal_Spear_NoSword_UnEquip00",
+    "Weapon_Metal_Spear_NoSword_UnEquip01",
+    "Weapon_Metal_Spear_NoSword_UnEquip02",
+    "Weapon_Spear_Metal_UnEquip00",
+    "Weapon_Spear_Metal_UnEquip01",
+    "Weapon_Spear_Metal_UnEquip02",
+    "Weapon_WoodWithMetal_Spear_UnEquip00",
+    "Weapon_WoodWithMetal_Spear_UnEquip01",
+    "Weapon_WoodWithMetal_Spear_UnEquip02"
+  ],
+  "found": [
+    {
+      "name": "Weapon_Metal_Spear_NoSword_UnEquip02",
+      "bank": "Sound/Resource/Cmn_Weapon_Metal_Equip.bars.zs",
+      "member": {
+        "memberIndex": 0,
+        "metadataOffset": 164,
+        "nameOffset": 240,
+        "audioOffset": 1536,
+        "memberBytes": 6400
+      },
+      "sha256": "2c44195eceeb2553edc5038e2ab4ab543f05e2ac469a22fe6117dbb0f82efc36"
+    },
+    {
+      "name": "Weapon_Spear_Metal_UnEquip02",
+      "bank": "Sound/Resource/Cmn_Weapon_Metal_Equip.bars.zs",
+      "member": {
+        "memberIndex": 2,
+        "metadataOffset": 384,
+        "nameOffset": 460,
+        "audioOffset": 16256,
+        "memberBytes": 6784
+      },
+      "sha256": "7f53ba5133719eec891860357394bd208fe7e924d8d97ab61a2d878d43b71e1d"
+    },
+    {
+      "name": "Weapon_Metal_Spear_NoSword_UnEquip01",
+      "bank": "Sound/Resource/Cmn_Weapon_Metal_Equip.bars.zs",
+      "member": {
+        "memberIndex": 7,
+        "metadataOffset": 924,
+        "nameOffset": 1000,
+        "audioOffset": 56320,
+        "memberBytes": 5184
+      },
+      "sha256": "d12ee145d91c73e5c5cf049dce80a102b651449813f5c28cee6a9fdfe7405a80"
+    },
+    {
+      "name": "Weapon_Spear_Metal_UnEquip01",
+      "bank": "Sound/Resource/Cmn_Weapon_Metal_Equip.bars.zs",
+      "member": {
+        "memberIndex": 8,
+        "metadataOffset": 1040,
+        "nameOffset": 1116,
+        "audioOffset": 61504,
+        "memberBytes": 8128
+      },
+      "sha256": "c2308c682aebdb28fa16b8481502888ce2e6326218a36dcaadef56f1a29adbf3"
+    },
+    {
+      "name": "Weapon_Spear_Metal_UnEquip00",
+      "bank": "Sound/Resource/Cmn_Weapon_Metal_Equip.bars.zs",
+      "member": {
+        "memberIndex": 9,
+        "metadataOffset": 1148,
+        "nameOffset": 1224,
+        "audioOffset": 69632,
+        "memberBytes": 7040
+      },
+      "sha256": "b81eba387a962cc59a49ba68f881f6db119b953bac0eff4d4a38ec563e853c20"
+    },
+    {
+      "name": "Weapon_Metal_Spear_NoSword_UnEquip00",
+      "bank": "Sound/Resource/Cmn_Weapon_Metal_Equip.bars.zs",
+      "member": {
+        "memberIndex": 11,
+        "metadataOffset": 1368,
+        "nameOffset": 1444,
+        "audioOffset": 84992,
+        "memberBytes": 6608
+      },
+      "sha256": "60a672d03546ac4b046a722ef3dab9d47fa7e127e6a49f73a5ce8690ad4087bd"
+    },
+    {
+      "name": "Weapon_WoodWithMetal_Spear_UnEquip00",
+      "bank": "Sound/Resource/Cmn_Weapon_WoodWithMetal_Equip.bars.zs",
+      "member": {
+        "memberIndex": 1,
+        "metadataOffset": 204,
+        "nameOffset": 280,
+        "audioOffset": 9152,
+        "memberBytes": 7168
+      },
+      "sha256": "a44d592a1406a9e4f63ffcefe0fd51c31bf4fed2972c0b16f45ffb2c2d105191"
+    },
+    {
+      "name": "Weapon_WoodWithMetal_Spear_UnEquip01",
+      "bank": "Sound/Resource/Cmn_Weapon_WoodWithMetal_Equip.bars.zs",
+      "member": {
+        "memberIndex": 2,
+        "metadataOffset": 320,
+        "nameOffset": 396,
+        "audioOffset": 16320,
+        "memberBytes": 7744
+      },
+      "sha256": "0db0ed64c4bea213a94873cd41ecbd576c55076f0cfda81dd6aac297ba33e7ac"
+    },
+    {
+      "name": "Weapon_WoodWithMetal_Spear_UnEquip02",
+      "bank": "Sound/Resource/Cmn_Weapon_WoodWithMetal_Equip.bars.zs",
+      "member": {
+        "memberIndex": 5,
+        "metadataOffset": 660,
+        "nameOffset": 736,
+        "audioOffset": 40704,
+        "memberBytes": 6784
+      },
+      "sha256": "c7637575304b33be071a462911242e0e708acdf5986b917c818d5944ee439368"
+    }
+  ],
+  "bankFailures": [
+    {
+      "path": "Sound/Resource/Enemy_Chuchu_Ice_Junior.bars.zs",
+      "reason": "BARS length mismatch"
+    },
+    {
+      "path": "Sound/Resource/Drake_Mix_Miasma.bars.zs",
+      "reason": "BARS length mismatch"
+    },
+    {
+      "path": "Sound/Resource/Golem_WeakPoint.bars.zs",
+      "reason": "BARS length mismatch"
+    },
+    {
+      "path": "Sound/Resource/Enemy_Horablin_Base.bars.zs",
+      "reason": "BARS length mismatch"
+    },
+    {
+      "path": "Sound/Resource/Enemy_Zombie_Junior_Base.bars.zs",
+      "reason": "BARS length mismatch"
+    },
+    {
+      "path": "Sound/Resource/Enemy_Sandworm.bars.zs",
+      "reason": "BARS length mismatch"
+    },
+    {
+      "path": "Sound/Resource/NV_Hylia_Woman_Kid_Normal05.bars.zs",
+      "reason": "BARS length mismatch"
+    },
+    {
+      "path": "Sound/Resource/Zombie_Voice0.bars.zs",
+      "reason": "BARS length mismatch"
+    }
+  ],
+  "sourceScope": "Read-only exact AMTA-name lookup; no NPC assets or banks copied"
+}

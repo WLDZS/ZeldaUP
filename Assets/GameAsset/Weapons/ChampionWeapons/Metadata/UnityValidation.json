@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "name": "ScimitarOfTheSeven",
+      "role": "primary",
+      "weapon": "ScimitarOfTheSeven",
+      "sourceModel": "Weapon_Sword_052",
+      "prefab": "Assets/GameAsset/Weapons/ChampionWeapons/Prefabs/ScimitarOfTheSeven.prefab",
+      "meshes": 2,
+      "vertices": 825,
+      "triangles": 752,
+      "boneReferences": 0,
+      "sizeMeters": [
+        0.5313721,
+        0.15637206,
+        1.1986084
+      ]
+    },
+    {
+      "name": "BoulderBreaker",
+      "role": "primary",
+      "weapon": "BoulderBreaker",
+      "sourceModel": "Weapon_Lsword_054",
+      "prefab": "Assets/GameAsset/Weapons/ChampionWeapons/Prefabs/BoulderBreaker.prefab",
+      "meshes": 2,
+      "vertices": 1190,
+      "triangles": 1002,
+      "boneReferences": 0,
+      "sizeMeters": [
+        0.78564453,
+        0.21484375,
+        2.0825195
+      ]
+    },
+    {
+      "name": "LightscaleTrident",
+      "role": "primary",
+      "weapon": "LightscaleTrident",
+      "sourceModel": "Weapon_Spear_050",
+      "prefab": "Assets/GameAsset/Weapons/ChampionWeapons/Prefabs/LightscaleTrident.prefab",
+      "meshes": 2,
+      "vertices": 1719,
+      "triangles": 1710,
+      "boneReferences": 0,
+      "sizeMeters": [
+        0.08441162,
+        0.52978516,
+        2.6284177
+      ]
+    },
+    {
+      "name": "GreatEagleBow",
+      "role": "primary",
+      "weapon": "GreatEagleBow",
+      "sourceModel": "Weapon_Bow_028_NoScarf",
+      "prefab": "Assets/GameAsset/Weapons/ChampionWeapons/Prefabs/GreatEagleBow.prefab",
+      "meshes": 2,
+      "vertices": 1898,
+      "triangles": 1719,
+      "boneReferences": 30,
+      "sizeMeters": [
+        0.7913819,
+        0.13241577,
+        1.771484
+      ]
+    },
+    {
+      "name": "Daybreaker",
+      "role": "primary",
+      "weapon": "Daybreaker",
+      "sourceModel": "Weapon_Shield_037",
+      "prefab": "Assets/GameAsset/Weapons/ChampionWeapons/Prefabs/Daybreaker.prefab",
+      "meshes": 1,
+      "vertices": 1388,
+      "triangles": 1176,
+      "boneReferences": 0,
+      "sizeMeters": [
+        0.6732178,
+        0.24642943,
+        0.6733398
+      ]
+    },
+    {
+      "name": "ScimitarOfTheSevenSheath",
+      "role": "sheath",
+      "weapon": "ScimitarOfTheSeven",
+      "sourceModel": "Weapon_Sheath_052",
+      "prefab": "Assets/GameAsset/Weapons/ChampionWeapons/Prefabs/ScimitarOfTheSevenSheath.prefab",
+      "meshes": 1,
+      "vertices": 776,
+      "triangles": 706,
+      "boneReferences": 0,
+      "sizeMeters": [
+        0.6016846,
+        0.09814453,
+        0.83032227
+      ]
+    },
+    {
+      "name": "BoulderBreakerSheath",
+      "role": "sheath",
+      "weapon": "BoulderBreaker",
+      "sourceModel": "Weapon_Lsheath_054",
+      "prefab": "Assets/GameAsset/Weapons/ChampionWeapons/Prefabs/BoulderBreakerSheath.prefab",
+      "meshes": 1,
+      "vertices": 344,
+      "triangles": 376,
+      "boneReferences": 0,
+      "sizeMeters": [
+        0.37890625,
+        0.16760261,
+        0.30664062
+      ]
+    },
+    {
+      "name": "LightscaleTridentSheath",
+      "role": "sheath",
+      "weapon": "LightscaleTrident",
+      "sourceModel": "Weapon_SpearSheath_028",
+      "prefab": "Assets/GameAsset/Weapons/ChampionWeapons/Prefabs/LightscaleTridentSheath.prefab",
+      "meshes": 1,
+      "vertices": 562,
+      "triangles": 370,
+      "boneReferences": 0,
+      "sizeMeters": [
+        0.0791626,
+        0.084228516,
+        0.26171875
+      ]
+    },
+    {
+      "name": "GreatEagleBowQuiver",
+      "role": "quiver",
+      "weapon": "GreatEagleBow",
+      "sourceModel": "Weapon_Quiver_001",
+      "prefab": "Assets/GameAsset/Weapons/ChampionWeapons/Prefabs/GreatEagleBowQuiver.prefab",
+      "meshes": 5,
+      "vertices": 2920,
+      "triangles": 2848,
+      "boneReferences": 0,
+      "sizeMeters": [
+        0.16314697,
+        0.24119557,
+        0.8063965
+      ]
+    },
+    {
+      "name": "NormalArrow",
+      "role": "arrow",
+      "weapon": "GreatEagleBow",
+      "sourceModel": "Weapon_Arrow_001",
+      "prefab": "Assets/GameAsset/Weapons/ChampionWeapons/Prefabs/NormalArrow.prefab",
+      "meshes": 1,
+      "vertices": 178,
+      "triangles": 136,
+      "boneReferences": 0,
+      "sizeMeters": [
+        0.08216858,
+        0.09405517,
+        0.9464111
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "name": "Common_Weapon_Bow_Attack_Draw",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Common_Weapon_Bow_Attack_Draw.anim",
+      "sourceFrames": 18,
+      "expectedDuration": 0.6
+    },
+    {
+      "name": "Common_Weapon_Bow_Attack_Shoot",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Common_Weapon_Bow_Attack_Shoot.anim",
+      "sourceFrames": 10,
+      "expectedDuration": 0.33333334
+    },
+    {
+      "name": "Common_Weapon_Bow_End",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Common_Weapon_Bow_End.anim",
+      "sourceFrames": 8,
+      "expectedDuration": 0.26666668
+    },
+    {
+      "name": "Common_Weapon_Bow_Equiped",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Common_Weapon_Bow_Equiped.anim",
+      "sourceFrames": 0,
+      "expectedDuration": 0.016666668
+    },
+    {
+      "name": "Common_Weapon_Bow_Loop",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Common_Weapon_Bow_Loop.anim",
+      "sourceFrames": 0,
+      "expectedDuration": 0.016666668
+    },
+    {
+      "name": "Common_Weapon_Bow_Neutral",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Common_Weapon_Bow_Neutral.anim",
+      "sourceFrames": 0,
+      "expectedDuration": 0.016666668
+    },
+    {
+      "name": "Common_Weapon_Bow_Start",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Common_Weapon_Bow_Start.anim",
+      "sourceFrames": 19,
+      "expectedDuration": 0.6333333
+    },
+    {
+      "name": "Weapon_Bow_Attack_Draw",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Weapon_Bow_Attack_Draw.anim",
+      "sourceFrames": 18,
+      "expectedDuration": 0.6
+    },
+    {
+      "name": "Weapon_Bow_Attack_Shoot",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Weapon_Bow_Attack_Shoot.anim",
+      "sourceFrames": 8,
+      "expectedDuration": 0.26666668
+    },
+    {
+      "name": "Weapon_Bow_End",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Weapon_Bow_End.anim",
+      "sourceFrames": 8,
+      "expectedDuration": 0.26666668
+    },
+    {
+      "name": "Weapon_Bow_Equiped",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Weapon_Bow_Equiped.anim",
+      "sourceFrames": 0,
+      "expectedDuration": 0.016666668
+    },
+    {
+      "name": "Weapon_Bow_Loop",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Weapon_Bow_Loop.anim",
+      "sourceFrames": 0,
+      "expectedDuration": 0.016666668
+    },
+    {
+      "name": "Weapon_Bow_Neutral",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Weapon_Bow_Neutral.anim",
+      "sourceFrames": 1,
+      "expectedDuration": 0.033333335
+    },
+    {
+      "name": "Weapon_Bow_Start",
+      "path": "Assets/GameAsset/Weapons/ChampionWeapons/Animations/GreatEagleBow/Weapon_Bow_Start.anim",
+      "sourceFrames": 19,
+      "expectedDuration": 0.6333333
+    }
+  ],
+  "textureCount": 38,
+  "normalPreviewCount": 11,
+  "materials": 15,
+  "materialScope": "原贴图与原材质参数保留；URP/Lit仅供素材检查，未重写原武器shader。UV1法线和原SPM源图保留，未错误按UV0绑定。",
+  "scene": "Assets/GameAsset/Scenes/sandBox001.unity",
+  "sceneDirty": false,
+  "output": "Assets/GameAsset/Weapons/ChampionWeapons"
+}

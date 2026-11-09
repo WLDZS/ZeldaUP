@@ -1,0 +1,490 @@
+{
+  "bindings": [
+    {
+      "model": "Weapon_Sword_052",
+      "material": "Weapon_Sword_052__Mt_Blade_Hide",
+      "sourceMaterial": "Mt_Blade_Hide",
+      "baseColor": "Textures/Weapon_Sword_052_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Sword_052_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Sword_052_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Sword_052_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {
+        "_gn0": "Textures/Weapon_Sword_052_Soul_Gn4.png",
+        "_gn1": "Textures/CmnTex_Npc_Soul_Lut_Gn3.png"
+      },
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "ScimitarOfTheSeven"
+    },
+    {
+      "model": "Weapon_Sword_052",
+      "material": "Weapon_Sword_052__Mt_Sword_052",
+      "sourceMaterial": "Mt_Sword_052",
+      "baseColor": "Textures/Weapon_Sword_052_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Sword_052_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Sword_052_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Sword_052_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {
+        "_gn0": "Textures/Weapon_Sword_052_Soul_Gn4.png",
+        "_gn1": "Textures/CmnTex_Npc_Soul_Lut_Gn3.png"
+      },
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "ScimitarOfTheSeven"
+    },
+    {
+      "model": "Weapon_Lsword_054",
+      "material": "Weapon_Lsword_054__Mt_Blade_Hide",
+      "sourceMaterial": "Mt_Blade_Hide",
+      "baseColor": "Textures/Weapon_Lsword_054_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Lsword_054_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Lsword_054_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Lsword_054_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {
+        "_gn0": "Textures/Weapon_Lsword_054_Soul_Gn4.png",
+        "_gn1": "Textures/CmnTex_Npc_Soul_Lut_Gn3.png"
+      },
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "BoulderBreaker"
+    },
+    {
+      "model": "Weapon_Lsword_054",
+      "material": "Weapon_Lsword_054__Mt_Lsword_054",
+      "sourceMaterial": "Mt_Lsword_054",
+      "baseColor": "Textures/Weapon_Lsword_054_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Lsword_054_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Lsword_054_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Lsword_054_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {
+        "_gn0": "Textures/Weapon_Lsword_054_Soul_Gn4.png",
+        "_gn1": "Textures/CmnTex_Npc_Soul_Lut_Gn3.png"
+      },
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "BoulderBreaker"
+    },
+    {
+      "model": "Weapon_Spear_050",
+      "material": "Weapon_Spear_050__Mt_Blade_Hide",
+      "sourceMaterial": "Mt_Blade_Hide",
+      "baseColor": "Textures/Weapon_Spear_050_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Spear_050_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Spear_050_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/CmnTex_0bd68050f7669d9ccb27f2420c609996.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "LightscaleTrident"
+    },
+    {
+      "model": "Weapon_Spear_050",
+      "material": "Weapon_Spear_050__Mt_Spear_050",
+      "sourceMaterial": "Mt_Spear_050",
+      "baseColor": "Textures/Weapon_Spear_050_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Spear_050_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Spear_050_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/CmnTex_0bd68050f7669d9ccb27f2420c609996.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "LightscaleTrident"
+    },
+    {
+      "model": "Weapon_Bow_028_NoScarf",
+      "material": "Weapon_Bow_028_NoScarf__Mt_Bow_028",
+      "sourceMaterial": "Mt_Bow_028",
+      "baseColor": "Textures/Weapon_Bow_028_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Bow_028_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Bow_028_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Bow_028_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": true,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {
+        "_gn0": "Textures/Weapon_Bow_028_Soul_Gn4.png",
+        "_gn1": "Textures/CmnTex_Npc_Soul_Lut_Gn3.png"
+      },
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "GreatEagleBow"
+    },
+    {
+      "model": "Weapon_Bow_028_NoScarf",
+      "material": "Weapon_Bow_028_NoScarf__Mt_Bow_028_NoScarf",
+      "sourceMaterial": "Mt_Bow_028_NoScarf",
+      "baseColor": "Textures/Weapon_Bow_028_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Bow_028_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Bow_028_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Bow_028_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": true,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {
+        "_gn0": "Textures/Weapon_Bow_028_Soul_Gn4.png",
+        "_gn1": "Textures/CmnTex_Npc_Soul_Lut_Gn3.png"
+      },
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "GreatEagleBow"
+    },
+    {
+      "model": "Weapon_Shield_037",
+      "material": "Weapon_Shield_037__Mt_Shield_037",
+      "sourceMaterial": "Mt_Shield_037",
+      "baseColor": "Textures/Weapon_Shield_037_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Shield_037_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Shield_037_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Shield_037_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "Daybreaker"
+    },
+    {
+      "model": "Weapon_Sheath_052",
+      "material": "Weapon_Sheath_052__Mt_Sheath_052",
+      "sourceMaterial": "Mt_Sheath_052",
+      "baseColor": "Textures/Weapon_Sheath_052_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Sheath_052_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Sheath_052_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Sheath_052_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "ScimitarOfTheSeven"
+    },
+    {
+      "model": "Weapon_Lsheath_054",
+      "material": "Weapon_Lsheath_054__Mt_Lsheath_054",
+      "sourceMaterial": "Mt_Lsheath_054",
+      "baseColor": "Textures/Weapon_Lsheath_054_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_Lsheath_054_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_Lsheath_054_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_Lsheath_054_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {
+        "_gn0": "Textures/Weapon_Lsheath_054_Soul_Gn4.png",
+        "_gn1": "Textures/CmnTex_Npc_Soul_Lut_Gn3.png"
+      },
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "BoulderBreaker"
+    },
+    {
+      "model": "Weapon_SpearSheath_028",
+      "material": "Weapon_SpearSheath_028__Mt_SpearSheath_028",
+      "sourceMaterial": "Mt_SpearSheath_028",
+      "baseColor": "Textures/Weapon_SpearSheath_028_Alb.png",
+      "normalMap": "Textures/Unity/Weapon_SpearSheath_028_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Weapon_SpearSheath_028_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Weapon_SpearSheath_028_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "LightscaleTrident"
+    },
+    {
+      "model": "Weapon_Quiver_001",
+      "material": "Weapon_Quiver_001__Mt_Arrow_002",
+      "sourceMaterial": "Mt_Arrow_002",
+      "baseColor": "Textures/CmnTex_ee883ce61262e0ce8763ce5020ae275f.png",
+      "normalMap": "Textures/Unity/Quiver_001_Arrow_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Quiver_001_Arrow_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/CmnTex_45f255b1796e0645ab450a22ba32f872.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": true,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "GreatEagleBow"
+    },
+    {
+      "model": "Weapon_Quiver_001",
+      "material": "Weapon_Quiver_001__Mt_Leather",
+      "sourceMaterial": "Mt_Leather",
+      "baseColor": "Textures/Quiver_001_Leather_Alb.png",
+      "normalMap": "Textures/Unity/Quiver_001_Leather_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Quiver_001_Leather_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/Quiver_001_Leather_Spm.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "GreatEagleBow"
+    },
+    {
+      "model": "Weapon_Arrow_001",
+      "material": "Weapon_Arrow_001__Mt_Arrow_001",
+      "sourceMaterial": "Mt_Arrow_001",
+      "baseColor": "Textures/CmnTex_6d96f4f0bb2ac6f78d94599e12fc58b1.png",
+      "normalMap": "Textures/Unity/CmnTex_7a3c513353492e737b2ebf5447cbb592_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/CmnTex_7a3c513353492e737b2ebf5447cbb592.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/CmnTex_95bac64c2782d75f4562102a6583532b.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": true,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM and alternate UVs retained. Neutral URP preview is not the game's shader; no soul/Fuse/material animation behavior is reconstructed.",
+      "cutoff": 0.5,
+      "weapon": "GreatEagleBow"
+    }
+  ]
+}

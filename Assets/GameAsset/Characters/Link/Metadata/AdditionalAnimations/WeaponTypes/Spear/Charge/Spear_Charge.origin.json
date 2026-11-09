@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Spear_Charge.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Spear_ChargeInfo.json",
+    "sourceFbxSha256": "28694c6a9783656d5d74f52d204be222a45f482cddb2c1875d48a481f7b72ace",
+    "sourceInfoSha256": "50f95ed978deb724c52043c3252bbc67e9c8067ac4af599bdfc5ee4c6e875135",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/Charge/Spear_Charge.anim"
+}

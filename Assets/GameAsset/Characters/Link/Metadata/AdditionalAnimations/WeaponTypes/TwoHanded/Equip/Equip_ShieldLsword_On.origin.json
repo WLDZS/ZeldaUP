@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_ShieldLsword_On.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_ShieldLsword_OnInfo.json",
+    "sourceFbxSha256": "19c3dd5d0e19a260a8b9622e8318532fc26a4245c14d25b18bc21329d7c25152",
+    "sourceInfoSha256": "77563fdf17c4287a9384229f5062f7d15c05aabea4f45d03c1bda2353673b3fb",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/Equip/Equip_ShieldLsword_On.anim"
+}

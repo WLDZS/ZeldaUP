@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Spear_Attack_Dash.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Spear_Attack_DashInfo.json",
+    "sourceFbxSha256": "53b4fa44c0d337eb533b2e4de00c476c420be25bf50d8fb81999e57afe5c4fe2",
+    "sourceInfoSha256": "c3545ef386308d3263207255f4243d4915191720b72f1f268d7cc621090677a9",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/Attack/Dash/Spear_Attack_Dash.anim"
+}

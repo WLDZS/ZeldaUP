@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Equip_Bow_On_Air.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Equip_Bow_On_AirInfo.json",
+    "sourceFbxSha256": "df2e4007c9e99a30292bdde59b87c65ad9f8ca1e3df713543745be35210150b8",
+    "sourceInfoSha256": "492c8f22c5f6af0ee3eb489d8b2194e6a3c2e38d15d0a268adae69c5884e67fa",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Bow/Equip/Equip_Bow_On_Air.anim"
+}

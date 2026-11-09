@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Lsword_Jump_Upper.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Lsword_Jump_UpperInfo.json",
+    "sourceFbxSha256": "5b20824c1b997fc583f49da12b5b0f4f740c57f9ff91e7a07c337fcd6e898304",
+    "sourceInfoSha256": "10afe00f24d54be5e75a64a4818b783ccb4168f1733deaa62d0f0fc7a361ce61",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/TwoHanded/MovementUpper/Lsword_Jump_Upper.anim"
+}

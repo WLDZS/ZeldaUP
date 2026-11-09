@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_A_Pose_Spear_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/A_Pose_Spear_WaitInfo.json",
+    "sourceFbxSha256": "4c34ca5497c220b066f10e6594baf5423d85437e68b6903a9c859dfe5af605c7",
+    "sourceInfoSha256": "ccf9c8647efb0daedc48535925b6346d400c7ab9b47dbb3a0ed3fffa9f7f660a",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/Idle/A_Pose_Spear_Wait.anim"
+}

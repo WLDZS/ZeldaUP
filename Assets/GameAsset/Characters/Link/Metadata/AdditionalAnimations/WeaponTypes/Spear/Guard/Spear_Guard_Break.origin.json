@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Link_Spear_Guard_Break.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/WeaponTypes/Spear_Guard_BreakInfo.json",
+    "sourceFbxSha256": "fa677a2248e7ffbebd9f69792efaf6b45103b97717b7f9309413f1f817e7c90f",
+    "sourceInfoSha256": "153cd5dc6de4d3de8fcd66a4f3151cb9974533406a5c959f5bf8fdf4258e27c4",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/WeaponTypes/Spear/Guard/Spear_Guard_Break.anim"
+}

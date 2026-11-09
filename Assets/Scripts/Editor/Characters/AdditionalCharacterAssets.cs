@@ -487,7 +487,7 @@ public static class AdditionalCharacterAssets
             var renderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             if (renderers.Length == 0) throw new InvalidDataException("No skinned meshes: " + prefab.name);
             var report = new ModelReport { meshes = renderers.Length, genericAvatarValid = animator != null && animator.avatar != null && animator.avatar.isValid,
-                urpMaterials = renderers.All(r => r.sharedMaterials.All(m => m != null && m.shader != null && m.shader.name == "Universal Render Pipeline/Lit")) };
+                urpMaterials = renderers.All(r => r.sharedMaterials.All(m => m != null && m.shader != null && m.GetTag("RenderPipeline", false) == "UniversalPipeline")) };
             var bones = new HashSet<Transform>();
             Bounds bounds = default;
             bool haveBounds = false;

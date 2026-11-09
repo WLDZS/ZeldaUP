@@ -1,0 +1,2193 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "clips": [
+    {
+      "name": "A_Pose_BowNoArrow_Wait",
+      "filename": "Link_A_Pose_BowNoArrow_Wait.fbx",
+      "info": "A_Pose_BowNoArrow_WaitInfo.json",
+      "sourceName": "A_Pose_BowNoArrow_Wait",
+      "group": "Bow/Idle",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_A_Pose_BowNoArrow_Wait.fbx"
+    },
+    {
+      "name": "A_Pose_Bow_Wait",
+      "filename": "Link_A_Pose_Bow_Wait.fbx",
+      "info": "A_Pose_Bow_WaitInfo.json",
+      "sourceName": "A_Pose_Bow_Wait",
+      "group": "Bow/Idle",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_A_Pose_Bow_Wait.fbx"
+    },
+    {
+      "name": "A_Pose_Lsword_Wait",
+      "filename": "Link_A_Pose_Lsword_Wait.fbx",
+      "info": "A_Pose_Lsword_WaitInfo.json",
+      "sourceName": "A_Pose_Lsword_Wait",
+      "group": "TwoHanded/Idle",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_A_Pose_Lsword_Wait.fbx"
+    },
+    {
+      "name": "A_Pose_Shield_Wait",
+      "filename": "Link_A_Pose_Shield_Wait.fbx",
+      "info": "A_Pose_Shield_WaitInfo.json",
+      "sourceName": "A_Pose_Shield_Wait",
+      "group": "Shield/Idle",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_A_Pose_Shield_Wait.fbx"
+    },
+    {
+      "name": "A_Pose_Spear_Wait",
+      "filename": "Link_A_Pose_Spear_Wait.fbx",
+      "info": "A_Pose_Spear_WaitInfo.json",
+      "sourceName": "A_Pose_Spear_Wait",
+      "group": "Spear/Idle",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_A_Pose_Spear_Wait.fbx"
+    },
+    {
+      "name": "BowNoArrorw_Lockon_Wait",
+      "filename": "Link_BowNoArrorw_Lockon_Wait.fbx",
+      "info": "BowNoArrorw_Lockon_WaitInfo.json",
+      "sourceName": "BowNoArrorw_Lockon_Wait",
+      "group": "Bow/Idle",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_BowNoArrorw_Lockon_Wait.fbx"
+    },
+    {
+      "name": "BowNoArrow_Move_Run_Upper",
+      "filename": "Link_BowNoArrow_Move_Run_Upper.fbx",
+      "info": "BowNoArrow_Move_Run_UpperInfo.json",
+      "sourceName": "BowNoArrow_Move_Run_Upper",
+      "group": "Bow/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_BowNoArrow_Move_Run_Upper.fbx"
+    },
+    {
+      "name": "BowNoArrow_Tired_Wait",
+      "filename": "Link_BowNoArrow_Tired_Wait.fbx",
+      "info": "BowNoArrow_Tired_WaitInfo.json",
+      "sourceName": "BowNoArrow_Tired_Wait",
+      "group": "Bow/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_BowNoArrow_Tired_Wait.fbx"
+    },
+    {
+      "name": "BowNoArrow_Tired_Wait_Ed",
+      "filename": "Link_BowNoArrow_Tired_Wait_Ed.fbx",
+      "info": "BowNoArrow_Tired_Wait_EdInfo.json",
+      "sourceName": "BowNoArrow_Tired_Wait_Ed",
+      "group": "Bow/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_BowNoArrow_Tired_Wait_Ed.fbx"
+    },
+    {
+      "name": "BowNoArrow_Tired_Wait_St",
+      "filename": "Link_BowNoArrow_Tired_Wait_St.fbx",
+      "info": "BowNoArrow_Tired_Wait_StInfo.json",
+      "sourceName": "BowNoArrow_Tired_Wait_St",
+      "group": "Bow/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_BowNoArrow_Tired_Wait_St.fbx"
+    },
+    {
+      "name": "Bow_Attack_Charge",
+      "filename": "Link_Bow_Attack_Charge.fbx",
+      "info": "Bow_Attack_ChargeInfo.json",
+      "sourceName": "Bow_Attack_Charge",
+      "group": "Bow/Aim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Charge.fbx"
+    },
+    {
+      "name": "Bow_Attack_Float_Charge",
+      "filename": "Link_Bow_Attack_Float_Charge.fbx",
+      "info": "Bow_Attack_Float_ChargeInfo.json",
+      "sourceName": "Bow_Attack_Float_Charge",
+      "group": "Bow/AirAim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Float_Charge.fbx"
+    },
+    {
+      "name": "Bow_Attack_Float_ChargeLoop",
+      "filename": "Link_Bow_Attack_Float_ChargeLoop.fbx",
+      "info": "Bow_Attack_Float_ChargeLoopInfo.json",
+      "sourceName": "Bow_Attack_Float_ChargeLoop",
+      "group": "Bow/AirAim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Float_ChargeLoop.fbx"
+    },
+    {
+      "name": "Bow_Attack_Float_Load",
+      "filename": "Link_Bow_Attack_Float_Load.fbx",
+      "info": "Bow_Attack_Float_LoadInfo.json",
+      "sourceName": "Bow_Attack_Float_Load",
+      "group": "Bow/AirAim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Float_Load.fbx"
+    },
+    {
+      "name": "Bow_Attack_Float_N_Charge",
+      "filename": "Link_Bow_Attack_Float_N_Charge.fbx",
+      "info": "Bow_Attack_Float_N_ChargeInfo.json",
+      "sourceName": "Bow_Attack_Float_N_Charge",
+      "group": "Bow/AirAim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Float_N_Charge.fbx"
+    },
+    {
+      "name": "Bow_Attack_Float_N_Load",
+      "filename": "Link_Bow_Attack_Float_N_Load.fbx",
+      "info": "Bow_Attack_Float_N_LoadInfo.json",
+      "sourceName": "Bow_Attack_Float_N_Load",
+      "group": "Bow/AirAim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Float_N_Load.fbx"
+    },
+    {
+      "name": "Bow_Attack_Float_N_Shoot",
+      "filename": "Link_Bow_Attack_Float_N_Shoot.fbx",
+      "info": "Bow_Attack_Float_N_ShootInfo.json",
+      "sourceName": "Bow_Attack_Float_N_Shoot",
+      "group": "Bow/AirAim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Float_N_Shoot.fbx"
+    },
+    {
+      "name": "Bow_Attack_Float_Shoot",
+      "filename": "Link_Bow_Attack_Float_Shoot.fbx",
+      "info": "Bow_Attack_Float_ShootInfo.json",
+      "sourceName": "Bow_Attack_Float_Shoot",
+      "group": "Bow/AirAim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Float_Shoot.fbx"
+    },
+    {
+      "name": "Bow_Attack_Float_U30_Charge",
+      "filename": "Link_Bow_Attack_Float_U30_Charge.fbx",
+      "info": "Bow_Attack_Float_U30_ChargeInfo.json",
+      "sourceName": "Bow_Attack_Float_U30_Charge",
+      "group": "Bow/AirAim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Float_U30_Charge.fbx"
+    },
+    {
+      "name": "Bow_Attack_Float_U30_Load",
+      "filename": "Link_Bow_Attack_Float_U30_Load.fbx",
+      "info": "Bow_Attack_Float_U30_LoadInfo.json",
+      "sourceName": "Bow_Attack_Float_U30_Load",
+      "group": "Bow/AirAim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Float_U30_Load.fbx"
+    },
+    {
+      "name": "Bow_Attack_Float_U30_Shoot",
+      "filename": "Link_Bow_Attack_Float_U30_Shoot.fbx",
+      "info": "Bow_Attack_Float_U30_ShootInfo.json",
+      "sourceName": "Bow_Attack_Float_U30_Shoot",
+      "group": "Bow/AirAim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Float_U30_Shoot.fbx"
+    },
+    {
+      "name": "Bow_Attack_Load",
+      "filename": "Link_Bow_Attack_Load.fbx",
+      "info": "Bow_Attack_LoadInfo.json",
+      "sourceName": "Bow_Attack_Load",
+      "group": "Bow/Aim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Load.fbx"
+    },
+    {
+      "name": "Bow_Attack_Shoot",
+      "filename": "Link_Bow_Attack_Shoot.fbx",
+      "info": "Bow_Attack_ShootInfo.json",
+      "sourceName": "Bow_Attack_Shoot",
+      "group": "Bow/Aim",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Attack_Shoot.fbx"
+    },
+    {
+      "name": "Bow_Jump_Upper",
+      "filename": "Link_Bow_Jump_Upper.fbx",
+      "info": "Bow_Jump_UpperInfo.json",
+      "sourceName": "Bow_Jump_Upper",
+      "group": "Bow/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Jump_Upper.fbx"
+    },
+    {
+      "name": "Bow_Lockon_Wait",
+      "filename": "Link_Bow_Lockon_Wait.fbx",
+      "info": "Bow_Lockon_WaitInfo.json",
+      "sourceName": "Bow_Lockon_Wait",
+      "group": "Bow/Idle",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Lockon_Wait.fbx"
+    },
+    {
+      "name": "Bow_Move_Run_JumpHigh_FootL",
+      "filename": "Link_Bow_Move_Run_JumpHigh_FootL.fbx",
+      "info": "Bow_Move_Run_JumpHigh_FootLInfo.json",
+      "sourceName": "Bow_Move_Run_JumpHigh_FootL",
+      "group": "Bow/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Move_Run_JumpHigh_FootL.fbx"
+    },
+    {
+      "name": "Bow_Move_Run_JumpHigh_FootR",
+      "filename": "Link_Bow_Move_Run_JumpHigh_FootR.fbx",
+      "info": "Bow_Move_Run_JumpHigh_FootRInfo.json",
+      "sourceName": "Bow_Move_Run_JumpHigh_FootR",
+      "group": "Bow/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Move_Run_JumpHigh_FootR.fbx"
+    },
+    {
+      "name": "Bow_Move_Run_Upper",
+      "filename": "Link_Bow_Move_Run_Upper.fbx",
+      "info": "Bow_Move_Run_UpperInfo.json",
+      "sourceName": "Bow_Move_Run_Upper",
+      "group": "Bow/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Move_Run_Upper.fbx"
+    },
+    {
+      "name": "Bow_Tired_Wait",
+      "filename": "Link_Bow_Tired_Wait.fbx",
+      "info": "Bow_Tired_WaitInfo.json",
+      "sourceName": "Bow_Tired_Wait",
+      "group": "Bow/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Tired_Wait.fbx"
+    },
+    {
+      "name": "Bow_Tired_Wait_Ed",
+      "filename": "Link_Bow_Tired_Wait_Ed.fbx",
+      "info": "Bow_Tired_Wait_EdInfo.json",
+      "sourceName": "Bow_Tired_Wait_Ed",
+      "group": "Bow/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Tired_Wait_Ed.fbx"
+    },
+    {
+      "name": "Bow_Tired_Wait_St",
+      "filename": "Link_Bow_Tired_Wait_St.fbx",
+      "info": "Bow_Tired_Wait_StInfo.json",
+      "sourceName": "Bow_Tired_Wait_St",
+      "group": "Bow/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Tired_Wait_St.fbx"
+    },
+    {
+      "name": "Bow_Wait_JumpHigh",
+      "filename": "Link_Bow_Wait_JumpHigh.fbx",
+      "info": "Bow_Wait_JumpHighInfo.json",
+      "sourceName": "Bow_Wait_JumpHigh",
+      "group": "Bow/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Bow_Wait_JumpHigh.fbx"
+    },
+    {
+      "name": "Equip_BowNoArrow_Off_Lockon",
+      "filename": "Link_Equip_BowNoArrow_Off_Lockon.fbx",
+      "info": "Equip_BowNoArrow_Off_LockonInfo.json",
+      "sourceName": "Equip_BowNoArrow_Off_Lockon",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_BowNoArrow_Off_Lockon.fbx"
+    },
+    {
+      "name": "Equip_BowNoArrow_Off_Natural",
+      "filename": "Link_Equip_BowNoArrow_Off_Natural.fbx",
+      "info": "Equip_BowNoArrow_Off_NaturalInfo.json",
+      "sourceName": "Equip_BowNoArrow_Off_Natural",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_BowNoArrow_Off_Natural.fbx"
+    },
+    {
+      "name": "Equip_BowNoArrow_Off_Squat",
+      "filename": "Link_Equip_BowNoArrow_Off_Squat.fbx",
+      "info": "Equip_BowNoArrow_Off_SquatInfo.json",
+      "sourceName": "Equip_BowNoArrow_Off_Squat",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_BowNoArrow_Off_Squat.fbx"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Air",
+      "filename": "Link_Equip_BowNoArrow_On_Air.fbx",
+      "info": "Equip_BowNoArrow_On_AirInfo.json",
+      "sourceName": "Equip_BowNoArrow_On_Air",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_BowNoArrow_On_Air.fbx"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Float_Attack",
+      "filename": "Link_Equip_BowNoArrow_On_Float_Attack.fbx",
+      "info": "Equip_BowNoArrow_On_Float_AttackInfo.json",
+      "sourceName": "Equip_BowNoArrow_On_Float_Attack",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_BowNoArrow_On_Float_Attack.fbx"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Lockon",
+      "filename": "Link_Equip_BowNoArrow_On_Lockon.fbx",
+      "info": "Equip_BowNoArrow_On_LockonInfo.json",
+      "sourceName": "Equip_BowNoArrow_On_Lockon",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_BowNoArrow_On_Lockon.fbx"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Natural",
+      "filename": "Link_Equip_BowNoArrow_On_Natural.fbx",
+      "info": "Equip_BowNoArrow_On_NaturalInfo.json",
+      "sourceName": "Equip_BowNoArrow_On_Natural",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_BowNoArrow_On_Natural.fbx"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Run",
+      "filename": "Link_Equip_BowNoArrow_On_Run.fbx",
+      "info": "Equip_BowNoArrow_On_RunInfo.json",
+      "sourceName": "Equip_BowNoArrow_On_Run",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_BowNoArrow_On_Run.fbx"
+    },
+    {
+      "name": "Equip_BowNoArrow_On_Squat",
+      "filename": "Link_Equip_BowNoArrow_On_Squat.fbx",
+      "info": "Equip_BowNoArrow_On_SquatInfo.json",
+      "sourceName": "Equip_BowNoArrow_On_Squat",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_BowNoArrow_On_Squat.fbx"
+    },
+    {
+      "name": "Equip_Bow_Off_Lockon",
+      "filename": "Link_Equip_Bow_Off_Lockon.fbx",
+      "info": "Equip_Bow_Off_LockonInfo.json",
+      "sourceName": "Equip_Bow_Off_Lockon",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Bow_Off_Lockon.fbx"
+    },
+    {
+      "name": "Equip_Bow_Off_Natural",
+      "filename": "Link_Equip_Bow_Off_Natural.fbx",
+      "info": "Equip_Bow_Off_NaturalInfo.json",
+      "sourceName": "Equip_Bow_Off_Natural",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Bow_Off_Natural.fbx"
+    },
+    {
+      "name": "Equip_Bow_Off_Run",
+      "filename": "Link_Equip_Bow_Off_Run.fbx",
+      "info": "Equip_Bow_Off_RunInfo.json",
+      "sourceName": "Equip_Bow_Off_Run",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Bow_Off_Run.fbx"
+    },
+    {
+      "name": "Equip_Bow_Off_Squat",
+      "filename": "Link_Equip_Bow_Off_Squat.fbx",
+      "info": "Equip_Bow_Off_SquatInfo.json",
+      "sourceName": "Equip_Bow_Off_Squat",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Bow_Off_Squat.fbx"
+    },
+    {
+      "name": "Equip_Bow_On_Air",
+      "filename": "Link_Equip_Bow_On_Air.fbx",
+      "info": "Equip_Bow_On_AirInfo.json",
+      "sourceName": "Equip_Bow_On_Air",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Bow_On_Air.fbx"
+    },
+    {
+      "name": "Equip_Bow_On_Diving",
+      "filename": "Link_Equip_Bow_On_Diving.fbx",
+      "info": "Equip_Bow_On_DivingInfo.json",
+      "sourceName": "Equip_Bow_On_Diving",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Bow_On_Diving.fbx"
+    },
+    {
+      "name": "Equip_Bow_On_Lockon",
+      "filename": "Link_Equip_Bow_On_Lockon.fbx",
+      "info": "Equip_Bow_On_LockonInfo.json",
+      "sourceName": "Equip_Bow_On_Lockon",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Bow_On_Lockon.fbx"
+    },
+    {
+      "name": "Equip_Bow_On_Natural",
+      "filename": "Link_Equip_Bow_On_Natural.fbx",
+      "info": "Equip_Bow_On_NaturalInfo.json",
+      "sourceName": "Equip_Bow_On_Natural",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Bow_On_Natural.fbx"
+    },
+    {
+      "name": "Equip_Bow_On_Run",
+      "filename": "Link_Equip_Bow_On_Run.fbx",
+      "info": "Equip_Bow_On_RunInfo.json",
+      "sourceName": "Equip_Bow_On_Run",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Bow_On_Run.fbx"
+    },
+    {
+      "name": "Equip_Bow_On_Squat",
+      "filename": "Link_Equip_Bow_On_Squat.fbx",
+      "info": "Equip_Bow_On_SquatInfo.json",
+      "sourceName": "Equip_Bow_On_Squat",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Bow_On_Squat.fbx"
+    },
+    {
+      "name": "Equip_EmptyBow_On_Lockon",
+      "filename": "Link_Equip_EmptyBow_On_Lockon.fbx",
+      "info": "Equip_EmptyBow_On_LockonInfo.json",
+      "sourceName": "Equip_EmptyBow_On_Lockon",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_EmptyBow_On_Lockon.fbx"
+    },
+    {
+      "name": "Equip_EmptyBow_On_Natural",
+      "filename": "Link_Equip_EmptyBow_On_Natural.fbx",
+      "info": "Equip_EmptyBow_On_NaturalInfo.json",
+      "sourceName": "Equip_EmptyBow_On_Natural",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_EmptyBow_On_Natural.fbx"
+    },
+    {
+      "name": "Equip_EmptyBow_On_Run",
+      "filename": "Link_Equip_EmptyBow_On_Run.fbx",
+      "info": "Equip_EmptyBow_On_RunInfo.json",
+      "sourceName": "Equip_EmptyBow_On_Run",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_EmptyBow_On_Run.fbx"
+    },
+    {
+      "name": "Equip_EmptyBow_On_Squat",
+      "filename": "Link_Equip_EmptyBow_On_Squat.fbx",
+      "info": "Equip_EmptyBow_On_SquatInfo.json",
+      "sourceName": "Equip_EmptyBow_On_Squat",
+      "group": "Bow/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_EmptyBow_On_Squat.fbx"
+    },
+    {
+      "name": "Equip_Empty_On_Lockon_Shield_Guard",
+      "filename": "Link_Equip_Empty_On_Lockon_Shield_Guard.fbx",
+      "info": "Equip_Empty_On_Lockon_Shield_GuardInfo.json",
+      "sourceName": "Equip_Empty_On_Lockon_Shield_Guard",
+      "group": "Shield/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Empty_On_Lockon_Shield_Guard.fbx"
+    },
+    {
+      "name": "Equip_Lsword_Extinction_Natural",
+      "filename": "Link_Equip_Lsword_Extinction_Natural.fbx",
+      "info": "Equip_Lsword_Extinction_NaturalInfo.json",
+      "sourceName": "Equip_Lsword_Extinction_Natural",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_Extinction_Natural.fbx"
+    },
+    {
+      "name": "Equip_Lsword_Extinction_Run",
+      "filename": "Link_Equip_Lsword_Extinction_Run.fbx",
+      "info": "Equip_Lsword_Extinction_RunInfo.json",
+      "sourceName": "Equip_Lsword_Extinction_Run",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_Extinction_Run.fbx"
+    },
+    {
+      "name": "Equip_Lsword_Extinction_Squat",
+      "filename": "Link_Equip_Lsword_Extinction_Squat.fbx",
+      "info": "Equip_Lsword_Extinction_SquatInfo.json",
+      "sourceName": "Equip_Lsword_Extinction_Squat",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_Extinction_Squat.fbx"
+    },
+    {
+      "name": "Equip_Lsword_Off_Lockon",
+      "filename": "Link_Equip_Lsword_Off_Lockon.fbx",
+      "info": "Equip_Lsword_Off_LockonInfo.json",
+      "sourceName": "Equip_Lsword_Off_Lockon",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_Off_Lockon.fbx"
+    },
+    {
+      "name": "Equip_Lsword_Off_Natural",
+      "filename": "Link_Equip_Lsword_Off_Natural.fbx",
+      "info": "Equip_Lsword_Off_NaturalInfo.json",
+      "sourceName": "Equip_Lsword_Off_Natural",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_Off_Natural.fbx"
+    },
+    {
+      "name": "Equip_Lsword_Off_Run",
+      "filename": "Link_Equip_Lsword_Off_Run.fbx",
+      "info": "Equip_Lsword_Off_RunInfo.json",
+      "sourceName": "Equip_Lsword_Off_Run",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_Off_Run.fbx"
+    },
+    {
+      "name": "Equip_Lsword_Off_Squat",
+      "filename": "Link_Equip_Lsword_Off_Squat.fbx",
+      "info": "Equip_Lsword_Off_SquatInfo.json",
+      "sourceName": "Equip_Lsword_Off_Squat",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_Off_Squat.fbx"
+    },
+    {
+      "name": "Equip_Lsword_On_Lockon",
+      "filename": "Link_Equip_Lsword_On_Lockon.fbx",
+      "info": "Equip_Lsword_On_LockonInfo.json",
+      "sourceName": "Equip_Lsword_On_Lockon",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_On_Lockon.fbx"
+    },
+    {
+      "name": "Equip_Lsword_On_Natural",
+      "filename": "Link_Equip_Lsword_On_Natural.fbx",
+      "info": "Equip_Lsword_On_NaturalInfo.json",
+      "sourceName": "Equip_Lsword_On_Natural",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_On_Natural.fbx"
+    },
+    {
+      "name": "Equip_Lsword_On_Run",
+      "filename": "Link_Equip_Lsword_On_Run.fbx",
+      "info": "Equip_Lsword_On_RunInfo.json",
+      "sourceName": "Equip_Lsword_On_Run",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_On_Run.fbx"
+    },
+    {
+      "name": "Equip_Lsword_On_Squat",
+      "filename": "Link_Equip_Lsword_On_Squat.fbx",
+      "info": "Equip_Lsword_On_SquatInfo.json",
+      "sourceName": "Equip_Lsword_On_Squat",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Lsword_On_Squat.fbx"
+    },
+    {
+      "name": "Equip_ShieldLsword_On",
+      "filename": "Link_Equip_ShieldLsword_On.fbx",
+      "info": "Equip_ShieldLsword_OnInfo.json",
+      "sourceName": "Equip_ShieldLsword_On",
+      "group": "TwoHanded/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_ShieldLsword_On.fbx"
+    },
+    {
+      "name": "Equip_ShieldSpear_On",
+      "filename": "Link_Equip_ShieldSpear_On.fbx",
+      "info": "Equip_ShieldSpear_OnInfo.json",
+      "sourceName": "Equip_ShieldSpear_On",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_ShieldSpear_On.fbx"
+    },
+    {
+      "name": "Equip_Shield_Off_Lockon",
+      "filename": "Link_Equip_Shield_Off_Lockon.fbx",
+      "info": "Equip_Shield_Off_LockonInfo.json",
+      "sourceName": "Equip_Shield_Off_Lockon",
+      "group": "Shield/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Shield_Off_Lockon.fbx"
+    },
+    {
+      "name": "Equip_Shield_Off_Natural",
+      "filename": "Link_Equip_Shield_Off_Natural.fbx",
+      "info": "Equip_Shield_Off_NaturalInfo.json",
+      "sourceName": "Equip_Shield_Off_Natural",
+      "group": "Shield/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Shield_Off_Natural.fbx"
+    },
+    {
+      "name": "Equip_Shield_Off_Run",
+      "filename": "Link_Equip_Shield_Off_Run.fbx",
+      "info": "Equip_Shield_Off_RunInfo.json",
+      "sourceName": "Equip_Shield_Off_Run",
+      "group": "Shield/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Shield_Off_Run.fbx"
+    },
+    {
+      "name": "Equip_Shield_Off_Squat",
+      "filename": "Link_Equip_Shield_Off_Squat.fbx",
+      "info": "Equip_Shield_Off_SquatInfo.json",
+      "sourceName": "Equip_Shield_Off_Squat",
+      "group": "Shield/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Shield_Off_Squat.fbx"
+    },
+    {
+      "name": "Equip_Shield_On",
+      "filename": "Link_Equip_Shield_On.fbx",
+      "info": "Equip_Shield_OnInfo.json",
+      "sourceName": "Equip_Shield_On",
+      "group": "Shield/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Shield_On.fbx"
+    },
+    {
+      "name": "Equip_Shield_On_Float_B",
+      "filename": "Link_Equip_Shield_On_Float_B.fbx",
+      "info": "Equip_Shield_On_Float_BInfo.json",
+      "sourceName": "Equip_Shield_On_Float_B",
+      "group": "Shield/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Shield_On_Float_B.fbx"
+    },
+    {
+      "name": "Equip_Spear_Extinction_Natural",
+      "filename": "Link_Equip_Spear_Extinction_Natural.fbx",
+      "info": "Equip_Spear_Extinction_NaturalInfo.json",
+      "sourceName": "Equip_Spear_Extinction_Natural",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_Extinction_Natural.fbx"
+    },
+    {
+      "name": "Equip_Spear_Extinction_Run",
+      "filename": "Link_Equip_Spear_Extinction_Run.fbx",
+      "info": "Equip_Spear_Extinction_RunInfo.json",
+      "sourceName": "Equip_Spear_Extinction_Run",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_Extinction_Run.fbx"
+    },
+    {
+      "name": "Equip_Spear_Extinction_Squat",
+      "filename": "Link_Equip_Spear_Extinction_Squat.fbx",
+      "info": "Equip_Spear_Extinction_SquatInfo.json",
+      "sourceName": "Equip_Spear_Extinction_Squat",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_Extinction_Squat.fbx"
+    },
+    {
+      "name": "Equip_Spear_Off_Lockon",
+      "filename": "Link_Equip_Spear_Off_Lockon.fbx",
+      "info": "Equip_Spear_Off_LockonInfo.json",
+      "sourceName": "Equip_Spear_Off_Lockon",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_Off_Lockon.fbx"
+    },
+    {
+      "name": "Equip_Spear_Off_Natural",
+      "filename": "Link_Equip_Spear_Off_Natural.fbx",
+      "info": "Equip_Spear_Off_NaturalInfo.json",
+      "sourceName": "Equip_Spear_Off_Natural",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_Off_Natural.fbx"
+    },
+    {
+      "name": "Equip_Spear_Off_Run",
+      "filename": "Link_Equip_Spear_Off_Run.fbx",
+      "info": "Equip_Spear_Off_RunInfo.json",
+      "sourceName": "Equip_Spear_Off_Run",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_Off_Run.fbx"
+    },
+    {
+      "name": "Equip_Spear_Off_Squat",
+      "filename": "Link_Equip_Spear_Off_Squat.fbx",
+      "info": "Equip_Spear_Off_SquatInfo.json",
+      "sourceName": "Equip_Spear_Off_Squat",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_Off_Squat.fbx"
+    },
+    {
+      "name": "Equip_Spear_On_Lockon",
+      "filename": "Link_Equip_Spear_On_Lockon.fbx",
+      "info": "Equip_Spear_On_LockonInfo.json",
+      "sourceName": "Equip_Spear_On_Lockon",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_On_Lockon.fbx"
+    },
+    {
+      "name": "Equip_Spear_On_Natural",
+      "filename": "Link_Equip_Spear_On_Natural.fbx",
+      "info": "Equip_Spear_On_NaturalInfo.json",
+      "sourceName": "Equip_Spear_On_Natural",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_On_Natural.fbx"
+    },
+    {
+      "name": "Equip_Spear_On_Run",
+      "filename": "Link_Equip_Spear_On_Run.fbx",
+      "info": "Equip_Spear_On_RunInfo.json",
+      "sourceName": "Equip_Spear_On_Run",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_On_Run.fbx"
+    },
+    {
+      "name": "Equip_Spear_On_Squat",
+      "filename": "Link_Equip_Spear_On_Squat.fbx",
+      "info": "Equip_Spear_On_SquatInfo.json",
+      "sourceName": "Equip_Spear_On_Squat",
+      "group": "Spear/Equip",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Equip_Spear_On_Squat.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Charge",
+      "filename": "Link_Lsword_Attack_Charge.fbx",
+      "info": "Lsword_Attack_ChargeInfo.json",
+      "sourceName": "Lsword_Attack_Charge",
+      "group": "TwoHanded/Attack/Charged",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Charge_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_ChargeRootMotion",
+      "filename": "Link_Lsword_Attack_Charge_RootMotion.fbx",
+      "info": "Lsword_Attack_ChargeRootMotionInfo.json",
+      "sourceName": "Lsword_Attack_Charge",
+      "group": "TwoHanded/Attack/Charged",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Charge_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Charge_Tired",
+      "filename": "Link_Lsword_Attack_Charge_Tired.fbx",
+      "info": "Lsword_Attack_Charge_TiredInfo.json",
+      "sourceName": "Lsword_Attack_Charge_Tired",
+      "group": "TwoHanded/Attack/Charged",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Charge_Tired.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Dash",
+      "filename": "Link_Lsword_Attack_Dash.fbx",
+      "info": "Lsword_Attack_DashInfo.json",
+      "sourceName": "Lsword_Attack_Dash",
+      "group": "TwoHanded/Attack/Dash",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Dash_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_DashRootMotion",
+      "filename": "Link_Lsword_Attack_Dash_RootMotion.fbx",
+      "info": "Lsword_Attack_DashRootMotionInfo.json",
+      "sourceName": "Lsword_Attack_Dash",
+      "group": "TwoHanded/Attack/Dash",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Dash_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Jump",
+      "filename": "Link_Lsword_Attack_Jump.fbx",
+      "info": "Lsword_Attack_JumpInfo.json",
+      "sourceName": "Lsword_Attack_Jump",
+      "group": "TwoHanded/Attack/Aerial",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Jump.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Jump_Land",
+      "filename": "Link_Lsword_Attack_Jump_Land.fbx",
+      "info": "Lsword_Attack_Jump_LandInfo.json",
+      "sourceName": "Lsword_Attack_Jump_Land",
+      "group": "TwoHanded/Attack/Aerial",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Jump_Land.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Jump_Loop",
+      "filename": "Link_Lsword_Attack_Jump_Loop.fbx",
+      "info": "Lsword_Attack_Jump_LoopInfo.json",
+      "sourceName": "Lsword_Attack_Jump_Loop",
+      "group": "TwoHanded/Attack/Aerial",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Jump_Loop.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Just",
+      "filename": "Link_Lsword_Attack_Just.fbx",
+      "info": "Lsword_Attack_JustInfo.json",
+      "sourceName": "Lsword_Attack_Just",
+      "group": "TwoHanded/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Just.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Just_Advance",
+      "filename": "Link_Lsword_Attack_Just_Advance.fbx",
+      "info": "Lsword_Attack_Just_AdvanceInfo.json",
+      "sourceName": "Lsword_Attack_Just_Advance",
+      "group": "TwoHanded/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Just_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Just_AdvanceRootMotion",
+      "filename": "Link_Lsword_Attack_Just_Advance_RootMotion.fbx",
+      "info": "Lsword_Attack_Just_AdvanceRootMotionInfo.json",
+      "sourceName": "Lsword_Attack_Just_Advance",
+      "group": "TwoHanded/Attack/FlurryRush",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Just_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Just_Finish",
+      "filename": "Link_Lsword_Attack_Just_Finish.fbx",
+      "info": "Lsword_Attack_Just_FinishInfo.json",
+      "sourceName": "Lsword_Attack_Just_Finish",
+      "group": "TwoHanded/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Just_Finish.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Just_Rush1",
+      "filename": "Link_Lsword_Attack_Just_Rush1.fbx",
+      "info": "Lsword_Attack_Just_Rush1Info.json",
+      "sourceName": "Lsword_Attack_Just_Rush1",
+      "group": "TwoHanded/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Just_Rush1.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Just_Rush2",
+      "filename": "Link_Lsword_Attack_Just_Rush2.fbx",
+      "info": "Lsword_Attack_Just_Rush2Info.json",
+      "sourceName": "Lsword_Attack_Just_Rush2",
+      "group": "TwoHanded/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Just_Rush2.fbx"
+    },
+    {
+      "name": "Lsword_Attack_S1",
+      "filename": "Link_Lsword_Attack_S1.fbx",
+      "info": "Lsword_Attack_S1Info.json",
+      "sourceName": "Lsword_Attack_S1",
+      "group": "TwoHanded/Attack/Combo",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_S1.fbx"
+    },
+    {
+      "name": "Lsword_Attack_S1_Advance",
+      "filename": "Link_Lsword_Attack_S1_Advance.fbx",
+      "info": "Lsword_Attack_S1_AdvanceInfo.json",
+      "sourceName": "Lsword_Attack_S1_Advance",
+      "group": "TwoHanded/Attack/Combo",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_S1_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_S1_AdvanceRootMotion",
+      "filename": "Link_Lsword_Attack_S1_Advance_RootMotion.fbx",
+      "info": "Lsword_Attack_S1_AdvanceRootMotionInfo.json",
+      "sourceName": "Lsword_Attack_S1_Advance",
+      "group": "TwoHanded/Attack/Combo",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_S1_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_SF",
+      "filename": "Link_Lsword_Attack_SF.fbx",
+      "info": "Lsword_Attack_SFInfo.json",
+      "sourceName": "Lsword_Attack_SF",
+      "group": "TwoHanded/Attack/Combo",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_SF.fbx"
+    },
+    {
+      "name": "Lsword_Attack_SF_Advance",
+      "filename": "Link_Lsword_Attack_SF_Advance.fbx",
+      "info": "Lsword_Attack_SF_AdvanceInfo.json",
+      "sourceName": "Lsword_Attack_SF_Advance",
+      "group": "TwoHanded/Attack/Combo",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_SF_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_SF_AdvanceRootMotion",
+      "filename": "Link_Lsword_Attack_SF_Advance_RootMotion.fbx",
+      "info": "Lsword_Attack_SF_AdvanceRootMotionInfo.json",
+      "sourceName": "Lsword_Attack_SF_Advance",
+      "group": "TwoHanded/Attack/Combo",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_SF_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Step_R",
+      "filename": "Link_Lsword_Attack_Step_R.fbx",
+      "info": "Lsword_Attack_Step_RInfo.json",
+      "sourceName": "Lsword_Attack_Step_R",
+      "group": "TwoHanded/Attack/Step",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Step_R_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Attack_Step_RRootMotion",
+      "filename": "Link_Lsword_Attack_Step_R_RootMotion.fbx",
+      "info": "Lsword_Attack_Step_RRootMotionInfo.json",
+      "sourceName": "Lsword_Attack_Step_R",
+      "group": "TwoHanded/Attack/Step",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Attack_Step_R_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Charge",
+      "filename": "Link_Lsword_Charge.fbx",
+      "info": "Lsword_ChargeInfo.json",
+      "sourceName": "Lsword_Charge",
+      "group": "TwoHanded/Charge",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Charge.fbx"
+    },
+    {
+      "name": "Lsword_Charge_Wait",
+      "filename": "Link_Lsword_Charge_Wait.fbx",
+      "info": "Lsword_Charge_WaitInfo.json",
+      "sourceName": "Lsword_Charge_Wait",
+      "group": "TwoHanded/Charge",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Charge_Wait.fbx"
+    },
+    {
+      "name": "Lsword_Guard_Break",
+      "filename": "Link_Lsword_Guard_Break.fbx",
+      "info": "Lsword_Guard_BreakInfo.json",
+      "sourceName": "Lsword_Guard_Break",
+      "group": "TwoHanded/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Guard_Break_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Guard_BreakRootMotion",
+      "filename": "Link_Lsword_Guard_Break_RootMotion.fbx",
+      "info": "Lsword_Guard_BreakRootMotionInfo.json",
+      "sourceName": "Lsword_Guard_Break",
+      "group": "TwoHanded/Guard",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Guard_Break_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Guard_Hit",
+      "filename": "Link_Lsword_Guard_Hit.fbx",
+      "info": "Lsword_Guard_HitInfo.json",
+      "sourceName": "Lsword_Guard_Hit",
+      "group": "TwoHanded/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Guard_Hit.fbx"
+    },
+    {
+      "name": "Lsword_Guard_Hit_Quick",
+      "filename": "Link_Lsword_Guard_Hit_Quick.fbx",
+      "info": "Lsword_Guard_Hit_QuickInfo.json",
+      "sourceName": "Lsword_Guard_Hit_Quick",
+      "group": "TwoHanded/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Guard_Hit_Quick.fbx"
+    },
+    {
+      "name": "Lsword_Guard_Just",
+      "filename": "Link_Lsword_Guard_Just.fbx",
+      "info": "Lsword_Guard_JustInfo.json",
+      "sourceName": "Lsword_Guard_Just",
+      "group": "TwoHanded/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Guard_Just_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Guard_JustRootMotion",
+      "filename": "Link_Lsword_Guard_Just_RootMotion.fbx",
+      "info": "Lsword_Guard_JustRootMotionInfo.json",
+      "sourceName": "Lsword_Guard_Just",
+      "group": "TwoHanded/Guard",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Guard_Just_RootMotion.fbx"
+    },
+    {
+      "name": "Lsword_Guard_Wait",
+      "filename": "Link_Lsword_Guard_Wait.fbx",
+      "info": "Lsword_Guard_WaitInfo.json",
+      "sourceName": "Lsword_Guard_Wait",
+      "group": "TwoHanded/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Guard_Wait.fbx"
+    },
+    {
+      "name": "Lsword_Jump_Upper",
+      "filename": "Link_Lsword_Jump_Upper.fbx",
+      "info": "Lsword_Jump_UpperInfo.json",
+      "sourceName": "Lsword_Jump_Upper",
+      "group": "TwoHanded/MovementUpper",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Lsword_Jump_Upper.fbx"
+    },
+    {
+      "name": "Lsword_Lockon_Wait",
+      "filename": "Link_Lsword_Lockon_Wait.fbx",
+      "info": "Lsword_Lockon_WaitInfo.json",
+      "sourceName": "Lsword_Lockon_Wait",
+      "group": "TwoHanded/Idle",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Lockon_Wait.fbx"
+    },
+    {
+      "name": "Lsword_Move_Run_Upper",
+      "filename": "Link_Lsword_Move_Run_Upper.fbx",
+      "info": "Lsword_Move_Run_UpperInfo.json",
+      "sourceName": "Lsword_Move_Run_Upper",
+      "group": "TwoHanded/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Move_Run_Upper.fbx"
+    },
+    {
+      "name": "Lsword_Throw_Catch",
+      "filename": "Link_Lsword_Throw_Catch.fbx",
+      "info": "Lsword_Throw_CatchInfo.json",
+      "sourceName": "Lsword_Throw_Catch",
+      "group": "TwoHanded/Throw",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Throw_Catch.fbx"
+    },
+    {
+      "name": "Lsword_Throw_Charge",
+      "filename": "Link_Lsword_Throw_Charge.fbx",
+      "info": "Lsword_Throw_ChargeInfo.json",
+      "sourceName": "Lsword_Throw_Charge",
+      "group": "TwoHanded/Throw",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Throw_Charge.fbx"
+    },
+    {
+      "name": "Lsword_Throw_Charge_Wait",
+      "filename": "Link_Lsword_Throw_Charge_Wait.fbx",
+      "info": "Lsword_Throw_Charge_WaitInfo.json",
+      "sourceName": "Lsword_Throw_Charge_Wait",
+      "group": "TwoHanded/Throw",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Throw_Charge_Wait.fbx"
+    },
+    {
+      "name": "Lsword_Throw_Throw",
+      "filename": "Link_Lsword_Throw_Throw.fbx",
+      "info": "Lsword_Throw_ThrowInfo.json",
+      "sourceName": "Lsword_Throw_Throw",
+      "group": "TwoHanded/Throw",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Throw_Throw.fbx"
+    },
+    {
+      "name": "Lsword_Tired_Wait",
+      "filename": "Link_Lsword_Tired_Wait.fbx",
+      "info": "Lsword_Tired_WaitInfo.json",
+      "sourceName": "Lsword_Tired_Wait",
+      "group": "TwoHanded/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Tired_Wait.fbx"
+    },
+    {
+      "name": "Lsword_Tired_Wait_Ed",
+      "filename": "Link_Lsword_Tired_Wait_Ed.fbx",
+      "info": "Lsword_Tired_Wait_EdInfo.json",
+      "sourceName": "Lsword_Tired_Wait_Ed",
+      "group": "TwoHanded/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Tired_Wait_Ed.fbx"
+    },
+    {
+      "name": "Lsword_Tired_Wait_St",
+      "filename": "Link_Lsword_Tired_Wait_St.fbx",
+      "info": "Lsword_Tired_Wait_StInfo.json",
+      "sourceName": "Lsword_Tired_Wait_St",
+      "group": "TwoHanded/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Lsword_Tired_Wait_St.fbx"
+    },
+    {
+      "name": "Nml_Wait_Land_Charge_Bow",
+      "filename": "Link_Nml_Wait_Land_Charge_Bow.fbx",
+      "info": "Nml_Wait_Land_Charge_BowInfo.json",
+      "sourceName": "Nml_Wait_Land_Charge_Bow",
+      "group": "Bow/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Nml_Wait_Land_Charge_Bow.fbx"
+    },
+    {
+      "name": "Nml_Wait_Land_Charge_BowNoArrow",
+      "filename": "Link_Nml_Wait_Land_Charge_BowNoArrow.fbx",
+      "info": "Nml_Wait_Land_Charge_BowNoArrowInfo.json",
+      "sourceName": "Nml_Wait_Land_Charge_BowNoArrow",
+      "group": "Bow/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Nml_Wait_Land_Charge_BowNoArrow.fbx"
+    },
+    {
+      "name": "Nml_Wait_Land_Charge_Lsword",
+      "filename": "Link_Nml_Wait_Land_Charge_Lsword.fbx",
+      "info": "Nml_Wait_Land_Charge_LswordInfo.json",
+      "sourceName": "Nml_Wait_Land_Charge_Lsword",
+      "group": "TwoHanded/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Nml_Wait_Land_Charge_Lsword.fbx"
+    },
+    {
+      "name": "Shield_Board_Attack",
+      "filename": "Link_Shield_Board_Attack.fbx",
+      "info": "Shield_Board_AttackInfo.json",
+      "sourceName": "Shield_Board_Attack",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_Attack.fbx"
+    },
+    {
+      "name": "Shield_Board_Brake",
+      "filename": "Link_Shield_Board_Brake.fbx",
+      "info": "Shield_Board_BrakeInfo.json",
+      "sourceName": "Shield_Board_Brake",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Shield_Board_Brake.fbx"
+    },
+    {
+      "name": "Shield_Board_Ed",
+      "filename": "Link_Shield_Board_Ed.fbx",
+      "info": "Shield_Board_EdInfo.json",
+      "sourceName": "Shield_Board_Ed",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_Ed_RootMotion.fbx"
+    },
+    {
+      "name": "Shield_Board_EdRootMotion",
+      "filename": "Link_Shield_Board_Ed_RootMotion.fbx",
+      "info": "Shield_Board_EdRootMotionInfo.json",
+      "sourceName": "Shield_Board_Ed",
+      "group": "Shield/Surf",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_Ed_RootMotion.fbx"
+    },
+    {
+      "name": "Shield_Board_Fall",
+      "filename": "Link_Shield_Board_Fall.fbx",
+      "info": "Shield_Board_FallInfo.json",
+      "sourceName": "Shield_Board_Fall",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_Fall.fbx"
+    },
+    {
+      "name": "Shield_Board_Fall_Loop",
+      "filename": "Link_Shield_Board_Fall_Loop.fbx",
+      "info": "Shield_Board_Fall_LoopInfo.json",
+      "sourceName": "Shield_Board_Fall_Loop",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_Fall_Loop.fbx"
+    },
+    {
+      "name": "Shield_Board_Go2",
+      "filename": "Link_Shield_Board_Go2.fbx",
+      "info": "Shield_Board_Go2Info.json",
+      "sourceName": "Shield_Board_Go2",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Shield_Board_Go2.fbx"
+    },
+    {
+      "name": "Shield_Board_Go_Curve2_L",
+      "filename": "Link_Shield_Board_Go_Curve2_L.fbx",
+      "info": "Shield_Board_Go_Curve2_LInfo.json",
+      "sourceName": "Shield_Board_Go_Curve2_L",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Shield_Board_Go_Curve2_L.fbx"
+    },
+    {
+      "name": "Shield_Board_Go_Curve2_R",
+      "filename": "Link_Shield_Board_Go_Curve2_R.fbx",
+      "info": "Shield_Board_Go_Curve2_RInfo.json",
+      "sourceName": "Shield_Board_Go_Curve2_R",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Shield_Board_Go_Curve2_R.fbx"
+    },
+    {
+      "name": "Shield_Board_Go_NG",
+      "filename": "Link_Shield_Board_Go_NG.fbx",
+      "info": "Shield_Board_Go_NGInfo.json",
+      "sourceName": "Shield_Board_Go_NG",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_Go_NG.fbx"
+    },
+    {
+      "name": "Shield_Board_Jump",
+      "filename": "Link_Shield_Board_Jump.fbx",
+      "info": "Shield_Board_JumpInfo.json",
+      "sourceName": "Shield_Board_Jump",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_Jump.fbx"
+    },
+    {
+      "name": "Shield_Board_Jump_L",
+      "filename": "Link_Shield_Board_Jump_L.fbx",
+      "info": "Shield_Board_Jump_LInfo.json",
+      "sourceName": "Shield_Board_Jump_L",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_Jump_L.fbx"
+    },
+    {
+      "name": "Shield_Board_Jump_R",
+      "filename": "Link_Shield_Board_Jump_R.fbx",
+      "info": "Shield_Board_Jump_RInfo.json",
+      "sourceName": "Shield_Board_Jump_R",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_Jump_R.fbx"
+    },
+    {
+      "name": "Shield_Board_Land",
+      "filename": "Link_Shield_Board_Land.fbx",
+      "info": "Shield_Board_LandInfo.json",
+      "sourceName": "Shield_Board_Land",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_Land.fbx"
+    },
+    {
+      "name": "Shield_Board_OFF",
+      "filename": "Link_Shield_Board_OFF.fbx",
+      "info": "Shield_Board_OFFInfo.json",
+      "sourceName": "Shield_Board_OFF",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_OFF.fbx"
+    },
+    {
+      "name": "Shield_Board_ON",
+      "filename": "Link_Shield_Board_ON.fbx",
+      "info": "Shield_Board_ONInfo.json",
+      "sourceName": "Shield_Board_ON",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_ON.fbx"
+    },
+    {
+      "name": "Shield_Board_ON_Ex",
+      "filename": "Link_Shield_Board_ON_Ex.fbx",
+      "info": "Shield_Board_ON_ExInfo.json",
+      "sourceName": "Shield_Board_ON_Ex",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Board_ON_Ex.fbx"
+    },
+    {
+      "name": "Shield_Board_Wait",
+      "filename": "Link_Shield_Board_Wait.fbx",
+      "info": "Shield_Board_WaitInfo.json",
+      "sourceName": "Shield_Board_Wait",
+      "group": "Shield/Surf",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Shield_Board_Wait.fbx"
+    },
+    {
+      "name": "Shield_Guard_Break",
+      "filename": "Link_Shield_Guard_Break.fbx",
+      "info": "Shield_Guard_BreakInfo.json",
+      "sourceName": "Shield_Guard_Break",
+      "group": "Shield/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Guard_Break_RootMotion.fbx"
+    },
+    {
+      "name": "Shield_Guard_BreakRootMotion",
+      "filename": "Link_Shield_Guard_Break_RootMotion.fbx",
+      "info": "Shield_Guard_BreakRootMotionInfo.json",
+      "sourceName": "Shield_Guard_Break",
+      "group": "Shield/Guard",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Guard_Break_RootMotion.fbx"
+    },
+    {
+      "name": "Shield_Guard_Hit",
+      "filename": "Link_Shield_Guard_Hit.fbx",
+      "info": "Shield_Guard_HitInfo.json",
+      "sourceName": "Shield_Guard_Hit",
+      "group": "Shield/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Guard_Hit.fbx"
+    },
+    {
+      "name": "Shield_Guard_Hit_Air",
+      "filename": "Link_Shield_Guard_Hit_Air.fbx",
+      "info": "Shield_Guard_Hit_AirInfo.json",
+      "sourceName": "Shield_Guard_Hit_Air",
+      "group": "Shield/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Guard_Hit_Air.fbx"
+    },
+    {
+      "name": "Shield_Guard_Hit_Quick",
+      "filename": "Link_Shield_Guard_Hit_Quick.fbx",
+      "info": "Shield_Guard_Hit_QuickInfo.json",
+      "sourceName": "Shield_Guard_Hit_Quick",
+      "group": "Shield/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Guard_Hit_Quick.fbx"
+    },
+    {
+      "name": "Shield_Guard_Hit_Quick_Air",
+      "filename": "Link_Shield_Guard_Hit_Quick_Air.fbx",
+      "info": "Shield_Guard_Hit_Quick_AirInfo.json",
+      "sourceName": "Shield_Guard_Hit_Quick_Air",
+      "group": "Shield/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Guard_Hit_Quick_Air.fbx"
+    },
+    {
+      "name": "Shield_Guard_Just",
+      "filename": "Link_Shield_Guard_Just.fbx",
+      "info": "Shield_Guard_JustInfo.json",
+      "sourceName": "Shield_Guard_Just",
+      "group": "Shield/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Guard_Just_RootMotion.fbx"
+    },
+    {
+      "name": "Shield_Guard_JustRootMotion",
+      "filename": "Link_Shield_Guard_Just_RootMotion.fbx",
+      "info": "Shield_Guard_JustRootMotionInfo.json",
+      "sourceName": "Shield_Guard_Just",
+      "group": "Shield/Guard",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Guard_Just_RootMotion.fbx"
+    },
+    {
+      "name": "Shield_Guard_Wait",
+      "filename": "Link_Shield_Guard_Wait.fbx",
+      "info": "Shield_Guard_WaitInfo.json",
+      "sourceName": "Shield_Guard_Wait",
+      "group": "Shield/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Shield_Guard_Wait.fbx"
+    },
+    {
+      "name": "Spear_Attack_Charge_Rush",
+      "filename": "Link_Spear_Attack_Charge_Rush.fbx",
+      "info": "Spear_Attack_Charge_RushInfo.json",
+      "sourceName": "Spear_Attack_Charge_Rush",
+      "group": "Spear/Attack/Charged",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Charge_Rush.fbx"
+    },
+    {
+      "name": "Spear_Attack_Charge_Tired",
+      "filename": "Link_Spear_Attack_Charge_Tired.fbx",
+      "info": "Spear_Attack_Charge_TiredInfo.json",
+      "sourceName": "Spear_Attack_Charge_Tired",
+      "group": "Spear/Attack/Charged",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Charge_Tired.fbx"
+    },
+    {
+      "name": "Spear_Attack_Dash",
+      "filename": "Link_Spear_Attack_Dash.fbx",
+      "info": "Spear_Attack_DashInfo.json",
+      "sourceName": "Spear_Attack_Dash",
+      "group": "Spear/Attack/Dash",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Dash_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Attack_DashRootMotion",
+      "filename": "Link_Spear_Attack_Dash_RootMotion.fbx",
+      "info": "Spear_Attack_DashRootMotionInfo.json",
+      "sourceName": "Spear_Attack_Dash",
+      "group": "Spear/Attack/Dash",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Dash_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Attack_Fall",
+      "filename": "Link_Spear_Attack_Fall.fbx",
+      "info": "Spear_Attack_FallInfo.json",
+      "sourceName": "Spear_Attack_Fall",
+      "group": "Spear/Attack/Aerial",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Fall.fbx"
+    },
+    {
+      "name": "Spear_Attack_Fall_Ed",
+      "filename": "Link_Spear_Attack_Fall_Ed.fbx",
+      "info": "Spear_Attack_Fall_EdInfo.json",
+      "sourceName": "Spear_Attack_Fall_Ed",
+      "group": "Spear/Attack/Aerial",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Fall_Ed.fbx"
+    },
+    {
+      "name": "Spear_Attack_Fall_St",
+      "filename": "Link_Spear_Attack_Fall_St.fbx",
+      "info": "Spear_Attack_Fall_StInfo.json",
+      "sourceName": "Spear_Attack_Fall_St",
+      "group": "Spear/Attack/Aerial",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Fall_St.fbx"
+    },
+    {
+      "name": "Spear_Attack_Jump_D30",
+      "filename": "Link_Spear_Attack_Jump_D30.fbx",
+      "info": "Spear_Attack_Jump_D30Info.json",
+      "sourceName": "Spear_Attack_Jump_D30",
+      "group": "Spear/Attack/Aerial",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Jump_D30.fbx"
+    },
+    {
+      "name": "Spear_Attack_Jump_D60",
+      "filename": "Link_Spear_Attack_Jump_D60.fbx",
+      "info": "Spear_Attack_Jump_D60Info.json",
+      "sourceName": "Spear_Attack_Jump_D60",
+      "group": "Spear/Attack/Aerial",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Jump_D60.fbx"
+    },
+    {
+      "name": "Spear_Attack_Jump_F_Ed",
+      "filename": "Link_Spear_Attack_Jump_F_Ed.fbx",
+      "info": "Spear_Attack_Jump_F_EdInfo.json",
+      "sourceName": "Spear_Attack_Jump_F_Ed",
+      "group": "Spear/Attack/Aerial",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Jump_F_Ed.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just",
+      "filename": "Link_Spear_Attack_Just.fbx",
+      "info": "Spear_Attack_JustInfo.json",
+      "sourceName": "Spear_Attack_Just",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just_Advance",
+      "filename": "Link_Spear_Attack_Just_Advance.fbx",
+      "info": "Spear_Attack_Just_AdvanceInfo.json",
+      "sourceName": "Spear_Attack_Just_Advance",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just_AdvanceRootMotion",
+      "filename": "Link_Spear_Attack_Just_Advance_RootMotion.fbx",
+      "info": "Spear_Attack_Just_AdvanceRootMotionInfo.json",
+      "sourceName": "Spear_Attack_Just_Advance",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just_Finish",
+      "filename": "Link_Spear_Attack_Just_Finish.fbx",
+      "info": "Spear_Attack_Just_FinishInfo.json",
+      "sourceName": "Spear_Attack_Just_Finish",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just_Finish.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush1",
+      "filename": "Link_Spear_Attack_Just_Rush1.fbx",
+      "info": "Spear_Attack_Just_Rush1Info.json",
+      "sourceName": "Spear_Attack_Just_Rush1",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just_Rush1.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush2",
+      "filename": "Link_Spear_Attack_Just_Rush2.fbx",
+      "info": "Spear_Attack_Just_Rush2Info.json",
+      "sourceName": "Spear_Attack_Just_Rush2",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just_Rush2.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush3",
+      "filename": "Link_Spear_Attack_Just_Rush3.fbx",
+      "info": "Spear_Attack_Just_Rush3Info.json",
+      "sourceName": "Spear_Attack_Just_Rush3",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just_Rush3.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush4",
+      "filename": "Link_Spear_Attack_Just_Rush4.fbx",
+      "info": "Spear_Attack_Just_Rush4Info.json",
+      "sourceName": "Spear_Attack_Just_Rush4",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just_Rush4.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush5",
+      "filename": "Link_Spear_Attack_Just_Rush5.fbx",
+      "info": "Spear_Attack_Just_Rush5Info.json",
+      "sourceName": "Spear_Attack_Just_Rush5",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just_Rush5.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush6",
+      "filename": "Link_Spear_Attack_Just_Rush6.fbx",
+      "info": "Spear_Attack_Just_Rush6Info.json",
+      "sourceName": "Spear_Attack_Just_Rush6",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just_Rush6.fbx"
+    },
+    {
+      "name": "Spear_Attack_Just_Rush7",
+      "filename": "Link_Spear_Attack_Just_Rush7.fbx",
+      "info": "Spear_Attack_Just_Rush7Info.json",
+      "sourceName": "Spear_Attack_Just_Rush7",
+      "group": "Spear/Attack/FlurryRush",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Just_Rush7.fbx"
+    },
+    {
+      "name": "Spear_Attack_S1",
+      "filename": "Link_Spear_Attack_S1.fbx",
+      "info": "Spear_Attack_S1Info.json",
+      "sourceName": "Spear_Attack_S1",
+      "group": "Spear/Attack/Combo",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_S1.fbx"
+    },
+    {
+      "name": "Spear_Attack_S1_Advance",
+      "filename": "Link_Spear_Attack_S1_Advance.fbx",
+      "info": "Spear_Attack_S1_AdvanceInfo.json",
+      "sourceName": "Spear_Attack_S1_Advance",
+      "group": "Spear/Attack/Combo",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_S1_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Attack_S1_AdvanceRootMotion",
+      "filename": "Link_Spear_Attack_S1_Advance_RootMotion.fbx",
+      "info": "Spear_Attack_S1_AdvanceRootMotionInfo.json",
+      "sourceName": "Spear_Attack_S1_Advance",
+      "group": "Spear/Attack/Combo",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_S1_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Attack_S2",
+      "filename": "Link_Spear_Attack_S2.fbx",
+      "info": "Spear_Attack_S2Info.json",
+      "sourceName": "Spear_Attack_S2",
+      "group": "Spear/Attack/Combo",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_S2.fbx"
+    },
+    {
+      "name": "Spear_Attack_S2_Advance",
+      "filename": "Link_Spear_Attack_S2_Advance.fbx",
+      "info": "Spear_Attack_S2_AdvanceInfo.json",
+      "sourceName": "Spear_Attack_S2_Advance",
+      "group": "Spear/Attack/Combo",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_S2_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Attack_S2_AdvanceRootMotion",
+      "filename": "Link_Spear_Attack_S2_Advance_RootMotion.fbx",
+      "info": "Spear_Attack_S2_AdvanceRootMotionInfo.json",
+      "sourceName": "Spear_Attack_S2_Advance",
+      "group": "Spear/Attack/Combo",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_S2_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Attack_SF",
+      "filename": "Link_Spear_Attack_SF.fbx",
+      "info": "Spear_Attack_SFInfo.json",
+      "sourceName": "Spear_Attack_SF",
+      "group": "Spear/Attack/Combo",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_SF.fbx"
+    },
+    {
+      "name": "Spear_Attack_SF_Advance",
+      "filename": "Link_Spear_Attack_SF_Advance.fbx",
+      "info": "Spear_Attack_SF_AdvanceInfo.json",
+      "sourceName": "Spear_Attack_SF_Advance",
+      "group": "Spear/Attack/Combo",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_SF_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Attack_SF_AdvanceRootMotion",
+      "filename": "Link_Spear_Attack_SF_Advance_RootMotion.fbx",
+      "info": "Spear_Attack_SF_AdvanceRootMotionInfo.json",
+      "sourceName": "Spear_Attack_SF_Advance",
+      "group": "Spear/Attack/Combo",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_SF_Advance_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Attack_Step_R",
+      "filename": "Link_Spear_Attack_Step_R.fbx",
+      "info": "Spear_Attack_Step_RInfo.json",
+      "sourceName": "Spear_Attack_Step_R",
+      "group": "Spear/Attack/Step",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Attack_Step_R.fbx"
+    },
+    {
+      "name": "Spear_Charge",
+      "filename": "Link_Spear_Charge.fbx",
+      "info": "Spear_ChargeInfo.json",
+      "sourceName": "Spear_Charge",
+      "group": "Spear/Charge",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Charge.fbx"
+    },
+    {
+      "name": "Spear_Charge_S2",
+      "filename": "Link_Spear_Charge_S2.fbx",
+      "info": "Spear_Charge_S2Info.json",
+      "sourceName": "Spear_Charge_S2",
+      "group": "Spear/Charge",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Charge_S2.fbx"
+    },
+    {
+      "name": "Spear_Charge_SF",
+      "filename": "Link_Spear_Charge_SF.fbx",
+      "info": "Spear_Charge_SFInfo.json",
+      "sourceName": "Spear_Charge_SF",
+      "group": "Spear/Charge",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Charge_SF.fbx"
+    },
+    {
+      "name": "Spear_Charge_Wait",
+      "filename": "Link_Spear_Charge_Wait.fbx",
+      "info": "Spear_Charge_WaitInfo.json",
+      "sourceName": "Spear_Charge_Wait",
+      "group": "Spear/Charge",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Charge_Wait.fbx"
+    },
+    {
+      "name": "Spear_Guard_Break",
+      "filename": "Link_Spear_Guard_Break.fbx",
+      "info": "Spear_Guard_BreakInfo.json",
+      "sourceName": "Spear_Guard_Break",
+      "group": "Spear/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Guard_Break_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Guard_BreakRootMotion",
+      "filename": "Link_Spear_Guard_Break_RootMotion.fbx",
+      "info": "Spear_Guard_BreakRootMotionInfo.json",
+      "sourceName": "Spear_Guard_Break",
+      "group": "Spear/Guard",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Guard_Break_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Guard_Hit",
+      "filename": "Link_Spear_Guard_Hit.fbx",
+      "info": "Spear_Guard_HitInfo.json",
+      "sourceName": "Spear_Guard_Hit",
+      "group": "Spear/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Guard_Hit.fbx"
+    },
+    {
+      "name": "Spear_Guard_Hit_Quick",
+      "filename": "Link_Spear_Guard_Hit_Quick.fbx",
+      "info": "Spear_Guard_Hit_QuickInfo.json",
+      "sourceName": "Spear_Guard_Hit_Quick",
+      "group": "Spear/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Guard_Hit_Quick.fbx"
+    },
+    {
+      "name": "Spear_Guard_Just",
+      "filename": "Link_Spear_Guard_Just.fbx",
+      "info": "Spear_Guard_JustInfo.json",
+      "sourceName": "Spear_Guard_Just",
+      "group": "Spear/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Guard_Just_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Guard_JustRootMotion",
+      "filename": "Link_Spear_Guard_Just_RootMotion.fbx",
+      "info": "Spear_Guard_JustRootMotionInfo.json",
+      "sourceName": "Spear_Guard_Just",
+      "group": "Spear/Guard",
+      "inPlace": false,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Guard_Just_RootMotion.fbx"
+    },
+    {
+      "name": "Spear_Guard_Wait",
+      "filename": "Link_Spear_Guard_Wait.fbx",
+      "info": "Spear_Guard_WaitInfo.json",
+      "sourceName": "Spear_Guard_Wait",
+      "group": "Spear/Guard",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Guard_Wait.fbx"
+    },
+    {
+      "name": "Spear_Jump_Upper",
+      "filename": "Link_Spear_Jump_Upper.fbx",
+      "info": "Spear_Jump_UpperInfo.json",
+      "sourceName": "Spear_Jump_Upper",
+      "group": "Spear/MovementUpper",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Spear_Jump_Upper.fbx"
+    },
+    {
+      "name": "Spear_Lockon_Wait",
+      "filename": "Link_Spear_Lockon_Wait.fbx",
+      "info": "Spear_Lockon_WaitInfo.json",
+      "sourceName": "Spear_Lockon_Wait",
+      "group": "Spear/Idle",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Lockon_Wait.fbx"
+    },
+    {
+      "name": "Spear_Move_Run_Upper",
+      "filename": "Link_Spear_Move_Run_Upper.fbx",
+      "info": "Spear_Move_Run_UpperInfo.json",
+      "sourceName": "Spear_Move_Run_Upper",
+      "group": "Spear/MovementUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Move_Run_Upper.fbx"
+    },
+    {
+      "name": "Spear_Throw_Charge",
+      "filename": "Link_Spear_Throw_Charge.fbx",
+      "info": "Spear_Throw_ChargeInfo.json",
+      "sourceName": "Spear_Throw_Charge",
+      "group": "Spear/Throw",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Throw_Charge.fbx"
+    },
+    {
+      "name": "Spear_Throw_Charge_Wait",
+      "filename": "Link_Spear_Throw_Charge_Wait.fbx",
+      "info": "Spear_Throw_Charge_WaitInfo.json",
+      "sourceName": "Spear_Throw_Charge_Wait",
+      "group": "Spear/Throw",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Throw_Charge_Wait.fbx"
+    },
+    {
+      "name": "Spear_Throw_Throw",
+      "filename": "Link_Spear_Throw_Throw.fbx",
+      "info": "Spear_Throw_ThrowInfo.json",
+      "sourceName": "Spear_Throw_Throw",
+      "group": "Spear/Throw",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Throw_Throw.fbx"
+    },
+    {
+      "name": "Spear_Tired_Wait",
+      "filename": "Link_Spear_Tired_Wait.fbx",
+      "info": "Spear_Tired_WaitInfo.json",
+      "sourceName": "Spear_Tired_Wait",
+      "group": "Spear/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Tired_Wait.fbx"
+    },
+    {
+      "name": "Spear_Tired_Wait_Ed",
+      "filename": "Link_Spear_Tired_Wait_Ed.fbx",
+      "info": "Spear_Tired_Wait_EdInfo.json",
+      "sourceName": "Spear_Tired_Wait_Ed",
+      "group": "Spear/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Tired_Wait_Ed.fbx"
+    },
+    {
+      "name": "Spear_Tired_Wait_St",
+      "filename": "Link_Spear_Tired_Wait_St.fbx",
+      "info": "Spear_Tired_Wait_StInfo.json",
+      "sourceName": "Spear_Tired_Wait_St",
+      "group": "Spear/Tired",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Spear_Tired_Wait_St.fbx"
+    },
+    {
+      "name": "Squat_BowNoArrow_Wait_Upper",
+      "filename": "Link_Squat_BowNoArrow_Wait_Upper.fbx",
+      "info": "Squat_BowNoArrow_Wait_UpperInfo.json",
+      "sourceName": "Squat_BowNoArrow_Wait_Upper",
+      "group": "Bow/CrouchUpper",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Squat_BowNoArrow_Wait_Upper.fbx"
+    },
+    {
+      "name": "Squat_Bow_Move_Upper",
+      "filename": "Link_Squat_Bow_Move_Upper.fbx",
+      "info": "Squat_Bow_Move_UpperInfo.json",
+      "sourceName": "Squat_Bow_Move_Upper",
+      "group": "Bow/CrouchUpper",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Squat_Bow_Move_Upper.fbx"
+    },
+    {
+      "name": "Squat_Bow_Turn_L",
+      "filename": "Link_Squat_Bow_Turn_L.fbx",
+      "info": "Squat_Bow_Turn_LInfo.json",
+      "sourceName": "Squat_Bow_Turn_L",
+      "group": "Bow/CrouchUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Squat_Bow_Turn_L.fbx"
+    },
+    {
+      "name": "Squat_Bow_Turn_R",
+      "filename": "Link_Squat_Bow_Turn_R.fbx",
+      "info": "Squat_Bow_Turn_RInfo.json",
+      "sourceName": "Squat_Bow_Turn_R",
+      "group": "Bow/CrouchUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Squat_Bow_Turn_R.fbx"
+    },
+    {
+      "name": "Squat_Bow_Wait",
+      "filename": "Link_Squat_Bow_Wait.fbx",
+      "info": "Squat_Bow_WaitInfo.json",
+      "sourceName": "Squat_Bow_Wait",
+      "group": "Bow/CrouchUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Squat_Bow_Wait.fbx"
+    },
+    {
+      "name": "Squat_Bow_Wait_Upper",
+      "filename": "Link_Squat_Bow_Wait_Upper.fbx",
+      "info": "Squat_Bow_Wait_UpperInfo.json",
+      "sourceName": "Squat_Bow_Wait_Upper",
+      "group": "Bow/CrouchUpper",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Squat_Bow_Wait_Upper.fbx"
+    },
+    {
+      "name": "Squat_Lsword_Move_Upper",
+      "filename": "Link_Squat_Lsword_Move_Upper.fbx",
+      "info": "Squat_Lsword_Move_UpperInfo.json",
+      "sourceName": "Squat_Lsword_Move_Upper",
+      "group": "TwoHanded/CrouchUpper",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Squat_Lsword_Move_Upper.fbx"
+    },
+    {
+      "name": "Squat_Lsword_Wait_Upper",
+      "filename": "Link_Squat_Lsword_Wait_Upper.fbx",
+      "info": "Squat_Lsword_Wait_UpperInfo.json",
+      "sourceName": "Squat_Lsword_Wait_Upper",
+      "group": "TwoHanded/CrouchUpper",
+      "inPlace": true,
+      "staticPose": false,
+      "rootMotionFbx": "Link_Squat_Lsword_Wait_Upper.fbx"
+    },
+    {
+      "name": "Squat_Spear_Wait_Upper",
+      "filename": "Link_Squat_Spear_Wait_Upper.fbx",
+      "info": "Squat_Spear_Wait_UpperInfo.json",
+      "sourceName": "Squat_Spear_Wait_Upper",
+      "group": "Spear/CrouchUpper",
+      "inPlace": true,
+      "staticPose": true,
+      "rootMotionFbx": "Link_Squat_Spear_Wait_Upper.fbx"
+    }
+  ],
+  "reusedSources": [
+    {
+      "name": "Equip_ShieldSword_On",
+      "source": "Equip_ShieldSword_On",
+      "group": "Shield/Equip",
+      "loop": false,
+      "staticPose": false,
+      "sourceFrameCount": 32,
+      "source_sha256": "55a2d8ccd7593b482c2b68409b4e16e91bf140db896a59bb7c4b64e20ac56011",
+      "existingClips": [
+        {
+          "asset": "Assets/GameAsset/Characters/Link/Animations/Clips/OneHandSword/Equip/Equip_ShieldSword_On.anim",
+          "inPlaceXZ": true
+        }
+      ],
+      "skipExport": true
+    }
+  ]
+}
