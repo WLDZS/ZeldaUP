@@ -148,16 +148,17 @@ Shader "Zelda/Effects/OriginalBlade"
                 }
                 else
                 {
-                    half3 product = _Mode == 1504.0 ? t0.rgb : t0.rgb * t1.rgb * t2.rgb;
+                    bool singleTexture = _Mode == 1503.0 || _Mode == 1504.0;
+                    half3 product = singleTexture ? t0.rgb : t0.rgb * t1.rgb * t2.rgb;
                     rgb = lerp(_Color1.rgb, _Color0.rgb, product * product);
-                    alpha = soft * saturate((_Mode == 1504.0 ? t0.a : t2.a * (t0.a + t1.a)) * _Color0.a * _Color1.a);
+                    alpha = soft * saturate((singleTexture ? t0.a : t2.a * (t0.a + t1.a)) * _Color0.a * _Color1.a);
                     if (_Mode == 0.0)
                     {
                         float facing = abs(dot(normalize(input.normalWS), normalize(GetWorldSpaceViewDir(input.positionWS))));
                         alpha *= smoothstep(_FacingRange.x, _FacingRange.y, facing);
                     }
                     // Native 1504 also combines environment-cube/fog uniforms; neutral until supplied.
-                    if (_Mode == 1504.0) rgb *= _EnvironmentColor.rgb;
+                    if (singleTexture) rgb *= _EnvironmentColor.rgb;
                 }
                 alpha = saturate(alpha * input.color.a);
                 if (alpha <= _AlphaThreshold) discard;

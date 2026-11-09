@@ -1,0 +1,917 @@
+{
+  "bladePrefabs": [
+    {
+      "name": "LswordSlash",
+      "effect": "WeaponBlur_Donki",
+      "length": 1.399999976158142
+    },
+    {
+      "name": "MasterSwordBrokenSlash",
+      "templatePrefab": "MasterSwordSlash",
+      "length": 0.5249999761581421,
+      "source": "ELink Weapon_Sword_070_Broken valBlurLength custom3; 12d4908 multiplies userdata+28 unless absolute bit0; unfused default 1010fb0 sets +28=1,+48=0."
+    }
+  ],
+  "textureGuids": [
+    926213996,
+    1285841080,
+    3579932236
+  ],
+  "vfxBindings": [
+    {
+      "key": "weapon.lsword.slash",
+      "template": "weapon.sword.slash",
+      "prefab": "LswordSlash",
+      "nativeBlur": true
+    },
+    {
+      "key": "weapon.spear.thrust",
+      "template": "weapon.sword.slash",
+      "prefab": "SpearThrust",
+      "replacePrevious": true
+    },
+    {
+      "key": "weapon.sword.slash.generic",
+      "template": "weapon.sword.slash",
+      "prefab": "SwordSlash"
+    },
+    {
+      "key": "weapon.sword.slash.master",
+      "template": "weapon.sword.slash",
+      "prefab": "MasterSwordSlash"
+    },
+    {
+      "key": "weapon.sword.slash.broken",
+      "template": "weapon.sword.slash",
+      "prefab": "MasterSwordBrokenSlash"
+    },
+    {
+      "key": "weapon.spear.charge.1",
+      "template": "weapon.sword.charge.1",
+      "prefab": "SwordChargeLevel1"
+    },
+    {
+      "key": "weapon.spear.charge.2",
+      "template": "weapon.sword.charge.2",
+      "prefab": "SwordChargeLevel2"
+    },
+    {
+      "key": "weapon.spear.charge.3",
+      "template": "weapon.sword.charge.3",
+      "prefab": "SwordChargeLevel3"
+    }
+  ],
+  "audioBindings": [
+    {
+      "key": "weapon.sword.swing.s",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_00.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_01.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Sword_070",
+      "sourceCallPrefix": "(通常攻撃, S)_鋭器_Metal",
+      "sourceNames": [
+        "NSword_Whoosh_Player_S_Sharp_Metal_00",
+        "NSword_Whoosh_Player_S_Sharp_Metal_01",
+        "NSword_Whoosh_Player_S_Sharp_Metal_02"
+      ],
+      "sourceCallIndices": [
+        183,
+        184,
+        185
+      ]
+    },
+    {
+      "key": "weapon.sword.finish.s",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Sword_070",
+      "sourceCallPrefix": "(コンボフィニッシュ, S)_鋭器_Metal",
+      "sourceNames": [
+        "NSword_WhooshFinish_Player_S_Sharp_Metal_00"
+      ],
+      "sourceCallIndices": [
+        94
+      ]
+    },
+    {
+      "key": "weapon.sword.jump.s",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Sword_070",
+      "sourceCallPrefix": "(ジャンプ攻撃, S)_鋭器_Metal",
+      "sourceNames": [
+        "NSword_WhooshFinish_Player_S_Sharp_Metal_00"
+      ],
+      "sourceCallIndices": [
+        106
+      ]
+    },
+    {
+      "key": "weapon.sword.charge.s",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_AttackChargeFinish_S_Sharp_Metal_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Sword_070",
+      "sourceCallPrefix": "(溜め攻撃, S)_鋭器_Metal",
+      "sourceNames": [
+        "NSword_AttackChargeFinish_S_Sharp_Metal_00"
+      ],
+      "sourceCallIndices": [
+        130
+      ]
+    },
+    {
+      "key": "weapon.sword.draw.source",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip00.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip01.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Sword_070",
+      "sourceCallPrefix": "Equip_Other_Sharp",
+      "sourceNames": [
+        "Weapon_Sword_Metal_Equip00",
+        "Weapon_Sword_Metal_Equip01",
+        "Weapon_Sword_Metal_Equip02"
+      ],
+      "sourceCallIndices": [
+        165,
+        166,
+        167
+      ]
+    },
+    {
+      "key": "weapon.sword.sheath.source",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip00.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip01.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Sword_070",
+      "sourceCallPrefix": "UnEquip_Sharp",
+      "sourceNames": [
+        "Weapon_Sword_Metal_UnEquip00",
+        "Weapon_Sword_Metal_UnEquip01",
+        "Weapon_Sword_Metal_UnEquip02"
+      ],
+      "sourceCallIndices": [
+        75,
+        76,
+        77
+      ]
+    },
+    {
+      "key": "weapon.sword.setup.source",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Sword_070",
+      "sourceCallPrefix": "SetUp_Sharp",
+      "sourceNames": [
+        "Weapon_Sword_Metal_SetUp00",
+        "Weapon_Sword_Metal_SetUp01",
+        "Weapon_Sword_Metal_SetUp02"
+      ],
+      "sourceCallIndices": [
+        88,
+        89,
+        90
+      ]
+    },
+    {
+      "key": "weapon.scimitar.swing.s",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_00.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_01.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_Whoosh_Player_S_Sharp_Metal_02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Sword_Metal",
+      "sourceCallPrefix": "(通常攻撃, S)_鋭器_Metal",
+      "sourceNames": [
+        "NSword_Whoosh_Player_S_Sharp_Metal_00",
+        "NSword_Whoosh_Player_S_Sharp_Metal_01",
+        "NSword_Whoosh_Player_S_Sharp_Metal_02"
+      ],
+      "sourceCallIndices": [
+        184,
+        185,
+        186
+      ]
+    },
+    {
+      "key": "weapon.scimitar.finish.s",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Sword_Metal",
+      "sourceCallPrefix": "(コンボフィニッシュ, S)_鋭器_Metal",
+      "sourceNames": [
+        "NSword_WhooshFinish_Player_S_Sharp_Metal_00"
+      ],
+      "sourceCallIndices": [
+        95
+      ]
+    },
+    {
+      "key": "weapon.scimitar.jump.s",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Swings/NSword_WhooshFinish_Player_S_Sharp_Metal_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Sword_Metal",
+      "sourceCallPrefix": "(ジャンプ攻撃, S)_鋭器_Metal",
+      "sourceNames": [
+        "NSword_WhooshFinish_Player_S_Sharp_Metal_00"
+      ],
+      "sourceCallIndices": [
+        107
+      ]
+    },
+    {
+      "key": "weapon.scimitar.charge.s",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_AttackChargeFinish_S_Sharp_Metal_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Sword_Metal",
+      "sourceCallPrefix": "(溜め攻撃, S)_鋭器_Metal",
+      "sourceNames": [
+        "NSword_AttackChargeFinish_S_Sharp_Metal_00"
+      ],
+      "sourceCallIndices": [
+        131
+      ]
+    },
+    {
+      "key": "weapon.scimitar.draw.source",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip00.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip01.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_Equip02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Sword_Metal",
+      "sourceCallPrefix": "Equip_Other_Sharp",
+      "sourceNames": [
+        "Weapon_Sword_Metal_Equip00",
+        "Weapon_Sword_Metal_Equip01",
+        "Weapon_Sword_Metal_Equip02"
+      ],
+      "sourceCallIndices": [
+        166,
+        167,
+        168
+      ]
+    },
+    {
+      "key": "weapon.scimitar.sheath.source",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip00.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip01.wav",
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Equip/Weapon_Sword_Metal_UnEquip02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Sword_Metal",
+      "sourceCallPrefix": "UnEquip_Sharp",
+      "sourceNames": [
+        "Weapon_Sword_Metal_UnEquip00",
+        "Weapon_Sword_Metal_UnEquip01",
+        "Weapon_Sword_Metal_UnEquip02"
+      ],
+      "sourceCallIndices": [
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "key": "weapon.scimitar.setup.source",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Sword_Metal_SetUp02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Sword_Metal",
+      "sourceCallPrefix": "SetUp_Sharp",
+      "sourceNames": [
+        "Weapon_Sword_Metal_SetUp00",
+        "Weapon_Sword_Metal_SetUp01",
+        "Weapon_Sword_Metal_SetUp02"
+      ],
+      "sourceCallIndices": [
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "key": "weapon.lsword.swing.m",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_Whoosh_Player_M_Blunt_Wood_02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Lsword_Metal",
+      "sourceCallPrefix": "(通常攻撃, M)_鈍器",
+      "sourceNames": [
+        "NSword_Whoosh_Player_M_Blunt_Wood_00",
+        "NSword_Whoosh_Player_M_Blunt_Wood_01",
+        "NSword_Whoosh_Player_M_Blunt_Wood_02"
+      ],
+      "sourceCallIndices": [
+        195,
+        196,
+        197
+      ]
+    },
+    {
+      "key": "weapon.lsword.finish.m",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Blunt_Wood_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Lsword_Metal",
+      "sourceCallPrefix": "(コンボフィニッシュ, M)_鈍器",
+      "sourceNames": [
+        "NSword_WhooshFinish_Player_M_Blunt_Wood_00"
+      ],
+      "sourceCallIndices": [
+        98
+      ]
+    },
+    {
+      "key": "weapon.lsword.jump.m",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Blunt_Wood_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Lsword_Metal",
+      "sourceCallPrefix": "(ジャンプ攻撃, M)_鈍器",
+      "sourceNames": [
+        "NSword_WhooshFinish_Player_M_Blunt_Wood_00"
+      ],
+      "sourceCallIndices": [
+        110
+      ]
+    },
+    {
+      "key": "weapon.lsword.charge.m",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/NSword_WhooshFinish_Player_M_Blunt_Wood_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Lsword_Metal",
+      "sourceCallPrefix": "(溜め攻撃, M)_鈍器",
+      "sourceNames": [
+        "NSword_WhooshFinish_Player_M_Blunt_Wood_00"
+      ],
+      "sourceCallIndices": [
+        134
+      ]
+    },
+    {
+      "key": "weapon.lsword.draw.source",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_Equip02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Lsword_Metal",
+      "sourceCallPrefix": "Equip_Other_Blunt",
+      "sourceNames": [
+        "Weapon_WoodWithMetal_Spear_Equip00",
+        "Weapon_WoodWithMetal_Spear_Equip01",
+        "Weapon_WoodWithMetal_Spear_Equip02"
+      ],
+      "sourceCallIndices": [
+        165,
+        166,
+        167
+      ]
+    },
+    {
+      "key": "weapon.lsword.sheath.source",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_WoodWithMetal_Spear_UnEquip02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Lsword_Metal",
+      "sourceCallPrefix": "UnEquip_Blunt",
+      "sourceNames": [
+        "Weapon_WoodWithMetal_Spear_UnEquip00",
+        "Weapon_WoodWithMetal_Spear_UnEquip01",
+        "Weapon_WoodWithMetal_Spear_UnEquip02"
+      ],
+      "sourceCallIndices": [
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "key": "weapon.lsword.setup.source",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Lsword_Metal_SetUp00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Lsword_Metal_SetUp01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Lsword_Metal_SetUp02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Lsword_Metal",
+      "sourceCallPrefix": "SetUp_Blunt",
+      "sourceNames": [
+        "Weapon_Lsword_Metal_SetUp00",
+        "Weapon_Lsword_Metal_SetUp01",
+        "Weapon_Lsword_Metal_SetUp02"
+      ],
+      "sourceCallIndices": [
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "key": "weapon.spear.swing.l",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_S_02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Spear_Metal",
+      "sourceCallPrefix": "(通常攻撃, L)_鋭器_Metal",
+      "sourceNames": [
+        "Spear_Whoosh_Sharp_S_00",
+        "Spear_Whoosh_Sharp_S_01",
+        "Spear_Whoosh_Sharp_S_02"
+      ],
+      "sourceCallIndices": [
+        198,
+        199,
+        200
+      ]
+    },
+    {
+      "key": "weapon.spear.finish.l",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_L_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Spear_Metal",
+      "sourceCallPrefix": "(コンボフィニッシュ, L)_鋭器_Metal",
+      "sourceNames": [
+        "Spear_Whoosh_Sharp_L_00"
+      ],
+      "sourceCallIndices": [
+        105
+      ]
+    },
+    {
+      "key": "weapon.spear.jump.l",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_M_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Spear_Metal",
+      "sourceCallPrefix": "(ジャンプ攻撃, L)_鋭器_Metal",
+      "sourceNames": [
+        "Spear_Whoosh_Sharp_M_00"
+      ],
+      "sourceCallIndices": [
+        117
+      ]
+    },
+    {
+      "key": "weapon.spear.charge.l",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/Spear_Whoosh_Sharp_L_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Spear_Metal",
+      "sourceCallPrefix": "(溜め攻撃, L)_鋭器_Metal",
+      "sourceNames": [
+        "Spear_Whoosh_Sharp_L_00"
+      ],
+      "sourceCallIndices": [
+        141
+      ]
+    },
+    {
+      "key": "weapon.spear.draw.source",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_Equip02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Spear_Metal",
+      "sourceCallPrefix": "Equip_Other_Sharp",
+      "sourceNames": [
+        "Weapon_Spear_Metal_Equip00",
+        "Weapon_Spear_Metal_Equip01",
+        "Weapon_Spear_Metal_Equip02"
+      ],
+      "sourceCallIndices": [
+        168,
+        169,
+        170
+      ]
+    },
+    {
+      "key": "weapon.spear.sheath.source",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_UnEquip02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Spear_Metal",
+      "sourceCallPrefix": "UnEquip_Sharp",
+      "sourceNames": [
+        "Weapon_Spear_Metal_UnEquip00",
+        "Weapon_Spear_Metal_UnEquip01",
+        "Weapon_Spear_Metal_UnEquip02"
+      ],
+      "sourceCallIndices": [
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "key": "weapon.spear.setup.source",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Equip/Weapon_Spear_Metal_SetUp02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Spear_Metal",
+      "sourceCallPrefix": "SetUp_Sharp",
+      "sourceNames": [
+        "Weapon_Spear_Metal_SetUp00",
+        "Weapon_Spear_Metal_SetUp01",
+        "Weapon_Spear_Metal_SetUp02"
+      ],
+      "sourceCallIndices": [
+        90,
+        91,
+        92
+      ]
+    },
+    {
+      "key": "weapon.lsword.charging.stationary",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingStart_M_00.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Lsword_Metal",
+      "sourceCallPrefix": "(溜め中攻撃, M)_Start",
+      "sourceNames": [
+        "LSword_AttackChargingStart_M_00"
+      ],
+      "sourceCallIndices": [
+        138
+      ]
+    },
+    {
+      "key": "weapon.lsword.charging.moving",
+      "paths": [
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_00.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_01.wav",
+        "Assets/GameAsset/Weapons/ChampionWeapons/Audio/Melee/Swings/LSword_AttackChargingLoop_M_02.wav"
+      ],
+      "channel": "",
+      "sourceUser": "Weapon_Direct_Lsword_Metal",
+      "sourceCallPrefix": "(溜め中攻撃, M)_Loop_",
+      "sourceNames": [
+        "LSword_AttackChargingLoop_M_00",
+        "LSword_AttackChargingLoop_M_01",
+        "LSword_AttackChargingLoop_M_02"
+      ],
+      "sourceCallIndices": [
+        216,
+        217,
+        218
+      ]
+    },
+    {
+      "key": "weapon.spear.charge.level.1",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_Charge_Lv1.wav"
+      ],
+      "pitch": 1,
+      "sourceUser": "Player",
+      "sourceCallPrefix": "ChargeLv1",
+      "sourceNames": [
+        "NSword_Charge_Lv1"
+      ],
+      "sourceCallIndices": [
+        164,
+        764
+      ]
+    },
+    {
+      "key": "weapon.spear.charge.level.2",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_Charge_Lv1.wav"
+      ],
+      "pitch": 1.0499999523162842,
+      "sourceUser": "Player",
+      "sourceCallPrefix": "ChargeLv2",
+      "sourceNames": [
+        "NSword_Charge_Lv1"
+      ],
+      "sourceCallIndices": [
+        165,
+        765
+      ]
+    },
+    {
+      "key": "weapon.spear.charge.level.3",
+      "paths": [
+        "Assets/GameAsset/Effects/Link/Audio/Attack/Charge/NSword_Charge_Lv1.wav"
+      ],
+      "pitch": 1.1200000047683716,
+      "sourceUser": "Player",
+      "sourceCallPrefix": "ChargeLv3",
+      "sourceNames": [
+        "NSword_Charge_Lv1"
+      ],
+      "sourceCallIndices": [
+        166,
+        766
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "equipment": "MasterSwordIntact",
+      "cue": "weapon.sword.swing",
+      "variant": "weapon.sword.swing.s"
+    },
+    {
+      "equipment": "MasterSwordIntact",
+      "cue": "weapon.sword.finish",
+      "variant": "weapon.sword.finish.s"
+    },
+    {
+      "equipment": "MasterSwordIntact",
+      "cue": "weapon.sword.spin",
+      "variant": "weapon.sword.charge.s"
+    },
+    {
+      "equipment": "MasterSwordIntact",
+      "cue": "weapon.sword.jump.swing",
+      "variant": "weapon.sword.jump.s"
+    },
+    {
+      "equipment": "MasterSwordIntact",
+      "cue": "weapon.sword.draw",
+      "variant": "weapon.sword.draw.source"
+    },
+    {
+      "equipment": "MasterSwordIntact",
+      "cue": "weapon.sword.sheath",
+      "variant": "weapon.sword.sheath.source"
+    },
+    {
+      "equipment": "MasterSwordIntact",
+      "cue": "weapon.sword.setup",
+      "variant": "weapon.sword.setup.source"
+    },
+    {
+      "equipment": "MasterSwordIntensify",
+      "cue": "weapon.sword.swing",
+      "variant": "weapon.sword.swing.s"
+    },
+    {
+      "equipment": "MasterSwordIntensify",
+      "cue": "weapon.sword.finish",
+      "variant": "weapon.sword.finish.s"
+    },
+    {
+      "equipment": "MasterSwordIntensify",
+      "cue": "weapon.sword.spin",
+      "variant": "weapon.sword.charge.s"
+    },
+    {
+      "equipment": "MasterSwordIntensify",
+      "cue": "weapon.sword.jump.swing",
+      "variant": "weapon.sword.jump.s"
+    },
+    {
+      "equipment": "MasterSwordIntensify",
+      "cue": "weapon.sword.draw",
+      "variant": "weapon.sword.draw.source"
+    },
+    {
+      "equipment": "MasterSwordIntensify",
+      "cue": "weapon.sword.sheath",
+      "variant": "weapon.sword.sheath.source"
+    },
+    {
+      "equipment": "MasterSwordIntensify",
+      "cue": "weapon.sword.setup",
+      "variant": "weapon.sword.setup.source"
+    },
+    {
+      "equipment": "MasterSwordBroken",
+      "cue": "weapon.sword.swing",
+      "variant": "weapon.sword.swing.s"
+    },
+    {
+      "equipment": "MasterSwordBroken",
+      "cue": "weapon.sword.finish",
+      "variant": "weapon.sword.finish.s"
+    },
+    {
+      "equipment": "MasterSwordBroken",
+      "cue": "weapon.sword.spin",
+      "variant": "weapon.sword.charge.s"
+    },
+    {
+      "equipment": "MasterSwordBroken",
+      "cue": "weapon.sword.jump.swing",
+      "variant": "weapon.sword.jump.s"
+    },
+    {
+      "equipment": "MasterSwordBroken",
+      "cue": "weapon.sword.draw",
+      "variant": "weapon.sword.draw.source"
+    },
+    {
+      "equipment": "MasterSwordBroken",
+      "cue": "weapon.sword.sheath",
+      "variant": "weapon.sword.sheath.source"
+    },
+    {
+      "equipment": "MasterSwordBroken",
+      "cue": "weapon.sword.setup",
+      "variant": "weapon.sword.setup.source"
+    },
+    {
+      "equipment": "ScimitarOfTheSeven",
+      "cue": "weapon.sword.swing",
+      "variant": "weapon.scimitar.swing.s"
+    },
+    {
+      "equipment": "ScimitarOfTheSeven",
+      "cue": "weapon.sword.finish",
+      "variant": "weapon.scimitar.finish.s"
+    },
+    {
+      "equipment": "ScimitarOfTheSeven",
+      "cue": "weapon.sword.spin",
+      "variant": "weapon.scimitar.charge.s"
+    },
+    {
+      "equipment": "ScimitarOfTheSeven",
+      "cue": "weapon.sword.jump.swing",
+      "variant": "weapon.scimitar.jump.s"
+    },
+    {
+      "equipment": "ScimitarOfTheSeven",
+      "cue": "weapon.sword.draw",
+      "variant": "weapon.scimitar.draw.source"
+    },
+    {
+      "equipment": "ScimitarOfTheSeven",
+      "cue": "weapon.sword.sheath",
+      "variant": "weapon.scimitar.sheath.source"
+    },
+    {
+      "equipment": "ScimitarOfTheSeven",
+      "cue": "weapon.sword.setup",
+      "variant": "weapon.scimitar.setup.source"
+    },
+    {
+      "equipment": "MasterSwordIntact",
+      "cue": "weapon.sword.slash",
+      "variant": "weapon.sword.slash.master"
+    },
+    {
+      "equipment": "MasterSwordBroken",
+      "cue": "weapon.sword.slash",
+      "variant": "weapon.sword.slash.broken"
+    },
+    {
+      "equipment": "ScimitarOfTheSeven",
+      "cue": "weapon.sword.slash",
+      "variant": "weapon.sword.slash.generic"
+    },
+    {
+      "equipment": "BoulderBreaker",
+      "cue": "weapon.lsword.swing",
+      "variant": "weapon.lsword.swing.m"
+    },
+    {
+      "equipment": "BoulderBreaker",
+      "cue": "weapon.lsword.finish",
+      "variant": "weapon.lsword.finish.m"
+    },
+    {
+      "equipment": "BoulderBreaker",
+      "cue": "weapon.lsword.jump",
+      "variant": "weapon.lsword.jump.m"
+    },
+    {
+      "equipment": "BoulderBreaker",
+      "cue": "weapon.lsword.charge",
+      "variant": "weapon.lsword.charge.m"
+    },
+    {
+      "equipment": "BoulderBreaker",
+      "cue": "weapon.lsword.draw",
+      "variant": "weapon.lsword.draw.source"
+    },
+    {
+      "equipment": "BoulderBreaker",
+      "cue": "weapon.lsword.sheath",
+      "variant": "weapon.lsword.sheath.source"
+    },
+    {
+      "equipment": "BoulderBreaker",
+      "cue": "weapon.lsword.setup",
+      "variant": "weapon.lsword.setup.source"
+    },
+    {
+      "equipment": "LightscaleTrident",
+      "cue": "weapon.spear.swing",
+      "variant": "weapon.spear.swing.l"
+    },
+    {
+      "equipment": "LightscaleTrident",
+      "cue": "weapon.spear.finish",
+      "variant": "weapon.spear.finish.l"
+    },
+    {
+      "equipment": "LightscaleTrident",
+      "cue": "weapon.spear.jump",
+      "variant": "weapon.spear.jump.l"
+    },
+    {
+      "equipment": "LightscaleTrident",
+      "cue": "weapon.spear.charge",
+      "variant": "weapon.spear.charge.l"
+    },
+    {
+      "equipment": "LightscaleTrident",
+      "cue": "weapon.spear.draw",
+      "variant": "weapon.spear.draw.source"
+    },
+    {
+      "equipment": "LightscaleTrident",
+      "cue": "weapon.spear.sheath",
+      "variant": "weapon.spear.sheath.source"
+    },
+    {
+      "equipment": "LightscaleTrident",
+      "cue": "weapon.spear.setup",
+      "variant": "weapon.spear.setup.source"
+    },
+    {
+      "equipment": "BoulderBreaker",
+      "cue": "weapon.lsword.charging",
+      "variant": "weapon.lsword.charging.stationary",
+      "maxSpeed": 0.2
+    },
+    {
+      "equipment": "BoulderBreaker",
+      "cue": "weapon.lsword.charging",
+      "variant": "weapon.lsword.charging.moving",
+      "minSpeed": 0.2
+    }
+  ],
+  "sizeSelection": {
+    "selected": {
+      "ScimitarOfTheSeven": "S",
+      "BoulderBreaker": "M",
+      "LightscaleTrident": "L",
+      "MasterSwordIntact": "S",
+      "MasterSwordIntensify": "S",
+      "MasterSwordBroken": "S"
+    },
+    "source": "work/research/MeleePresentationParity20261109/EffectsAudio/SoundBoundsContract.json",
+    "status": "Native fd8790/fd7efc shape-box union and projection, fd546c thresholds .3/1/4; subtype bit25 is Fan, absent in these unfused weapons."
+  }
+}

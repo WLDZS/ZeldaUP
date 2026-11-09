@@ -1,0 +1,52 @@
+{
+  "effects": [
+    "WeaponBlur_Donki",
+    "WeaponBlur_Spear",
+    "SpearAttack"
+  ],
+  "textures": [
+    {
+      "guid": 926213996,
+      "name": "Abstract08",
+      "png": "Textures/Abstract08/Abstract08.png",
+      "source": "TexToGo/Abstract08.txtg",
+      "sourceSha256": "82669bc84e14bc5891d1a91ffc2d5befa2ad5fec603695bdd78f3fc90c38e802",
+      "pngSha256": "8754b2243495ffde73e674f3eeae0bc7697668ce469531c61e2c31bc63be4d6a"
+    },
+    {
+      "guid": 1285841080,
+      "name": "stripeMask01",
+      "png": "Textures/stripeMask01/stripeMask01.png",
+      "source": "TexToGo/stripeMask01.txtg",
+      "sourceSha256": "18a96377de260673402bea5d1b13167f1055fbf94ba75eb60e064576dbdce00d",
+      "pngSha256": "bd8fd099d4b61adb0e128bde5960a817a6efdc6a0b5b406b3499b5b911c5dcbb"
+    },
+    {
+      "guid": 1728825316,
+      "name": "BlurSeeker",
+      "png": "Textures/BlurSeeker/BlurSeeker.png",
+      "source": "TexToGo/BlurSeeker.txtg",
+      "sourceSha256": "dd64f1a0dc867570ba4076610f5e97887d7d541d740b9ec8975defedc6015f03",
+      "pngSha256": "2b8ccc418bb5a83743f73f98d8275928db57101a159cd401f6fc5f6f5f0f4531"
+    },
+    {
+      "guid": 3579932236,
+      "name": "BlurDonki",
+      "png": "Textures/BlurDonki/BlurDonki.png",
+      "source": "TexToGo/BlurDonki.txtg",
+      "sourceSha256": "6a449faa867824ccd71f1acdc2c78edcdcd42ff60023fe820c45f84cdf3fd91c",
+      "pngSha256": "ee7d5764dab8c61d486bb26e42be0c831dc49ca5a75f269d355b2d3cf0ef664a"
+    }
+  ],
+  "staticSource": {
+    "romfsPath": "Effect/static.Nin_NX_NVN.esetb.byml.zs",
+    "compressedSha256": "304bc02473840db9af661787905b45d52f4f17280ca85204e5f4ce7a465f5822",
+    "decodedSha256": "8093fa5774f08abc6d27e9016a29b11d37ed9b8824f6843f5ddedb5f2efc1922"
+  },
+  "wbrSource": {
+    "romfsPath": "Effect/Blur/Player.wbr.zs",
+    "compressedSha256": "c7a7d177821ac2003b8409ed28a1581f3ef999a096e3b0fd3ec53971b0030696",
+    "decodedSha256": "a5ce698233bdb88634eb576b88271d5e6fcc04f3a816198174c86c180d9dc30d"
+  },
+  "particleSha256": "db983c370fc7576618f47c8c1f8ab09989c67a6c913512d017767fb6de59a658"
+}

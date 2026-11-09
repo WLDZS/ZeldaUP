@@ -33,6 +33,8 @@ public sealed class CueBinding
     public Vector3 LocalScale = Vector3.one;
     public bool Follow;
     public bool LocalParticles;
+    [Tooltip("播放时结束本播放器内同 Key 的前一个发射器，已有粒子保留自然尾迹。")]
+    public bool ReplacePrevious;
     public string TrailStartSocket;
     public string TrailEndSocket;
     public SwordBlurData SwordBlur;

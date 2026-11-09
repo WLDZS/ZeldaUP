@@ -161,6 +161,18 @@ Shader "Zelda/Effects/OriginalCharge"
                     positionWS = mul(_EmitterLocalToWorld, float4(local, 1.0)).xyz;
                 }
                 float3 centerWS = TransformObjectToWorld(float3(input.ageRandomCenterXY.zw, input.centerZ));
+                if (_Mode == 1492.0)
+                {
+                    // Source SpearAttack uses BillboardType=5 and designated velocity +Z.
+                    // The source quad's long axis follows that velocity and its width faces the camera.
+                    float3 local = mul(_EmitterWorldToLocal, float4(positionWS - centerWS, 0.0)).xyz;
+                    float3 axis = normalize(mul((float3x3)_EmitterLocalToWorld, float3(0,0,1)));
+                    float3 side = cross(axis, normalize(_WorldSpaceCameraPos - centerWS));
+                    float sideLength = length(side);
+                    side = sideLength > 0.0001 ? side / sideLength
+                        : normalize(mul((float3x3)_EmitterLocalToWorld, float3(1,0,0)));
+                    positionWS = centerWS + side * local.x + axis * local.y;
+                }
                 if (_CameraDistanceNear > 0.0)
                 {
                     // Original 1202/1204: c9[197].x is the source near
@@ -230,7 +242,13 @@ Shader "Zelda/Effects/OriginalCharge"
                     : SAMPLE_TEXTURE2D_LOD(_BaseMap, sampler_BaseMap, uv0, lod0);
                 half3 color = lerp(color1.rgb, color0.rgb, texture0.rgb * texture0.rgb);
                 half alpha;
-                if (_Mode == 737.0)
+                if (_Mode == 1492.0)
+                {
+                    half mask = SAMPLE_TEXTURE2D(_DetailMap, sampler_DetailMap, uv1).a;
+                    color = color0.rgb;
+                    alpha = saturate(saturate((texture0.a * mask - color0.a) * 4.0) * color1.a);
+                }
+                else if (_Mode == 737.0)
                 {
                     float lod1 = min(2.0, floor(max(0.0, CALCULATE_TEXTURE2D_LOD(_DetailMap, sampler_DetailMap, uv1)) * 256.0) / 256.0);
                     float lod2 = min(2.0, floor(max(0.0, CALCULATE_TEXTURE2D_LOD(_GlowMap, sampler_GlowMap, uv2)) * 256.0) / 256.0);
@@ -247,7 +265,7 @@ Shader "Zelda/Effects/OriginalCharge"
                 else
                     alpha = saturate(texture0.a * input.color.a * color0.a);
 
-                if ((_Mode == 736.0 || _Mode == 737.0) && _SoftParticleDistance > 0.0
+                if ((_Mode == 736.0 || _Mode == 737.0 || _Mode == 1492.0) && _SoftParticleDistance > 0.0
                     && _CameraDepthTexture_TexelSize.z > 4.0 && _CameraDepthTexture_TexelSize.w > 4.0)
                 {
                     float2 screenUV = GetNormalizedScreenSpaceUV(input.positionCS);

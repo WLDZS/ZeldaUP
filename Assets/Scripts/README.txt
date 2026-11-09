@@ -150,13 +150,17 @@ Editor/：仅编辑器使用的工具。
 
 近战武器拾取与类型动作
   靠近地面武器按 E，经 PlayerInputReader → InputProc → MoveInput.InteractSequence → 共享 PickupSystem 结算；后续 UI 可调用 PlayerInputReader.RequestInteract，当前不新增交互面板或背包菜单。
+  X 经独立 SheathSequence 请求收刀，后续 UI 可调用 RequestSheath；三类均有自然/移动收刀片段，按源 F4 的 WeaponHold 切回背挂。协议 v31 同步该序号，忙碌请求消费后不延迟触发。
   成功后移除地面 Actor，直接装备并收起新武器。WeaponComp 的已取得 Key、当前装备与消费序号均进入快照；旧武器不自动丢到地上。
   sandBox001 的共享 Items 包含三个大师剑版本、七宝匕首、碎岩巨剑与光鳞之枪；弓箭与盾牌未接入拾取。
   WorldWeaponView 显示共享定点位姿；落地姿态在显式编辑器作者流程中烘焙，不使用客户端自由刚体结果决定拾取位置。碰撞导出保留已有 Items。
   PlayerAnimView 按装备 Key 切换六套模型/鞘/挂点；远端读取确认时间线的 WeaponKey、WeaponKind 与 WeaponDrawn，尸体复制当前模型状态。
   PlayerSkillComp 按 OneHanded/TwoHanded/Spear 路由同一连携图；普攻分别四/二/五段，双手蓄力持续旋转，枪蓄力按等级四/八/十二连刺。Animator 的 WeaponKind 为 Float 0/1/2。
+  双手/枪另启用 WeaponLeft 左臂层；所有同步武器层必须显式绑定各主状态的 OverrideMotion，只有同步索引和层权重不能证明姿态有效。SkillHitPreview 按同一武器类型过滤，实际骨矩阵与命中轨迹需一致。
+  双手蓄力使用原 F9 短按回普攻、F12 就绪、持续旋转/松手/耗尽/疲劳分支；复用 CombatStateComp 的体力快照，默认 1000/每秒300、非空22tick/耗尽64tick恢复延迟。输入移动按幅度平方，移动收尾使用原 Root 速度样本及入口倍率，不读取 Unity 根运动反写模拟。
   Editor/Characters/MeleePickupAssetSetup.Build 显式生成装备与地面资源、写共享 Items 并重建 PrefabCatalog；Editor/Animation/MeleeWeaponActionSetup.Build 显式维护动作绑定和裁剪片段，之后须重新烘焙命中/挂点轨迹。
-  双手剑与枪未套用强化大师剑专属蓝色刀光，完整类型特效仍未复刻。原版证据与适配边界见工作区笔记/01 当前工程/近战武器拾取与装备.md、笔记/03 原版研究/近战武器拾取与动作.md。
+  Editor/Effects/LinkMeleeCueSetup.Build 显式导入类型音效、WBR/刀光材质与枪刺，维护 CueLibrary 和按装备/速度选择的 ActorCueView.variants。源玩家枪分支禁止 WeaponBlur，只发 SpearAttack，不能因资源存在就增加枪 Ribbon；AtSound 触发保留原尾长，不把动画循环当音频循环。
+  本轮补齐所列主流程，不声称融合、特殊倍率、枪通用体力消费或原版实机逐帧一致性。原始消费证据与实际验证边界见工作区笔记/01 当前工程/近战武器拾取与装备.md、笔记/03 原版研究/近战武器拾取与动作.md。
 
 玩家走跑动画
   Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。
@@ -285,7 +289,7 @@ Editor/：仅编辑器使用的工具。
   Edit > Project Settings > Zelda > Physics Layers 编辑32位交互层名称，保存至共享 PhysicsLayers.json。Actor 的 Box/Capsule“所属交互层”、控制器“阻挡交互层”和技能 Hit“检测目标层”均为原生掩码多选。名称与位编号来自配置，清空名称保留该位；没有角色特定分支。
   当前 Physic 为位0、AttackAble为位1；玩家移动胶囊属于 Physic，独立 HurtboxComp 属于 AttackAble。Hit 已执行重叠查询与受击技能打断。受击体始终是传感器，即使勾选 Physic 也不产生实体阻挡。
   Hit 的“受击类型”可选择普通受击或击飞；击飞时配置水平、向上初速度。Actor 的受击组件配置普通入口、击飞入口及是否面向来源。技能“结束后等待接地”在时间轴结束后保持最后逻辑采样姿态，实际接地后才进入配置的完成目标。
-  CombatStateComp 统一生命、体力与受击：Player 默认生命100、体力100，体力每秒恢复20，成功消耗后等待64Tick；Hit 模块使用 DamageRaw 配置伤害，现有五种攻击均为10。ApplyDamage、Heal、TrySpendStamina 供共享逻辑调用；当前值、恢复帧、LastDamageFrame 进入快照。IsDead 由生命值推导；死亡后共享层停止移动、跳跃和技能，退出玩法碰撞及受击查询，不自动移除 Actor；复活流程和具体动作体力成本尚未配置。
+  CombatStateComp 统一生命、体力与受击：上限、恢复速率和等待由 CombatStateConfig 配置，Player 的实际值以共享 Actors/Player.json 为准；Hit 模块使用 DamageRaw 配置伤害。ApplyDamage、Heal、TrySpendStamina 供共享逻辑调用；当前值、恢复帧、LastDamageFrame 进入快照。IsDead 由生命值推导；死亡后共享层停止移动、跳跃和技能，退出玩法碰撞及受击查询，不自动移除 Actor；复活流程尚未配置，双手剑蓄力/转圈已通过 TrySpendStamina 消费体力。
   RagdollView 只在确认死亡后创建独立尸体；远端等待自己的显示时间线到达死亡。尸体预制体为 Assets/GameAsset/Characters/Link/Prefabs/LinkRagdoll.prefab，保留当前骨骼姿态和手持/背负挂点，暂停活体动画及布料。RagdollWorld 使用独立客户端 PhysicsScene，从共享静态盒体生成地面/墙体代理，按1/64秒求解11个身体刚体；骨骼运动不进入共享快照或玩法判定。尸体从开始显示计时，实际经过10秒后消失，不因逻辑 Actor 移除而提前销毁；结束世界统一清理。完整快照中的旧死亡不补播尸体。
   Tools/Zelda/角色/配置 Link 死亡布娃娃 可从现有 LinkPlayer 重新生成尸体资源并绑定 RagdollView，同时将7组布料的绑定姿态预构建数据保存到 Assets/GameAsset/Characters/Link/Cloth/LinkRagdollCloth.asset，避免在死亡姿态重建拓扑时裁掉袖子代理顶点；修改角色或布娃娃资源后，仍需通过既有技能面板重新烘焙 Link 的命中/受击挂点轨迹。
   每次有效新增命中先独立结算伤害，再选择本Tick的受击反应；正在击飞而拒绝普通硬直时仍可受到伤害。同一Tick伤害可多次结算，闪色合并一次。

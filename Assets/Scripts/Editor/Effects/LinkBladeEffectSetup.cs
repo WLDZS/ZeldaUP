@@ -177,7 +177,7 @@ public static class LinkBladeEffectSetup
         return data;
     }
 
-    private static Matrix4x4 ReadSourceFrame(JToken sample, string prefix)
+    internal static Matrix4x4 ReadSourceFrame(JToken sample, string prefix)
     {
         Vector3 ReadVector(string field)
         {
@@ -195,7 +195,7 @@ public static class LinkBladeEffectSetup
 
     private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
 
-    private static Material BuildMaterial(Shader shader, string effect, string layer, JObject data, Dictionary<ulong, Texture2D> textures,
+    internal static Material BuildMaterial(Shader shader, string effect, string layer, JObject data, Dictionary<ulong, Texture2D> textures,
         Texture2D additiveNeutral, int order, Vector4 swordBlurParameters)
     {
         string path = Target + "/Materials/Blade/" + effect + "/" + layer + ".mat";
@@ -249,7 +249,7 @@ public static class LinkBladeEffectSetup
         return material;
     }
 
-    private static Texture2D AdditiveNeutral()
+    internal static Texture2D AdditiveNeutral()
     {
         string path = Target + "/Textures/Blade/AdditiveNeutral.asset";
         var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
@@ -265,7 +265,7 @@ public static class LinkBladeEffectSetup
         return texture;
     }
 
-    private static void Configure(ParticleSystem particles, Material material, Mesh arc, int order)
+    internal static void Configure(ParticleSystem particles, Material material, Mesh arc, int order)
     {
         particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         var main = particles.main;

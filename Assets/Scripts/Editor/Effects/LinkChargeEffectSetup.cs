@@ -188,7 +188,7 @@ public static class LinkChargeEffectSetup
         return result;
     }
 
-    private static void Configure(ParticleSystem ps, JObject data, Material material, Dictionary<ulong, Mesh> meshes, int order)
+    internal static void Configure(ParticleSystem ps, JObject data, Material material, Dictionary<ulong, Mesh> meshes, int order)
     {
         JToken info = data["EmitterInfo"], emission = data["Emission"], particle = data["ParticleData"];
         JToken animation = data["EmitterStatic"], scale = data["ParticleScale"];
@@ -265,7 +265,7 @@ public static class LinkChargeEffectSetup
             ps.gameObject.AddComponent<ParticleEmitterSpace>();
     }
 
-    private static Material BuildMaterial(Shader shader, string effect, string stem, JObject data, string directory, Dictionary<ulong, Texture2D> textures)
+    internal static Material BuildMaterial(Shader shader, string effect, string stem, JObject data, string directory, Dictionary<ulong, Texture2D> textures)
     {
         string path = Target + "/Materials/Charge/" + effect + "/" + stem + ".mat";
         LinkEffectAssetBuilder.EnsureFolder(Path.GetDirectoryName(path));

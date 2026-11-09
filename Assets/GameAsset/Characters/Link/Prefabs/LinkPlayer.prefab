@@ -1717,11 +1717,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1731,12 +1733,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: PlayerComp
       Movement:
         SpeedRaw: 21474836480
@@ -1786,11 +1790,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1800,12 +1806,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: InputStateComp
       Movement:
         SpeedRaw: 21474836480
@@ -1855,11 +1863,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1869,12 +1879,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: PrefabComp
       Movement:
         SpeedRaw: 21474836480
@@ -1924,11 +1936,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -1938,12 +1952,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: CharacterControllerComp
       Movement:
         SpeedRaw: 21474836480
@@ -1993,11 +2009,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -2007,12 +2025,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: CapsuleColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2062,11 +2082,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -2076,12 +2098,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: WeaponComp
       Movement:
         SpeedRaw: 21474836480
@@ -2131,11 +2155,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -2145,12 +2171,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: PlayerSkillComp
       Movement:
         SpeedRaw: 21474836480
@@ -2200,11 +2228,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -2214,12 +2244,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: SkillComp
       Movement:
         SpeedRaw: 21474836480
@@ -2269,11 +2301,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -2283,12 +2317,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: PlayerMoveComp
       Movement:
         SpeedRaw: 21474836480
@@ -2338,11 +2374,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -2352,12 +2390,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: HitReactionComp
       Movement:
         SpeedRaw: 21474836480
@@ -2407,11 +2447,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -2421,12 +2463,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
     - Type: HurtboxComp
       Movement:
         SpeedRaw: 21474836480
@@ -2483,11 +2527,13 @@ MonoBehaviour:
         MoveInputThresholdRaw: 0
         LandingPredictionTimeRaw: 0
         LandingPredictionRadiusRaw: 0
+        HeavyChargeDrainPerSecondRaw: 1288490188800
       CombatState:
         MaxHealthRaw: 429496729600
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
         NodeKey: 
         LaunchNodeKey: 
         FaceSource: 1
@@ -2497,12 +2543,14 @@ MonoBehaviour:
           Key: 
           Kind: 0
           PrefabKey: 
+          ChargeStaminaRateRaw: 4294967296
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
       WeaponPickup:
         Key: 
         Kind: 0
         PrefabKey: 
+        ChargeStaminaRateRaw: 4294967296
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!114 &9157769597431774030
@@ -4389,6 +4437,242 @@ MonoBehaviour:
     Transform: {fileID: 8100487220113653283}
   - Key: SwordBlurBase
     Transform: {fileID: 4952539806926203028}
+  variants:
+  - EquipmentKey: MasterSwordIntact
+    CueKey: weapon.sword.swing
+    VariantKey: weapon.sword.swing.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntact
+    CueKey: weapon.sword.finish
+    VariantKey: weapon.sword.finish.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntact
+    CueKey: weapon.sword.spin
+    VariantKey: weapon.sword.charge.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntact
+    CueKey: weapon.sword.jump.swing
+    VariantKey: weapon.sword.jump.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntact
+    CueKey: weapon.sword.draw
+    VariantKey: weapon.sword.draw.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntact
+    CueKey: weapon.sword.sheath
+    VariantKey: weapon.sword.sheath.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntact
+    CueKey: weapon.sword.setup
+    VariantKey: weapon.sword.setup.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntensify
+    CueKey: weapon.sword.swing
+    VariantKey: weapon.sword.swing.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntensify
+    CueKey: weapon.sword.finish
+    VariantKey: weapon.sword.finish.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntensify
+    CueKey: weapon.sword.spin
+    VariantKey: weapon.sword.charge.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntensify
+    CueKey: weapon.sword.jump.swing
+    VariantKey: weapon.sword.jump.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntensify
+    CueKey: weapon.sword.draw
+    VariantKey: weapon.sword.draw.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntensify
+    CueKey: weapon.sword.sheath
+    VariantKey: weapon.sword.sheath.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntensify
+    CueKey: weapon.sword.setup
+    VariantKey: weapon.sword.setup.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordBroken
+    CueKey: weapon.sword.swing
+    VariantKey: weapon.sword.swing.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordBroken
+    CueKey: weapon.sword.finish
+    VariantKey: weapon.sword.finish.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordBroken
+    CueKey: weapon.sword.spin
+    VariantKey: weapon.sword.charge.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordBroken
+    CueKey: weapon.sword.jump.swing
+    VariantKey: weapon.sword.jump.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordBroken
+    CueKey: weapon.sword.draw
+    VariantKey: weapon.sword.draw.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordBroken
+    CueKey: weapon.sword.sheath
+    VariantKey: weapon.sword.sheath.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordBroken
+    CueKey: weapon.sword.setup
+    VariantKey: weapon.sword.setup.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: ScimitarOfTheSeven
+    CueKey: weapon.sword.swing
+    VariantKey: weapon.scimitar.swing.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: ScimitarOfTheSeven
+    CueKey: weapon.sword.finish
+    VariantKey: weapon.scimitar.finish.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: ScimitarOfTheSeven
+    CueKey: weapon.sword.spin
+    VariantKey: weapon.scimitar.charge.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: ScimitarOfTheSeven
+    CueKey: weapon.sword.jump.swing
+    VariantKey: weapon.scimitar.jump.s
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: ScimitarOfTheSeven
+    CueKey: weapon.sword.draw
+    VariantKey: weapon.scimitar.draw.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: ScimitarOfTheSeven
+    CueKey: weapon.sword.sheath
+    VariantKey: weapon.scimitar.sheath.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: ScimitarOfTheSeven
+    CueKey: weapon.sword.setup
+    VariantKey: weapon.scimitar.setup.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordIntact
+    CueKey: weapon.sword.slash
+    VariantKey: weapon.sword.slash.master
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: MasterSwordBroken
+    CueKey: weapon.sword.slash
+    VariantKey: weapon.sword.slash.broken
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: ScimitarOfTheSeven
+    CueKey: weapon.sword.slash
+    VariantKey: weapon.sword.slash.generic
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: BoulderBreaker
+    CueKey: weapon.lsword.swing
+    VariantKey: weapon.lsword.swing.m
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: BoulderBreaker
+    CueKey: weapon.lsword.finish
+    VariantKey: weapon.lsword.finish.m
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: BoulderBreaker
+    CueKey: weapon.lsword.jump
+    VariantKey: weapon.lsword.jump.m
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: BoulderBreaker
+    CueKey: weapon.lsword.charge
+    VariantKey: weapon.lsword.charge.m
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: BoulderBreaker
+    CueKey: weapon.lsword.draw
+    VariantKey: weapon.lsword.draw.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: BoulderBreaker
+    CueKey: weapon.lsword.sheath
+    VariantKey: weapon.lsword.sheath.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: BoulderBreaker
+    CueKey: weapon.lsword.setup
+    VariantKey: weapon.lsword.setup.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: LightscaleTrident
+    CueKey: weapon.spear.swing
+    VariantKey: weapon.spear.swing.l
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: LightscaleTrident
+    CueKey: weapon.spear.finish
+    VariantKey: weapon.spear.finish.l
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: LightscaleTrident
+    CueKey: weapon.spear.jump
+    VariantKey: weapon.spear.jump.l
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: LightscaleTrident
+    CueKey: weapon.spear.charge
+    VariantKey: weapon.spear.charge.l
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: LightscaleTrident
+    CueKey: weapon.spear.draw
+    VariantKey: weapon.spear.draw.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: LightscaleTrident
+    CueKey: weapon.spear.sheath
+    VariantKey: weapon.spear.sheath.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: LightscaleTrident
+    CueKey: weapon.spear.setup
+    VariantKey: weapon.spear.setup.source
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0
+  - EquipmentKey: BoulderBreaker
+    CueKey: weapon.lsword.charging
+    VariantKey: weapon.lsword.charging.stationary
+    MinPlanarSpeed: 0
+    MaxPlanarSpeed: 0.2
+  - EquipmentKey: BoulderBreaker
+    CueKey: weapon.lsword.charging
+    VariantKey: weapon.lsword.charging.moving
+    MinPlanarSpeed: 0.2
+    MaxPlanarSpeed: 0
 --- !u!114 &8804502943888268301
 MonoBehaviour:
   m_ObjectHideFlags: 0

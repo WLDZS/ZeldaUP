@@ -13,17 +13,35 @@ using Zelda.Simulation.Skills;
 [DefaultExecutionOrder(200)]
 public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
 {
+    [Serializable]
+    public struct CueVariantBinding
+    {
+        public string EquipmentKey;
+        public string CueKey;
+        public string VariantKey;
+        public float MinPlanarSpeed;
+        public float MaxPlanarSpeed;
+    }
+
     [SerializeField] private CueLibrary library;
     [SerializeField] private CueSocketBinding[] sockets = Array.Empty<CueSocketBinding>();
+    [SerializeField] private CueVariantBinding[] variants = Array.Empty<CueVariantBinding>();
     public CueLibrary Library => library;
 
     private CueBinding FindBinding(string key)
     {
-        if (key == "weapon.sword.slash")
+        string equipmentKey = Timeline != null ? Timeline.Current.WeaponKey : Actor?.Components.Get<WeaponComp>()?.Equipped?.Key;
+        var velocity = Timeline != null ? Timeline.Current.Velocity : default;
+        if (Timeline == null && Actor?.Components.Get<PlayerMoveComp>() is PlayerMoveComp movement)
+            velocity = new Vector3(movement.Velocity.X.ToFloat(), 0f, movement.Velocity.Z.ToFloat());
+        float speedSquared = velocity.x * velocity.x + velocity.z * velocity.z;
+        foreach (var variant in variants)
         {
-            string weaponKey = Timeline != null ? Timeline.Current.WeaponKey : Actor?.Components.Get<WeaponComp>()?.Equipped?.Key;
-            if (!string.IsNullOrEmpty(weaponKey) && weaponKey != "MasterSwordIntensify")
-                key = "weapon.sword.slash.normal";
+            if (variant.EquipmentKey != equipmentKey || variant.CueKey != key) continue;
+            if (speedSquared < variant.MinPlanarSpeed * variant.MinPlanarSpeed
+                || (variant.MaxPlanarSpeed > 0f && speedSquared >= variant.MaxPlanarSpeed * variant.MaxPlanarSpeed)) continue;
+            key = variant.VariantKey;
+            break;
         }
         return library == null ? null : library.Find(key);
     }

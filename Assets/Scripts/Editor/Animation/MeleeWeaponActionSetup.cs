@@ -47,11 +47,13 @@ public static class MeleeWeaponActionSetup
         var sourcePaths = AssetDatabase.FindAssets("t:AnimationClip", new[] { SourceRoot })
             .Select(AssetDatabase.GUIDToAssetPath)
             .ToDictionary(p => Path.GetFileNameWithoutExtension(p), StringComparer.Ordinal);
+        sourcePaths.Add("Equip_Sword_Off_Natural", AnimationRoot + "Clips/OneHandSword/Equip/Equip_Sword_Off_Natural.anim");
         var sources = new Dictionary<string, AnimationClip>(StringComparer.Ordinal);
         var cooked = new Dictionary<string, AnimationClip>(StringComparer.Ordinal);
         Undo.RegisterCompleteObjectUndo(new UnityEngine.Object[] { set, controller }, "接入原版近战武器动作");
         EnsureFolder(GeneratedRoot);
         AddFloat("WeaponKind");
+        EnsureLeftArmLayer();
         ValidateWeaponLayers();
         var spearMoving = BuildSpearMoving();
 
@@ -60,10 +62,15 @@ public static class MeleeWeaponActionSetup
             var original = bindings.Single(b => b.Key == action.Template);
             var binding = original;
             binding.Key = action.Key;
+            binding.WeaponKind = action.Key.StartsWith("lsword_", StringComparison.Ordinal)
+                ? Zelda.Simulation.Configs.WeaponKind.TwoHanded : action.Key.StartsWith("spear_", StringComparison.Ordinal)
+                ? Zelda.Simulation.Configs.WeaponKind.Spear : Zelda.Simulation.Configs.WeaponKind.OneHanded;
             binding.Clip = ActionClip(action);
             binding.ClipEndNormalized = 1f;
             binding.Loop = action.Loop;
             binding.EntryBlendTime = action.Template.StartsWith("sword_charge", StringComparison.Ordinal) ? .1f : original.EntryBlendTime;
+            if (action.Key.StartsWith("lsword_charge_start", StringComparison.Ordinal)) binding.EntryBlendTime = 4f / SourceFps;
+            if (action.Key == "lsword_charge_spin") binding.EntryBlendTime = 0f;
             binding.MovingState = binding.AfterMovingState = "";
             binding.MovingLayer = 0;
             binding.MovingLoopCycles = binding.AfterMovingLoopCycles = binding.MovingInputThreshold = 0f;
@@ -102,6 +109,7 @@ public static class MeleeWeaponActionSetup
 
         WrapHolding(set.WeaponIdleState, false);
         WrapHolding(set.WeaponMovingState, true);
+        SynchronizeWeaponMotions();
         set.SkillAnimations = bindings.ToArray();
         CharacterAnimSetEditor.SynchronizeClips(set);
         set.Validate();
@@ -253,7 +261,7 @@ public static class MeleeWeaponActionSetup
 
         void ValidateWeaponLayers()
         {
-            // 原 AS「両腕」：两锁骨=1、Spine_1=.125、Spine_2=.25；当前分层精确保留这些权重。
+            // 原 AS 两臂与单手右臂的差异由独立左臂层表达，不改变已接受的单手遮罩。
             foreach (var expected in new[] { ("WeaponUpper", 1f), ("WeaponSpine1", .125f), ("WeaponSpine2", .25f) })
             {
                 var weight = set.WeaponLayerWeights.Single(w => w.Layer == expected.Item1);
@@ -261,6 +269,72 @@ public static class MeleeWeaponActionSetup
                 if (weight.HoldWeight != expected.Item2 || layer.avatarMask == null)
                     throw new InvalidDataException("现有持武器遮罩/权重与原版契约不符：" + expected.Item1);
             }
+            foreach (string name in new[] { "WeaponUpper", "WeaponLeft" })
+            {
+                var mask = controller.layers.Single(l => l.name == name).avatarMask;
+                bool left = name == "WeaponLeft";
+                for (int i = 0; i < mask.transformCount; i++)
+                {
+                    string path = mask.GetTransformPath(i);
+                    bool expected = path.Split('/').Contains(left ? "Clavicle_L" : "Clavicle_R");
+                    if (mask.GetTransformActive(i) != expected)
+                        throw new InvalidDataException("武器手臂遮罩与原骨组不符：" + name + " / " + path);
+                }
+            }
+        }
+
+        void SynchronizeWeaponMotions()
+        {
+            // syncedLayerIndex只共享状态拓扑；Motion仍须显式写入同步层的覆盖表。
+            // 直接更新覆盖引用，避免SetStateEffectiveMotion销毁主层共享的BlendTree。
+            var layers = controller.layers;
+            var configured = new HashSet<string>(set.WeaponLayerWeights.Select(w => w.Layer), StringComparer.Ordinal);
+            for (int i = 0; i < layers.Length; i++)
+            {
+                if (!configured.Contains(layers[i].name) || layers[i].syncedLayerIndex < 0) continue;
+                int source = layers[i].syncedLayerIndex;
+                while (layers[source].syncedLayerIndex >= 0) source = layers[source].syncedLayerIndex;
+                foreach (var child in layers[source].stateMachine.states)
+                    layers[i].SetOverrideMotion(child.state, child.state.motion);
+            }
+            controller.layers = layers;
+        }
+
+        void EnsureLeftArmLayer()
+        {
+            const string name = "WeaponLeft";
+            const string path = AnimationRoot + "Controller/Link_WeaponLeft.mask";
+            var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(path);
+            if (mask == null)
+            {
+                mask = UnityEngine.Object.Instantiate(controller.layers.Single(l => l.name == set.WeaponLayer).avatarMask);
+                mask.name = "Link_WeaponLeft";
+                AssetDatabase.CreateAsset(mask, path);
+                Undo.RegisterCreatedObjectUndo(mask, "补齐双手武器左臂遮罩");
+            }
+            else Undo.RegisterCompleteObjectUndo(mask, "更新双手武器左臂遮罩");
+            for (int i = 0; i < mask.transformCount; i++)
+                mask.SetTransformActive(i, mask.GetTransformPath(i).Split('/').Contains("Clavicle_L"));
+            EditorUtility.SetDirty(mask);
+            AssetDatabase.SaveAssetIfDirty(mask);
+            if (!controller.layers.Any(l => l.name == name)) controller.AddLayer(name);
+            var layers = controller.layers;
+            var index = Array.FindIndex(layers, l => l.name == name);
+            layers[index].avatarMask = mask;
+            layers[index].syncedLayerIndex = Array.FindIndex(layers, l => l.name == set.WeaponLayer);
+            layers[index].syncedLayerAffectsTiming = false;
+            layers[index].defaultWeight = 0f;
+            layers[index].blendingMode = AnimatorLayerBlendingMode.Override;
+            controller.layers = layers;
+            var weights = set.WeaponLayerWeights.ToList();
+            var binding = new CharacterAnimSet.WeaponLayerWeight
+            {
+                Layer = name, HoldWeight = 1f, SkillWeight = 1f,
+                Kinds = new[] { Zelda.Simulation.Configs.WeaponKind.TwoHanded, Zelda.Simulation.Configs.WeaponKind.Spear }
+            };
+            int configured = weights.FindIndex(w => w.Layer == name);
+            if (configured < 0) weights.Add(binding); else weights[configured] = binding;
+            set.WeaponLayerWeights = weights.ToArray();
         }
     }
 
@@ -363,11 +437,14 @@ public static class MeleeWeaponActionSetup
 
     static Action[] Actions() => new[]
     {
+        new Action("sword_sheath", "sword_draw", false, false, new Segment("Equip_Sword_Off_Natural", 0f, 13f, 1f)),
         new Action("lsword_draw", "sword_draw", false, false, new Segment("Equip_Lsword_On_Natural", 0f, 32f, 1f)),
         new Action("lsword_draw_run", "sword_draw_run", false, false, new Segment("Equip_Lsword_On_Run", 0f, 32f, 1f)),
+        new Action("lsword_sheath", "sword_draw", false, false, new Segment("Equip_Lsword_Off_Natural", 0f, 13f, 1f)),
         new Action("lsword_sheath_run", "sword_sheath_run", false, false, new Segment("Equip_Lsword_Off_Run", 0f, 13f, 1f)),
         new Action("spear_draw", "sword_draw", false, false, new Segment("Equip_Spear_On_Natural", 0f, 32f, 1f)),
         new Action("spear_draw_run", "sword_draw_run", false, false, new Segment("Equip_Spear_On_Run", 0f, 32f, 1f)),
+        new Action("spear_sheath", "sword_draw", false, false, new Segment("Equip_Spear_Off_Natural", 0f, 13f, 1f)),
         new Action("spear_sheath_run", "sword_sheath_run", false, false, new Segment("Equip_Spear_Off_Run", 0f, 13f, 1f)),
         new Action("lsword_attack_01", "sword_attack_01", false, false, new Segment("Lsword_Attack_S1", 9f, 60f, 1f)),
         new Action("lsword_attack_02", "sword_attack_01", false, false, new Segment("Lsword_Attack_SF", 0f, 60f, 1f)),
@@ -382,6 +459,7 @@ public static class MeleeWeaponActionSetup
         new Action("lsword_charge_start_attack_02", "sword_charge_start", false, false, new Segment("Lsword_Charge", 0f, 60f, 1f), new Segment("Lsword_Charge_Wait", 0f, 2f, 1f)),
         new Action("lsword_charge_spin", "sword_charge_wait", true, false, new Segment("Lsword_Charge_Wait", 2f, 12f, 1f), new Segment("Lsword_Charge_Wait", 0f, 2f, 1f)),
         new Action("lsword_charge_finish", "sword_charge_release", false, false, new Segment("Lsword_Attack_Charge", 0f, 45f, 1f)),
+        new Action("lsword_charge_tired", "sword_charge_release", false, false, new Segment("Lsword_Attack_Charge_Tired", 22f, 75f, 1f)),
         new Action("spear_charge_start", "sword_charge_start", false, true, new Segment("Spear_Charge", 0f, 30f, 1f)),
         new Action("spear_charge_start_attack_02", "sword_charge_start", false, true, new Segment("Spear_Charge_S2", 0f, 30f, 1f)),
         new Action("spear_charge_start_attack_03", "sword_charge_start", false, true, new Segment("Spear_Charge_S2", 0f, 30f, 1f)),

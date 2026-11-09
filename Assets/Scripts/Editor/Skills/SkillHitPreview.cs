@@ -320,7 +320,7 @@ namespace Zelda.Editor.Skills
                     float end = b.ClipEndNormalized <= 0 ? 1f : b.ClipEndNormalized;
                     NormalizedPhase = Mathf.Clamp01(phase) * end;
                     if (b.Layer == 0) clip.SampleAnimation(animator.gameObject, NormalizedPhase.Value * clip.length);
-                    else SampleUpperBody(selectedSet, b.Layer, clip, NormalizedPhase.Value * clip.length);
+                    else SampleUpperBody(selectedSet, b.Layer, b.WeaponKind, clip, NormalizedPhase.Value * clip.length);
                 }
             }
             // 按模块配置顺序与运行时一致，后一个活动 Move 覆盖前一个当 Tick 指令。
@@ -331,9 +331,14 @@ namespace Zelda.Editor.Skills
                         Fix64.FromRaw(m.EndSpeedRaw), m.AllowTurn, m.InputDriven,
                         Fix64.FromRaw(m.InputDeadZoneRaw), Fix64.FromRaw(m.InputFullScaleRaw),
                         Fix64.FromRaw(m.JumpHeightRaw), m.PreserveVelocity,
-                        Fix64.FromRaw(m.EntrySpeedThresholdRaw))).ToArray();
+                        Fix64.FromRaw(m.EntrySpeedThresholdRaw), m.InputMagnitudeSquared,
+                        Fix64.FromRaw(m.InputAccelerationRaw), Fix64.FromRaw(m.InputDecelerationRaw),
+                        m.SpeedSamplesRaw, Fix64.FromRaw(m.EntrySpeedScaleRaw), m.FaceInputOnStart)).ToArray();
                 Fix64 distance = Fix64.Zero;
                 Fix64 height = Fix64.Zero, vertical = Fix64.Zero;
+                Fix64 previousSpeed = Fix64.Zero;
+                var inputSpeeds = new Fix64[moves.Length];
+                var entryScales = Enumerable.Repeat(Fix64.One, moves.Length).ToArray();
                 var movement = moves.Any(m => m.JumpHeight > Fix64.Zero) && profile.ActorConfig != null
                     ? JsonUtility.FromJson<ActorConfig>(profile.ActorConfig.text).Components
                         .FirstOrDefault(c => c.Type == nameof(PlayerComp))?.Player?.Movement : null;
@@ -344,14 +349,35 @@ namespace Zelda.Editor.Skills
                 for (int t = 0; t <= last; t++)
                 {
                     Fix64 speed = Fix64.Zero;
-                    foreach (var move in moves)
+                    for (int i = 0; i < moves.Length; i++)
+                    {
+                        var move = moves[i];
                         if (t >= move.StartTick && t < move.EndTick)
                         {
-                            speed = move.InputDriven || move.PreserveVelocity ? Fix64.Zero : move.GetSpeed(t - move.StartTick);
+                            if (t == move.StartTick)
+                            {
+                                inputSpeeds[i] = previousSpeed;
+                                entryScales[i] = move.EntrySpeedScale > Fix64.Zero ? previousSpeed / move.EntrySpeedScale : Fix64.One;
+                            }
+                            speed = move.InputDriven || move.PreserveVelocity ? Fix64.Zero
+                                : move.GetSpeed(t - move.StartTick) * entryScales[i];
+                            if (move.InputDriven && move.InputMagnitudeSquared)
+                            {
+                                // 新输入响应按全幅前向示例采样；未提供跨技能历史时入口速度为0。
+                                Fix64 target = move.GetSpeed(t - move.StartTick) * entryScales[i];
+                                Fix64 rate = target > inputSpeeds[i] ? move.InputAcceleration : move.InputDeceleration;
+                                Fix64 change = rate * step;
+                                Fix64 difference = target >= inputSpeeds[i] ? target - inputSpeeds[i] : inputSpeeds[i] - target;
+                                if (rate == Fix64.Zero || difference <= change) inputSpeeds[i] = target;
+                                else inputSpeeds[i] += target > inputSpeeds[i] ? change : -change;
+                                speed = inputSpeeds[i];
+                            }
                             if (t == move.StartTick && move.JumpHeight > Fix64.Zero)
                                 vertical = Fix64.Sqrt(Fix64.FromInt(2) * gravity * move.JumpHeight);
                         }
+                    }
                     distance += speed * step;
+                    previousSpeed = speed;
                     if (movement != null && (vertical != Fix64.Zero || height > Fix64.Zero))
                     {
                         vertical -= gravity * step;
@@ -377,7 +403,7 @@ namespace Zelda.Editor.Skills
                 if (!anchors.ContainsKey(item.Binding.AnchorPath ?? "")) Status = "受击挂点不存在：" + item.Binding.AnchorPath;
         }
 
-        private void SampleUpperBody(CharacterAnimSet set, int skillLayer, AnimationClip clip, float time)
+        private void SampleUpperBody(CharacterAnimSet set, int skillLayer, WeaponKind kind, AnimationClip clip, float time)
         {
             if (profile.ReferenceClip == null) { Status = "上身动画需要配置参考动画作为固定底层。"; return; }
             var controller = set.BaseController as AnimatorController;
@@ -386,7 +412,13 @@ namespace Zelda.Editor.Skills
             var layers = controller.layers;
             var matching = new List<int>();
             for (int i = 1; i < layers.Length; i++)
-                if (i == skillLayer || layers[i].syncedLayerIndex == skillLayer) matching.Add(i);
+            {
+                if (i != skillLayer && layers[i].syncedLayerIndex != skillLayer) continue;
+                var configured = (set.WeaponLayerWeights ?? Array.Empty<CharacterAnimSet.WeaponLayerWeight>())
+                    .FirstOrDefault(w => w.Layer == layers[i].name);
+                if (configured.Kinds is { Length: > 0 } kinds && Array.IndexOf(kinds, kind) < 0) continue;
+                matching.Add(i);
+            }
             if (matching.Any(i => layers[i].avatarMask == null))
             { Status = "上身动画层缺少 Avatar Mask，无法烘焙。"; return; }
             var graph = PlayableGraph.Create("SkillPreviewUpperBody");

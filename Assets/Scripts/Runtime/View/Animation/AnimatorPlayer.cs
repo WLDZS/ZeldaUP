@@ -46,6 +46,8 @@ public sealed class AnimatorPlayer : IDisposable
     {
         public int Index;
         public float Hold, Skill, Weight, From, Target;
+        public Zelda.Simulation.Configs.WeaponKind[] Kinds;
+        public bool AppliesToKind = true;
     }
 
     private readonly struct SkillPlayback
@@ -132,7 +134,8 @@ public sealed class AnimatorPlayer : IDisposable
                 int index = animator.GetLayerIndex(binding.Layer);
                 if (index <= 0)
                     throw new InvalidOperationException($"武器动画层不存在或为基础层：{binding.Layer}。");
-                weaponLayers[i] = new WeaponLayerState { Index = index, Hold = binding.HoldWeight, Skill = binding.SkillWeight };
+                weaponLayers[i] = new WeaponLayerState
+                { Index = index, Hold = binding.HoldWeight, Skill = binding.SkillWeight, Kinds = binding.Kinds };
             }
             upperEmptyId = Animator.StringToHash(settings.WeaponEmptyState ?? "");
             upperIdleId = Animator.StringToHash(settings.WeaponIdleState ?? "");
@@ -224,6 +227,8 @@ public sealed class AnimatorPlayer : IDisposable
         animator.SetBool(WeaponDrawnId, drawn);
         animator.SetFloat(WeaponMoveAmountId, Mathf.Clamp01(moveAmount));
         animator.SetFloat(WeaponKindId, (float)kind);
+        foreach (var layer in weaponLayers)
+            layer.AppliesToKind = layer.Kinds == null || layer.Kinds.Length == 0 || Array.IndexOf(layer.Kinds, kind) >= 0;
     }
 
     /// <summary>各状态使用独立相位，回滚可定位进度，同时允许离开的状态完成混合。</summary>
@@ -262,7 +267,7 @@ public sealed class AnimatorPlayer : IDisposable
             bool changed = false;
             foreach (WeaponLayerState layer in weaponLayers)
             {
-                float target = fullBody ? 0f : upper ? layer.Skill : weaponDrawn ? layer.Hold : 0f;
+                float target = fullBody || !layer.AppliesToKind ? 0f : upper ? layer.Skill : weaponDrawn ? layer.Hold : 0f;
                 if (target != layer.Target) changed = true;
             }
             if (changed)
@@ -270,7 +275,7 @@ public sealed class AnimatorPlayer : IDisposable
                 foreach (WeaponLayerState layer in weaponLayers)
                 {
                     layer.From = layer.Weight;
-                    layer.Target = fullBody ? 0f : upper ? layer.Skill : weaponDrawn ? layer.Hold : 0f;
+                    layer.Target = fullBody || !layer.AppliesToKind ? 0f : upper ? layer.Skill : weaponDrawn ? layer.Hold : 0f;
                 }
                 upperWeightElapsed = 0f;
                 upperWeightDuration = duration;

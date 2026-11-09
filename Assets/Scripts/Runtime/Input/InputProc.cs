@@ -22,6 +22,7 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
     private long jumpSequence;
     private long attackSequence;
     private long interactSequence;
+    private long sheathSequence;
     private bool blockHeldAttack;
     private int clearedFrame = -1;
 
@@ -64,11 +65,12 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         {
             ClearLocalInput();
             return new PlayerMove(playerId, Fix64.Zero, Fix64.Zero, jumpSequence: jumpSequence, attackSequence: attackSequence,
-                interactSequence: interactSequence);
+                interactSequence: interactSequence, sheathSequence: sheathSequence);
         }
         if (reader.AttackPressed) RequestAttack(reader);
         if (reader.JumpPressed) RequestJump(reader);
         if (reader.InteractPressed) RequestInteract(reader);
+        if (reader.SheathPressed) RequestSheath(reader);
         bool attackHeld = reader.AttackHeld;
         if (!attackHeld) blockHeldAttack = false;
         return CreateMove(reader.MoveInput, reader.RunPressed || reader.MoveUsesAnalog, movementForward,
@@ -88,8 +90,9 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         jumpSequence = System.Math.Max(jumpSequence, inputState.JumpSequence);
         attackSequence = System.Math.Max(attackSequence, inputState.AttackSequence);
         interactSequence = System.Math.Max(interactSequence, inputState.InteractSequence);
+        sheathSequence = System.Math.Max(sheathSequence, inputState.SheathSequence);
         return new PlayerMove(playerId, fixedDirection.X, fixedDirection.Z, runPressed, jumpSequence, attackSequence,
-            attackHeld: attackHeld, interactSequence: interactSequence);
+            attackHeld: attackHeld, interactSequence: interactSequence, sheathSequence: sheathSequence);
     }
 
     /// <summary>键盘、手柄和触屏按钮共用的跳跃入口；序号保留到后续逻辑帧消费。</summary>
@@ -114,11 +117,19 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         interactSequence = checked(System.Math.Max(interactSequence, inputState.InteractSequence) + 1);
     }
 
+    /// <summary>键盘与后续UI共用的独立收刀请求，不复用攻击或拾取序号。</summary>
+    internal void RequestSheath(PlayerInputReader source)
+    {
+        if (reader != source || inputState == null || !source.CanReadInput || Time.frameCount == clearedFrame) return;
+        sheathSequence = checked(System.Math.Max(sheathSequence, inputState.SheathSequence) + 1);
+    }
+
     public void ClearLocalInput()
     {
         jumpSequence = inputState?.JumpSequence ?? 0;
         attackSequence = inputState?.AttackSequence ?? 0;
         interactSequence = inputState?.InteractSequence ?? 0;
+        sheathSequence = inputState?.SheathSequence ?? 0;
         // 换角色或清理输入后，仍按住的旧触点必须先松手，不能继承为新角色的蓄力。
         blockHeldAttack = true;
         clearedFrame = Time.frameCount;

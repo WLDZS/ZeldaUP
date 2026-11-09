@@ -166,7 +166,6 @@ namespace Zelda.Editor.Characters
             try
             {
                 Transform hand = Unique(root.transform, "Weapon_R");
-                Transform pod = Unique(root.transform, "Pod_A");
                 var view = root.GetComponent<PlayerAnimView>();
                 SerializedObject serialized = view == null ? null : new SerializedObject(view);
                 SerializedProperty bindings = serialized?.FindProperty("weapons");
@@ -183,7 +182,7 @@ namespace Zelda.Editor.Characters
                         socket = new GameObject(socketName).transform;
                         SceneManager.MoveGameObjectToScene(socket.gameObject, root.scene);
                     }
-                    socket.SetParent(pod, false);
+                    socket.SetParent(Unique(root.transform, (string)row["storedBone"]), false);
                     Vector3 position = Vector(row["sourceTranslation"]);
                     Vector3 degrees = Vector(row["sourceRotationDegrees"]);
                     Quaternion sourceRotation = Quaternion.AngleAxis(degrees.z, Vector3.forward)

@@ -26,6 +26,8 @@ public sealed class CharacterAnimSet : ScriptableObject
         public AnimationClip Clip;
         [Min(0), InspectorName("控制器层")]
         public int Layer;
+        [InspectorName("预览武器类型"), Tooltip("用于编辑器按同一武器层限制采样，运行时仍读取角色装备。")]
+        public Zelda.Simulation.Configs.WeaponKind WeaponKind;
         [Range(0f, 1f), InspectorName("片段结束进度"), Tooltip("0 使用完整片段；其他值按此比例截取末尾。")]
         public float ClipEndNormalized;
         [Min(0f), InspectorName("进入混合时间 (s)"), Tooltip("从其他技能状态进入时使用；零为直接切换。回滚定位仍直接恢复相位。")]
@@ -55,6 +57,8 @@ public sealed class CharacterAnimSet : ScriptableObject
         public float HoldWeight;
         [Range(0f, 1f), InspectorName("技能权重")]
         public float SkillWeight;
+        [InspectorName("适用武器类型"), Tooltip("为空时用于全部武器类型；可让额外肢体层只参与指定类型的姿态。")]
+        public Zelda.Simulation.Configs.WeaponKind[] Kinds;
     }
 
     [InspectorName("基础动画控制器")]
@@ -160,9 +164,14 @@ public sealed class CharacterAnimSet : ScriptableObject
 
         var weaponLayers = new HashSet<string>(StringComparer.Ordinal);
         foreach (WeaponLayerWeight layer in WeaponLayerWeights ?? Array.Empty<WeaponLayerWeight>())
+        {
             if (string.IsNullOrWhiteSpace(layer.Layer) || !weaponLayers.Add(layer.Layer)
                 || !UnitWeight(layer.HoldWeight) || !UnitWeight(layer.SkillWeight))
                 throw new InvalidOperationException($"动画配置 {name} 的武器层名称或权重无效。");
+            foreach (var kind in layer.Kinds ?? Array.Empty<Zelda.Simulation.Configs.WeaponKind>())
+                if (!Enum.IsDefined(typeof(Zelda.Simulation.Configs.WeaponKind), kind))
+                    throw new InvalidOperationException($"动画配置 {name} 的武器层类型无效。");
+        }
         if (!string.IsNullOrEmpty(WeaponLayer))
         {
             if (string.IsNullOrWhiteSpace(WeaponLayer) || !weaponLayers.Contains(WeaponLayer)

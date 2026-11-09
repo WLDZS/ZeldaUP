@@ -33,6 +33,7 @@ public sealed class PlayerInputReader : MonoBehaviour
     internal bool RunPressed => runAction.IsPressed();
     internal bool JumpPressed => jumpAction.WasPressedThisFrame();
     internal bool InteractPressed => Keyboard.current?.eKey.wasPressedThisFrame == true;
+    internal bool SheathPressed => Keyboard.current?.xKey.wasPressedThisFrame == true;
     internal bool AttackHeld => mouseAttackHeld || (mobileControls != null && mobileControls.AttackHeld);
     internal bool CanReadInput => isActiveAndEnabled && Application.isFocused && !paused && rootProc.Root.IsRunning;
     internal bool AttackPressed
@@ -159,6 +160,7 @@ public sealed class PlayerInputReader : MonoBehaviour
     internal void RequestJump() => rootProc.Root.Input.RequestJump(this);
 
     public void RequestInteract() => rootProc.Root.Input.RequestInteract(this);
+    public void RequestSheath() => rootProc.Root.Input.RequestSheath(this);
 
     private void ClearDeviceInput()
     {

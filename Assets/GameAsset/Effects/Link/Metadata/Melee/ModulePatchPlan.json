@@ -1,0 +1,1889 @@
+{
+  "modulesBySkill": {
+    "lsword_draw": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.lsword.draw",
+        "Loop": false
+      }
+    ],
+    "lsword_draw_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.lsword.draw",
+        "Loop": false
+      }
+    ],
+    "lsword_sheath_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 5,
+        "EndTick": 6,
+        "CueKey": "weapon.lsword.sheath",
+        "Loop": false
+      }
+    ],
+    "lsword_sheath": [
+      {
+        "Type": "Audio",
+        "StartTick": 5,
+        "EndTick": 6,
+        "CueKey": "weapon.lsword.sheath",
+        "Loop": false
+      }
+    ],
+    "spear_draw": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.draw",
+        "Loop": false
+      }
+    ],
+    "spear_draw_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.draw",
+        "Loop": false
+      }
+    ],
+    "spear_sheath_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 5,
+        "EndTick": 6,
+        "CueKey": "weapon.spear.sheath",
+        "Loop": false
+      }
+    ],
+    "spear_sheath": [
+      {
+        "Type": "Audio",
+        "StartTick": 5,
+        "EndTick": 6,
+        "CueKey": "weapon.spear.sheath",
+        "Loop": false
+      }
+    ],
+    "sword_sheath": [
+      {
+        "Type": "Audio",
+        "StartTick": 5,
+        "EndTick": 6,
+        "CueKey": "weapon.sword.sheath",
+        "Loop": false
+      }
+    ],
+    "lsword_attack_01": [
+      {
+        "Type": "Audio",
+        "StartTick": 15,
+        "EndTick": 16,
+        "CueKey": "weapon.lsword.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 13,
+        "EndTick": 28,
+        "CueKey": "weapon.lsword.slash",
+        "Loop": true
+      }
+    ],
+    "lsword_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 24,
+        "EndTick": 25,
+        "CueKey": "weapon.lsword.finish",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 22,
+        "EndTick": 43,
+        "CueKey": "weapon.lsword.slash",
+        "Loop": true
+      }
+    ],
+    "lsword_attack_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.lsword.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 32,
+        "CueKey": "weapon.lsword.slash",
+        "Loop": true
+      }
+    ],
+    "spear_attack_01": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "spear_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "spear_attack_03": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "spear_attack_04": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "spear_attack_05": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "weapon.spear.finish",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "spear_attack_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 7,
+        "EndTick": 8,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 7,
+        "EndTick": 8,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_start": [
+      {
+        "Type": "Audio",
+        "StartTick": 96,
+        "EndTick": 97,
+        "CueKey": "weapon.lsword.charging",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 128,
+        "EndTick": 129,
+        "CueKey": "weapon.lsword.charging",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_start_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 96,
+        "EndTick": 97,
+        "CueKey": "weapon.lsword.charging",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 128,
+        "EndTick": 129,
+        "CueKey": "weapon.lsword.charging",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_spin": [
+      {
+        "Type": "Audio",
+        "StartTick": 22,
+        "EndTick": 23,
+        "CueKey": "weapon.lsword.charging",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_finish": [
+      {
+        "Type": "Audio",
+        "StartTick": 24,
+        "EndTick": 25,
+        "CueKey": "weapon.lsword.charge",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 32,
+        "CueKey": "weapon.lsword.slash",
+        "Loop": true
+      }
+    ],
+    "lsword_charge_tired": [
+      {
+        "Type": "Audio",
+        "StartTick": 22,
+        "EndTick": 23,
+        "CueKey": "weapon.lsword.charge",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 20,
+        "EndTick": 32,
+        "CueKey": "weapon.lsword.slash",
+        "Loop": true
+      }
+    ],
+    "spear_charge_start": [
+      {
+        "Type": "Audio",
+        "StartTick": 5,
+        "EndTick": 6,
+        "CueKey": "weapon.spear.setup",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 28,
+        "EndTick": 29,
+        "CueKey": "weapon.spear.setup",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.charge.1",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.charge.level.1",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 5,
+        "EndTick": 6,
+        "CueKey": "weapon.spear.setup",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 28,
+        "EndTick": 29,
+        "CueKey": "weapon.spear.setup",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.charge.1",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.charge.level.1",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start_attack_03": [
+      {
+        "Type": "Audio",
+        "StartTick": 5,
+        "EndTick": 6,
+        "CueKey": "weapon.spear.setup",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 28,
+        "EndTick": 29,
+        "CueKey": "weapon.spear.setup",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.charge.1",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.charge.level.1",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start_attack_04": [
+      {
+        "Type": "Audio",
+        "StartTick": 5,
+        "EndTick": 6,
+        "CueKey": "weapon.spear.setup",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 28,
+        "EndTick": 29,
+        "CueKey": "weapon.spear.setup",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.charge.1",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.charge.level.1",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start_attack_05": [
+      {
+        "Type": "Audio",
+        "StartTick": 5,
+        "EndTick": 6,
+        "CueKey": "weapon.spear.setup",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 32,
+        "EndTick": 33,
+        "CueKey": "weapon.spear.setup",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "weapon.spear.charge.1",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "weapon.spear.charge.level.1",
+        "Loop": false
+      }
+    ],
+    "spear_charge_rush_1": [
+      {
+        "Type": "Audio",
+        "StartTick": 9,
+        "EndTick": 10,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 41,
+        "EndTick": 42,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 9,
+        "EndTick": 10,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 41,
+        "EndTick": 42,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "spear_charge_rush_2": [
+      {
+        "Type": "Audio",
+        "StartTick": 9,
+        "EndTick": 10,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 41,
+        "EndTick": 42,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 52,
+        "EndTick": 53,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 62,
+        "EndTick": 63,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 73,
+        "EndTick": 74,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 84,
+        "EndTick": 85,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 9,
+        "EndTick": 10,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 41,
+        "EndTick": 42,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 52,
+        "EndTick": 53,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 62,
+        "EndTick": 63,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 73,
+        "EndTick": 74,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 84,
+        "EndTick": 85,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "spear_charge_rush_3": [
+      {
+        "Type": "Audio",
+        "StartTick": 9,
+        "EndTick": 10,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 41,
+        "EndTick": 42,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 52,
+        "EndTick": 53,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 62,
+        "EndTick": 63,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 73,
+        "EndTick": 74,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 84,
+        "EndTick": 85,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 94,
+        "EndTick": 95,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 105,
+        "EndTick": 106,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 116,
+        "EndTick": 117,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 126,
+        "EndTick": 127,
+        "CueKey": "weapon.spear.swing",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 9,
+        "EndTick": 10,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 41,
+        "EndTick": 42,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 52,
+        "EndTick": 53,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 62,
+        "EndTick": 63,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 73,
+        "EndTick": 74,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 84,
+        "EndTick": 85,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 94,
+        "EndTick": 95,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 105,
+        "EndTick": 106,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 116,
+        "EndTick": 117,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 126,
+        "EndTick": 127,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "spear_charge_finish": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "weapon.spear.finish",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "lsword_jump_start": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.lsword.jump",
+        "Loop": false
+      }
+    ],
+    "lsword_jump_dive": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.lsword.jump",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 47,
+        "CueKey": "weapon.lsword.slash",
+        "Loop": true
+      }
+    ],
+    "lsword_jump_loop": [
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 52,
+        "CueKey": "weapon.lsword.slash",
+        "Loop": true
+      }
+    ],
+    "lsword_jump_land": [
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 7,
+        "CueKey": "weapon.lsword.slash",
+        "Loop": true
+      }
+    ],
+    "spear_jump_dive": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.jump",
+        "Loop": false
+      },
+      {
+        "Type": "Vfx",
+        "StartTick": 4,
+        "EndTick": 5,
+        "CueKey": "weapon.spear.thrust",
+        "Loop": false
+      }
+    ],
+    "spear_charge_wait": [
+      {
+        "Type": "Vfx",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.charge.2",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "weapon.spear.charge.level.2",
+        "Loop": false
+      }
+    ],
+    "spear_charge_wait_sf": [
+      {
+        "Type": "Vfx",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "weapon.spear.charge.2",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "weapon.spear.charge.level.2",
+        "Loop": false
+      }
+    ],
+    "spear_charge_full": [
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.charge.3",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.charge.level.3",
+        "Loop": false
+      }
+    ],
+    "spear_charge_full_sf": [
+      {
+        "Type": "Vfx",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.charge.3",
+        "Loop": false
+      },
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "weapon.spear.charge.level.3",
+        "Loop": false
+      }
+    ]
+  },
+  "sourceEvents": [
+    {
+      "skill": "lsword_draw",
+      "source": "Equip_Lsword_On_Natural",
+      "event": {
+        "node": 1072,
+        "eventNode": 334,
+        "sourceFrame": 0.0,
+        "parameters": [
+          11,
+          0
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.lsword.draw"
+    },
+    {
+      "skill": "lsword_draw_run",
+      "source": "Equip_Lsword_On_Run",
+      "event": {
+        "node": 1077,
+        "eventNode": 629,
+        "sourceFrame": 0.0,
+        "parameters": [
+          11,
+          0
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.lsword.draw"
+    },
+    {
+      "skill": "lsword_sheath_run",
+      "source": "Equip_Lsword_Off_Run",
+      "event": {
+        "node": 1262,
+        "eventNode": 192,
+        "sourceFrame": 2.0,
+        "parameters": [
+          12,
+          0
+        ]
+      },
+      "localFrame": 2.0,
+      "cue": "weapon.lsword.sheath"
+    },
+    {
+      "skill": "lsword_sheath",
+      "source": "Equip_Lsword_Off_Natural",
+      "event": {
+        "node": 1252,
+        "eventNode": 950,
+        "sourceFrame": 2.0,
+        "parameters": [
+          12,
+          0
+        ]
+      },
+      "localFrame": 2.0,
+      "cue": "weapon.lsword.sheath"
+    },
+    {
+      "skill": "spear_draw",
+      "source": "Equip_Spear_On_Natural",
+      "event": {
+        "node": 1073,
+        "eventNode": 334,
+        "sourceFrame": 0.0,
+        "parameters": [
+          11,
+          0
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.spear.draw"
+    },
+    {
+      "skill": "spear_draw_run",
+      "source": "Equip_Spear_On_Run",
+      "event": {
+        "node": 1078,
+        "eventNode": 629,
+        "sourceFrame": 0.0,
+        "parameters": [
+          11,
+          0
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.spear.draw"
+    },
+    {
+      "skill": "spear_sheath_run",
+      "source": "Equip_Spear_Off_Run",
+      "event": {
+        "node": 1263,
+        "eventNode": 192,
+        "sourceFrame": 2.0,
+        "parameters": [
+          12,
+          0
+        ]
+      },
+      "localFrame": 2.0,
+      "cue": "weapon.spear.sheath"
+    },
+    {
+      "skill": "spear_sheath",
+      "source": "Equip_Spear_Off_Natural",
+      "event": {
+        "node": 1253,
+        "eventNode": 950,
+        "sourceFrame": 2.0,
+        "parameters": [
+          12,
+          0
+        ]
+      },
+      "localFrame": 2.0,
+      "cue": "weapon.spear.sheath"
+    },
+    {
+      "skill": "sword_sheath",
+      "source": "Equip_Sword_Off_Natural",
+      "event": {
+        "node": 1243,
+        "eventNode": 950,
+        "sourceFrame": 2.0,
+        "parameters": [
+          12,
+          0
+        ]
+      },
+      "localFrame": 2.0,
+      "cue": "weapon.sword.sheath"
+    },
+    {
+      "skill": "lsword_attack_01",
+      "source": "Lsword_Attack_S1",
+      "event": {
+        "node": 1013,
+        "eventNode": 177,
+        "sourceFrame": 16.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 7.0,
+      "cue": "weapon.lsword.swing"
+    },
+    {
+      "skill": "lsword_attack_02",
+      "source": "Lsword_Attack_SF",
+      "event": {
+        "node": 2556,
+        "eventNode": 16,
+        "sourceFrame": 11.0,
+        "parameters": [
+          3,
+          0
+        ]
+      },
+      "localFrame": 11.0,
+      "cue": "weapon.lsword.finish"
+    },
+    {
+      "skill": "lsword_attack_run",
+      "source": "Lsword_Attack_Dash",
+      "event": {
+        "node": 3747,
+        "eventNode": 710,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.lsword.swing"
+    },
+    {
+      "skill": "spear_attack_01",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_attack_02",
+      "source": "Spear_Attack_S2",
+      "event": {
+        "node": 2510,
+        "eventNode": 791,
+        "sourceFrame": 0.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_attack_03",
+      "source": "Spear_Attack_S2",
+      "event": {
+        "node": 2510,
+        "eventNode": 791,
+        "sourceFrame": 0.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_attack_04",
+      "source": "Spear_Attack_S2",
+      "event": {
+        "node": 2510,
+        "eventNode": 791,
+        "sourceFrame": 0.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_attack_05",
+      "source": "Spear_Attack_SF",
+      "event": {
+        "node": 2493,
+        "eventNode": 233,
+        "sourceFrame": 6.0,
+        "parameters": [
+          3,
+          0
+        ]
+      },
+      "localFrame": 6.0,
+      "cue": "weapon.spear.finish"
+    },
+    {
+      "skill": "spear_attack_run",
+      "source": "Spear_Attack_Dash",
+      "event": {
+        "node": 3746,
+        "eventNode": 574,
+        "sourceFrame": 3.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 3.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "lsword_charge_start",
+      "source": "Lsword_Charge",
+      "event": {
+        "node": 2614,
+        "eventNode": 197,
+        "sourceFrame": 45.0,
+        "parameters": [
+          6,
+          0
+        ]
+      },
+      "localFrame": 45.0,
+      "cue": "weapon.lsword.charging"
+    },
+    {
+      "skill": "lsword_charge_start",
+      "source": "Lsword_Charge_Wait",
+      "event": {
+        "node": 2615,
+        "eventNode": 55,
+        "sourceFrame": 0.0,
+        "parameters": [
+          6,
+          0
+        ]
+      },
+      "localFrame": 60.0,
+      "cue": "weapon.lsword.charging"
+    },
+    {
+      "skill": "lsword_charge_start_attack_02",
+      "source": "Lsword_Charge",
+      "event": {
+        "node": 2614,
+        "eventNode": 197,
+        "sourceFrame": 45.0,
+        "parameters": [
+          6,
+          0
+        ]
+      },
+      "localFrame": 45.0,
+      "cue": "weapon.lsword.charging"
+    },
+    {
+      "skill": "lsword_charge_start_attack_02",
+      "source": "Lsword_Charge_Wait",
+      "event": {
+        "node": 2615,
+        "eventNode": 55,
+        "sourceFrame": 0.0,
+        "parameters": [
+          6,
+          0
+        ]
+      },
+      "localFrame": 60.0,
+      "cue": "weapon.lsword.charging"
+    },
+    {
+      "skill": "lsword_charge_spin",
+      "source": "Lsword_Charge_Wait",
+      "event": {
+        "node": 2615,
+        "eventNode": 55,
+        "sourceFrame": 0.0,
+        "parameters": [
+          6,
+          0
+        ]
+      },
+      "localFrame": 10.0,
+      "cue": "weapon.lsword.charging"
+    },
+    {
+      "skill": "lsword_charge_finish",
+      "source": "Lsword_Attack_Charge",
+      "event": {
+        "node": 2411,
+        "eventNode": 539,
+        "sourceFrame": 11.0,
+        "parameters": [
+          4,
+          0
+        ]
+      },
+      "localFrame": 11.0,
+      "cue": "weapon.lsword.charge"
+    },
+    {
+      "skill": "lsword_charge_tired",
+      "source": "Lsword_Attack_Charge_Tired",
+      "event": {
+        "node": 2399,
+        "eventNode": 931,
+        "sourceFrame": 32.0,
+        "parameters": [
+          4,
+          0
+        ]
+      },
+      "localFrame": 10.0,
+      "cue": "weapon.lsword.charge"
+    },
+    {
+      "skill": "spear_charge_start",
+      "source": "Spear_Charge",
+      "event": {
+        "node": 2301,
+        "eventNode": 852,
+        "sourceFrame": 2.0,
+        "parameters": [
+          1,
+          0
+        ]
+      },
+      "localFrame": 2.0,
+      "cue": "weapon.spear.setup"
+    },
+    {
+      "skill": "spear_charge_start",
+      "source": "Spear_Charge",
+      "event": {
+        "node": 2301,
+        "eventNode": 852,
+        "sourceFrame": 13.0,
+        "parameters": [
+          1,
+          0
+        ]
+      },
+      "localFrame": 13.0,
+      "cue": "weapon.spear.setup"
+    },
+    {
+      "skill": "spear_charge_start_attack_02",
+      "source": "Spear_Charge_S2",
+      "event": {
+        "node": 2302,
+        "eventNode": 852,
+        "sourceFrame": 2.0,
+        "parameters": [
+          1,
+          0
+        ]
+      },
+      "localFrame": 2.0,
+      "cue": "weapon.spear.setup"
+    },
+    {
+      "skill": "spear_charge_start_attack_02",
+      "source": "Spear_Charge_S2",
+      "event": {
+        "node": 2302,
+        "eventNode": 852,
+        "sourceFrame": 13.0,
+        "parameters": [
+          1,
+          0
+        ]
+      },
+      "localFrame": 13.0,
+      "cue": "weapon.spear.setup"
+    },
+    {
+      "skill": "spear_charge_start_attack_03",
+      "source": "Spear_Charge_S2",
+      "event": {
+        "node": 2302,
+        "eventNode": 852,
+        "sourceFrame": 2.0,
+        "parameters": [
+          1,
+          0
+        ]
+      },
+      "localFrame": 2.0,
+      "cue": "weapon.spear.setup"
+    },
+    {
+      "skill": "spear_charge_start_attack_03",
+      "source": "Spear_Charge_S2",
+      "event": {
+        "node": 2302,
+        "eventNode": 852,
+        "sourceFrame": 13.0,
+        "parameters": [
+          1,
+          0
+        ]
+      },
+      "localFrame": 13.0,
+      "cue": "weapon.spear.setup"
+    },
+    {
+      "skill": "spear_charge_start_attack_04",
+      "source": "Spear_Charge_S2",
+      "event": {
+        "node": 2302,
+        "eventNode": 852,
+        "sourceFrame": 2.0,
+        "parameters": [
+          1,
+          0
+        ]
+      },
+      "localFrame": 2.0,
+      "cue": "weapon.spear.setup"
+    },
+    {
+      "skill": "spear_charge_start_attack_04",
+      "source": "Spear_Charge_S2",
+      "event": {
+        "node": 2302,
+        "eventNode": 852,
+        "sourceFrame": 13.0,
+        "parameters": [
+          1,
+          0
+        ]
+      },
+      "localFrame": 13.0,
+      "cue": "weapon.spear.setup"
+    },
+    {
+      "skill": "spear_charge_start_attack_05",
+      "source": "Spear_Charge_SF",
+      "event": {
+        "node": 2303,
+        "eventNode": 410,
+        "sourceFrame": 2.0,
+        "parameters": [
+          1,
+          0
+        ]
+      },
+      "localFrame": 2.0,
+      "cue": "weapon.spear.setup"
+    },
+    {
+      "skill": "spear_charge_start_attack_05",
+      "source": "Spear_Charge_SF",
+      "event": {
+        "node": 2303,
+        "eventNode": 410,
+        "sourceFrame": 15.0,
+        "parameters": [
+          1,
+          0
+        ]
+      },
+      "localFrame": 15.0,
+      "cue": "weapon.spear.setup"
+    },
+    {
+      "skill": "spear_charge_rush_1",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 4.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_1",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 9.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_1",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 14.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_1",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 19.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_2",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 4.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_2",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 9.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_2",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 14.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_2",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 19.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_2",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 24.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_2",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 29.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_2",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 34.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_2",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 39.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 4.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 9.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 14.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 19.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 24.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 29.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 34.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 39.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 44.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 49.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_S1",
+      "event": {
+        "node": 1016,
+        "eventNode": 411,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          0
+        ]
+      },
+      "localFrame": 54.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "source": "Spear_Attack_Just_Rush2",
+      "event": {
+        "node": 2421,
+        "eventNode": 952,
+        "sourceFrame": -1.0,
+        "parameters": [
+          2,
+          1
+        ]
+      },
+      "localFrame": 59.0,
+      "cue": "weapon.spear.swing"
+    },
+    {
+      "skill": "spear_charge_finish",
+      "source": "Spear_Attack_SF",
+      "event": {
+        "node": 2493,
+        "eventNode": 233,
+        "sourceFrame": 6.0,
+        "parameters": [
+          3,
+          0
+        ]
+      },
+      "localFrame": 6.0,
+      "cue": "weapon.spear.finish"
+    },
+    {
+      "skill": "lsword_jump_start",
+      "source": "Lsword_Attack_Jump",
+      "event": {
+        "node": 3779,
+        "eventNode": 324,
+        "sourceFrame": -1.0,
+        "parameters": [
+          5,
+          0
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.lsword.jump"
+    },
+    {
+      "skill": "lsword_jump_dive",
+      "source": "Lsword_Attack_Jump",
+      "event": {
+        "node": 3779,
+        "eventNode": 324,
+        "sourceFrame": -1.0,
+        "parameters": [
+          5,
+          0
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.lsword.jump"
+    },
+    {
+      "skill": "spear_jump_dive",
+      "source": "Spear_Attack_Jump_D30",
+      "event": {
+        "node": 3775,
+        "eventNode": 949,
+        "sourceFrame": 12.0,
+        "parameters": [
+          5,
+          0
+        ]
+      },
+      "localFrame": 0.0,
+      "cue": "weapon.spear.jump"
+    }
+  ],
+  "unmappedSoundTypes": [],
+  "sourceTimebase": 30,
+  "simulationTickRate": 64,
+  "limits": [
+    "Modules are patches; append after existing modules then bake affected tracks.",
+    "Sound size derives from source shape resource boxes and native Fan flag/thresholds; no Atk capsule or weapon-type guess.",
+    "SpearAttack triggers with Player spear attack-body activation (native1755e0c→163e808), mapped to each shared Hit.StartTick. Native stop -1 is represented by stopping emission with finite live-particle tails.",
+    "Spear levels use native210b724/210b948 default-rate generic timer; first AS ready -> Lv1, +30 source frames -> Lv2, +90 -> Lv3; hold nodes intentionally do not repeat. ChargeSetup is a called key without a matching Player ELink/SLink resource."
+  ]
+}

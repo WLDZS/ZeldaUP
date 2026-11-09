@@ -13,6 +13,7 @@ public sealed class CuePlayer : IDisposable
         private readonly ParticleSystem[] particles;
         private readonly AudioSource audio;
         private bool loop;
+        private bool finishing;
         private readonly RibbonTrail ribbon;
         private readonly Transform trailStart, trailEnd;
         private readonly float finishTime;
@@ -21,6 +22,7 @@ public sealed class CuePlayer : IDisposable
         private readonly Func<string, Transform> resolveSocket;
         private readonly Vector3? hitPosition, hitNormal;
         internal string AudioChannel { get; set; }
+        internal string ReplacementKey { get; set; }
 
         internal Playback(GameObject instance, ParticleSystem[] particles, AudioSource audio, bool loop,
             CueBinding binding, Transform anchor, Func<string, Transform> resolveSocket, Vector3? hitPosition, Vector3? hitNormal)
@@ -48,7 +50,8 @@ public sealed class CuePlayer : IDisposable
                 if (loop) return false;
                 if (audio != null && audio.isPlaying) return false;
                 foreach (ParticleSystem particle in particles)
-                    if (particle != null && particle.IsAlive(true)) return false;
+                    // Finish 已取消后续发射；隔离手动采样仍可能保留 IsAlive 的调度标记。
+                    if (particle != null && (finishing ? particle.particleCount > 0 : particle.IsAlive(true))) return false;
                 return true;
             }
         }
@@ -69,6 +72,7 @@ public sealed class CuePlayer : IDisposable
         public void Finish()
         {
             loop = false;
+            finishing = true;
             if (ribbon != null) { ribbon.Finish(Time.time); return; }
             if (audio != null && audio.loop) audio.Stop();
             foreach (ParticleSystem particle in particles)
@@ -99,6 +103,7 @@ public sealed class CuePlayer : IDisposable
 
     private readonly List<Playback> playing = new List<Playback>();
     private readonly Dictionary<string, Playback> audioChannels = new Dictionary<string, Playback>(StringComparer.Ordinal);
+    private readonly Dictionary<string, Playback> replacements = new Dictionary<string, Playback>(StringComparer.Ordinal);
 
     public Playback Play(CueBinding binding, SkillCueKind kind, Transform anchor, bool loop = false)
         => Play(binding, kind, anchor, null, null, null, loop);
@@ -123,7 +128,7 @@ public sealed class CuePlayer : IDisposable
                 sourceParticles.main.startColor.Evaluate(0.5f), binding.TrailLifetime);
             ribbon.Sample(Time.time, start.position, end.position);
             var trailPlayback = new Playback(ribbon, start, end, loop, Time.time + binding.TrailLifetime);
-            playing.Add(trailPlayback);
+            Register(binding, trailPlayback);
             return trailPlayback;
         }
         GameObject instance;
@@ -176,8 +181,19 @@ public sealed class CuePlayer : IDisposable
             playback.AudioChannel = binding.AudioChannel;
             audioChannels[binding.AudioChannel] = playback;
         }
-        playing.Add(playback);
+        Register(binding, playback);
         return playback;
+    }
+
+    private void Register(CueBinding binding, Playback playback)
+    {
+        if (binding.ReplacePrevious)
+        {
+            if (replacements.TryGetValue(binding.Key, out Playback previous)) previous.Finish();
+            playback.ReplacementKey = binding.Key;
+            replacements[binding.Key] = playback;
+        }
+        playing.Add(playback);
     }
 
     /// <summary>定位表现实例；位置挂点、变换基底与来源缩放分别由绑定配置。</summary>
@@ -228,6 +244,9 @@ public sealed class CuePlayer : IDisposable
                 if (!string.IsNullOrEmpty(finished.AudioChannel)
                     && audioChannels.TryGetValue(finished.AudioChannel, out Playback current) && ReferenceEquals(current, finished))
                     audioChannels.Remove(finished.AudioChannel);
+                if (!string.IsNullOrEmpty(finished.ReplacementKey)
+                    && replacements.TryGetValue(finished.ReplacementKey, out Playback replacement) && ReferenceEquals(replacement, finished))
+                    replacements.Remove(finished.ReplacementKey);
                 playing[i].Stop();
                 playing.RemoveAt(i);
             }
@@ -239,5 +258,6 @@ public sealed class CuePlayer : IDisposable
         foreach (Playback playback in playing) playback.Stop();
         playing.Clear();
         audioChannels.Clear();
+        replacements.Clear();
     }
 }

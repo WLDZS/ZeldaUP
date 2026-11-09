@@ -27,9 +27,10 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: BladeBase
     TrailEndSocket: BladeTip
-    SwordBlur: {fileID: 11400000, guid: 2e90232d87aef4dada3e0ef5e84129fe, type: 2}
+    SwordBlur: {fileID: 11400000, guid: 74c3edc3a3db1462d854a4779e2d75f8, type: 2}
     TrailBaseSocket: SwordBlurBase
     TrailLifetime: 0.12
     Volume: 1
@@ -53,6 +54,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -77,6 +79,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -103,6 +106,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -129,6 +133,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -152,6 +157,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -176,6 +182,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -201,6 +208,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -226,6 +234,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -251,6 +260,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -276,6 +286,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -301,6 +312,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -326,6 +338,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -354,6 +367,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -380,6 +394,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -407,6 +422,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -432,6 +448,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -457,6 +474,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -482,6 +500,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -508,6 +527,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -534,6 +554,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -558,6 +579,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -582,6 +604,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -606,6 +629,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -630,6 +654,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -653,6 +678,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -676,6 +702,7 @@ MonoBehaviour:
     LocalScale: {x: 1.5, y: 1.5, z: 1.5}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -699,6 +726,7 @@ MonoBehaviour:
     LocalScale: {x: 2, y: 2, z: 2}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -722,6 +750,7 @@ MonoBehaviour:
     LocalScale: {x: 2.25, y: 2.25, z: 2.25}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -749,6 +778,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -775,6 +805,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -798,6 +829,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -821,6 +853,7 @@ MonoBehaviour:
     LocalScale: {x: 1.5, y: 1.5, z: 1.5}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -844,6 +877,7 @@ MonoBehaviour:
     LocalScale: {x: 2, y: 2, z: 2}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -867,6 +901,7 @@ MonoBehaviour:
     LocalScale: {x: 2.25, y: 2.25, z: 2.25}
     Follow: 1
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: 
     TrailEndSocket: 
     SwordBlur: {fileID: 0}
@@ -890,6 +925,7 @@ MonoBehaviour:
     LocalScale: {x: 1, y: 1, z: 1}
     Follow: 0
     LocalParticles: 0
+    ReplacePrevious: 0
     TrailStartSocket: BladeBase
     TrailEndSocket: BladeTip
     SwordBlur: {fileID: 11400000, guid: 2e90232d87aef4dada3e0ef5e84129fe, type: 2}
@@ -897,5 +933,1056 @@ MonoBehaviour:
     TrailLifetime: 0.12
     Volume: 1
     Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.lsword.slash
+    Prefab: {fileID: 4166270062760601307, guid: cddeb707dbe7e42baad0dce8fae4fe94, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Weapon
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: BladeBase
+    TrailEndSocket: BladeTip
+    SwordBlur: {fileID: 11400000, guid: 74c3edc3a3db1462d854a4779e2d75f8, type: 2}
+    TrailBaseSocket: SwordBlurBase
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.thrust
+    Prefab: {fileID: 3779779234482370691, guid: d63f160cea93643f79e7761378c9ce30, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 1
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: SwordBlurBase
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.slash.generic
+    Prefab: {fileID: 8943894520769426403, guid: e2fe03912f50b497a97e2162e3058615, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Weapon
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: BladeBase
+    TrailEndSocket: BladeTip
+    SwordBlur: {fileID: 11400000, guid: 74c3edc3a3db1462d854a4779e2d75f8, type: 2}
+    TrailBaseSocket: SwordBlurBase
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.slash.master
+    Prefab: {fileID: 6070211292361138737, guid: d43d0cb2fdb404e55ba48662f92a2d11, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Weapon
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: BladeBase
+    TrailEndSocket: BladeTip
+    SwordBlur: {fileID: 11400000, guid: 74c3edc3a3db1462d854a4779e2d75f8, type: 2}
+    TrailBaseSocket: SwordBlurBase
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.charge.1
+    Prefab: {fileID: 8308134321448760916, guid: 7037580adc4e04d6291f4ff11df364f5, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0.1}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 1
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.charge.2
+    Prefab: {fileID: 4464638823535524668, guid: 8c9a1b61108bb444cba4f6603b93567b, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0.1}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 1
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1.05
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.charge.3
+    Prefab: {fileID: 7834399967912173574, guid: 8fe8a837b1adf4023b97e2d3dff769dd, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0.1}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 1
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1.12
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.swing.s
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 229b850a6554a487b92fb5ba95a997f9, type: 3}
+    - {fileID: 8300000, guid: e40e9a77ea2b84d77af3928103c9c26e, type: 3}
+    - {fileID: 8300000, guid: 174072644bbf248ca84df724e58c6f55, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.finish.s
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 29c39c504016a40919fb0ec70a68a50b, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.jump.s
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 29c39c504016a40919fb0ec70a68a50b, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.charge.s
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 4de46bd82c27a4c46aab21d264c53f04, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.draw.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 738ae7ed106b0493a94bf4a676584c7d, type: 3}
+    - {fileID: 8300000, guid: 2656b7882b5cd495c9e3d7bebe276951, type: 3}
+    - {fileID: 8300000, guid: ba1a0fd7b56c34901a33eb77c0319977, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.sheath.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: f23168d0646c142e881741b3969ffc1b, type: 3}
+    - {fileID: 8300000, guid: d09d26df3e8ed4c22b51b9da1f52b6de, type: 3}
+    - {fileID: 8300000, guid: f09c082d4a0f04026bfa403d60cce2e8, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.setup.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: d1360a8aae6344b679d24c1762c59f75, type: 3}
+    - {fileID: 8300000, guid: 301d57d0587dc42518be722837ad4c90, type: 3}
+    - {fileID: 8300000, guid: 0b8901880701d4eedba8e9a71372ada2, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.scimitar.swing.s
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 229b850a6554a487b92fb5ba95a997f9, type: 3}
+    - {fileID: 8300000, guid: e40e9a77ea2b84d77af3928103c9c26e, type: 3}
+    - {fileID: 8300000, guid: 174072644bbf248ca84df724e58c6f55, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.scimitar.finish.s
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 29c39c504016a40919fb0ec70a68a50b, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.scimitar.jump.s
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 29c39c504016a40919fb0ec70a68a50b, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.scimitar.charge.s
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 4de46bd82c27a4c46aab21d264c53f04, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.scimitar.draw.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 738ae7ed106b0493a94bf4a676584c7d, type: 3}
+    - {fileID: 8300000, guid: 2656b7882b5cd495c9e3d7bebe276951, type: 3}
+    - {fileID: 8300000, guid: ba1a0fd7b56c34901a33eb77c0319977, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.scimitar.sheath.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: f23168d0646c142e881741b3969ffc1b, type: 3}
+    - {fileID: 8300000, guid: d09d26df3e8ed4c22b51b9da1f52b6de, type: 3}
+    - {fileID: 8300000, guid: f09c082d4a0f04026bfa403d60cce2e8, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.scimitar.setup.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: d1360a8aae6344b679d24c1762c59f75, type: 3}
+    - {fileID: 8300000, guid: 301d57d0587dc42518be722837ad4c90, type: 3}
+    - {fileID: 8300000, guid: 0b8901880701d4eedba8e9a71372ada2, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.lsword.swing.m
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 5689c7079d595472d938caf0168683ee, type: 3}
+    - {fileID: 8300000, guid: 0674f5aed8a5f4c0bbf402ee91551718, type: 3}
+    - {fileID: 8300000, guid: 512bb900a5cb048559ce4fd2cd40c3e4, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.lsword.finish.m
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: ec03749e4894c4eccb386b3a2fb2cc81, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.lsword.jump.m
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: ec03749e4894c4eccb386b3a2fb2cc81, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.lsword.charge.m
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: ec03749e4894c4eccb386b3a2fb2cc81, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.lsword.draw.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 3a8c2e9ce03e34d5d8b142646d6ed3bb, type: 3}
+    - {fileID: 8300000, guid: 22b1acd13d95e48b2ab089f52f054206, type: 3}
+    - {fileID: 8300000, guid: e620b1e2c7826479a96c2237d6079044, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.lsword.sheath.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: d549eeb5b2c514478bd678b10af29a53, type: 3}
+    - {fileID: 8300000, guid: 898946838f7b34a14a18a2bcc81bf9f7, type: 3}
+    - {fileID: 8300000, guid: 4cf1aba106a164bceb32943999d2f83b, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.lsword.setup.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 77346e915e66f463ea9465b2ac5b0b90, type: 3}
+    - {fileID: 8300000, guid: db6c6db38c9f0481ea3d92e03252ed05, type: 3}
+    - {fileID: 8300000, guid: 907da7a145d2447eea9ea26cd8829c41, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.swing.l
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 122bae60fa2c14312b59c4df493b05f6, type: 3}
+    - {fileID: 8300000, guid: e6d5f7737546047a797b87b5d318b96c, type: 3}
+    - {fileID: 8300000, guid: 4b483b84931404c048924e2068df11e6, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.finish.l
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 650123e4c61c1429983bd10e26619081, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.jump.l
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 6421523e5069040cda4eb046e16f38a4, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.charge.l
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 650123e4c61c1429983bd10e26619081, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.draw.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 5a9820de84ae745dfb2423c2aa90a911, type: 3}
+    - {fileID: 8300000, guid: 3e75a986ad1f5491f9b6b78e96f0af49, type: 3}
+    - {fileID: 8300000, guid: f7272cc7060ab44dfba29cd5999f2a30, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.sheath.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: d740538da4f61455e9ccd2dee0e87fec, type: 3}
+    - {fileID: 8300000, guid: 024898412e3e44d46809586ed824e317, type: 3}
+    - {fileID: 8300000, guid: beaac625013524302b226bdc482470fc, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.setup.source
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: f0c9dbdb9086e4eb18436f715e75651d, type: 3}
+    - {fileID: 8300000, guid: 45e7d9278b45146d3a0bbe2a1158064a, type: 3}
+    - {fileID: 8300000, guid: a85dbbc50ca574969bf0aac982a4c7ce, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.lsword.charging.stationary
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 309d44652f624456f86deb0aa41ec1ac, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.lsword.charging.moving
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: bd7c786662dde42fa9644c5a2302795e, type: 3}
+    - {fileID: 8300000, guid: 68f338823705f45b2886f669d7121908, type: 3}
+    - {fileID: 8300000, guid: 511865906381242fc9f750560e711bb6, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.slash.broken
+    Prefab: {fileID: 3373131330788231960, guid: c3effe85919b04effaa879d23c05ef87, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Weapon
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: BladeBase
+    TrailEndSocket: BladeTip
+    SwordBlur: {fileID: 11400000, guid: 74c3edc3a3db1462d854a4779e2d75f8, type: 2}
+    TrailBaseSocket: SwordBlurBase
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.charge.level.1
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.charge.level.2
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1.05
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.spear.charge.level.3
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
+    AudioChannel: 
+    Socket: Weapon_R
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1.12
     MinDistance: 1
     MaxDistance: 30
