@@ -1,0 +1,270 @@
+{
+  "audioBindings": [
+    {
+      "key": "voice.attack",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV000/PV000_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV000/PV000_01.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV000/PV000_02.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV000/PV000_03.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV000/PV000_04.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV000_00",
+        "PV000_01",
+        "PV000_02",
+        "PV000_03",
+        "PV000_04"
+      ],
+      "sourceVoiceCommand": "FaceCut",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.attack.finish",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV001/PV001_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV001/PV001_01.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV001/PV001_02.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV001_00",
+        "PV001_01",
+        "PV001_02"
+      ],
+      "sourceVoiceCommand": "VoiceCutSF",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.lsword.attack",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV002/PV002_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV002/PV002_01.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV002/PV002_02.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV002_00",
+        "PV002_01",
+        "PV002_02"
+      ],
+      "sourceVoiceCommand": "FaceCut",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.lsword.finish",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV003/PV003_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV003/PV003_01.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV003_00",
+        "PV003_01"
+      ],
+      "sourceVoiceCommand": "VoiceCutSF",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.spear.attack",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV004/PV004_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV004/PV004_01.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV004/PV004_02.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV004/PV004_03.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV004_00",
+        "PV004_01",
+        "PV004_02",
+        "PV004_03"
+      ],
+      "sourceVoiceCommand": "FaceCut",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.spear.finish",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV005/PV005_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV005/PV005_01.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV005_00",
+        "PV005_01"
+      ],
+      "sourceVoiceCommand": "VoiceCutSF",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.lsword.jump",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV016/PV016_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV016/PV016_01.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV016_00",
+        "PV016_01"
+      ],
+      "sourceVoiceCommand": "VoiceCutJump",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.spear.jump",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV017/PV017_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV017/PV017_01.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV017_00",
+        "PV017_01"
+      ],
+      "sourceVoiceCommand": "VoiceCutJump",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.sword.charge.prepare",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV006/PV006_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV006/PV006_01.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV006_00",
+        "PV006_01"
+      ],
+      "sourceVoiceCommand": "FaceChargeWait",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.sword.charge.attack",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV007/PV007_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV007/PV007_01.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV007/PV007_02.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV007_00",
+        "PV007_01",
+        "PV007_02"
+      ],
+      "sourceVoiceCommand": "FaceChargeAttack",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.lsword.charge.prepare",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV008/PV008_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV008/PV008_01.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV008_00",
+        "PV008_01"
+      ],
+      "sourceVoiceCommand": "FaceChargeWait",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.charge.finish",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV013/PV013_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV013/PV013_01.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV013/PV013_02.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV013_00",
+        "PV013_01",
+        "PV013_02"
+      ],
+      "sourceVoiceCommand": "FaceChargeAttackF",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.charge.tired",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV014/PV014_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV014/PV014_01.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV014_00",
+        "PV014_01"
+      ],
+      "sourceVoiceCommand": "FaceChargeTired",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.attack.jump",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV015/PV015_01.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV015/PV015_02.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV015/PV015_03.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV015_01",
+        "PV015_02",
+        "PV015_03"
+      ],
+      "sourceVoiceCommand": "VoiceCutJump",
+      "unresolvedLiteralKeys": []
+    },
+    {
+      "key": "voice.spear.charge.prepare",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV011/PV011_00.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV011_00"
+      ],
+      "sourceVoiceCommand": "FaceChargeWait",
+      "unresolvedLiteralKeys": [
+        "PV011_0"
+      ]
+    },
+    {
+      "key": "voice.spear.charge.attack",
+      "paths": [
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV012/PV012_00.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV012/PV012_01.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV012/PV012_02.wav",
+        "Assets/GameAsset/Characters/Link/Audio/Voice/PV012/PV012_03.wav"
+      ],
+      "volume": 1,
+      "pitch": 1,
+      "runtimeAssetNames": [
+        "PV012_00",
+        "PV012_01",
+        "PV012_02",
+        "PV012_03"
+      ],
+      "sourceVoiceCommand": "FaceChargeAttack",
+      "unresolvedLiteralKeys": []
+    }
+  ],
+  "source": "VoiceContract.json",
+  "channel": "Voice"
+}

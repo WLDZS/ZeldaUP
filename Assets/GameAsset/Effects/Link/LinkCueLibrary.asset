@@ -1986,3 +1986,347 @@ MonoBehaviour:
     Pitch: 1.12
     MinDistance: 1
     MaxDistance: 30
+  - Key: voice.lsword.attack
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: e3c153484347944099e8e3511db9ffbe, type: 3}
+    - {fileID: 8300000, guid: 3fca0a030898d47299959f017b7272aa, type: 3}
+    - {fileID: 8300000, guid: 15ed076389f7046ff937296f4f3d5362, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.lsword.finish
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 129aed4a52336439ba264ede116c2a03, type: 3}
+    - {fileID: 8300000, guid: 1d831fb2314c54fc686b46a883e9bfbd, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.spear.attack
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: f11c1ce39e0044011a7a87318ba0583d, type: 3}
+    - {fileID: 8300000, guid: d0bb2f1de4f0d4ff8a7e8ccf3e8ebdff, type: 3}
+    - {fileID: 8300000, guid: 917cbf66634084bb9b5d03e19fdd87ac, type: 3}
+    - {fileID: 8300000, guid: dd0e72c8f9b0e4309b75d887e11490d3, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.spear.finish
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 7c768e657682243ddbacb81173b02c97, type: 3}
+    - {fileID: 8300000, guid: 4391f18e1b1744a1e9a3de26f94c7824, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.lsword.jump
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 4772c61721f3741a590ab3d7e68e45d1, type: 3}
+    - {fileID: 8300000, guid: 2cc42a4806d364c538a3991bfc58fd8c, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.spear.jump
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: b00d8967ecdbd4676b9d3e2aa50404b7, type: 3}
+    - {fileID: 8300000, guid: 8666a7aaa179e4c44acc6a2b674c2627, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.sword.charge.prepare
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: bee60e5b43351448186149150a6514f1, type: 3}
+    - {fileID: 8300000, guid: 01d2414410a2a4f03be04d83ba5a93e4, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.sword.charge.attack
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 8245f486091fe431ca5fd4f1d7958697, type: 3}
+    - {fileID: 8300000, guid: da97a39b1ecc840d395efbac5931741b, type: 3}
+    - {fileID: 8300000, guid: f93d15195ac554eb09d4bade54e8cc0a, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.lsword.charge.prepare
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 5c80b6f0162ac411e87ff868993ec003, type: 3}
+    - {fileID: 8300000, guid: 943eedf4d799e42e78a71b57e048e17c, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.charge.finish
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: f5b68df5584084c0eb14ab955fbc86f4, type: 3}
+    - {fileID: 8300000, guid: 2f26e54cf5a934cfeab9bad8d7d39924, type: 3}
+    - {fileID: 8300000, guid: 86a2e004ec722414d9f36433d38064dd, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.charge.tired
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: b9d1a8c0c7a4141d88b5214b00301551, type: 3}
+    - {fileID: 8300000, guid: 1a1e3a5f85b2f4b239dfea3cfb2826bd, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.spear.charge.prepare
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 413673ea78d3042bd8f1f2a8d2da14d3, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20
+  - Key: voice.spear.charge.attack
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 7b415bb809d994852b97b5f1682953e9, type: 3}
+    - {fileID: 8300000, guid: ff12b6d26ea9649e5962b8bec394cc49, type: 3}
+    - {fileID: 8300000, guid: 994babca19e624b15ae1e6cd06e7b9fb, type: 3}
+    - {fileID: 8300000, guid: a893a5cb8e9944151bb18efb9079def2, type: 3}
+    AudioChannel: Voice
+    Socket: Voice
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 20

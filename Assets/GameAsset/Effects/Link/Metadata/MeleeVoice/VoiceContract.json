@@ -1,0 +1,4911 @@
+{
+  "sources": [
+    {
+      "path": "AS/Player.root.asb.zs",
+      "compressedSha256": "1c5a3c0fa65c6f6f1a915d47cfe4f542fac1cea5a67e4ab51cdb5e06bf47fb43",
+      "decodedSha256": "8e298494551db978a417a273cf22ed54ca0e3dae6045fc7d3f291aac3e777772"
+    },
+    {
+      "path": "AnimationEvent/AsNode/Player.root.baev.zs",
+      "compressedSha256": "5781f77f33e41ba14d4145261041569f770efaccce9ca1006d7f41eb4b6ccb13",
+      "decodedSha256": "5165ab31239339bad8fccdc98f971312fdb2cff6d70184ab70cd32e21cd2e28a"
+    }
+  ],
+  "playerFaceEnum": "PlayerFaceEnum.json",
+  "faceVoiceContracts": {
+    "1:1": {
+      "weaponType": 1,
+      "playerFace": 1,
+      "command": "FaceCut",
+      "asVoiceEvents": [
+        {
+          "asNode": 1451,
+          "asEventNode": 1457,
+          "dispatchHash": "0xc9006f6a",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV000_04"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 1450,
+          "asEventNode": 1458,
+          "dispatchHash": "0xca2fc49a",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV000_03"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 1449,
+          "asEventNode": 1456,
+          "dispatchHash": "0x42c7dff6",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV000_02"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 1448,
+          "asEventNode": 1459,
+          "dispatchHash": "0x466634f5",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV000_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 1447,
+          "asEventNode": 1455,
+          "dispatchHash": "0x9fb99f85",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV000_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 1446,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "c959496d-ae5f-43ec-9c41-4412b5c83fe9",
+          "Sync Controls": [
+            {
+              "GUID": "0784e6bd-1b4d-4a1e-98fe-09050093a9d7",
+              "Fade In Frame": 0.0,
+              "Unknown": 0
+            }
+          ],
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 1447
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 1448
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 1449
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 1450
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 1451
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV000_00",
+        "PV000_01",
+        "PV000_02",
+        "PV000_03",
+        "PV000_04"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV000_00",
+        "PV000_01",
+        "PV000_02",
+        "PV000_03",
+        "PV000_04"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 422,
+          "key": "PV000_00",
+          "guid": "0x627fdc2e",
+          "keyHash": "0xbb0ed87a",
+          "assetIndex": 140,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 5,
+          "fileOffset": 5029184,
+          "conditionOffset": 66168,
+          "conditionHex": "010000000000803f020000000000803f010000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV000_00",
+            "RuntimeAssetName": "PV000_00",
+            "GroupName": "PlayerVoice",
+            "Delay": 1.0,
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 423,
+          "key": "PV000_01",
+          "guid": "0xc1f50f9c",
+          "keyHash": "0xcc09e8ec",
+          "assetIndex": 141,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 5,
+          "fileOffset": 5029232,
+          "conditionOffset": 68536,
+          "conditionHex": "010000000000803f00000000000000001001000000000000d175080000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV000_01",
+            "RuntimeAssetName": "PV000_01",
+            "GroupName": "PlayerVoice",
+            "Delay": 1.0,
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 424,
+          "key": "PV000_02",
+          "guid": "0x53c1afda",
+          "keyHash": "0x5500b956",
+          "assetIndex": 142,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 5,
+          "fileOffset": 5029280,
+          "conditionOffset": 73352,
+          "conditionHex": "010000000000803f010000000000803f010000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV000_02",
+            "RuntimeAssetName": "PV000_02",
+            "GroupName": "PlayerVoice",
+            "Delay": 1.0,
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 425,
+          "key": "PV000_03",
+          "guid": "0xcf032ac5",
+          "keyHash": "0x220789c0",
+          "assetIndex": 143,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 5,
+          "fileOffset": 5029328,
+          "conditionOffset": 74224,
+          "conditionHex": "010000000000803f010000009a99993e020000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV000_03",
+            "RuntimeAssetName": "PV000_03",
+            "GroupName": "PlayerVoice",
+            "Delay": 1.0,
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 426,
+          "key": "PV000_04",
+          "guid": "0xdf546ec8",
+          "keyHash": "0xbc631c63",
+          "assetIndex": 144,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 5,
+          "fileOffset": 5029376,
+          "conditionOffset": 68288,
+          "conditionHex": "010000000000803f010000009a99993e010000000000803f0000000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV000_04",
+            "RuntimeAssetName": "PV000_04",
+            "GroupName": "PlayerVoice",
+            "Delay": 1.0,
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "1:18": {
+      "weaponType": 1,
+      "playerFace": 18,
+      "command": "FaceChargeWait",
+      "asVoiceEvents": [
+        {
+          "asNode": 2377,
+          "asEventNode": 2378,
+          "dispatchHash": "0xfce2fc56",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV006_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2379,
+          "asEventNode": 2380,
+          "dispatchHash": "0x8a37f270",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV006_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 2376,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "252129c0-00fe-4356-af84-85b05e6d5e4c",
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 2379
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2377
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV006_00",
+        "PV006_01"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV006_00",
+        "PV006_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 441,
+          "key": "PV006_00",
+          "guid": "0x325530af",
+          "keyHash": "0x9e6587a6",
+          "assetIndex": 159,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 11,
+          "fileOffset": 5030096,
+          "conditionOffset": 68112,
+          "conditionHex": "010000000000803f010000000000803f010000009a99993e0000000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV006_00",
+            "RuntimeAssetName": "PV006_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 442,
+          "key": "PV006_01",
+          "guid": "0x18a3f51e",
+          "keyHash": "0xe962b730",
+          "assetIndex": 160,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 11,
+          "fileOffset": 5030144,
+          "conditionOffset": 70680,
+          "conditionHex": "010000000000803f020000000000803f00000000000000006d00000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV006_01",
+            "RuntimeAssetName": "PV006_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "1:20": {
+      "weaponType": 1,
+      "playerFace": 20,
+      "command": "FaceChargeTired",
+      "asVoiceEvents": [
+        {
+          "asNode": 2474,
+          "asEventNode": 2475,
+          "dispatchHash": "0x47343ee5",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV014_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2473,
+          "asEventNode": 2471,
+          "dispatchHash": "0x4b822682",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV014_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 2472,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "3585201d-a712-4d15-b268-27f53afa3d72",
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 2473
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2474
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV014_00",
+        "PV014_01"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV014_00",
+        "PV014_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 461,
+          "key": "PV014_00",
+          "guid": "0xff2d2f40",
+          "keyHash": "0x090c669d",
+          "assetIndex": 179,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 18,
+          "fileOffset": 5031056,
+          "conditionOffset": 64520,
+          "conditionHex": "010000000000803f00000000000000001001000000000000d175080000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV014_00",
+            "RuntimeAssetName": "PV014_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 462,
+          "key": "PV014_01",
+          "guid": "0x3201ed3c",
+          "keyHash": "0x7e0b560b",
+          "assetIndex": 180,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 18,
+          "fileOffset": 5031104,
+          "conditionOffset": 74416,
+          "conditionHex": "010000000000803f0000000002010000ffffffffcdcc4c3f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV014_01",
+            "RuntimeAssetName": "PV014_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "1:21": {
+      "weaponType": 1,
+      "playerFace": 21,
+      "command": "FaceChargeAttack",
+      "asVoiceEvents": [
+        {
+          "asNode": 2480,
+          "asEventNode": 2481,
+          "dispatchHash": "0x6fc78c80",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV007"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV007"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV007_00",
+        "PV007_01",
+        "PV007_02"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 444,
+          "key": "PV007_00",
+          "guid": "0xed827cbd",
+          "keyHash": "0x26d9e0c3",
+          "assetIndex": 162,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 12,
+          "fileOffset": 5030240,
+          "conditionOffset": 67840,
+          "conditionHex": "010000000000803f020000000000803f010000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV007_00",
+            "RuntimeAssetName": "PV007_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 445,
+          "key": "PV007_01",
+          "guid": "0xce3b3c68",
+          "keyHash": "0x51ded055",
+          "assetIndex": 163,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 12,
+          "fileOffset": 5030288,
+          "conditionOffset": 72728,
+          "conditionHex": "010000000000803f010000009a99993e020000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV007_01",
+            "RuntimeAssetName": "PV007_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 446,
+          "key": "PV007_02",
+          "guid": "0x781d26af",
+          "keyHash": "0xc8d781ef",
+          "assetIndex": 164,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 12,
+          "fileOffset": 5030336,
+          "conditionOffset": 70120,
+          "conditionHex": "010000000000803f000000000000000043000000000000004f2d040000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV007_02",
+            "RuntimeAssetName": "PV007_02",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "1:22": {
+      "weaponType": 1,
+      "playerFace": 22,
+      "command": "FaceChargeAttackF",
+      "asVoiceEvents": [
+        {
+          "asNode": 2506,
+          "asEventNode": 2508,
+          "dispatchHash": "0xd8071b10",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV013"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV013"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV013_00",
+        "PV013_01",
+        "PV013_02"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 458,
+          "key": "PV013_00",
+          "guid": "0x445ac208",
+          "keyHash": "0x94db5e24",
+          "assetIndex": 176,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 17,
+          "fileOffset": 5030912,
+          "conditionOffset": 67896,
+          "conditionHex": "010000000000803f020000000000803f020000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV013_00",
+            "RuntimeAssetName": "PV013_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 459,
+          "key": "PV013_01",
+          "guid": "0xbf137a13",
+          "keyHash": "0xe3dc6eb2",
+          "assetIndex": 177,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 17,
+          "fileOffset": 5030960,
+          "conditionOffset": 70416,
+          "conditionHex": "010000000000803f020000000000803f010000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV013_01",
+            "RuntimeAssetName": "PV013_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 460,
+          "key": "PV013_02",
+          "guid": "0x3d912eea",
+          "keyHash": "0x7ad53f08",
+          "assetIndex": 178,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 17,
+          "fileOffset": 5031008,
+          "conditionOffset": 68304,
+          "conditionHex": "010000000000803f00000000000000002c7256b30000000027cc030000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV013_02",
+            "RuntimeAssetName": "PV013_02",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "1:23": {
+      "weaponType": 1,
+      "playerFace": 23,
+      "command": "VoiceCutSF",
+      "asVoiceEvents": [
+        {
+          "asNode": 2599,
+          "asEventNode": 2600,
+          "dispatchHash": "0x06eaaa0d",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV001_02"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2596,
+          "asEventNode": 2597,
+          "dispatchHash": "0xc3e9fd41",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV001_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2595,
+          "asEventNode": 2598,
+          "dispatchHash": "0x35b5ba55",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV001_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 2590,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "83a50afa-d2b3-4f40-a049-f5730a091723",
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 2595
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2596
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2599
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV001_00",
+        "PV001_01",
+        "PV001_02"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV001_00",
+        "PV001_01",
+        "PV001_02"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 427,
+          "key": "PV001_00",
+          "guid": "0x42d102a7",
+          "keyHash": "0x03b2bf1f",
+          "assetIndex": 145,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 6,
+          "fileOffset": 5029424,
+          "conditionOffset": 73392,
+          "conditionHex": "010000000000803f020000000000803f020000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV001_00",
+            "RuntimeAssetName": "PV001_00",
+            "GroupName": "PlayerVoice",
+            "Delay": 1.0,
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 428,
+          "key": "PV001_01",
+          "guid": "0xc7171f72",
+          "keyHash": "0x74b58f89",
+          "assetIndex": 146,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 6,
+          "fileOffset": 5029472,
+          "conditionOffset": 74144,
+          "conditionHex": "010000000000803f010000000000803f020000000000803f0200000000008040",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV001_01",
+            "RuntimeAssetName": "PV001_01",
+            "GroupName": "PlayerVoice",
+            "Delay": 1.0,
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 429,
+          "key": "PV001_02",
+          "guid": "0x0c1aa8c3",
+          "keyHash": "0xedbcde33",
+          "assetIndex": 147,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 6,
+          "fileOffset": 5029520,
+          "conditionOffset": 66776,
+          "conditionHex": "010000000000803f010000000000803f020000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV001_02",
+            "RuntimeAssetName": "PV001_02",
+            "GroupName": "PlayerVoice",
+            "Delay": 3.0,
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "1:39": {
+      "weaponType": 1,
+      "playerFace": 39,
+      "command": "VoiceCutJump",
+      "asVoiceEvents": [
+        {
+          "asNode": 3815,
+          "asEventNode": 3818,
+          "dispatchHash": "0xad3fd42a",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV015"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV015"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV015_01",
+        "PV015_02",
+        "PV015_03"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 463,
+          "key": "PV015_01",
+          "guid": "0xcf6eb1b0",
+          "keyHash": "0xc6b7316e",
+          "assetIndex": 181,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 19,
+          "fileOffset": 5031152,
+          "conditionOffset": 65832,
+          "conditionHex": "010000000000803f010000009a99993e010000000000803f0000000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV015_01",
+            "RuntimeAssetName": "PV015_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 464,
+          "key": "PV015_02",
+          "guid": "0x7000a8b1",
+          "keyHash": "0x5fbe60d4",
+          "assetIndex": 182,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 19,
+          "fileOffset": 5031200,
+          "conditionOffset": 65352,
+          "conditionHex": "010000000000803f00000000000000006d000000000000007a46060000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV015_02",
+            "RuntimeAssetName": "PV015_02",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 465,
+          "key": "PV015_03",
+          "guid": "0x48d49970",
+          "keyHash": "0x28b95042",
+          "assetIndex": 183,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 19,
+          "fileOffset": 5031248,
+          "conditionOffset": 71640,
+          "conditionHex": "010000000000803f010000000000803f0000000000000000ead3931a00000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV015_03",
+            "RuntimeAssetName": "PV015_03",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "1:40": {
+      "weaponType": 1,
+      "playerFace": 40,
+      "command": "VoiceCutFall",
+      "asVoiceEvents": [
+        {
+          "asNode": 3881,
+          "asEventNode": 3882,
+          "dispatchHash": "0x75f30569",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV018"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV018"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV018_00",
+        "PV018_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 470,
+          "key": "PV018_00",
+          "guid": "0x34ced214",
+          "keyHash": "0x43dad925",
+          "assetIndex": 188,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 22,
+          "fileOffset": 5031488,
+          "conditionOffset": 69880,
+          "conditionHex": "010000000000803f010000000000803f020000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV018_00",
+            "RuntimeAssetName": "PV018_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 471,
+          "key": "PV018_01",
+          "guid": "0x15c6027b",
+          "keyHash": "0x34dde9b3",
+          "assetIndex": 189,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 22,
+          "fileOffset": 5031536,
+          "conditionOffset": 67224,
+          "conditionHex": "010000000000803f010000000000803f0000000002040000ffffffffb81e053e",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV018_01",
+            "RuntimeAssetName": "PV018_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "2:1": {
+      "weaponType": 2,
+      "playerFace": 1,
+      "command": "FaceCut",
+      "asVoiceEvents": [
+        {
+          "asNode": 1463,
+          "asEventNode": 1465,
+          "dispatchHash": "0xe60531d5",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV002_02"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 1461,
+          "asEventNode": 1466,
+          "dispatchHash": "0x37146a57",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV002_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 1462,
+          "asEventNode": 1464,
+          "dispatchHash": "0xb6930e1d",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV002_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 1460,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "747075d9-5108-4877-b52d-812c538f4013",
+          "Sync Controls": [
+            {
+              "GUID": "ac433669-0185-44e4-9350-60b28f1a9fcd",
+              "Fade In Frame": 0.0,
+              "Unknown": 0
+            }
+          ],
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 1462
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 1461
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 1463
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV002_00",
+        "PV002_01",
+        "PV002_02"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV002_00",
+        "PV002_01",
+        "PV002_02"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 430,
+          "key": "PV002_00",
+          "guid": "0x1d941dc6",
+          "keyHash": "0x110710f1",
+          "assetIndex": 148,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 7,
+          "fileOffset": 5029568,
+          "conditionOffset": 70888,
+          "conditionHex": "010000000000803f010000000000803f00000000000000001e00000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV002_00",
+            "RuntimeAssetName": "PV002_00",
+            "GroupName": "PlayerVoice",
+            "Delay": 2.0,
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 431,
+          "key": "PV002_01",
+          "guid": "0xb57d5a08",
+          "keyHash": "0x66002067",
+          "assetIndex": 149,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 7,
+          "fileOffset": 5029616,
+          "conditionOffset": 74768,
+          "conditionHex": "010000000000803f00000000000000008b000000000000005706070000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV002_01",
+            "RuntimeAssetName": "PV002_01",
+            "GroupName": "PlayerVoice",
+            "Delay": 2.0,
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 432,
+          "key": "PV002_02",
+          "guid": "0x3f8cd549",
+          "keyHash": "0xff0971dd",
+          "assetIndex": 150,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 7,
+          "fileOffset": 5029664,
+          "conditionOffset": 75040,
+          "conditionHex": "010000000000803f010000000000803f010000000000803f01000000cdcccc3d",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV002_02",
+            "RuntimeAssetName": "PV002_02",
+            "GroupName": "PlayerVoice",
+            "Delay": 2.0,
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "2:18": {
+      "weaponType": 2,
+      "playerFace": 18,
+      "command": "FaceChargeWait",
+      "asVoiceEvents": [
+        {
+          "asNode": 2373,
+          "asEventNode": 2375,
+          "dispatchHash": "0x7c931f43",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV008_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2381,
+          "asEventNode": 2382,
+          "dispatchHash": "0xcfde7eee",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV008_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 2372,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "48baf0ca-9059-4436-8572-7f0f0cbd2664",
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 2381
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2373
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV008_00",
+        "PV008_01"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV008_00",
+        "PV008_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 447,
+          "key": "PV008_00",
+          "guid": "0x00261182",
+          "keyHash": "0x7ebaf095",
+          "assetIndex": 165,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 13,
+          "fileOffset": 5030384,
+          "conditionOffset": 66904,
+          "conditionHex": "010000000000803f020000000000803f010000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV008_00",
+            "RuntimeAssetName": "PV008_00",
+            "GroupName": "PlayerVoice",
+            "Delay": 1.0,
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 448,
+          "key": "PV008_01",
+          "guid": "0x3ebf587c",
+          "keyHash": "0x09bdc003",
+          "assetIndex": 166,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 13,
+          "fileOffset": 5030432,
+          "conditionOffset": 75368,
+          "conditionHex": "010000000000803f000000000000000043000000000000004f2d040000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV008_01",
+            "RuntimeAssetName": "PV008_01",
+            "GroupName": "PlayerVoice",
+            "Delay": 1.0,
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "2:20": {
+      "weaponType": 2,
+      "playerFace": 20,
+      "command": "FaceChargeTired",
+      "asVoiceEvents": [
+        {
+          "asNode": 2474,
+          "asEventNode": 2475,
+          "dispatchHash": "0x47343ee5",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV014_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2473,
+          "asEventNode": 2471,
+          "dispatchHash": "0x4b822682",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV014_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 2472,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "3585201d-a712-4d15-b268-27f53afa3d72",
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 2473
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2474
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV014_00",
+        "PV014_01"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV014_00",
+        "PV014_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 461,
+          "key": "PV014_00",
+          "guid": "0xff2d2f40",
+          "keyHash": "0x090c669d",
+          "assetIndex": 179,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 18,
+          "fileOffset": 5031056,
+          "conditionOffset": 64520,
+          "conditionHex": "010000000000803f00000000000000001001000000000000d175080000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV014_00",
+            "RuntimeAssetName": "PV014_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 462,
+          "key": "PV014_01",
+          "guid": "0x3201ed3c",
+          "keyHash": "0x7e0b560b",
+          "assetIndex": 180,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 18,
+          "fileOffset": 5031104,
+          "conditionOffset": 74416,
+          "conditionHex": "010000000000803f0000000002010000ffffffffcdcc4c3f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV014_01",
+            "RuntimeAssetName": "PV014_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "2:21": {
+      "weaponType": 2,
+      "playerFace": 21,
+      "command": "FaceChargeAttack",
+      "asVoiceEvents": [
+        {
+          "asNode": 2479,
+          "asEventNode": 2482,
+          "dispatchHash": "0xf6e75b96",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV010"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV010"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV010_00",
+        "PV010_01",
+        "PV010_02"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 449,
+          "key": "PV010_00",
+          "guid": "0x5aa5a9a1",
+          "keyHash": "0x866ef1ca",
+          "assetIndex": 167,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 14,
+          "fileOffset": 5030480,
+          "conditionOffset": 69888,
+          "conditionHex": "010000000000803f020000000000803f010000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV010_00",
+            "RuntimeAssetName": "PV010_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 450,
+          "key": "PV010_01",
+          "guid": "0x04efc303",
+          "keyHash": "0xf169c15c",
+          "assetIndex": 168,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 14,
+          "fileOffset": 5030528,
+          "conditionOffset": 71104,
+          "conditionHex": "010000000000803f020000000000803f020000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV010_01",
+            "RuntimeAssetName": "PV010_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 451,
+          "key": "PV010_02",
+          "guid": "0xeb60f867",
+          "keyHash": "0x686090e6",
+          "assetIndex": 169,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 14,
+          "fileOffset": 5030576,
+          "conditionOffset": 69656,
+          "conditionHex": "010000000000803f010000000000803f010000000000803f030000000ad7233c",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV010_02",
+            "RuntimeAssetName": "PV010_02",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "2:22": {
+      "weaponType": 2,
+      "playerFace": 22,
+      "command": "FaceChargeAttackF",
+      "asVoiceEvents": [
+        {
+          "asNode": 2506,
+          "asEventNode": 2508,
+          "dispatchHash": "0xd8071b10",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV013"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV013"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV013_00",
+        "PV013_01",
+        "PV013_02"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 458,
+          "key": "PV013_00",
+          "guid": "0x445ac208",
+          "keyHash": "0x94db5e24",
+          "assetIndex": 176,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 17,
+          "fileOffset": 5030912,
+          "conditionOffset": 67896,
+          "conditionHex": "010000000000803f020000000000803f020000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV013_00",
+            "RuntimeAssetName": "PV013_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 459,
+          "key": "PV013_01",
+          "guid": "0xbf137a13",
+          "keyHash": "0xe3dc6eb2",
+          "assetIndex": 177,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 17,
+          "fileOffset": 5030960,
+          "conditionOffset": 70416,
+          "conditionHex": "010000000000803f020000000000803f010000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV013_01",
+            "RuntimeAssetName": "PV013_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 460,
+          "key": "PV013_02",
+          "guid": "0x3d912eea",
+          "keyHash": "0x7ad53f08",
+          "assetIndex": 178,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 17,
+          "fileOffset": 5031008,
+          "conditionOffset": 68304,
+          "conditionHex": "010000000000803f00000000000000002c7256b30000000027cc030000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV013_02",
+            "RuntimeAssetName": "PV013_02",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "2:23": {
+      "weaponType": 2,
+      "playerFace": 23,
+      "command": "VoiceCutSF",
+      "asVoiceEvents": [
+        {
+          "asNode": 2603,
+          "asEventNode": 2604,
+          "dispatchHash": "0x4bef33d7",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV003_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2601,
+          "asEventNode": 2602,
+          "dispatchHash": "0xf0797e3f",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV003_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 2589,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "4ff944f9-4747-4fcc-a63c-fce14804a675",
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 2601
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2603
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV003_00",
+        "PV003_01"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV003_00",
+        "PV003_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 433,
+          "key": "PV003_00",
+          "guid": "0x6ab7aafb",
+          "keyHash": "0xa9bb7794",
+          "assetIndex": 151,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 8,
+          "fileOffset": 5029712,
+          "conditionOffset": 73384,
+          "conditionHex": "010000000000803f010000000000803f020000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV003_00",
+            "RuntimeAssetName": "PV003_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 434,
+          "key": "PV003_01",
+          "guid": "0xb6b8ed62",
+          "keyHash": "0xdebc4702",
+          "assetIndex": 152,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 8,
+          "fileOffset": 5029760,
+          "conditionOffset": 66696,
+          "conditionHex": "010000000000803f010000000000803f0000000000000000e51ceeb500000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV003_01",
+            "RuntimeAssetName": "PV003_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "2:39": {
+      "weaponType": 2,
+      "playerFace": 39,
+      "command": "VoiceCutJump",
+      "asVoiceEvents": [
+        {
+          "asNode": 3814,
+          "asEventNode": 3817,
+          "dispatchHash": "0x6e214ec0",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV016"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV016"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV016_00",
+        "PV016_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 466,
+          "key": "PV016_00",
+          "guid": "0xb198423e",
+          "keyHash": "0xa305ae16",
+          "assetIndex": 184,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 20,
+          "fileOffset": 5031296,
+          "conditionOffset": 75464,
+          "conditionHex": "010000000000803f010000000000803f0000000000000000da00000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV016_00",
+            "RuntimeAssetName": "PV016_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 467,
+          "key": "PV016_01",
+          "guid": "0x88a07473",
+          "keyHash": "0xd4029e80",
+          "assetIndex": 185,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 20,
+          "fileOffset": 5031344,
+          "conditionOffset": 65104,
+          "conditionHex": "010000000000803f020000000000803f020000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV016_01",
+            "RuntimeAssetName": "PV016_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "2:40": {
+      "weaponType": 2,
+      "playerFace": 40,
+      "command": "VoiceCutFall",
+      "asVoiceEvents": [
+        {
+          "asNode": 3881,
+          "asEventNode": 3882,
+          "dispatchHash": "0x75f30569",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV018"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV018"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV018_00",
+        "PV018_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 470,
+          "key": "PV018_00",
+          "guid": "0x34ced214",
+          "keyHash": "0x43dad925",
+          "assetIndex": 188,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 22,
+          "fileOffset": 5031488,
+          "conditionOffset": 69880,
+          "conditionHex": "010000000000803f010000000000803f020000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV018_00",
+            "RuntimeAssetName": "PV018_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 471,
+          "key": "PV018_01",
+          "guid": "0x15c6027b",
+          "keyHash": "0x34dde9b3",
+          "assetIndex": 189,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 22,
+          "fileOffset": 5031536,
+          "conditionOffset": 67224,
+          "conditionHex": "010000000000803f010000000000803f0000000002040000ffffffffb81e053e",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV018_01",
+            "RuntimeAssetName": "PV018_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "3:1": {
+      "weaponType": 3,
+      "playerFace": 1,
+      "command": "FaceCut",
+      "asVoiceEvents": [
+        {
+          "asNode": 1470,
+          "asEventNode": 1475,
+          "dispatchHash": "0x17c258c0",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV004_03"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 1468,
+          "asEventNode": 1472,
+          "dispatchHash": "0x7de092ec",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV004_02"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 1469,
+          "asEventNode": 1473,
+          "dispatchHash": "0xa83dae59",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV004_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 1474,
+          "asEventNode": 1471,
+          "dispatchHash": "0x28b27a87",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV004_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 1467,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "0e67072d-7313-4fd2-a577-e4401eebfcbd",
+          "Sync Controls": [
+            {
+              "GUID": "bfc16256-4a2a-4738-9179-50f6638427b2",
+              "Fade In Frame": 0.0,
+              "Unknown": 0
+            }
+          ],
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 1474
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 1469
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 1468
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 1470
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV004_00",
+        "PV004_01",
+        "PV004_02",
+        "PV004_03"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV004_00",
+        "PV004_01",
+        "PV004_02",
+        "PV004_03"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 435,
+          "key": "PV004_00",
+          "guid": "0x19f4a4a3",
+          "keyHash": "0x346c4f2d",
+          "assetIndex": 153,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 9,
+          "fileOffset": 5029808,
+          "conditionOffset": 75912,
+          "conditionHex": "010000000000803f020000000000803f0200000000008040020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV004_00",
+            "RuntimeAssetName": "PV004_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 436,
+          "key": "PV004_01",
+          "guid": "0xd898bbc9",
+          "keyHash": "0x436b7fbb",
+          "assetIndex": 154,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 9,
+          "fileOffset": 5029856,
+          "conditionOffset": 71232,
+          "conditionHex": "010000000000803f020000000000803f020000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV004_01",
+            "RuntimeAssetName": "PV004_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 437,
+          "key": "PV004_02",
+          "guid": "0x438c5c44",
+          "keyHash": "0xda622e01",
+          "assetIndex": 155,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 9,
+          "fileOffset": 5029904,
+          "conditionOffset": 65000,
+          "conditionHex": "010000000000803f010000009a99993e020000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV004_02",
+            "RuntimeAssetName": "PV004_02",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 438,
+          "key": "PV004_03",
+          "guid": "0x2aff77c9",
+          "keyHash": "0xad651e97",
+          "assetIndex": 156,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 9,
+          "fileOffset": 5029952,
+          "conditionOffset": 67176,
+          "conditionHex": "010000000000803f010000000000803f00000000000000004300000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV004_03",
+            "RuntimeAssetName": "PV004_03",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "3:18": {
+      "weaponType": 3,
+      "playerFace": 18,
+      "command": "FaceChargeWait",
+      "asVoiceEvents": [
+        {
+          "asNode": 2371,
+          "asEventNode": 2374,
+          "dispatchHash": "0xb3363078",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV011_0"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2369,
+          "asEventNode": 2370,
+          "dispatchHash": "0x0afd17ec",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV011_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 2368,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "5dd84415-0da9-42d3-bfa0-ec29fb45ec1a",
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 2369
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2371
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV011_0",
+        "PV011_00"
+      ],
+      "unresolvedLiteralKeys": [
+        "PV011_0"
+      ],
+      "runtimeAssetNames": [
+        "PV011_00"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 452,
+          "key": "PV011_00",
+          "guid": "0xc9c2b6e8",
+          "keyHash": "0x3ed296af",
+          "assetIndex": 170,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 15,
+          "fileOffset": 5030624,
+          "conditionOffset": 65848,
+          "conditionHex": "010000000000803f00000000000000006d000000000000007a46060000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV011_00",
+            "RuntimeAssetName": "PV011_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "3:20": {
+      "weaponType": 3,
+      "playerFace": 20,
+      "command": "FaceChargeTired",
+      "asVoiceEvents": [
+        {
+          "asNode": 2474,
+          "asEventNode": 2475,
+          "dispatchHash": "0x47343ee5",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV014_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2473,
+          "asEventNode": 2471,
+          "dispatchHash": "0x4b822682",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV014_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 2472,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "3585201d-a712-4d15-b268-27f53afa3d72",
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 2473
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2474
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV014_00",
+        "PV014_01"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV014_00",
+        "PV014_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 461,
+          "key": "PV014_00",
+          "guid": "0xff2d2f40",
+          "keyHash": "0x090c669d",
+          "assetIndex": 179,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 18,
+          "fileOffset": 5031056,
+          "conditionOffset": 64520,
+          "conditionHex": "010000000000803f00000000000000001001000000000000d175080000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV014_00",
+            "RuntimeAssetName": "PV014_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 462,
+          "key": "PV014_01",
+          "guid": "0x3201ed3c",
+          "keyHash": "0x7e0b560b",
+          "assetIndex": 180,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 18,
+          "fileOffset": 5031104,
+          "conditionOffset": 74416,
+          "conditionHex": "010000000000803f0000000002010000ffffffffcdcc4c3f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV014_01",
+            "RuntimeAssetName": "PV014_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "3:21": {
+      "weaponType": 3,
+      "playerFace": 21,
+      "command": "FaceChargeAttack",
+      "asVoiceEvents": [
+        {
+          "asNode": 2487,
+          "asEventNode": 2491,
+          "dispatchHash": "0xda876725",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV012_03"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2486,
+          "asEventNode": 2490,
+          "dispatchHash": "0xf8869ae4",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV012_02"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2485,
+          "asEventNode": 2489,
+          "dispatchHash": "0x0983c0c4",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV012_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2484,
+          "asEventNode": 2488,
+          "dispatchHash": "0x05549de8",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV012_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 2483,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "74114d9d-c21d-44bd-b5de-1e9968cf4281",
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 2484
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2485
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2486
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2487
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV012_00",
+        "PV012_01",
+        "PV012_02",
+        "PV012_03"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV012_00",
+        "PV012_01",
+        "PV012_02",
+        "PV012_03"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 454,
+          "key": "PV012_00",
+          "guid": "0xe3eb3161",
+          "keyHash": "0x2c673941",
+          "assetIndex": 172,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 16,
+          "fileOffset": 5030720,
+          "conditionOffset": 65152,
+          "conditionHex": "010000000000803f0000000000000000e3000000000000003b67080000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV012_00",
+            "RuntimeAssetName": "PV012_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 455,
+          "key": "PV012_01",
+          "guid": "0x4b9b4d60",
+          "keyHash": "0x5b6009d7",
+          "assetIndex": 173,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 16,
+          "fileOffset": 5030768,
+          "conditionOffset": 70928,
+          "conditionHex": "010000000000803f010000000000803f010000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV012_01",
+            "RuntimeAssetName": "PV012_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 456,
+          "key": "PV012_02",
+          "guid": "0x6f79e5b3",
+          "keyHash": "0xc269586d",
+          "assetIndex": 174,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 16,
+          "fileOffset": 5030816,
+          "conditionOffset": 71272,
+          "conditionHex": "010000000000803f020000000000803f020000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV012_02",
+            "RuntimeAssetName": "PV012_02",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 457,
+          "key": "PV012_03",
+          "guid": "0x67c28caa",
+          "keyHash": "0xb56e68fb",
+          "assetIndex": 175,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 16,
+          "fileOffset": 5030864,
+          "conditionOffset": 69400,
+          "conditionHex": "010000000000803f020000000000803f010000000000803f0000000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV012_03",
+            "RuntimeAssetName": "PV012_03",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "3:22": {
+      "weaponType": 3,
+      "playerFace": 22,
+      "command": "FaceChargeAttackF",
+      "asVoiceEvents": [
+        {
+          "asNode": 2506,
+          "asEventNode": 2508,
+          "dispatchHash": "0xd8071b10",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV013"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV013"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV013_00",
+        "PV013_01",
+        "PV013_02"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 458,
+          "key": "PV013_00",
+          "guid": "0x445ac208",
+          "keyHash": "0x94db5e24",
+          "assetIndex": 176,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 17,
+          "fileOffset": 5030912,
+          "conditionOffset": 67896,
+          "conditionHex": "010000000000803f020000000000803f020000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV013_00",
+            "RuntimeAssetName": "PV013_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 459,
+          "key": "PV013_01",
+          "guid": "0xbf137a13",
+          "keyHash": "0xe3dc6eb2",
+          "assetIndex": 177,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 17,
+          "fileOffset": 5030960,
+          "conditionOffset": 70416,
+          "conditionHex": "010000000000803f020000000000803f010000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV013_01",
+            "RuntimeAssetName": "PV013_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 460,
+          "key": "PV013_02",
+          "guid": "0x3d912eea",
+          "keyHash": "0x7ad53f08",
+          "assetIndex": 178,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 17,
+          "fileOffset": 5031008,
+          "conditionOffset": 68304,
+          "conditionHex": "010000000000803f00000000000000002c7256b30000000027cc030000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV013_02",
+            "RuntimeAssetName": "PV013_02",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "3:23": {
+      "weaponType": 3,
+      "playerFace": 23,
+      "command": "VoiceCutSF",
+      "asVoiceEvents": [
+        {
+          "asNode": 2592,
+          "asEventNode": 2593,
+          "dispatchHash": "0xa3c5bb1e",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV005_01"
+            }
+          ],
+          "unknownFloat": 0.0
+        },
+        {
+          "asNode": 2591,
+          "asEventNode": 2594,
+          "dispatchHash": "0x666bca69",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV005_00"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [
+        {
+          "Node Index": 2588,
+          "Node Type": "RandomSelector",
+          "No State Transition": true,
+          "GUID": "f0a3d1a8-0278-400f-9751-87d9f77873eb",
+          "Body": {
+            "Select Flag": "NoSelectOnUpdate",
+            "Is Sync": false,
+            "Max Cached Select Count": 1,
+            "Force Run": false,
+            "Child Nodes": [
+              {
+                "Weight": 0.0,
+                "Node Index": 2591
+              },
+              {
+                "Weight": 0.0,
+                "Node Index": 2592
+              }
+            ]
+          }
+        }
+      ],
+      "literalKeys": [
+        "PV005_00",
+        "PV005_01"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV005_00",
+        "PV005_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 439,
+          "key": "PV005_00",
+          "guid": "0xc727614c",
+          "keyHash": "0x8cd02848",
+          "assetIndex": 157,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 10,
+          "fileOffset": 5030000,
+          "conditionOffset": 74408,
+          "conditionHex": "010000000000803f010000000000803f0000000002010000ffffffffcdcc4c3f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV005_00",
+            "RuntimeAssetName": "PV005_00",
+            "GroupName": "PlayerVoice",
+            "Delay": 3.0,
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 440,
+          "key": "PV005_01",
+          "guid": "0xf635b9af",
+          "keyHash": "0xfbd718de",
+          "assetIndex": 158,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 10,
+          "fileOffset": 5030048,
+          "conditionOffset": 75456,
+          "conditionHex": "010000000000803f010000000000803f010000000000803f0000000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV005_01",
+            "RuntimeAssetName": "PV005_01",
+            "GroupName": "PlayerVoice",
+            "Delay": 3.0,
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "3:39": {
+      "weaponType": 3,
+      "playerFace": 39,
+      "command": "VoiceCutJump",
+      "asVoiceEvents": [
+        {
+          "asNode": 3813,
+          "asEventNode": 3816,
+          "dispatchHash": "0xb08f5f0f",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV017"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV017"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV017_00",
+        "PV017_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 468,
+          "key": "PV017_00",
+          "guid": "0x46602915",
+          "keyHash": "0x1bb9c973",
+          "assetIndex": 186,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 21,
+          "fileOffset": 5031392,
+          "conditionOffset": 67472,
+          "conditionHex": "010000000000803f010000009a99993e0200000000008040010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV017_00",
+            "RuntimeAssetName": "PV017_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 469,
+          "key": "PV017_01",
+          "guid": "0x02a0d049",
+          "keyHash": "0x6cbef9e5",
+          "assetIndex": 187,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 21,
+          "fileOffset": 5031440,
+          "conditionOffset": 75712,
+          "conditionHex": "010000000000803f00000000000000000f01000000000000b375080000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV017_01",
+            "RuntimeAssetName": "PV017_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.6000000238418579,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    },
+    "3:40": {
+      "weaponType": 3,
+      "playerFace": 40,
+      "command": "VoiceCutFall",
+      "asVoiceEvents": [
+        {
+          "asNode": 3881,
+          "asEventNode": 3882,
+          "dispatchHash": "0x75f30569",
+          "name": "Voice",
+          "eventId": 16,
+          "sourceFrame": -1.0,
+          "parameters": [
+            {
+              "Type": 5,
+              "Unknown": 0,
+              "Value": "PV018"
+            }
+          ],
+          "unknownFloat": 0.0
+        }
+      ],
+      "asRandomSelectors": [],
+      "literalKeys": [
+        "PV018"
+      ],
+      "unresolvedLiteralKeys": [],
+      "runtimeAssetNames": [
+        "PV018_00",
+        "PV018_01"
+      ],
+      "slinkLeaves": [
+        {
+          "index": 470,
+          "key": "PV018_00",
+          "guid": "0x34ced214",
+          "keyHash": "0x43dad925",
+          "assetIndex": 188,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 22,
+          "fileOffset": 5031488,
+          "conditionOffset": 69880,
+          "conditionHex": "010000000000803f010000000000803f020000000000803f010000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV018_00",
+            "RuntimeAssetName": "PV018_00",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        },
+        {
+          "index": 471,
+          "key": "PV018_01",
+          "guid": "0x15c6027b",
+          "keyHash": "0x34dde9b3",
+          "assetIndex": 189,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 22,
+          "fileOffset": 5031536,
+          "conditionOffset": 67224,
+          "conditionHex": "010000000000803f010000000000803f0000000002040000ffffffffb81e053e",
+          "kind": "asset",
+          "params": {
+            "AssetName": "PV018_01",
+            "RuntimeAssetName": "PV018_01",
+            "GroupName": "PlayerVoice",
+            "Priority": 0.550000011920929,
+            "Bone": "Lip_U",
+            "BitFlag": 9
+          },
+          "conditionPrefixDecoded": {
+            "containerType": 1,
+            "containerTypeName": "Random",
+            "weight": 1.0,
+            "validPrefixBytes": 8,
+            "sourceLayout": "ResRandomCondition / ResRandomCondition2"
+          }
+        }
+      ]
+    }
+  },
+  "projection": [
+    {
+      "skill": "sword_attack_01",
+      "sourceASNode": 1009,
+      "sourceAnimation": "Sword_Attack_S1",
+      "sourceFrame": 0.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV000_00",
+        "PV000_01",
+        "PV000_02",
+        "PV000_03",
+        "PV000_04"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_attack_02",
+      "sourceASNode": 2512,
+      "sourceAnimation": "Sword_Attack_S2",
+      "sourceFrame": 0.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV000_00",
+        "PV000_01",
+        "PV000_02",
+        "PV000_03",
+        "PV000_04"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_attack_03",
+      "sourceASNode": 2529,
+      "sourceAnimation": "Sword_Attack_S3",
+      "sourceFrame": 0.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV000_00",
+        "PV000_01",
+        "PV000_02",
+        "PV000_03",
+        "PV000_04"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_attack_04",
+      "sourceASNode": 2561,
+      "sourceAnimation": "Sword_Attack_SF",
+      "sourceFrame": 9.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 23,
+      "faceCommand": "VoiceCutSF",
+      "voiceLiterals": [
+        "PV001_00",
+        "PV001_01",
+        "PV001_02"
+      ],
+      "tick": 20,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "voice.attack.finish",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_attack_run",
+      "sourceASNode": 3748,
+      "sourceAnimation": "Sword_Attack_Dash",
+      "sourceFrame": 0.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV000_00",
+        "PV000_01",
+        "PV000_02",
+        "PV000_03",
+        "PV000_04"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "lsword_attack_01",
+      "sourceASNode": 1013,
+      "sourceAnimation": "Lsword_Attack_S1",
+      "sourceFrame": 16.0,
+      "segmentStart": 9,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV002_00",
+        "PV002_01",
+        "PV002_02"
+      ],
+      "tick": 15,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 15,
+        "EndTick": 16,
+        "CueKey": "voice.lsword.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "lsword_attack_02",
+      "sourceASNode": 2556,
+      "sourceAnimation": "Lsword_Attack_SF",
+      "sourceFrame": 12.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 23,
+      "faceCommand": "VoiceCutSF",
+      "voiceLiterals": [
+        "PV003_00",
+        "PV003_01"
+      ],
+      "tick": 26,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 26,
+        "EndTick": 27,
+        "CueKey": "voice.lsword.finish",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "lsword_attack_run",
+      "sourceASNode": 3747,
+      "sourceAnimation": "Lsword_Attack_Dash",
+      "sourceFrame": 0.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV002_00",
+        "PV002_01",
+        "PV002_02"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.lsword.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_attack_01",
+      "sourceASNode": 1016,
+      "sourceAnimation": "Spear_Attack_S1",
+      "sourceFrame": -1.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV004_00",
+        "PV004_01",
+        "PV004_02",
+        "PV004_03"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_attack_02",
+      "sourceASNode": 2510,
+      "sourceAnimation": "Spear_Attack_S2",
+      "sourceFrame": 0.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV004_00",
+        "PV004_01",
+        "PV004_02",
+        "PV004_03"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_attack_03",
+      "sourceASNode": 2528,
+      "sourceAnimation": "Spear_Attack_S2",
+      "sourceFrame": 0.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV004_00",
+        "PV004_01",
+        "PV004_02",
+        "PV004_03"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_attack_04",
+      "sourceASNode": 2545,
+      "sourceAnimation": "Spear_Attack_S2",
+      "sourceFrame": 0.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV004_00",
+        "PV004_01",
+        "PV004_02",
+        "PV004_03"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_attack_05",
+      "sourceASNode": 2554,
+      "sourceAnimation": "Spear_Attack_SF",
+      "sourceFrame": 6.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 23,
+      "faceCommand": "VoiceCutSF",
+      "voiceLiterals": [
+        "PV005_00",
+        "PV005_01"
+      ],
+      "tick": 13,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.finish",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_attack_run",
+      "sourceASNode": 3746,
+      "sourceAnimation": "Spear_Attack_Dash",
+      "sourceFrame": 0.0,
+      "segmentStart": 0,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 1,
+      "faceCommand": "FaceCut",
+      "voiceLiterals": [
+        "PV004_00",
+        "PV004_01",
+        "PV004_02",
+        "PV004_03"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "lsword_jump_dive",
+      "sourceASNode": 3779,
+      "sourceAnimation": "Lsword_Attack_Jump",
+      "sourceFrame": -1.0,
+      "segmentStart": 17,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 39,
+      "faceCommand": "VoiceCutJump",
+      "voiceLiterals": [
+        "PV016"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.lsword.jump",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_jump_dive",
+      "sourceASNode": 3775,
+      "sourceAnimation": "Spear_Attack_Jump_D30",
+      "sourceFrame": 12.0,
+      "segmentStart": 12,
+      "segmentEnd": null,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 39,
+      "faceCommand": "VoiceCutJump",
+      "voiceLiterals": [
+        "PV017"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.jump",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_charge_start",
+      "sourceASNode": 2310,
+      "sourceAnimation": "Sword_Charge",
+      "sourceFrame": 16.0,
+      "segmentStart": 0,
+      "segmentEnd": 36,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 18,
+      "faceCommand": "FaceChargeWait",
+      "voiceLiterals": [
+        "PV006_00",
+        "PV006_01"
+      ],
+      "tick": 35,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.sword.charge.prepare",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_charge_start_left",
+      "sourceASNode": 2307,
+      "sourceAnimation": "Sword_Charge_L",
+      "sourceFrame": 16.0,
+      "segmentStart": 0,
+      "segmentEnd": 36,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 18,
+      "faceCommand": "FaceChargeWait",
+      "voiceLiterals": [
+        "PV006_00",
+        "PV006_01"
+      ],
+      "tick": 35,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.sword.charge.prepare",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_charge_start_s3",
+      "sourceASNode": 2309,
+      "sourceAnimation": "Sword_Charge_S3",
+      "sourceFrame": 16.0,
+      "segmentStart": 0,
+      "segmentEnd": 36,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 18,
+      "faceCommand": "FaceChargeWait",
+      "voiceLiterals": [
+        "PV006_00",
+        "PV006_01"
+      ],
+      "tick": 35,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.sword.charge.prepare",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_charge_release",
+      "sourceASNode": 2408,
+      "sourceAnimation": "Sword_Attack_Charge",
+      "sourceFrame": 1.0,
+      "segmentStart": 0,
+      "segmentEnd": 37,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 21,
+      "faceCommand": "FaceChargeAttack",
+      "voiceLiterals": [
+        "PV007"
+      ],
+      "tick": 3,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_charge_release_left",
+      "sourceASNode": 2407,
+      "sourceAnimation": "Sword_Attack_Charge_L",
+      "sourceFrame": 1.0,
+      "segmentStart": 0,
+      "segmentEnd": 37,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 21,
+      "faceCommand": "FaceChargeAttack",
+      "voiceLiterals": [
+        "PV007"
+      ],
+      "tick": 3,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "lsword_charge_start",
+      "sourceASNode": 2614,
+      "sourceAnimation": "Lsword_Charge",
+      "sourceFrame": 16.0,
+      "segmentStart": 0,
+      "segmentEnd": 60,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 18,
+      "faceCommand": "FaceChargeWait",
+      "voiceLiterals": [
+        "PV008_00",
+        "PV008_01"
+      ],
+      "tick": 35,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.lsword.charge.prepare",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "lsword_charge_start_attack_02",
+      "sourceASNode": 2614,
+      "sourceAnimation": "Lsword_Charge",
+      "sourceFrame": 16.0,
+      "segmentStart": 0,
+      "segmentEnd": 60,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 18,
+      "faceCommand": "FaceChargeWait",
+      "voiceLiterals": [
+        "PV008_00",
+        "PV008_01"
+      ],
+      "tick": 35,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.lsword.charge.prepare",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "lsword_charge_finish",
+      "sourceASNode": 2411,
+      "sourceAnimation": "Lsword_Attack_Charge",
+      "sourceFrame": 11.0,
+      "segmentStart": 0,
+      "segmentEnd": 45,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 22,
+      "faceCommand": "FaceChargeAttackF",
+      "voiceLiterals": [
+        "PV013"
+      ],
+      "tick": 24,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 24,
+        "EndTick": 25,
+        "CueKey": "voice.charge.finish",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "lsword_charge_tired",
+      "sourceASNode": 2399,
+      "sourceAnimation": "Lsword_Attack_Charge_Tired",
+      "sourceFrame": 31.0,
+      "segmentStart": 22,
+      "segmentEnd": 75,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 20,
+      "faceCommand": "FaceChargeTired",
+      "voiceLiterals": [
+        "PV014_00",
+        "PV014_01"
+      ],
+      "tick": 20,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "voice.charge.tired",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_charge_finish",
+      "sourceASNode": 2493,
+      "sourceAnimation": "Spear_Attack_SF",
+      "sourceFrame": 6.0,
+      "segmentStart": 0,
+      "segmentEnd": 41,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 22,
+      "faceCommand": "FaceChargeAttackF",
+      "voiceLiterals": [
+        "PV013"
+      ],
+      "tick": 13,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.charge.finish",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_charge_release_small",
+      "sourceASNode": 2408,
+      "sourceAnimation": "Sword_Attack_Charge",
+      "sourceFrame": 1.0,
+      "segmentStart": 0,
+      "segmentEnd": 37,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 21,
+      "faceCommand": "FaceChargeAttack",
+      "voiceLiterals": [
+        "PV007"
+      ],
+      "tick": 3,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_charge_release_full",
+      "sourceASNode": 2408,
+      "sourceAnimation": "Sword_Attack_Charge",
+      "sourceFrame": 1.0,
+      "segmentStart": 0,
+      "segmentEnd": 37,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 21,
+      "faceCommand": "FaceChargeAttack",
+      "voiceLiterals": [
+        "PV007"
+      ],
+      "tick": 3,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_charge_release_small_left",
+      "sourceASNode": 2407,
+      "sourceAnimation": "Sword_Attack_Charge_L",
+      "sourceFrame": 1.0,
+      "segmentStart": 0,
+      "segmentEnd": 37,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 21,
+      "faceCommand": "FaceChargeAttack",
+      "voiceLiterals": [
+        "PV007"
+      ],
+      "tick": 3,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_charge_release_full_left",
+      "sourceASNode": 2407,
+      "sourceAnimation": "Sword_Attack_Charge_L",
+      "sourceFrame": 1.0,
+      "segmentStart": 0,
+      "segmentEnd": 37,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 21,
+      "faceCommand": "FaceChargeAttack",
+      "voiceLiterals": [
+        "PV007"
+      ],
+      "tick": 3,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "sword_jump_dive",
+      "sourceASNode": 3784,
+      "sourceAnimation": "Sword_Attack_Jump_F_St",
+      "sourceFrame": -1.0,
+      "segmentStart": 12,
+      "segmentEnd": null,
+      "rate": 2,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 39,
+      "faceCommand": "VoiceCutJump",
+      "voiceLiterals": [
+        "PV015"
+      ],
+      "tick": 0,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack.jump",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_charge_start",
+      "sourceASNode": 2301,
+      "sourceAnimation": "Spear_Charge",
+      "sourceFrame": 14.0,
+      "segmentStart": 0,
+      "segmentEnd": 30,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 18,
+      "faceCommand": "FaceChargeWait",
+      "voiceLiterals": [
+        "PV011_0",
+        "PV011_00"
+      ],
+      "tick": 30,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_charge_start_attack_02",
+      "sourceASNode": 2302,
+      "sourceAnimation": "Spear_Charge_S2",
+      "sourceFrame": 14.0,
+      "segmentStart": 0,
+      "segmentEnd": 30,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 18,
+      "faceCommand": "FaceChargeWait",
+      "voiceLiterals": [
+        "PV011_0",
+        "PV011_00"
+      ],
+      "tick": 30,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_charge_start_attack_03",
+      "sourceASNode": 2302,
+      "sourceAnimation": "Spear_Charge_S2",
+      "sourceFrame": 14.0,
+      "segmentStart": 0,
+      "segmentEnd": 30,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 18,
+      "faceCommand": "FaceChargeWait",
+      "voiceLiterals": [
+        "PV011_0",
+        "PV011_00"
+      ],
+      "tick": 30,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_charge_start_attack_04",
+      "sourceASNode": 2302,
+      "sourceAnimation": "Spear_Charge_S2",
+      "sourceFrame": 14.0,
+      "segmentStart": 0,
+      "segmentEnd": 30,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 0,
+      "playerFace": 18,
+      "faceCommand": "FaceChargeWait",
+      "voiceLiterals": [
+        "PV011_0",
+        "PV011_00"
+      ],
+      "tick": 30,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_charge_rush_1",
+      "sourceASNode": 2420,
+      "sourceAnimation": "Spear_Attack_S1",
+      "sourceFrame": 2.0,
+      "segmentStart": 0,
+      "segmentEnd": 5,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 4,
+      "playerFace": 21,
+      "faceCommand": "FaceChargeAttack",
+      "voiceLiterals": [
+        "PV012_00",
+        "PV012_01",
+        "PV012_02",
+        "PV012_03"
+      ],
+      "tick": 13,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.charge.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_charge_rush_2",
+      "sourceASNode": 2420,
+      "sourceAnimation": "Spear_Attack_S1",
+      "sourceFrame": 2.0,
+      "segmentStart": 0,
+      "segmentEnd": 5,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 4,
+      "playerFace": 21,
+      "faceCommand": "FaceChargeAttack",
+      "voiceLiterals": [
+        "PV012_00",
+        "PV012_01",
+        "PV012_02",
+        "PV012_03"
+      ],
+      "tick": 13,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.charge.attack",
+        "Loop": false
+      }
+    },
+    {
+      "skill": "spear_charge_rush_3",
+      "sourceASNode": 2420,
+      "sourceAnimation": "Spear_Attack_S1",
+      "sourceFrame": 2.0,
+      "segmentStart": 0,
+      "segmentEnd": 5,
+      "rate": 1,
+      "offsetElapsedSourceFrames": 4,
+      "playerFace": 21,
+      "faceCommand": "FaceChargeAttack",
+      "voiceLiterals": [
+        "PV012_00",
+        "PV012_01",
+        "PV012_02",
+        "PV012_03"
+      ],
+      "tick": 13,
+      "module": {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.charge.attack",
+        "Loop": false
+      }
+    }
+  ],
+  "modulesBySkill": {
+    "sword_attack_01": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    ],
+    "sword_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    ],
+    "sword_attack_03": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    ],
+    "sword_attack_04": [
+      {
+        "Type": "Audio",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "voice.attack.finish",
+        "Loop": false
+      }
+    ],
+    "sword_attack_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    ],
+    "lsword_attack_01": [
+      {
+        "Type": "Audio",
+        "StartTick": 15,
+        "EndTick": 16,
+        "CueKey": "voice.lsword.attack",
+        "Loop": false
+      }
+    ],
+    "lsword_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 26,
+        "EndTick": 27,
+        "CueKey": "voice.lsword.finish",
+        "Loop": false
+      }
+    ],
+    "lsword_attack_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.lsword.attack",
+        "Loop": false
+      }
+    ],
+    "spear_attack_01": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    ],
+    "spear_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    ],
+    "spear_attack_03": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    ],
+    "spear_attack_04": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    ],
+    "spear_attack_05": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.finish",
+        "Loop": false
+      }
+    ],
+    "spear_attack_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    ],
+    "lsword_jump_dive": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.lsword.jump",
+        "Loop": false
+      }
+    ],
+    "spear_jump_dive": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.jump",
+        "Loop": false
+      }
+    ],
+    "sword_charge_start": [
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.sword.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "sword_charge_start_left": [
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.sword.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "sword_charge_start_s3": [
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.sword.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release_left": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_start": [
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.lsword.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_start_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.lsword.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_finish": [
+      {
+        "Type": "Audio",
+        "StartTick": 24,
+        "EndTick": 25,
+        "CueKey": "voice.charge.finish",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_tired": [
+      {
+        "Type": "Audio",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "voice.charge.tired",
+        "Loop": false
+      }
+    ],
+    "spear_charge_finish": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.charge.finish",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release_small": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release_full": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release_small_left": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release_full_left": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "sword_jump_start": [],
+    "sword_jump_dive": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack.jump",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start": [
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start_attack_03": [
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start_attack_04": [
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "spear_charge_rush_1": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.charge.attack",
+        "Loop": false
+      }
+    ],
+    "spear_charge_rush_2": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.charge.attack",
+        "Loop": false
+      }
+    ],
+    "spear_charge_rush_3": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.charge.attack",
+        "Loop": false
+      }
+    ]
+  },
+  "rushRawRequests": {
+    "spear_charge_rush_1": [
+      {
+        "segment": 0,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 6,
+        "tick": 13,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 1,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 11,
+        "tick": 24,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 2,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 16,
+        "tick": 35,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 3,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 21,
+        "tick": 45,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      }
+    ],
+    "spear_charge_rush_2": [
+      {
+        "segment": 0,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 6,
+        "tick": 13,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 1,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 11,
+        "tick": 24,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 2,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 16,
+        "tick": 35,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 3,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 21,
+        "tick": 45,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 4,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 26,
+        "tick": 56,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 5,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 31,
+        "tick": 67,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 6,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 36,
+        "tick": 77,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 7,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 41,
+        "tick": 88,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      }
+    ],
+    "spear_charge_rush_3": [
+      {
+        "segment": 0,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 6,
+        "tick": 13,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 1,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 11,
+        "tick": 24,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 2,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 16,
+        "tick": 35,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 3,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 21,
+        "tick": 45,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 4,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 26,
+        "tick": 56,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 5,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 31,
+        "tick": 67,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 6,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 36,
+        "tick": 77,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 7,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 41,
+        "tick": 88,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 8,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 46,
+        "tick": 99,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 9,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 51,
+        "tick": 109,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 10,
+        "asNode": 2420,
+        "sourceFrame": 2,
+        "globalSourceFrame": 56,
+        "tick": 120,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      },
+      {
+        "segment": 11,
+        "asNode": 2421,
+        "sourceFrame": 2,
+        "globalSourceFrame": 61,
+        "tick": 131,
+        "playerFace": 21,
+        "faceCommand": "FaceChargeAttack"
+      }
+    ]
+  },
+  "boundedAdapters": {
+    "spearPrepare": "Only resolvable literal PV011_00 is admitted. Source also selects unresolved PV011_0; source probability/blank/fallback is not reproduced.",
+    "spearRush": "Emit only first request tick13 for each 4/8/12-stab skill, preserving long sample. Raw subsequent requests retained above, original SLink replay admission unknown.",
+    "random": "Current AudioClips uniform random does not preserve original AS MaxCachedSelectCount=1 previous-leaf exclusion."
+  },
+  "pending": [
+    "PV011_0 exact native lookup/prefix behavior remains unknown; no alias is generated",
+    "SLink PlayerVoice priority/equal-priority admission and BitFlag9 continuation are not closed",
+    "Voice sourceFrame -1 is projected to entry tick0 in the current skill adapter"
+  ],
+  "limits": [
+    "AS body events are read from actual typed AsNode BAEV, never old embedded AS event frames.",
+    "Uniform AudioClips random and one Actor Voice channel are project adapters; source AS history and SLink priority remain separate facts.",
+    "Do not alias missing literal PV011_0.",
+    "Do not expand AS literal leaves to their SLink parent group."
+  ]
+}

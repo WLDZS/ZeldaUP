@@ -145,7 +145,7 @@ Editor/：仅编辑器使用的工具。
   空中跳劈起手由Move.JumpHeight配置额外上抬：原值约0.98米，按sqrt(2*g*h)重置Y速度，不与原下落速度相加。PreserveVelocity保留空中惯性，非后退且速度达到配置阈值时在入场采用约4.8米/秒；原地不会被推出。所有位移继续经共享重力与CCT求解，原地动画不写回根运动。
   起手最早20Tick后考虑下劈；持续按住时还等待LandingPredicted。该参数用Actor配置的预测时间4/30秒和半径0.3米，从Actor/root沿预测位移扫球，复用控制器阻挡层和已有胶囊-盒体扫掠。原生筛选索引0x26尚未命名；当前查询范围对应项目已支持的非传感器盒体，不声称所有原碰撞类型等价。起手保持末姿态，不重复进入或重置上抬；下劈与循环才接受接地切落地。
   落地自然收招保留62Tick；47Tick后输入幅度超过配置的0.05可经图转Idle，由Locomotion接续移动。原生先记取消窗口再在后续update接受移动，项目64Tick换算不宣称严格同帧。起手动画淡入1/30秒，下劈、循环、落地按原AS设置为0，保留原片段与末端。
-  跳劈专用挥剑声在Dive第0Tick由Audio模块触发，绑定原Finish Metal四种尺寸资源；PV015三个人声变体绑定voice.attack.jump并在起手入口播放，资源映射已核，入口时点仍为项目适配。刀光窗口同时核对AsNode与Animation_Player两层真实BAEV，不以旧AS内嵌事件替代。原生调用链、默认重力29的范围和剩余限制见work/research/SwordJumpParity_20261108/Findings.txt与ActualBAEV.json。
+  跳劈专用挥剑声在Dive第0Tick由Audio模块触发，绑定原Finish Metal四种尺寸资源；PV015三个人声变体绑定voice.attack.jump。2026-11-09的人声复核已按真实PlayerFace39把该声音从起手入口迁到Dive入口，双手/枪分别使用PV016/PV017。刀光窗口同时核对AsNode与Animation_Player两层真实BAEV，不以旧AS内嵌事件替代。原生调用链、默认重力29的范围和剩余限制见work/research/SwordJumpParity_20261108/Findings.txt与ActualBAEV.json，人声补证见work/research/MeleeVoice20261109。
   第四击绑定Attack04.anim，源为Sword_Attack_SF；原版CutSF还按DistanceToAttackTarget混合Sword_Attack_SF_Advance。当前只用基础版，未因素材核对自动新增目标距离或推进混合系统。对照见work/research/SwordJumpParity_20261108/Attack04Check.json。
 
 近战武器拾取与类型动作
@@ -160,6 +160,8 @@ Editor/：仅编辑器使用的工具。
   双手蓄力使用原 F9 短按回普攻、F12 就绪、持续旋转/松手/耗尽/疲劳分支；复用 CombatStateComp 的体力快照，默认 1000/每秒300、非空22tick/耗尽64tick恢复延迟。输入移动按幅度平方，移动收尾使用原 Root 速度样本及入口倍率，不读取 Unity 根运动反写模拟。
   Editor/Characters/MeleePickupAssetSetup.Build 显式生成装备与地面资源、写共享 Items 并重建 PrefabCatalog；Editor/Animation/MeleeWeaponActionSetup.Build 显式维护动作绑定和裁剪片段，之后须重新烘焙命中/挂点轨迹。
   Editor/Effects/LinkMeleeCueSetup.Build 显式导入类型音效、WBR/刀光材质与枪刺，维护 CueLibrary 和按装备/速度选择的 ActorCueView.variants。源玩家枪分支禁止 WeaponBlur，只发 SpearAttack，不能因资源存在就增加枪 Ribbon；AtSound 触发保留原尾长，不把动画循环当音频循环。
+  三类近战人声复用现有Audio模块、CueLibrary与每Actor的Voice频道，不另加动画事件播放。scripts/asset_extraction/apply_melee_voice.py --apply发布原研究计划并仅更新共享voice模块；Tools/Zelda/音频/接入近战Link人声调用LinkMeleeCueSetup.BuildVoices，引用已导入340声库中的43条录音，维护16条绑定并复制三份来源计划到Effects/Link/Metadata/MeleeVoice。之后显式Bake并ValidateProfiles，Play/构建不自动重提取声库或重建绑定。
+  当前39个技能键有38个人声事件（含移除旧jump_start误触发）；保留其它模块值及索引。普攻、跑攻、准备、释放、疲劳、跳攻按原typed BAEV PlayerFace→AS Voice→SLink映射，不把武器AtSound帧当人声帧。枪prepare只用已确认PV011_00，原PV011_0未解析；4/8/12连刺每次释放先播首次请求，原逐刺准入/优先级及随机历史未完整复现。实际触发/快照重放和PCM/频道验证见work/validation/melee_voice_20261109。
   本轮补齐所列主流程，不声称融合、特殊倍率、枪通用体力消费或原版实机逐帧一致性。原始消费证据与实际验证边界见工作区笔记/01 当前工程/近战武器拾取与装备.md、笔记/03 原版研究/近战武器拾取与动作.md。
 
 玩家走跑动画

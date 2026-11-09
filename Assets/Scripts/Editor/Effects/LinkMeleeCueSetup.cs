@@ -14,6 +14,40 @@ public static class LinkMeleeCueSetup
     const string Target = "Assets/GameAsset/Effects/Link";
     static string Source => Path.GetFullPath(Path.Combine(Application.dataPath, "../../output/Link/MeleeEffects"));
 
+    [MenuItem("Tools/Zelda/音频/接入近战Link人声")]
+    public static object BuildVoices()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请在编辑模式接入近战人声。");
+        string source = Path.GetFullPath(Path.Combine(Application.dataPath, "../../output/Link/MeleeVoice"));
+        var plan = JObject.Parse(File.ReadAllText(source + "/CueImportPlan.json"));
+        var library = AssetDatabase.LoadAssetAtPath<CueLibrary>(Target + "/LinkCueLibrary.asset");
+        var bindings = library.Entries.ToList();
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var row in plan["audioBindings"])
+        {
+            string key = (string)row["key"];
+            if (!keys.Add(key)) throw new InvalidDataException("重复近战人声Key：" + key);
+            var clips = row["paths"].Select(p => AssetDatabase.LoadAssetAtPath<AudioClip>((string)p)).ToArray();
+            if (clips.Length == 0 || clips.Any(c => c == null || c.length <= 0f))
+                throw new InvalidDataException("缺少完整Link人声：" + key);
+            var binding = new CueBinding
+            {
+                Key = key, AudioClips = clips, AudioChannel = "Voice", Socket = "Voice",
+                RotationSource = CueRotationSource.World,
+                Volume = (float)row["volume"], Pitch = (float)row["pitch"], MinDistance = 1f, MaxDistance = 20f
+            };
+            int index = bindings.FindIndex(b => b.Key == key);
+            if (index < 0) bindings.Add(binding); else bindings[index] = binding;
+        }
+        Undo.RecordObject(library, "接入三类近战Link人声");
+        library.Entries = bindings.ToArray();
+        EditorUtility.SetDirty(library);
+        AssetDatabase.SaveAssetIfDirty(library);
+        foreach (string file in new[] { "CueImportPlan.json", "ModulePatchPlan.json", "VoiceContract.json" })
+            LinkEffectAssetBuilder.Copy(source, file, Target + "/Metadata/MeleeVoice/" + file);
+        return new { audioBindings = keys.Count, keys = keys.ToArray() };
+    }
+
     [MenuItem("Tools/Zelda/特效/接入近战类型音效与刀光")]
     public static object Build()
     {

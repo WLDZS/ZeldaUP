@@ -1,0 +1,349 @@
+{
+  "modulesBySkill": {
+    "sword_attack_01": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    ],
+    "sword_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    ],
+    "sword_attack_03": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    ],
+    "sword_attack_04": [
+      {
+        "Type": "Audio",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "voice.attack.finish",
+        "Loop": false
+      }
+    ],
+    "sword_attack_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack",
+        "Loop": false
+      }
+    ],
+    "lsword_attack_01": [
+      {
+        "Type": "Audio",
+        "StartTick": 15,
+        "EndTick": 16,
+        "CueKey": "voice.lsword.attack",
+        "Loop": false
+      }
+    ],
+    "lsword_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 26,
+        "EndTick": 27,
+        "CueKey": "voice.lsword.finish",
+        "Loop": false
+      }
+    ],
+    "lsword_attack_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.lsword.attack",
+        "Loop": false
+      }
+    ],
+    "spear_attack_01": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    ],
+    "spear_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    ],
+    "spear_attack_03": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    ],
+    "spear_attack_04": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    ],
+    "spear_attack_05": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.finish",
+        "Loop": false
+      }
+    ],
+    "spear_attack_run": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.attack",
+        "Loop": false
+      }
+    ],
+    "lsword_jump_dive": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.lsword.jump",
+        "Loop": false
+      }
+    ],
+    "spear_jump_dive": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.spear.jump",
+        "Loop": false
+      }
+    ],
+    "sword_charge_start": [
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.sword.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "sword_charge_start_left": [
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.sword.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "sword_charge_start_s3": [
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.sword.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release_left": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_start": [
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.lsword.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_start_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 35,
+        "EndTick": 36,
+        "CueKey": "voice.lsword.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_finish": [
+      {
+        "Type": "Audio",
+        "StartTick": 24,
+        "EndTick": 25,
+        "CueKey": "voice.charge.finish",
+        "Loop": false
+      }
+    ],
+    "lsword_charge_tired": [
+      {
+        "Type": "Audio",
+        "StartTick": 20,
+        "EndTick": 21,
+        "CueKey": "voice.charge.tired",
+        "Loop": false
+      }
+    ],
+    "spear_charge_finish": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.charge.finish",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release_small": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release_full": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release_small_left": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "sword_charge_release_full_left": [
+      {
+        "Type": "Audio",
+        "StartTick": 3,
+        "EndTick": 4,
+        "CueKey": "voice.sword.charge.attack",
+        "Loop": false
+      }
+    ],
+    "sword_jump_start": [],
+    "sword_jump_dive": [
+      {
+        "Type": "Audio",
+        "StartTick": 0,
+        "EndTick": 1,
+        "CueKey": "voice.attack.jump",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start": [
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start_attack_02": [
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start_attack_03": [
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "spear_charge_start_attack_04": [
+      {
+        "Type": "Audio",
+        "StartTick": 30,
+        "EndTick": 31,
+        "CueKey": "voice.spear.charge.prepare",
+        "Loop": false
+      }
+    ],
+    "spear_charge_rush_1": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.charge.attack",
+        "Loop": false
+      }
+    ],
+    "spear_charge_rush_2": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.charge.attack",
+        "Loop": false
+      }
+    ],
+    "spear_charge_rush_3": [
+      {
+        "Type": "Audio",
+        "StartTick": 13,
+        "EndTick": 14,
+        "CueKey": "voice.spear.charge.attack",
+        "Loop": false
+      }
+    ]
+  },
+  "source": "VoiceContract.json",
+  "scope": "ordinary combo/run/jump and charge prepare/release/finish/tired; bounded spear prepare/rush adapters explicitly recorded"
+}
