@@ -21,6 +21,7 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
     private long playerId;
     private long jumpSequence;
     private long attackSequence;
+    private long interactSequence;
     private bool blockHeldAttack;
     private int clearedFrame = -1;
 
@@ -62,10 +63,12 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         if (!reader.CanReadInput)
         {
             ClearLocalInput();
-            return new PlayerMove(playerId, Fix64.Zero, Fix64.Zero, jumpSequence: jumpSequence, attackSequence: attackSequence);
+            return new PlayerMove(playerId, Fix64.Zero, Fix64.Zero, jumpSequence: jumpSequence, attackSequence: attackSequence,
+                interactSequence: interactSequence);
         }
         if (reader.AttackPressed) RequestAttack(reader);
         if (reader.JumpPressed) RequestJump(reader);
+        if (reader.InteractPressed) RequestInteract(reader);
         bool attackHeld = reader.AttackHeld;
         if (!attackHeld) blockHeldAttack = false;
         return CreateMove(reader.MoveInput, reader.RunPressed || reader.MoveUsesAnalog, movementForward,
@@ -84,8 +87,9 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         // 原位快照恢复可能推进模拟序号；没有新 Tick 时仍保留已采集的按下请求。
         jumpSequence = System.Math.Max(jumpSequence, inputState.JumpSequence);
         attackSequence = System.Math.Max(attackSequence, inputState.AttackSequence);
+        interactSequence = System.Math.Max(interactSequence, inputState.InteractSequence);
         return new PlayerMove(playerId, fixedDirection.X, fixedDirection.Z, runPressed, jumpSequence, attackSequence,
-            attackHeld: attackHeld);
+            attackHeld: attackHeld, interactSequence: interactSequence);
     }
 
     /// <summary>键盘、手柄和触屏按钮共用的跳跃入口；序号保留到后续逻辑帧消费。</summary>
@@ -103,10 +107,18 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         blockHeldAttack = false;
     }
 
+    /// <summary>设备与后续交互UI共用的拾取请求；由共享世界选择并确认目标。</summary>
+    internal void RequestInteract(PlayerInputReader source)
+    {
+        if (reader != source || inputState == null || !source.CanReadInput || Time.frameCount == clearedFrame) return;
+        interactSequence = checked(System.Math.Max(interactSequence, inputState.InteractSequence) + 1);
+    }
+
     public void ClearLocalInput()
     {
         jumpSequence = inputState?.JumpSequence ?? 0;
         attackSequence = inputState?.AttackSequence ?? 0;
+        interactSequence = inputState?.InteractSequence ?? 0;
         // 换角色或清理输入后，仍按住的旧触点必须先松手，不能继承为新角色的蓄力。
         blockHeldAttack = true;
         clearedFrame = Time.frameCount;

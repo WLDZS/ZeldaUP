@@ -124,6 +124,7 @@ public sealed class RagdollWorld : IDisposable
         {
             Transform original = source.Find(child.name);
             if (original == null) continue;
+            child.gameObject.SetActive(original.gameObject.activeSelf);
             child.SetLocalPositionAndRotation(original.localPosition, original.localRotation);
             child.localScale = original.localScale;
             CopyPose(original, child);

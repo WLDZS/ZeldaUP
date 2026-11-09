@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Zelda.Simulation.Actors;
@@ -12,6 +13,15 @@ using Zelda.Simulation.Skills;
 [DefaultExecutionOrder(100)]
 public sealed class PlayerAnimView : ActorView, IDisposable
 {
+    [Serializable]
+    public sealed class MeleeWeaponBinding
+    {
+        public string Key;
+        public Transform Weapon;
+        public Transform StoredSocket;
+        public GameObject Sheath;
+    }
+
     // 动画资源与模型引用
     [SerializeField, InspectorName("模型 Animator")]
     private Animator animator;
@@ -38,7 +48,14 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     [SerializeField, InspectorName("收刀挂点")]
     private Transform sheathSocket;
 
-    internal Transform Weapon => weapon;
+    [SerializeField, InspectorName("近战武器模型与挂点")]
+    private MeleeWeaponBinding[] weapons = Array.Empty<MeleeWeaponBinding>();
+
+    private readonly Dictionary<string, MeleeWeaponBinding> weaponBindings = new(StringComparer.Ordinal);
+    private Transform equippedWeapon;
+    private string presentedWeaponKey;
+
+    internal Transform Weapon => equippedWeapon != null ? equippedWeapon : weapon;
     internal string SkillAnimationKey { get; private set; }
     internal float SkillAnimationPhase { get; private set; }
 
@@ -72,6 +89,9 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         _skill = actor.Components.Get<SkillComp>();
         _combatState = actor.Components.Get<CombatStateComp>();
         _weaponState = actor.Components.Get<WeaponComp>();
+        weaponBindings.Clear();
+        foreach (var binding in weapons) weaponBindings.Add(binding.Key, binding);
+        presentedWeaponKey = null;
         // 旧预制体三个引用都未配置时沿用旧表现；只配置一部分属于装配错误。
         _weaponConfigured = weapon != null || handSocket != null || sheathSocket != null;
         if (_weaponConfigured && (weapon == null || handSocket == null || sheathSocket == null || _weaponState == null))
@@ -132,7 +152,43 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         bool local = Actor.World.LocalActorId != 0 && Actor.Id == Actor.World.LocalActorId;
         bool drawn = Timeline != null ? Timeline.Current.WeaponDrawn
             : local && _weaponState != null && _weaponState.IsDrawn;
-        if (_weaponConfigured)
+        string key = Timeline != null ? Timeline.Current.WeaponKey ?? "" : local ? _weaponState?.Equipped?.Key ?? "" : "";
+        WeaponKind kind = Timeline != null ? Timeline.Current.WeaponKind : local ? _weaponState?.Equipped?.Kind ?? default : default;
+        if (weaponBindings.Count > 0)
+        {
+            if (presentedWeaponKey != key)
+            {
+                foreach (var binding in weapons)
+                {
+                    binding.Weapon.gameObject.SetActive(false);
+                    if (binding.Sheath != null) binding.Sheath.SetActive(false);
+                    // 隐藏装备归回固定层级，尸体按路径复制时才能同步所有旧模型的状态。
+                    binding.Weapon.SetParent(binding.StoredSocket, false);
+                    binding.Weapon.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                    binding.Weapon.localScale = Vector3.one;
+                }
+                equippedWeapon = null;
+                if (key.Length != 0)
+                {
+                    var selected = weaponBindings[key];
+                    equippedWeapon = selected.Weapon;
+                    equippedWeapon.gameObject.SetActive(true);
+                    if (selected.Sheath != null) selected.Sheath.SetActive(true);
+                }
+                presentedWeaponKey = key;
+            }
+            if (equippedWeapon != null)
+            {
+                Transform target = drawn ? handSocket : weaponBindings[key].StoredSocket;
+                if (equippedWeapon.parent != target)
+                {
+                    equippedWeapon.SetParent(target, false);
+                    equippedWeapon.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                    equippedWeapon.localScale = Vector3.one;
+                }
+            }
+        }
+        else if (_weaponConfigured)
         {
             Transform target = drawn ? handSocket : sheathSocket;
             if (weapon.parent != target)
@@ -148,7 +204,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         bool run = Timeline != null ? Timeline.Current.RunPressed : local && _input.RunPressed;
         // 模拟摇杆保留幅度；键盘走路映射到低输入侧，Shift 跑步映射到全幅度。
         float amount = Mathf.Clamp01(direction.magnitude) * (run ? 1f : 0.5f);
-        _animationPlayer.ApplyWeapon(drawn, amount);
+        _animationPlayer.ApplyWeapon(drawn, amount, kind);
     }
 
     private void ApplySkillPresentation(float deltaTime, bool snap)

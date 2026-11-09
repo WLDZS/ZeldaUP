@@ -29,6 +29,8 @@ public sealed class ActorViewTimeline
         public readonly byte[] SkillSnapshot;
         public readonly float SkillTickFraction;
         public readonly bool WeaponDrawn;
+        public readonly string WeaponKey;
+        public readonly Zelda.Simulation.Configs.WeaponKind WeaponKind;
         public readonly bool RunPressed;
         public readonly Reaction Reaction;
         public readonly long LastDamageFrame;
@@ -40,7 +42,7 @@ public sealed class ActorViewTimeline
             Vector3 moveDirection, bool isGrounded, byte[] skillSnapshot = null, float skillTickFraction = 0f,
             bool weaponDrawn = false, bool runPressed = false, Reaction reaction = default, long lastDamageFrame = 0,
             float health = 0f, float maxHealth = 0f, bool isLowHealth = false, bool isInvulnerable = false,
-            bool isLaunched = false)
+            bool isLaunched = false, string weaponKey = "", Zelda.Simulation.Configs.WeaponKind weaponKind = default)
         {
             Position = position;
             Rotation = rotation;
@@ -51,6 +53,8 @@ public sealed class ActorViewTimeline
             SkillSnapshot = skillSnapshot;
             SkillTickFraction = skillTickFraction;
             WeaponDrawn = weaponDrawn;
+            WeaponKey = weaponKey;
+            WeaponKind = weaponKind;
             RunPressed = runPressed;
             Reaction = reaction;
             LastDamageFrame = lastDamageFrame;
@@ -199,6 +203,8 @@ public sealed class ActorViewTimeline
         Quaternion rotation = Quaternion.identity;
         bool grounded = true, launched = false;
         bool weaponDrawn = false;
+        string weaponKey = "";
+        Zelda.Simulation.Configs.WeaponKind weaponKind = default;
         bool runPressed = false;
         byte[] skillSnapshot = null;
         Reaction reaction = default;
@@ -237,6 +243,8 @@ public sealed class ActorViewTimeline
                 case nameof(WeaponComp):
                     Read(weaponState, component.Data);
                     weaponDrawn = weaponState.IsDrawn;
+                    weaponKey = weaponState.Equipped?.Key ?? "";
+                    weaponKind = weaponState.Equipped?.Kind ?? default;
                     break;
                 case nameof(CombatStateComp):
                     Read(reactionState, component.Data);
@@ -252,7 +260,8 @@ public sealed class ActorViewTimeline
         return new State(position, rotation, velocity, direction, grounded && !launched, skillSnapshot,
             weaponDrawn: weaponDrawn, runPressed: runPressed, reaction: reaction, lastDamageFrame: damageFrame,
             health: health.ToFloat(), maxHealth: maxHealth.ToFloat(),
-            isLowHealth: CombatStateComp.IsHealthLow(health, maxHealth), isInvulnerable: invulnerable, isLaunched: launched);
+            isLowHealth: CombatStateComp.IsHealthLow(health, maxHealth), isInvulnerable: invulnerable, isLaunched: launched,
+            weaponKey: weaponKey, weaponKind: weaponKind);
     }
 
     public void Advance(float deltaTime)
@@ -283,7 +292,7 @@ public sealed class ActorViewTimeline
                 (float)System.Math.Min(1d, System.Math.Max(0d, cursor - previous.Frame)), previous.State.WeaponDrawn,
                 previous.State.RunPressed, previous.State.Reaction, previous.State.LastDamageFrame,
                 previous.State.Health, previous.State.MaxHealth, previous.State.IsLowHealth, previous.State.IsInvulnerable,
-                previous.State.IsLaunched);
+                previous.State.IsLaunched, previous.State.WeaponKey, previous.State.WeaponKind);
         }
 
         if (IsPredictingReaction && heldEndFrame > 0 && cursor >= heldEndFrame)
@@ -303,7 +312,8 @@ public sealed class ActorViewTimeline
         Current = new State(position, targetState.Rotation, targetState.Velocity, targetState.MoveDirection,
             targetState.IsGrounded, targetState.SkillSnapshot, targetState.SkillTickFraction,
             targetState.WeaponDrawn, targetState.RunPressed, targetState.Reaction, targetState.LastDamageFrame,
-            targetState.Health, targetState.MaxHealth, targetState.IsLowHealth, targetState.IsInvulnerable, targetState.IsLaunched);
+            targetState.Health, targetState.MaxHealth, targetState.IsLowHealth, targetState.IsInvulnerable, targetState.IsLaunched,
+            targetState.WeaponKey, targetState.WeaponKind);
     }
 
     private static void Read(ISnapshotComp component, byte[] data)

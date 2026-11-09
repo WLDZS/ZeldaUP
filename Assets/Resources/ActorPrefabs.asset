@@ -13,5 +13,17 @@ MonoBehaviour:
   m_Name: ActorPrefabs
   m_EditorClassIdentifier: Assembly-CSharp::PrefabCatalog
   Entries:
+  - Key: 0c82854993eff42d5a8136fecdee6262
+    Prefab: {fileID: 3166043625844418445, guid: 0c82854993eff42d5a8136fecdee6262, type: 3}
+  - Key: 234d337568ce143b5ac7cff44c8a4601
+    Prefab: {fileID: 7677021477939370697, guid: 234d337568ce143b5ac7cff44c8a4601, type: 3}
+  - Key: 8d839d93f152e43d28f95c8ea3131ce2
+    Prefab: {fileID: 1774977918305426148, guid: 8d839d93f152e43d28f95c8ea3131ce2, type: 3}
   - Key: 96bc0ab73801a4ba2aa47ff0c3338028
     Prefab: {fileID: 4928633374776575341, guid: 96bc0ab73801a4ba2aa47ff0c3338028, type: 3}
+  - Key: a6878f60093194a289f6f8073e9d491c
+    Prefab: {fileID: 8437337745080871987, guid: a6878f60093194a289f6f8073e9d491c, type: 3}
+  - Key: aa2e9d9913f194ce0861989885ffe79a
+    Prefab: {fileID: 2771831887547742847, guid: aa2e9d9913f194ce0861989885ffe79a, type: 3}
+  - Key: c33659fb02544403381dc1a6e9937461
+    Prefab: {fileID: 7143283305532185184, guid: c33659fb02544403381dc1a6e9937461, type: 3}

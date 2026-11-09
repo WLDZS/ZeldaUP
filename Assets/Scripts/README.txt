@@ -21,16 +21,17 @@ Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码。
   Components/ GameCompBase、ActorCompSet 与 CompFactory 保留在根目录。
     Interface/ IActorComp、IConfigurableComp 与 ISnapshotComp。
     Attribute/ ActorCompAttribute。
-    Common/   TransformComp、MoveComp、PrefabComp、SkillComp、WeaponComp 与 CombatStateComp。
+    Common/   TransformComp、MoveComp、PrefabComp、SkillComp、WeaponComp、WeaponPickupComp 与 CombatStateComp。
     Player/   PlayerComp、PlayerMoveComp、PlayerSkillComp、InputStateComp 与 PlayerMoveState。
     Physics/  BoxColliderComp、CapsuleColliderComp 与 CharacterControllerComp。
   Configs/    根目录保留 ActorConfig、CompConfig 与 ConfigFingerprint，负责装配配置及配置指纹，不保存运行时实例。
-    Common/   MoveConfig 与 PrefabConfig。
+    Common/   MoveConfig、PrefabConfig 与 WeaponConfig/WeaponDefinition。
     Player/   PlayerConfig 与 PlayerMoveConfig。
     Physics/  BoxColliderConfig、CapsuleColliderConfig、CharacterControllerConfig 与 ScenePhysicsConfig。
   Commands/   FrameCommands 与 PlayerMove，保存逐逻辑帧消费的命令，不读取设备。
   Events/     类型化事件总线与模拟生命周期、Actor 事件。
   World/      确定性世界 SimulationWorld。
+  Items/      PickupSystem，按输入序号、稳定玩家顺序与共享物理查询结算拾取。
   Prediction/ ClientPrediction 与 PredictionLeadController；命名空间 Zelda.Simulation.Prediction。
   Snapshots/  Actor/组件/世界状态、序列化与哈希；命名空间 Zelda.Simulation.Snapshots。
 
@@ -146,6 +147,16 @@ Editor/：仅编辑器使用的工具。
   落地自然收招保留62Tick；47Tick后输入幅度超过配置的0.05可经图转Idle，由Locomotion接续移动。原生先记取消窗口再在后续update接受移动，项目64Tick换算不宣称严格同帧。起手动画淡入1/30秒，下劈、循环、落地按原AS设置为0，保留原片段与末端。
   跳劈专用挥剑声在Dive第0Tick由Audio模块触发，绑定原Finish Metal四种尺寸资源；PV015三个人声变体绑定voice.attack.jump并在起手入口播放，资源映射已核，入口时点仍为项目适配。刀光窗口同时核对AsNode与Animation_Player两层真实BAEV，不以旧AS内嵌事件替代。原生调用链、默认重力29的范围和剩余限制见work/research/SwordJumpParity_20261108/Findings.txt与ActualBAEV.json。
   第四击绑定Attack04.anim，源为Sword_Attack_SF；原版CutSF还按DistanceToAttackTarget混合Sword_Attack_SF_Advance。当前只用基础版，未因素材核对自动新增目标距离或推进混合系统。对照见work/research/SwordJumpParity_20261108/Attack04Check.json。
+
+近战武器拾取与类型动作
+  靠近地面武器按 E，经 PlayerInputReader → InputProc → MoveInput.InteractSequence → 共享 PickupSystem 结算；后续 UI 可调用 PlayerInputReader.RequestInteract，当前不新增交互面板或背包菜单。
+  成功后移除地面 Actor，直接装备并收起新武器。WeaponComp 的已取得 Key、当前装备与消费序号均进入快照；旧武器不自动丢到地上。
+  sandBox001 的共享 Items 包含三个大师剑版本、七宝匕首、碎岩巨剑与光鳞之枪；弓箭与盾牌未接入拾取。
+  WorldWeaponView 显示共享定点位姿；落地姿态在显式编辑器作者流程中烘焙，不使用客户端自由刚体结果决定拾取位置。碰撞导出保留已有 Items。
+  PlayerAnimView 按装备 Key 切换六套模型/鞘/挂点；远端读取确认时间线的 WeaponKey、WeaponKind 与 WeaponDrawn，尸体复制当前模型状态。
+  PlayerSkillComp 按 OneHanded/TwoHanded/Spear 路由同一连携图；普攻分别四/二/五段，双手蓄力持续旋转，枪蓄力按等级四/八/十二连刺。Animator 的 WeaponKind 为 Float 0/1/2。
+  Editor/Characters/MeleePickupAssetSetup.Build 显式生成装备与地面资源、写共享 Items 并重建 PrefabCatalog；Editor/Animation/MeleeWeaponActionSetup.Build 显式维护动作绑定和裁剪片段，之后须重新烘焙命中/挂点轨迹。
+  双手剑与枪未套用强化大师剑专属蓝色刀光，完整类型特效仍未复刻。原版证据与适配边界见工作区笔记/01 当前工程/近战武器拾取与装备.md、笔记/03 原版研究/近战武器拾取与动作.md。
 
 玩家走跑动画
   Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。

@@ -17,6 +17,17 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
     [SerializeField] private CueSocketBinding[] sockets = Array.Empty<CueSocketBinding>();
     public CueLibrary Library => library;
 
+    private CueBinding FindBinding(string key)
+    {
+        if (key == "weapon.sword.slash")
+        {
+            string weaponKey = Timeline != null ? Timeline.Current.WeaponKey : Actor?.Components.Get<WeaponComp>()?.Equipped?.Key;
+            if (!string.IsNullOrEmpty(weaponKey) && weaponKey != "MasterSwordIntensify")
+                key = "weapon.sword.slash.normal";
+        }
+        return library == null ? null : library.Find(key);
+    }
+
     private readonly CuePlayer player = new CuePlayer();
     private readonly Dictionary<SkillCueId, SkillCue> pending = new Dictionary<SkillCueId, SkillCue>();
     private readonly Dictionary<SkillCueId, CuePlayer.Playback> oneShots = new Dictionary<SkillCueId, CuePlayer.Playback>();
@@ -54,7 +65,7 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
     internal void PlayLocal(string key, SkillCueKind kind)
     {
         if (string.IsNullOrEmpty(key)) return;
-        CueBinding binding = library == null ? null : library.Find(key);
+        CueBinding binding = FindBinding(key);
         player.Play(binding, kind, ResolveSocket(binding?.Socket), ResolveSocket, null, null);
     }
 
@@ -88,7 +99,7 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
         foreach (var entry in pending)
         {
             SkillCue cue = entry.Value;
-            CueBinding binding = library == null ? null : library.Find(cue.Key);
+            CueBinding binding = FindBinding(cue.Key);
             Transform anchor = ResolveSocket(binding?.Socket);
             ActorCueView owner = this;
             Vector3? hitPosition = null, hitNormal = null;
@@ -151,7 +162,7 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
                 {
                     desiredLoops.Add(i);
                     if (loops.ContainsKey(i)) continue;
-                    CueBinding binding = library.Find(cue.CueKey);
+                    CueBinding binding = FindBinding(cue.CueKey);
                     CuePlayer.Playback playback = player.Play(binding, cue.Kind, ResolveSocket(binding?.Socket),
                         ResolveSocket, null, null, true);
                     if (playback != null) loops.Add(i, (playback, cue.EndTick));
@@ -160,7 +171,7 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
         foreach (var loop in loops)
         {
             var cue = (CueModuleConfig)current.Config.Modules[loop.Key];
-            CueBinding binding = library.Find(cue.CueKey);
+            CueBinding binding = FindBinding(cue.CueKey);
             if (binding?.SwordBlur == null || animationView == null) continue;
             var animation = binding.SwordBlur.Find(animationView.SkillAnimationKey);
             if (animation != null)

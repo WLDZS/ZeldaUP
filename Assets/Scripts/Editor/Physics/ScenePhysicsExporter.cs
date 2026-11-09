@@ -53,10 +53,14 @@ namespace Zelda.Editor.Physics
                     box.CenterZRaw = shape.Center.Z.RawValue;
                     return box;
                 }).Where(box => box != null).ToArray();
-            var config = new ScenePhysicsConfig { Boxes = boxes };
+            string path = ConfigPath(scene);
+            // 场景物品由独立作者流程生成；碰撞导出只替换静态盒，不能清空 Items。
+            var config = File.Exists(path)
+                ? JsonUtility.FromJson<ScenePhysicsConfig>(File.ReadAllText(path))
+                : new ScenePhysicsConfig();
+            config.Boxes = boxes;
             config.Validate();
             System.IO.Directory.CreateDirectory(DirectoryPath);
-            string path = ConfigPath(scene);
             string json = JsonUtility.ToJson(config, true) + "\n";
             if (!File.Exists(path) || File.ReadAllText(path) != json)
             {

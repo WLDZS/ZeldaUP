@@ -353,7 +353,8 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             if (World.LocalActorId == 0) return;
             PlayerMove input = sampledInput ?? new PlayerMove(PlayerId, Fix64.Zero, Fix64.Zero,
                 jumpSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().JumpSequence,
-                attackSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().AttackSequence);
+                attackSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().AttackSequence,
+                interactSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().InteractSequence);
             previousSteps = prediction.SimulatedFrameCount;
             for (int i = 0; i < steps; i++)
             {
@@ -366,10 +367,10 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
                     lagTicks = viewFrame == 0 ? (byte)0
                         : (byte)System.Math.Min(HitSystem.MaxCompensationTicks, targetFrame - viewFrame);
                 var fixedInput = new PlayerMove(input.PlayerId, input.MoveX, input.MoveZ, input.RunPressed,
-                    input.JumpSequence, input.AttackSequence, lagTicks, input.AttackHeld);
+                    input.JumpSequence, input.AttackSequence, lagTicks, input.AttackHeld, input.InteractSequence);
                 if (!prediction.Predict(fixedInput)) break;
                 SendInput(World.Frame, fixedInput.MoveX, fixedInput.MoveZ, fixedInput.RunPressed,
-                    fixedInput.JumpSequence, fixedInput.AttackSequence, viewFrame, fixedInput.AttackHeld);
+                    fixedInput.JumpSequence, fixedInput.AttackSequence, viewFrame, fixedInput.AttackHeld, fixedInput.InteractSequence);
                 Root.ConfirmFrame(World.Frame);
             }
             SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
@@ -442,13 +443,13 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             $"{serverAddress}:{serverPort}", PlayerId, context);
     }
 
-    private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence, long attackSequence, long viewFrame, bool attackHeld)
+    private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence, long attackSequence, long viewFrame, bool attackHeld, long interactSequence)
     {
         long sequence = ++inputSequence;
         long sentAtTicks = PredictionTimeTicks(Time.realtimeSinceStartupAsDouble);
         predictionLead.RecordSent(sequence, frame, sentAtTicks);
         Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed, jumpSequence, attackSequence,
-            viewFrame, sentAtTicks, attackHeld)));
+            viewFrame, sentAtTicks, attackHeld, interactSequence)));
         SentInputCount++;
     }
 

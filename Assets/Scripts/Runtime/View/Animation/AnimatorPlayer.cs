@@ -26,6 +26,7 @@ public sealed class AnimatorPlayer : IDisposable
     private static readonly int SkillResumeMovingId = Animator.StringToHash("SkillResumeMoving");
     private static readonly int WeaponDrawnId = Animator.StringToHash("WeaponDrawn");
     private static readonly int WeaponMoveAmountId = Animator.StringToHash("WeaponMoveAmount");
+    private static readonly int WeaponKindId = Animator.StringToHash("WeaponKind");
     private static readonly int SkillMoveAmountId = Animator.StringToHash("SkillMoveAmount");
     private static readonly int SkillMoveAngleId = Animator.StringToHash("SkillMoveAngle");
 
@@ -216,12 +217,13 @@ public sealed class AnimatorPlayer : IDisposable
         else animator.SetFloat(TurnId, frame.Turn);
     }
 
-    public void ApplyWeapon(bool drawn, float moveAmount)
+    public void ApplyWeapon(bool drawn, float moveAmount, Zelda.Simulation.Configs.WeaponKind kind = default)
     {
         weaponDrawn = drawn;
         if (upperLayer < 0) return;
         animator.SetBool(WeaponDrawnId, drawn);
         animator.SetFloat(WeaponMoveAmountId, Mathf.Clamp01(moveAmount));
+        animator.SetFloat(WeaponKindId, (float)kind);
     }
 
     /// <summary>各状态使用独立相位，回滚可定位进度，同时允许离开的状态完成混合。</summary>
