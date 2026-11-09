@@ -82,7 +82,8 @@ public sealed class HealthBar : MonoBehaviour
         lowHealth = false;
         health = 0f;
         newestDamageFrame = 0;
-        group.alpha = 0f;
+        // 场景卸载时，世界解绑可能晚于血条图形销毁。
+        if (group != null) group.alpha = 0f;
     }
 
     private void OnDisable() => Clear();

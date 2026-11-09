@@ -10,6 +10,7 @@ using Zelda.Simulation.World;
 public sealed class CombatHud : MonoBehaviour
 {
     [SerializeField] private HealthBar localBar;
+    [SerializeField] private StaminaBar localStamina;
     [SerializeField] private HealthBar opponentBarTemplate;
     [SerializeField] private RectTransform opponentBars;
     [SerializeField] private Vector3 worldOffset = new Vector3(0f, 2.1f, 0f);
@@ -102,6 +103,7 @@ public sealed class CombatHud : MonoBehaviour
         if (!ReferenceEquals(actor, localActor))
         {
             localBar.Clear();
+            localStamina.Clear();
             localActor = actor;
         }
         CombatStateComp combat = actor?.Components.Get<CombatStateComp>();
@@ -109,8 +111,14 @@ public sealed class CombatHud : MonoBehaviour
         {
             localBar.SetHealth(combat.Health.ToFloat(), combat.MaxHealth.ToFloat(), combat.LastDamageFrame, combat.IsLowHealth);
             localBar.SetVisible(true);
+            if (combat.IsDead) localStamina.Clear();
+            else localStamina.SetStamina(combat.Stamina.ToFloat(), combat.MaxStamina.ToFloat(), combat.IsStaminaExhausted);
         }
-        else localBar.SetVisible(false, true);
+        else
+        {
+            localBar.SetVisible(false, true);
+            localStamina.Clear();
+        }
 
         if ((worldCamera == null || !worldCamera.isActiveAndEnabled) && Time.unscaledTime >= nextCameraLookup)
         {
@@ -164,6 +172,7 @@ public sealed class CombatHud : MonoBehaviour
     {
         HealthBar bar = opponents[id].Bar;
         opponents.Remove(id);
+        if (bar == null) return;
         bar.Clear();
         if (Application.isPlaying) Destroy(bar.gameObject);
         else DestroyImmediate(bar.gameObject);
@@ -172,8 +181,10 @@ public sealed class CombatHud : MonoBehaviour
     private void ClearHud()
     {
         localBar.Clear();
+        localStamina.Clear();
         foreach (Opponent entry in opponents.Values)
         {
+            if (entry.Bar == null) continue;
             entry.Bar.Clear();
             if (Application.isPlaying) Destroy(entry.Bar.gameObject);
             else DestroyImmediate(entry.Bar.gameObject);

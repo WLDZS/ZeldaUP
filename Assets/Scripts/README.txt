@@ -61,7 +61,7 @@ Runtime/：依赖 Unity 的客户端适配与表现代码。
                  SkillCuePlayback 复制确认帧提示并按显示游标播放；本人挥刀可预测，实际命中提示等待确认。回滚取消失效实例，完整快照不补播旧声音；循环按当前显示技能窗口恢复。
                  MovementCueView 按配置的 Animator 状态、循环相位和速度区间播放脚步，并根据显示接地状态播放起跳、落地；起跳可按速度追加人声，统一复用所属ActorCueView播放器，不反向修改共享模拟。
                  普通四连击由SwordBlurData保存原Player.wbr的210个密集样本；PlayerAnimView提供实际动画相位，ActorCueView在骨骼求值后将当前Spine_2基底交给RibbonTrail，按每层CADP宽度、窗口与偏移生成几何。编辑器预览复用同一数据与所有材质层；没有原轨迹绑定时才使用两端挂点历史。超过原结束源帧不再提交几何，不在Finish时回跳复活。命中提示的位置与朝向来源分别配置，使用共享接触信息与查询参考旋转，不从目标Body骨骼推测。
-  UI/         CombatHud 绑定所属 ClientRoot，读取本人及远端表现时间线中的生命状态；HealthBar 负责显示与 DOTween 动画。
+  UI/         CombatHud 绑定所属 ClientRoot，读取本人生命、体力及远端表现时间线中的生命状态；HealthBar、StaminaBar 负责显示与 DOTween 动画。
 
 Editor/：仅编辑器使用的工具。
   Configs/    Actor 配置窗口与物理配置编辑。
@@ -232,6 +232,13 @@ Editor/：仅编辑器使用的工具。
   本人血条在有受控 Actor/CombatStateComp 时常显；对手血条跟随 ActorView 的显示位置，读取同一 ActorViewTimeline 的 Health、MaxHealth 与 LastDamageFrame，受击后显示3秒再淡出。
   扣血时主条快速变化、残影稍后追上；低于等于25%生命时静态显示暖色，与角色闪色共用 CombatStateComp 的定点低血量判断；远端时间线保留同一标记，零生命血条仍显示暖色。同一伤害帧不会因预测恢复而重复强调，回血与纠正同步恢复；完整快照、换世界和解绑清理旧界面。
   血条不接收射线，不影响屏幕滑动视角；桌面构建只隐藏触屏操作，仍保留生命 HUD。尚未接入出界判定、淘汰提示、战绩和设置。
+
+本人操作体力界面
+  MobileControls.prefab 的 SafeArea/CombatHud/LocalStamina 位于本人生命条下方，参考尺寸168×5、位置(64,-84)，复用已有 HealthTrack 素材；不新增本地美术工程依赖。
+  CombatHud 在画面阶段读取本人的 CombatStateComp.Stamina、MaxStamina、IsStaminaExhausted，不修改共享模拟。StaminaBar 直接显示真实比例，不用延迟追赶的残影表示可用体力。
+  初次绑定满体力时隐藏；消耗和恢复期间显示淡青色细条，回满停留0.7秒再以0.28秒淡出。显隐和颜色使用非缩放时间，数值在每次读取时立即更新。
+  耗尽锁定由共享 IsStaminaExhausted 决定，部分恢复时仍为暖色，直到回满解除；空条通过暖色轨道保持可见。MaxStamina为0、死亡、解绑或换世界时隐藏，禁用清理动画。
+  当前已有双手剑蓄力/转圈消费体力；跑步、跳跃和普通攻击不会因添加此界面而新增消耗。
 
 联机调试面板
   Runtime/Networking/NetworkDebugPanel.cs 使用原生 OnGUI/GUILayout，挂在 GameClient 的同一个对象上。
