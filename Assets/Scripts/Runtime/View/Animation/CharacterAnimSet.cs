@@ -41,6 +41,10 @@ public sealed class CharacterAnimSet : ScriptableObject
         public float EntryBlendTime;
         [Min(0f), Tooltip("0沿用进入混合；用于移动变体独立的原始淡入窗口。")]
         public float MovingEntryBlendTime;
+        [InspectorName("退出时上身状态"), Tooltip("可选：退出全身状态时，将当前片段相位交给此上身状态完成过渡。")]
+        public string ExitUpperState;
+        [Min(0), InspectorName("退出时上身控制器层"), Tooltip("与退出时上身状态配对；未配置状态时保持0。")]
+        public int ExitUpperLayer;
         [Tooltip("可选：上身技能覆盖指定层的默认技能权重；未列出的层保持默认值。")]
         public SkillLayerWeight[] LayerWeights;
         [InspectorName("循环播放"), Tooltip("按共享动画模块的循环相位播放，结束进度决定片段采样范围。")]
@@ -169,6 +173,9 @@ public sealed class CharacterAnimSet : ScriptableObject
                 throw new InvalidOperationException($"动画配置 {name} 的移动技能状态或层无效。");
             if (!string.IsNullOrEmpty(binding.AfterMovingState) && string.IsNullOrWhiteSpace(binding.AfterMovingState))
                 throw new InvalidOperationException($"动画配置 {name} 的移动后停步状态无效。");
+            if (string.IsNullOrEmpty(binding.ExitUpperState) ? binding.ExitUpperLayer != 0
+                : string.IsNullOrWhiteSpace(binding.ExitUpperState) || binding.ExitUpperLayer <= 0 || binding.Layer != 0)
+                throw new InvalidOperationException($"动画配置 {name} 的退出上身状态与层必须配对，且源技能必须在基础层。");
             if (binding.Loop && (Array.Find(Clips, slot => slot.Original == binding.Clip).Replacement ?? binding.Clip).length <= 0f)
                 throw new InvalidOperationException($"动画配置 {name} 的循环技能片段长度必须大于零。");
         }

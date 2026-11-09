@@ -213,6 +213,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -229,6 +231,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -245,6 +249,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -261,6 +267,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -277,6 +285,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -292,27 +302,51 @@ MonoBehaviour:
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
-    MovingEntryBlendTime: 0
-    LayerWeights: []
+    MovingEntryBlendTime: 0.2
+    ExitUpperState: WeaponDrawUpper.Exit_sword_draw
+    ExitUpperLayer: 5
+    LayerWeights:
+    - Layer: WeaponUpper
+      Weight: 0
+    - Layer: WeaponSpine1
+      Weight: 0
+    - Layer: WeaponSpine2
+      Weight: 0
+    - Layer: WeaponLeft
+      Weight: 0
+    - Layer: WeaponDrawUpper
+      Weight: 1
     Loop: 0
-    MovingState: WeaponUpper.Skill_sword_draw_moving
-    MovingLayer: 1
+    MovingState: WeaponDrawUpper.Skill_sword_draw_Moving
+    MovingLayer: 5
     MovingLoopCycles: 0
     MovingInputThreshold: 0
     AfterMovingState: 
     AfterMovingLoopCycles: 0
   - Key: sword_draw_run
-    State: WeaponUpper.Skill_sword_draw_run
-    Clip: {fileID: 7400000, guid: d0c77b82fb7844ee99eb6688ef9888eb, type: 2}
-    Layer: 1
+    State: Base Layer.Skill_sword_draw_run
+    Clip: {fileID: 7400000, guid: 73683308a3c2241f982d786bd79c6e5b, type: 2}
+    Layer: 0
     WeaponKind: 0
-    ClipEndNormalized: 0.375
+    ClipEndNormalized: 1
     EntryBlendTime: 0
-    MovingEntryBlendTime: 0
-    LayerWeights: []
+    MovingEntryBlendTime: 0.2
+    ExitUpperState: WeaponDrawUpper.Exit_sword_draw_run
+    ExitUpperLayer: 5
+    LayerWeights:
+    - Layer: WeaponUpper
+      Weight: 0
+    - Layer: WeaponSpine1
+      Weight: 0
+    - Layer: WeaponSpine2
+      Weight: 0
+    - Layer: WeaponLeft
+      Weight: 0
+    - Layer: WeaponDrawUpper
+      Weight: 1
     Loop: 0
-    MovingState: 
-    MovingLayer: 0
+    MovingState: WeaponDrawUpper.Skill_sword_draw_run_Moving
+    MovingLayer: 5
     MovingLoopCycles: 0
     MovingInputThreshold: 0
     AfterMovingState: 
@@ -325,6 +359,8 @@ MonoBehaviour:
     ClipEndNormalized: 0.5416667
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -341,6 +377,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -357,6 +395,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.08
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -373,6 +413,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.12
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -389,6 +431,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: Base Layer.Skill_sword_charge_start_Moving
@@ -405,6 +449,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
     MovingState: Base Layer.Skill_sword_charge_wait_Moving
@@ -421,6 +467,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.08
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -437,6 +485,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.033333335
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -453,6 +503,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -469,6 +521,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
     MovingState: 
@@ -485,6 +539,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -501,6 +557,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: Base Layer.Skill_sword_charge_start_left_Moving
@@ -517,6 +575,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: Base Layer.Skill_sword_charge_start_s3_Moving
@@ -533,6 +593,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
     MovingState: Base Layer.Skill_sword_charge_wait_left_Moving
@@ -549,6 +611,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.08
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -565,6 +629,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0.2
+    ExitUpperState: WeaponDrawUpper.Exit_lsword_draw
+    ExitUpperLayer: 5
     LayerWeights:
     - Layer: WeaponUpper
       Weight: 0
@@ -591,6 +657,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0.2
+    ExitUpperState: WeaponDrawUpper.Exit_lsword_draw_run
+    ExitUpperLayer: 5
     LayerWeights:
     - Layer: WeaponUpper
       Weight: 0
@@ -617,6 +685,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -633,6 +703,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0.2
+    ExitUpperState: WeaponDrawUpper.Exit_spear_draw
+    ExitUpperLayer: 5
     LayerWeights:
     - Layer: WeaponUpper
       Weight: 0
@@ -659,6 +731,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0.2
+    ExitUpperState: WeaponDrawUpper.Exit_spear_draw_run
+    ExitUpperLayer: 5
     LayerWeights:
     - Layer: WeaponUpper
       Weight: 0
@@ -685,6 +759,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -701,6 +777,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -717,6 +795,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -733,6 +813,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -749,6 +831,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -765,6 +849,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -781,6 +867,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -797,6 +885,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -813,6 +903,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -829,6 +921,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -845,6 +939,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.13333334
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -861,6 +957,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.13333334
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -877,6 +975,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
     MovingState: 
@@ -893,6 +993,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -909,6 +1011,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: Base Layer.Skill_spear_charge_start_Moving
@@ -925,6 +1029,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: Base Layer.Skill_spear_charge_start_attack_02_Moving
@@ -941,6 +1047,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: Base Layer.Skill_spear_charge_start_attack_03_Moving
@@ -957,6 +1065,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: Base Layer.Skill_spear_charge_start_attack_04_Moving
@@ -973,6 +1083,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: Base Layer.Skill_spear_charge_start_attack_05_Moving
@@ -989,6 +1101,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
     MovingState: Base Layer.Skill_spear_charge_wait_Moving
@@ -1005,6 +1119,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
     MovingState: Base Layer.Skill_spear_charge_wait_sf_Moving
@@ -1021,6 +1137,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1037,6 +1155,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1053,6 +1173,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1069,6 +1191,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1085,6 +1209,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.033333335
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1101,6 +1227,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1117,6 +1245,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
     MovingState: 
@@ -1133,6 +1263,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1149,6 +1281,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.033333335
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1165,6 +1299,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1181,6 +1317,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1197,6 +1335,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1213,6 +1353,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1229,6 +1371,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1245,6 +1389,8 @@ MonoBehaviour:
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
     MovingState: 
@@ -1277,7 +1423,7 @@ MonoBehaviour:
   - Layer: WeaponDrawUpper
     HoldWeight: 0
     SkillWeight: 0
-    Kinds: 0100000002000000i
+    Kinds: 000000000100000002000000i
   SkillExitBlendTime: 0.13333334
   WeaponWaitBlendTime: 0.26666668
   WeaponMoveBlendTime: 0.1

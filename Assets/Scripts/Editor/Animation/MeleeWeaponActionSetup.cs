@@ -47,7 +47,8 @@ public static class MeleeWeaponActionSetup
         var sourcePaths = AssetDatabase.FindAssets("t:AnimationClip", new[] { SourceRoot })
             .Select(AssetDatabase.GUIDToAssetPath)
             .ToDictionary(p => Path.GetFileNameWithoutExtension(p), StringComparer.Ordinal);
-        sourcePaths.Add("Equip_Sword_Off_Natural", AnimationRoot + "Clips/OneHandSword/Equip/Equip_Sword_Off_Natural.anim");
+        foreach (string name in new[] { "Equip_Sword_Off_Natural", "Equip_Sword_On_Natural", "Equip_Sword_On_Run" })
+            sourcePaths.Add(name, AnimationRoot + "Clips/OneHandSword/Equip/" + name + ".anim");
         var sources = new Dictionary<string, AnimationClip>(StringComparer.Ordinal);
         var cooked = new Dictionary<string, AnimationClip>(StringComparer.Ordinal);
         Undo.RegisterCompleteObjectUndo(new UnityEngine.Object[] { set, controller }, "接入原版近战武器动作");
@@ -76,6 +77,8 @@ public static class MeleeWeaponActionSetup
             binding.MovingLayer = 0;
             binding.MovingLoopCycles = binding.AfterMovingLoopCycles = binding.MovingInputThreshold = 0f;
             binding.MovingEntryBlendTime = 0f;
+            binding.ExitUpperState = "";
+            binding.ExitUpperLayer = 0;
             binding.LayerWeights = Array.Empty<CharacterAnimSet.SkillLayerWeight>();
             AddFloat("SkillTime_" + action.Key);
             binding.State = AddState(original.Layer, "Skill_" + action.Key, binding.Clip,
@@ -83,7 +86,8 @@ public static class MeleeWeaponActionSetup
 
             if (action.Key.EndsWith("_draw", StringComparison.Ordinal) || action.Key.EndsWith("_draw_run", StringComparison.Ordinal))
             {
-                string family = action.Key.StartsWith("lsword", StringComparison.Ordinal) ? "Lsword" : "Spear";
+                string family = action.Key.StartsWith("sword_", StringComparison.Ordinal) ? "Sword"
+                    : action.Key.StartsWith("lsword_", StringComparison.Ordinal) ? "Lsword" : "Spear";
                 binding.MovingLayer = drawUpperLayer;
                 binding.MovingEntryBlendTime = 6f / SourceFps;
                 binding.LayerWeights = set.WeaponLayerWeights.Select(w => new CharacterAnimSet.SkillLayerWeight
@@ -114,6 +118,17 @@ public static class MeleeWeaponActionSetup
             int existing = bindings.FindIndex(b => b.Key == action.Key);
             if (existing < 0) bindings.Add(binding);
             else bindings[existing] = binding;
+        }
+
+        foreach (string key in new[] { "sword_draw", "sword_draw_run", "lsword_draw", "lsword_draw_run", "spear_draw", "spear_draw_run" })
+        {
+            int index = bindings.FindIndex(b => b.Key == key);
+            var binding = bindings[index];
+            if (binding.Layer != 0) continue;
+            binding.ExitUpperLayer = drawUpperLayer;
+            binding.ExitUpperState = AddState(drawUpperLayer, "Exit_" + key, binding.Clip,
+                State(binding.State), "SkillTime_" + key, false);
+            bindings[index] = binding;
         }
 
         WrapHolding(set.WeaponIdleState, false);
@@ -170,13 +185,16 @@ public static class MeleeWeaponActionSetup
             var state = machine.states.Select(s => s.state).FirstOrDefault(s => s.name == name);
             if (state == null) state = machine.AddState(name, new Vector3(1600, machine.states.Length * 60));
             else Undo.RegisterCompleteObjectUndo(state, "更新近战动作状态");
-            foreach (var transition in state.transitions) state.RemoveTransition(transition);
-            foreach (var transition in copyTransitions ? template.transitions : Array.Empty<AnimatorStateTransition>())
+            if (state != template)
             {
-                var copy = transition.isExit ? state.AddExitTransition()
-                    : transition.destinationStateMachine != null ? state.AddTransition(transition.destinationStateMachine)
-                    : state.AddTransition(transition.destinationState);
-                EditorUtility.CopySerialized(transition, copy);
+                foreach (var transition in state.transitions) state.RemoveTransition(transition);
+                foreach (var transition in copyTransitions ? template.transitions : Array.Empty<AnimatorStateTransition>())
+                {
+                    var copy = transition.isExit ? state.AddExitTransition()
+                        : transition.destinationStateMachine != null ? state.AddTransition(transition.destinationStateMachine)
+                        : state.AddTransition(transition.destinationState);
+                    EditorUtility.CopySerialized(transition, copy);
+                }
             }
             state.motion = motion;
             state.speed = 0f;
@@ -380,7 +398,7 @@ public static class MeleeWeaponActionSetup
             var binding = new CharacterAnimSet.WeaponLayerWeight
             {
                 Layer = name, HoldWeight = 0f, SkillWeight = 0f,
-                Kinds = new[] { Zelda.Simulation.Configs.WeaponKind.TwoHanded, Zelda.Simulation.Configs.WeaponKind.Spear }
+                Kinds = new[] { Zelda.Simulation.Configs.WeaponKind.OneHanded, Zelda.Simulation.Configs.WeaponKind.TwoHanded, Zelda.Simulation.Configs.WeaponKind.Spear }
             };
             int configured = weights.FindIndex(w => w.Layer == name);
             if (configured < 0) weights.Add(binding); else weights[configured] = binding;
@@ -488,6 +506,8 @@ public static class MeleeWeaponActionSetup
 
     static Action[] Actions() => new[]
     {
+        new Action("sword_draw", "sword_draw", false, false, new Segment("Equip_Sword_On_Natural", 0f, 32f, 1f)),
+        new Action("sword_draw_run", "sword_draw", false, false, new Segment("Equip_Sword_On_Natural", 0f, 32f, 1f)),
         new Action("sword_sheath", "sword_draw", false, false, new Segment("Equip_Sword_Off_Natural", 0f, 13f, 1f)),
         new Action("lsword_draw", "sword_draw", false, false, new Segment("Equip_Lsword_On_Natural", 0f, 32f, 1f)),
         new Action("lsword_draw_run", "sword_draw", false, false, new Segment("Equip_Lsword_On_Natural", 0f, 32f, 1f)),

@@ -54,6 +54,7 @@ public sealed class AnimatorPlayer : IDisposable
     private readonly struct SkillPlayback
     {
         public readonly int State, Layer, Phase;
+        public readonly int ExitUpperState, ExitUpperLayer;
         public readonly int MovingState, MovingLayer, AfterMovingState, MovingPhase, AfterMovingPhase;
         public readonly float ClipEnd, EntryBlendTime, MovingLoopCycles, MovingInputThreshold, AfterMovingLoopCycles;
         public readonly float MovingEntryBlendTime;
@@ -66,6 +67,8 @@ public sealed class AnimatorPlayer : IDisposable
             State = Animator.StringToHash(binding.State);
             Phase = Animator.StringToHash("SkillTime_" + binding.Key);
             Layer = binding.Layer;
+            ExitUpperState = string.IsNullOrEmpty(binding.ExitUpperState) ? 0 : Animator.StringToHash(binding.ExitUpperState);
+            ExitUpperLayer = binding.ExitUpperLayer;
             ClipEnd = binding.ClipEndNormalized <= 0f ? 1f : binding.ClipEndNormalized;
             EntryBlendTime = binding.EntryBlendTime;
             MovingEntryBlendTime = binding.MovingEntryBlendTime > 0f ? binding.MovingEntryBlendTime : binding.EntryBlendTime;
@@ -85,6 +88,7 @@ public sealed class AnimatorPlayer : IDisposable
         public SkillPlayback(SkillPlayback source, int state, int layer, int phase, float loopCycles, float? entryBlendTime = null)
         {
             State = state; Layer = layer; Phase = phase; ClipEnd = source.ClipEnd;
+            ExitUpperState = source.ExitUpperState; ExitUpperLayer = source.ExitUpperLayer;
             EntryBlendTime = entryBlendTime ?? source.EntryBlendTime;
             MovingEntryBlendTime = source.MovingEntryBlendTime;
             LayerWeights = source.LayerWeights;
@@ -111,7 +115,9 @@ public sealed class AnimatorPlayer : IDisposable
     private bool weaponDrawn, upperSkillActive;
     private bool resumeMoving, isMoving, wasFullBody, hadSkill;
     private float skillMoveAmount;
-    private int lastSkillState, lastSkillLayer;
+    private SkillPlayback lastSkill;
+    private int fadingExitLayer = -1;
+    private bool finishingExitCover;
     private float upperWeightElapsed, upperWeightDuration;
     private bool disposed;
 
@@ -172,6 +178,10 @@ public sealed class AnimatorPlayer : IDisposable
                 if (pair.Value.MovingState != 0 && (pair.Value.MovingLayer >= animator.layerCount
                     || !animator.HasState(pair.Value.MovingLayer, pair.Value.MovingState)))
                     throw new InvalidOperationException($"技能动画 {pair.Key} 的移动状态或控制器层不存在。");
+                if (pair.Value.ExitUpperState != 0 && (pair.Value.ExitUpperLayer >= animator.layerCount
+                    || Array.FindIndex(weaponLayers, layer => layer.Index == pair.Value.ExitUpperLayer) < 0
+                    || !animator.HasState(pair.Value.ExitUpperLayer, pair.Value.ExitUpperState)))
+                    throw new InvalidOperationException($"技能动画 {pair.Key} 的退出上身状态或控制器层不存在。");
                 if (pair.Value.AfterMovingState != 0 && !animator.HasState(pair.Value.Layer, pair.Value.AfterMovingState))
                     throw new InvalidOperationException($"技能动画 {pair.Key} 的移动后停步状态不存在。");
                 if ((pair.Value.MovingState != 0 && pair.Value.MovingLoopCycles > 0f && !floatParameters.Contains(pair.Value.MovingPhase))
@@ -260,13 +270,28 @@ public sealed class AnimatorPlayer : IDisposable
             else if (!moving && hadMoveInput && playback.AfterMovingState != 0)
                 playback = new SkillPlayback(playback, playback.AfterMovingState, playback.Layer, playback.AfterMovingPhase, playback.AfterMovingLoopCycles);
         }
+        // 新技能与快照直接接管表现，不能让上一技能的退出上身遮住新动作。
+        if (fadingExitLayer >= 0 && (active || snap || !weaponDrawn))
+        {
+            foreach (WeaponLayerState layer in weaponLayers)
+                if (layer.Index == fadingExitLayer)
+                {
+                    layer.Weight = layer.From = layer.Target = 0f;
+                    animator.SetLayerWeight(layer.Index, 0f);
+                    break;
+                }
+            fadingExitLayer = -1;
+            finishingExitCover = false;
+        }
         bool fullBody = active && playback.Layer == 0;
         bool upper = false;
         if (active && !fullBody)
             foreach (WeaponLayerState layer in weaponLayers)
                 if (playback.Layer == layer.Index) { upper = true; break; }
-        bool enteringUpper = upper && (!upperSkillActive || lastSkillLayer != playback.Layer || lastSkillState != playback.State);
+        bool enteringUpper = upper && (!upperSkillActive || lastSkill.Layer != playback.Layer || lastSkill.State != playback.State);
         bool upperWasInactive = upper && animator.GetLayerWeight(playback.Layer) <= 0f;
+        bool transferUpperPose = !snap && upper && hadSkill && lastSkill.Layer == 0
+            && lastSkill.ExitUpperState != 0 && lastSkill.ExitUpperLayer == playback.Layer && lastSkill.Phase == playback.Phase;
         if (wasFullBody && !fullBody) animator.ResetTrigger(JumpId);
         wasFullBody = fullBody;
         if (skillStates.Count > 0) animator.SetBool(SkillActiveId, fullBody);
@@ -274,17 +299,78 @@ public sealed class AnimatorPlayer : IDisposable
         {
             float duration = resumeMoving ? settings.WeaponMoveBlendTime : settings.WeaponWaitBlendTime;
             if (enteringUpper && playback.EntryBlendTime > 0f) duration = playback.EntryBlendTime;
-            if (upperSkillActive && !upper)
+            int handoffLayer = -1;
+            if (finishingExitCover && animator.GetLayerWeight(fadingExitLayer) >= .999f)
+            {
+                handoffLayer = fadingExitLayer;
+                finishingExitCover = false;
+            }
+            if (hadSkill && !active && weaponDrawn && !snap)
+            {
+                if (lastSkill.Layer == 0 && lastSkill.ExitUpperState != 0)
+                {
+                    handoffLayer = lastSkill.ExitUpperLayer;
+                    animator.Play(lastSkill.ExitUpperState, handoffLayer, animator.GetFloat(lastSkill.Phase));
+                }
+                else if (upperSkillActive && lastSkill.Layer != upperLayer
+                    && Array.Find(weaponLayers, layer => layer.Index == lastSkill.Layer).Target >= .999f)
+                {
+                    if (animator.GetLayerWeight(lastSkill.Layer) >= .999f) handoffLayer = lastSkill.Layer;
+                    else
+                    {
+                        // 拔刀末段刚起步时先连续完成原淡入，不能把未满权重的上身突然升至1。
+                        fadingExitLayer = lastSkill.Layer;
+                        finishingExitCover = true;
+                    }
+                }
+            }
+            if (handoffLayer >= 0)
+            {
+                // 末姿先遮住完整上身；隐藏的Hold准备就绪后只淡出这一层，避免混入空手底层。
+                int destination = isMoving ? upperRunId : upperIdleId;
+                var current = animator.GetCurrentAnimatorStateInfo(upperLayer);
+                if (current.fullPathHash != destination || animator.IsInTransition(upperLayer))
+                {
+                    var next = animator.GetNextAnimatorStateInfo(upperLayer);
+                    float phase = current.fullPathHash == destination ? current.normalizedTime
+                        : next.fullPathHash == destination ? next.normalizedTime : 0f;
+                    animator.Play(destination, upperLayer, phase);
+                }
+                foreach (WeaponLayerState layer in weaponLayers)
+                {
+                    layer.Target = layer.AppliesToKind ? layer.Hold : 0f;
+                    layer.Weight = layer.From = layer.Index == handoffLayer ? 1f : layer.Target;
+                    animator.SetLayerWeight(layer.Index, layer.Weight);
+                }
+                upperWeightElapsed = 0f;
+                upperWeightDuration = duration;
+                fadingExitLayer = handoffLayer;
+            }
+            else if (upperSkillActive && !upper && !finishingExitCover)
             {
                 int destination = !fullBody && weaponDrawn ? (isMoving ? upperRunId : upperIdleId) : upperEmptyId;
                 if (snap || duration <= 0f) animator.Play(destination, upperLayer, 0f);
                 else animator.CrossFadeInFixedTime(destination, duration, upperLayer);
             }
             upperSkillActive = upper;
+            float TargetWeight(WeaponLayerState layer) => fullBody || !layer.AppliesToKind ? 0f
+                : upper ? playback.Weight(layer.Name, layer.Skill)
+                : finishingExitCover ? lastSkill.Weight(layer.Name, layer.Skill)
+                : weaponDrawn ? layer.Hold : 0f;
+            if (transferUpperPose)
+            {
+                // 全身转移动上身时已具备同相位末姿：直接交接覆盖，在状态之间做原进入混合。
+                foreach (WeaponLayerState layer in weaponLayers)
+                {
+                    layer.Weight = layer.From = layer.Target = TargetWeight(layer);
+                    animator.SetLayerWeight(layer.Index, layer.Weight);
+                }
+                upperWeightElapsed = upperWeightDuration = 0f;
+            }
             bool changed = false;
             foreach (WeaponLayerState layer in weaponLayers)
             {
-                float target = fullBody || !layer.AppliesToKind ? 0f : upper ? playback.Weight(layer.Name, layer.Skill) : weaponDrawn ? layer.Hold : 0f;
+                float target = TargetWeight(layer);
                 if (target != layer.Target) changed = true;
             }
             if (changed)
@@ -292,7 +378,7 @@ public sealed class AnimatorPlayer : IDisposable
                 foreach (WeaponLayerState layer in weaponLayers)
                 {
                     layer.From = layer.Weight;
-                    layer.Target = fullBody || !layer.AppliesToKind ? 0f : upper ? playback.Weight(layer.Name, layer.Skill) : weaponDrawn ? layer.Hold : 0f;
+                    layer.Target = TargetWeight(layer);
                 }
                 upperWeightElapsed = 0f;
                 upperWeightDuration = duration;
@@ -305,6 +391,7 @@ public sealed class AnimatorPlayer : IDisposable
                     : Mathf.Lerp(layer.From, layer.Target, upperWeightElapsed / upperWeightDuration);
                 animator.SetLayerWeight(layer.Index, layer.Weight);
             }
+            if (!finishingExitCover && upperWeightElapsed >= upperWeightDuration) fadingExitLayer = -1;
         }
         if (active)
         {
@@ -316,17 +403,22 @@ public sealed class AnimatorPlayer : IDisposable
                 phase = Mathf.Repeat(time * playback.LoopCycles, 1f) * playback.ClipEnd;
             }
             animator.SetFloat(playback.Phase, phase);
-            if (snap || !hadSkill || lastSkillState != playback.State || lastSkillLayer != playback.Layer)
+            if (snap || !hadSkill || lastSkill.State != playback.State || lastSkill.Layer != playback.Layer)
             {
+                if (transferUpperPose)
+                {
+                    animator.Play(lastSkill.ExitUpperState, playback.Layer, phase);
+                    animator.Update(0f);
+                    animator.CrossFadeInFixedTime(playback.State, playback.EntryBlendTime, playback.Layer);
+                }
                 // 从空权重进入的上身层已按EntryBlendTime淡入，不再叠加第二次状态淡入。
-                if (!snap && hadSkill && lastSkillLayer == playback.Layer && playback.EntryBlendTime > 0f
+                else if (!snap && hadSkill && lastSkill.Layer == playback.Layer && playback.EntryBlendTime > 0f
                     && !(enteringUpper && upperWasInactive))
                     animator.CrossFadeInFixedTime(playback.State, playback.EntryBlendTime, playback.Layer);
                 else animator.Play(playback.State, playback.Layer, phase);
             }
             hadSkill = true;
-            lastSkillState = playback.State;
-            lastSkillLayer = playback.Layer;
+            lastSkill = playback;
         }
         else
         {
