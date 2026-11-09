@@ -159,7 +159,8 @@ public static class LinkChargeEffectSetup
             var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
             if (mesh == null) { mesh = new Mesh { name = (string)entry["name"] }; AssetDatabase.CreateAsset(mesh, path); }
             Vector3 Basis(JToken v)
-                => id == 1573425454 ? new Vector3((float)v[0], (float)v[2], -(float)v[1])
+                // 原VS先换轴(qx,qz,-qy)，再进入本项目已验证的源→Unity MirrorX。
+                => id == 1573425454 ? new Vector3(-(float)v[0], (float)v[2], -(float)v[1])
                     : new Vector3((float)v[0], (float)v[1], (float)v[2]);
             mesh.Clear();
             mesh.vertices = entry["positions"].Select(Basis).ToArray();
@@ -175,7 +176,11 @@ public static class LinkChargeEffectSetup
             // packed bytes, corrupting RGB and alpha before the shader.
             if (id == 1573425454) mesh.colors32 = colors.Select(c => (Color32)c).ToArray();
             else mesh.colors = colors;
-            mesh.triangles = entry["triangles"].Select(v => (int)v).ToArray();
+            int[] triangles = entry["triangles"].Select(v => (int)v).ToArray();
+            if (id == 1573425454)
+                for (int i = 0; i < triangles.Length; i += 3)
+                    (triangles[i + 1], triangles[i + 2]) = (triangles[i + 2], triangles[i + 1]);
+            mesh.triangles = triangles;
             mesh.RecalculateBounds();
             EditorUtility.SetDirty(mesh);
             AssetDatabase.SaveAssetIfDirty(mesh);
@@ -188,12 +193,20 @@ public static class LinkChargeEffectSetup
     {
         JToken info = data["EmitterInfo"], emission = data["Emission"], particle = data["ParticleData"];
         JToken animation = data["EmitterStatic"], scale = data["ParticleScale"];
-        // 此网格已烘入(qx,qz,-qy)，源Y/Z尺寸和寿命缩放也须进入同一坐标系。
+        // 此网格已烘入(-qx,qz,-qy)，源Y/Z尺寸和寿命缩放也须进入同一坐标系。
         bool rotationCut = (ulong)particle["PrimitiveID"] == 1573425454;
         string sizeY = rotationCut ? "Z" : "Y", sizeZ = rotationCut ? "Y" : "Z";
         ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        ps.transform.localPosition = Vector(info, "Trans") * UnitsToMeters;
-        ps.transform.localRotation = Quaternion.Euler(Vector(info, "Rotate") * Mathf.Rad2Deg);
+        Vector3 emitterPosition = Vector(info, "Trans");
+        Vector3 emitterRotation = Vector(info, "Rotate");
+        if (rotationCut)
+        {
+            emitterPosition.x = -emitterPosition.x;
+            emitterRotation.y = -emitterRotation.y;
+            emitterRotation.z = -emitterRotation.z;
+        }
+        ps.transform.localPosition = emitterPosition * UnitsToMeters;
+        ps.transform.localRotation = Quaternion.Euler(emitterRotation * Mathf.Rad2Deg);
         ps.transform.localScale = Vector(info, "Scale");
         var main = ps.main;
         main.loop = false;
@@ -345,6 +358,8 @@ public static class LinkChargeEffectSetup
             }
         }
         JObject rotation = Attribute("EAER");
+        bool rotationCut = (ulong)data["ParticleData"]["PrimitiveID"] == 1573425454;
+        float direction = rotationCut ? -1f : 1f;
         var rotationX = AttributeCurve(rotation, "X", 0f);
         var rotationY = AttributeCurve(rotation, "Y", 0f);
         var rotationZ = AttributeCurve(rotation, "Z", 0f);
@@ -355,8 +370,9 @@ public static class LinkChargeEffectSetup
         {
             float age = i / (CurveSamples - 1f), time = start + age * life;
             // 原0x16250逐分量线性插值，不取最短角；0xf40c按度转弧度。
+            // MirrorX需同时转换几何与旋转：C*R(x,y,z)*C = R(x,-y,-z)。
             pixels[CurveSamples * 2 + i] = new Color(rotationX.Evaluate(time) * Mathf.Deg2Rad,
-                rotationY.Evaluate(time) * Mathf.Deg2Rad, rotationZ.Evaluate(time) * Mathf.Deg2Rad,
+                rotationY.Evaluate(time) * direction * Mathf.Deg2Rad, rotationZ.Evaluate(time) * direction * Mathf.Deg2Rad,
                 fitLifespan ? (int)pattern["Table"][Mathf.Min(count - 1, Mathf.FloorToInt(age * count))] : 0);
         }
         texture.SetPixels(pixels);

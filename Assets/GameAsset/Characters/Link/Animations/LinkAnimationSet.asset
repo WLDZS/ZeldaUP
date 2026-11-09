@@ -66,8 +66,16 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 259ecdfc2b53dc842810597bd0e07cd6, type: 2}
   - Original: {fileID: 7400000, guid: 263f9fa57908207c3bc73a7e9bcd4c42, type: 2}
     Replacement: {fileID: 7400000, guid: 263f9fa57908207c3bc73a7e9bcd4c42, type: 2}
+  - Original: {fileID: 7400000, guid: 7f3211fb436ae4eca892a4d4cdda4461, type: 2}
+    Replacement: {fileID: 7400000, guid: 7f3211fb436ae4eca892a4d4cdda4461, type: 2}
   - Original: {fileID: 7400000, guid: 9b505e82f85eb40ae931224dda069ac1, type: 2}
     Replacement: {fileID: 7400000, guid: 9b505e82f85eb40ae931224dda069ac1, type: 2}
+  - Original: {fileID: 7400000, guid: 97e054069a0224e8cb21a1f012423d6a, type: 2}
+    Replacement: {fileID: 7400000, guid: 97e054069a0224e8cb21a1f012423d6a, type: 2}
+  - Original: {fileID: 7400000, guid: 2e60576a407ff4404a40cb39ea8eac7c, type: 2}
+    Replacement: {fileID: 7400000, guid: 2e60576a407ff4404a40cb39ea8eac7c, type: 2}
+  - Original: {fileID: 7400000, guid: abc318e72df6a4fb3a594e002ef4513d, type: 2}
+    Replacement: {fileID: 7400000, guid: abc318e72df6a4fb3a594e002ef4513d, type: 2}
   - Original: {fileID: 7400000, guid: 286474b201e324c22929d991ffdad59b, type: 2}
     Replacement: {fileID: 7400000, guid: 286474b201e324c22929d991ffdad59b, type: 2}
   - Original: {fileID: 7400000, guid: 1e50f235c9f3444bfbe65ff45981b27d, type: 2}
@@ -86,6 +94,16 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 8516315906fc947aabc6a3c2be91be53, type: 2}
   - Original: {fileID: 7400000, guid: 1ce174a4fcf204f088774f3d27c4a8d9, type: 2}
     Replacement: {fileID: 7400000, guid: 1ce174a4fcf204f088774f3d27c4a8d9, type: 2}
+  - Original: {fileID: 7400000, guid: dc41ab8b130d24a23b94b800dd5135fd, type: 2}
+    Replacement: {fileID: 7400000, guid: dc41ab8b130d24a23b94b800dd5135fd, type: 2}
+  - Original: {fileID: 7400000, guid: dd53fe7f8bcc24d678cb2715b6b4163b, type: 2}
+    Replacement: {fileID: 7400000, guid: dd53fe7f8bcc24d678cb2715b6b4163b, type: 2}
+  - Original: {fileID: 7400000, guid: ec8384bb7cd0549cc872b6224661a0b2, type: 2}
+    Replacement: {fileID: 7400000, guid: ec8384bb7cd0549cc872b6224661a0b2, type: 2}
+  - Original: {fileID: 7400000, guid: 4e4abc191ff7c4464b6bb44926517aeb, type: 2}
+    Replacement: {fileID: 7400000, guid: 4e4abc191ff7c4464b6bb44926517aeb, type: 2}
+  - Original: {fileID: 7400000, guid: f145142b40fb94cbfb52c0535da7f2b3, type: 2}
+    Replacement: {fileID: 7400000, guid: f145142b40fb94cbfb52c0535da7f2b3, type: 2}
   - Original: {fileID: 7400000, guid: 834838603d3bb42cda2002754ab281da, type: 2}
     Replacement: {fileID: 7400000, guid: 834838603d3bb42cda2002754ab281da, type: 2}
   - Original: {fileID: 7400000, guid: 31943ef2ad7a3422585bb8557247e36b, type: 2}
@@ -328,6 +346,58 @@ MonoBehaviour:
     Layer: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+    MovingLoopCycles: 0
+    MovingInputThreshold: 0
+    AfterMovingState: 
+    AfterMovingLoopCycles: 0
+  - Key: sword_charge_start_left
+    State: Base Layer.Skill_sword_charge_start_left
+    Clip: {fileID: 7400000, guid: 97e054069a0224e8cb21a1f012423d6a, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.1
+    Loop: 0
+    MovingState: Base Layer.Skill_sword_charge_start_left_Moving
+    MovingLayer: 0
+    MovingLoopCycles: 3
+    MovingInputThreshold: 0.05
+    AfterMovingState: Base Layer.Skill_sword_charge_start_left_AfterMove
+    AfterMovingLoopCycles: 0.75
+  - Key: sword_charge_start_s3
+    State: Base Layer.Skill_sword_charge_start_s3
+    Clip: {fileID: 7400000, guid: 2e60576a407ff4404a40cb39ea8eac7c, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.1
+    Loop: 0
+    MovingState: Base Layer.Skill_sword_charge_start_s3_Moving
+    MovingLayer: 0
+    MovingLoopCycles: 3
+    MovingInputThreshold: 0.05
+    AfterMovingState: Base Layer.Skill_sword_charge_start_s3_AfterMove
+    AfterMovingLoopCycles: 0.75
+  - Key: sword_charge_wait_left
+    State: Base Layer.Skill_sword_charge_wait_left
+    Clip: {fileID: 7400000, guid: abc318e72df6a4fb3a594e002ef4513d, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.1
+    Loop: 1
+    MovingState: Base Layer.Skill_sword_charge_wait_left_Moving
+    MovingLayer: 0
+    MovingLoopCycles: 4
+    MovingInputThreshold: 0.05
+    AfterMovingState: 
+    AfterMovingLoopCycles: 0
+  - Key: sword_charge_release_left
+    State: Base Layer.Skill_sword_charge_release_left
+    Clip: {fileID: 7400000, guid: 7f3211fb436ae4eca892a4d4cdda4461, type: 2}
+    Layer: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.08
     Loop: 0
     MovingState: 
     MovingLayer: 0

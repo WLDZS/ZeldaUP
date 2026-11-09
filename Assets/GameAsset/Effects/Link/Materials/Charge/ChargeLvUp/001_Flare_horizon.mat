@@ -52,6 +52,7 @@ Material:
     - _OcclusionRadius: 0.1
     - _SoftParticleDistance: 0
     - _SourceLife: 8
+    - _SourceTextureVFlip: 0
     - _SrcBlend: 5
     - _Uv2Channel: 0
     - _ZTest: 8

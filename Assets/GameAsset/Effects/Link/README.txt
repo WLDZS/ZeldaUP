@@ -35,6 +35,10 @@ Unity 中使用
 重新生成
   tools/runtime/research-venv/bin/python scripts/asset_extraction/extract_link_effects.py
   tools/runtime/research-venv/bin/python scripts/asset_extraction/build_link_effect_plan.py
+  普通四连击WBR轨迹与Animation BAEV的正式显式提取工具：
+  tools/runtime/research-venv/bin/python scripts/asset_extraction/extract_link_sword_blur.py
+  产物仍在output/Link/Effects/Metadata/SwordBlur，不自动触发Unity导入、Play或构建。
+  work/research/ComboBlade20261109/extract_original_sword_blur.py保留为本次REA实际执行的研究副本；既有SourceManifest仍记录该次实际来源，未因工具正式化改写历史证据。
   Unity 菜单 Tools/Zelda/特效/导入 Link 特效与音效。
   离线发射器读取器位于 work/research/LinkEffects/FormatProbe/EmitterDump，基于 EffectLibrary V51 布局。
   只在显式执行时生成；进入 Play 或构建时不会自动重新提取或重建这些资源。
@@ -44,7 +48,7 @@ Unity 中使用
   Skill 面板支持特效/音效模块：资源 Key、开始/结束 Tick、循环和等待确认。共享 JSON 只保存键和时机，资源与随机变体仅在本地 View 播放。
   Hit 的命中特效/音效只由实际新增命中生成，等待权威确认；挥空不播放。物理查询返回受击形状表面的代表点和外法线，不是模型网格的精确刀刃入射点。
   权威命中保存查询帧的目标根局部点、局部法线及参考旋转。View 只平移对齐目标显示位置，朝向使用命中参考旋转，不会随受击转身翻到另一侧；出生后独立播放。
-  刀光窗口复用现有 Hit 窗口，是可调整的项目初值；使用 BladeBase/BladeTip 两个挂点的世界空间历史生成 RibbonTrail。正常窗口结束保留短尾迹，打断立即清理。分开配置声画时抑制粒子内置声音，避免叠音。
+  2026-11-09普通四连击已改为原Player.wbr密采样轨迹与逐层CADP窗口，按实际动画相位和当前Spine_2矩阵摆放；强化大师剑使用True蓝色五层。原Animation BAEV的WeaponBlur窗口为S1/S2 0–5、S3 0–4、SF 8–15源帧，当前Cue整数窗口容纳elapsed−1采样偏移，再由原轨迹起止帧裁切。超过原结束帧不提交，不在收尾clamp复活；旧BladeBase/BladeTip历史仅作无原数据的fallback。原数据见Metadata/SwordBlur，证据与验证见work/research/ComboBlade20261109及work/validation/combo_blade_20261109。分开配置声画时抑制粒子内置声音，避免叠音。
   BAEV 源帧按 30 FPS 转 64 Tick 向上取整：攻击2/3及拔刀为0，攻击4为20，跑步攻击及收刀为5；攻击1的-1是哨兵，项目适配为0。
   第四击使用单独的 WhooshFinish 变体；当前M尺寸与刀光预设一致，不声称还原所有武器大小、材质和混音分支。
   MovementCueView 在同一 Walk 混合状态中按速度区间选择走跑脚步；原版 FloorContact 起点只是步点相位的适配初值，并非已验证的发声时机。

@@ -784,3 +784,95 @@ MonoBehaviour:
     Pitch: 1
     MinDistance: 1
     MaxDistance: 20
+  - Key: weapon.sword.spin.left.small
+    Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Spine_1
+    BasisSocket: Model
+    IgnoreAnchorScale: 1
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0.3, z: 0}
+    LocalEuler: {x: -0.000005008957, y: 270, z: 180}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.spin.left.medium
+    Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Spine_1
+    BasisSocket: Model
+    IgnoreAnchorScale: 1
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0.3, z: 0}
+    LocalEuler: {x: -0.000005008957, y: 270, z: 180}
+    LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.spin.left.full.medium
+    Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Spine_1
+    BasisSocket: Model
+    IgnoreAnchorScale: 1
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0.3, z: 0}
+    LocalEuler: {x: -0.000005008957, y: 270, z: 180}
+    LocalScale: {x: 2, y: 2, z: 2}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30
+  - Key: weapon.sword.spin.left.large
+    Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
+    AudioClips: []
+    AudioChannel: 
+    Socket: Spine_1
+    BasisSocket: Model
+    IgnoreAnchorScale: 1
+    PositionSource: 0
+    RotationSource: 0
+    LocalPosition: {x: 0, y: 0.3, z: 0}
+    LocalEuler: {x: -0.000005008957, y: 270, z: 180}
+    LocalScale: {x: 2.25, y: 2.25, z: 2.25}
+    Follow: 1
+    LocalParticles: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 1
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30

@@ -1,0 +1,10 @@
+蓄力旋斩方向与坐标系修正（2026-11-09）
+
+原VS736/737先把源primitive坐标换为B(q)=(qx,qz,-qy)。角色已经通过C=diag(-1,1,1)进入Unity，旋斩几何和EAER也必须使用同一坐标系。
+正确链为(C*M*C)*(C*R*C)*(C*B*q)，等于C*M*R*B*q。
+本轮RotationCut位置/法线改为(-qx,qz,-qy)，反转三角绕序；EAER旋转X不变、Y/Z取负，保留源未取模线性曲线。
+保留RGBA8颜色、PNG采样边界V转换、Y/Z尺寸映射、RotateInit=0、30源步/秒、原圈尺寸和亮度。
+
+普通与_L事件另有独立旋转；多轴事件先按原Rz*Ry*Rx组合，再以C*R*C转换为Unity，不机械照抄Unity Euler分量。
+源码重建入口：Tools/Zelda/特效/重建蓄力与旋斩。原事件分支、时间与完整验证见项目笔记和work/research/ChargeForms20261109。
+原程序静态证据及源矩阵数值关系不等于原游戏最终屏幕逐像素一致。
