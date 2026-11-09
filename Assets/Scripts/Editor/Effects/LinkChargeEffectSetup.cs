@@ -171,11 +171,10 @@ public static class LinkChargeEffectSetup
             var colors = entry["colors"].Any()
                 ? entry["colors"].Select(v => new Color((float)v[0], (float)v[1], (float)v[2], (float)v[3])).ToArray()
                 : Enumerable.Repeat(Color.white, mesh.vertexCount).ToArray();
-            // Preserve RotationCut's original RGBA8 vertex storage. In the
-            // current particle path a Float32 color stream is consumed as
-            // packed bytes, corrupting RGB and alpha before the shader.
-            if (id == 1573425454) mesh.colors32 = colors.Select(c => (Color32)c).ToArray();
-            else mesh.colors = colors;
+            // Mesh particles consume packed RGBA8 in the current renderer.
+            // Kira/Ring have no source color attribute and need the same
+            // format for their default white as RotationCut's authored colors.
+            mesh.colors32 = colors.Select(c => (Color32)c).ToArray();
             int[] triangles = entry["triangles"].Select(v => (int)v).ToArray();
             if (id == 1573425454)
                 for (int i = 0; i < triangles.Length; i += 3)
@@ -292,9 +291,13 @@ public static class LinkChargeEffectSetup
         material.SetFloat("_Uv2Channel", (int)data["TextureAnim2"]["UvChannel"]);
         int sourceShader = (int)data["ShaderReferences"]["ShaderIndex"];
         material.SetFloat("_Mode", sourceShader);
-        material.SetFloat("_SourceTextureVFlip", sourceShader == 736 || sourceShader == 737 ? 1f : 0f);
+        // Raw source meshes use top-origin UVs; Unity's generated billboard
+        // already reverses V and must not receive a second flip.
+        material.SetFloat("_SourceTextureVFlip", sourceShader == 1203 ? 0f : 1f);
         material.SetFloat("_OcclusionRadius", sourceShader == 1202 || sourceShader == 1203
             ? Number(data["EmitterStatic"], "SoftEdgeParam2") : 0f);
+        material.SetFloat("_CameraDistanceNear", (int)data["ParticleScale"]["EnableScalingByCameraDistNear"] != 0
+            ? Number(data["EmitterStatic"], "ScaleLimitDistNear") * UnitsToMeters : 0f);
         material.SetFloat("_AnimateEmitter", (int)data["ParticleData"]["BillboardType"] == 4 ? 1f : 0f);
         material.SetFloat("_ColorScale", Number(data["EmitterStatic"], "ColorScale"));
         material.SetFloat("_SourceLife", Number(data["ParticleData"], "Life"));

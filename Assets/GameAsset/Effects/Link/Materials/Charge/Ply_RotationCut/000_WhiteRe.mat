@@ -46,6 +46,7 @@ Material:
     - _AlphaThreshold: 0
     - _AlphaWave: -1
     - _AnimateEmitter: 1
+    - _CameraDistanceNear: 0
     - _ColorScale: 4
     - _Cull: 2
     - _DstBlend: 1

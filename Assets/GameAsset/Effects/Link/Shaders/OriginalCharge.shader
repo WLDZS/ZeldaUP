@@ -12,6 +12,7 @@ Shader "Zelda/Effects/OriginalCharge"
         _SourceLife("Source lifetime in steps", Float) = 1
         _SoftParticleDistance("Soft intersection distance", Float) = 0
         _OcclusionRadius("Source center occlusion radius", Float) = 0
+        _CameraDistanceNear("Source near distance scale limit", Float) = 0
         _AlphaWave("Source alpha fluctuation (-1 disables)", Float) = -1
         _AlphaFluctuation("Alpha amplitude, cycle, initial and random phase", Vector) = (1,1,0,0)
         _AlphaThreshold("Source alpha test threshold", Float) = 0
@@ -57,7 +58,7 @@ Shader "Zelda/Effects/OriginalCharge"
             CBUFFER_START(UnityPerMaterial)
                 float _Mode, _ColorScale, _SourceLife, _SoftParticleDistance;
                 float _AlphaThreshold, _Uv2Channel, _AnimateEmitter, _OcclusionRadius;
-                float _AlphaWave, _SourceTextureVFlip;
+                float _AlphaWave, _SourceTextureVFlip, _CameraDistanceNear;
                 float4 _AlphaFluctuation;
                 float4 _Uv0Transform, _Uv1Transform, _Uv2Transform;
                 float4 _Uv0Grid, _Uv1Grid, _Uv2Grid;
@@ -159,6 +160,14 @@ Shader "Zelda/Effects/OriginalCharge"
                     local = RotateEmitter(local, rotation);
                     positionWS = mul(_EmitterLocalToWorld, float4(local, 1.0)).xyz;
                 }
+                float3 centerWS = TransformObjectToWorld(float3(input.ageRandomCenterXY.zw, input.centerZ));
+                if (_CameraDistanceNear > 0.0)
+                {
+                    // Original 1202/1204: c9[197].x is the source near
+                    // distance, not an extra size multiplier.
+                    float scale = min(distance(centerWS, _WorldSpaceCameraPos), _CameraDistanceNear) / _CameraDistanceNear;
+                    positionWS = centerWS + (positionWS - centerWS) * scale;
+                }
                 output.positionCS = TransformWorldToHClip(positionWS);
                 output.eyeDepth = -TransformWorldToView(positionWS).z;
                 output.color = input.color;
@@ -176,7 +185,7 @@ Shader "Zelda/Effects/OriginalCharge"
                 }
                 if ((_Mode == 1202.0 || _Mode == 1203.0) && _OcclusionRadius > 0.0
                     && _CameraDepthTexture_TexelSize.z > 4.0 && _CameraDepthTexture_TexelSize.w > 4.0)
-                    output.opacity *= CenterOcclusion(TransformObjectToWorld(float3(input.ageRandomCenterXY.zw, input.centerZ)));
+                    output.opacity *= CenterOcclusion(centerWS);
                 return output;
             }
 
