@@ -7,7 +7,7 @@ using UnityEditor.Animations;
 using UnityEngine;
 
 /// <summary>
-/// 将原 AS 的双手剑、长枪片段窗口接入现有控制器。只维护动画资源，不进入 Play 或修改场景。
+/// 将原 AS 的近战武器片段窗口接入现有控制器。只维护动画资源，不进入 Play 或修改场景。
 /// 原帧与 BAEV 依据：work/research/MeleePickup20261109/Actions/OriginalActionContract.json。
 /// </summary>
 public static class MeleeWeaponActionSetup
@@ -48,6 +48,7 @@ public static class MeleeWeaponActionSetup
             .ToDictionary(p => Path.GetFileNameWithoutExtension(p), StringComparer.Ordinal);
         foreach (string name in new[] { "Equip_Sword_Off_Natural", "Equip_Sword_On_Natural", "Equip_Sword_On_Run" })
             sourcePaths.Add(name, AnimationRoot + "Clips/OneHandSword/Equip/" + name + ".anim");
+        sourcePaths.Add("Sword_Attack_Charge_Tired", AnimationRoot + "Clips/OneHandSword/Attack/Charged/Sword_Attack_Charge_Tired.anim");
         var sources = new Dictionary<string, AnimationClip>(StringComparer.Ordinal);
         var cooked = new Dictionary<string, AnimationClip>(StringComparer.Ordinal);
         Undo.RegisterCompleteObjectUndo(new UnityEngine.Object[] { set, controller }, "接入原版近战武器动作");
@@ -525,6 +526,8 @@ public static class MeleeWeaponActionSetup
         new Action("spear_attack_04", "sword_attack_01", false, false, new Segment("Spear_Attack_S2", 0f, 21f, 1f)),
         new Action("spear_attack_05", "sword_attack_01", false, false, new Segment("Spear_Attack_SF", 0f, 41f, 1f)),
         new Action("spear_attack_run", "sword_attack_run", false, false, new Segment("Spear_Attack_Dash", 0f, 42f, 1f)),
+        // AS 2404 使用完整单手疲劳片段：66 源帧，64 Hz 技能向上取整为 141 Tick。
+        new Action("sword_charge_tired", "sword_charge_release", false, false, new Segment("Sword_Attack_Charge_Tired", 0f, 66f, 1f)),
         new Action("lsword_charge_start", "sword_charge_start", false, false, new Segment("Lsword_Charge", 0f, 60f, 1f), new Segment("Lsword_Charge_Wait", 0f, 2f, 1f)),
         new Action("lsword_charge_start_attack_02", "sword_charge_start", false, false, new Segment("Lsword_Charge", 0f, 60f, 1f), new Segment("Lsword_Charge_Wait", 0f, 2f, 1f)),
         new Action("lsword_charge_spin", "sword_charge_wait", true, false, new Segment("Lsword_Charge_Wait", 2f, 12f, 1f), new Segment("Lsword_Charge_Wait", 0f, 2f, 1f)),
@@ -541,6 +544,8 @@ public static class MeleeWeaponActionSetup
         new Action("spear_charge_rush_2", "sword_charge_release", false, false, new Segment("Spear_Attack_Charge_Rush", 0f, 4f, 1f), new Segment("Spear_Attack_S1", 0f, 5f, 1f), new Segment("Spear_Attack_Just_Rush2", 0f, 5f, 1f), new Segment("Spear_Attack_S1", 0f, 5f, 1f), new Segment("Spear_Attack_Just_Rush2", 0f, 5f, 1f), new Segment("Spear_Attack_S1", 0f, 5f, 1f), new Segment("Spear_Attack_Just_Rush2", 0f, 5f, 1f), new Segment("Spear_Attack_S1", 0f, 5f, 1f), new Segment("Spear_Attack_Just_Rush2", 0f, 5f, 1f)),
         new Action("spear_charge_rush_3", "sword_charge_release", false, false, new Segment("Spear_Attack_Charge_Rush", 0f, 4f, 1f), new Segment("Spear_Attack_S1", 0f, 5f, 1f), new Segment("Spear_Attack_Just_Rush2", 0f, 5f, 1f), new Segment("Spear_Attack_S1", 0f, 5f, 1f), new Segment("Spear_Attack_Just_Rush2", 0f, 5f, 1f), new Segment("Spear_Attack_S1", 0f, 5f, 1f), new Segment("Spear_Attack_Just_Rush2", 0f, 5f, 1f), new Segment("Spear_Attack_S1", 0f, 5f, 1f), new Segment("Spear_Attack_Just_Rush2", 0f, 5f, 1f), new Segment("Spear_Attack_S1", 0f, 5f, 1f), new Segment("Spear_Attack_Just_Rush2", 0f, 5f, 1f), new Segment("Spear_Attack_S1", 0f, 5f, 1f), new Segment("Spear_Attack_Just_Rush2", 0f, 5f, 1f)),
         new Action("spear_charge_finish", "sword_charge_release", false, false, new Segment("Spear_Attack_SF", 0f, 41f, 1f)),
+        // AS 2394/2501 的空体力分支依次使用 14..19、20..60，共 45 源帧（96 Tick）。
+        new Action("spear_charge_tired", "spear_charge_finish", false, false, new Segment("Spear_Attack_Charge_Tired", 14f, 19f, 1f), new Segment("Spear_Attack_Charge_Tired", 20f, 60f, 1f)),
         new Action("lsword_jump_start", "sword_jump_start", false, false, new Segment("Lsword_Attack_Jump", 0f, 16f, 1f)),
         new Action("lsword_jump_dive", "sword_jump_dive", false, false, new Segment("Lsword_Attack_Jump", 17f, 39f, 1f)),
         new Action("lsword_jump_loop", "sword_jump_loop", true, false, new Segment("Lsword_Attack_Jump_Loop", 0f, 24f, 1f)),

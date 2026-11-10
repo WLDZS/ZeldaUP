@@ -149,19 +149,19 @@ Editor/：仅编辑器使用的工具。
 
 近战武器拾取与类型动作
   靠近地面武器按 E，经 PlayerInputReader → InputProc → MoveInput.InteractSequence → 共享 PickupSystem 结算；后续 UI 可调用 PlayerInputReader.RequestInteract，当前不新增交互面板或背包菜单。
-  X 经独立 SheathSequence 请求收刀，后续 UI 可调用 RequestSheath；三类均有自然/移动收刀片段，按源 F4 的 WeaponHold 切回背挂。协议 v33 包含独立物品实例、容器与当前装备引用，以及装备连携图、独立技能执行模式及输入消费序号，须两端配套；忙碌请求消费后不延迟触发。
+  X 经独立 SheathSequence 请求收刀，后续 UI 可调用 RequestSheath；三类均有自然/移动收刀片段，按源 F4 的 WeaponHold 切回背挂。协议 v34 包含独立物品实例、容器与当前装备引用，以及装备连携图、独立技能执行模式及输入消费序号，须两端配套；忙碌请求消费后不延迟触发。
   成功后移除地面 Actor，直接装备并收起新武器。ItemComp将同一个Item转入InventoryComp，WeaponComp引用当前装备ItemId；旧武器继续保留在容器，不自动丢到地上，拾取序号与实例内容均进入快照。
   sandBox001 的共享 Items 包含三个大师剑版本、七宝匕首、碎岩巨剑与光鳞之枪；弓箭与盾牌未接入拾取。
   WorldWeaponView 显示共享定点位姿；落地姿态在显式编辑器作者流程中烘焙，不使用客户端自由刚体结果决定拾取位置。碰撞导出保留已有 Items。
   角色出生无武器、无连携图，角色预制体不预埋武器模型、鞘或各武器收纳偏移。WeaponDefinition.SkillGraphKey 选择 one_handed / two_handed / spear，WeaponComp.Equip/Unequip 负责装卸图；PlayerSkillComp 统一提交 Attack/Draw/RunAttack/AirAttack/Sheath 信号，无类型前缀，不缓存旧图引用。普攻分别四/二/五段，双手蓄力持续旋转，枪蓄力按等级四/八/十二连刺。Animator 的 WeaponKind 为 Float 0/1/2。
   PlayerAnimView 按当前装备 PrefabKey 从既有 PrefabCatalog 创建唯一 EquippedWeaponView；武器资源自带鞘与收纳偏移，角色只提供 Weapon_R / Pod_A 通用骨骼。换装释放旧模型与鞘，空手不创建；远端统一读取确认时间线的 WeaponKey、WeaponPrefabKey、WeaponKind、WeaponDrawn。尸体只按骨骼路径复制死亡时当前唯一装备，空手尸体不补默认武器。
   双手/枪另启用 WeaponLeft 左臂层；所有同步武器层必须显式绑定各主状态的 OverrideMotion，只有同步索引和层权重不能证明姿态有效。SkillHitPreview 按同一武器类型过滤，实际骨矩阵与命中轨迹需一致。
-  双手蓄力使用原 F9 短按回普攻、F12 就绪、持续旋转/松手/耗尽/疲劳分支；复用 CombatStateComp 的体力快照，默认 1000/每秒300、非空22tick/耗尽64tick恢复延迟。技能顶层 ChargeStaminaPerSecondRaw / SuppressStaminaRecovery 配置消耗和收尾恢复规则，WeaponComp 按就绪窗口及当前武器倍率执行并维护 ChargeTired/ChargeExhausted；角色输入组件不识别具体武器招式 Key，蓄力状态随武器组件快照恢复。Skill 面板可直接编辑这两项元数据。输入移动按幅度平方，移动收尾使用原 Root 速度样本及入口倍率，不读取 Unity 根运动反写模拟。
+  双手蓄力使用原 F9 短按回普攻、F12 就绪、持续旋转/松手/耗尽/疲劳分支；复用 CombatStateComp 的体力快照，当前两圈上限2000/每秒恢复600、非空22tick/耗尽64tick恢复延迟。技能顶层 ChargeStaminaPerSecondRaw / ChargeStaminaInitialCostRaw / SuppressStaminaRecovery 配置持续消耗、首次费用和恢复规则，WeaponComp 按就绪窗口及当前武器倍率执行并维护 ChargeTired/ChargeExhausted；角色输入组件不识别具体武器招式 Key，蓄力状态随武器组件快照恢复。Skill 面板可直接编辑这三项元数据。输入移动按幅度平方，移动收尾使用原 Root 速度样本及入口倍率，不读取 Unity 根运动反写模拟。
   Editor/Characters/MeleePickupAssetSetup.Build 显式生成装备与地面资源、写共享 Items 并重建 PrefabCatalog；BuildEquipment 只维护六件装备组件、移除角色预埋模型、配置外部预览武器并重建清单，不重做地面物理。PrefabCatalog 同时收集地面 Actor 与装备模型的 GUID。Editor/Animation/MeleeWeaponActionSetup.Build 显式维护动作绑定和裁剪片段，之后须重新烘焙命中/挂点轨迹。
   Editor/Effects/LinkMeleeCueSetup.Build 显式导入类型音效、WBR/刀光材质与枪刺，维护 CueLibrary 和按装备/速度选择的 ActorCueView.variants。源玩家枪分支禁止 WeaponBlur，只发 SpearAttack，不能因资源存在就增加枪 Ribbon；AtSound 触发保留原尾长，不把动画循环当音频循环。
   三类近战人声复用现有Audio模块、CueLibrary与每Actor的Voice频道，不另加动画事件播放。scripts/asset_extraction/apply_melee_voice.py --apply发布原研究计划并仅更新共享voice模块；显式调用 LinkMeleeCueSetup.BuildVoices，引用已导入340声库中的43条录音，维护16条绑定并复制三份来源计划到Effects/Link/Metadata/MeleeVoice。之后显式Bake并ValidateProfiles，Play/构建不自动重提取声库或重建绑定。
   当前39个技能键有38个人声事件（含移除旧jump_start误触发）；保留其它模块值及索引。普攻、跑攻、准备、释放、疲劳、跳攻按原typed BAEV PlayerFace→AS Voice→SLink映射，不把武器AtSound帧当人声帧。枪prepare只用已确认PV011_00，原PV011_0未解析；4/8/12连刺每次释放先播首次请求，原逐刺准入/优先级及随机历史未完整复现。实际触发/快照重放和PCM/频道验证见work/validation/melee_voice_20261109。
-  本轮补齐所列主流程，不声称融合、特殊倍率、枪通用体力消费或原版实机逐帧一致性。原始消费证据与实际验证边界见工作区笔记/01 当前工程/近战武器拾取与装备.md、笔记/03 原版研究/近战武器拾取与动作.md。
+  本轮补齐所列主流程与三类蓄力体力消费，不声称融合、特殊倍率或原版实机逐帧一致性。原始消费证据与实际验证边界见工作区笔记/01 当前工程/近战武器拾取与装备.md、笔记/03 原版研究/近战武器拾取与动作.md。
 
 玩家走跑动画
   Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。
@@ -239,7 +239,7 @@ Editor/：仅编辑器使用的工具。
   CombatHud 在画面阶段读取本人的 CombatStateComp.Stamina、MaxStamina、IsStaminaExhausted，不修改共享模拟。StaminaBar 直接显示真实比例，不用延迟追赶的残影表示可用体力。
   初次绑定满体力时隐藏；消耗和恢复期间显示淡青色细条，回满停留0.7秒再以0.28秒淡出。显隐和颜色使用非缩放时间，数值在每次读取时立即更新。
   耗尽锁定由共享 IsStaminaExhausted 决定，部分恢复时仍为暖色，直到回满解除；空条通过暖色轨道保持可见。MaxStamina为0、死亡、解绑或换世界时隐藏，禁用清理动画。
-  当前已有双手剑蓄力/转圈消费体力；跑步、跳跃和普通攻击不会因添加此界面而新增消耗。
+  当前消耗来自共享配置：普通跑步/跑跳及三类近战蓄力已接入，普通走路、普通跳和普通攻击不扣体力；UI本身不发起消费，详见末尾体力配置与显示。
 
 联机调试面板
   Runtime/Networking/NetworkDebugPanel.cs 使用原生 OnGUI/GUILayout，挂在 GameClient 的同一个对象上。
@@ -304,7 +304,7 @@ Editor/：仅编辑器使用的工具。
   Edit > Project Settings > Zelda > Physics Layers 编辑32位交互层名称，保存至共享 PhysicsLayers.json。Actor 的 Box/Capsule“所属交互层”、控制器“阻挡交互层”和技能 Hit“检测目标层”均为原生掩码多选。名称与位编号来自配置，清空名称保留该位；没有角色特定分支。
   当前 Physic 为位0、AttackAble为位1；玩家移动胶囊属于 Physic，独立 HurtboxComp 属于 AttackAble。Hit 已执行重叠查询与受击技能打断。受击体始终是传感器，即使勾选 Physic 也不产生实体阻挡。
   Hit 的“受击类型”可选择普通受击或击飞；击飞时配置水平、向上初速度。Actor 的受击组件配置普通入口、击飞入口及是否面向来源。技能“结束后等待接地”在时间轴结束后保持最后逻辑采样姿态，实际接地后才进入配置的完成目标。
-  CombatStateComp 统一生命、体力与受击：上限、恢复速率和等待由 CombatStateConfig 配置，Player 的实际值以共享 Actors/Player.json 为准；Hit 模块使用 DamageRaw 配置伤害。ApplyDamage、Heal、TrySpendStamina 供共享逻辑调用；当前值、恢复帧、LastDamageFrame 进入快照。IsDead 由生命值推导；死亡后共享层停止移动、跳跃和技能，退出玩法碰撞及受击查询，不自动移除 Actor；复活流程尚未配置，双手剑蓄力/转圈已通过 TrySpendStamina 消费体力。
+  CombatStateComp 统一生命、体力与受击：上限、恢复速率和等待由 CombatStateConfig 配置，Player 的实际值以共享 Actors/Player.json 为准；Hit 模块使用 DamageRaw 配置伤害。ApplyDamage、Heal、TrySpendStamina 供共享逻辑调用；当前值、恢复帧、LastDamageFrame 进入快照。IsDead 由生命值推导；死亡后共享层停止移动、跳跃和技能，退出玩法碰撞及受击查询，不自动移除 Actor；复活流程尚未配置，普通跑步、跑跳与三类武器蓄力通过 TrySpendStamina 消费体力。
   RagdollView 只在确认死亡后创建独立尸体；远端等待自己的显示时间线到达死亡。尸体预制体为 Assets/GameAsset/Characters/Link/Prefabs/LinkRagdoll.prefab，保留当前骨骼姿态和手持/背负挂点，暂停活体动画及布料。RagdollWorld 使用独立客户端 PhysicsScene，从共享静态盒体生成地面/墙体代理，按1/64秒求解11个身体刚体；骨骼运动不进入共享快照或玩法判定。尸体从开始显示计时，实际经过10秒后消失，不因逻辑 Actor 移除而提前销毁；结束世界统一清理。完整快照中的旧死亡不补播尸体。
   显式调用 LinkRagdollSetup.Apply 可从现有 LinkPlayer 重新生成尸体资源并绑定 RagdollView，同时将7组布料的绑定姿态预构建数据保存到 Assets/GameAsset/Characters/Link/Cloth/LinkRagdollCloth.asset，避免在死亡姿态重建拓扑时裁掉袖子代理顶点；修改角色或布娃娃资源后，仍需通过既有技能面板重新烘焙 Link 的命中/受击挂点轨迹。
   每次有效新增命中先独立结算伤害，再选择本Tick的受击反应；正在击飞而拒绝普通硬直时仍可受到伤害。同一Tick伤害可多次结算，闪色合并一次。
@@ -667,3 +667,10 @@ Link 衣袖表现
   显式Zelda.Editor.Items.PickupAudioSetup.Build()从工作区output/PickupAudio/UnityImportPlan.json绑定已导入录音，不重新提取、导入WAV或改场景；仅更新该Cue条目，并输出GameAsset/Audio/Pickup/Metadata/PlaybackBinding.json。源录音与事件增益已核对，原版最终总线混音未还原；当前简化拾取没有Get动作，不无条件叠加Player.Get动作声音。
   预览按物品WeaponKey自动加载装备模型，武器定义页直接预览当前Prefab；支持旋转、中键平移、滚轮缩放和框选。无武器模块时可指定窗口级预览模型覆盖，该选择不写入共享JSON。PreviewRenderUtility使用隔离场景，禁用预览对象的逻辑、物理、声音和粒子；切换/关闭/Play/重载释放临时模型和预览资源。未修改当前游戏场景。
   共享源为LockstepServer/shared/Resources/Configs/Items与Weapons；进入Play/构建检查引用并更新PrefabCatalog，不自动保存面板草稿或重建动作资源。Item/Weapon定义变化会使判定轨迹来源签名过期，需显式烘焙判定轨迹；物品配置保存不热改已创建的世界，联机需重新加载两端配套配置。
+
+体力配置与显示
+  沿用MobileControls→CombatHud→StaminaBar本地细条，不新增第二套HUD。读取共享Stamina/MaxStamina/IsStaminaExhausted；初始满值隐藏，消耗和恢复显示，耗尽暖色直到回满，回满停留0.7秒后淡出。
+  Player配置最大体力2000（原版两圈），恢复600点/秒；恢复等待22Tick，耗尽等待64Tick。普通跳免费且空中暂停恢复；跑跳在起跳时锁存资格，空中持续消费。未耗尽时余额不足费用允许动作并夹零；耗尽后跑步回退走路，回满才解锁。
+  按用户规则，项目普通跑步就消耗体力；这与原版只对Dash扣费的资格不同。角色Player.Movement.RunStaminaPerSecondRaw与RunJumpStaminaPerSecondRaw分别配置跑步和跑跳费用（当前均300/秒），Actor面板可编辑。目标速度不超过WalkSpeed的低幅度摇杆免费；无输入、技能运动、击飞和死亡不扣普通跑步费用，顶墙没有额外免除。
+  单手/枪就绪首Tick配置扣250，下一Tick起250/秒，满级保持继续扣；重剑就绪后300/秒、无250初费。各技能顶层配置持续费用、首次费用与阻止恢复，武器配置乘数；跨阶段首费不重复。空体力新起手进入原Sword/Spear/Lsword疲劳动作，中途扣空按已蓄档正常释放。两端协议34保存跑跳入口资格和蓄力初费已付标志，须重新加载配套程序/配置。
+  显式MeleeWeaponActionSetup.Build()接入新增sword_charge_tired与spear_charge_tired原AS片段（141/96Tick），再由SkillHitTrackBaker.Bake更新HitTracks/AnchorTracks。进入Play/构建不自动重建。原版证据见工作区work/research/Stamina20261110，最终验证见work/validation/stamina_20261110。

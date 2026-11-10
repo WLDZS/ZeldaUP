@@ -487,6 +487,8 @@ namespace Zelda.Editor.Configs
             AddField(inspector, new IntegerField("恢复等待（Tick）") { isDelayed = true,
                 tooltip = "最近一次消耗体力后，等待多少Tick开始恢复；每秒64Tick。" },
                 config.StaminaRecoveryDelayTicks, value => Edit(copy => copy.StaminaRecoveryDelayTicks = value));
+            AddField(inspector, new IntegerField("耗尽恢复等待（Tick）") { isDelayed = true },
+                config.StaminaEmptyRecoveryDelayTicks, value => Edit(copy => copy.StaminaEmptyRecoveryDelayTicks = value));
             AddSection(inspector, "受击反应");
             AddSkill("普通受击技能", config.HitSkillKey, (value, selected) => value.HitSkillKey = selected,
                 "独立于武器连携图执行，空手时也可受击。");
@@ -521,6 +523,11 @@ namespace Zelda.Editor.Configs
             AddSection(inspector, "走跑速度（米/秒）");
             AddDouble(inspector, "行走速度", movement.WalkSpeedRaw, raw => Edit(value => value.WalkSpeedRaw = raw));
             AddDouble(inspector, "跑步速度", movement.RunSpeedRaw, raw => Edit(value => value.RunSpeedRaw = raw));
+            AddSection(inspector, "体力消耗（点/秒）");
+            AddDouble(inspector, "跑步消耗", movement.RunStaminaPerSecondRaw,
+                raw => Edit(value => value.RunStaminaPerSecondRaw = raw), "目标速度超过行走上限时消耗；走路免费，耗尽后限制为走路。");
+            AddDouble(inspector, "跑跳消耗", movement.RunJumpStaminaPerSecondRaw,
+                raw => Edit(value => value.RunJumpStaminaPerSecondRaw = raw), "跑步起跳后在空中持续消耗，普通跳跃免费。");
             AddSection(inspector, "速度响应（米/秒²）");
             AddDouble(inspector, "加速度", movement.AccelerationRaw, raw => Edit(value => value.AccelerationRaw = raw));
             AddDouble(inspector, "减速度", movement.BrakingRaw, raw => Edit(value => value.BrakingRaw = raw));

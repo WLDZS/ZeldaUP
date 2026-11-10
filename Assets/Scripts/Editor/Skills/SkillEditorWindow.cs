@@ -535,7 +535,9 @@ namespace Zelda.Editor.Skills
                 waitForGrounded.RegisterValueChangedCallback(evt => Edit("修改接地等待", () => skill.WaitForGrounded = evt.newValue, refresh: false));
                 inspector.Add(waitForGrounded);
                 AddNonNegative("蓄力体力/秒", skill.ChargeStaminaPerSecondRaw, value => skill.ChargeStaminaPerSecondRaw = value,
-                    "按住攻击且进入输入驱动的位移窗口后消耗体力，乘当前武器的蓄力消耗倍率；0表示不使用此规则。");
+                    "按住攻击且进入输入驱动的位移窗口后持续消耗，乘当前武器的蓄力消耗倍率；0表示无持续费用。");
+                AddNonNegative("蓄力首次消耗", skill.ChargeStaminaInitialCostRaw, value => skill.ChargeStaminaInitialCostRaw = value,
+                    "本次蓄力首次就绪时扣除，跨准备/等待/满级/保持只扣一次；有首次费用的当Tick不再重复扣每秒费用。");
                 var suppressRecovery = new Toggle("阻止体力恢复")
                 {
                     value = skill.SuppressStaminaRecovery,

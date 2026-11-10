@@ -112,6 +112,8 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 9149339ab06c84c468310e2fe995e4ac, type: 2}
   - Original: {fileID: 7400000, guid: 7f3211fb436ae4eca892a4d4cdda4461, type: 2}
     Replacement: {fileID: 7400000, guid: 7f3211fb436ae4eca892a4d4cdda4461, type: 2}
+  - Original: {fileID: 7400000, guid: 00a7acdf5616c449eb691f47ebec70cd, type: 2}
+    Replacement: {fileID: 7400000, guid: 00a7acdf5616c449eb691f47ebec70cd, type: 2}
   - Original: {fileID: 7400000, guid: 9b505e82f85eb40ae931224dda069ac1, type: 2}
     Replacement: {fileID: 7400000, guid: 9b505e82f85eb40ae931224dda069ac1, type: 2}
   - Original: {fileID: 7400000, guid: 97e054069a0224e8cb21a1f012423d6a, type: 2}
@@ -160,6 +162,8 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 49eb04f945ac8478d81d78639ca40b8e, type: 2}
   - Original: {fileID: 7400000, guid: 17c07a5fcdbfc4c328202ebc2992e155, type: 2}
     Replacement: {fileID: 7400000, guid: 17c07a5fcdbfc4c328202ebc2992e155, type: 2}
+  - Original: {fileID: 7400000, guid: 0ad472e68fdec41f086b83c25ce31026, type: 2}
+    Replacement: {fileID: 7400000, guid: 0ad472e68fdec41f086b83c25ce31026, type: 2}
   - Original: {fileID: 7400000, guid: 935795506ffbb43eaae0c9afbf2499c9, type: 2}
     Replacement: {fileID: 7400000, guid: 935795506ffbb43eaae0c9afbf2499c9, type: 2}
   - Original: {fileID: 7400000, guid: 0610a4404741f4043bf431c8d919f69f, type: 2}
@@ -1386,6 +1390,42 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 679642e4c6ebf40b884ff6fc5abd463f, type: 2}
     Layer: 0
     WeaponKind: 1
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.1
+    MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
+    LayerWeights: []
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+    MovingLoopCycles: 0
+    MovingInputThreshold: 0
+    AfterMovingState: 
+    AfterMovingLoopCycles: 0
+  - Key: sword_charge_tired
+    State: Base Layer.Skill_sword_charge_tired
+    Clip: {fileID: 7400000, guid: 00a7acdf5616c449eb691f47ebec70cd, type: 2}
+    Layer: 0
+    WeaponKind: 0
+    ClipEndNormalized: 1
+    EntryBlendTime: 0.1
+    MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
+    LayerWeights: []
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+    MovingLoopCycles: 0
+    MovingInputThreshold: 0
+    AfterMovingState: 
+    AfterMovingLoopCycles: 0
+  - Key: spear_charge_tired
+    State: Base Layer.Skill_spear_charge_tired
+    Clip: {fileID: 7400000, guid: 0ad472e68fdec41f086b83c25ce31026, type: 2}
+    Layer: 0
+    WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
