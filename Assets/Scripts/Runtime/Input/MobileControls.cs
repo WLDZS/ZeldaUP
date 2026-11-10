@@ -17,6 +17,12 @@ public sealed class MobileControls : MonoBehaviour
     [SerializeField, InspectorName("跳跃按钮")]
     private MobilePressButton jumpButton;
 
+    [SerializeField, InspectorName("拾取按钮")]
+    private MobilePressButton pickupButton;
+
+    [SerializeField, InspectorName("附近物品提示")]
+    private PickupHud pickupHud;
+
     [SerializeField, InspectorName("触屏动效")]
     private TouchControlFeedback[] feedbacks;
 
@@ -38,6 +44,7 @@ public sealed class MobileControls : MonoBehaviour
         moveStick.gameObject.SetActive(show);
         attackButton.gameObject.SetActive(show);
         jumpButton.gameObject.SetActive(show);
+        pickupButton.gameObject.SetActive(show);
         ApplySafeArea();
     }
 
@@ -52,13 +59,19 @@ public sealed class MobileControls : MonoBehaviour
     {
         attackButton.onClick.AddListener(Attack);
         jumpButton.onClick.AddListener(Jump);
-        if (reader != null) combatHud.Bind(reader.Root);
+        pickupButton.onClick.AddListener(Pickup);
+        if (reader != null)
+        {
+            combatHud.Bind(reader.Root);
+            pickupHud.Bind(reader.Root);
+        }
     }
 
     internal void BindReader(PlayerInputReader value)
     {
         reader = value;
         combatHud.Bind(value.Root);
+        pickupHud.Bind(value.Root);
     }
 
     internal void UnbindReader(PlayerInputReader value)
@@ -66,11 +79,17 @@ public sealed class MobileControls : MonoBehaviour
         if (reader != value) return;
         reader = null;
         combatHud.Unbind();
+        pickupHud.Unbind();
     }
 
     private void Attack() => reader?.RequestAttack();
 
     private void Jump() => reader?.RequestJump();
+
+    private void Pickup()
+    {
+        if (pickupHud.CanPickUp()) reader?.RequestInteract();
+    }
 
     private void ApplySafeArea()
     {
@@ -96,8 +115,10 @@ public sealed class MobileControls : MonoBehaviour
     {
         attackButton.onClick.RemoveListener(Attack);
         jumpButton.onClick.RemoveListener(Jump);
+        pickupButton.onClick.RemoveListener(Pickup);
         ResetControls();
         combatHud.Unbind();
+        pickupHud.Unbind();
     }
 
     internal void ResetControls()
@@ -105,6 +126,7 @@ public sealed class MobileControls : MonoBehaviour
         // 切到后台时可能收不到松手事件，主动归零，避免返回后继续移动。
         moveStick.ResetInput();
         jumpButton.ResetPress();
+        pickupButton.ResetPress();
         if (attackButton is MobilePressButton button) button.ResetPress();
         var pointer = new PointerEventData(EventSystem.current);
         attackButton.OnPointerUp(pointer);

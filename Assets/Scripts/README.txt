@@ -178,7 +178,7 @@ Editor/：仅编辑器使用的工具。
   Init 直接缓存 Actor 已装配的组件，并立即采用快照恢复后的速度和朝向；远端玩家优先读取与位置同步的确认表现状态。Update 的执行顺序为 100，在 GameClient 后写入参数。
   IsMoving 根据实际水平速度并使用起停滞回判断；Speed 为实际 m/s；PlaybackRate 为速度除以走跑权重插值后的动画参考速度。
   Turn 由模拟采用方向 MoveX/MoveZ 与模型朝向的角差产生，正值左转、负值右转；不直接读取设备采样。
-  模型朝向平滑跟随 TransformComp.Rotation 的完整三维旋转；玩家移动组件按实际水平速度更新旋转，停止后保留。快照绑定时立即对齐，静止时也继续完成三维旋转平滑。
+  模型朝向平滑跟随 TransformComp.Rotation 的完整三维旋转；玩家普通移动按本Tick已采用的MoveX/MoveZ更新朝向，松键后保留，台阶与滑墙的被动侧移不触发主动转身。实际水平速度仍读取碰撞求解结果，技能允许转向与击飞保留各自规则。快照绑定时立即对齐，静止时也继续完成三维旋转平滑。
   当前原始 WalkTurn 片段的上身倾斜很轻，明显压重心主要来自 RunTurn 片段；需要更夸张的慢走倾斜时在动画 SO 中替换对应片段。
   关闭 Root Motion，使用 Animator Normal 更新；不回写逻辑位置、速度或输入，不修改角色根节点与 CameraTarget 的旋转。
   继续使用 Link_Locomotion.controller；其 Walk 状态包含走跑与左右转向混合树。参数持续更新，不逐帧重播状态。
@@ -207,11 +207,15 @@ Editor/：仅编辑器使用的工具。
   场景保留一份 CameraRig 和 PlayerInputReader；玩家预制体不负责创建相机或采集鼠标视角输入。
 
 手机操作面板
-  GameAsset/UI/Mobile/MobileControls.prefab 保存左下摇杆、右下单剑攻击按钮、攻击键左上方的上跃按钮和生命 HUD，sandBox001 沿用同一预制体实例。
-  OutlineRing、AttackSolid、JumpSolid、DirectionArc 为圆框与实心图标素材；动作按钮内部透明，只显示浅色圆框和白色实心图标，无光晕。
+  GameAsset/UI/Mobile/MobileControls.prefab 保存左下摇杆、右下单剑攻击按钮、攻击键左上方的上跃按钮、攻击键上方的拾取按钮和生命/体力 HUD，sandBox001 沿用同一预制体实例。
+  OutlineRing、AttackSolid、JumpSolid、PickupHand、DirectionArc 为圆框与实心图标素材；动作按钮内部透明，只显示浅色圆框和白色实心图标，无光晕。
   摇杆闲置显示144参考像素的空心小环，激活时用0.18秒过渡到216像素深灰圆盘，松手用0.26秒缩回并淡回小环。方向弧随推杆方向平滑转动，零幅度时隐藏，没有拖动手柄或中央白点。
   MobileJoystick 独占触点并调用 MobileJoystickFeedback；反馈的 DOTween 只改变图形的透明度、缩放和角度，240像素触摸范围、72像素输入半径和即时归零不受动画影响。
-  摇杆闲置圆环图形透明度0.12；两个动作按钮由 TouchControlFeedback 从闲置透明度0.4提亮到1，按下时轻微缩小图形，抬手平滑恢复。动效使用非缩放时间，失焦、切后台和禁用时立即清除，不延迟输入。
+  摇杆闲置圆环图形透明度0.12；动作按钮由 TouchControlFeedback 从闲置透明度0.4提亮到1，按下时轻微缩小图形，抬手平滑恢复。动效使用非缩放时间，失焦、切后台和禁用时立即清除，不延迟输入。
+  PickupHud 复用 World.Pickups.FindCandidate 的存活、接地、空闲、水平/垂直距离与共享静态盒遮挡规则，只提示最近的可拾取物品，同距按 ActorId。定位符可显示时，右侧手形按钮用0.16秒淡入；目标失效或定位符不可显示时立即停止接收触摸并用0.18秒淡出。按钮参考位置(-184,380)，触摸区域144×144。
+  最近物品上方使用 PickupMarkerGraphic 绘制空心白菱形、短细引线与落点，不显示名称，不修改原模型或材质。定位符是SafeArea下的独立节点，参考尺寸36×68，位于物品根锚点的屏幕位置上方14；用0.15秒从0.9缩放至1并淡入，使用非缩放时间。切换目标时立即隐藏旧位置，再在新位置淡入。此前的模型描边、深色衬线和表面提亮已撤回，旧组件、材质与shader已移除。
+  定位投影当前ActorView.transform.position，与共享拾取所用的物品根锚点对应，实际位于武器握柄附近；模型bounds只用于可见性和近裁面检查，不再用包围盒上沿中心决定标记落点，避免相邻弯刀、重剑之间的指向歧义。相机到模型上沿另做只读共享静态盒遮挡查询；离屏、近裁面、超出安全区、相机剔除目标层或静态盒遮挡时，同时隐藏定位符与触屏拾取键，不将提示吸附到屏边。该查询不包含人物遮挡，不能视为完整画面深度可见性判断。
+  MobileControls 的拾取按钮按下时重新查询目标和提示可见性，再经 PlayerInputReader.RequestInteract 进入既有 InteractSequence。键盘E与共享结算规则不变；UI不直接删物品或换装备，逻辑Tick移动后重新选最近物品，未锁定画面提示的物品ID。拾取成功、目标被别人取得、换世界、停服或解绑会清理提示与定位符。
   场景中的 EventSystem 使用 InputSystemUIInputModule，绑定已有 InputSystem_Actions 的 UI 动作。
   MobileJoystick 替换旧 OnScreenStick 测试控件，固定圆形触摸范围内由一个 pointerId 独占拖动；松手回中，其他手指不能抢占。
   PlayerInputReader 直接读取摇杆的原始二维幅度，避免虚拟 Gamepad 的默认死区再次处理；InputProc 按镜头方向转换为定点世界输入。
