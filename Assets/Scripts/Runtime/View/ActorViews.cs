@@ -158,7 +158,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
                     // 确认历史可能包含已在本批重演的预测头移除的玩家。
                     if (!world.Procs.TryGet(actorState.ActorId, out var proc) || !(proc is ActorBase actor)) continue;
                     Fix64 maxHealth = actor.Components.Get<CombatStateComp>()?.MaxHealth ?? Fix64.Zero;
-                    timeline = new ActorViewTimeline(snapshot.TickRate, maxHealth);
+                    timeline = new ActorViewTimeline(snapshot.TickRate, maxHealth, world.Items);
                     timelines.Add(actorState.ActorId, timeline);
                     if (views.TryGetValue(actorState.ActorId, out var view))
                         foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))

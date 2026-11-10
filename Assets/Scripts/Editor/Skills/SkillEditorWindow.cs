@@ -12,6 +12,7 @@ using Zelda.Simulation.Configs;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Math;
 using Zelda.Editor.Configs;
+using Zelda.Editor.Items;
 using Zelda.Editor.Physics;
 using GraphLayout = Zelda.Editor.Skills.SkillEditorDraft.GraphLayout;
 
@@ -1227,21 +1228,20 @@ namespace Zelda.Editor.Skills
                 if (string.IsNullOrEmpty(entryKey) || category == LibraryCategory.All) return;
                 entries.TryGetValue(entryKey, out var previous); entries[entryKey] = previous | category;
             }
+            foreach (var weapon in ItemConfigFiles.LoadWeapons().Values)
+            {
+                var category = weapon.Kind switch
+                {
+                    WeaponKind.OneHanded => LibraryCategory.OneHanded,
+                    WeaponKind.TwoHanded => LibraryCategory.TwoHanded,
+                    WeaponKind.Spear => LibraryCategory.Spear,
+                    _ => LibraryCategory.All
+                };
+                Mark(graphCategories, weapon.SkillGraphKey, category);
+            }
             foreach (var component in actors.SelectMany(actor => actor.Components))
             {
-                if (component.Type == nameof(WeaponPickupComp) && component.WeaponPickup != null)
-                {
-                    var weapon = component.WeaponPickup;
-                    var category = weapon.Kind switch
-                    {
-                        WeaponKind.OneHanded => LibraryCategory.OneHanded,
-                        WeaponKind.TwoHanded => LibraryCategory.TwoHanded,
-                        WeaponKind.Spear => LibraryCategory.Spear,
-                        _ => LibraryCategory.All
-                    };
-                    Mark(graphCategories, weapon.SkillGraphKey, category);
-                }
-                else if (component.Type == nameof(CombatStateComp))
+                if (component.Type == nameof(CombatStateComp))
                 {
                     var combat = component.CombatState ?? new CombatStateConfig();
                     foreach (string skillKey in new[] { combat.HitSkillKey, combat.LaunchSkillKey, combat.GetUpSkillKey })

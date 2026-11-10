@@ -14,6 +14,7 @@ using Zelda.Simulation.Snapshots;
 using Zelda.Simulation.Skills;
 using Zelda.Simulation.World;
 using Zelda.Simulation.Physics;
+using Zelda.Simulation.Items;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
 /// <summary>KCP 连接、按帧输入上报，以及客户端预测、权威协调和快照恢复的运行适配。</summary>
@@ -32,6 +33,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     private IReadOnlyDictionary<string, ActorConfig> actorConfigs;
     private SkillLibrary skills;
     private PhysicsConfigLibrary physicsConfigs;
+    private ItemLibrary items;
     private string configHash;
 
     // 权威帧队列
@@ -125,13 +127,15 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     public long SentBytes { get; private set; }
 
     public bool Connect(string address, int port, IReadOnlyDictionary<string, ActorConfig> actorConfigs,
-        SkillLibrary skills, string configHash, UnityEngine.Object context, PhysicsConfigLibrary physicsConfigs = null)
+        SkillLibrary skills, string configHash, UnityEngine.Object context, PhysicsConfigLibrary physicsConfigs = null,
+        ItemLibrary items = null)
     {
         serverAddress = address;
         serverPort = port;
         this.actorConfigs = actorConfigs;
         this.skills = skills;
         this.physicsConfigs = physicsConfigs;
+        this.items = items;
         this.configHash = configHash;
         this.context = context;
         ConnectionStatus = "初始化中";
@@ -226,7 +230,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             ClearWorld();
             PlayerId = joined.PlayerId;
             ConnectionStatus = "等待快照";
-            Root.CreateWorld(actorConfigs, PlayerId, skills, physicsConfigs);
+            Root.CreateWorld(actorConfigs, PlayerId, skills, physicsConfigs, items);
             prediction = new ClientPrediction(World, PlayerId);
             prediction.StateChecked += CheckStateHash;
         }

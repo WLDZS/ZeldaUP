@@ -10,6 +10,7 @@ using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zelda.Editor.Skills;
+using Zelda.Editor.Items;
 using Zelda.Editor.Physics;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
@@ -396,7 +397,8 @@ namespace Zelda.Editor.Configs
             else if (component.Type == nameof(PrefabComp)) AddPrefabConfig(component);
             else if (component.Type == nameof(SkillComp))
                 inspector.Add(new HelpBox("角色不绑定固定连携图；装备武器时加载武器配置中的连携图，卸装后移除。", HelpBoxMessageType.Info));
-            else if (component.Type == nameof(WeaponPickupComp)) AddWeaponPickupConfig(component);
+            else if (component.Type == nameof(ItemComp)) AddItemConfig(component);
+            else if (component.Type == nameof(InventoryComp)) AddInventoryConfig(component);
             else if (component.Type == nameof(CombatStateComp)) AddCombatStateConfig(component);
             else if (component.Type == nameof(HurtboxComp)) AddHurtboxConfig(component);
             else if (PhysicsConfigGUI.IsPhysics(component.Type)) AddPhysicsConfig(component);
@@ -570,63 +572,46 @@ namespace Zelda.Editor.Configs
                 inspector.Add(new HelpBox("预制体资源未找到，请重新选择。", HelpBoxMessageType.Warning));
         }
 
-        private void AddWeaponPickupConfig(CompConfig component)
+        private void AddItemConfig(CompConfig component)
         {
-            var config = component.WeaponPickup ?? new WeaponDefinition();
-            void Edit(Action<WeaponDefinition> apply)
-            {
-                var copy = JsonUtility.FromJson<WeaponDefinition>(JsonUtility.ToJson(component.WeaponPickup ?? new WeaponDefinition()));
-                apply(copy);
-                Undo.RecordObject(this, "修改可拾取武器配置");
-                component.WeaponPickup = copy;
-            }
-            AddSection(inspector, "装备定义");
-            AddField(inspector, new TextField("武器 Key") { isDelayed = true }, config.Key,
-                value => Edit(copy => copy.Key = value));
-            AddField(inspector, new EnumField("武器类别", config.Kind), (Enum)config.Kind,
-                value => Edit(copy => copy.Kind = (WeaponKind)value));
-            string prefabPath = AssetDatabase.GUIDToAssetPath(config.PrefabKey);
-            var prefab = string.IsNullOrEmpty(prefabPath) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
-            AddField(inspector, new ObjectField("装备预制体") { objectType = typeof(GameObject), allowSceneObjects = false },
-                (UnityEngine.Object)prefab, value =>
-                {
-                    var selectedPrefab = (GameObject)value;
-                    if (selectedPrefab != null && !PrefabUtility.IsPartOfPrefabAsset(selectedPrefab))
-                        throw new ArgumentException("请选择 Project 窗口中的预制体资源。");
-                    Edit(copy => copy.PrefabKey = selectedPrefab == null ? ""
-                        : AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(selectedPrefab)));
-                });
-            AddDouble(inspector, "蓄力体力倍率", config.ChargeStaminaRateRaw, raw =>
-            {
-                if (raw <= 0) throw new ArgumentException("蓄力体力倍率必须大于零。");
-                Edit(copy => copy.ChargeStaminaRateRaw = raw);
-            });
-
-            Dictionary<string, SkillGraphConfigData> graphs;
-            try { graphs = SkillConfigFiles.LoadGraphs(); }
-            catch (Exception error)
-            {
-                inspector.Add(new HelpBox("读取连携图失败：" + error.Message, HelpBoxMessageType.Error));
-                graphs = new Dictionary<string, SkillGraphConfigData>(StringComparer.Ordinal);
-            }
-
-            string selected = config.SkillGraphKey ?? "";
+            var items = ItemConfigFiles.LoadItems();
+            string selected = component.Item?.ItemKey ?? "";
             var choices = new List<string> { "" };
-            choices.AddRange(graphs.Keys.OrderBy(key => key, StringComparer.Ordinal));
-            if (!string.IsNullOrEmpty(selected) && !graphs.ContainsKey(selected)) choices.Add(selected);
+            choices.AddRange(items.Keys.OrderBy(key => key, StringComparer.Ordinal));
+            if (!choices.Contains(selected)) choices.Add(selected);
             string Format(string key)
             {
                 if (string.IsNullOrEmpty(key)) return "未选择";
-                if (!graphs.TryGetValue(key, out SkillGraphConfigData graph)) return key + "（未找到）";
-                return string.IsNullOrEmpty(graph.DisplayName) ? key : key + " · " + graph.DisplayName;
+                if (!items.TryGetValue(key, out var item)) return key + "（未找到）";
+                return string.IsNullOrEmpty(item.DisplayName) ? key : key + " · " + item.DisplayName;
             }
-            var field = new PopupField<string>("武器连携图", choices, choices.IndexOf(selected), Format, Format);
-            AddField(inspector, field, selected, value => Edit(copy => copy.SkillGraphKey = value), rebuildInspector: true);
-            var open = new Button(() => SkillEditorWindow.OpenGraph(component.WeaponPickup.SkillGraphKey)) { text = "打开连携图" };
-            open.SetEnabled(!string.IsNullOrEmpty(selected) && graphs.ContainsKey(selected));
+            AddSection(inspector, "地面物品");
+            AddField(inspector, new PopupField<string>("物品 Key", choices, choices.IndexOf(selected), Format, Format),
+                selected, value =>
+                {
+                    Undo.RecordObject(this, "修改物品引用");
+                    component.Item = new ItemComponentConfig { ItemKey = value };
+                }, rebuildInspector: true);
+            var open = new Button(() => ItemConfigWindow.OpenItem(component.Item.ItemKey)) { text = "打开物品配置" };
+            open.SetEnabled(!string.IsNullOrEmpty(selected) && items.ContainsKey(selected));
             inspector.Add(open);
-            if (!string.IsNullOrEmpty(selected) && !graphs.ContainsKey(selected))
-                inspector.Add(new HelpBox("连携图不存在，请重新选择或创建。", HelpBoxMessageType.Warning));
+            if (!string.IsNullOrEmpty(selected) && !items.ContainsKey(selected))
+                inspector.Add(new HelpBox("物品定义不存在，请重新选择或创建。", HelpBoxMessageType.Warning));
+        }
+
+        private void AddInventoryConfig(CompConfig component)
+        {
+            var config = component.Inventory ?? new InventoryConfig();
+            void Edit(Action<InventoryConfig> apply)
+            {
+                var copy = JsonUtility.FromJson<InventoryConfig>(JsonUtility.ToJson(component.Inventory ?? new InventoryConfig()));
+                apply(copy); copy.Validate();
+                Undo.RecordObject(this, "修改物品拾取配置");
+                component.Inventory = copy;
+            }
+            AddSection(inspector, "拾取范围");
+            AddDouble(inspector, "水平距离（米）", config.ReachRaw, raw => Edit(copy => copy.ReachRaw = raw));
+            AddDouble(inspector, "高度差（米）", config.VerticalReachRaw, raw => Edit(copy => copy.VerticalReachRaw = raw));
         }
 
         private void AddPhysicsConfig(CompConfig component)
@@ -803,7 +788,8 @@ namespace Zelda.Editor.Configs
                 CapsuleCollider = option.Type == nameof(CapsuleColliderComp) ? new CapsuleColliderConfig() : null,
                 CharacterController = option.Type == nameof(CharacterControllerComp) ? new CharacterControllerConfig() : null,
                 CombatState = option.Type == nameof(CombatStateComp) ? new CombatStateConfig() : null,
-                WeaponPickup = option.Type == nameof(WeaponPickupComp) ? new WeaponDefinition() : null
+                Item = option.Type == nameof(ItemComp) ? new ItemComponentConfig() : null,
+                Inventory = option.Type == nameof(InventoryComp) ? new InventoryConfig() : null
             });
             _selectedComponent = _config.Components.Count - 1; Changed(true);
             componentLists[option.Group].GetFirstAncestorOfType<Foldout>().value = true;
@@ -1008,13 +994,18 @@ namespace Zelda.Editor.Configs
                             return $"受击技能不存在：{skillKey}";
                     }
                 }
-                if (component.Type == nameof(WeaponPickupComp))
+                if (component.Type == nameof(ItemComp))
                 {
-                    var definition = component.WeaponPickup ?? new WeaponDefinition();
-                    try { definition.Validate(); SkillConfigFiles.ValidateKey(definition.SkillGraphKey); }
+                    string itemKey = component.Item?.ItemKey ?? "";
+                    try { SkillConfigFiles.ValidateKey(itemKey); }
                     catch (ArgumentException exception) { return exception.Message; }
-                    if (!File.Exists(Path.Combine(SkillConfigFiles.GraphsDirectory, definition.SkillGraphKey + ".json")))
-                        return $"武器连携图不存在：{definition.SkillGraphKey}";
+                    if (!File.Exists(Path.Combine(ItemConfigFiles.ItemsDirectory, itemKey + ".json")))
+                        return $"物品定义不存在：{itemKey}";
+                }
+                if (component.Type == nameof(InventoryComp))
+                {
+                    try { (component.Inventory ?? new InventoryConfig()).Validate(); }
+                    catch (ArgumentException exception) { return exception.Message; }
                 }
                 foreach (string dependency in option.Dependencies)
                 {

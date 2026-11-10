@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEngine;
 using Zelda.Editor.Catalogs;
 using Zelda.Editor.Configs;
+using Zelda.Editor.Items;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Math;
@@ -124,10 +125,21 @@ namespace Zelda.Editor.Skills
         {
             if (!actor.Components.Any(c => c.Type == nameof(WeaponComp))) yield break;
             var graphs = SkillConfigFiles.LoadGraphs();
-            foreach (string key in SkillConfigFiles.LoadWeapons().Select(weapon => weapon.SkillGraphKey)
+            var weapons = ItemConfigFiles.LoadWeapons();
+            foreach (string key in WeaponKeysFor(actor).Select(weaponKey => weapons[weaponKey].SkillGraphKey)
                 .Distinct(StringComparer.Ordinal).OrderBy(key => key, StringComparer.Ordinal))
                 yield return new KeyValuePair<string, SkillGraphConfigData>(key, graphs[key]);
         }
+
+        private static IEnumerable<KeyValuePair<string, ItemConfigData>> WeaponItemsFor(ActorConfig actor)
+            => actor.Components.Any(component => component.Type == nameof(WeaponComp))
+                ? ItemConfigFiles.LoadItems().Where(item => item.Value.Modules.Any(module => module.Type == "Weapon"))
+                    .OrderBy(item => item.Key, StringComparer.Ordinal)
+                : Enumerable.Empty<KeyValuePair<string, ItemConfigData>>();
+
+        private static IEnumerable<string> WeaponKeysFor(ActorConfig actor)
+            => WeaponItemsFor(actor).SelectMany(item => item.Value.Modules).Where(module => module.Type == "Weapon")
+                .Select(module => module.WeaponKey).Distinct(StringComparer.Ordinal).OrderBy(key => key, StringComparer.Ordinal);
 
         internal static string SourceHash(SkillPreviewProfile profile)
         {
@@ -138,6 +150,11 @@ namespace Zelda.Editor.Skills
             var detectors = SkillConfigFiles.LoadDetectors();
             var shapes = PhysicsConfigFiles.LoadShapes();
             var actor = JsonUtility.FromJson<ActorConfig>(profile.ActorConfig.text);
+            foreach (var item in WeaponItemsFor(actor))
+                text.Append(item.Key).Append(JsonUtility.ToJson(item.Value));
+            var weapons = ItemConfigFiles.LoadWeapons();
+            foreach (string key in WeaponKeysFor(actor))
+                text.Append(key).Append(JsonUtility.ToJson(weapons[key]));
             foreach (var graph in GraphsFor(actor))
                 text.Append(graph.Key).Append(JsonUtility.ToJson(graph.Value));
             foreach (var body in actor.Components.Where(c => c.Type == nameof(HurtboxComp)).SelectMany(c => c.Hurtbox.Bodies))

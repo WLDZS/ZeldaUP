@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using Zelda.Simulation.Components;
+using Zelda.Simulation.Configs;
+using Zelda.Simulation.Items;
 using Zelda.Simulation.Math;
 using Zelda.Simulation.Snapshots;
 
@@ -79,6 +81,7 @@ public sealed class ActorViewTimeline
     // 播放频率与待播样本
     private readonly int tickRate;
     private readonly Fix64 maxHealth;
+    private readonly ItemLibrary items;
     private readonly Queue<Sample> future = new Queue<Sample>();
 
     // 这些实例只解析状态，不登记到管理器，也不参与 Actor 生命周期。
@@ -86,7 +89,6 @@ public sealed class ActorViewTimeline
     private readonly PlayerMoveComp movementState = new PlayerMoveComp();
     private readonly InputStateComp inputState = new InputStateComp();
     private readonly CharacterControllerComp controllerState = new CharacterControllerComp();
-    private readonly WeaponComp weaponState = new WeaponComp();
     private readonly CombatStateComp reactionState = new CombatStateComp();
 
     // 播放游标与当前状态
@@ -103,8 +105,8 @@ public sealed class ActorViewTimeline
     public State Current { get; private set; }
     public long ReferenceFrame => initialized ? (long)System.Math.Floor(cursor) : 0;
 
-    public ActorViewTimeline(int tickRate, Fix64 maxHealth = default)
-    { this.tickRate = tickRate; this.maxHealth = maxHealth; }
+    public ActorViewTimeline(int tickRate, Fix64 maxHealth = default, ItemLibrary items = null)
+    { this.tickRate = tickRate; this.maxHealth = maxHealth; this.items = items; }
 
     public void Push(long frame, ActorSnapshot snapshot)
     {
@@ -159,6 +161,7 @@ public sealed class ActorViewTimeline
 
     private State ReadState(ActorSnapshot snapshot, long frame)
     {
+        var weapons = ReadWeapons(snapshot);
         Vector3 position = Vector3.zero, velocity = Vector3.zero, direction = Vector3.zero;
         Quaternion rotation = Quaternion.identity;
         bool grounded = true, launched = false;
@@ -202,11 +205,21 @@ public sealed class ActorViewTimeline
                     skillSnapshot = component.Data;
                     break;
                 case nameof(WeaponComp):
-                    Read(weaponState, component.Data);
-                    weaponDrawn = weaponState.IsDrawn;
-                    weaponKey = weaponState.Equipped?.Key ?? "";
-                    weaponPrefabKey = weaponState.Equipped?.PrefabKey ?? "";
-                    weaponKind = weaponState.Equipped?.Kind ?? default;
+                    using (var stream = new MemoryStream(component.Data, false))
+                    using (var reader = new BinaryReader(stream))
+                    {
+                        var state = WeaponSnapshot.Read(reader);
+                        if (stream.Position != stream.Length || state.EquippedItemId < 0
+                            || state.EquippedItemId == 0 && state.IsDrawn)
+                            throw new InvalidDataException("确认装备快照无效。");
+                        if (state.EquippedItemId == 0) break;
+                        if (!weapons.TryGetValue(state.EquippedItemId, out var weapon))
+                            throw new InvalidDataException("确认装备没有对应的容器武器物品。");
+                        weaponDrawn = state.IsDrawn;
+                        weaponKey = weapon.Key;
+                        weaponPrefabKey = weapon.PrefabKey;
+                        weaponKind = weapon.Kind;
+                    }
                     break;
                 case nameof(CombatStateComp):
                     Read(reactionState, component.Data);
@@ -224,6 +237,34 @@ public sealed class ActorViewTimeline
             health: health.ToFloat(), maxHealth: maxHealth.ToFloat(),
             isLowHealth: CombatStateComp.IsHealthLow(health, maxHealth), isInvulnerable: invulnerable, isLaunched: launched,
             weaponKey: weaponKey, weaponKind: weaponKind, weaponPrefabKey: weaponPrefabKey);
+    }
+
+    private Dictionary<long, WeaponDefinition> ReadWeapons(ActorSnapshot snapshot)
+    {
+        var definitions = new Dictionary<long, WeaponDefinition>();
+        foreach (CompSnapshot component in snapshot.Components)
+        {
+            if (component.Type != nameof(InventoryComp)) continue;
+            using (var stream = new MemoryStream(component.Data, false))
+            using (var reader = new BinaryReader(stream))
+            {
+                var inventory = InventoryComp.ReadItems(reader, items, out _);
+                try
+                {
+                    if (stream.Position != stream.Length)
+                        throw new InvalidDataException("确认物品容器快照长度不匹配。");
+                    foreach (IItem item in inventory.Values)
+                        if (item.GetModule<WeaponItemModule>() is WeaponItemModule weapon)
+                            definitions.Add(item.Id, weapon.Definition);
+                }
+                finally
+                {
+                    foreach (IItem item in inventory.Values) item.Dispose();
+                }
+            }
+            break;
+        }
+        return definitions;
     }
 
     public void Advance(float deltaTime)

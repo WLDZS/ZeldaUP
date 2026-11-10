@@ -243,12 +243,22 @@ namespace Zelda.Editor.Characters
         private static void WriteConfigs(JObject[] weapons)
         {
             string directory = ConfigBuildProcessor.ConfigDirectory;
+            Directory.CreateDirectory(Path.Combine(directory, "Items"));
+            Directory.CreateDirectory(Path.Combine(directory, "Weapons"));
             foreach (var row in weapons)
             {
+                string key = (string)row["key"];
+                Write(Path.Combine(directory, "Weapons/" + key + ".json"), Definition(row));
+                Write(Path.Combine(directory, "Items/" + key + ".json"), new JObject
+                {
+                    ["DisplayName"] = key,
+                    ["Modules"] = new JArray(new JObject { ["Type"] = "Pickup" },
+                        new JObject { ["Type"] = "Weapon", ["WeaponKey"] = key })
+                });
                 var actor = new JObject { ["ClassName"] = "GameActor", ["Components"] = new JArray(
                     new JObject { ["Type"] = "TransformComp" },
                     new JObject { ["Type"] = "PrefabComp", ["Prefab"] = new JObject { ["PrefabKey"] = row["worldGuid"].DeepClone() } },
-                    new JObject { ["Type"] = "WeaponPickupComp", ["WeaponPickup"] = Definition(row) }) };
+                    new JObject { ["Type"] = "ItemComp", ["Item"] = new JObject { ["ItemKey"] = key } }) };
                 Write(Path.Combine(directory, "Actors/WorldWeapon_" + row["key"] + ".json"), actor);
             }
             string playerPath = Path.Combine(directory, "Actors/Player.json");
@@ -256,12 +266,15 @@ namespace Zelda.Editor.Characters
             var components = (JArray)player["Components"];
             var weapon = components.Cast<JObject>().SingleOrDefault(c => (string)c["Type"] == "WeaponComp");
             if (weapon == null) { weapon = new JObject { ["Type"] = "WeaponComp" }; components.Add(weapon); }
-            var settings = weapon["Weapon"] as JObject ?? new JObject();
+            var inventory = components.Cast<JObject>().SingleOrDefault(c => (string)c["Type"] == "InventoryComp");
+            if (inventory == null) { inventory = new JObject { ["Type"] = "InventoryComp" }; components.Add(inventory); }
+            var settings = inventory["Inventory"] as JObject ?? weapon["Weapon"] as JObject ?? new JObject();
             settings.Remove("InitialWeapon");
             foreach (var component in components.Cast<JObject>()) component.Remove("SkillGraphKey");
             if (settings["ReachRaw"] == null) settings["ReachRaw"] = Scale * 5 / 2;
             if (settings["VerticalReachRaw"] == null) settings["VerticalReachRaw"] = Scale * 3 / 2;
-            weapon["Weapon"] = settings;
+            inventory["Inventory"] = settings;
+            weapon.Remove("Weapon");
             Write(playerPath, player);
 
             string worldPath = Path.Combine(directory, "Worlds/sandBox001.json");
@@ -330,8 +343,9 @@ namespace Zelda.Editor.Characters
             return instance;
         }
 
-        private static JObject Definition(JObject row) => new JObject { ["Key"] = row["key"].DeepClone(),
+        private static JObject Definition(JObject row) => new JObject { ["DisplayName"] = row["key"].DeepClone(),
             ["Kind"] = row["kind"].DeepClone(), ["PrefabKey"] = row["sourceGuid"].DeepClone(),
+            ["ChargeStaminaRateRaw"] = Scale,
             ["SkillGraphKey"] = (int)row["kind"] switch { 0 => "one_handed", 1 => "two_handed", 2 => "spear", _ => throw new InvalidDataException("未知武器类型。") } };
         private static Transform Unique(Transform root, string name) =>
             root.GetComponentsInChildren<Transform>(true).Single(t => t.name == name);

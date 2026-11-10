@@ -1,0 +1,28 @@
+.item-config-window { flex-grow: 1; }
+.item-config-toolbar { flex-shrink: 0; }
+.item-config-title { flex-grow: 1; flex-shrink: 1; min-width: 40px; overflow: hidden; text-overflow: ellipsis; }
+.item-config-columns { flex-grow: 1; min-height: 0; }
+.item-config-details { flex-grow: 1; min-width: 260px; min-height: 0; }
+.item-config-library { min-width: 160px; padding: 4px; overflow: hidden; }
+.item-config-search { margin: 0 0 6px; min-width: 0; width: 100%; max-width: 100%; flex-shrink: 1; }
+.item-config-search .unity-search-field-base__text-field { min-width: 0; }
+.item-config-list { flex-grow: 1; min-height: 0; }
+.item-config-list .editor-button-item { justify-content: center; }
+.item-config-list .unity-label { overflow: hidden; text-overflow: ellipsis; }
+.item-config-key { opacity: 0.7; }
+.item-config-inspector { flex-grow: 1; min-height: 120px; padding: 6px 10px; }
+.item-config-inspector .unity-base-field { margin-bottom: 6px; }
+.item-config-inspector .unity-base-field__label { min-width: 100px; }
+.item-config-inspector .unity-base-field__input { min-width: 0; }
+.item-config-heading { margin: 10px 0 6px; -unity-font-style: bold; }
+.item-config-module { flex-shrink: 0; margin-top: 6px; padding: 6px; border-width: 1px; border-color: var(--unity-colors-default-border); border-radius: 3px; }
+.item-config-module-heading { flex-direction: row; align-items: center; margin-bottom: 4px; }
+.item-config-module-heading > .unity-label { flex-grow: 1; }
+.item-config-note { white-space: normal; opacity: 0.7; margin: 2px 0 6px; }
+.item-config-preview { min-height: 180px; }
+.item-config-preview-field { margin: 4px 8px; }
+.item-config-preview-status { flex-grow: 1; flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; -unity-text-align: middle-right; }
+.item-config-preview-viewport { flex-grow: 1; min-height: 120px; overflow: hidden; }
+.item-config-validation-scroll { height: 80px; flex-shrink: 0; margin: 4px; }
+.item-config-validation { flex-shrink: 0; white-space: normal; }
+.item-config-hidden { display: none; }

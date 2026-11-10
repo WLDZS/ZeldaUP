@@ -24,10 +24,6 @@ namespace Zelda.Editor.Skills
         public static Dictionary<string, HitTrackSetData> LoadTracks() => Load<HitTrackSetData>(TracksDirectory);
         public static Dictionary<string, ActorConfig> LoadActors() => Load<ActorConfig>(Path.Combine(ConfigBuildProcessor.ConfigDirectory, "Actors"));
 
-        public static WeaponDefinition[] LoadWeapons() => LoadActors()
-            .Values.SelectMany(actor => actor.Components).Where(component => component.Type == nameof(WeaponPickupComp))
-            .Select(component => component.WeaponPickup).ToArray();
-
         public static SkillLibrary BuildLibrary(IDictionary<string, SkillConfigData> skills,
             IDictionary<string, SkillGraphConfigData> graphs, IDictionary<string, HitDetectorData> detectors = null,
             bool includeTracks = false)
@@ -51,16 +47,7 @@ namespace Zelda.Editor.Skills
                 foreach (CompConfig component in actor.Components)
                 {
                     if (component == null) throw new InvalidDataException("Actor 配置包含空组件。");
-                    if (component.Type == nameof(WeaponPickupComp))
-                    {
-                        component.WeaponPickup.Validate();
-                        try { library.GetGraph(component.WeaponPickup.SkillGraphKey); }
-                        catch (KeyNotFoundException error)
-                        {
-                            throw new InvalidDataException($"武器引用的连携图不存在：{component.WeaponPickup.SkillGraphKey}", error);
-                        }
-                    }
-                    else if (component.Type == nameof(CombatStateComp))
+                    if (component.Type == nameof(CombatStateComp))
                     {
                         var combat = component.CombatState ?? new CombatStateConfig();
                         foreach (string key in new[] { combat.HitSkillKey, combat.LaunchSkillKey, combat.GetUpSkillKey }.Where(key => !string.IsNullOrEmpty(key)))

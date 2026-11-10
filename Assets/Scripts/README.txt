@@ -149,8 +149,8 @@ Editor/：仅编辑器使用的工具。
 
 近战武器拾取与类型动作
   靠近地面武器按 E，经 PlayerInputReader → InputProc → MoveInput.InteractSequence → 共享 PickupSystem 结算；后续 UI 可调用 PlayerInputReader.RequestInteract，当前不新增交互面板或背包菜单。
-  X 经独立 SheathSequence 请求收刀，后续 UI 可调用 RequestSheath；三类均有自然/移动收刀片段，按源 F4 的 WeaponHold 切回背挂。协议 v32 包含装备连携图、独立技能执行模式及输入消费序号，须两端配套；忙碌请求消费后不延迟触发。
-  成功后移除地面 Actor，直接装备并收起新武器。WeaponComp 的已取得 Key、当前装备与消费序号均进入快照；旧武器不自动丢到地上。
+  X 经独立 SheathSequence 请求收刀，后续 UI 可调用 RequestSheath；三类均有自然/移动收刀片段，按源 F4 的 WeaponHold 切回背挂。协议 v33 包含独立物品实例、容器与当前装备引用，以及装备连携图、独立技能执行模式及输入消费序号，须两端配套；忙碌请求消费后不延迟触发。
+  成功后移除地面 Actor，直接装备并收起新武器。ItemComp将同一个Item转入InventoryComp，WeaponComp引用当前装备ItemId；旧武器继续保留在容器，不自动丢到地上，拾取序号与实例内容均进入快照。
   sandBox001 的共享 Items 包含三个大师剑版本、七宝匕首、碎岩巨剑与光鳞之枪；弓箭与盾牌未接入拾取。
   WorldWeaponView 显示共享定点位姿；落地姿态在显式编辑器作者流程中烘焙，不使用客户端自由刚体结果决定拾取位置。碰撞导出保留已有 Items。
   角色出生无武器、无连携图，角色预制体不预埋武器模型、鞘或各武器收纳偏移。WeaponDefinition.SkillGraphKey 选择 one_handed / two_handed / spear，WeaponComp.Equip/Unequip 负责装卸图；PlayerSkillComp 统一提交 Attack/Draw/RunAttack/AirAttack/Sheath 信号，无类型前缀，不缓存旧图引用。普攻分别四/二/五段，双手蓄力持续旋转，枪蓄力按等级四/八/十二连刺。Animator 的 WeaponKind 为 Float 0/1/2。
@@ -659,3 +659,8 @@ Link 衣袖表现
   BackCloth、ShoulderCloth、Sleeve、Sleeve_D 四组代理分别为 5/5/15/5 个粒子；拓扑、固定点、输入蒙皮权重和骨骼映射取自原版资源。Assets/GameAsset/Characters/Link/Cloth 下保存四个代理 Mesh；辅助曲线和绑定保存在预制体内，运行时不读取研究目录或 JSON。
   保留原衣服网格和权重，由隐藏的代理驱动衣骨；原来的肩布 BoneCloth 已移除。头发、马尾、裙摆沿用各自的 MagicCloth 组，不与肩袖重复控制骨骼；碰撞代理使用插件组件，不添加 Unity Collider 或 Rigidbody。
   目前辅助角分解、曲线合成及动态骨旋转采用经过动作检查的移植公式，MagicCloth 约束也与 Havok 不同；此实现不代表原版完整求解器。当前验证覆盖 Idle、跑步、转向、起跳与落地的抽样姿态，以及对象禁用、重新启用和位置朝向变化；没有验证安卓真机或所有动作。
+
+物品配置与模型预览
+  Tools/Zelda/Item 配置使用UI Toolkit编辑物品和独立武器定义。物品添加可拾取/武器模块，WeaponKey选择独立武器库；同类型模块最多一个，没有技能时间轴。武器定义维护装备Prefab GUID、Kind、SkillGraphKey和蓄力倍率。保存前检查全库引用、地面Actor的ItemKey及装备Prefab所需EquippedWeaponView；外部修改当前JSON时拒绝覆盖。新建、复制、搜索、Undo/Redo与未保存切换保护沿用现有编辑器约定。
+  预览按物品WeaponKey自动加载装备模型，武器定义页直接预览当前Prefab；支持旋转、中键平移、滚轮缩放和框选。无武器模块时可指定窗口级预览模型覆盖，该选择不写入共享JSON。PreviewRenderUtility使用隔离场景，禁用预览对象的逻辑、物理、声音和粒子；切换/关闭/Play/重载释放临时模型和预览资源。未修改当前游戏场景。
+  共享源为LockstepServer/shared/Resources/Configs/Items与Weapons；进入Play/构建检查引用并更新PrefabCatalog，不自动保存面板草稿或重建动作资源。Item/Weapon定义变化会使判定轨迹来源签名过期，需显式烘焙判定轨迹；物品配置保存不热改已创建的世界，联机需重新加载两端配套配置。

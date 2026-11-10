@@ -8,6 +8,7 @@ using UnityEngine.Animations;
 using UnityEngine.Playables;
 using Zelda.Editor.Preview;
 using Zelda.Editor.Configs;
+using Zelda.Editor.Items;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Math;
@@ -219,7 +220,7 @@ namespace Zelda.Editor.Skills
                 string path = AnimationUtility.CalculateTransformPath(bone, model.transform);
                 anchors.Add(path, bone);
             }
-            var definitions = SkillConfigFiles.LoadWeapons();
+            var definitions = ItemConfigFiles.LoadWeapons().Select(entry => entry.Value.ToConfig(entry.Key)).ToArray();
             foreach (var binding in profile.Weapons ?? Array.Empty<PreviewWeaponBinding>())
             {
                 if (binding == null || !anchors.TryGetValue(binding.DrawnParentPath ?? "", out var drawn)

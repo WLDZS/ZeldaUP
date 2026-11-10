@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
+using Zelda.Editor.Items;
 
 namespace Zelda.Editor.Catalogs
 {
@@ -24,17 +25,24 @@ namespace Zelda.Editor.Catalogs
                 var config = JsonUtility.FromJson<ActorConfig>(File.ReadAllText(file));
                 foreach (CompConfig component in config.Components)
                 {
-                    bool equipment = component.Type == nameof(WeaponPickupComp);
-                    if (component.Type != nameof(PrefabComp) && !equipment) continue;
-                    string key = equipment ? component.WeaponPickup?.PrefabKey ?? "" : component.Prefab?.PrefabKey ?? "";
+                    if (component.Type != nameof(PrefabComp)) continue;
+                    string key = component.Prefab?.PrefabKey ?? "";
                     string path = AssetDatabase.GUIDToAssetPath(key);
                     var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                     if (prefab == null || !PrefabUtility.IsPartOfPrefabAsset(prefab))
                         throw new InvalidOperationException($"{file} 的预制体不存在，请在 Actor 配置面板重新选择：{key}");
-                    if (equipment && prefab.GetComponent<EquippedWeaponView>() == null)
-                        throw new InvalidOperationException($"{file} 的装备预制体缺少 EquippedWeaponView：{key}");
                     prefabs[key] = prefab;
                 }
+            }
+            foreach (var entry in ItemConfigFiles.LoadWeapons().OrderBy(entry => entry.Key, StringComparer.Ordinal))
+            {
+                var weapon = entry.Value.ToConfig(entry.Key);
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(weapon.PrefabKey));
+                if (prefab == null || !PrefabUtility.IsPartOfPrefabAsset(prefab))
+                    throw new InvalidOperationException($"武器 {entry.Key} 的装备预制体不存在，请在 Item 配置面板重新选择：{weapon.PrefabKey}");
+                if (prefab.GetComponent<EquippedWeaponView>() == null)
+                    throw new InvalidOperationException($"武器 {entry.Key} 的装备预制体缺少 EquippedWeaponView：{weapon.PrefabKey}");
+                prefabs[weapon.PrefabKey] = prefab;
             }
 
             var entries = prefabs.Select(pair => new PrefabCatalog.Entry
