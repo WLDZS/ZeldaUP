@@ -178,7 +178,7 @@ Editor/：仅编辑器使用的工具。
   Init 直接缓存 Actor 已装配的组件，并立即采用快照恢复后的速度和朝向；远端玩家优先读取与位置同步的确认表现状态。Update 的执行顺序为 100，在 GameClient 后写入参数。
   IsMoving 根据实际水平速度并使用起停滞回判断；Speed 为实际 m/s；PlaybackRate 为速度除以走跑权重插值后的动画参考速度。
   Turn 由模拟采用方向 MoveX/MoveZ 与模型朝向的角差产生，正值左转、负值右转；不直接读取设备采样。
-  模型朝向平滑跟随 TransformComp.Rotation 的完整三维旋转；玩家普通移动按本Tick已采用的MoveX/MoveZ更新朝向，松键后保留，台阶与滑墙的被动侧移不触发主动转身。实际水平速度仍读取碰撞求解结果，技能允许转向与击飞保留各自规则。快照绑定时立即对齐，静止时也继续完成三维旋转平滑。
+  模型朝向平滑跟随 TransformComp.Rotation 的完整三维旋转；玩家移动组件按实际水平速度更新旋转，停止后保留。快照绑定时立即对齐，静止时也继续完成三维旋转平滑。
   当前原始 WalkTurn 片段的上身倾斜很轻，明显压重心主要来自 RunTurn 片段；需要更夸张的慢走倾斜时在动画 SO 中替换对应片段。
   关闭 Root Motion，使用 Animator Normal 更新；不回写逻辑位置、速度或输入，不修改角色根节点与 CameraTarget 的旋转。
   继续使用 Link_Locomotion.controller；其 Walk 状态包含走跑与左右转向混合树。参数持续更新，不逐帧重播状态。
