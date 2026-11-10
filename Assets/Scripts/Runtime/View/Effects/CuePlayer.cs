@@ -241,7 +241,7 @@ public sealed class CuePlayer : IDisposable
             audio.playOnAwake = false;
             audio.clip = clip;
             audio.loop = loop;
-            audio.spatialBlend = 1f;
+            audio.spatialBlend = binding.SpatialBlend;
             audio.dopplerLevel = 0f;
             audio.volume = binding.Volume;
             audio.pitch = binding.Pitch;

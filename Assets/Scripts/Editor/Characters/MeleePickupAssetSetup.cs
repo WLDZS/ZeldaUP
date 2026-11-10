@@ -252,7 +252,7 @@ namespace Zelda.Editor.Characters
                 Write(Path.Combine(directory, "Items/" + key + ".json"), new JObject
                 {
                     ["DisplayName"] = key,
-                    ["Modules"] = new JArray(new JObject { ["Type"] = "Pickup" },
+                    ["Modules"] = new JArray(new JObject { ["Type"] = "Pickup", ["AudioKey"] = "item.pickup" },
                         new JObject { ["Type"] = "Weapon", ["WeaponKey"] = key })
                 });
                 var actor = new JObject { ["ClassName"] = "GameActor", ["Components"] = new JArray(

@@ -244,6 +244,13 @@ namespace Zelda.Editor.Items
                 }
                 else if (module.Type == "Pickup")
                 {
+                    var audio = new TextField("拾取音效 Key")
+                    {
+                        value = module.AudioKey, isDelayed = true,
+                        tooltip = "成功取得物品后播放的表现音效 Key；留空表示无声。默认原版物品提示使用 item.pickup。"
+                    };
+                    audio.RegisterValueChangedCallback(evt => Edit("修改拾取音效", () => module.AudioKey = evt.newValue, false));
+                    box.Add(audio);
                     var note = new Label("允许通过拾取交互获得；候选选择、距离和遮挡由拾取系统处理。");
                     note.AddToClassList("item-config-note"); box.Add(note);
                 }

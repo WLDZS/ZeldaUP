@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "counts": {
+    "clips": 8,
+    "uiClips": 5,
+    "playerVariants": 3
+  },
+  "audio": [
+    {
+      "name": "Energy_Material_PickUp_00",
+      "group": "UI",
+      "wav": "Audio/UI/Energy_Material_PickUp_00.wav",
+      "unityPath": "Assets/GameAsset/Audio/Pickup/UI/Energy_Material_PickUp_00.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/Energy_Material_PickUp_00.bwav",
+        "sha256": "3a2d51bdef127c87f883fbe98ac1838bf0aa899b68eb22efae1d9453718822dc",
+        "retained": "Sources/BWAV/Energy_Material_PickUp_00.bwav"
+      },
+      "events": [
+        {
+          "user": "UI_GlobalSound",
+          "event": "PickUp_Energy_Material",
+          "label": "能量素材拾取提示（原事件分类）",
+          "volume": 0.30000001192092896,
+          "pitch": 1.0
+        }
+      ],
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 47950,
+      "duration": 0.9989583333333333,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 47950,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 4449,
+      "pcmSha256": "4ec691b06f29fd1f30348c9dae1cf0c478cd78ea6329bec26c046de4c1ba2fbc"
+    },
+    {
+      "name": "MinusRupee_PickUp_00",
+      "group": "UI",
+      "wav": "Audio/UI/MinusRupee_PickUp_00.wav",
+      "unityPath": "Assets/GameAsset/Audio/Pickup/UI/MinusRupee_PickUp_00.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/MinusRupee_PickUp_00.bwav",
+        "sha256": "3d4faf0c1365b300dad90db7a3c3afe7af99ff62d6c590391780205167501f36",
+        "retained": "Sources/BWAV/MinusRupee_PickUp_00.bwav"
+      },
+      "events": [
+        {
+          "user": "UI_GlobalSound",
+          "event": "PickUp_MinusRupee",
+          "label": "魄拾取提示",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ],
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 66977,
+      "duration": 1.3953541666666667,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 66977,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 3807,
+      "pcmSha256": "4493f91ab210965d029f735e0b83bc6954dfd5cbc7f8f78ff24728c00265c115"
+    },
+    {
+      "name": "Ore_Pickup_00",
+      "group": "UI",
+      "wav": "Audio/UI/Ore_Pickup_00.wav",
+      "unityPath": "Assets/GameAsset/Audio/Pickup/UI/Ore_Pickup_00.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/Ore_Pickup_00.bwav",
+        "sha256": "9de9bca7a12c33ccd286ef53c9b3c2fe5dbd7d80a91bd1c87658a33b92437b24",
+        "retained": "Sources/BWAV/Ore_Pickup_00.bwav"
+      },
+      "events": [
+        {
+          "user": "UI_GlobalSound",
+          "event": "PickUp_Ore",
+          "label": "矿石拾取提示（原事件分类）",
+          "volume": 0.800000011920929,
+          "pitch": 1.0
+        }
+      ],
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 24506,
+      "duration": 0.5105416666666667,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 24506,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 4083,
+      "pcmSha256": "90041388ba075577ad03f7ae8ba15eca46063184d82434d50d5fb9c0aca87036"
+    },
+    {
+      "name": "Pl_Get00",
+      "group": "Player",
+      "wav": "Audio/Player/Pl_Get00.wav",
+      "unityPath": "Assets/GameAsset/Audio/Pickup/Player/Pl_Get00.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/Pl_Get00.bwav",
+        "sha256": "93ddbe2718a4b752dc052897cc69e924a9ec07d815b2c01968a58c12f0135291",
+        "retained": "Sources/BWAV/Pl_Get00.bwav"
+      },
+      "events": [
+        {
+          "user": "Player",
+          "event": "Get",
+          "label": "Link 拾取动作声音变体",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ],
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 48813,
+      "duration": 1.0169375,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 48813,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 2621,
+      "pcmSha256": "04004d910bce66e5cda552618b9b51fb7984f9dc8b4796c4f02557ef189ed797"
+    },
+    {
+      "name": "Pl_Get01",
+      "group": "Player",
+      "wav": "Audio/Player/Pl_Get01.wav",
+      "unityPath": "Assets/GameAsset/Audio/Pickup/Player/Pl_Get01.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/Pl_Get01.bwav",
+        "sha256": "0c1b954d5dffe1842c6aab4a279822227c97be001002bd24db7eadc8d4a9fb6e",
+        "retained": "Sources/BWAV/Pl_Get01.bwav"
+      },
+      "events": [
+        {
+          "user": "Player",
+          "event": "Get",
+          "label": "Link 拾取动作声音变体",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ],
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 53192,
+      "duration": 1.1081666666666667,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 53192,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 2307,
+      "pcmSha256": "c07f0a71505a262bf09eeeae973360bdb74e7244597462b21d77b5cbce654303"
+    },
+    {
+      "name": "Pl_Get02",
+      "group": "Player",
+      "wav": "Audio/Player/Pl_Get02.wav",
+      "unityPath": "Assets/GameAsset/Audio/Pickup/Player/Pl_Get02.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/Pl_Get02.bwav",
+        "sha256": "ea240c0c3ba56c859ba1e0a25bf42f77f22b650d8cdeb209694047085bef7de4",
+        "retained": "Sources/BWAV/Pl_Get02.bwav"
+      },
+      "events": [
+        {
+          "user": "Player",
+          "event": "Get",
+          "label": "Link 拾取动作声音变体",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ],
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 47334,
+      "duration": 0.986125,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 47334,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 2456,
+      "pcmSha256": "21028a949ef533b1c1a205cd082bd735673858d344bff9dc90614fe78b30c4d6"
+    },
+    {
+      "name": "SE_S_GET_RUPEE_GREEN",
+      "group": "UI",
+      "wav": "Audio/UI/SE_S_GET_RUPEE_GREEN.wav",
+      "unityPath": "Assets/GameAsset/Audio/Pickup/UI/SE_S_GET_RUPEE_GREEN.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/SE_S_GET_RUPEE_GREEN.bwav",
+        "sha256": "a9b84a0d466c3f403c07569edd80be51957779cf3c272820ee5d0cc2b3ca6675",
+        "retained": "Sources/BWAV/SE_S_GET_RUPEE_GREEN.bwav"
+      },
+      "events": [
+        {
+          "user": "UI_GlobalSound",
+          "event": "PickUp_Rupee",
+          "label": "卢比拾取提示",
+          "volume": 0.30000001192092896,
+          "pitch": 1.0
+        }
+      ],
+      "channels": 1,
+      "sampleRate": 32000,
+      "samples": 33984,
+      "duration": 1.062,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 32000,
+          "samples": 33984,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 8540,
+      "pcmSha256": "b43acf38bcc586f220da688b414315b175090de7e5090c3cb29460fed1cb9995"
+    },
+    {
+      "name": "SYS_ItemGet_Common",
+      "group": "UI",
+      "wav": "Audio/UI/SYS_ItemGet_Common.wav",
+      "unityPath": "Assets/GameAsset/Audio/Pickup/UI/SYS_ItemGet_Common.wav",
+      "source": {
+        "path": "Sound/Resource/Stream/SYS_ItemGet_Common.bwav",
+        "sha256": "4917529189f9586007deb467b4bcebc39719f4c000995c2ff307c7af5cdaef4b",
+        "retained": "Sources/BWAV/SYS_ItemGet_Common.bwav"
+      },
+      "events": [
+        {
+          "user": "UI_GlobalSound",
+          "event": "PickUp_Default",
+          "label": "普通物品入包提示",
+          "volume": 0.15000000596046448,
+          "pitch": 1.0
+        },
+        {
+          "user": "UI_GlobalSound",
+          "event": "PickUp_KeySmall",
+          "label": "小钥匙入包提示",
+          "volume": 0.15000000596046448,
+          "pitch": 1.0
+        },
+        {
+          "user": "UI_GlobalSound",
+          "event": "PickUp_Weapon",
+          "label": "武器入包提示",
+          "volume": 0.15000000596046448,
+          "pitch": 1.0
+        }
+      ],
+      "channels": 1,
+      "sampleRate": 32000,
+      "samples": 31514,
+      "duration": 0.9848125,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 32000,
+          "samples": 31514,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 22829,
+      "pcmSha256": "b8271f760b684e2fa4741548da49518fb9ba29c3f14a09baeb2af93a62510f64"
+    }
+  ],
+  "limitations": [
+    "Eight recordings: five UI clips and three Player.Get variants; Default, KeySmall and Weapon share SYS_ItemGet_Common.",
+    "Original SLink parameters, container type and action-trigger declarations are retained; native branch evaluation and mixed in-game loudness were not runtime observed.",
+    "Player.Get source-frame declarations are not simulation ticks. No 60/64 conversion or playback timing is applied by this extraction.",
+    "Only complete source Stream BWAV is decoded. PCM samples, sample rate and channels are preserved without normalization or trimming.",
+    "AudioClips and metadata only: no pickup gameplay, input, simulation or automatic playback binding is changed."
+  ]
+}

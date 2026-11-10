@@ -17,6 +17,8 @@ MonoBehaviour:
     Prefab: {fileID: 7149829383772268041, guid: 3cb7c0f274bfd472ba3e2324e2c81506, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -44,6 +46,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: e0a41ecb080d4406e8d3895de4754ddc, type: 3}
     - {fileID: 8300000, guid: 08d1a08ad699647d29751863075012be, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -69,6 +73,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: f071907329c294c66ac04f3d1e2163a3, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -96,6 +102,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2656b7882b5cd495c9e3d7bebe276951, type: 3}
     - {fileID: 8300000, guid: ba1a0fd7b56c34901a33eb77c0319977, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -123,6 +131,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: d09d26df3e8ed4c22b51b9da1f52b6de, type: 3}
     - {fileID: 8300000, guid: f09c082d4a0f04026bfa403d60cce2e8, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -147,6 +157,8 @@ MonoBehaviour:
     Prefab: {fileID: 2892336691592959528, guid: 13863947b0dce4e3fabc27d3a276ec0f, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Root
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -172,6 +184,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: db8aea5a5904041a587070faaf26a504, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Root
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -198,6 +212,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: e5fcfdbd64bac4e9eb8eea24109889b1, type: 3}
     - {fileID: 8300000, guid: ceab8439dd14a4ea0b13e2cce3199579, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: LeftFoot
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -224,6 +240,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: cf4f91ddf565e4598b574a9eee0ddafe, type: 3}
     - {fileID: 8300000, guid: 58149081bd6494aabb30e03454d39357, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: RightFoot
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -250,6 +268,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 50549aa4d3ea146a09c486bac1ba5e40, type: 3}
     - {fileID: 8300000, guid: bd5f2bd2f15ce4854bc870ad07a15136, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: LeftFoot
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -276,6 +296,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 5f1805baf2c3e4ddda757ce65271444b, type: 3}
     - {fileID: 8300000, guid: 6d4909362ad0a43a8aab67c0e57a7ec5, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: RightFoot
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -302,6 +324,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 818e666b4f12e45d8b239bce114efeab, type: 3}
     - {fileID: 8300000, guid: 79ab1aac9a10942b980bfd305745e941, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Root
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -328,6 +352,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2f488f0f070d34403888410af36d1c4f, type: 3}
     - {fileID: 8300000, guid: 96d9877a5551e4790bb5f547e72f3e3b, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Root
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -357,6 +383,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 3b654dbac0ca442a881430420affa9dd, type: 3}
     - {fileID: 8300000, guid: 38b450fcf2aee45a2883b87ce0769153, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -384,6 +412,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: dcc2477edb46140f293bec3594631fea, type: 3}
     - {fileID: 8300000, guid: 14367af3d4e4340b9ba13df8bbd26447, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -412,6 +442,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 7debea5a748934306bc31b52ae97daae, type: 3}
     - {fileID: 8300000, guid: 5a3fa0b1fa9be4592858b8499ca76006, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -438,6 +470,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 32d8280ac8f9a42f580aa0b168be1647, type: 3}
     - {fileID: 8300000, guid: 1c0525769797043debbee9c3db6b1bcc, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -464,6 +498,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: e9b0c700bce3844b19db884bba5c85cd, type: 3}
     - {fileID: 8300000, guid: d8ffacc911ab7427cb7f65ccea256690, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -490,6 +526,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2867a819e1f4544f8b5190950dca8b08, type: 3}
     - {fileID: 8300000, guid: f3489b2efa84848fcb4f47c3842d081a, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -517,6 +555,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 3927068e145d64be692335e59b389fdc, type: 3}
     - {fileID: 8300000, guid: 0069aafaada3c4f11ae85b16152f4a65, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -544,6 +584,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: a0776c7b99d7e48e4a3f5b163db952c4, type: 3}
     - {fileID: 8300000, guid: c245d0af95f54406aae64b7a7b05fd18, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -569,6 +611,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -594,6 +638,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -619,6 +665,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -644,6 +692,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 46a3054e704634b348c970f7daadf5c2, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Spine_1
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -668,6 +718,8 @@ MonoBehaviour:
     Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Spine_1
     BasisSocket: Model
     IgnoreAnchorScale: 1
@@ -692,6 +744,8 @@ MonoBehaviour:
     Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Spine_1
     BasisSocket: Model
     IgnoreAnchorScale: 1
@@ -716,6 +770,8 @@ MonoBehaviour:
     Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Spine_1
     BasisSocket: Model
     IgnoreAnchorScale: 1
@@ -740,6 +796,8 @@ MonoBehaviour:
     Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Spine_1
     BasisSocket: Model
     IgnoreAnchorScale: 1
@@ -768,6 +826,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: dd42e00c0e56f43379c1c0a5e88a5e89, type: 3}
     - {fileID: 8300000, guid: 74a2a01b083394bb9b11c75edeb4c51a, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -795,6 +855,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 746bc475d3b9a44fcbcf2019a0a49a23, type: 3}
     - {fileID: 8300000, guid: e132f77a81ae84d838fbf3ae284e87dd, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -819,6 +881,8 @@ MonoBehaviour:
     Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Spine_1
     BasisSocket: Model
     IgnoreAnchorScale: 1
@@ -843,6 +907,8 @@ MonoBehaviour:
     Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Spine_1
     BasisSocket: Model
     IgnoreAnchorScale: 1
@@ -867,6 +933,8 @@ MonoBehaviour:
     Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Spine_1
     BasisSocket: Model
     IgnoreAnchorScale: 1
@@ -891,6 +959,8 @@ MonoBehaviour:
     Prefab: {fileID: 6360436028800568404, guid: 7f15036de66604a8bb7179a26c28c86c, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Spine_1
     BasisSocket: Model
     IgnoreAnchorScale: 1
@@ -915,6 +985,8 @@ MonoBehaviour:
     Prefab: {fileID: 6070211292361138737, guid: d43d0cb2fdb404e55ba48662f92a2d11, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -939,6 +1011,8 @@ MonoBehaviour:
     Prefab: {fileID: 4166270062760601307, guid: cddeb707dbe7e42baad0dce8fae4fe94, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -963,6 +1037,8 @@ MonoBehaviour:
     Prefab: {fileID: 3779779234482370691, guid: d63f160cea93643f79e7761378c9ce30, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -987,6 +1063,8 @@ MonoBehaviour:
     Prefab: {fileID: 8943894520769426403, guid: e2fe03912f50b497a97e2162e3058615, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1011,6 +1089,8 @@ MonoBehaviour:
     Prefab: {fileID: 6070211292361138737, guid: d43d0cb2fdb404e55ba48662f92a2d11, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1035,6 +1115,8 @@ MonoBehaviour:
     Prefab: {fileID: 8308134321448760916, guid: 7037580adc4e04d6291f4ff11df364f5, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1059,6 +1141,8 @@ MonoBehaviour:
     Prefab: {fileID: 4464638823535524668, guid: 8c9a1b61108bb444cba4f6603b93567b, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1083,6 +1167,8 @@ MonoBehaviour:
     Prefab: {fileID: 7834399967912173574, guid: 8fe8a837b1adf4023b97e2d3dff769dd, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1110,6 +1196,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: e40e9a77ea2b84d77af3928103c9c26e, type: 3}
     - {fileID: 8300000, guid: 174072644bbf248ca84df724e58c6f55, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1135,6 +1223,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 29c39c504016a40919fb0ec70a68a50b, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1160,6 +1250,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 29c39c504016a40919fb0ec70a68a50b, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1185,6 +1277,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 4de46bd82c27a4c46aab21d264c53f04, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1212,6 +1306,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2656b7882b5cd495c9e3d7bebe276951, type: 3}
     - {fileID: 8300000, guid: ba1a0fd7b56c34901a33eb77c0319977, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1239,6 +1335,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: d09d26df3e8ed4c22b51b9da1f52b6de, type: 3}
     - {fileID: 8300000, guid: f09c082d4a0f04026bfa403d60cce2e8, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1266,6 +1364,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 301d57d0587dc42518be722837ad4c90, type: 3}
     - {fileID: 8300000, guid: 0b8901880701d4eedba8e9a71372ada2, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1293,6 +1393,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: e40e9a77ea2b84d77af3928103c9c26e, type: 3}
     - {fileID: 8300000, guid: 174072644bbf248ca84df724e58c6f55, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1318,6 +1420,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 29c39c504016a40919fb0ec70a68a50b, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1343,6 +1447,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 29c39c504016a40919fb0ec70a68a50b, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1368,6 +1474,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 4de46bd82c27a4c46aab21d264c53f04, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1395,6 +1503,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2656b7882b5cd495c9e3d7bebe276951, type: 3}
     - {fileID: 8300000, guid: ba1a0fd7b56c34901a33eb77c0319977, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1422,6 +1532,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: d09d26df3e8ed4c22b51b9da1f52b6de, type: 3}
     - {fileID: 8300000, guid: f09c082d4a0f04026bfa403d60cce2e8, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1449,6 +1561,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 301d57d0587dc42518be722837ad4c90, type: 3}
     - {fileID: 8300000, guid: 0b8901880701d4eedba8e9a71372ada2, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1476,6 +1590,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 0674f5aed8a5f4c0bbf402ee91551718, type: 3}
     - {fileID: 8300000, guid: 512bb900a5cb048559ce4fd2cd40c3e4, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1501,6 +1617,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: ec03749e4894c4eccb386b3a2fb2cc81, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1526,6 +1644,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: ec03749e4894c4eccb386b3a2fb2cc81, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1551,6 +1671,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: ec03749e4894c4eccb386b3a2fb2cc81, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1578,6 +1700,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 22b1acd13d95e48b2ab089f52f054206, type: 3}
     - {fileID: 8300000, guid: e620b1e2c7826479a96c2237d6079044, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1605,6 +1729,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 898946838f7b34a14a18a2bcc81bf9f7, type: 3}
     - {fileID: 8300000, guid: 4cf1aba106a164bceb32943999d2f83b, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1632,6 +1758,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: db6c6db38c9f0481ea3d92e03252ed05, type: 3}
     - {fileID: 8300000, guid: 907da7a145d2447eea9ea26cd8829c41, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1659,6 +1787,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: e6d5f7737546047a797b87b5d318b96c, type: 3}
     - {fileID: 8300000, guid: 4b483b84931404c048924e2068df11e6, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1684,6 +1814,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 650123e4c61c1429983bd10e26619081, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1709,6 +1841,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 6421523e5069040cda4eb046e16f38a4, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1734,6 +1868,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 650123e4c61c1429983bd10e26619081, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1761,6 +1897,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 3e75a986ad1f5491f9b6b78e96f0af49, type: 3}
     - {fileID: 8300000, guid: f7272cc7060ab44dfba29cd5999f2a30, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1788,6 +1926,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 024898412e3e44d46809586ed824e317, type: 3}
     - {fileID: 8300000, guid: beaac625013524302b226bdc482470fc, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1815,6 +1955,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 45e7d9278b45146d3a0bbe2a1158064a, type: 3}
     - {fileID: 8300000, guid: a85dbbc50ca574969bf0aac982a4c7ce, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1840,6 +1982,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 309d44652f624456f86deb0aa41ec1ac, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1867,6 +2011,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 68f338823705f45b2886f669d7121908, type: 3}
     - {fileID: 8300000, guid: 511865906381242fc9f750560e711bb6, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1891,6 +2037,8 @@ MonoBehaviour:
     Prefab: {fileID: 3373131330788231960, guid: c3effe85919b04effaa879d23c05ef87, type: 3}
     AudioClips: []
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1916,6 +2064,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1941,6 +2091,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1966,6 +2118,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: e23995c196c5e40d3beec167f39d10d4, type: 3}
     AudioChannel: 
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Weapon_R
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -1993,6 +2147,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 3fca0a030898d47299959f017b7272aa, type: 3}
     - {fileID: 8300000, guid: 15ed076389f7046ff937296f4f3d5362, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2019,6 +2175,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 129aed4a52336439ba264ede116c2a03, type: 3}
     - {fileID: 8300000, guid: 1d831fb2314c54fc686b46a883e9bfbd, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2047,6 +2205,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 917cbf66634084bb9b5d03e19fdd87ac, type: 3}
     - {fileID: 8300000, guid: dd0e72c8f9b0e4309b75d887e11490d3, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2073,6 +2233,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 7c768e657682243ddbacb81173b02c97, type: 3}
     - {fileID: 8300000, guid: 4391f18e1b1744a1e9a3de26f94c7824, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2099,6 +2261,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 4772c61721f3741a590ab3d7e68e45d1, type: 3}
     - {fileID: 8300000, guid: 2cc42a4806d364c538a3991bfc58fd8c, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2125,6 +2289,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: b00d8967ecdbd4676b9d3e2aa50404b7, type: 3}
     - {fileID: 8300000, guid: 8666a7aaa179e4c44acc6a2b674c2627, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2151,6 +2317,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: bee60e5b43351448186149150a6514f1, type: 3}
     - {fileID: 8300000, guid: 01d2414410a2a4f03be04d83ba5a93e4, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2178,6 +2346,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: da97a39b1ecc840d395efbac5931741b, type: 3}
     - {fileID: 8300000, guid: f93d15195ac554eb09d4bade54e8cc0a, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2204,6 +2374,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 5c80b6f0162ac411e87ff868993ec003, type: 3}
     - {fileID: 8300000, guid: 943eedf4d799e42e78a71b57e048e17c, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2231,6 +2403,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2f26e54cf5a934cfeab9bad8d7d39924, type: 3}
     - {fileID: 8300000, guid: 86a2e004ec722414d9f36433d38064dd, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2257,6 +2431,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: b9d1a8c0c7a4141d88b5214b00301551, type: 3}
     - {fileID: 8300000, guid: 1a1e3a5f85b2f4b239dfea3cfb2826bd, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2282,6 +2458,8 @@ MonoBehaviour:
     AudioClips:
     - {fileID: 8300000, guid: 413673ea78d3042bd8f1f2a8d2da14d3, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2310,6 +2488,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 994babca19e624b15ae1e6cd06e7b9fb, type: 3}
     - {fileID: 8300000, guid: a893a5cb8e9944151bb18efb9079def2, type: 3}
     AudioChannel: Voice
+    SpatialBlend: 1
+    LocalOnly: 0
     Socket: Voice
     BasisSocket: 
     IgnoreAnchorScale: 0
@@ -2330,3 +2510,30 @@ MonoBehaviour:
     Pitch: 1
     MinDistance: 1
     MaxDistance: 20
+  - Key: item.pickup
+    Prefab: {fileID: 0}
+    AudioClips:
+    - {fileID: 8300000, guid: 55b76ff3865ab44c5ace05ca72c7860f, type: 3}
+    AudioChannel: 
+    SpatialBlend: 0
+    LocalOnly: 1
+    Socket: 
+    BasisSocket: 
+    IgnoreAnchorScale: 0
+    PositionSource: 0
+    RotationSource: 2
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalEuler: {x: 0, y: 0, z: 0}
+    LocalScale: {x: 1, y: 1, z: 1}
+    Follow: 0
+    LocalParticles: 0
+    ReplacePrevious: 0
+    TrailStartSocket: 
+    TrailEndSocket: 
+    SwordBlur: {fileID: 0}
+    TrailBaseSocket: 
+    TrailLifetime: 0.12
+    Volume: 0.15
+    Pitch: 1
+    MinDistance: 1
+    MaxDistance: 30

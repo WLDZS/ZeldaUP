@@ -34,7 +34,9 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
         var velocity = Timeline != null ? Timeline.Current.Velocity : default;
         if (Timeline == null && Actor?.Components.Get<PlayerMoveComp>() is PlayerMoveComp movement)
             velocity = new Vector3(movement.Velocity.X.ToFloat(), 0f, movement.Velocity.Z.ToFloat());
-        return ResolveBinding(key, equipmentKey, velocity.x * velocity.x + velocity.z * velocity.z);
+        CueBinding binding = ResolveBinding(key, equipmentKey, velocity.x * velocity.x + velocity.z * velocity.z);
+        return binding != null && binding.LocalOnly && (Actor == null || Actor.Id != Actor.World.LocalActorId)
+            ? null : binding;
     }
 
     public CueBinding ResolveBinding(string key, string equipmentKey, float planarSpeedSquared)

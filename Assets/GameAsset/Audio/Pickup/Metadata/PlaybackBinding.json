@@ -1,0 +1,16 @@
+{
+  "key": "item.pickup",
+  "clip": "Assets/GameAsset/Audio/Pickup/UI/SYS_ItemGet_Common.wav",
+  "pcmSha256": "b8271f760b684e2fa4741548da49518fb9ba29c3f14a09baeb2af93a62510f64",
+  "nativeUser": "UI_GlobalSound",
+  "nativeEvent": "PickUp_Default",
+  "equivalentDeclaredWeaponEvent": "PickUp_Weapon",
+  "volume": 0.15,
+  "pitch": 1.0,
+  "spatialBlend": 0.0,
+  "localOnly": true,
+  "confirmedOnly": true,
+  "loop": false,
+  "trigger": "PickupSystem successful inventory transfer; keyboard and mobile share InteractSequence.",
+  "boundary": "Original recording and event gain; native final bus mix and Player.Get action audio are not reproduced by this binding."
+}

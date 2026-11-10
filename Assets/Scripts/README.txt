@@ -662,5 +662,8 @@ Link 衣袖表现
 
 物品配置与模型预览
   Tools/Zelda/Item 配置使用UI Toolkit编辑物品和独立武器定义。物品添加可拾取/武器模块，WeaponKey选择独立武器库；同类型模块最多一个，没有技能时间轴。武器定义维护装备Prefab GUID、Kind、SkillGraphKey和蓄力倍率。保存前检查全库引用、地面Actor的ItemKey及装备Prefab所需EquippedWeaponView；外部修改当前JSON时拒绝覆盖。新建、复制、搜索、Undo/Redo与未保存切换保护沿用现有编辑器约定。
+  可拾取模块的“拾取音效 Key”配置成功提示，留空无声；现有六武器使用item.pickup。键盘E和触屏经同一InteractSequence结算，成功入包后等待权威确认，再由SkillCuePlayback→ActorCueView→CuePlayer播放；空按、失败或被他人先取不会播放，回滚重演不重复播。
+  LinkCueLibrary的item.pickup绑定原SYS_ItemGet_Common，事件Volume=.15、Pitch=1、SpatialBlend=0、LocalOnly=true，仅本地受控角色播放完整一次；AudioChannel留空，连续拾取保留各自尾音，不替换人声/武器频道。新增CueBinding字段默认保留旧条目的公共3D行为。
+  显式Zelda.Editor.Items.PickupAudioSetup.Build()从工作区output/PickupAudio/UnityImportPlan.json绑定已导入录音，不重新提取、导入WAV或改场景；仅更新该Cue条目，并输出GameAsset/Audio/Pickup/Metadata/PlaybackBinding.json。源录音与事件增益已核对，原版最终总线混音未还原；当前简化拾取没有Get动作，不无条件叠加Player.Get动作声音。
   预览按物品WeaponKey自动加载装备模型，武器定义页直接预览当前Prefab；支持旋转、中键平移、滚轮缩放和框选。无武器模块时可指定窗口级预览模型覆盖，该选择不写入共享JSON。PreviewRenderUtility使用隔离场景，禁用预览对象的逻辑、物理、声音和粒子；切换/关闭/Play/重载释放临时模型和预览资源。未修改当前游戏场景。
   共享源为LockstepServer/shared/Resources/Configs/Items与Weapons；进入Play/构建检查引用并更新PrefabCatalog，不自动保存面板草稿或重建动作资源。Item/Weapon定义变化会使判定轨迹来源签名过期，需显式烘焙判定轨迹；物品配置保存不热改已创建的世界，联机需重新加载两端配套配置。

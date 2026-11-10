@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "clipCount": 8,
+  "clips": [
+    {
+      "path": "Assets/GameAsset/Audio/Pickup/UI/Energy_Material_PickUp_00.wav",
+      "guid": "a86c9234d531544b491cb3d128741646",
+      "samples": 47950,
+      "channels": 1,
+      "sampleRate": 48000,
+      "seconds": 0.9989583333333333,
+      "pcmSha256": "4ec691b06f29fd1f30348c9dae1cf0c478cd78ea6329bec26c046de4c1ba2fbc"
+    },
+    {
+      "path": "Assets/GameAsset/Audio/Pickup/UI/MinusRupee_PickUp_00.wav",
+      "guid": "be04b542bb79f40a6852e5c1d42f7433",
+      "samples": 66977,
+      "channels": 1,
+      "sampleRate": 48000,
+      "seconds": 1.3953541666666667,
+      "pcmSha256": "4493f91ab210965d029f735e0b83bc6954dfd5cbc7f8f78ff24728c00265c115"
+    },
+    {
+      "path": "Assets/GameAsset/Audio/Pickup/UI/Ore_Pickup_00.wav",
+      "guid": "9b327d3de9224424ab063c62f066637d",
+      "samples": 24506,
+      "channels": 1,
+      "sampleRate": 48000,
+      "seconds": 0.5105416666666667,
+      "pcmSha256": "90041388ba075577ad03f7ae8ba15eca46063184d82434d50d5fb9c0aca87036"
+    },
+    {
+      "path": "Assets/GameAsset/Audio/Pickup/Player/Pl_Get00.wav",
+      "guid": "c06231696c5c0476ea0e9dc10801f1e6",
+      "samples": 48813,
+      "channels": 1,
+      "sampleRate": 48000,
+      "seconds": 1.0169375,
+      "pcmSha256": "04004d910bce66e5cda552618b9b51fb7984f9dc8b4796c4f02557ef189ed797"
+    },
+    {
+      "path": "Assets/GameAsset/Audio/Pickup/Player/Pl_Get01.wav",
+      "guid": "309228b9dd867430aa4984f8226e2046",
+      "samples": 53192,
+      "channels": 1,
+      "sampleRate": 48000,
+      "seconds": 1.1081666666666667,
+      "pcmSha256": "c07f0a71505a262bf09eeeae973360bdb74e7244597462b21d77b5cbce654303"
+    },
+    {
+      "path": "Assets/GameAsset/Audio/Pickup/Player/Pl_Get02.wav",
+      "guid": "c2ee0e27fee6b4769bfc5e7bbfc3e93c",
+      "samples": 47334,
+      "channels": 1,
+      "sampleRate": 48000,
+      "seconds": 0.986125,
+      "pcmSha256": "21028a949ef533b1c1a205cd082bd735673858d344bff9dc90614fe78b30c4d6"
+    },
+    {
+      "path": "Assets/GameAsset/Audio/Pickup/UI/SE_S_GET_RUPEE_GREEN.wav",
+      "guid": "174795e2278424473aa61b1ef62f1f55",
+      "samples": 33984,
+      "channels": 1,
+      "sampleRate": 32000,
+      "seconds": 1.062,
+      "pcmSha256": "b43acf38bcc586f220da688b414315b175090de7e5090c3cb29460fed1cb9995"
+    },
+    {
+      "path": "Assets/GameAsset/Audio/Pickup/UI/SYS_ItemGet_Common.wav",
+      "guid": "55b76ff3865ab44c5ace05ca72c7860f",
+      "samples": 31514,
+      "channels": 1,
+      "sampleRate": 32000,
+      "seconds": 0.9848125,
+      "pcmSha256": "b8271f760b684e2fa4741548da49518fb9ba29c3f14a09baeb2af93a62510f64"
+    }
+  ],
+  "activeScene": "Assets/GameAsset/Scenes/sandBox001.unity",
+  "sceneDirty": false,
+  "playMode": false,
+  "scope": "完整原采样率、声道及 PCM SHA256 读回一致；未接入拾取播放逻辑。"
+}

@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "SLink2/slink2.Product.100.bslnk.zs",
+    "sha256": "05027f49684bdf163014c6d1c4b05167e0dfa43a33fe8ac4513c3a9d4fdaa0d4",
+    "decodedSha256": "54a8940d8971d7fb9b9a729f4eaf254982dca0018b3983f2e42ca31d477821be",
+    "retained": "Sources/SLink2/slink2.Product.100.bslnk.zs"
+  },
+  "layoutSource": "https://github.com/dt-12345/xlink2",
+  "layoutCommit": "febfb4ea65586e549dc0a3c13df7cc43520b9880",
+  "version": 33,
+  "assetDefaults": {
+    "AssetName": "",
+    "RuntimeAssetName": "",
+    "GroupName": "",
+    "Volume": 1.0,
+    "Pitch": 1.0,
+    "Lpf": 0.0,
+    "StartTimePosType": 0,
+    "StartTimePos": 0.0,
+    "StopFrame": 0.0,
+    "FadeInTime": 0.0,
+    "FadeType": 0,
+    "Delay": 0.0,
+    "Duration": 0.0,
+    "Priority": 0.5,
+    "DopplerFactor": -1.0,
+    "StereoWidth": 1.0,
+    "Bone": "",
+    "DistanceParamSetName": "",
+    "BitFlag": 0,
+    "Volume2": 1.0,
+    "AalDelay": 0.0,
+    "HookedProgram": -1,
+    "ArrangeAssetName": "",
+    "Volume3": 1.0,
+    "SoundSourceSize": 0.0,
+    "Volume4": 1.0,
+    "DirectSpeaker": -1,
+    "Spread": 0.0,
+    "IsIgnoreEventPause": false,
+    "SoundShape": "",
+    "OcclusionType": 10,
+    "OcclusionCurveType": 8,
+    "ChoiceAssetPropertyName": "",
+    "IsWaterDepthEnabled": false,
+    "RelativeMode": 0,
+    "RelativeDistance": 0.0,
+    "RelativeAngle": 0.0,
+    "ReturnTimeFromCalcSkip": 0.0,
+    "IsStopByEventSkip": false,
+    "ManualDuckingName": ""
+  },
+  "users": {
+    "UI_GlobalSound": {
+      "name": "UI_GlobalSound",
+      "crc32": "0x8ec210c5",
+      "fileOffset": 4541252,
+      "counts": {
+        "calls": 31,
+        "assets": 30,
+        "slots": 0,
+        "actions": 0,
+        "actionTriggers": 0,
+        "properties": 0,
+        "propertyTriggers": 0,
+        "alwaysTriggers": 0
+      },
+      "localProperties": [],
+      "params": {
+        "GroupName": "",
+        "DistanceParamSetName": "",
+        "LimitType": 0,
+        "PlayableLimitNum": -1,
+        "Priority": 0.5,
+        "DopplerFactor": -1.0,
+        "ArrangeGroupParams": {
+          "referenceType": 4,
+          "indexOrOffset": 1304,
+          "packedHex": "0x04000518"
+        },
+        "BitFlag": 0,
+        "ManualDuckingName": "",
+        "ShapeListFileName": ""
+      },
+      "alwaysTriggerTableOffset": 4542916,
+      "callTables": [
+        {
+          "index": 21,
+          "key": "PickUp_Default",
+          "guid": "0x7495cb2f",
+          "keyHash": "0xc1f844e6",
+          "assetIndex": 20,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 4542420,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "PickUp_Default",
+            "RuntimeAssetName": "SYS_ItemGet_Common",
+            "GroupName": "SystemDefault",
+            "Volume": 0.15000000596046448,
+            "Priority": 0.8999999761581421,
+            "BitFlag": 28
+          }
+        },
+        {
+          "index": 22,
+          "key": "PickUp_KeySmall",
+          "guid": "0x6196ea02",
+          "keyHash": "0x30814089",
+          "assetIndex": 21,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 4542468,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "PickUp_KeySmall",
+            "RuntimeAssetName": "SYS_ItemGet_Common",
+            "GroupName": "SystemDefault",
+            "Volume": 0.15000000596046448,
+            "Priority": 0.8999999761581421,
+            "BitFlag": 28
+          }
+        },
+        {
+          "index": 23,
+          "key": "PickUp_Weapon",
+          "guid": "0x06420f3d",
+          "keyHash": "0xcd612750",
+          "assetIndex": 22,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 4542516,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "PickUp_Weapon",
+            "RuntimeAssetName": "SYS_ItemGet_Common",
+            "GroupName": "SystemDefault",
+            "Volume": 0.15000000596046448,
+            "Priority": 0.8999999761581421,
+            "BitFlag": 28
+          }
+        },
+        {
+          "index": 24,
+          "key": "PickUp_Rupee",
+          "guid": "0xa1f00f2a",
+          "keyHash": "0xeb36ad1f",
+          "assetIndex": 23,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 4542564,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "PickUp_Rupee",
+            "RuntimeAssetName": "SE_S_GET_RUPEE_GREEN",
+            "GroupName": "SystemDefault",
+            "Volume": 0.30000001192092896,
+            "Priority": 0.8999999761581421,
+            "BitFlag": 28
+          }
+        },
+        {
+          "index": 25,
+          "key": "PickUp_MinusRupee",
+          "guid": "0xaa6824ad",
+          "keyHash": "0x2e5f1ea2",
+          "assetIndex": 24,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 4542612,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "PickUp_MinusRupee",
+            "RuntimeAssetName": "MinusRupee_PickUp_00",
+            "GroupName": "SystemDefault",
+            "Priority": 0.8999999761581421,
+            "BitFlag": 28
+          }
+        },
+        {
+          "index": 26,
+          "key": "PickUp_Ore",
+          "guid": "0x10da0ec5",
+          "keyHash": "0x106344a7",
+          "assetIndex": 25,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 4542660,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "PickUp_Ore",
+            "RuntimeAssetName": "Ore_Pickup_00",
+            "GroupName": "SystemDefault",
+            "Volume": 0.800000011920929,
+            "Priority": 0.8999999761581421,
+            "BitFlag": 28
+          }
+        },
+        {
+          "index": 27,
+          "key": "PickUp_Energy_Material",
+          "guid": "0x6a0eea79",
+          "keyHash": "0x5ab1a84f",
+          "assetIndex": 26,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 4542708,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "PickUp_Energy_Material",
+            "RuntimeAssetName": "Energy_Material_PickUp_00",
+            "GroupName": "SystemDefault",
+            "Volume": 0.30000001192092896,
+            "Priority": 0.8999999761581421,
+            "BitFlag": 28
+          }
+        }
+      ],
+      "actionSlots": [],
+      "properties": []
+    },
+    "Player": {
+      "name": "Player",
+      "crc32": "0x9fb57f53",
+      "fileOffset": 5005064,
+      "counts": {
+        "calls": 1775,
+        "assets": 1246,
+        "slots": 6,
+        "actions": 206,
+        "actionTriggers": 317,
+        "properties": 2,
+        "propertyTriggers": 4,
+        "alwaysTriggers": 0
+      },
+      "localProperties": [
+        "サウンドマテリアル",
+        "サブマテリアル",
+        "スピード",
+        "ラグドール回転速度",
+        "ラグドール移動速度",
+        "加速度(フレーム差分)",
+        "勾配",
+        "回転速度",
+        "地面からの高さ",
+        "垂直速度",
+        "壁登り方向",
+        "屋根の下か",
+        "接触垂直速度",
+        "水マテリアル",
+        "水平前進度合",
+        "水平速度",
+        "水深(入水時)",
+        "深さ(Rea)",
+        "滝の中",
+        "濡れ具合",
+        "盾の材質",
+        "草の長さ",
+        "装備布率",
+        "足",
+        "足装備",
+        "速度",
+        "騎乗状況"
+      ],
+      "params": {
+        "GroupName": "",
+        "DistanceParamSetName": "",
+        "LimitType": 0,
+        "PlayableLimitNum": -1,
+        "Priority": 0.5,
+        "DopplerFactor": -1.0,
+        "ArrangeGroupParams": {
+          "referenceType": 4,
+          "indexOrOffset": 1388,
+          "packedHex": "0x0400056c"
+        },
+        "BitFlag": 0,
+        "ManualDuckingName": "",
+        "ShapeListFileName": ""
+      },
+      "alwaysTriggerTableOffset": 5121048,
+      "callTables": [
+        {
+          "index": 221,
+          "key": "Get",
+          "guid": "0xe5548194",
+          "keyHash": "0xc5766890",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 5019536,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 1,
+          "blendByProperty": false,
+          "childStart": 887,
+          "childEnd": 889
+        },
+        {
+          "index": 887,
+          "key": "Get_00",
+          "guid": "0x12b7328e",
+          "keyHash": "0x886f3b53",
+          "assetIndex": 533,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 221,
+          "fileOffset": 5051504,
+          "conditionOffset": 71984,
+          "conditionHex": "010000000000803f020000000000803f010000000000803f010000000000003f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "Get_00",
+            "RuntimeAssetName": "Pl_Get00",
+            "GroupName": "Player",
+            "StopFrame": 2.0,
+            "Priority": 0.25,
+            "BitFlag": 9
+          }
+        },
+        {
+          "index": 888,
+          "key": "Get_01",
+          "guid": "0x0494e3b9",
+          "keyHash": "0xff680bc5",
+          "assetIndex": 534,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 221,
+          "fileOffset": 5051552,
+          "conditionOffset": 65272,
+          "conditionHex": "010000000000803f010000000000803f020000000000803f020000000000803f",
+          "kind": "asset",
+          "params": {
+            "AssetName": "Get_01",
+            "RuntimeAssetName": "Pl_Get01",
+            "GroupName": "Player",
+            "StopFrame": 2.0,
+            "Priority": 0.25,
+            "BitFlag": 9
+          }
+        },
+        {
+          "index": 889,
+          "key": "Get_02",
+          "guid": "0x63de473c",
+          "keyHash": "0x66615a7f",
+          "assetIndex": 535,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 221,
+          "fileOffset": 5051600,
+          "conditionOffset": 68120,
+          "conditionHex": "010000000000803f010000009a99993e0000000000000000da00000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "Get_02",
+            "RuntimeAssetName": "Pl_Get02",
+            "GroupName": "Player",
+            "StopFrame": 2.0,
+            "Priority": 0.25,
+            "BitFlag": 9
+          }
+        }
+      ],
+      "actionSlots": [
+        {
+          "index": 1,
+          "name": "AS[0]",
+          "actions": [
+            {
+              "index": 74,
+              "name": "Get",
+              "prefix": false,
+              "triggers": [
+                {
+                  "guid": "0xadb861ce",
+                  "callIndex": 221,
+                  "callKey": "Get",
+                  "flags": 0,
+                  "unknown1": 0,
+                  "unknown2": 2079,
+                  "oneShot": false,
+                  "overwrite": {},
+                  "type": "frameWindow",
+                  "startFrame": 3,
+                  "endFrame": 2147483647
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "AS[1]",
+          "actions": [
+            {
+              "index": 133,
+              "name": "Get",
+              "prefix": false,
+              "triggers": [
+                {
+                  "guid": "0x62951898",
+                  "callIndex": 221,
+                  "callKey": "Get",
+                  "flags": 0,
+                  "unknown1": 0,
+                  "unknown2": 2079,
+                  "oneShot": false,
+                  "overwrite": {},
+                  "type": "frameWindow",
+                  "startFrame": 3,
+                  "endFrame": 2147483647
+                }
+              ]
+            },
+            {
+              "index": 136,
+              "name": "ItemEquipBoth",
+              "prefix": false,
+              "triggers": [
+                {
+                  "guid": "0x6305279b",
+                  "callIndex": 221,
+                  "callKey": "Get",
+                  "flags": 0,
+                  "unknown1": 0,
+                  "unknown2": 2079,
+                  "oneShot": false,
+                  "overwrite": {},
+                  "type": "frameWindow",
+                  "startFrame": 0,
+                  "endFrame": 2147483647
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "properties": []
+    }
+  },
+  "events": [
+    {
+      "user": "UI_GlobalSound",
+      "event": "PickUp_Default",
+      "label": "普通物品入包提示",
+      "assets": [
+        "SYS_ItemGet_Common"
+      ],
+      "containerType": null
+    },
+    {
+      "user": "UI_GlobalSound",
+      "event": "PickUp_KeySmall",
+      "label": "小钥匙入包提示",
+      "assets": [
+        "SYS_ItemGet_Common"
+      ],
+      "containerType": null
+    },
+    {
+      "user": "UI_GlobalSound",
+      "event": "PickUp_Weapon",
+      "label": "武器入包提示",
+      "assets": [
+        "SYS_ItemGet_Common"
+      ],
+      "containerType": null
+    },
+    {
+      "user": "UI_GlobalSound",
+      "event": "PickUp_Rupee",
+      "label": "卢比拾取提示",
+      "assets": [
+        "SE_S_GET_RUPEE_GREEN"
+      ],
+      "containerType": null
+    },
+    {
+      "user": "UI_GlobalSound",
+      "event": "PickUp_MinusRupee",
+      "label": "魄拾取提示",
+      "assets": [
+        "MinusRupee_PickUp_00"
+      ],
+      "containerType": null
+    },
+    {
+      "user": "UI_GlobalSound",
+      "event": "PickUp_Ore",
+      "label": "矿石拾取提示（原事件分类）",
+      "assets": [
+        "Ore_Pickup_00"
+      ],
+      "containerType": null
+    },
+    {
+      "user": "UI_GlobalSound",
+      "event": "PickUp_Energy_Material",
+      "label": "能量素材拾取提示（原事件分类）",
+      "assets": [
+        "Energy_Material_PickUp_00"
+      ],
+      "containerType": null
+    },
+    {
+      "user": "Player",
+      "event": "Get",
+      "label": "Link 拾取动作声音变体",
+      "assets": [
+        "Pl_Get00",
+        "Pl_Get01",
+        "Pl_Get02"
+      ],
+      "containerType": 1
+    }
+  ],
+  "assets": {
+    "SYS_ItemGet_Common": [
+      {
+        "user": "UI_GlobalSound",
+        "event": "PickUp_Default",
+        "label": "普通物品入包提示",
+        "callIndex": 21,
+        "callPath": [
+          "PickUp_Default"
+        ],
+        "volume": 0.15000000596046448,
+        "pitch": 1.0,
+        "params": {
+          "AssetName": "PickUp_Default",
+          "RuntimeAssetName": "SYS_ItemGet_Common",
+          "GroupName": "SystemDefault",
+          "Volume": 0.15000000596046448,
+          "Priority": 0.8999999761581421,
+          "BitFlag": 28
+        }
+      },
+      {
+        "user": "UI_GlobalSound",
+        "event": "PickUp_KeySmall",
+        "label": "小钥匙入包提示",
+        "callIndex": 22,
+        "callPath": [
+          "PickUp_KeySmall"
+        ],
+        "volume": 0.15000000596046448,
+        "pitch": 1.0,
+        "params": {
+          "AssetName": "PickUp_KeySmall",
+          "RuntimeAssetName": "SYS_ItemGet_Common",
+          "GroupName": "SystemDefault",
+          "Volume": 0.15000000596046448,
+          "Priority": 0.8999999761581421,
+          "BitFlag": 28
+        }
+      },
+      {
+        "user": "UI_GlobalSound",
+        "event": "PickUp_Weapon",
+        "label": "武器入包提示",
+        "callIndex": 23,
+        "callPath": [
+          "PickUp_Weapon"
+        ],
+        "volume": 0.15000000596046448,
+        "pitch": 1.0,
+        "params": {
+          "AssetName": "PickUp_Weapon",
+          "RuntimeAssetName": "SYS_ItemGet_Common",
+          "GroupName": "SystemDefault",
+          "Volume": 0.15000000596046448,
+          "Priority": 0.8999999761581421,
+          "BitFlag": 28
+        }
+      }
+    ],
+    "SE_S_GET_RUPEE_GREEN": [
+      {
+        "user": "UI_GlobalSound",
+        "event": "PickUp_Rupee",
+        "label": "卢比拾取提示",
+        "callIndex": 24,
+        "callPath": [
+          "PickUp_Rupee"
+        ],
+        "volume": 0.30000001192092896,
+        "pitch": 1.0,
+        "params": {
+          "AssetName": "PickUp_Rupee",
+          "RuntimeAssetName": "SE_S_GET_RUPEE_GREEN",
+          "GroupName": "SystemDefault",
+          "Volume": 0.30000001192092896,
+          "Priority": 0.8999999761581421,
+          "BitFlag": 28
+        }
+      }
+    ],
+    "MinusRupee_PickUp_00": [
+      {
+        "user": "UI_GlobalSound",
+        "event": "PickUp_MinusRupee",
+        "label": "魄拾取提示",
+        "callIndex": 25,
+        "callPath": [
+          "PickUp_MinusRupee"
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "params": {
+          "AssetName": "PickUp_MinusRupee",
+          "RuntimeAssetName": "MinusRupee_PickUp_00",
+          "GroupName": "SystemDefault",
+          "Priority": 0.8999999761581421,
+          "BitFlag": 28
+        }
+      }
+    ],
+    "Ore_Pickup_00": [
+      {
+        "user": "UI_GlobalSound",
+        "event": "PickUp_Ore",
+        "label": "矿石拾取提示（原事件分类）",
+        "callIndex": 26,
+        "callPath": [
+          "PickUp_Ore"
+        ],
+        "volume": 0.800000011920929,
+        "pitch": 1.0,
+        "params": {
+          "AssetName": "PickUp_Ore",
+          "RuntimeAssetName": "Ore_Pickup_00",
+          "GroupName": "SystemDefault",
+          "Volume": 0.800000011920929,
+          "Priority": 0.8999999761581421,
+          "BitFlag": 28
+        }
+      }
+    ],
+    "Energy_Material_PickUp_00": [
+      {
+        "user": "UI_GlobalSound",
+        "event": "PickUp_Energy_Material",
+        "label": "能量素材拾取提示（原事件分类）",
+        "callIndex": 27,
+        "callPath": [
+          "PickUp_Energy_Material"
+        ],
+        "volume": 0.30000001192092896,
+        "pitch": 1.0,
+        "params": {
+          "AssetName": "PickUp_Energy_Material",
+          "RuntimeAssetName": "Energy_Material_PickUp_00",
+          "GroupName": "SystemDefault",
+          "Volume": 0.30000001192092896,
+          "Priority": 0.8999999761581421,
+          "BitFlag": 28
+        }
+      }
+    ],
+    "Pl_Get00": [
+      {
+        "user": "Player",
+        "event": "Get",
+        "label": "Link 拾取动作声音变体",
+        "callIndex": 887,
+        "callPath": [
+          "Get",
+          "Get_00"
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "params": {
+          "AssetName": "Get_00",
+          "RuntimeAssetName": "Pl_Get00",
+          "GroupName": "Player",
+          "StopFrame": 2.0,
+          "Priority": 0.25,
+          "BitFlag": 9
+        }
+      }
+    ],
+    "Pl_Get01": [
+      {
+        "user": "Player",
+        "event": "Get",
+        "label": "Link 拾取动作声音变体",
+        "callIndex": 888,
+        "callPath": [
+          "Get",
+          "Get_01"
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "params": {
+          "AssetName": "Get_01",
+          "RuntimeAssetName": "Pl_Get01",
+          "GroupName": "Player",
+          "StopFrame": 2.0,
+          "Priority": 0.25,
+          "BitFlag": 9
+        }
+      }
+    ],
+    "Pl_Get02": [
+      {
+        "user": "Player",
+        "event": "Get",
+        "label": "Link 拾取动作声音变体",
+        "callIndex": 889,
+        "callPath": [
+          "Get",
+          "Get_02"
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "params": {
+          "AssetName": "Get_02",
+          "RuntimeAssetName": "Pl_Get02",
+          "GroupName": "Player",
+          "StopFrame": 2.0,
+          "Priority": 0.25,
+          "BitFlag": 9
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Eight recordings: five UI clips and three Player.Get variants; Default, KeySmall and Weapon share SYS_ItemGet_Common.",
+    "Original SLink parameters, container type and action-trigger declarations are retained; native branch evaluation and mixed in-game loudness were not runtime observed.",
+    "Player.Get source-frame declarations are not simulation ticks. No 60/64 conversion or playback timing is applied by this extraction.",
+    "Only complete source Stream BWAV is decoded. PCM samples, sample rate and channels are preserved without normalization or trimming.",
+    "AudioClips and metadata only: no pickup gameplay, input, simulation or automatic playback binding is changed."
+  ]
+}

@@ -22,6 +22,9 @@ public sealed class CueBinding
     public GameObject Prefab;
     public AudioClip[] AudioClips = Array.Empty<AudioClip>();
     public string AudioChannel = "";
+    [Range(0f, 1f)] public float SpatialBlend = 1f;
+    [Tooltip("仅由本地受控角色播放，适用于入包等界面提示。")]
+    public bool LocalOnly;
     public string Socket;
     [Tooltip("可选：提供局部偏移与朝向基底的挂点；为空时使用原挂点。")]
     public string BasisSocket = "";
