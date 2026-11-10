@@ -52,7 +52,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     private CombatStateComp _combatState;
     private WeaponComp _weaponState;
 
-    // 独立组件解析时间线选出的确认/受击预测快照，只读取，不推进技能。
+    // 独立组件解析时间线中的确认快照，只读取，不推进技能。
     private SkillComp _confirmedSkill;
     private byte[] _confirmedSkillSnapshot;
 

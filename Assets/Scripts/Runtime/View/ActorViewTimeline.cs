@@ -5,7 +5,7 @@ using Zelda.Simulation.Components;
 using Zelda.Simulation.Math;
 using Zelda.Simulation.Snapshots;
 
-/// <summary>远端常态播放确认历史；本地预测命中暂时覆盖受击表现，不修改模拟。</summary>
+/// <summary>按确认历史播放远端状态，并为本地角色保留已确认受击的补播记录。</summary>
 public sealed class ActorViewTimeline
 {
     public readonly struct Reaction
@@ -94,20 +94,14 @@ public sealed class ActorViewTimeline
     private long latestFrame;
     private double cursor;
     private bool initialized;
-    private State confirmedState, predictedState;
-    private Reaction predictedReaction;
-    private long predictionFrame, heldEndFrame;
-    private bool wasPredicting;
-    private Vector3 correctionOffset;
+    private State confirmedState;
     private long baselineFrame;
     private Reaction playingLocalReaction;
     private readonly HashSet<(long Frame, long Source, int Module)> displayedLocalReactions
         = new HashSet<(long, long, int)>();
 
     public State Current { get; private set; }
-    public bool IsPredictingReaction { get; private set; }
-    public long ReferenceFrame => IsPredictingReaction ? predictionFrame
-        : initialized ? (long)System.Math.Floor(cursor) : 0;
+    public long ReferenceFrame => initialized ? (long)System.Math.Floor(cursor) : 0;
 
     public ActorViewTimeline(int tickRate, Fix64 maxHealth = default)
     { this.tickRate = tickRate; this.maxHealth = maxHealth; }
@@ -140,12 +134,12 @@ public sealed class ActorViewTimeline
         }
     }
 
-    /// <summary>本地仍优先显示预测技能；只补播确认历史中从未显示过的受击。</summary>
-    public State? SelectLocalReaction(Reaction prediction)
+    /// <summary>本地优先显示当前技能；只补播确认历史中从未显示过的受击。</summary>
+    public State? SelectLocalReaction(Reaction currentReaction)
     {
-        if (prediction.Frame > 0 && prediction.EndFrame == 0)
+        if (currentReaction.Frame > 0 && currentReaction.EndFrame == 0)
         {
-            displayedLocalReactions.Add((prediction.Frame, prediction.SourceActorId, prediction.ModuleIndex));
+            displayedLocalReactions.Add((currentReaction.Frame, currentReaction.SourceActorId, currentReaction.ModuleIndex));
             playingLocalReaction = default;
             return null;
         }
@@ -161,43 +155,6 @@ public sealed class ActorViewTimeline
         if (!playingLocalReaction.SameHit(reaction) && !displayedLocalReactions.Add(key)) return null;
         playingLocalReaction = reaction;
         return confirmedState;
-    }
-
-    /// <summary>每画面只读取重演后的最终状态；同一次命中不会因确认或重演重新开始。</summary>
-    public void UpdatePrediction(long frame, long confirmedFrame, long localActorId,
-        ActorSnapshot snapshot, ActorSnapshot endSnapshot = null)
-    {
-        if (snapshot == null)
-        {
-            IsPredictingReaction = false;
-            return;
-        }
-        State state = ReadState(snapshot, frame);
-        Reaction reaction = state.Reaction;
-        bool sameHit = IsPredictingReaction && reaction.SameHit(predictedReaction);
-        if (!sameHit)
-        {
-            // 已确认的旧受击由时间线播放；回滚修正命中时间时，仍可接续未确认的本地受击。
-            IsPredictingReaction = localActorId != 0 && reaction.SourceActorId == localActorId
-                && reaction.Frame > confirmedFrame;
-            if (!IsPredictingReaction) return;
-            heldEndFrame = 0;
-        }
-        predictedReaction = reaction;
-        if (reaction.EndFrame == 0)
-        {
-            heldEndFrame = 0;
-            predictionFrame = frame;
-            predictedState = state;
-        }
-        else if (endSnapshot != null)
-        {
-            // 固定在受击（包括起身）结束帧，等待确认历史追到同一点再交回。
-            heldEndFrame = predictionFrame = reaction.EndFrame;
-            predictedState = ReadState(endSnapshot, reaction.EndFrame);
-        }
-        else if (heldEndFrame != reaction.EndFrame)
-            IsPredictingReaction = false; // 完整历史已不可用时回到确认表现。
     }
 
     private State ReadState(ActorSnapshot snapshot, long frame)
@@ -278,7 +235,7 @@ public sealed class ActorViewTimeline
         cursor = System.Math.Min(target, cursor + System.Math.Max(0f, deltaTime) * tickRate * rate);
         while (future.Count > 0 && future.Peek().Frame <= cursor)
             previous = future.Dequeue();
-        // 播放游标越过且已不再使用的身份可释放，未确认的预测身份仍保留供去重。
+        // 播放游标越过且已不再使用的受击身份可释放。
         Reaction currentReaction = previous.State.Reaction;
         displayedLocalReactions.RemoveWhere(value => value.Frame < previous.Frame
             && (value.Frame != currentReaction.Frame || value.Source != currentReaction.SourceActorId
@@ -300,26 +257,7 @@ public sealed class ActorViewTimeline
                 previous.State.IsLaunched, previous.State.WeaponKey, previous.State.WeaponKind, previous.State.WeaponPrefabKey);
         }
 
-        if (IsPredictingReaction && heldEndFrame > 0 && cursor >= heldEndFrame)
-            IsPredictingReaction = false;
-        State targetState = IsPredictingReaction ? predictedState : confirmedState;
-        float decay = Mathf.Exp(-System.Math.Max(0f, deltaTime) / 0.04f);
-        Vector3 position;
-        if (IsPredictingReaction)
-            position = Vector3.Lerp(Current.Position, targetState.Position, 1f - decay);
-        else
-        {
-            if (wasPredicting) correctionOffset = Current.Position - targetState.Position;
-            correctionOffset *= decay;
-            position = targetState.Position + correctionOffset;
-        }
-        wasPredicting = IsPredictingReaction;
-        // 受击可以临时预测，远端装备仍沿确认历史展示，不能由预测头提前切换。
-        Current = new State(position, targetState.Rotation, targetState.Velocity, targetState.MoveDirection,
-            targetState.IsGrounded, targetState.SkillSnapshot, targetState.SkillTickFraction,
-            confirmedState.WeaponDrawn, targetState.RunPressed, targetState.Reaction, targetState.LastDamageFrame,
-            targetState.Health, targetState.MaxHealth, targetState.IsLowHealth, targetState.IsInvulnerable, targetState.IsLaunched,
-            confirmedState.WeaponKey, confirmedState.WeaponKind, confirmedState.WeaponPrefabKey);
+        Current = confirmedState;
     }
 
     private static void Read(ISnapshotComp component, byte[] data)

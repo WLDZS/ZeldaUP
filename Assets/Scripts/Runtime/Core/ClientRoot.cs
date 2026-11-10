@@ -13,7 +13,7 @@ public sealed class ClientRoot : RootProc
         Input = Add(new InputProc());
         Camera = Add(new CameraProc(Input));
         Client = Add(new ClientProc());
-        Views = Add(new ActorViews(Client.GetPredictedSnapshot, Client.GetPresentationCues));
+        Views = Add(new ActorViews(Client.GetPresentationCues));
         Client.CollectInput += () => Input.CollectMoveInput(Camera.MovementForward);
         Client.CollectViewFrame += () => Views.ReferenceFrame;
         Client.LocalActorChanged += actor => Input.BindPlayer(actor, Client.PlayerId);

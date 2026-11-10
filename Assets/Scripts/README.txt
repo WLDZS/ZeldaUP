@@ -95,14 +95,13 @@ Editor/：仅编辑器使用的工具。
   这是逐帧跟随平滑，没有额外的位置队列；同一 Update 补算多帧时，以最新逻辑位置为目标。
   Init 与重新启用时立即对齐；传送等需要跳过平滑的情况可调用 SnapToLogic()。
   尚未绑定 Actor 时不更新；显示结果不写回模拟层，不改变固定步长，不处理旋转和缩放。
-  本地玩家与非玩家 Actor 跟随当前预测状态；远端玩家的位置、朝向、速度、接地与动画输入共同读取 ActorViewTimeline 的表现状态。常态使用确认历史；本地预测命中的目标临时使用受击预测。普通回滚原位恢复组件，不重建存活 Actor/View，不调用 SnapToLogic。
+  本地玩家与非玩家 Actor 跟随当前模拟状态；远端玩家的位置、朝向、速度、接地、装备和技能统一读取 ActorViewTimeline 的确认历史，不用未确认命中覆盖受击表现。普通回滚原位恢复组件，不重建存活 Actor/View，不调用 SnapToLogic。
   ClientProc 通过 StateConfirmed 提供哈希相符的确认快照；ActorViews 将远端玩家状态交给时间线，由根每个画面推进一次。远端普通移动保留 2 Tick（31.25ms）确认插值；本地玩家不增加此缓冲。
   时间线复用共享组件的 ReadSnapshot 解析器，不手写状态字节偏移，不登记额外 Actor；浮点仅用于表现。常态按原速播放，积压超过 8 帧时以 1.05 倍追赶，最多缓存 64 个未来样本。完整快照恢复会清空旧时间线，以新基准重新开始。
   远端 PositionView 直接采用时间线已经插值的位置，不再叠加本地 0.04 秒的位置平滑。
-  本地来源的未确认命中成功施加受击后，ActorViews 在画面阶段读取最终预测快照，临时显示目标的受击动画、朝向和击飞轨迹；回滚中间状态不直接触发播放。CombatStateComp 的命中帧、来源与模块编号随快照恢复，用于接续同一次反应。
-  确认命中继续当前受击，不立即退回落后的确认历史。受击及起身结束后，保留结束帧状态，等确认播放游标追到该帧再接回；否认或改变命中则按重演结果纠正。覆盖期间与退出时采用 0.04 秒位置平滑，完整快照恢复清空覆盖。其他客户端仍按各自确认历史显示。
-  客户端碰撞预测仍用预测世界的目标形状；此显示策略不改变判定参考时间，只有本地实际预测命中后才提供即时受击。服务端命中补偿仍为8Tick。
-  本地角色另保留确认时间线，仅供技能动画补播。高延迟下，权威受击可能在一次重演中已经结束；尚未在画面显示过的命中按确认快照播放受击动画，位置、朝向、移动与普通技能仍用预测状态，不再次调用受击或击飞。已显示的预测受击按命中帧、来源和模块去重；首次快照与完整恢复的旧受击不补播。
+  本地立即预测自身技能、位移、体力消耗和允许预测的挥剑声画；不查询未确认命中、不提前扣血、记录命中去重、死亡或打断任何目标（包含自己）。ClientPrediction 调用 World.Step(queryHits:false)，Hits 为 null 时跳过命中结算；已有权威 Hits 时仍结算并重演后续输入。
+  服务器确认命中后，目标受击、击飞和技能中断进入共享状态；远端等确认显示游标到达相应帧再显示。已确认受击在本地预测世界中可继续推进。CombatStateComp 的命中帧、来源与模块编号随快照恢复，用于辨认同一次反应。
+  本地角色另保留确认时间线，仅供技能动画补播。高延迟下，权威受击可能在一次重演中已经结束；尚未在画面显示过的命中按确认快照播放受击动画，位置、朝向、移动与普通技能仍用预测状态，不再次调用受击或击飞。已显示的受击按命中帧、来源和模块去重；首次快照与完整恢复的旧受击不补播。
   权威确认长时间没有前进时，最多保留 9999 Tick（约156.23秒）未确认预测；达到上限暂停新增预测，网络与恢复继续处理。
   ActorViews 创建玩家表现对象后，遍历其 ActorView 调用 Init(actor)。
   玩家预制体根对象使用 PlayerView，并由 RequireComponent 保证存在 PositionView。
@@ -155,7 +154,7 @@ Editor/：仅编辑器使用的工具。
   sandBox001 的共享 Items 包含三个大师剑版本、七宝匕首、碎岩巨剑与光鳞之枪；弓箭与盾牌未接入拾取。
   WorldWeaponView 显示共享定点位姿；落地姿态在显式编辑器作者流程中烘焙，不使用客户端自由刚体结果决定拾取位置。碰撞导出保留已有 Items。
   角色出生无武器、无连携图，角色预制体不预埋武器模型、鞘或各武器收纳偏移。WeaponDefinition.SkillGraphKey 选择 one_handed / two_handed / spear，WeaponComp.Equip/Unequip 负责装卸图；PlayerSkillComp 统一提交 Attack/Draw/RunAttack/AirAttack/Sheath 信号，无类型前缀，不缓存旧图引用。普攻分别四/二/五段，双手蓄力持续旋转，枪蓄力按等级四/八/十二连刺。Animator 的 WeaponKind 为 Float 0/1/2。
-  PlayerAnimView 按当前装备 PrefabKey 从既有 PrefabCatalog 创建唯一 EquippedWeaponView；武器资源自带鞘与收纳偏移，角色只提供 Weapon_R / Pod_A 通用骨骼。换装释放旧模型与鞘，空手不创建；远端读取确认时间线的 WeaponKey、WeaponPrefabKey、WeaponKind、WeaponDrawn，临时受击预测不提前切换装备。尸体只按骨骼路径复制死亡时当前唯一装备，空手尸体不补默认武器。
+  PlayerAnimView 按当前装备 PrefabKey 从既有 PrefabCatalog 创建唯一 EquippedWeaponView；武器资源自带鞘与收纳偏移，角色只提供 Weapon_R / Pod_A 通用骨骼。换装释放旧模型与鞘，空手不创建；远端统一读取确认时间线的 WeaponKey、WeaponPrefabKey、WeaponKind、WeaponDrawn。尸体只按骨骼路径复制死亡时当前唯一装备，空手尸体不补默认武器。
   双手/枪另启用 WeaponLeft 左臂层；所有同步武器层必须显式绑定各主状态的 OverrideMotion，只有同步索引和层权重不能证明姿态有效。SkillHitPreview 按同一武器类型过滤，实际骨矩阵与命中轨迹需一致。
   双手蓄力使用原 F9 短按回普攻、F12 就绪、持续旋转/松手/耗尽/疲劳分支；复用 CombatStateComp 的体力快照，默认 1000/每秒300、非空22tick/耗尽64tick恢复延迟。技能顶层 ChargeStaminaPerSecondRaw / SuppressStaminaRecovery 配置消耗和收尾恢复规则，WeaponComp 按就绪窗口及当前武器倍率执行并维护 ChargeTired/ChargeExhausted；角色输入组件不识别具体武器招式 Key，蓄力状态随武器组件快照恢复。Skill 面板可直接编辑这两项元数据。输入移动按幅度平方，移动收尾使用原 Root 速度样本及入口倍率，不读取 Unity 根运动反写模拟。
   Editor/Characters/MeleePickupAssetSetup.Build 显式生成装备与地面资源、写共享 Items 并重建 PrefabCatalog；BuildEquipment 只维护六件装备组件、移除角色预埋模型、配置外部预览武器并重建清单，不重做地面物理。PrefabCatalog 同时收集地面 Actor 与装备模型的 GUID。Editor/Animation/MeleeWeaponActionSetup.Build 显式维护动作绑定和裁剪片段，之后须重新烘焙命中/挂点轨迹。
@@ -640,7 +639,7 @@ Unity 联机入口
   SimulationWorld.RestoreSnapshot 对同 ActorId/ConfigKey 原位恢复，保留 Actor 实例与表现绑定；InputProc 的本地计数独立于世界状态，真实增删仍由 world.Procs 管理。
   恢复/重放期间模拟事件照常发布，ActorViews 暂缓表现增删，结束后 Reconcile 最终对象集合。
   服务端仍按TargetFrame消费输入，过期输入仍丢弃；动态提前量降低迟到概率，无法保证突发断网时所有输入都赶上。协议v24要求客户端与服务器程序配套更新。
-  命中补偿最大8Tick（125ms）。ClientRoot 将 ActorViews 的最早有效远端实际显示整数帧（普通移动为确认游标，受击覆盖为预测或保留帧）接入 ClientProc.CollectViewFrame，每画面与输入一起采集并固定到新目标帧；没有观察参考时不给补偿，重演不重新采集。服务端只保存9槽判定形状历史，不保存完整世界历史；权威帧携带包含空结果的命中决策，客户端按相同Tick重演去重和受击后校验哈希。输入/技能快照保存固定补偿偏移，远端技能动画继续读取同一共享快照格式。
+  命中补偿最大8Tick（125ms）。ClientRoot 将 ActorViews 的最早有效远端确认播放整数帧接入 ClientProc.CollectViewFrame，每画面与输入一起采集并固定到新目标帧；没有观察参考时不给补偿，重演不重新采集。服务端只保存9槽判定形状历史，不保存完整世界历史；权威帧携带包含空结果的命中决策。客户端预测保持 Hits=null；权威全部 Targets 为空且其余命令相同时不因命中字段重演，仍校验完整同帧哈希；有目标时先按权威命中重演去重、伤害与受击，再校验哈希。输入/技能快照保存固定补偿偏移，远端技能动画继续读取同一共享快照格式。
 
 编译与行为检查
   工作区根目录执行 dotnet build LockstepServer/LockstepServer.csproj --no-restore；Unity 改动检查 ZeldaUP 工程编译。

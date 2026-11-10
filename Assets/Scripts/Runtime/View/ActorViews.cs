@@ -17,7 +17,6 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
     // 世界资源与本地玩家通知
     private SimulationWorld world;
     private PrefabCatalog prefabs;
-    private readonly Func<long, WorldSnapshot> readPrediction;
     private readonly SkillCuePlayback cues;
     private long confirmedFrame;
     private RagdollWorld ragdolls;
@@ -42,9 +41,8 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         return view != null;
     }
 
-    public ActorViews(Func<long, WorldSnapshot> readPrediction, Func<long, IReadOnlyList<SkillCue>> readCues = null)
+    public ActorViews(Func<long, IReadOnlyList<SkillCue>> readCues = null)
     {
-        this.readPrediction = readPrediction;
         cues = new SkillCuePlayback(readCues, FindCueView);
     }
 
@@ -182,28 +180,8 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         try
         {
             ragdolls?.Update((float)elapsed.TotalSeconds);
-            WorldSnapshot prediction = null;
-            foreach (var entry in timelines)
-            {
-                var timeline = entry.Value;
-                if (entry.Key == world.LocalActorId)
-                {
-                    timeline.Advance((float)elapsed.TotalSeconds);
-                    continue;
-                }
-                if (!world.Procs.TryGet(entry.Key, out var proc) || !(proc is ActorBase actor)) continue;
-                var reaction = actor.Components.Get<CombatStateComp>();
-                if (timeline.IsPredictingReaction || (reaction != null && world.LocalActorId != 0
-                    && reaction.SourceActorId == world.LocalActorId && reaction.ReactionFrame > confirmedFrame))
-                {
-                    prediction ??= readPrediction(world.Frame);
-                    var current = prediction?.Actors.FirstOrDefault(value => value.ActorId == entry.Key);
-                    var end = reaction != null && reaction.EndFrame > 0
-                        ? readPrediction(reaction.EndFrame)?.Actors.FirstOrDefault(value => value.ActorId == entry.Key) : null;
-                    timeline.UpdatePrediction(world.Frame, confirmedFrame, world.LocalActorId, current, end);
-                }
+            foreach (var timeline in timelines.Values)
                 timeline.Advance((float)elapsed.TotalSeconds);
-            }
             foreach (var entry in views.Values)
                 foreach (ActorCueView cue in entry.Instance.GetComponentsInChildren<ActorCueView>(true))
                     cue.ConfirmedFrame = confirmedFrame;

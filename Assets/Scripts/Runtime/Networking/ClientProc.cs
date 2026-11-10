@@ -67,7 +67,6 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     /// <summary>与操作命令一起采集远端角色实际播放的整数帧，0 表示没有观察参考。</summary>
     public event Func<long> CollectViewFrame;
 
-    internal WorldSnapshot GetPredictedSnapshot(long frame) => prediction?.GetSnapshot(frame);
     internal IReadOnlyList<SkillCue> GetPresentationCues(long frame) => prediction?.GetCues(frame);
 
     // 预测、恢复与输入到达统计
