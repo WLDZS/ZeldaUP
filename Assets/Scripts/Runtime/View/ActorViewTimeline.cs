@@ -40,13 +40,14 @@ public sealed class ActorViewTimeline
         public readonly float Health, MaxHealth;
         public readonly bool IsLowHealth;
         public readonly bool IsInvulnerable;
+        public readonly bool IsStaminaExhausted;
 
         public State(Vector3 position, Quaternion rotation, Vector3 velocity,
             Vector3 moveDirection, bool isGrounded, byte[] skillSnapshot = null, float skillTickFraction = 0f,
             bool weaponDrawn = false, bool runPressed = false, Reaction reaction = default, long lastDamageFrame = 0,
             float health = 0f, float maxHealth = 0f, bool isLowHealth = false, bool isInvulnerable = false,
             bool isLaunched = false, string weaponKey = "", Zelda.Simulation.Configs.WeaponKind weaponKind = default,
-            string weaponPrefabKey = "")
+            string weaponPrefabKey = "", bool isStaminaExhausted = false)
         {
             Position = position;
             Rotation = rotation;
@@ -67,6 +68,7 @@ public sealed class ActorViewTimeline
             MaxHealth = maxHealth;
             IsLowHealth = isLowHealth;
             IsInvulnerable = isInvulnerable;
+            IsStaminaExhausted = isStaminaExhausted;
         }
     }
 
@@ -174,7 +176,7 @@ public sealed class ActorViewTimeline
         Reaction reaction = default;
         long damageFrame = 0;
         Fix64 health = Fix64.Zero;
-        bool invulnerable = false;
+        bool invulnerable = false, staminaExhausted = false;
         foreach (CompSnapshot component in snapshot.Components)
         {
             switch (component.Type)
@@ -228,6 +230,7 @@ public sealed class ActorViewTimeline
                     damageFrame = reactionState.LastDamageFrame;
                     health = reactionState.Health;
                     invulnerable = reactionState.IsInvulnerableAt(frame);
+                    staminaExhausted = reactionState.IsStaminaExhausted;
                     break;
             }
         }
@@ -236,7 +239,8 @@ public sealed class ActorViewTimeline
             weaponDrawn: weaponDrawn, runPressed: runPressed, reaction: reaction, lastDamageFrame: damageFrame,
             health: health.ToFloat(), maxHealth: maxHealth.ToFloat(),
             isLowHealth: CombatStateComp.IsHealthLow(health, maxHealth), isInvulnerable: invulnerable, isLaunched: launched,
-            weaponKey: weaponKey, weaponKind: weaponKind, weaponPrefabKey: weaponPrefabKey);
+            weaponKey: weaponKey, weaponKind: weaponKind, weaponPrefabKey: weaponPrefabKey,
+            isStaminaExhausted: staminaExhausted);
     }
 
     private Dictionary<long, WeaponDefinition> ReadWeapons(ActorSnapshot snapshot)
@@ -295,7 +299,8 @@ public sealed class ActorViewTimeline
                 (float)System.Math.Min(1d, System.Math.Max(0d, cursor - previous.Frame)), previous.State.WeaponDrawn,
                 previous.State.RunPressed, previous.State.Reaction, previous.State.LastDamageFrame,
                 previous.State.Health, previous.State.MaxHealth, previous.State.IsLowHealth, previous.State.IsInvulnerable,
-                previous.State.IsLaunched, previous.State.WeaponKey, previous.State.WeaponKind, previous.State.WeaponPrefabKey);
+                previous.State.IsLaunched, previous.State.WeaponKey, previous.State.WeaponKind, previous.State.WeaponPrefabKey,
+                previous.State.IsStaminaExhausted);
         }
 
         Current = confirmedState;

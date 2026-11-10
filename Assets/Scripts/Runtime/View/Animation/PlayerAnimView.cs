@@ -160,7 +160,9 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         if (equippedWeapon != null) equippedWeapon.SetDrawn(drawn);
         var direction = Timeline != null ? Timeline.Current.MoveDirection
             : local ? new Vector3(_input.MoveX.ToFloat(), 0f, _input.MoveZ.ToFloat()) : Vector3.zero;
-        bool run = Timeline != null ? Timeline.Current.RunPressed : local && _input.RunPressed;
+        // 跑步混合受当前显示状态的耗尽锁限制，远端只读取同帧确认状态。
+        bool run = Timeline != null ? Timeline.Current.RunPressed && !Timeline.Current.IsStaminaExhausted
+            : local && _input.RunPressed && _combatState?.IsStaminaExhausted != true;
         // 模拟摇杆保留幅度；键盘走路映射到低输入侧，Shift 跑步映射到全幅度。
         float amount = Mathf.Clamp01(direction.magnitude) * (run ? 1f : 0.5f);
         _animationPlayer.ApplyWeapon(drawn, amount, kind);
