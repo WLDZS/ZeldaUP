@@ -544,6 +544,12 @@ namespace Zelda.Editor.Skills
                 inspector.Add(suppressRecovery);
                 if (selectedModule < 0 || selectedModule >= skill.Modules.Count) return;
                 var module = skill.Modules[selectedModule];
+                Dictionary<string, CueBinding> cueBindings = null;
+                if (module.Type == "Hit" || module.Type == "Vfx" || module.Type == "Audio")
+                {
+                    RefreshSkillPreview();
+                    cueBindings = skillPreview?.GetCueBindings(module.StartTick);
+                }
                 inspector.Add(Heading(ModuleName(module.Type)));
                 if (module.Type == "Hit")
                 {
@@ -564,8 +570,8 @@ namespace Zelda.Editor.Skills
                         AddNonNegative("向上速度（米/秒）", module.LaunchSpeedRaw, value => module.LaunchSpeedRaw = value, "击飞开始时的竖直速度。");
                     }
                     var cues = GetPreviewCueLibrary();
-                    AddCueChoice("命中特效", module.ImpactVfxKey, cues, false, value => module.ImpactVfxKey = value, optional: true);
-                    AddCueChoice("命中音效", module.ImpactAudioKey, cues, true, value => module.ImpactAudioKey = value, optional: true);
+                    AddCueChoice("命中特效", module.ImpactVfxKey, cueBindings, false, value => module.ImpactVfxKey = value, optional: true);
+                    AddCueChoice("命中音效", module.ImpactAudioKey, cueBindings, true, value => module.ImpactAudioKey = value, optional: true);
                     AddCueLibraryHint(cues);
                     inspector.Add(new Button(() => OpenDetector(module.DetectorKey)) { text = "编辑检测器" });
                 }
@@ -585,10 +591,11 @@ namespace Zelda.Editor.Skills
                 else if (module.Type == "Vfx" || module.Type == "Audio")
                 {
                     var cues = GetPreviewCueLibrary();
-                    AddCueChoice("资源 Key", module.CueKey, cues, module.Type == "Audio", value =>
+                    AddCueChoice("资源 Key", module.CueKey, cueBindings, module.Type == "Audio", value =>
                     {
                         module.CueKey = value;
-                        var binding = cues?.Find(value);
+                        CueBinding binding = null;
+                        cueBindings?.TryGetValue(value, out binding);
                         if (module.Type == "Vfx" && !module.Loop && binding?.Prefab != null
                             && string.IsNullOrEmpty(binding.TrailStartSocket) && module.StartTick < skill.DurationTicks)
                             module.EndTick = module.StartTick + SkillVfxWindow.DurationTicks(binding, skill.DurationTicks - module.StartTick);
@@ -810,16 +817,15 @@ namespace Zelda.Editor.Skills
         private CueLibrary GetPreviewCueLibrary() => previewProfile != null && previewProfile.Prefab != null
             ? previewProfile.Prefab.GetComponentInChildren<ActorCueView>(true)?.Library : null;
 
-        private void AddCueChoice(string label, string value, CueLibrary library, bool audio, Action<string> assign, bool optional = false)
+        private void AddCueChoice(string label, string value, Dictionary<string, CueBinding> bindings, bool audio, Action<string> assign, bool optional = false)
         {
-            const string hint = "资源 Key 在角色 View 的提示库中绑定；技能配置只保存 Key。";
-            if (library == null) { AddText(label, value, assign, tooltip: hint); return; }
-            var keys = library.Entries.Where(entry => entry != null && (audio
-                    ? entry.AudioClips != null && entry.AudioClips.Any(clip => clip != null) : entry.Prefab != null))
-                .Select(entry => entry.Key).Where(entryKey => !string.IsNullOrWhiteSpace(entryKey)).ToArray();
+            const string hint = "资源 Key 可直接绑定，也可按武器和移动速度映射到实际资源；列表按模块开始时的预览状态解析，技能配置保存逻辑 Key。";
+            if (bindings == null) { AddText(label, value, assign, tooltip: hint); return; }
+            var keys = bindings.Where(pair => audio ? pair.Value?.AudioClips?.Any(clip => clip != null) == true
+                    : pair.Value?.Prefab != null).Select(pair => pair.Key).ToArray();
             AddChoice(label, value, optional ? keys.Prepend("") : keys, assign, hint);
             if (!string.IsNullOrEmpty(value) && !keys.Contains(value, StringComparer.Ordinal))
-                inspector.Add(new HelpBox(label + "未在当前预览模型的提示库中绑定。", HelpBoxMessageType.Warning));
+                inspector.Add(new HelpBox(label + "在模块开始时的预览武器及速度下没有可用资源，请检查绑定和变体映射。", HelpBoxMessageType.Warning));
         }
 
         private void AddCueLibraryHint(CueLibrary library)

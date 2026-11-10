@@ -146,6 +146,27 @@ namespace Zelda.Editor.Skills
 
         private CueBinding ResolveCue(string key) => cueView?.ResolveBinding(key, equipmentKey, planarSpeed * planarSpeed);
 
+        public Dictionary<string, CueBinding> GetCueBindings(int atTick)
+        {
+            if (cueView?.Library == null) return null;
+            int displayTick = tick;
+            try
+            {
+                tick = Mathf.Max(0, atTick);
+                Sample();
+                if (!string.IsNullOrEmpty(Status)) return null;
+                var keys = new HashSet<string>(cueView.Library.Entries.Where(entry => entry != null)
+                    .Select(entry => entry.Key), StringComparer.Ordinal);
+                using var serialized = new SerializedObject(cueView);
+                var variants = serialized.FindProperty("variants");
+                for (int i = 0; i < variants.arraySize; i++)
+                    keys.Add(variants.GetArrayElementAtIndex(i).FindPropertyRelative("CueKey").stringValue);
+                return keys.Where(key => !string.IsNullOrWhiteSpace(key))
+                    .ToDictionary(key => key, ResolveCue, StringComparer.Ordinal);
+            }
+            finally { tick = displayTick; Sample(); }
+        }
+
         public void FrameModel()
         {
             Bounds bounds = new Bounds(Vector3.up, Vector3.one * 2f);
