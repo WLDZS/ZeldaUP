@@ -133,7 +133,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
         bool local = Actor.World.LocalActorId != 0 && Actor.Id == Actor.World.LocalActorId;
         bool drawn = Timeline != null ? Timeline.Current.WeaponDrawn
             : local && _weaponState != null && _weaponState.IsDrawn;
-        string key = Timeline != null ? Timeline.Current.WeaponKey ?? "" : local ? _weaponState?.Equipped?.Key ?? "" : "";
+        string key = Timeline != null ? Timeline.Current.WeaponKey ?? "" : local ? _weaponState?.EquippedItem?.Config.Key ?? "" : "";
         string prefabKey = Timeline != null ? Timeline.Current.WeaponPrefabKey ?? ""
             : local ? _weaponState?.Equipped?.PrefabKey ?? "" : "";
         WeaponKind kind = Timeline != null ? Timeline.Current.WeaponKind : local ? _weaponState?.Equipped?.Kind ?? default : default;

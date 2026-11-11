@@ -1230,7 +1230,8 @@ namespace Zelda.Editor.Skills
                 if (string.IsNullOrEmpty(entryKey) || category == LibraryCategory.All) return;
                 entries.TryGetValue(entryKey, out var previous); entries[entryKey] = previous | category;
             }
-            foreach (var weapon in ItemConfigFiles.LoadWeapons().Values)
+            foreach (var weapon in ItemConfigFiles.LoadItems().Values.SelectMany(item => item.Modules)
+                .Where(module => module.Type == "Weapon").Select(module => module.Weapon))
             {
                 var category = weapon.Kind switch
                 {

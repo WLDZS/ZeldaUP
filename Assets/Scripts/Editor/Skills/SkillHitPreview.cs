@@ -220,7 +220,9 @@ namespace Zelda.Editor.Skills
                 string path = AnimationUtility.CalculateTransformPath(bone, model.transform);
                 anchors.Add(path, bone);
             }
-            var definitions = ItemConfigFiles.LoadWeapons().Select(entry => entry.Value.ToConfig(entry.Key)).ToArray();
+            var definitions = ItemConfigFiles.LoadItems().OrderBy(entry => entry.Key, StringComparer.Ordinal)
+                .SelectMany(entry => entry.Value.ToConfig(entry.Key).Modules.OfType<WeaponItemModuleConfig>()
+                    .Select(weapon => (Key: entry.Key, Weapon: weapon))).ToArray();
             foreach (var binding in profile.Weapons ?? Array.Empty<PreviewWeaponBinding>())
             {
                 if (binding == null || !anchors.TryGetValue(binding.DrawnParentPath ?? "", out var drawn)
@@ -239,7 +241,7 @@ namespace Zelda.Editor.Skills
                     }
                     attachment.Bind(drawn, stored);
                     string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(binding.Prefab));
-                    string key = definitions.FirstOrDefault(definition => definition.PrefabKey == guid)?.Key ?? "";
+                    string key = definitions.FirstOrDefault(definition => definition.Weapon.PrefabKey == guid).Key ?? "";
                     weapons.Add((instance.transform, attachment.StoredSocket, drawn, attachment.StoredSocket, binding.InitiallyDrawn, binding.Kind, key));
                 }
                 else if (anchors.TryGetValue(binding.ObjectPath ?? "", out var item))

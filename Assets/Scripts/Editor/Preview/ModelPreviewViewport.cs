@@ -8,6 +8,7 @@ namespace Zelda.Editor.Preview
     internal sealed class ModelPreviewViewport : IDisposable
     {
         public PreviewRenderUtility Renderer { get; } = new PreviewRenderUtility();
+        private readonly Transform ground;
         private Vector2 orbit = new Vector2(155f, 12f);
         private Vector3 pivot = Vector3.up;
         private float distance = 3.5f;
@@ -23,12 +24,15 @@ namespace Zelda.Editor.Preview
             Renderer.AddSingleGO(floor);
             floor.name = "棋盘地面";
             floor.hideFlags = HideFlags.HideAndDontSave;
-            floor.transform.position = Vector3.down * .005f;
+            ground = floor.transform;
+            SetGroundHeight(0f);
             floor.transform.localScale = new Vector3(3.6f, 1, 3.6f);
             floor.GetComponent<Renderer>().sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(
                 "Assets/GameAsset/Environment/Materials/CheckerGrid.mat");
             UnityEngine.Object.DestroyImmediate(floor.GetComponent<Collider>());
         }
+
+        public void SetGroundHeight(float height) => ground.position = Vector3.up * (height - .005f);
 
         public void Frame(Bounds bounds)
         {

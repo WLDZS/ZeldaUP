@@ -15,7 +15,7 @@
 .item-config-inspector .unity-base-field__label { min-width: 100px; }
 .item-config-inspector .unity-base-field__input { min-width: 0; }
 .item-config-heading { margin: 10px 0 6px; -unity-font-style: bold; }
-.item-config-module { flex-shrink: 0; margin-top: 6px; padding: 6px; border-width: 1px; border-color: var(--unity-colors-default-border); border-radius: 3px; }
+.item-config-module { flex-shrink: 0; margin-top: 6px; padding: 6px; border-width: 1px; border-color: var(--unity-colors-default-border); border-radius: 3px; background-color: var(--unity-colors-inspector_titlebar-background); }
 .item-config-module-heading { flex-direction: row; align-items: center; margin-bottom: 4px; }
 .item-config-module-heading > .unity-label { flex-grow: 1; }
 .item-config-note { white-space: normal; opacity: 0.7; margin: 2px 0 6px; }

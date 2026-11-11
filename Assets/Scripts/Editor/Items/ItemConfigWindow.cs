@@ -13,17 +13,16 @@ using Zelda.Simulation.Math;
 
 namespace Zelda.Editor.Items
 {
-    /// <summary>编辑共享物品的模块组合与独立武器定义，不创建运行时物品或修改场景。</summary>
+    /// <summary>编辑共享物品及其能力模块，不创建运行时物品或修改场景。</summary>
     public sealed class ItemConfigWindow : EditorWindow
     {
         private const string StylePath = "Assets/Scripts/Editor/Items/ItemConfigWindow.uss";
         [SerializeField] private ItemConfigDraft draft;
-        [SerializeField] private bool weaponMode, loaded, newDocument;
+        [SerializeField] private bool loaded, newDocument;
         [SerializeField] private bool previewEnabled = true;
         [SerializeField] private GameObject previewModel;
         [SerializeField] private string filePath = "", loadedText = "", savedJson = "", savedKey = "", search = "";
         private Dictionary<string, ItemConfigData> items = new(StringComparer.Ordinal);
-        private Dictionary<string, WeaponDefinitionData> weapons = new(StringComparer.Ordinal);
         private Dictionary<string, SkillGraphConfigData> graphs = new(StringComparer.Ordinal);
         private List<string> visibleKeys = new();
         private string libraryError = "";
@@ -32,7 +31,6 @@ namespace Zelda.Editor.Items
         private ScrollView inspector, validationScroll;
         private HelpBox validation;
         private Label heading;
-        private ToolbarToggle itemTab, weaponTab;
         private ToolbarToggle previewToggle;
         private TwoPaneSplitView previewSplit;
         private IMGUIContainer previewViewport;
@@ -40,7 +38,6 @@ namespace Zelda.Editor.Items
         private ItemConfigPreview preview;
         private bool? previewVisible;
         private string Key { get => draft.Key; set => draft.Key = value; }
-        private string Group => weaponMode ? "Weapons" : "Items";
 
         [MenuItem("Tools/Zelda/Item 配置")]
         public static void OpenWindow() => GetWindow<ItemConfigWindow>().Show();
@@ -48,7 +45,7 @@ namespace Zelda.Editor.Items
         public static void OpenItem(string itemKey)
         {
             var window = GetWindow<ItemConfigWindow>();
-            if (window.ConfirmSwitch()) { window.LoadLibrary(); window.LoadDocument(false, itemKey); }
+            if (window.ConfirmSwitch()) { window.LoadLibrary(); window.LoadDocument(itemKey); }
             window.Show();
         }
 
@@ -70,8 +67,9 @@ namespace Zelda.Editor.Items
             if (!loaded)
             {
                 string first = items.Keys.OrderBy(value => value, StringComparer.Ordinal).FirstOrDefault();
-                if (first == null) NewDocument(false, false); else LoadDocument(false, first);
+                if (first == null) NewDocument(false); else LoadDocument(first);
             }
+            else if (!hasUnsavedChanges && !string.IsNullOrEmpty(filePath)) LoadDocument(Key);
         }
 
         private void OnDisable()
@@ -118,7 +116,7 @@ namespace Zelda.Editor.Items
             libraryList.bindItem = (element, index) =>
             {
                 string key = visibleKeys[index];
-                string name = weaponMode ? weapons[key].DisplayName : items[key].DisplayName;
+                string name = items[key].DisplayName;
                 ((Label)element[0][0]).text = DisplayName(name, key);
                 ((Label)element[0][1]).text = key;
                 element.tooltip = key;
@@ -128,7 +126,7 @@ namespace Zelda.Editor.Items
                 if (refreshingList) return;
                 string key = selection.OfType<string>().FirstOrDefault();
                 if (key == null || key == Key) return;
-                if (ConfirmSwitch()) LoadDocument(weaponMode, key); else RefreshList();
+                if (ConfirmSwitch()) LoadDocument(key); else RefreshList();
             };
             library.Add(libraryList); columns.Add(library);
             previewSplit = new TwoPaneSplitView(1, 240, TwoPaneSplitViewOrientation.Vertical)
@@ -150,11 +148,6 @@ namespace Zelda.Editor.Items
         {
             var toolbar = new Toolbar(); toolbar.AddToClassList("item-config-toolbar");
             heading = new Label(); heading.AddToClassList("item-config-title"); toolbar.Add(heading);
-            itemTab = new ToolbarToggle { text = "物品" };
-            weaponTab = new ToolbarToggle { text = "武器定义" };
-            itemTab.RegisterValueChangedCallback(_ => SwitchMode(false));
-            weaponTab.RegisterValueChangedCallback(_ => SwitchMode(true));
-            toolbar.Add(itemTab); toolbar.Add(weaponTab);
             previewToggle = new ToolbarToggle { text = "预览", value = previewEnabled };
             previewToggle.RegisterValueChangedCallback(evt =>
             {
@@ -162,7 +155,7 @@ namespace Zelda.Editor.Items
                 if (!previewEnabled) ClosePreview();
                 RefreshPreview();
             }); toolbar.Add(previewToggle);
-            toolbar.Add(new ToolbarButton(() => NewDocument(weaponMode)) { text = "新建" });
+            toolbar.Add(new ToolbarButton(() => NewDocument()) { text = "新建" });
             toolbar.Add(new ToolbarButton(() => SaveDocument()) { text = "保存" });
             var more = new ToolbarMenu { text = "更多" };
             more.menu.AppendAction("重新载入", _ => ReloadDocument());
@@ -179,7 +172,7 @@ namespace Zelda.Editor.Items
             var model = new ObjectField("预览模型覆盖")
             {
                 objectType = typeof(GameObject), allowSceneObjects = false, value = previewModel,
-                tooltip = "仅用于当前窗口，不写入配置。留空时使用武器定义的装备预制体。"
+                tooltip = "仅用于当前窗口，不写入配置。留空时使用武器模块的装备预制体。"
             };
             model.AddToClassList("item-config-preview-field");
             model.RegisterValueChangedCallback(evt => { previewModel = evt.newValue as GameObject; RefreshPreview(); }); pane.Add(model);
@@ -200,11 +193,8 @@ namespace Zelda.Editor.Items
             var key = new TextField("Key") { value = Key, isDelayed = true, tooltip = "配置键对应文件名，保存后保持稳定。" };
             key.SetEnabled(string.IsNullOrEmpty(filePath));
             key.RegisterValueChangedCallback(evt => Edit("修改物品配置键", () => Key = evt.newValue, false)); inspector.Add(key);
-            AddText("显示名称", weaponMode ? draft.Weapon.DisplayName : draft.Item.DisplayName, value =>
-            {
-                if (weaponMode) draft.Weapon.DisplayName = value; else draft.Item.DisplayName = value;
-            });
-            if (weaponMode) CreateWeaponFields(); else CreateItemFields();
+            AddText(inspector, "显示名称", draft.Item.DisplayName, value => draft.Item.DisplayName = value);
+            CreateItemFields();
             RefreshStatus();
         }
 
@@ -217,7 +207,11 @@ namespace Zelda.Editor.Items
             {
                 string moduleType = type;
                 add.menu.AppendAction(ModuleName(type), _ => Edit("添加物品模块", () =>
-                    draft.Item.Modules.Add(new ItemModuleData { Type = moduleType })),
+                    draft.Item.Modules.Add(new ItemModuleData
+                    {
+                        Type = moduleType,
+                        Weapon = moduleType == "Weapon" ? new WeaponItemModuleData() : null
+                    })),
                     _ => draft.Item.Modules.Any(module => module.Type == moduleType)
                         ? DropdownMenuAction.Status.Disabled : DropdownMenuAction.Status.Normal);
             }
@@ -234,13 +228,9 @@ namespace Zelda.Editor.Items
                 box.Add(row);
                 if (module.Type == "Weapon")
                 {
-                    box.Add(Choice("武器 Key", module.WeaponKey, weapons.Keys,
-                        value => Edit("修改物品武器引用", () => module.WeaponKey = value)));
-                    var open = new Button(() =>
-                    {
-                        if (weapons.ContainsKey(module.WeaponKey ?? "") && ConfirmSwitch()) LoadDocument(true, module.WeaponKey);
-                    }) { text = "编辑武器定义" };
-                    open.SetEnabled(weapons.ContainsKey(module.WeaponKey ?? "")); box.Add(open);
+                    if (module.Weapon == null)
+                        box.Add(new HelpBox("缺少武器模块参数，请移除此模块后重新添加。", HelpBoxMessageType.Error));
+                    else CreateWeaponFields(box, module.Weapon);
                 }
                 else if (module.Type == "Pickup")
                 {
@@ -258,12 +248,18 @@ namespace Zelda.Editor.Items
             }
         }
 
-        private void CreateWeaponFields()
+        private void CreateWeaponFields(VisualElement container, WeaponItemModuleData weapon)
         {
-            var kind = new EnumField("武器类型", draft.Weapon.Kind);
-            kind.RegisterValueChangedCallback(evt => Edit("修改武器类型", () => draft.Weapon.Kind = (WeaponKind)evt.newValue, false));
-            inspector.Add(kind);
-            string prefabPath = AssetDatabase.GUIDToAssetPath(draft.Weapon.PrefabKey ?? "");
+            var kinds = new List<WeaponKind> { WeaponKind.OneHanded, WeaponKind.TwoHanded, WeaponKind.Spear };
+            string KindName(WeaponKind value) => value switch
+            {
+                WeaponKind.OneHanded => "单手武器", WeaponKind.TwoHanded => "双手武器", WeaponKind.Spear => "长枪", _ => value.ToString()
+            };
+            if (!kinds.Contains(weapon.Kind)) kinds.Add(weapon.Kind);
+            var kind = new PopupField<WeaponKind>("武器类型", kinds, kinds.IndexOf(weapon.Kind), KindName, KindName);
+            kind.RegisterValueChangedCallback(evt => Edit("修改武器类型", () => weapon.Kind = evt.newValue, false));
+            container.Add(kind);
+            string prefabPath = AssetDatabase.GUIDToAssetPath(weapon.PrefabKey ?? "");
             var prefab = new ObjectField("装备预制体")
             {
                 objectType = typeof(GameObject), allowSceneObjects = false,
@@ -272,30 +268,28 @@ namespace Zelda.Editor.Items
             prefab.RegisterValueChangedCallback(evt =>
             {
                 string path = AssetDatabase.GetAssetPath(evt.newValue);
-                Edit("修改武器预制体", () => draft.Weapon.PrefabKey = string.IsNullOrEmpty(path) ? "" : AssetDatabase.AssetPathToGUID(path));
-            }); inspector.Add(prefab);
-            AddText("Prefab GUID", draft.Weapon.PrefabKey, value => draft.Weapon.PrefabKey = value, true);
-            inspector.Add(Choice("连携图", draft.Weapon.SkillGraphKey, graphs.Keys,
-                value => Edit("修改武器连携图", () => draft.Weapon.SkillGraphKey = value, false)));
+                Edit("修改武器预制体", () => weapon.PrefabKey = string.IsNullOrEmpty(path) ? "" : AssetDatabase.AssetPathToGUID(path));
+            }); container.Add(prefab);
+            container.Add(Choice("连携图", weapon.SkillGraphKey, graphs.Keys,
+                value => Edit("修改武器连携图", () => weapon.SkillGraphKey = value, false)));
             var rate = new DoubleField("蓄力消耗倍率")
-                { value = Fix64.FromRaw(draft.Weapon.ChargeStaminaRateRaw).ToDouble(), isDelayed = true };
+                { value = Fix64.FromRaw(weapon.ChargeStaminaRateRaw).ToDouble(), isDelayed = true };
             rate.RegisterValueChangedCallback(evt =>
             {
                 try
                 {
                     long raw = Fix64.FromDecimal((decimal)evt.newValue).RawValue;
-                    Edit("修改武器蓄力消耗倍率", () => draft.Weapon.ChargeStaminaRateRaw = raw, false);
+                    Edit("修改武器蓄力消耗倍率", () => weapon.ChargeStaminaRateRaw = raw, false);
                 }
                 catch (Exception error) { rate.SetValueWithoutNotify(evt.previousValue); ShowError(error.Message); }
-            }); inspector.Add(rate);
-            AddNote("预制体以 GUID 保存，连携图决定武器动作。此处维护武器定义，物品通过武器 Key 引用它。");
+            }); container.Add(rate);
         }
 
-        private void AddText(string label, string value, Action<string> assign, bool refresh = false)
+        private void AddText(VisualElement container, string label, string value, Action<string> assign, bool refresh = false)
         {
             var field = new TextField(label) { value = value ?? "", isDelayed = true };
             field.RegisterValueChangedCallback(evt => Edit("修改" + label, () => assign(evt.newValue), refresh));
-            inspector.Add(field);
+            container.Add(field);
         }
 
         private void AddNote(string text)
@@ -324,10 +318,9 @@ namespace Zelda.Editor.Items
         private void RefreshList()
         {
             if (libraryList == null) return;
-            IEnumerable<string> keys = weaponMode ? weapons.Keys : items.Keys;
-            visibleKeys = keys.Where(key =>
+            visibleKeys = items.Keys.Where(key =>
                 key.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0
-                || (weaponMode ? weapons[key].DisplayName : items[key].DisplayName)?.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
+                || items[key].DisplayName?.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
                 .OrderBy(key => key, StringComparer.Ordinal).ToList();
             refreshingList = true;
             libraryList.itemsSource = visibleKeys; libraryList.Rebuild();
@@ -340,9 +333,8 @@ namespace Zelda.Editor.Items
         {
             hasUnsavedChanges = newDocument || ConfigJson() != savedJson || Key != savedKey;
             if (heading == null) return;
-            string name = weaponMode ? draft.Weapon.DisplayName : draft.Item.DisplayName;
+            string name = draft.Item.DisplayName;
             heading.text = DisplayName(name, Key) + (hasUnsavedChanges ? " *" : ""); heading.tooltip = filePath;
-            itemTab.SetValueWithoutNotify(!weaponMode); weaponTab.SetValueWithoutNotify(weaponMode);
             ShowError(ValidateDocument());
             RefreshPreview();
         }
@@ -359,9 +351,8 @@ namespace Zelda.Editor.Items
                 }
                 SkillConfigFiles.ValidateKey(Key);
                 var allItems = new Dictionary<string, ItemConfigData>(items, StringComparer.Ordinal);
-                var allWeapons = new Dictionary<string, WeaponDefinitionData>(weapons, StringComparer.Ordinal);
-                if (weaponMode) allWeapons[Key] = draft.Weapon; else allItems[Key] = draft.Item;
-                var library = ItemConfigFiles.BuildLibrary(allItems, allWeapons);
+                allItems[Key] = draft.Item;
+                var library = ItemConfigFiles.BuildLibrary(allItems);
                 ItemConfigFiles.ValidateActorItems(SkillConfigFiles.LoadActors().Values, library);
                 return "";
             }
@@ -379,49 +370,38 @@ namespace Zelda.Editor.Items
         {
             try
             {
-                var nextItems = ItemConfigFiles.LoadItems(); var nextWeapons = ItemConfigFiles.LoadWeapons();
+                var nextItems = ItemConfigFiles.LoadItems();
                 var nextGraphs = SkillConfigFiles.LoadGraphs();
-                items = nextItems; weapons = nextWeapons; graphs = nextGraphs; libraryError = "";
+                items = nextItems; graphs = nextGraphs; libraryError = "";
             }
             catch (Exception error) { libraryError = "读取物品库失败：" + error.Message; }
         }
 
-        private void SwitchMode(bool nextWeaponMode)
-        {
-            if (weaponMode == nextWeaponMode || !ConfirmSwitch()) { RefreshStatus(); return; }
-            LoadLibrary();
-            IEnumerable<string> keys = nextWeaponMode ? weapons.Keys : items.Keys;
-            string first = keys.OrderBy(value => value, StringComparer.Ordinal).FirstOrDefault();
-            if (first == null) NewDocument(nextWeaponMode, false); else LoadDocument(nextWeaponMode, first);
-        }
-
-        private void LoadDocument(bool isWeapon, string key)
+        private void LoadDocument(string key)
         {
             try
             {
                 SkillConfigFiles.ValidateKey(key);
-                string path = Path.Combine(isWeapon ? ItemConfigFiles.WeaponsDirectory : ItemConfigFiles.ItemsDirectory, key + ".json");
+                string path = Path.Combine(ItemConfigFiles.ItemsDirectory, key + ".json");
                 string text = File.ReadAllText(path);
-                var item = isWeapon ? null : JsonUtility.FromJson<ItemConfigData>(text);
-                var weapon = isWeapon ? JsonUtility.FromJson<WeaponDefinitionData>(text) : null;
-                if (isWeapon ? weapon == null : item?.Modules == null || item.Modules.Any(module => module == null))
-                    throw new InvalidDataException("配置缺少完整的物品模块列表或武器定义。");
+                var item = JsonUtility.FromJson<ItemConfigData>(text);
+                if (item?.Modules == null || item.Modules.Any(module => module == null))
+                    throw new InvalidDataException("配置缺少完整的物品模块列表。");
                 ClosePreview();
-                Undo.ClearUndo(draft); weaponMode = isWeapon; Key = key; filePath = path; loadedText = text;
-                if (isWeapon) draft.Weapon = weapon; else draft.Item = item;
+                Undo.ClearUndo(draft); Key = key; filePath = path; loadedText = text;
+                draft.Item = item;
                 loaded = true; SaveBaseline(); RefreshPanel();
             }
             catch (Exception error) { RefreshList(); ShowError("打开失败：" + error.Message); }
         }
 
-        private void NewDocument(bool isWeapon, bool confirm = true)
+        private void NewDocument(bool confirm = true)
         {
             if (confirm && !ConfirmSwitch()) return;
             ClosePreview();
-            Undo.ClearUndo(draft); weaponMode = isWeapon; filePath = ""; loadedText = "";
-            Key = UniqueKey(isWeapon ? "new_weapon" : "new_item", isWeapon ? weapons.Keys : items.Keys);
-            if (isWeapon) draft.Weapon = new WeaponDefinitionData { DisplayName = "新武器" };
-            else draft.Item = new ItemConfigData { DisplayName = "新物品" };
+            Undo.ClearUndo(draft); filePath = ""; loadedText = "";
+            Key = UniqueKey("new_item", items.Keys);
+            draft.Item = new ItemConfigData { DisplayName = "新物品" };
             loaded = true; SaveBaseline(true); RefreshPanel();
         }
 
@@ -429,7 +409,7 @@ namespace Zelda.Editor.Items
         {
             ClosePreview();
             Undo.ClearUndo(draft);
-            Key = UniqueKey(Key + "_copy", weaponMode ? weapons.Keys : items.Keys);
+            Key = UniqueKey(Key + "_copy", items.Keys);
             filePath = ""; loadedText = "";
             SaveBaseline(true);
             RefreshPanel();
@@ -442,13 +422,13 @@ namespace Zelda.Editor.Items
                 LoadLibrary();
                 string error = ValidateDocument();
                 if (!string.IsNullOrEmpty(error)) throw new InvalidDataException(error);
-                string directory = weaponMode ? ItemConfigFiles.WeaponsDirectory : ItemConfigFiles.ItemsDirectory;
+                string directory = ItemConfigFiles.ItemsDirectory;
                 string path = Path.Combine(directory, Key + ".json");
                 if (string.IsNullOrEmpty(filePath) && File.Exists(path)) throw new IOException("此配置键已经存在，请使用其他 Key。");
                 string text = ConfigJson(true) + "\n";
                 Directory.CreateDirectory(directory); File.WriteAllText(path, text);
                 filePath = path; loadedText = text; SaveBaseline();
-                AssetDatabase.ImportAsset(ConfigBuildProcessor.AssetDirectory + "/" + Group + "/" + Key + ".json");
+                AssetDatabase.ImportAsset(ConfigBuildProcessor.AssetDirectory + "/Items/" + Key + ".json");
                 LoadLibrary(); RefreshPanel(); return true;
             }
             catch (Exception error) { ShowError("保存失败：" + error.Message); return false; }
@@ -465,14 +445,14 @@ namespace Zelda.Editor.Items
         {
             if (!ConfirmSwitch()) return;
             LoadLibrary();
-            if (!string.IsNullOrEmpty(filePath)) LoadDocument(weaponMode, Key); else NewDocument(weaponMode, false);
+            if (!string.IsNullOrEmpty(filePath)) LoadDocument(Key); else NewDocument(false);
         }
 
         private void SaveBaseline(bool needsSave = false)
         {
             savedJson = ConfigJson(); savedKey = Key; newDocument = needsSave; hasUnsavedChanges = needsSave;
         }
-        private string ConfigJson(bool pretty = false) => weaponMode ? JsonUtility.ToJson(draft.Weapon, pretty) : JsonUtility.ToJson(draft.Item, pretty);
+        private string ConfigJson(bool pretty = false) => JsonUtility.ToJson(draft.Item, pretty);
         private static string DisplayName(string name, string key) => string.IsNullOrWhiteSpace(name) ? key : name;
         private static string ModuleName(string type) => type == "Pickup" ? "可拾取" : type == "Weapon" ? "武器" : type;
 
@@ -500,12 +480,7 @@ namespace Zelda.Editor.Items
                 GameObject asset = previewModel;
                 if (asset == null)
                 {
-                    string guid = weaponMode ? draft.Weapon.PrefabKey : "";
-                    if (!weaponMode)
-                    {
-                        string weaponKey = draft.Item.Modules.FirstOrDefault(module => module.Type == "Weapon")?.WeaponKey;
-                        if (weaponKey != null && weapons.TryGetValue(weaponKey, out var weapon)) guid = weapon.PrefabKey;
-                    }
+                    string guid = draft.Item.Modules.FirstOrDefault(module => module.Type == "Weapon")?.Weapon?.PrefabKey;
                     string path = AssetDatabase.GUIDToAssetPath(guid ?? "");
                     asset = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 }
@@ -538,8 +513,7 @@ namespace Zelda.Editor.Items
         public override void DiscardChanges()
         {
             Undo.ClearUndo(draft); Key = savedKey; newDocument = false;
-            if (weaponMode) draft.Weapon = JsonUtility.FromJson<WeaponDefinitionData>(savedJson);
-            else draft.Item = JsonUtility.FromJson<ItemConfigData>(savedJson);
+            draft.Item = JsonUtility.FromJson<ItemConfigData>(savedJson);
             RefreshPanel(); base.DiscardChanges();
         }
     }

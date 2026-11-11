@@ -21,7 +21,7 @@ Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码。
   Components/ GameCompBase、ActorCompSet 与 CompFactory 保留在根目录。
     Interface/ IActorComp、IConfigurableComp 与 ISnapshotComp。
     Attribute/ ActorCompAttribute。
-    Common/   TransformComp、MoveComp、PrefabComp、SkillComp、WeaponComp、WeaponPickupComp 与 CombatStateComp。
+    Common/   TransformComp、MoveComp、PrefabComp、SkillComp、WeaponComp、ItemComp、InventoryComp 与 CombatStateComp。
     Player/   PlayerComp、PlayerMoveComp、PlayerSkillComp、InputStateComp 与 PlayerMoveState。
     Physics/  BoxColliderComp、CapsuleColliderComp 与 CharacterControllerComp。
   Configs/    根目录保留 ActorConfig、CompConfig 与 ConfigFingerprint，负责装配配置及配置指纹，不保存运行时实例。
@@ -291,17 +291,17 @@ Editor/：仅编辑器使用的工具。
   Tools/Zelda/Skill 配置：左侧搜索技能与连携图；技能工作区编辑总时长、添加/排序动画、命中、武器姿态与移动模块和拖动 Tick 窗口；连携工作区拖入技能创建节点，连接端口配置输入、窗口、条件和优先级。连携图以网格为背景，中键自由平移，滚轮围绕鼠标位置缩放；视图变换不修改节点位置，也不会标记配置未保存。节点可配置头尾，单节点可同时是头和尾；“整理链条”按头节点分行，可撤销，“框选全部”仅调整视角。每条转换有独立输出端口，拖动已有端口会重连。节点底部“完成”下拉框及右侧“完成后前往”可选择空闲或技能节点，也可拖动完成端口设置目标；指向技能时自动启动新的执行并显示完成连线，指向空闲时保留紧凑引用。跨链入口选中来源时显示完成连线，输入转换选中时显示对应连线；头尾和独立链归属规则同样约束完成路径。
   配置 Key 是文件名，已保存后保持稳定；“复制为新配置”创建另一个 Key。保存写入共享包 Skills/SkillGraphs/HitDetectors，完整库校验通过才落盘。当前文件在外部被修改时拒绝覆盖；窗口支持 Undo/Redo 与未保存切换提示。
   Skill 窗口底部校验提示保留完整内容高度，不参与主工作区的压缩；中央模块与时间轴、右侧属性各自滚动。
-  Skill 库可按全部类型、角色通用、单手武器、双手武器、长枪和未分类筛选，并与中文名称/Key搜索取交集；计数显示当前与总技能/图数。类别从武器定义Kind→SkillGraphKey→节点SkillKey和角色直接受击技能引用推导，共享技能去重且可归属多个类别，不移动JSON目录。筛选只改列表，不切换当前文档或丢弃草稿；新建未引用配置归未分类。
+  Skill 库可按全部类型、角色通用、单手武器、双手武器、长枪和未分类筛选，并与中文名称/Key搜索取交集；计数显示当前与总技能/图数。类别从物品武器模块Kind→SkillGraphKey→节点SkillKey和角色直接受击技能引用推导，共享技能去重且可归属多个类别，不移动JSON目录。筛选只改列表，不切换当前文档或丢弃草稿；新建未引用配置归未分类。
   技能、图节点及图的DisplayName统一使用中文，内部Key保留；当前已实现的大师剑与普通单手武器共用one_handed的28个技能，通用动作显示“单手剑”，装备模型/刀光/音效仍分别配置。工具栏空间不足时换行，搜索与库标题不被纵向压缩。外部修改或删除文档后，干净窗口刷新到现有配置；未保存草稿保留，避免继续编辑已删除的旧图。
   连携图默认连线细淡，选节点突出其入边/出边，选转换突出对应一条；相关线后绘制，箭头随缩放适度缩小。前向曲线水平出入端口，回连/自连从源目标框外绕行，绘制和点击命中复用同一多段路径；不自动移动节点，也不做全图避障。
-  技能 Hit 模块选择可复用检测器；检测器窗口编辑模型挂点、局部变换及 Box/Sphere/Capsule 形状。Skill 与检测器窗口通过 PreviewRenderUtility 内嵌预览模型和范围，可旋转、平移、缩放和框选，无需切换 SceneView 舞台。“烘焙判定轨迹”先保存当前文档，再将该角色可装备武器的全部连携图及角色独立受击技能按64 Tick采样到共享 HitTracks/*.json 与 AnchorTracks/*.json；角色不用初始图也能烘焙。武器图从共享 WeaponPickup 定义收集，不要求角色配置维护第二份清单。结果供两端确定性命中与受击查询使用，不生成刀光特效。进入 Play/构建前只检查来源签名，不自动重建；模型、动画、技能或检测器变化后需手动重烘。当前整份技能配置及武器图参与签名，只改音效等模块也会使签名过期。
+  技能 Hit 模块选择可复用检测器；检测器窗口编辑模型挂点、局部变换及 Box/Sphere/Capsule 形状。Skill 与检测器窗口通过 PreviewRenderUtility 内嵌预览模型和范围，可旋转、平移、缩放和框选，无需切换 SceneView 舞台。“烘焙判定轨迹”先保存当前文档，再将该角色可装备武器的全部连携图及角色独立受击技能按64 Tick采样到共享 HitTracks/*.json 与 AnchorTracks/*.json；角色不用初始图也能烘焙。武器图从共享 Item 的 Weapon 模块收集，不要求角色配置维护第二份清单。结果供两端确定性命中与受击查询使用，不生成刀光特效。进入 Play/构建前只检查来源签名，不自动重建；模型、动画、技能或检测器变化后需手动重烘。当前整份技能配置及武器图参与签名，只改音效等模块也会使签名过期。
   2026-11-10 Vfx 时间轴统一为完整播放范围：[StartTick,EndTick) 包含资源播放和消退，预览与 ActorCueView 均在 End 清除。60 段一次性粒子及16段刀光已迁移；刀光发射截止由完整范围扣除 TrailLifetime 推导，尾衰不在条带外继续。普通粒子按轨道年龄和固定实例 seed 求值，回滚重采样；命中火花与 Audio 独立事件不受此范围规则影响。SkillVfxWindow 在选择一次性粒子资源时采样实际粒子覆盖时间填充 End；手动结束点可裁短。正式 build_melee_cue_plan.py 与 ModulePatchPlan 的 vfxWindowSemanticsVersion=2 保持同步；历史配置重建脚本会恢复旧图，不用于当前工程重建。
   Skill预览按WeaponKind选择角色预览引用：单手沿用强化大师剑，双手/枪分别使用LinkTwoHandedSkillPreview、LinkSpearSkillPreview及对应A_Pose持有参考。类型从武器图的技能归属读取，不按Key前缀；配置GUID按工程记忆，缺失时恢复正式来源。PreviewOnly配置仅用于查看，Bake会转到同Actor唯一正式来源（原LinkSkillPreview保留全部武器挂载），避免覆盖完整命中/受击轨迹。当前Tools/Zelda仅保留Actor配置、Skill配置、弱网模拟，资源重建函数无常驻菜单。
   Audio时间轴统一为完整播放范围：End按实际clip长度/Pitch及装备、速度变体取最大范围，可跨出动作Duration，尺宽／预览时钟覆盖尾部并标注动作结束，角色保持末姿态。音频开始提示携带明确PlaybackWindowTicks与Loop，ActorCueView按显示游标处理起止；跨技能保留显式尾部，到End停止，独立命中／死亡／PlayLocal不受当前动作结束截断。音频状态不进快照，Cue窗口字段不是协议字段。scripts/asset_extraction/audio_windows.py消费Unity导出的output/Link/AudioWindowDurations.json；元数据及两份ModulePatchPlan已同步到Effects/Link/Metadata，缺失metadata不猜测一Tick。
   两个窗口显式选择 SkillPreviewProfile，包含 Actor 配置、模型 Prefab、CharacterAnimSet 和可选外部武器 Prefab/类型/持武器/收纳骨骼路径与初始姿态；外部武器只在隔离预览中生成，按动画绑定的武器类型显示，角色预制体无需预埋。通过 Assets/Create/Zelda/技能预览配置 创建，现有配置位于 Assets/Editor/SkillPreviewProfiles。预览不默认查找 Player.json、不读取 PlayerAnimView 私有字段，也不因存在 Hit 模块就猜测持武器状态；Weapon 模块覆盖配置中的初始姿态。通用模型无需玩家脚本。
   主 Skill 窗口按 64 Tick 播放、暂停、逐 Tick，或拖动主时间轴游标；未保存的检测器字段修改即时刷新预览。预览配置属于 Unity 编辑器资源，不进入共享 JSON/配置指纹；游标和选中的预览配置属于窗口状态。Move 预览复用 MoveModuleConfig.GetSpeed，沿初始朝向积分，不模拟地形或输入转向；运行时不读取 Unity 骨骼。
   节点位置仅存本机 EditorPrefs，不进入共享 JSON/指纹，布局不会随 Git 分享；只改布局保存不会重排 JSON。修改配置后须重新加载两端，运行中不会热替换 SkillLibrary。
-  Actor 配置的 SkillComp 不配置初始连携图；WeaponPickup 定义选择武器图并可跳转编辑。CombatStateComp 配置生命、体力及 HitSkillKey/LaunchSkillKey/GetUpSkillKey，空手也通过 SkillComp.TryInterruptSkill 直接受击，击飞接地完成后交接起身；装卸武器图不取消角色独立受击。普通受击为48Tick的hit_light，进度及后续技能由SkillComp快照保存；生命、体力、伤害和击飞均由共享逻辑处理。
+  Actor 配置的 SkillComp 不配置初始连携图；Item 的 Weapon 模块配置武器图。CombatStateComp 配置生命、体力及 HitSkillKey/LaunchSkillKey/GetUpSkillKey，空手也通过 SkillComp.TryInterruptSkill 直接受击，击飞接地完成后交接起身；装卸武器图不取消角色独立受击。普通受击为48Tick的hit_light，进度及后续技能由SkillComp快照保存；生命、体力、伤害和击飞均由共享逻辑处理。
   模拟层已有 Math/Fix64.cs 定点数、Math/FixVector3.cs 三维向量和 Actors 分层类型。
   已接入玩家命令同步、组件状态快照，以及纯定点胶囊角色控制器与静态 Box 碰撞。
   物理使用方式、边界和预览入口见 Simulation/Physics/README.txt。
@@ -495,7 +495,9 @@ Actor 配置面板
   Unity 菜单 Tools/Zelda/Actor 配置，界面由 Editor/Configs/ActorConfigWindow.cs 的 CreateGUI 创建。
   使用 UI Toolkit 原生编辑器控件，继承编辑器主题；同目录 ActorConfigWindow.uss 负责布局、间距与分栏尺寸。
   使用可拖动的三栏布局：左侧配置文件列表，中间组件列表，右侧选中组件的参数区；列表采用原生选中样式。
-  左侧支持搜索和切换配置；组件按基础数据、输入与动作、技能执行、移动与物理、战斗交互分为固定顺序的折叠簇，仅允许簇内拖动。各簇共用外层滚动区域，新增菜单同样按簇归类。
+  左侧 Actor 库按角色、单手武器、双手武器、长枪、其他物品、场景物件和其他 Actor 折叠分簇；隐藏空簇并显示当前搜索结果数量。角色由玩家/角色控制器组件识别，场景物件由盒碰撞体识别，武器沿 ItemComp.ItemKey → 物品 Weapon 模块.Kind 分类，不按文件名前缀猜测。
+  地面武器列表和顶栏复用物品的中文 DisplayName，缺省时回退 Actor 文件名；支持中文显示名和英文配置 Key 搜索，悬停保留原路径。分类只读展示元数据，缺失或损坏的定义回退显示，不改配置键、文件名、JSON 或联机指纹。
+  组件按基础数据、输入与动作、技能执行、移动与物理、战斗交互分为固定顺序的折叠簇，仅显示当前Actor有组件的簇，增删与Undo/Redo后同步显隐，仅允许簇内拖动。Actor 簇与组件簇各自共用外层滚动区域，组件新增菜单同样按簇归类。
   右上角保存；更多菜单提供另存为、复制 JSON 和显示文件位置。类名与路径放在悬停提示中。
   默认保存目录 LockstepServer/shared/Resources/Configs/Actors；Player.json 是通过面板保存的玩家配置示例。
   顶栏“Actor 类型”选择已注册的 ClassName；Player 是配置文件名，GameActor 是实例类名。
@@ -666,12 +668,13 @@ Link 衣袖表现
   目前辅助角分解、曲线合成及动态骨旋转采用经过动作检查的移植公式，MagicCloth 约束也与 Havok 不同；此实现不代表原版完整求解器。当前验证覆盖 Idle、跑步、转向、起跳与落地的抽样姿态，以及对象禁用、重新启用和位置朝向变化；没有验证安卓真机或所有动作。
 
 物品配置与模型预览
-  Tools/Zelda/Item 配置使用UI Toolkit编辑物品和独立武器定义。物品添加可拾取/武器模块，WeaponKey选择独立武器库；同类型模块最多一个，没有技能时间轴。武器定义维护装备Prefab GUID、Kind、SkillGraphKey和蓄力倍率。保存前检查全库引用、地面Actor的ItemKey及装备Prefab所需EquippedWeaponView；外部修改当前JSON时拒绝覆盖。新建、复制、搜索、Undo/Redo与未保存切换保护沿用现有编辑器约定。
+  Tools/Zelda/Item 配置使用UI Toolkit编辑物品及其能力模块，只有物品库，没有独立武器定义页或Weapons配置库。武器模块直接维护类型、装备预制体、连携图和蓄力倍率；同类型模块最多一个，没有技能时间轴。预制体通过ObjectField选择，保存时自动转换为PrefabKey GUID，不暴露手填GUID输入。保存前检查全库引用、地面Actor的ItemKey及装备Prefab所需EquippedWeaponView；外部修改当前JSON时拒绝覆盖。新建、复制、搜索、Undo/Redo与未保存切换保护沿用现有编辑器约定。
   可拾取模块的“拾取音效 Key”配置成功提示，留空无声；现有六武器使用item.pickup。键盘E和触屏经同一InteractSequence结算，成功入包后等待权威确认，再由SkillCuePlayback→ActorCueView→CuePlayer播放；空按、失败或被他人先取不会播放，回滚重演不重复播。
   LinkCueLibrary的item.pickup绑定原SYS_ItemGet_Common，事件Volume=.15、Pitch=1、SpatialBlend=0、LocalOnly=true，仅本地受控角色播放完整一次；AudioChannel留空，连续拾取保留各自尾音，不替换人声/武器频道。新增CueBinding字段默认保留旧条目的公共3D行为。
   显式Zelda.Editor.Items.PickupAudioSetup.Build()从工作区output/PickupAudio/UnityImportPlan.json绑定已导入录音，不重新提取、导入WAV或改场景；仅更新该Cue条目，并输出GameAsset/Audio/Pickup/Metadata/PlaybackBinding.json。源录音与事件增益已核对，原版最终总线混音未还原；当前简化拾取没有Get动作，不无条件叠加Player.Get动作声音。
-  预览按物品WeaponKey自动加载装备模型，武器定义页直接预览当前Prefab；支持旋转、中键平移、滚轮缩放和框选。无武器模块时可指定窗口级预览模型覆盖，该选择不写入共享JSON。PreviewRenderUtility使用隔离场景，禁用预览对象的逻辑、物理、声音和粒子；切换/关闭/Play/重载释放临时模型和预览资源。未修改当前游戏场景。
-  共享源为LockstepServer/shared/Resources/Configs/Items与Weapons；进入Play/构建检查引用并更新PrefabCatalog，不自动保存面板草稿或重建动作资源。Item/Weapon定义变化会使判定轨迹来源签名过期，需显式烘焙判定轨迹；物品配置保存不热改已创建的世界，联机需重新加载两端配套配置。
+  模块卡片使用编辑器Inspector标题区域底色，与内部按钮/选择框的原生底色区分；边框使用原生默认边框，不给卡片增加按钮状态。预览直接按物品Weapon模块的PrefabKey自动加载装备模型；支持旋转、中键平移、滚轮缩放和框选。无武器模块时可指定窗口级预览模型覆盖，该选择不写入共享JSON。PreviewRenderUtility使用隔离场景，禁用预览对象的逻辑、物理、声音和粒子；切换/关闭/Play/重载释放临时模型和预览资源。未修改当前游戏场景。
+  Item与Actor地面物品预览统一调用ModelPreviewViewport.SetGroundHeight，将棋盘移到各自可见包围盒最低点下方5毫米，保留模型、包围盒与碰撞/Handles原坐标。清空Item模型、Actor切回非物品时恢复默认地面；Frame只负责相机框选，Skill预览沿用默认地面。装备预制体的握持原点与收纳偏移不变。
+  共享源为LockstepServer/shared/Resources/Configs/Items，武器参数内联Modules中的Weapon对象；进入Play/构建检查引用并更新PrefabCatalog，不自动保存面板草稿或重建动作资源。物品与模块配置变化会使判定轨迹来源签名过期，需显式烘焙判定轨迹；物品配置保存不热改已创建的世界，联机需重新加载两端配套配置。
 
 体力配置与显示
   沿用MobileControls→CombatHud→StaminaBar本地细条，不新增第二套HUD。读取共享Stamina/MaxStamina/IsStaminaExhausted；初始满值隐藏，消耗和恢复显示，耗尽暖色直到回满，回满停留0.7秒后淡出。

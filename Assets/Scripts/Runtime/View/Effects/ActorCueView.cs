@@ -30,7 +30,7 @@ public sealed class ActorCueView : ActorView, IResettableActorView, IDisposable
 
     private CueBinding FindBinding(string key)
     {
-        string equipmentKey = Timeline != null ? Timeline.Current.WeaponKey : Actor?.Components.Get<WeaponComp>()?.Equipped?.Key;
+        string equipmentKey = Timeline != null ? Timeline.Current.WeaponKey : Actor?.Components.Get<WeaponComp>()?.EquippedItem?.Config.Key;
         var velocity = Timeline != null ? Timeline.Current.Velocity : default;
         if (Timeline == null && Actor?.Components.Get<PlayerMoveComp>() is PlayerMoveComp movement)
             velocity = new Vector3(movement.Velocity.X.ToFloat(), 0f, movement.Velocity.Z.ToFloat());

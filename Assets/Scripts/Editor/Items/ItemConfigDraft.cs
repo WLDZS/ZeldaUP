@@ -8,6 +8,5 @@ namespace Zelda.Editor.Items
     {
         public string Key = "";
         public ItemConfigData Item = new();
-        public WeaponDefinitionData Weapon = new();
     }
 }

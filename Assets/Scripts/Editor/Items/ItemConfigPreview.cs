@@ -18,6 +18,7 @@ namespace Zelda.Editor.Items
             if (prefab == asset && !force) return;
             if (model != null) UnityEngine.Object.DestroyImmediate(model);
             prefab = asset; model = null;
+            viewport.SetGroundHeight(0f);
             Status = "未指定可预览模型。";
             if (asset == null) return;
             try
@@ -39,6 +40,7 @@ namespace Zelda.Editor.Items
                     if (found) bounds.Encapsulate(renderer.bounds); else { bounds = renderer.bounds; found = true; }
                 }
                 if (!found) bounds = new Bounds(model.transform.position, Vector3.one);
+                viewport.SetGroundHeight(bounds.min.y);
                 FrameModel();
                 Status = found ? asset.name + " · 静态模型预览" : "模型没有可见 Renderer。";
             }

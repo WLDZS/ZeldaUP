@@ -34,9 +34,9 @@ namespace Zelda.Editor.Catalogs
                     prefabs[key] = prefab;
                 }
             }
-            foreach (var entry in ItemConfigFiles.LoadWeapons().OrderBy(entry => entry.Key, StringComparer.Ordinal))
+            foreach (var entry in ItemConfigFiles.LoadItems().OrderBy(entry => entry.Key, StringComparer.Ordinal))
+            foreach (var weapon in entry.Value.ToConfig(entry.Key).Modules.OfType<WeaponItemModuleConfig>())
             {
-                var weapon = entry.Value.ToConfig(entry.Key);
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(weapon.PrefabKey));
                 if (prefab == null || !PrefabUtility.IsPartOfPrefabAsset(prefab))
                     throw new InvalidOperationException($"武器 {entry.Key} 的装备预制体不存在，请在 Item 配置面板重新选择：{weapon.PrefabKey}");

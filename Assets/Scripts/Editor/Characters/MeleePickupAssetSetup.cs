@@ -8,6 +8,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Zelda.Editor.Catalogs;
+using Zelda.Editor.Items;
 using Zelda.Editor.Skills;
 using Zelda.Simulation.Configs;
 
@@ -244,16 +245,16 @@ namespace Zelda.Editor.Characters
         {
             string directory = ConfigBuildProcessor.ConfigDirectory;
             Directory.CreateDirectory(Path.Combine(directory, "Items"));
-            Directory.CreateDirectory(Path.Combine(directory, "Weapons"));
+            var existingItems = ItemConfigFiles.LoadItems();
             foreach (var row in weapons)
             {
                 string key = (string)row["key"];
-                Write(Path.Combine(directory, "Weapons/" + key + ".json"), Definition(row));
                 Write(Path.Combine(directory, "Items/" + key + ".json"), new JObject
                 {
-                    ["DisplayName"] = key,
+                    ["DisplayName"] = existingItems.TryGetValue(key, out var item) && !string.IsNullOrWhiteSpace(item.DisplayName)
+                        ? item.DisplayName : key,
                     ["Modules"] = new JArray(new JObject { ["Type"] = "Pickup", ["AudioKey"] = "item.pickup" },
-                        new JObject { ["Type"] = "Weapon", ["WeaponKey"] = key })
+                        WeaponModule(row))
                 });
                 var actor = new JObject { ["ClassName"] = "GameActor", ["Components"] = new JArray(
                     new JObject { ["Type"] = "TransformComp" },
@@ -343,10 +344,16 @@ namespace Zelda.Editor.Characters
             return instance;
         }
 
-        private static JObject Definition(JObject row) => new JObject { ["DisplayName"] = row["key"].DeepClone(),
-            ["Kind"] = row["kind"].DeepClone(), ["PrefabKey"] = row["sourceGuid"].DeepClone(),
-            ["ChargeStaminaRateRaw"] = Scale,
-            ["SkillGraphKey"] = (int)row["kind"] switch { 0 => "one_handed", 1 => "two_handed", 2 => "spear", _ => throw new InvalidDataException("未知武器类型。") } };
+        private static JObject WeaponModule(JObject row) => new JObject
+        {
+            ["Type"] = "Weapon",
+            ["Weapon"] = new JObject
+            {
+                ["Kind"] = row["kind"].DeepClone(), ["PrefabKey"] = row["sourceGuid"].DeepClone(),
+                ["ChargeStaminaRateRaw"] = Scale,
+                ["SkillGraphKey"] = (int)row["kind"] switch { 0 => "one_handed", 1 => "two_handed", 2 => "spear", _ => throw new InvalidDataException("未知武器类型。") }
+            }
+        };
         private static Transform Unique(Transform root, string name) =>
             root.GetComponentsInChildren<Transform>(true).Single(t => t.name == name);
         private static GameObject Source(JObject row, string pathKey, string guidKey)

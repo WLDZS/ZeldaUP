@@ -13,31 +13,27 @@ using Zelda.Simulation.Skills;
 
 namespace Zelda.Editor.Items
 {
-    /// <summary>物品与武器定义的共享 JSON 入口；配置键使用无扩展名的文件名。</summary>
+    /// <summary>物品及其模块的共享 JSON 入口；配置键使用无扩展名的文件名。</summary>
     public static class ItemConfigFiles
     {
         public static string ItemsDirectory => Path.Combine(ConfigBuildProcessor.ConfigDirectory, "Items");
-        public static string WeaponsDirectory => Path.Combine(ConfigBuildProcessor.ConfigDirectory, "Weapons");
 
         public static Dictionary<string, ItemConfigData> LoadItems() => Load<ItemConfigData>(ItemsDirectory);
-        public static Dictionary<string, WeaponDefinitionData> LoadWeapons() => Load<WeaponDefinitionData>(WeaponsDirectory);
         public static ItemLibrary LoadLibrary(SkillLibrary skills = null) => BuildLibrary(skills: skills);
 
-        public static ItemLibrary BuildLibrary(IDictionary<string, ItemConfigData> items = null,
-            IDictionary<string, WeaponDefinitionData> weapons = null, SkillLibrary skills = null)
+        public static ItemLibrary BuildLibrary(IDictionary<string, ItemConfigData> items = null, SkillLibrary skills = null)
         {
             items ??= LoadItems();
-            weapons ??= LoadWeapons();
             skills ??= SkillConfigFiles.BuildLibrary(SkillConfigFiles.LoadSkills(), SkillConfigFiles.LoadGraphs());
             foreach (string key in items.Keys) SkillConfigFiles.ValidateKey(key);
-            foreach (string key in weapons.Keys) SkillConfigFiles.ValidateKey(key);
-            ValidateAssets(weapons.Values);
-            return new ItemLibrary(
+            var library = new ItemLibrary(
                 items.OrderBy(entry => entry.Key, StringComparer.Ordinal).Select(entry => entry.Value.ToConfig(entry.Key)),
-                weapons.OrderBy(entry => entry.Key, StringComparer.Ordinal).Select(entry => entry.Value.ToConfig(entry.Key)), skills);
+                skills);
+            ValidateAssets(library.Configs.Values.SelectMany(item => item.Modules).OfType<WeaponItemModuleConfig>());
+            return library;
         }
 
-        public static void ValidateAssets(IEnumerable<WeaponDefinitionData> weapons)
+        public static void ValidateAssets(IEnumerable<WeaponItemModuleConfig> weapons)
         {
             foreach (var weapon in weapons)
             {

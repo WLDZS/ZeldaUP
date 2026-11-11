@@ -60,9 +60,9 @@ namespace Zelda.Editor.Catalogs
                 if (relativePath == PhysicsLayerConfig.FileName) continue;
                 string group = Path.GetDirectoryName(relativePath);
                 if ((group != "Actors" && group != "Worlds" && group != "Skills" && group != "SkillGraphs" && group != "HitDetectors" && group != "HitTracks"
-                    && group != "PhysicsShapes" && group != "AnchorTracks" && group != "Items" && group != "Weapons")
+                    && group != "PhysicsShapes" && group != "AnchorTracks" && group != "Items")
                     || Path.GetExtension(file) != ".json")
-                    throw new InvalidDataException($"配置只支持交互层配置及 Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks、Items、Weapons 的平铺 JSON，不允许子目录或其他文件：{relativePath}");
+                    throw new InvalidDataException($"配置只支持交互层配置及 Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks、Items 的平铺 JSON，不允许子目录或其他文件：{relativePath}");
             }
             JsonUtility.FromJson<PhysicsLayerConfig>(File.ReadAllText(Path.Combine(ConfigDirectory, PhysicsLayerConfig.FileName))).Validate();
             var library = SkillConfigFiles.BuildLibrary(SkillConfigFiles.LoadSkills(), SkillConfigFiles.LoadGraphs(), includeTracks: true);

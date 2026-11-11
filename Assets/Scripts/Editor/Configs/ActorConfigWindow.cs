@@ -23,6 +23,22 @@ namespace Zelda.Editor.Configs
         private static string DefaultFolder => Zelda.Editor.Catalogs.ConfigBuildProcessor.ConfigDirectory + "/Actors";
         private const string StylePath = "Assets/Scripts/Editor/Configs/ActorConfigWindow.uss";
 
+        private enum ActorGroup { Characters, OneHanded, TwoHanded, Spears, Items, SceneObjects, Other }
+
+        private sealed class ActorEntry
+        {
+            public readonly string Path, Name, Tooltip;
+            public readonly ActorGroup Group;
+
+            public ActorEntry(string path, string name, ActorGroup group, string error = "")
+            {
+                Path = path;
+                Name = name;
+                Group = group;
+                Tooltip = string.IsNullOrEmpty(error) ? path : path + "\n" + error;
+            }
+        }
+
         private sealed class ComponentOption
         {
             public readonly string Type;
@@ -76,13 +92,14 @@ namespace Zelda.Editor.Configs
         [SerializeField] private int _selectedComponent;
         [SerializeField] private string _search = "";
         private string _savedJson = "";
-        private List<string> _configFiles = new();
+        private List<ActorEntry> actorEntries = new();
         private readonly RootProc root = new RootProc();
 
         private Label configTitle;
         private ToolbarMenu actorType;
         private ToolbarButton saveButton, removeButton;
-        private ListView actorList;
+        private readonly Dictionary<ActorGroup, ListView> actorLists = new();
+        private bool refreshingActors;
         private readonly Dictionary<ActorCompGroup, ListView> componentLists = new();
         private bool refreshingComponents;
         private VisualElement inspector;
@@ -202,23 +219,44 @@ namespace Zelda.Editor.Configs
             search.RegisterValueChangedCallback(evt => { _search = evt.newValue; RefreshLibrary(); });
             search.AddToClassList("actor-config-search");
             pane.Add(search);
-            actorList = new ListView { name = "configs", fixedItemHeight = 32, selectionType = SelectionType.Single };
-            actorList.AddToClassList("actor-config-list");
-            actorList.AddToClassList("editor-button-list");
-            actorList.makeItem = CreateListItem;
-            actorList.bindItem = (element, index) =>
+            var scroll = new ScrollView { name = "configs", viewDataKey = "actor-config-library-scroll" };
+            scroll.AddToClassList("actor-config-list");
+            actorLists.Clear();
+            foreach (ActorGroup group in Enum.GetValues(typeof(ActorGroup)))
             {
-                ((Label)element[0]).text = Path.GetFileNameWithoutExtension(_configFiles[index]);
-                element.tooltip = _configFiles[index];
-            };
-            actorList.selectionChanged += items =>
-            {
-                string path = items.OfType<string>().FirstOrDefault();
-                if (path == null || path == _filePath) return;
-                if (ConfirmSwitch()) LoadConfig(path);
-                else SelectConfigFile();
-            };
-            pane.Add(actorList);
+                var foldout = new Foldout
+                {
+                    text = GroupLabel(group), value = true,
+                    viewDataKey = "actor-config-library-group-" + group
+                };
+                foldout.AddToClassList("actor-config-component-group");
+                var list = new ListView
+                {
+                    name = "configs-" + group, fixedItemHeight = 32,
+                    selectionType = SelectionType.Single
+                };
+                list.AddToClassList("actor-config-group-list");
+                list.AddToClassList("editor-button-list");
+                list.makeItem = CreateListItem;
+                list.bindItem = (element, index) =>
+                {
+                    var entry = ((List<ActorEntry>)list.itemsSource)[index];
+                    ((Label)element[0]).text = entry.Name;
+                    element.tooltip = entry.Tooltip;
+                };
+                list.selectionChanged += items =>
+                {
+                    if (refreshingActors) return;
+                    string path = items.OfType<ActorEntry>().FirstOrDefault()?.Path;
+                    if (path == null || path == _filePath) return;
+                    if (ConfirmSwitch()) LoadConfig(path);
+                    else SelectConfigFile();
+                };
+                actorLists.Add(group, list);
+                foldout.Add(list);
+                scroll.Add(foldout);
+            }
+            pane.Add(scroll);
             var footer = new Toolbar();
             footer.Add(new ToolbarButton(NewConfig) { text = "新建", name = "new" });
             footer.Add(new ToolbarButton(OpenConfig) { text = "打开…", name = "open" });
@@ -299,6 +337,17 @@ namespace Zelda.Editor.Configs
             _ => group.ToString()
         };
 
+        private static string GroupLabel(ActorGroup group) => group switch
+        {
+            ActorGroup.Characters => "角色",
+            ActorGroup.OneHanded => "单手武器",
+            ActorGroup.TwoHanded => "双手武器",
+            ActorGroup.Spears => "长枪",
+            ActorGroup.Items => "其他物品",
+            ActorGroup.SceneObjects => "场景物件",
+            _ => "其他 Actor"
+        };
+
         private List<int> ComponentIndices(ActorCompGroup group) => Enumerable.Range(0, _config.Components.Count)
             .Where(index => Options.First(option => option.Type == _config.Components[index].Type).Group == group).ToList();
 
@@ -317,7 +366,9 @@ namespace Zelda.Editor.Configs
                     list.Rebuild();
                     int selected = indices.IndexOf(_selectedComponent);
                     list.SetSelectionWithoutNotify(selected < 0 ? Array.Empty<int>() : new[] { selected });
-                    list.GetFirstAncestorOfType<Foldout>().text = GroupLabel(entry.Key) + "（" + indices.Count + "）";
+                    var foldout = list.GetFirstAncestorOfType<Foldout>();
+                    foldout.text = GroupLabel(entry.Key) + "（" + indices.Count + "）";
+                    foldout.EnableInClassList("actor-config-hidden", indices.Count == 0);
                 }
             }
             finally { refreshingComponents = false; }
@@ -744,27 +795,112 @@ namespace Zelda.Editor.Configs
 
         private void RefreshLibrary()
         {
-            _configFiles = Directory.Exists(DefaultFolder)
+            var paths = Directory.Exists(DefaultFolder)
                 ? Directory.GetFiles(DefaultFolder, "*.json").Select(Path.GetFullPath).ToList() : new List<string>();
-            if (!string.IsNullOrEmpty(_filePath) && File.Exists(_filePath) && !_configFiles.Contains(_filePath)) _configFiles.Add(_filePath);
-            _configFiles = _configFiles.Where(path => Path.GetFileNameWithoutExtension(path).IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0)
-                .OrderBy(Path.GetFileNameWithoutExtension, StringComparer.OrdinalIgnoreCase).ToList();
-            if (actorList == null) return;
-            actorList.itemsSource = _configFiles; actorList.Rebuild(); SelectConfigFile();
+            if (!string.IsNullOrEmpty(_filePath) && File.Exists(_filePath) && !paths.Contains(_filePath)) paths.Add(_filePath);
+            var items = ReadLibraryMetadata<ItemConfigData>(ItemConfigFiles.ItemsDirectory);
+            actorEntries = paths.OrderBy(Path.GetFileNameWithoutExtension, StringComparer.OrdinalIgnoreCase)
+                .Select(path => ReadActorEntry(path, items)).ToList();
+            refreshingActors = true;
+            try
+            {
+                foreach (var pair in actorLists)
+                {
+                    var entries = actorEntries.Where(entry => entry.Group == pair.Key
+                        && (entry.Name.IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0
+                            || Path.GetFileNameWithoutExtension(entry.Path).IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
+                    var list = pair.Value;
+                    list.itemsSource = entries;
+                    list.style.height = entries.Count * list.fixedItemHeight;
+                    list.Rebuild();
+                    var foldout = list.GetFirstAncestorOfType<Foldout>();
+                    foldout.text = GroupLabel(pair.Key) + "（" + entries.Count + "）";
+                    foldout.EnableInClassList("actor-config-hidden", entries.Count == 0);
+                }
+                SelectConfigFile();
+            }
+            finally { refreshingActors = false; }
+            RefreshConfigTitle();
+        }
+
+        private static Dictionary<string, T> ReadLibraryMetadata<T>(string directory) where T : class
+        {
+            var entries = new Dictionary<string, T>(StringComparer.Ordinal);
+            if (!Directory.Exists(directory)) return entries;
+            foreach (string path in Directory.GetFiles(directory, "*.json"))
+            {
+                try
+                {
+                    var entry = JsonUtility.FromJson<T>(File.ReadAllText(path));
+                    if (entry != null) entries.Add(Path.GetFileNameWithoutExtension(path), entry);
+                }
+                catch (Exception error) when (error is IOException || error is ArgumentException) { }
+            }
+            return entries;
+        }
+
+        private static ActorEntry ReadActorEntry(string path, Dictionary<string, ItemConfigData> items)
+        {
+            string name = Path.GetFileNameWithoutExtension(path);
+            try
+            {
+                var config = JsonUtility.FromJson<ActorConfig>(File.ReadAllText(path));
+                if (config?.Components == null) return new ActorEntry(path, name, ActorGroup.Other);
+                var itemComponent = config.Components.FirstOrDefault(component => component?.Type == nameof(ItemComp));
+                if (itemComponent != null)
+                {
+                    var group = ActorGroup.Items;
+                    if (items.TryGetValue(itemComponent.Item?.ItemKey ?? "", out var item))
+                    {
+                        if (!string.IsNullOrWhiteSpace(item.DisplayName)) name = item.DisplayName;
+                        var weapon = item.Modules?.FirstOrDefault(module => module?.Type == "Weapon")?.Weapon;
+                        if (weapon != null)
+                        {
+                            group = weapon.Kind switch
+                            {
+                                WeaponKind.OneHanded => ActorGroup.OneHanded,
+                                WeaponKind.TwoHanded => ActorGroup.TwoHanded,
+                                WeaponKind.Spear => ActorGroup.Spears,
+                                _ => ActorGroup.Items
+                            };
+                        }
+                    }
+                    return new ActorEntry(path, name, group);
+                }
+                if (config.Components.Any(component => component?.Type == nameof(PlayerComp)
+                    || component?.Type == nameof(CharacterControllerComp)))
+                    return new ActorEntry(path, name, ActorGroup.Characters);
+                return new ActorEntry(path, name, config.Components.Any(component => component?.Type == nameof(BoxColliderComp))
+                    ? ActorGroup.SceneObjects : ActorGroup.Other);
+            }
+            catch (Exception error) when (error is IOException || error is ArgumentException)
+            {
+                return new ActorEntry(path, name, ActorGroup.Other, "配置读取失败：" + error.Message);
+            }
         }
 
         private void SelectConfigFile()
         {
-            int index = _configFiles.IndexOf(_filePath);
-            actorList.SetSelectionWithoutNotify(index < 0 ? Array.Empty<int>() : new[] { index });
+            foreach (var list in actorLists.Values)
+            {
+                int index = ((List<ActorEntry>)list.itemsSource).FindIndex(entry => entry.Path == _filePath);
+                list.SetSelectionWithoutNotify(index < 0 ? Array.Empty<int>() : new[] { index });
+            }
+        }
+
+        private void RefreshConfigTitle()
+        {
+            if (configTitle == null) return;
+            string name = actorEntries.FirstOrDefault(entry => entry.Path == _filePath)?.Name ?? ConfigName;
+            configTitle.text = name + (hasUnsavedChanges ? " *" : "");
+            configTitle.tooltip = _filePath;
         }
 
         private void RefreshPanel(bool rebuildInspector = true)
         {
             _selectedComponent = _config.Components.Count == 0 ? -1 : Mathf.Clamp(_selectedComponent, 0, _config.Components.Count - 1);
             if (configTitle == null) return;
-            string name = string.IsNullOrEmpty(_filePath) ? "新建 Actor" : Path.GetFileNameWithoutExtension(_filePath);
-            configTitle.text = name + (hasUnsavedChanges ? " *" : ""); configTitle.tooltip = _filePath;
+            RefreshConfigTitle();
             actorType.text = "Actor 类型：" + _config.ClassName;
             saveButton.SetEnabled(hasUnsavedChanges || string.IsNullOrEmpty(_filePath));
             ShowError(Validate(_config));

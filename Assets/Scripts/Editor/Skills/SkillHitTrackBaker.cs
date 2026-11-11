@@ -125,8 +125,8 @@ namespace Zelda.Editor.Skills
         {
             if (!actor.Components.Any(c => c.Type == nameof(WeaponComp))) yield break;
             var graphs = SkillConfigFiles.LoadGraphs();
-            var weapons = ItemConfigFiles.LoadWeapons();
-            foreach (string key in WeaponKeysFor(actor).Select(weaponKey => weapons[weaponKey].SkillGraphKey)
+            foreach (string key in WeaponItemsFor(actor).SelectMany(item => item.Value.Modules)
+                .Where(module => module.Type == "Weapon").Select(module => module.Weapon.SkillGraphKey)
                 .Distinct(StringComparer.Ordinal).OrderBy(key => key, StringComparer.Ordinal))
                 yield return new KeyValuePair<string, SkillGraphConfigData>(key, graphs[key]);
         }
@@ -136,10 +136,6 @@ namespace Zelda.Editor.Skills
                 ? ItemConfigFiles.LoadItems().Where(item => item.Value.Modules.Any(module => module.Type == "Weapon"))
                     .OrderBy(item => item.Key, StringComparer.Ordinal)
                 : Enumerable.Empty<KeyValuePair<string, ItemConfigData>>();
-
-        private static IEnumerable<string> WeaponKeysFor(ActorConfig actor)
-            => WeaponItemsFor(actor).SelectMany(item => item.Value.Modules).Where(module => module.Type == "Weapon")
-                .Select(module => module.WeaponKey).Distinct(StringComparer.Ordinal).OrderBy(key => key, StringComparer.Ordinal);
 
         internal static string SourceHash(SkillPreviewProfile profile)
         {
@@ -152,9 +148,6 @@ namespace Zelda.Editor.Skills
             var actor = JsonUtility.FromJson<ActorConfig>(profile.ActorConfig.text);
             foreach (var item in WeaponItemsFor(actor))
                 text.Append(item.Key).Append(JsonUtility.ToJson(item.Value));
-            var weapons = ItemConfigFiles.LoadWeapons();
-            foreach (string key in WeaponKeysFor(actor))
-                text.Append(key).Append(JsonUtility.ToJson(weapons[key]));
             foreach (var graph in GraphsFor(actor))
                 text.Append(graph.Key).Append(JsonUtility.ToJson(graph.Value));
             foreach (var body in actor.Components.Where(c => c.Type == nameof(HurtboxComp)).SelectMany(c => c.Hurtbox.Bodies))

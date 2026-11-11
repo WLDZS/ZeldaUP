@@ -64,6 +64,8 @@ namespace Zelda.Editor.Configs
                     Include(new Bounds((min + max) * .5f, max - min));
                 }
                 if (!hasBounds) bounds = new Bounds(Vector3.up, Vector3.one * 2);
+                viewport.SetGroundHeight(owner.Config.Components.Any(component => component.Type == nameof(ItemComp))
+                    ? bounds.min.y : 0f);
                 configName = owner.ConfigName;
                 if (reframe) FrameModel();
             }

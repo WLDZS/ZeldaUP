@@ -219,8 +219,8 @@ public sealed class ActorViewTimeline
                             throw new InvalidDataException("确认装备没有对应的容器武器物品。");
                         weaponDrawn = state.IsDrawn;
                         weaponKey = weapon.Key;
-                        weaponPrefabKey = weapon.PrefabKey;
-                        weaponKind = weapon.Kind;
+                        weaponPrefabKey = weapon.Config.PrefabKey;
+                        weaponKind = weapon.Config.Kind;
                     }
                     break;
                 case nameof(CombatStateComp):
@@ -243,9 +243,9 @@ public sealed class ActorViewTimeline
             isStaminaExhausted: staminaExhausted);
     }
 
-    private Dictionary<long, WeaponDefinition> ReadWeapons(ActorSnapshot snapshot)
+    private Dictionary<long, (string Key, WeaponItemModuleConfig Config)> ReadWeapons(ActorSnapshot snapshot)
     {
-        var definitions = new Dictionary<long, WeaponDefinition>();
+        var definitions = new Dictionary<long, (string, WeaponItemModuleConfig)>();
         foreach (CompSnapshot component in snapshot.Components)
         {
             if (component.Type != nameof(InventoryComp)) continue;
@@ -259,7 +259,7 @@ public sealed class ActorViewTimeline
                         throw new InvalidDataException("确认物品容器快照长度不匹配。");
                     foreach (IItem item in inventory.Values)
                         if (item.GetModule<WeaponItemModule>() is WeaponItemModule weapon)
-                            definitions.Add(item.Id, weapon.Definition);
+                            definitions.Add(item.Id, (item.Config.Key, weapon.Config));
                 }
                 finally
                 {
