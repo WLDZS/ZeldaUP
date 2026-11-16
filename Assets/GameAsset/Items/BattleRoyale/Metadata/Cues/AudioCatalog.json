@@ -1,0 +1,180 @@
+{
+  "clips": [
+    {
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 38375,
+      "duration": 0.7994791666666666,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 38375,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 10335,
+      "pcmSha256": "bf11b8967b9ff9ca328643c43d4fbc16023fcac7813a50529cb4b9c1517a929b",
+      "source": "work/romfs/Sound/Resource/Stream/Pl_Eating_L00.bwav",
+      "sourceSha256": "8b6cb9fd551fb66359b7a338bf8c8016df6454a5fab070708446c9d9c4e78091",
+      "bytes": 22064,
+      "wav": "Audio/Pl_Eating_L00.wav",
+      "key": "supply.meat",
+      "user": "PauseMenuPlayer",
+      "event": "Eating_BBQ_00",
+      "runtimeAsset": "Pl_Eating_L00",
+      "params": {
+        "AssetName": "Eating_BBQ_00",
+        "RuntimeAssetName": "Pl_Eating_L00",
+        "GroupName": "SystemDefault",
+        "Volume": 0.6000000238418579,
+        "Pitch": 1.2999999523162842,
+        "StopFrame": 1.0,
+        "Priority": 0.8999999761581421,
+        "BitFlag": 45
+      }
+    },
+    {
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 18566,
+      "duration": 0.38679166666666664,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 18566,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 9861,
+      "pcmSha256": "475193abb70ba5433de8d69e0a4a810c8a7ca36a683945f20807e6ea6f907b11",
+      "source": "work/romfs/Sound/Resource/Stream/Pl_Eating_S00.bwav",
+      "sourceSha256": "a6e5c9314fd0be1f7d1bce0056129a2ce78b3ecb81280844b10557b8a36e27d0",
+      "bytes": 10744,
+      "wav": "Audio/Pl_Eating_S00.wav",
+      "key": "supply.stamina",
+      "user": "PauseMenuPlayer",
+      "event": "Eating_S",
+      "runtimeAsset": "Pl_Eating_S00",
+      "params": {
+        "AssetName": "Eating_S",
+        "RuntimeAssetName": "Pl_Eating_S00",
+        "GroupName": "SystemDefault",
+        "Volume": 0.6000000238418579,
+        "StopFrame": 1.0,
+        "Priority": 0.8999999761581421,
+        "BitFlag": 45
+      }
+    },
+    {
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 69082,
+      "duration": 1.4392083333333334,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 69082,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 12185,
+      "pcmSha256": "74a6db6225ec066f4a7b69e5b520965854c198bcc486698108729f05cbd14c63",
+      "source": "work/romfs/Sound/Resource/Stream/Chemical_Smoke_Huge.bwav",
+      "sourceSha256": "6be795a50b5688ced0e102f825be53256a7435a1a65fcbca07a4c1678a5f2a54",
+      "bytes": 39608,
+      "wav": "Audio/Chemical_Smoke_Huge.wav",
+      "key": "smoke.burst",
+      "user": "Item_Smoke_Base",
+      "event": "Death_Disappear_00",
+      "runtimeAsset": "Chemical_Smoke_Huge",
+      "params": {
+        "AssetName": "Death_Disappear_00",
+        "RuntimeAssetName": "Chemical_Smoke_Huge",
+        "GroupName": "Actor",
+        "Priority": 0.550000011920929
+      }
+    },
+    {
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 27741,
+      "duration": 0.5779375,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 27741,
+          "loopStart": 3421,
+          "loopEnd": 27741,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 2544,
+      "pcmSha256": "a03c74e8bf9b179f78eb74f1c14d6273614dfa2f684d045d1397a6df23a94295",
+      "source": "work/romfs/Sound/Resource/Stream/BombArrow_Charge_Complete_loop_no_intro.bwav",
+      "sourceSha256": "6c038ea6c57da82d0d1a4a5e78ed789c5733f72b7b86300bcce6373238ee65bc",
+      "bytes": 15981,
+      "wav": "Audio/BombArrow_Charge_Complete_loop_no_intro.wav",
+      "key": "bomb.warning",
+      "user": "Item_Bomb_Base",
+      "event": "Throw_Item",
+      "runtimeAsset": "BombArrow_Charge_Complete_loop_no_intro",
+      "params": {
+        "AssetName": "Throw_Item",
+        "RuntimeAssetName": "BombArrow_Charge_Complete_loop_no_intro",
+        "GroupName": "Chemical",
+        "StopFrame": 10.0,
+        "BitFlag": 9
+      }
+    },
+    {
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 150336,
+      "duration": 3.132,
+      "channelInfo": [
+        {
+          "codec": 1,
+          "layout": 2,
+          "sampleRate": 48000,
+          "samples": 150336,
+          "loopStart": 0,
+          "loopEnd": -1,
+          "dataOffset": 128
+        }
+      ],
+      "peak": 15183,
+      "pcmSha256": "2cf69353cbaceb3653c7ccce9c4e28e1b977639c6abc28ad13695e5c12bb8329",
+      "source": "work/romfs/Sound/Resource/Stream/SE_BM_EXPLODE.bwav",
+      "sourceSha256": "d3cb4e93e169db42763ca877c775604dd4e221a297f9a587cc22549ad6f96b07",
+      "bytes": 86040,
+      "wav": "Audio/SE_BM_EXPLODE.wav",
+      "key": "bomb.explosion",
+      "user": "Item_Bomb_Base",
+      "event": "Display_Explosion",
+      "runtimeAsset": "SE_BM_EXPLODE",
+      "params": {
+        "AssetName": "Display_Explosion",
+        "RuntimeAssetName": "SE_BM_EXPLODE",
+        "GroupName": "Chemical",
+        "Lpf": 0.5,
+        "StopFrame": 4.0,
+        "BitFlag": 9
+      }
+    }
+  ],
+  "adaptation": "Original eating recordings from PauseMenuPlayer are reused in real time; no menu pause or original selection/mix is reproduced."
+}

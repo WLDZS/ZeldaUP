@@ -7,6 +7,7 @@ public sealed class ClientRoot : RootProc
     public CameraProc Camera { get; }
     public ClientProc Client { get; }
     public ActorViews Views { get; }
+    public BattlePresentation Battle { get; }
 
     public ClientRoot()
     {
@@ -14,13 +15,21 @@ public sealed class ClientRoot : RootProc
         Camera = Add(new CameraProc(Input));
         Client = Add(new ClientProc());
         Views = Add(new ActorViews(Client.GetPresentationCues));
-        Client.CollectInput += () => Input.CollectMoveInput(Camera.MovementForward);
+        Battle = Add(new BattlePresentation(Client, Input, Views));
+        Client.CollectInput += () =>
+        {
+            Battle.RefreshControlGate();
+            return Input.CollectMoveInput(Camera.MovementForward);
+        };
         Client.CollectViewFrame += () => Views.ReferenceFrame;
         Client.LocalActorChanged += actor => Input.BindPlayer(actor, Client.PlayerId);
         WorldChanged += Views.BindWorld;
+        WorldChanged += Battle.BindWorld;
         Client.SnapshotRestoring += Views.ResetTimeline;
+        Client.SnapshotRestoring += Battle.Reset;
         Client.SimulationReconciled += Views.Reconcile;
         Client.StateConfirmed += Views.RecordConfirmed;
+        Client.StateConfirmed += Battle.RecordConfirmed;
         Game.CompleteInitialization();
     }
 }

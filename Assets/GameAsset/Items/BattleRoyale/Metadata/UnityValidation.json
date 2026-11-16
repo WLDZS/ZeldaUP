@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "editModeOnly": true,
+  "prefabs": [
+    {
+      "key": "RoastedMeat",
+      "sourceModel": "Assets/GameAsset/Items/BattleRoyale/Models/RoastedMeat.fbx",
+      "visual": "Assets/GameAsset/Items/BattleRoyale/Prefabs/RoastedMeatVisual.prefab",
+      "pickup": "Assets/GameAsset/Items/BattleRoyale/Prefabs/RoastedMeatPickup.prefab",
+      "visualGuid": "dd93defc391ad442d948702b3590fe69",
+      "pickupGuid": "c5759f20b1e93463886a2f2a89ac5116",
+      "bounds": [
+        0.8569336,
+        0.21988297,
+        0.59985346
+      ]
+    },
+    {
+      "key": "StaminaFood",
+      "sourceModel": "Assets/GameAsset/Items/BattleRoyale/Models/StaminaFood.fbx",
+      "visual": "Assets/GameAsset/Items/BattleRoyale/Prefabs/StaminaFoodVisual.prefab",
+      "pickup": "Assets/GameAsset/Items/BattleRoyale/Prefabs/StaminaFoodPickup.prefab",
+      "visualGuid": "f8635df9e0b43438ea8e4ce348888ca5",
+      "pickupGuid": "1ccc91ace10084d158b6913bd4b9293d",
+      "bounds": [
+        0.6779785,
+        0.77049637,
+        0.63745123
+      ]
+    },
+    {
+      "key": "SmokeFruit",
+      "sourceModel": "Assets/GameAsset/Items/BattleRoyale/Models/SmokeFruit.fbx",
+      "visual": "Assets/GameAsset/Items/BattleRoyale/Prefabs/SmokeFruitVisual.prefab",
+      "pickup": "Assets/GameAsset/Items/BattleRoyale/Prefabs/SmokeFruitPickup.prefab",
+      "visualGuid": "03bbd0dfc44cf4466b56712085c9491a",
+      "pickupGuid": "6c235d5c1f42d4834882db2d8230816e",
+      "bounds": [
+        0.4855957,
+        0.6141052,
+        0.50061035
+      ]
+    },
+    {
+      "key": "BombFlower",
+      "sourceModel": "Assets/GameAsset/Items/BattleRoyale/Models/BombFlower.fbx",
+      "visual": "Assets/GameAsset/Items/BattleRoyale/Prefabs/BombFlowerVisual.prefab",
+      "pickup": "Assets/GameAsset/Items/BattleRoyale/Prefabs/BombFlowerPickup.prefab",
+      "visualGuid": "6a7048fb22e764e5697b041c6d6a9ff1",
+      "pickupGuid": "8a45b140556ca4aba8740c89c6e6a7ad",
+      "bounds": [
+        0.47216797,
+        0.6201172,
+        0.472168
+      ]
+    }
+  ],
+  "materialScope": "原模型与纹理，URP/Lit材质适配；未还原原版专用shader。音效/特效接入状态见来源清单。"
+}

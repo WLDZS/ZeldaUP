@@ -2,7 +2,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 
 /// <summary>
-/// 监听本地玩家 View 的变化，将场景摄像机与参数交给所属 CameraProc。
+/// 监听本地玩家或观战目标 View 的变化，将场景摄像机与参数交给所属 CameraProc。
 /// 本组件的视角参数在绑定目标时传给 CameraProc；修改后重新启用组件即可应用。
 /// </summary>
 [DisallowMultipleComponent]
@@ -12,9 +12,9 @@ public sealed class CameraRig : MonoBehaviour
 {
     // 场景绑定
     [SerializeField] private RootProcMono rootProc;
-    [Header("本地玩家")]
+    [Header("玩家与观战")]
     [SerializeField, InspectorName("客户端")]
-    [Tooltip("指定当前场景的 GameClient；本地玩家 View 就绪后自动绑定其 CameraTarget。")]
+    [Tooltip("指定当前场景的 GameClient；本地玩家或存活观战目标就绪后自动绑定其 CameraTarget。")]
     private GameClient gameClient;
 
     // 视角参数
@@ -59,17 +59,18 @@ public sealed class CameraRig : MonoBehaviour
 
     // 运行时相机
     private CinemachineCamera virtualCamera;
-    private ActorViews views;
+    private BattlePresentation battle;
     private CameraProc cameraSystem;
+    private bool hasBoundTarget;
 
     private void OnEnable()
     {
         virtualCamera = GetComponent<CinemachineCamera>();
         cameraSystem = rootProc.Root.Camera;
-        views = gameClient.Root.Views;
-        views.LocalPlayerViewChanged += OnLocalPlayerViewChanged;
+        battle = gameClient.Root.Battle;
+        battle.TargetViewChanged += OnLocalPlayerViewChanged;
         // View 可能已经创建；晚启用或重新启用相机时也能立即绑定。
-        OnLocalPlayerViewChanged(views.LocalPlayerView);
+        OnLocalPlayerViewChanged(battle.TargetView);
     }
 
     private void OnLocalPlayerViewChanged(PlayerView view)
@@ -85,12 +86,14 @@ public sealed class CameraRig : MonoBehaviour
             && virtualCamera.LookAt == view.CameraTarget) return;
 
         cameraSystem.Init(virtualCamera, view.CameraTarget,
-            mouseDegreesPerPixel, pitchLimits, initialPitch);
+            mouseDegreesPerPixel, pitchLimits, initialPitch, preserveAngles: hasBoundTarget);
+        hasBoundTarget = true;
     }
 
     private void OnDisable()
     {
-        if (views != null) views.LocalPlayerViewChanged -= OnLocalPlayerViewChanged;
+        if (battle != null) battle.TargetViewChanged -= OnLocalPlayerViewChanged;
         if (cameraSystem != null) cameraSystem.Release(virtualCamera);
+        hasBoundTarget = false;
     }
 }

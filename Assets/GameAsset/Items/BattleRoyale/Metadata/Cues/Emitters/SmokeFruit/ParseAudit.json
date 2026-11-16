@@ -1,0 +1,18 @@
+[
+  {
+    "Set": "Obj_SmokeFruit_Smoke",
+    "Name": "Smoke_root",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Obj_SmokeFruit_Smoke",
+    "Name": "Smoke",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  }
+]

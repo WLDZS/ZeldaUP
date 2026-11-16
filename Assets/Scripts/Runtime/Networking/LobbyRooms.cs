@@ -8,6 +8,9 @@ namespace Zelda.Client
 {
     public sealed partial class LobbyClient
     {
+        public const int BattleRoyaleMinPlayers = 2;
+        public const int BattleRoyaleMaxPlayers = 10;
+
         public async UniTask<LobbyRoomSummary[]> ListRoomsAsync(CancellationToken cancellationToken = default)
         {
             string json = await SendAsync("/rooms", "GET", 200, null,
@@ -48,7 +51,7 @@ namespace Zelda.Client
             return room;
         }
 
-        public async UniTask<LobbyRoom> CreateRoomAsync(string name, int maxPlayers,
+        public async UniTask<LobbyRoom> CreateRoomAsync(string name, int maxPlayers = BattleRoyaleMaxPlayers,
             CancellationToken cancellationToken = default)
         {
             LobbySession session = RequireSession();
@@ -73,6 +76,15 @@ namespace Zelda.Client
         {
             await SendAsync(RoomPath(roomId) + "/leave", "POST", 204,
                 null, RequireSession().accessToken, cancellationToken);
+        }
+
+        public async UniTask ReturnFromBattleAsync(string roomId, string matchId,
+            CancellationToken cancellationToken = default)
+        {
+            if (!IsGuid(matchId)) throw new ArgumentException("比赛标识必须为有效的 GUID。", nameof(matchId));
+            await SendAsync(RoomPath(roomId) + "/return", "POST", 204,
+                new ReturnBattleRequest { matchId = Guid.Parse(matchId).ToString("D") },
+                RequireSession().accessToken, cancellationToken);
         }
 
         public async UniTask<LobbyRoom> SetReadyAsync(string roomId, bool isReady,
@@ -152,7 +164,7 @@ namespace Zelda.Client
             int maxPlayers, string state, string matchId)
         {
             if (!IsGuid(roomId) || string.IsNullOrWhiteSpace(name) || name.Length > 32 || hostAccountId <= 0
-                || maxPlayers < 1 || maxPlayers > 16
+                || maxPlayers < BattleRoyaleMinPlayers || maxPlayers > BattleRoyaleMaxPlayers
                 || state != "waiting" && state != "starting" && state != "inBattle"
                 || (state == "waiting" ? !string.IsNullOrEmpty(matchId) : !IsGuid(matchId)))
                 throw InvalidResponse();
@@ -201,6 +213,12 @@ namespace Zelda.Client
         private sealed class ReadyRoomRequest
         {
             public bool isReady;
+        }
+
+        [Serializable]
+        private sealed class ReturnBattleRequest
+        {
+            public string matchId;
         }
     }
 

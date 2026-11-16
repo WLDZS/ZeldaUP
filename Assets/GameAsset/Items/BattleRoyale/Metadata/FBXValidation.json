@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "position_tolerance_m": 1e-05,
+  "models": [
+    {
+      "name": "RoastedMeat",
+      "meshes": 1,
+      "bones": 1,
+      "triangles": 260,
+      "max_vertex_distance_m": 5.372690026206328e-08,
+      "max_bone_distance_m": 0.0,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "StaminaFood",
+      "meshes": 1,
+      "bones": 1,
+      "triangles": 280,
+      "max_vertex_distance_m": 1.2665987014770508e-07,
+      "max_bone_distance_m": 0.0,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "SmokeFruit",
+      "meshes": 1,
+      "bones": 1,
+      "triangles": 288,
+      "max_vertex_distance_m": 1.0745380052412656e-07,
+      "max_bone_distance_m": 0.0,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    },
+    {
+      "name": "BombFlower",
+      "meshes": 1,
+      "bones": 1,
+      "triangles": 465,
+      "max_vertex_distance_m": 1.0058283805847168e-07,
+      "max_bone_distance_m": 0.0,
+      "materials_match": true,
+      "uv_layers_match": true,
+      "passed": true
+    }
+  ],
+  "scope": "Blender source/FBX roundtrip geometry, UV layer names, material slots and bone positions; no Unity/runtime validation."
+}

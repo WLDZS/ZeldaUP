@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using UnityEngine;
 using Zelda.Core;
@@ -7,6 +8,7 @@ using Zelda.Simulation.Actors;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Events;
 using Zelda.Simulation.Math;
+using Zelda.Simulation.Items;
 using Zelda.Simulation.Snapshots;
 using Zelda.Simulation.Skills;
 using Zelda.Simulation.World;
@@ -28,6 +30,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
     private readonly Dictionary<long, (ActorBase Actor, GameObject Instance)> views = new Dictionary<long, (ActorBase, GameObject)>();
     private readonly Dictionary<long, ActorViewTimeline> timelines = new Dictionary<long, ActorViewTimeline>();
     private readonly HashSet<ActorBase> failedActors = new HashSet<ActorBase>();
+    private readonly Dictionary<long, Dictionary<Renderer, bool>> obscuredActors = new Dictionary<long, Dictionary<Renderer, bool>>();
 
     // 世界事件订阅
     private IDisposable createdSubscription;
@@ -39,6 +42,33 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
     {
         view = views.TryGetValue(actorId, out var entry) ? entry.Instance.GetComponent<ActorView>() : null;
         return view != null;
+    }
+
+    /// <summary>烟雾遮挡统一控制模型和场景标签，退出烟雾时恢复各 Renderer 原有开关。</summary>
+    public bool IsObscured(long actorId) => obscuredActors.ContainsKey(actorId);
+
+    public void SetObscured(long actorId, bool obscured)
+    {
+        if (!obscured)
+        {
+            if (!obscuredActors.TryGetValue(actorId, out var saved)) return;
+            foreach (var renderer in saved)
+                if (renderer.Key != null) renderer.Key.forceRenderingOff = renderer.Value;
+            obscuredActors.Remove(actorId);
+            return;
+        }
+        if (!views.TryGetValue(actorId, out var view)) return;
+        if (!obscuredActors.TryGetValue(actorId, out var renderers))
+        {
+            renderers = new Dictionary<Renderer, bool>();
+            obscuredActors.Add(actorId, renderers);
+        }
+        // 装备可能在烟雾期间交换；新增 Renderer 同样受遮挡，不泄露持有武器。
+        foreach (Renderer renderer in view.Instance.GetComponentsInChildren<Renderer>(true))
+        {
+            if (!renderers.ContainsKey(renderer)) renderers.Add(renderer, renderer.forceRenderingOff);
+            renderer.forceRenderingOff = true;
+        }
     }
 
     public ActorViews(Func<long, IReadOnlyList<SkillCue>> readCues = null)
@@ -132,6 +162,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         failedActors.RemoveWhere(actor => actor.Id == message.ActorId);
         if (!views.TryGetValue(message.ActorId, out var view)) return;
         views.Remove(message.ActorId);
+        obscuredActors.Remove(message.ActorId);
         timelines.Remove(message.ActorId);
         try
         {
@@ -148,6 +179,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         {
             confirmedFrame = snapshot.Frame;
             cues.RecordConfirmed(snapshot.Frame);
+            Dictionary<long, long> throws = ReadThrowFrames(snapshot, world.Items);
             foreach (ActorSnapshot actorState in snapshot.Actors)
             {
                 // 使用技能的非玩家 Actor 也需要同一份确认播放时钟。
@@ -164,7 +196,8 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
                         foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
                             BindTimeline(component, actorState.ActorId, timeline);
                 }
-                timeline.Push(snapshot.Frame, actorState);
+                throws.TryGetValue(actorState.ActorId, out long throwFrame);
+                timeline.Push(snapshot.Frame, actorState, throwFrame);
             }
             foreach (ActorSnapshot actor in snapshot.Actors)
                 if (views.TryGetValue(actor.ActorId, out var view))
@@ -173,6 +206,27 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
                             confirmed.RecordConfirmed(snapshot.Frame, actor);
         }
         catch (Exception error) { ReportError(error); }
+    }
+
+    /// <summary>从实际确认的场内投掷物提取角色动作身份，不依赖场景特效或其资源。</summary>
+    internal static Dictionary<long, long> ReadThrowFrames(WorldSnapshot snapshot, ItemLibrary items)
+    {
+        var frames = new Dictionary<long, long>();
+        if (snapshot.ItemActions.Length == 0) return frames;
+        using (var stream = new MemoryStream(snapshot.ItemActions, false))
+        using (var reader = new BinaryReader(stream))
+        {
+            ThrownItemState[] states = ItemActionSystem.ReadProjectiles(reader, items);
+            try
+            {
+                if (stream.Position != stream.Length) throw new InvalidDataException("确认投掷动作快照长度不匹配。");
+                foreach (ThrownItemState state in states)
+                    if (!frames.TryGetValue(state.SourceActorId, out long frame) || state.SpawnFrame > frame)
+                        frames[state.SourceActorId] = state.SpawnFrame;
+            }
+            finally { foreach (ThrownItemState state in states) state.Item.Dispose(); }
+        }
+        return frames;
     }
 
     public void Update(TimeSpan elapsed)
@@ -195,6 +249,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
     {
         try
         {
+            foreach (long id in obscuredActors.Keys.ToArray()) SetObscured(id, false);
             cues.Reset();
             timelines.Clear();
             confirmedFrame = 0;
@@ -274,6 +329,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         ragdolls?.Dispose();
         ragdolls = null;
         views.Clear();
+        obscuredActors.Clear();
         timelines.Clear();
         confirmedFrame = 0;
         failedActors.Clear();

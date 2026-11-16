@@ -1,0 +1,128 @@
+{
+  "bindings": [
+    {
+      "model": "Item_Roast_01",
+      "material": "Item_Roast_01__Mt_Body",
+      "sourceMaterial": "Mt_Body",
+      "baseColor": "Textures/CmnTex_aed92bc9a1434b8ad0c05e6a189cd03b.png",
+      "normalMap": "Textures/Unity/CmnTex_6006cdc2869bcbe6bbf746933ceeea1d_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/CmnTex_6006cdc2869bcbe6bbf746933ceeea1d.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "Textures/CmnTex_3e8bf1115a05501049775582eb132d27.png",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM, UV and alpha-clip declarations retained. Neutral PBR preview is a Unity adaptation; native shading/material animation is not reconstructed.",
+      "cutoff": 0.5,
+      "itemKey": "RoastedMeat"
+    },
+    {
+      "model": "Item_Roast_04",
+      "material": "Item_Roast_04__Mt_Body",
+      "sourceMaterial": "Mt_Body",
+      "baseColor": "Textures/Item_Roast_04_Alb.png",
+      "normalMap": "Textures/Unity/CmnTex_2975feff7d7bc7cefebb799b72619d93_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/CmnTex_2975feff7d7bc7cefebb799b72619d93.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": false,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM, UV and alpha-clip declarations retained. Neutral PBR preview is a Unity adaptation; native shading/material animation is not reconstructed.",
+      "cutoff": 0.5,
+      "itemKey": "StaminaFood"
+    },
+    {
+      "model": "Obj_ChemicalPlantSmoke_A_02",
+      "material": "Obj_ChemicalPlantSmoke_A_02__Mt_Plant_ChemicalPlantSmoke_A",
+      "sourceMaterial": "Mt_Plant_ChemicalPlantSmoke_A",
+      "baseColor": "Textures/Plant_ChemicalPlantSmoke_B_Alb.png",
+      "normalMap": "Textures/Unity/Plant_ChemicalPlantSmoke_B_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Plant_ChemicalPlantSmoke_B_Nrm.png",
+      "emissionMap": "Textures/Plant_ChemicalPlantSmoke_B_Emm.png",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": true,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM, UV and alpha-clip declarations retained. Neutral PBR preview is a Unity adaptation; native shading/material animation is not reconstructed.",
+      "cutoff": 0.5,
+      "itemKey": "SmokeFruit"
+    },
+    {
+      "model": "Obj_ChemicalPlantBomb_A_01",
+      "material": "Obj_ChemicalPlantBomb_A_01__Mt_Plant_ChemicalPlantBomb_B",
+      "sourceMaterial": "Mt_Plant_ChemicalPlantBomb_B",
+      "baseColor": "Textures/Plant_ChemicalPlantBomb_A_Alb.png",
+      "normalMap": "Textures/Unity/Plant_ChemicalPlantBomb_A_Nrm_Normal.png",
+      "normalUv": 0,
+      "sourceNormalMap": "Textures/Plant_ChemicalPlantBomb_A_Nrm.png",
+      "emissionMap": "",
+      "emissionUv": 1,
+      "metallicSmoothnessMap": "",
+      "sourceSpecularMap": "",
+      "tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "alphaClip": true,
+      "previewFallback": {
+        "metallic": 0.0,
+        "smoothness": 0.25,
+        "emissionStrength": 0.0
+      },
+      "extraTextureBindings": {},
+      "notes": "Source albedo/raw normal/SPM, UV and alpha-clip declarations retained. Neutral PBR preview is a Unity adaptation; native shading/material animation is not reconstructed.",
+      "cutoff": 0.5,
+      "itemKey": "BombFlower"
+    }
+  ]
+}

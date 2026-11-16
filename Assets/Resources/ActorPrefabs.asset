@@ -13,16 +13,26 @@ MonoBehaviour:
   m_Name: ActorPrefabs
   m_EditorClassIdentifier: Assembly-CSharp::PrefabCatalog
   Entries:
+  - Key: 03bbd0dfc44cf4466b56712085c9491a
+    Prefab: {fileID: 7415161033306027681, guid: 03bbd0dfc44cf4466b56712085c9491a, type: 3}
   - Key: 0c82854993eff42d5a8136fecdee6262
     Prefab: {fileID: 3166043625844418445, guid: 0c82854993eff42d5a8136fecdee6262, type: 3}
+  - Key: 1ccc91ace10084d158b6913bd4b9293d
+    Prefab: {fileID: 1477783624671016885, guid: 1ccc91ace10084d158b6913bd4b9293d, type: 3}
   - Key: 234d337568ce143b5ac7cff44c8a4601
     Prefab: {fileID: 7677021477939370697, guid: 234d337568ce143b5ac7cff44c8a4601, type: 3}
   - Key: 6689db31a035243b58871e308f57b51e
     Prefab: {fileID: 177097197113350580, guid: 6689db31a035243b58871e308f57b51e, type: 3}
+  - Key: 6a7048fb22e764e5697b041c6d6a9ff1
+    Prefab: {fileID: 8081376715145801711, guid: 6a7048fb22e764e5697b041c6d6a9ff1, type: 3}
+  - Key: 6c235d5c1f42d4834882db2d8230816e
+    Prefab: {fileID: 5118582742380577543, guid: 6c235d5c1f42d4834882db2d8230816e, type: 3}
   - Key: 7f20cffeceea94696b168e200676eb18
     Prefab: {fileID: 4877351926061463190, guid: 7f20cffeceea94696b168e200676eb18, type: 3}
   - Key: 7fbc095a20f9f4d6fa00828c5813cde5
     Prefab: {fileID: 7756441193170175181, guid: 7fbc095a20f9f4d6fa00828c5813cde5, type: 3}
+  - Key: 8a45b140556ca4aba8740c89c6e6a7ad
+    Prefab: {fileID: 1607459986768547291, guid: 8a45b140556ca4aba8740c89c6e6a7ad, type: 3}
   - Key: 8d839d93f152e43d28f95c8ea3131ce2
     Prefab: {fileID: 1774977918305426148, guid: 8d839d93f152e43d28f95c8ea3131ce2, type: 3}
   - Key: 96bc0ab73801a4ba2aa47ff0c3338028
@@ -35,6 +45,8 @@ MonoBehaviour:
     Prefab: {fileID: 7653081641343251252, guid: c0f060fb7caf74b6aa1db5f17b9ec4fd, type: 3}
   - Key: c33659fb02544403381dc1a6e9937461
     Prefab: {fileID: 7143283305532185184, guid: c33659fb02544403381dc1a6e9937461, type: 3}
+  - Key: c5759f20b1e93463886a2f2a89ac5116
+    Prefab: {fileID: 7665388140600342584, guid: c5759f20b1e93463886a2f2a89ac5116, type: 3}
   - Key: e84a7ed3edc4344568388602952d4102
     Prefab: {fileID: 3990902336485659832, guid: e84a7ed3edc4344568388602952d4102, type: 3}
   - Key: f1ec25e1f9a06440689fcf45a10612d3

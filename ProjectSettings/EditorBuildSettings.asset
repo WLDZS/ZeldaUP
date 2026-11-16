@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/GameAsset/Scenes/Lobby.unity
     guid: dbe091db7c09a49289e1dc4a794e495a
+  - enabled: 1
+    path: Assets/GameAsset/Scenes/BattleRoyale01.unity
+    guid: bfd4dee951e714103b0d00461dc6c180
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

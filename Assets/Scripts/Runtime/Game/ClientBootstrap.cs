@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Zelda.Game;
 using Zelda.Protocol;
+using Zelda.Simulation.Battle;
 
 namespace Zelda.Client
 {
@@ -17,7 +18,7 @@ namespace Zelda.Client
     {
         public const string LoginScenePath = "Assets/GameAsset/Scenes/Login.unity";
         public const string LobbyScenePath = "Assets/GameAsset/Scenes/Lobby.unity";
-        public const string BattleScenePath = "Assets/GameAsset/Scenes/sandBox001.unity";
+        public const string BattleScenePath = "Assets/GameAsset/Scenes/BattleRoyale01.unity";
 
         [SerializeField] private LoginView loginView;
         [SerializeField] private string lobbyBaseUrl = LobbyClient.DefaultBaseUrl;
@@ -41,11 +42,14 @@ namespace Zelda.Client
         private UniTaskCompletionSource battleEntryFinished;
 
         public bool IsLeavingBattle => returning;
+        public bool CanReturnToRoom => !returning && (Flow.Stage == ClientStage.BattleLoading
+            || Flow.Stage == ClientStage.Battle || Flow.Stage == ClientStage.Settlement);
         public string BattleFeedback
         {
             get
             {
-                if (returning) return "正在离开房间…";
+                if (returning) return "正在返回房间…";
+                if (Flow.Stage == ClientStage.Settlement) return "本场已结束，即将返回房间。";
                 BattleStatus? current = battleClient != null ? battleClient.Proc.CurrentBattleStatus : null;
                 if (!current.HasValue) return "正在加载场景…";
                 BattleStatus status = current.Value;
@@ -107,7 +111,8 @@ namespace Zelda.Client
                 view.Bind(Flow, Lobby, Rooms, () => NavigateAsync(ClientStage.Login));
                 lobbyView = view;
             }
-            else if (scene.path == BattleScenePath && Flow.Stage == ClientStage.BattleLoading)
+            else if (scene.path == BattleScenePath && (Flow.Stage == ClientStage.BattleLoading
+                || Flow.Stage == ClientStage.Returning && battleEntry != null))
             {
                 lobbyView = null;
                 battleClient = FindView<GameClient>(scene);
@@ -210,7 +215,7 @@ namespace Zelda.Client
                 // Unity 的场景加载不会随入场取消而停止；离场必须等它完成后再加载大厅。
                 await LoadSceneAsync(BattleScenePath);
                 token.ThrowIfCancellationRequested();
-                if (battleClient == null) throw new InvalidOperationException("测试场景缺少战斗连接入口。");
+                if (battleClient == null) throw new InvalidOperationException("对战场景缺少战斗连接入口。");
                 await WaitForBattleStartAsync(battleClient.Proc, token);
                 token.ThrowIfCancellationRequested();
                 BattleAdmission = null;
@@ -233,7 +238,7 @@ namespace Zelda.Client
                 finished.TrySetResult();
             }
             if (failure != null && !lifetimeToken.IsCancellationRequested && !returning)
-                await ReturnToRoomAsync(failure);
+                await ReturnToRoomAsync(failure, notifyBattle: false);
         }
 
         // 场景加载由上层负责；这里仅等待当前连接首快照、上报Loaded和服务器开战状态。
@@ -251,12 +256,12 @@ namespace Zelda.Client
                 await UniTask.Yield(PlayerLoopTiming.Update, token);
             }
             proc.ReportBattleLoaded();
-            while (proc.CurrentBattleStatus?.Phase != BattlePhase.Playing)
+            while (proc.CurrentBattleStatus?.Phase != BattlePhase.Playing && !HasFinishedMatch(proc))
             {
                 token.ThrowIfCancellationRequested();
                 if (proc.Root.Game.State == GameState.Ready)
                     throw new LobbyApiException(0, "battle_disconnected", BattleFailure(proc));
-                if (proc.CurrentBattleStatus?.Phase == BattlePhase.Ended)
+                if (IsBattleOver(proc))
                     throw new LobbyApiException(409, "battle_ended", "本场对战已结束，请重新准备。");
                 await UniTask.Yield(PlayerLoopTiming.Update, token);
             }
@@ -266,35 +271,60 @@ namespace Zelda.Client
         private static string BattleFailure(ClientProc proc) => string.IsNullOrEmpty(proc.LastError)
             ? "与战斗服务器的连接已断开。" : proc.LastError;
 
+        private static bool HasFinishedMatch(ClientProc proc)
+        {
+            BattleMatchSnapshot match = proc.ConfirmedSnapshot?.Match;
+            return match?.Phase == BattleMatchPhase.Finished
+                && match.Participants.Any(participant => participant.PlayerId == proc.PlayerId);
+        }
+
+        private static bool IsBattleOver(ClientProc proc)
+        {
+            BattleMatchPhase phase = proc.ConfirmedSnapshot?.Match?.Phase ?? BattleMatchPhase.None;
+            return phase == BattleMatchPhase.Finished || phase == BattleMatchPhase.Cancelled
+                || phase == BattleMatchPhase.None && proc.CurrentBattleStatus?.Phase == BattlePhase.Ended;
+        }
+
         private async UniTask WatchBattleAsync(GameClient client)
         {
             try
             {
                 await UniTask.WaitUntil(() => client == null || client.Root.Game.State == GameState.Ready
-                    || client.Proc.CurrentBattleStatus?.Phase == BattlePhase.Ended,
+                    || IsBattleOver(client.Proc),
                     cancellationToken: lifetimeToken);
-                if (Flow.Stage == ClientStage.Battle && !navigating)
-                    await ReturnToRoomAsync(client == null ? "本场连接已结束。" : BattleFailure(client.Proc));
+                if (Flow.Stage != ClientStage.Battle || !ReferenceEquals(battleClient, client)) return;
+                if (client != null && HasFinishedMatch(client.Proc))
+                {
+                    Flow.EnterSettlement();
+                    await UniTask.Delay(TimeSpan.FromSeconds(8), ignoreTimeScale: true, cancellationToken: lifetimeToken);
+                    if (Flow.Stage == ClientStage.Settlement && ReferenceEquals(battleClient, client))
+                        await ReturnToRoomAsync("本场已结束，请重新准备。");
+                }
+                else await ReturnToRoomAsync(client == null ? "本场连接已结束。"
+                    : IsBattleOver(client.Proc) ? "本场已取消或结束，请重新准备。" : BattleFailure(client.Proc),
+                    notifyBattle: false);
             }
             catch (OperationCanceledException) when (lifetimeToken.IsCancellationRequested) { }
         }
 
-        public async UniTask ReturnToRoomAsync(string message = "已离开本场对战。")
+        public async UniTask ReturnToRoomAsync(string message = "已离开本场对战。", bool notifyBattle = true)
         {
-            if (returning || Flow.Stage != ClientStage.Battle && Flow.Stage != ClientStage.BattleLoading) return;
+            if (!CanReturnToRoom) return;
+            string roomId = battleRoomId;
+            string matchId = attemptedMatchId;
             returning = true;
-            Rooms.ShowMessage("正在离开房间…");
-            string roomId = battleRoomId ?? Rooms.Current?.roomId;
+            Flow.BeginReturning();
+            Rooms.ShowMessage("正在返回房间…");
             UniTaskCompletionSource entryFinished = battleEntryFinished;
             async UniTask LeaveAsync()
             {
-                if (roomId == null || Lobby.Session == null) return;
-                try { await Lobby.LeaveRoomAsync(roomId, lifetimeToken); }
+                if (!notifyBattle || roomId == null || Lobby.Session == null) return;
+                try { await Lobby.ReturnFromBattleAsync(roomId, matchId, lifetimeToken); }
                 catch (OperationCanceledException) when (lifetimeToken.IsCancellationRequested) { throw; }
                 catch (Exception error)
                 {
                     // 超时不能证明离场失败；后续读取真实归属，绝不重入已尝试的 MatchId。
-                    if (!(error is LobbyApiException api) || api.StatusCode != 401)
+                    if (!(error is LobbyApiException api) || api.StatusCode != 401 && api.StatusCode != 404)
                         message = "离场结果未知，请刷新房间确认。";
                     if (!(error is LobbyApiException)) Debug.LogError("离开房间异常：" + error.GetType().Name, this);
                 }
@@ -303,20 +333,30 @@ namespace Zelda.Client
             {
                 // 离场通知立即发出，让其他玩家不必等本机场景加载；导航仍等旧加载真正结束。
                 UniTask leave = LeaveAsync();
+                GameClient leavingClient = battleClient;
+                if (leavingClient != null) leavingClient.Proc.Disconnect();
                 battleEntry?.Cancel();
                 await UniTask.WhenAll(entryFinished != null ? entryFinished.Task : UniTask.CompletedTask, leave);
                 lifetimeToken.ThrowIfCancellationRequested();
                 navigating = true;
                 Rooms.Deactivate();
-                Flow.BeginReturning();
-                if (battleClient != null) battleClient.Proc.Disconnect();
+                // 取消加载时旧场景可能刚完成绑定，也要释放后来出现的连接。
+                if (battleClient != null && !ReferenceEquals(battleClient, leavingClient)) battleClient.Proc.Disconnect();
                 battleClient = null;
                 BattleAdmission = null;
                 Rooms.Clear();
                 battleRoomId = null;
+                if (Lobby.Session != null)
+                {
+                    try { await Rooms.RestoreAsync(lifetimeToken); }
+                    catch (LobbyApiException error)
+                    {
+                        if (error.StatusCode != 401) message = "暂时无法读取原房间，请刷新确认。";
+                    }
+                }
                 bool loggedIn = Lobby.Session != null;
                 await LoadSceneAsync(loggedIn ? LobbyScenePath : LoginScenePath);
-                if (loggedIn) Flow.CompleteReturning(hasRoom: false);
+                if (loggedIn) Flow.CompleteReturning(Rooms.Current != null);
                 else Flow.ReturnToLogin();
             }
             catch (OperationCanceledException) when (lifetimeToken.IsCancellationRequested) { return; }

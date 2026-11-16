@@ -56,6 +56,8 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     public long PlayerId { get; private set; }
     public bool IsJoined => hasSnapshot;
     public BattleStatus? CurrentBattleStatus { get; private set; }
+    /// <summary>最近一次通过同帧哈希校验的状态；战局、结算与观战只读取这个确认边界。</summary>
+    public WorldSnapshot ConfirmedSnapshot { get; private set; }
     public SimulationWorld World => Root.World;
 
     // 逻辑世界通知与本地玩家绑定；不依赖场景表现是否创建成功。
@@ -248,6 +250,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             World.IsReplaying = true;
             try
             {
+                ConfirmedSnapshot = null;
                 SnapshotRestoring?.Invoke();
                 prediction.RestoreSnapshot(snapshot);
             }
@@ -362,13 +365,14 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             int steps = predictionLead.GetPredictionSteps(Root, PredictionTimeTicks(Time.realtimeSinceStartupAsDouble),
                 World.Frame, ConfirmedFrame, canPredict: World.LocalActorId != 0);
             if (World.LocalActorId == 0) return;
+            var localInput = World.GetActor(World.LocalActorId).Components.Get<InputStateComp>();
             PlayerMove input = sampledInput ?? new PlayerMove(PlayerId, Fix64.Zero, Fix64.Zero,
-                jumpSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().JumpSequence,
-                attackSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().AttackSequence,
-                interactSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().InteractSequence,
-                sheathSequence: World.GetActor(World.LocalActorId).Components.Get<InputStateComp>().SheathSequence);
+                jumpSequence: localInput.JumpSequence, attackSequence: localInput.AttackSequence,
+                interactSequence: localInput.InteractSequence, sheathSequence: localInput.SheathSequence,
+                useItemSequence: localInput.UseItemSequence, throwItemSequence: localInput.ThrowItemSequence,
+                throwX: localInput.ThrowX, throwZ: localInput.ThrowZ);
             previousSteps = prediction.SimulatedFrameCount;
-            for (int i = 0; i < steps; i++)
+            for (int i = 0; i < steps && World.LocalActorId != 0; i++)
             {
                 long targetFrame = World.Frame + 1;
                 long viewFrame = sampledViewFrame > 0 && sampledViewFrame <= targetFrame ? sampledViewFrame : 0;
@@ -379,10 +383,12 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
                     lagTicks = viewFrame == 0 ? (byte)0
                         : (byte)System.Math.Min(HitSystem.MaxCompensationTicks, targetFrame - viewFrame);
                 var fixedInput = new PlayerMove(input.PlayerId, input.MoveX, input.MoveZ, input.RunPressed,
-                    input.JumpSequence, input.AttackSequence, lagTicks, input.AttackHeld, input.InteractSequence, input.SheathSequence);
+                    input.JumpSequence, input.AttackSequence, lagTicks, input.AttackHeld, input.InteractSequence, input.SheathSequence,
+                    input.UseItemSequence, input.ThrowItemSequence, input.ThrowX, input.ThrowZ);
                 if (!prediction.Predict(fixedInput)) break;
                 SendInput(World.Frame, fixedInput.MoveX, fixedInput.MoveZ, fixedInput.RunPressed,
-                    fixedInput.JumpSequence, fixedInput.AttackSequence, viewFrame, fixedInput.AttackHeld, fixedInput.InteractSequence, fixedInput.SheathSequence);
+                    fixedInput.JumpSequence, fixedInput.AttackSequence, viewFrame, fixedInput.AttackHeld, fixedInput.InteractSequence, fixedInput.SheathSequence,
+                    fixedInput.UseItemSequence, fixedInput.ThrowItemSequence, fixedInput.ThrowX, fixedInput.ThrowZ);
                 Root.ConfirmFrame(World.Frame);
             }
             SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
@@ -443,6 +449,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         HashCheckCount++;
         if (LocalStateHash == expectedHash)
         {
+            ConfirmedSnapshot = snapshot;
             StateConfirmed?.Invoke(snapshot);
             return;
         }
@@ -455,13 +462,14 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             $"{serverAddress}:{serverPort}", PlayerId, context);
     }
 
-    private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence, long attackSequence, long viewFrame, bool attackHeld, long interactSequence, long sheathSequence)
+    private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence, long attackSequence, long viewFrame, bool attackHeld, long interactSequence, long sheathSequence,
+        long useItemSequence, long throwItemSequence, Fix64 throwX, Fix64 throwZ)
     {
         long sequence = ++inputSequence;
         long sentAtTicks = PredictionTimeTicks(Time.realtimeSinceStartupAsDouble);
         predictionLead.RecordSent(sequence, frame, sentAtTicks);
         Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed, jumpSequence, attackSequence,
-            viewFrame, sentAtTicks, attackHeld, interactSequence, sheathSequence)));
+            viewFrame, sentAtTicks, attackHeld, interactSequence, sheathSequence, useItemSequence, throwItemSequence, throwX, throwZ)));
         SentInputCount++;
     }
 
@@ -493,6 +501,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         snapshotRequested = false;
         battleLoadedReported = false;
         CurrentBattleStatus = null;
+        ConfirmedSnapshot = null;
         SimulationMilliseconds = 0;
         frames.Clear();
         frameBatch.Clear();

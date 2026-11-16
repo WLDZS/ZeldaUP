@@ -1,0 +1,96 @@
+{
+  "name": "Wpn_ArrowCharge_Bomb_Complete_Smoke",
+  "section": {
+    "magic": "ESET",
+    "offset": 4876,
+    "bytes": 4952,
+    "childrenOffset": 212,
+    "siblingOffset": 4952,
+    "attributeOffset": 4294967295,
+    "binaryOffset": 32,
+    "childCount": 1
+  },
+  "rootEmitterCount": 1,
+  "emitterCount": 1,
+  "textureIds": [
+    36719611,
+    2600367123
+  ],
+  "emitters": [
+    {
+      "Name": "Smoke_01",
+      "path": "Wpn_ArrowCharge_Bomb_Complete_Smoke/000_Smoke_01.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 5088,
+        "bytes": 4740,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4294967295,
+        "attributeOffset": 4328,
+        "binaryOffset": 32,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [
+        36719611,
+        2600367123
+      ],
+      "attributes": [
+        {
+          "magic": "CSDP",
+          "offset": 9416,
+          "bytes": 208,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 208,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "EP03",
+          "offset": 9624,
+          "bytes": 128,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 128,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "EASL",
+          "offset": 9752,
+          "bytes": 76,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4294967295,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        }
+      ],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": false,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": false,
+        "Start": 0,
+        "Timing": 60,
+        "Duration": 1,
+        "Rate": 1.0,
+        "RateRandom": 0.0,
+        "Interval": 3,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.0,
+        "GravityScale": 0.0,
+        "GravityDirX": 0.0,
+        "GravityDirY": -1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 50
+    }
+  ]
+}

@@ -1,0 +1,1778 @@
+{
+  "schemaVersion": 1,
+  "gameTitleId": "0100F2C0115B6000",
+  "gameVersion": "1.0.0",
+  "actors": [
+    {
+      "actor": "Item_Roast_01",
+      "pack": {
+        "path": "work/romfs/Pack/Actor/Item_Roast_01.pack.zs",
+        "sha256": "a54bbd6e3130d17eaa61d32faf6adb6677b7123319680e2614ca27bc904d0c53",
+        "bytes": 1926
+      },
+      "modelInfoRef": "?Component/ModelInfo/Item_Roast_01.engine__component__ModelInfo.bgyml",
+      "modelInfo": {
+        "DebugModelScale": {
+          "X": 1.0,
+          "Y": 1.0,
+          "Z": 1.0
+        },
+        "FmdbName": "Item_Roast_01",
+        "ModelProjectName": "Item_Roast_01"
+      },
+      "actorConfig": {
+        "Category": "ObjectPouchContent",
+        "Components": {
+          "ActorGameDataSetting": "?Component/ActorGameDataSetting/MaterialCommon.game__component__ActorGameDataSetting.bgyml",
+          "ActorLogicNodeRef": "Work/Logic/NodeDefinition/Node/ActorLogicSimpleActor.aidefn",
+          "ActorNameRef": "?ActorSystem/ActorName/Item_Roast_01.engine__actor__ActorName.bgyml",
+          "ActorPositionCalculatorRef": "?Component/ActorPositionCalculatorParam/Item_Roast_01.game__component__ActorPositionCalculatorParam.bgyml",
+          "AffiliationRef": "?Component/AffiliationParam/ObjectCommon.game__component__AffiliationParam.bgyml",
+          "AnimationRef": "?Component/AnimationParam/Dummy.engine__component__AnimationParam.bgyml",
+          "AttachmentRef": "?Component/AttachmentParam/Item_Roast_01.game__component__AttachmentParam.bgyml",
+          "AttentionSenderRef": "?Component/AttentionSenderParam/GetItemCatch_Aim.game__component__AttentionSenderParam.bgyml",
+          "CaptureRef": "?Component/CaptureParam/Item_Meat_01.game__component__CaptureParam.bgyml",
+          "ChemicalRef": "?Component/ChemicalParam/ProcessingMeat.game__component__ChemicalParam.bgyml",
+          "DeathRef": "?Component/DeathParam/Default.game__component__DeathParam.bgyml",
+          "ELinkRef": "?Component/ELink/GetItem.engine__component__ELinkParam.bgyml",
+          "EventPerformerRef": "?Component/EventPerformerParam/PouchContent.engine__component__EventPerformerParam.bgyml",
+          "GameParameterTableRef": "?GameParameter/GameParameterTable/Item_Roast_01.engine__actor__GameParameterTable.bgyml",
+          "LODRef": "?Component/LODParam/ForbidPushJobDefault_Default.engine__component__LODParam.bgyml",
+          "LiftableRef": "?Component/LiftableParam/Item_Meat_01.game__component__LiftableParam.bgyml",
+          "ModelBindRef": "?Component/ModelBindParam/Default.engine__component__ModelBindParam.bgyml",
+          "ModelInfoRef": "?Component/ModelInfo/Item_Roast_01.engine__component__ModelInfo.bgyml",
+          "PerceptionEmitterRef": "?Component/PerceptionEmitterParam/CapturableCommon.game__component__PerceptionEmitterParam.bgyml",
+          "PhysicsRef": "?Component/Physics/Item_Meat_B.engine__component__PhysicsParam.bgyml",
+          "PlacementMotionRef": "?Component/PlacementMotionParam/ObjectPouchContentDefault.game__component__PlacementMotionParam.bgyml",
+          "PouchContentRef": "?Component/PouchContentParam/FoodSimple.game__component__PouchContentParam.bgyml",
+          "PreActorSettingRef": "?ActorSystem/PreActorSetting/UsePreActorRenderer.game__actor__PreActorSetting.bgyml",
+          "ReactionRef": "?Component/Reaction/Default.engine__component__ReactionParam.bgyml",
+          "SensorHitRef": "?Component/SensorHitParam/Default.game__component__SensorHitParam.bgyml",
+          "SpecialPowerReceiverRef": "?Component/SpecialPowerReceiverParam/Default.game__component__SpecialPowerReceiverParam.bgyml",
+          "SystemSetting": "?ActorSystem/ActorSystemSetting/GameActorDefault.engine__actor__ActorSystemSetting.bgyml",
+          "WorldInfoRef": "?Component/WorldInfoParam/Default.game__component__WorldInfoParam.bgyml",
+          "XLinkRef": "?Component/XLink/ActorBasic.engine__component__XLinkParam.bgyml"
+        }
+      },
+      "referencedDocuments": {
+        "Actor/Item_Roast_01.engine__actor__ActorParam.bgyml": {
+          "Category": "ObjectPouchContent",
+          "Components": {
+            "ActorGameDataSetting": "?Component/ActorGameDataSetting/MaterialCommon.game__component__ActorGameDataSetting.bgyml",
+            "ActorLogicNodeRef": "Work/Logic/NodeDefinition/Node/ActorLogicSimpleActor.aidefn",
+            "ActorNameRef": "?ActorSystem/ActorName/Item_Roast_01.engine__actor__ActorName.bgyml",
+            "ActorPositionCalculatorRef": "?Component/ActorPositionCalculatorParam/Item_Roast_01.game__component__ActorPositionCalculatorParam.bgyml",
+            "AffiliationRef": "?Component/AffiliationParam/ObjectCommon.game__component__AffiliationParam.bgyml",
+            "AnimationRef": "?Component/AnimationParam/Dummy.engine__component__AnimationParam.bgyml",
+            "AttachmentRef": "?Component/AttachmentParam/Item_Roast_01.game__component__AttachmentParam.bgyml",
+            "AttentionSenderRef": "?Component/AttentionSenderParam/GetItemCatch_Aim.game__component__AttentionSenderParam.bgyml",
+            "CaptureRef": "?Component/CaptureParam/Item_Meat_01.game__component__CaptureParam.bgyml",
+            "ChemicalRef": "?Component/ChemicalParam/ProcessingMeat.game__component__ChemicalParam.bgyml",
+            "DeathRef": "?Component/DeathParam/Default.game__component__DeathParam.bgyml",
+            "ELinkRef": "?Component/ELink/GetItem.engine__component__ELinkParam.bgyml",
+            "EventPerformerRef": "?Component/EventPerformerParam/PouchContent.engine__component__EventPerformerParam.bgyml",
+            "GameParameterTableRef": "?GameParameter/GameParameterTable/Item_Roast_01.engine__actor__GameParameterTable.bgyml",
+            "LODRef": "?Component/LODParam/ForbidPushJobDefault_Default.engine__component__LODParam.bgyml",
+            "LiftableRef": "?Component/LiftableParam/Item_Meat_01.game__component__LiftableParam.bgyml",
+            "ModelBindRef": "?Component/ModelBindParam/Default.engine__component__ModelBindParam.bgyml",
+            "ModelInfoRef": "?Component/ModelInfo/Item_Roast_01.engine__component__ModelInfo.bgyml",
+            "PerceptionEmitterRef": "?Component/PerceptionEmitterParam/CapturableCommon.game__component__PerceptionEmitterParam.bgyml",
+            "PhysicsRef": "?Component/Physics/Item_Meat_B.engine__component__PhysicsParam.bgyml",
+            "PlacementMotionRef": "?Component/PlacementMotionParam/ObjectPouchContentDefault.game__component__PlacementMotionParam.bgyml",
+            "PouchContentRef": "?Component/PouchContentParam/FoodSimple.game__component__PouchContentParam.bgyml",
+            "PreActorSettingRef": "?ActorSystem/PreActorSetting/UsePreActorRenderer.game__actor__PreActorSetting.bgyml",
+            "ReactionRef": "?Component/Reaction/Default.engine__component__ReactionParam.bgyml",
+            "SensorHitRef": "?Component/SensorHitParam/Default.game__component__SensorHitParam.bgyml",
+            "SpecialPowerReceiverRef": "?Component/SpecialPowerReceiverParam/Default.game__component__SpecialPowerReceiverParam.bgyml",
+            "SystemSetting": "?ActorSystem/ActorSystemSetting/GameActorDefault.engine__actor__ActorSystemSetting.bgyml",
+            "WorldInfoRef": "?Component/WorldInfoParam/Default.game__component__WorldInfoParam.bgyml",
+            "XLinkRef": "?Component/XLink/ActorBasic.engine__component__XLinkParam.bgyml"
+          }
+        },
+        "Component/ModelInfo/Item_Roast_01.engine__component__ModelInfo.bgyml": {
+          "DebugModelScale": {
+            "X": 1.0,
+            "Y": 1.0,
+            "Z": 1.0
+          },
+          "FmdbName": "Item_Roast_01",
+          "ModelProjectName": "Item_Roast_01"
+        }
+      },
+      "unresolvedOptionalReferences": [
+        {
+          "component": "AnimationRef",
+          "reference": "?Component/AnimationParam/Dummy.engine__component__AnimationParam.bgyml"
+        },
+        {
+          "component": "ActorNameRef",
+          "reference": "?ActorSystem/ActorName/Item_Roast_01.engine__actor__ActorName.bgyml"
+        }
+      ],
+      "modelKey": "Item_Roast_01.Item_Roast_01",
+      "name": "RoastedMeat",
+      "itemKey": "RoastedMeat",
+      "displayName": "烤肉"
+    },
+    {
+      "actor": "Item_Roast_04",
+      "pack": {
+        "path": "work/romfs/Pack/Actor/Item_Roast_04.pack.zs",
+        "sha256": "f874e48a4ed017499344ecd4dd653651d777964888de58f5972ebae37b6db732",
+        "bytes": 1965
+      },
+      "modelInfoRef": "?Component/ModelInfo/Item_Roast_04.engine__component__ModelInfo.bgyml",
+      "modelInfo": {
+        "DebugModelScale": {
+          "X": 1.0,
+          "Y": 1.0,
+          "Z": 1.0
+        },
+        "FmdbName": "Item_Roast_04",
+        "ModelProjectName": "Item_Roast_04"
+      },
+      "actorConfig": {
+        "Category": "ObjectPouchContent",
+        "Components": {
+          "ActorGameDataSetting": "?Component/ActorGameDataSetting/MaterialCommon.game__component__ActorGameDataSetting.bgyml",
+          "ActorLogicNodeRef": "Work/Logic/NodeDefinition/Node/ActorLogicSimpleActor.aidefn",
+          "ActorNameRef": "?ActorSystem/ActorName/Item_Roast_04.engine__actor__ActorName.bgyml",
+          "ActorPositionCalculatorRef": "?Component/ActorPositionCalculatorParam/Item_Roast_04.game__component__ActorPositionCalculatorParam.bgyml",
+          "AffiliationRef": "?Component/AffiliationParam/ObjectCommon.game__component__AffiliationParam.bgyml",
+          "AnimationRef": "?Component/AnimationParam/Dummy.engine__component__AnimationParam.bgyml",
+          "AttachmentRef": "?Component/AttachmentParam/Item_Roast_04.game__component__AttachmentParam.bgyml",
+          "AttentionSenderRef": "?Component/AttentionSenderParam/GetItemCatch_Aim.game__component__AttentionSenderParam.bgyml",
+          "CaptureRef": "?Component/CaptureParam/Item_Mushroom_A.game__component__CaptureParam.bgyml",
+          "ChemicalRef": "?Component/ChemicalParam/Roast_Fruit.game__component__ChemicalParam.bgyml",
+          "DeathRef": "?Component/DeathParam/Default.game__component__DeathParam.bgyml",
+          "ELinkRef": "?Component/ELink/Item_Mushroom_A.engine__component__ELinkParam.bgyml",
+          "EventPerformerRef": "?Component/EventPerformerParam/PouchContent.engine__component__EventPerformerParam.bgyml",
+          "GameParameterTableRef": "?GameParameter/GameParameterTable/Item_Roast_04.engine__actor__GameParameterTable.bgyml",
+          "LODRef": "?Component/LODParam/ForbidPushJobDefault_Default.engine__component__LODParam.bgyml",
+          "LiftableRef": "?Component/LiftableParam/Item_Mushroom_A.game__component__LiftableParam.bgyml",
+          "ModelBindRef": "?Component/ModelBindParam/Default.engine__component__ModelBindParam.bgyml",
+          "ModelInfoRef": "?Component/ModelInfo/Item_Roast_04.engine__component__ModelInfo.bgyml",
+          "PerceptionEmitterRef": "?Component/PerceptionEmitterParam/CapturableCommon.game__component__PerceptionEmitterParam.bgyml",
+          "PhysicsRef": "?Component/Physics/Item_Mushroom_01.engine__component__PhysicsParam.bgyml",
+          "PlacementMotionRef": "?Component/PlacementMotionParam/ObjectPouchContentDefault.game__component__PlacementMotionParam.bgyml",
+          "PouchContentRef": "?Component/PouchContentParam/FoodSimple.game__component__PouchContentParam.bgyml",
+          "PreActorSettingRef": "?ActorSystem/PreActorSetting/UsePreActorRenderer.game__actor__PreActorSetting.bgyml",
+          "ReactionRef": "?Component/Reaction/Default.engine__component__ReactionParam.bgyml",
+          "SensorHitRef": "?Component/SensorHitParam/Default.game__component__SensorHitParam.bgyml",
+          "SpecialPowerReceiverRef": "?Component/SpecialPowerReceiverParam/Default.game__component__SpecialPowerReceiverParam.bgyml",
+          "SystemSetting": "?ActorSystem/ActorSystemSetting/GameActorDefault.engine__actor__ActorSystemSetting.bgyml",
+          "WorldInfoRef": "?Component/WorldInfoParam/Default.game__component__WorldInfoParam.bgyml",
+          "XLinkRef": "?Component/XLink/ActorBasic.engine__component__XLinkParam.bgyml"
+        }
+      },
+      "referencedDocuments": {
+        "Actor/Item_Roast_04.engine__actor__ActorParam.bgyml": {
+          "Category": "ObjectPouchContent",
+          "Components": {
+            "ActorGameDataSetting": "?Component/ActorGameDataSetting/MaterialCommon.game__component__ActorGameDataSetting.bgyml",
+            "ActorLogicNodeRef": "Work/Logic/NodeDefinition/Node/ActorLogicSimpleActor.aidefn",
+            "ActorNameRef": "?ActorSystem/ActorName/Item_Roast_04.engine__actor__ActorName.bgyml",
+            "ActorPositionCalculatorRef": "?Component/ActorPositionCalculatorParam/Item_Roast_04.game__component__ActorPositionCalculatorParam.bgyml",
+            "AffiliationRef": "?Component/AffiliationParam/ObjectCommon.game__component__AffiliationParam.bgyml",
+            "AnimationRef": "?Component/AnimationParam/Dummy.engine__component__AnimationParam.bgyml",
+            "AttachmentRef": "?Component/AttachmentParam/Item_Roast_04.game__component__AttachmentParam.bgyml",
+            "AttentionSenderRef": "?Component/AttentionSenderParam/GetItemCatch_Aim.game__component__AttentionSenderParam.bgyml",
+            "CaptureRef": "?Component/CaptureParam/Item_Mushroom_A.game__component__CaptureParam.bgyml",
+            "ChemicalRef": "?Component/ChemicalParam/Roast_Fruit.game__component__ChemicalParam.bgyml",
+            "DeathRef": "?Component/DeathParam/Default.game__component__DeathParam.bgyml",
+            "ELinkRef": "?Component/ELink/Item_Mushroom_A.engine__component__ELinkParam.bgyml",
+            "EventPerformerRef": "?Component/EventPerformerParam/PouchContent.engine__component__EventPerformerParam.bgyml",
+            "GameParameterTableRef": "?GameParameter/GameParameterTable/Item_Roast_04.engine__actor__GameParameterTable.bgyml",
+            "LODRef": "?Component/LODParam/ForbidPushJobDefault_Default.engine__component__LODParam.bgyml",
+            "LiftableRef": "?Component/LiftableParam/Item_Mushroom_A.game__component__LiftableParam.bgyml",
+            "ModelBindRef": "?Component/ModelBindParam/Default.engine__component__ModelBindParam.bgyml",
+            "ModelInfoRef": "?Component/ModelInfo/Item_Roast_04.engine__component__ModelInfo.bgyml",
+            "PerceptionEmitterRef": "?Component/PerceptionEmitterParam/CapturableCommon.game__component__PerceptionEmitterParam.bgyml",
+            "PhysicsRef": "?Component/Physics/Item_Mushroom_01.engine__component__PhysicsParam.bgyml",
+            "PlacementMotionRef": "?Component/PlacementMotionParam/ObjectPouchContentDefault.game__component__PlacementMotionParam.bgyml",
+            "PouchContentRef": "?Component/PouchContentParam/FoodSimple.game__component__PouchContentParam.bgyml",
+            "PreActorSettingRef": "?ActorSystem/PreActorSetting/UsePreActorRenderer.game__actor__PreActorSetting.bgyml",
+            "ReactionRef": "?Component/Reaction/Default.engine__component__ReactionParam.bgyml",
+            "SensorHitRef": "?Component/SensorHitParam/Default.game__component__SensorHitParam.bgyml",
+            "SpecialPowerReceiverRef": "?Component/SpecialPowerReceiverParam/Default.game__component__SpecialPowerReceiverParam.bgyml",
+            "SystemSetting": "?ActorSystem/ActorSystemSetting/GameActorDefault.engine__actor__ActorSystemSetting.bgyml",
+            "WorldInfoRef": "?Component/WorldInfoParam/Default.game__component__WorldInfoParam.bgyml",
+            "XLinkRef": "?Component/XLink/ActorBasic.engine__component__XLinkParam.bgyml"
+          }
+        },
+        "Component/ModelInfo/Item_Roast_04.engine__component__ModelInfo.bgyml": {
+          "DebugModelScale": {
+            "X": 1.0,
+            "Y": 1.0,
+            "Z": 1.0
+          },
+          "FmdbName": "Item_Roast_04",
+          "ModelProjectName": "Item_Roast_04"
+        }
+      },
+      "unresolvedOptionalReferences": [
+        {
+          "component": "AnimationRef",
+          "reference": "?Component/AnimationParam/Dummy.engine__component__AnimationParam.bgyml"
+        },
+        {
+          "component": "ActorNameRef",
+          "reference": "?ActorSystem/ActorName/Item_Roast_04.engine__actor__ActorName.bgyml"
+        }
+      ],
+      "modelKey": "Item_Roast_04.Item_Roast_04",
+      "name": "StaminaFood",
+      "itemKey": "StaminaFood",
+      "displayName": "烤精力蘑菇"
+    },
+    {
+      "actor": "SmokeFruit",
+      "pack": {
+        "path": "work/romfs/Pack/Actor/SmokeFruit.pack.zs",
+        "sha256": "bd9e98a516220b861db3cc8d139ac7e1300fe4844f371c5c611406ae28ef1400",
+        "bytes": 5597
+      },
+      "modelInfoRef": "?Component/ModelInfo/SmokeFruit.engine__component__ModelInfo.bgyml",
+      "modelInfo": {
+        "DebugModelScale": {
+          "X": 1.0,
+          "Y": 1.0,
+          "Z": 1.0
+        },
+        "FmdbName": "Obj_ChemicalPlantSmoke_A_02",
+        "ModelProjectName": "Obj_ChemicalPlantSmoke_A"
+      },
+      "actorConfig": {
+        "Category": "ObjectPouchContent",
+        "Components": {
+          "AIInfoRef": "?AI/AIInfo/SmokeFruit.engine__actor__AIInfo.bgyml",
+          "ASRef": "?AS/SmokeFruit.root.asb",
+          "ActorGameDataSetting": "?Component/ActorGameDataSetting/MaterialCommon.game__component__ActorGameDataSetting.bgyml",
+          "ActorLogicNodeRef": "Work/Logic/NodeDefinition/Node/ActorLogicSimpleActor.aidefn",
+          "ActorNameRef": "?ActorSystem/ActorName/SmokeFruit.engine__actor__ActorName.bgyml",
+          "ActorPositionCalculatorRef": "?Component/ActorPositionCalculatorParam/SmokeFruit.game__component__ActorPositionCalculatorParam.bgyml",
+          "AffiliationRef": "?Component/AffiliationParam/ObjectCommon.game__component__AffiliationParam.bgyml",
+          "AnimationRef": "?Component/AnimationParam/Dummy.engine__component__AnimationParam.bgyml",
+          "AttachmentRef": "?Component/AttachmentParam/SmokeFruit.game__component__AttachmentParam.bgyml",
+          "AttentionSenderRef": "?Component/AttentionSenderParam/GetItemCatch_Aim.game__component__AttentionSenderParam.bgyml",
+          "BlackboardRef": "?Component/Blackboard/BlackboardInfo/CapturedCommon.engine__component__BlackboardInfo.bgyml",
+          "CaptureRef": "?Component/CaptureParam/SmokeFruit.game__component__CaptureParam.bgyml",
+          "ChemicalRef": "?Component/ChemicalParam/SmokeFruit.game__component__ChemicalParam.bgyml",
+          "DeathRef": "?Component/DeathParam/SmokeFruit.game__component__DeathParam.bgyml",
+          "DropRef": "",
+          "ELinkRef": "?Component/ELink/SmokeFruit.engine__component__ELinkParam.bgyml",
+          "EventPerformerRef": "?Component/EventPerformerParam/PouchContent.engine__component__EventPerformerParam.bgyml",
+          "GameLifeConditionRef": "?ActorSystem/GameLifeCondition/Fruit.game__actor__LifeCondition.bgyml",
+          "GameParameterTableRef": "?GameParameter/GameParameterTable/BallBomb.engine__actor__GameParameterTable.bgyml",
+          "LODRef": "?Component/LODParam/ForbidPushJobDefault_Default.engine__component__LODParam.bgyml",
+          "LifeRef": "?Component/LifeParam/WaterFruit.game__component__LifeParam.bgyml",
+          "LiftableRef": "?Component/LiftableParam/WaterFruit.game__component__LiftableParam.bgyml",
+          "ModelBindRef": "?Component/ModelBindParam/Default.engine__component__ModelBindParam.bgyml",
+          "ModelInfoRef": "?Component/ModelInfo/SmokeFruit.engine__component__ModelInfo.bgyml",
+          "PerceptionEmitterRef": "?Component/PerceptionEmitterParam/CapturableCommon.game__component__PerceptionEmitterParam.bgyml",
+          "PhysicsRef": "?Component/Physics/Item_Fruit_06.engine__component__PhysicsParam.bgyml",
+          "PlacementMotionRef": "?Component/PlacementMotionParam/ObjectPouchContentDefault.game__component__PlacementMotionParam.bgyml",
+          "PouchContentRef": "?Component/PouchContentParam/MaterialDefault.game__component__PouchContentParam.bgyml",
+          "PreActorSettingRef": "?ActorSystem/PreActorSetting/UsePreActorRenderer.game__actor__PreActorSetting.bgyml",
+          "ReactionRef": "?Component/Reaction/Default.engine__component__ReactionParam.bgyml",
+          "SLinkRef": "?Component/SLink/Item_Smoke_Base.engine__component__SLinkParam.bgyml",
+          "SensorHitRef": "?Component/SensorHitParam/Default_EntityAt.game__component__SensorHitParam.bgyml",
+          "SoundOcclusionRef": "?Component/SoundOcclusionParam/default.game__component__SoundOcclusionParam.bgyml",
+          "SpecialPowerReceiverRef": "?Component/SpecialPowerReceiverParam/Default.game__component__SpecialPowerReceiverParam.bgyml",
+          "SystemSetting": "?ActorSystem/ActorSystemSetting/GameActorDefault.engine__actor__ActorSystemSetting.bgyml",
+          "WorldInfoRef": "?Component/WorldInfoParam/Default.game__component__WorldInfoParam.bgyml",
+          "XLinkRef": "?Component/XLink/ActorBasic.engine__component__XLinkParam.bgyml"
+        }
+      },
+      "referencedDocuments": {
+        "Actor/SmokeFruit.engine__actor__ActorParam.bgyml": {
+          "Category": "ObjectPouchContent",
+          "Components": {
+            "AIInfoRef": "?AI/AIInfo/SmokeFruit.engine__actor__AIInfo.bgyml",
+            "ASRef": "?AS/SmokeFruit.root.asb",
+            "ActorGameDataSetting": "?Component/ActorGameDataSetting/MaterialCommon.game__component__ActorGameDataSetting.bgyml",
+            "ActorLogicNodeRef": "Work/Logic/NodeDefinition/Node/ActorLogicSimpleActor.aidefn",
+            "ActorNameRef": "?ActorSystem/ActorName/SmokeFruit.engine__actor__ActorName.bgyml",
+            "ActorPositionCalculatorRef": "?Component/ActorPositionCalculatorParam/SmokeFruit.game__component__ActorPositionCalculatorParam.bgyml",
+            "AffiliationRef": "?Component/AffiliationParam/ObjectCommon.game__component__AffiliationParam.bgyml",
+            "AnimationRef": "?Component/AnimationParam/Dummy.engine__component__AnimationParam.bgyml",
+            "AttachmentRef": "?Component/AttachmentParam/SmokeFruit.game__component__AttachmentParam.bgyml",
+            "AttentionSenderRef": "?Component/AttentionSenderParam/GetItemCatch_Aim.game__component__AttentionSenderParam.bgyml",
+            "BlackboardRef": "?Component/Blackboard/BlackboardInfo/CapturedCommon.engine__component__BlackboardInfo.bgyml",
+            "CaptureRef": "?Component/CaptureParam/SmokeFruit.game__component__CaptureParam.bgyml",
+            "ChemicalRef": "?Component/ChemicalParam/SmokeFruit.game__component__ChemicalParam.bgyml",
+            "DeathRef": "?Component/DeathParam/SmokeFruit.game__component__DeathParam.bgyml",
+            "DropRef": "",
+            "ELinkRef": "?Component/ELink/SmokeFruit.engine__component__ELinkParam.bgyml",
+            "EventPerformerRef": "?Component/EventPerformerParam/PouchContent.engine__component__EventPerformerParam.bgyml",
+            "GameLifeConditionRef": "?ActorSystem/GameLifeCondition/Fruit.game__actor__LifeCondition.bgyml",
+            "GameParameterTableRef": "?GameParameter/GameParameterTable/BallBomb.engine__actor__GameParameterTable.bgyml",
+            "LODRef": "?Component/LODParam/ForbidPushJobDefault_Default.engine__component__LODParam.bgyml",
+            "LifeRef": "?Component/LifeParam/WaterFruit.game__component__LifeParam.bgyml",
+            "LiftableRef": "?Component/LiftableParam/WaterFruit.game__component__LiftableParam.bgyml",
+            "ModelBindRef": "?Component/ModelBindParam/Default.engine__component__ModelBindParam.bgyml",
+            "ModelInfoRef": "?Component/ModelInfo/SmokeFruit.engine__component__ModelInfo.bgyml",
+            "PerceptionEmitterRef": "?Component/PerceptionEmitterParam/CapturableCommon.game__component__PerceptionEmitterParam.bgyml",
+            "PhysicsRef": "?Component/Physics/Item_Fruit_06.engine__component__PhysicsParam.bgyml",
+            "PlacementMotionRef": "?Component/PlacementMotionParam/ObjectPouchContentDefault.game__component__PlacementMotionParam.bgyml",
+            "PouchContentRef": "?Component/PouchContentParam/MaterialDefault.game__component__PouchContentParam.bgyml",
+            "PreActorSettingRef": "?ActorSystem/PreActorSetting/UsePreActorRenderer.game__actor__PreActorSetting.bgyml",
+            "ReactionRef": "?Component/Reaction/Default.engine__component__ReactionParam.bgyml",
+            "SLinkRef": "?Component/SLink/Item_Smoke_Base.engine__component__SLinkParam.bgyml",
+            "SensorHitRef": "?Component/SensorHitParam/Default_EntityAt.game__component__SensorHitParam.bgyml",
+            "SoundOcclusionRef": "?Component/SoundOcclusionParam/default.game__component__SoundOcclusionParam.bgyml",
+            "SpecialPowerReceiverRef": "?Component/SpecialPowerReceiverParam/Default.game__component__SpecialPowerReceiverParam.bgyml",
+            "SystemSetting": "?ActorSystem/ActorSystemSetting/GameActorDefault.engine__actor__ActorSystemSetting.bgyml",
+            "WorldInfoRef": "?Component/WorldInfoParam/Default.game__component__WorldInfoParam.bgyml",
+            "XLinkRef": "?Component/XLink/ActorBasic.engine__component__XLinkParam.bgyml"
+          }
+        },
+        "Component/ModelInfo/SmokeFruit.engine__component__ModelInfo.bgyml": {
+          "DebugModelScale": {
+            "X": 1.0,
+            "Y": 1.0,
+            "Z": 1.0
+          },
+          "FmdbName": "Obj_ChemicalPlantSmoke_A_02",
+          "ModelProjectName": "Obj_ChemicalPlantSmoke_A"
+        }
+      },
+      "unresolvedOptionalReferences": [
+        {
+          "component": "AnimationRef",
+          "reference": "?Component/AnimationParam/Dummy.engine__component__AnimationParam.bgyml"
+        },
+        {
+          "component": "ActorNameRef",
+          "reference": "?ActorSystem/ActorName/SmokeFruit.engine__actor__ActorName.bgyml"
+        }
+      ],
+      "modelKey": "Obj_ChemicalPlantSmoke_A.Obj_ChemicalPlantSmoke_A_02",
+      "name": "SmokeFruit",
+      "itemKey": "SmokeFruit",
+      "displayName": "烟雾蘑菇"
+    },
+    {
+      "actor": "BombFruit",
+      "pack": {
+        "path": "work/romfs/Pack/Actor/BombFruit.pack.zs",
+        "sha256": "a1412eeb00c0da7601d7da659fa56803414adec3e14b800e06b75ea7c18215d0",
+        "bytes": 7078
+      },
+      "modelInfoRef": "?Component/ModelInfo/BombFruit.engine__component__ModelInfo.bgyml",
+      "modelInfo": {
+        "FmdbName": "Obj_ChemicalPlantBomb_A_01",
+        "ModelProjectName": "Obj_ChemicalPlantBomb_A"
+      },
+      "actorConfig": {
+        "Category": "ObjectPouchContent",
+        "Components": {
+          "AIInfoRef": "?AI/AIInfo/BombFruit.engine__actor__AIInfo.bgyml",
+          "ASInfoRef": "?Component/ASInfo/Default.engine__component__ASInfo.bgyml",
+          "ASRef": "?AS/LiftableExplodeObject_BallBomb.root.asb",
+          "ActorGameDataSetting": "?Component/ActorGameDataSetting/MaterialCommon.game__component__ActorGameDataSetting.bgyml",
+          "ActorLogicNodeRef": "Work/Logic/NodeDefinition/Node/ActorLogicSimpleActor.aidefn",
+          "ActorNameRef": "?ActorSystem/ActorName/BombFruit.engine__actor__ActorName.bgyml",
+          "ActorPositionCalculatorRef": "?Component/ActorPositionCalculatorParam/BombFruit.game__component__ActorPositionCalculatorParam.bgyml",
+          "AffiliationRef": "?Component/AffiliationParam/ObjectCommon.game__component__AffiliationParam.bgyml",
+          "AnimationRef": "?Component/AnimationParam/LiftableExplodeObject_BallBomb.engine__component__AnimationParam.bgyml",
+          "AttachmentRef": "?Component/AttachmentParam/BombFruit.game__component__AttachmentParam.bgyml",
+          "AttentionSenderRef": "?Component/AttentionSenderParam/GetItemCatchWallAndFloor.game__component__AttentionSenderParam.bgyml",
+          "BlackboardRef": "?Component/Blackboard/BlackboardInfo/BombFruit.engine__component__BlackboardInfo.bgyml",
+          "CaptureRef": "?Component/CaptureParam/BombFruit.game__component__CaptureParam.bgyml",
+          "ChemicalRef": "?Component/ChemicalParam/BombFruit.game__component__ChemicalParam.bgyml",
+          "DeathRef": "?Component/DeathParam/ChemicalFruit.game__component__DeathParam.bgyml",
+          "ELinkRef": "?Component/ELink/BombFruit.engine__component__ELinkParam.bgyml",
+          "EventPerformerRef": "?Component/EventPerformerParam/PouchContent.engine__component__EventPerformerParam.bgyml",
+          "GameParameterTableRef": "?GameParameter/GameParameterTable/BombFruit.engine__actor__GameParameterTable.bgyml",
+          "LODRef": "?Component/LODParam/ForbidPushJobDefault_Default.engine__component__LODParam.bgyml",
+          "LifeRef": "?Component/LifeParam/BombFruit.game__component__LifeParam.bgyml",
+          "LiftableRef": "?Component/LiftableParam/ExplosiveJellyAndFruitCommon.game__component__LiftableParam.bgyml",
+          "ModelBindRef": "?Component/ModelBindParam/Default.engine__component__ModelBindParam.bgyml",
+          "ModelInfoRef": "?Component/ModelInfo/BombFruit.engine__component__ModelInfo.bgyml",
+          "PerceptionEmitterRef": "?Component/PerceptionEmitterParam/CapturableCommon.game__component__PerceptionEmitterParam.bgyml",
+          "PhysicsRef": "?Component/Physics/Item_Mushroom_02.engine__component__PhysicsParam.bgyml",
+          "PlacementMotionRef": "?Component/PlacementMotionParam/ObjectPouchContentDefault.game__component__PlacementMotionParam.bgyml",
+          "PouchContentRef": "?Component/PouchContentParam/MaterialDefault.game__component__PouchContentParam.bgyml",
+          "PreActorSettingRef": "?ActorSystem/PreActorSetting/UsePreActorRenderer.game__actor__PreActorSetting.bgyml",
+          "ReactionRef": "?Component/Reaction/Default.engine__component__ReactionParam.bgyml",
+          "SLinkRef": "?Component/SLink/Item_Bomb_Base.engine__component__SLinkParam.bgyml",
+          "SensorHitRef": "?Component/SensorHitParam/ChemicalFruit.game__component__SensorHitParam.bgyml",
+          "ShootableRef": "?Component/ShootableParam/BombFruit.game__component__ShootableParam.bgyml",
+          "SoundOcclusionRef": "?Component/SoundOcclusionParam/default.game__component__SoundOcclusionParam.bgyml",
+          "SpecialPowerReceiverRef": "?Component/SpecialPowerReceiverParam/Default.game__component__SpecialPowerReceiverParam.bgyml",
+          "SystemSetting": "?ActorSystem/ActorSystemSetting/GameActorDefault.engine__actor__ActorSystemSetting.bgyml",
+          "WorldInfoRef": "?Component/WorldInfoParam/Default.game__component__WorldInfoParam.bgyml",
+          "XLinkRef": "?Component/XLink/ActorBasic.engine__component__XLinkParam.bgyml"
+        }
+      },
+      "referencedDocuments": {
+        "Actor/BombFruit.engine__actor__ActorParam.bgyml": {
+          "Category": "ObjectPouchContent",
+          "Components": {
+            "AIInfoRef": "?AI/AIInfo/BombFruit.engine__actor__AIInfo.bgyml",
+            "ASInfoRef": "?Component/ASInfo/Default.engine__component__ASInfo.bgyml",
+            "ASRef": "?AS/LiftableExplodeObject_BallBomb.root.asb",
+            "ActorGameDataSetting": "?Component/ActorGameDataSetting/MaterialCommon.game__component__ActorGameDataSetting.bgyml",
+            "ActorLogicNodeRef": "Work/Logic/NodeDefinition/Node/ActorLogicSimpleActor.aidefn",
+            "ActorNameRef": "?ActorSystem/ActorName/BombFruit.engine__actor__ActorName.bgyml",
+            "ActorPositionCalculatorRef": "?Component/ActorPositionCalculatorParam/BombFruit.game__component__ActorPositionCalculatorParam.bgyml",
+            "AffiliationRef": "?Component/AffiliationParam/ObjectCommon.game__component__AffiliationParam.bgyml",
+            "AnimationRef": "?Component/AnimationParam/LiftableExplodeObject_BallBomb.engine__component__AnimationParam.bgyml",
+            "AttachmentRef": "?Component/AttachmentParam/BombFruit.game__component__AttachmentParam.bgyml",
+            "AttentionSenderRef": "?Component/AttentionSenderParam/GetItemCatchWallAndFloor.game__component__AttentionSenderParam.bgyml",
+            "BlackboardRef": "?Component/Blackboard/BlackboardInfo/BombFruit.engine__component__BlackboardInfo.bgyml",
+            "CaptureRef": "?Component/CaptureParam/BombFruit.game__component__CaptureParam.bgyml",
+            "ChemicalRef": "?Component/ChemicalParam/BombFruit.game__component__ChemicalParam.bgyml",
+            "DeathRef": "?Component/DeathParam/ChemicalFruit.game__component__DeathParam.bgyml",
+            "ELinkRef": "?Component/ELink/BombFruit.engine__component__ELinkParam.bgyml",
+            "EventPerformerRef": "?Component/EventPerformerParam/PouchContent.engine__component__EventPerformerParam.bgyml",
+            "GameParameterTableRef": "?GameParameter/GameParameterTable/BombFruit.engine__actor__GameParameterTable.bgyml",
+            "LODRef": "?Component/LODParam/ForbidPushJobDefault_Default.engine__component__LODParam.bgyml",
+            "LifeRef": "?Component/LifeParam/BombFruit.game__component__LifeParam.bgyml",
+            "LiftableRef": "?Component/LiftableParam/ExplosiveJellyAndFruitCommon.game__component__LiftableParam.bgyml",
+            "ModelBindRef": "?Component/ModelBindParam/Default.engine__component__ModelBindParam.bgyml",
+            "ModelInfoRef": "?Component/ModelInfo/BombFruit.engine__component__ModelInfo.bgyml",
+            "PerceptionEmitterRef": "?Component/PerceptionEmitterParam/CapturableCommon.game__component__PerceptionEmitterParam.bgyml",
+            "PhysicsRef": "?Component/Physics/Item_Mushroom_02.engine__component__PhysicsParam.bgyml",
+            "PlacementMotionRef": "?Component/PlacementMotionParam/ObjectPouchContentDefault.game__component__PlacementMotionParam.bgyml",
+            "PouchContentRef": "?Component/PouchContentParam/MaterialDefault.game__component__PouchContentParam.bgyml",
+            "PreActorSettingRef": "?ActorSystem/PreActorSetting/UsePreActorRenderer.game__actor__PreActorSetting.bgyml",
+            "ReactionRef": "?Component/Reaction/Default.engine__component__ReactionParam.bgyml",
+            "SLinkRef": "?Component/SLink/Item_Bomb_Base.engine__component__SLinkParam.bgyml",
+            "SensorHitRef": "?Component/SensorHitParam/ChemicalFruit.game__component__SensorHitParam.bgyml",
+            "ShootableRef": "?Component/ShootableParam/BombFruit.game__component__ShootableParam.bgyml",
+            "SoundOcclusionRef": "?Component/SoundOcclusionParam/default.game__component__SoundOcclusionParam.bgyml",
+            "SpecialPowerReceiverRef": "?Component/SpecialPowerReceiverParam/Default.game__component__SpecialPowerReceiverParam.bgyml",
+            "SystemSetting": "?ActorSystem/ActorSystemSetting/GameActorDefault.engine__actor__ActorSystemSetting.bgyml",
+            "WorldInfoRef": "?Component/WorldInfoParam/Default.game__component__WorldInfoParam.bgyml",
+            "XLinkRef": "?Component/XLink/ActorBasic.engine__component__XLinkParam.bgyml"
+          }
+        },
+        "Component/ModelInfo/BombFruit.engine__component__ModelInfo.bgyml": {
+          "FmdbName": "Obj_ChemicalPlantBomb_A_01",
+          "ModelProjectName": "Obj_ChemicalPlantBomb_A"
+        },
+        "Component/AnimationParam/LiftableExplodeObject_BallBomb.engine__component__AnimationParam.bgyml": {}
+      },
+      "unresolvedOptionalReferences": [
+        {
+          "component": "ActorNameRef",
+          "reference": "?ActorSystem/ActorName/BombFruit.engine__actor__ActorName.bgyml"
+        }
+      ],
+      "modelKey": "Obj_ChemicalPlantBomb_A.Obj_ChemicalPlantBomb_A_01",
+      "name": "BombFlower",
+      "itemKey": "BombFlower",
+      "displayName": "炸弹花"
+    }
+  ],
+  "parts": [
+    {
+      "name": "RoastedMeat",
+      "itemKey": "RoastedMeat",
+      "actor": "Item_Roast_01",
+      "file": "Item_Roast_01.Item_Roast_01.bfres",
+      "model": "Item_Roast_01",
+      "role": "primary",
+      "source": {
+        "path": "work/battle_royale_items/bfres/Item_Roast_01.Item_Roast_01.bfres",
+        "sha256": "fbb60a89ab33e3571e1b7f80bdbeb00317c21285db11187a1be1ff9c16972639",
+        "bytes": 16384
+      },
+      "shapes": [
+        {
+          "name": "Root__Mt_Body",
+          "material": "Mt_Body",
+          "lod_count": 2
+        }
+      ],
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaminaFood",
+      "itemKey": "StaminaFood",
+      "actor": "Item_Roast_04",
+      "file": "Item_Roast_04.Item_Roast_04.bfres",
+      "model": "Item_Roast_04",
+      "role": "primary",
+      "source": {
+        "path": "work/battle_royale_items/bfres/Item_Roast_04.Item_Roast_04.bfres",
+        "sha256": "23acc2184b3f14e1dcc2f9d90e30cd2c59fa166695d638b416461701b042f4d6",
+        "bytes": 20480
+      },
+      "shapes": [
+        {
+          "name": "Root__Mt_Body",
+          "material": "Mt_Body",
+          "lod_count": 2
+        }
+      ],
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SmokeFruit",
+      "itemKey": "SmokeFruit",
+      "actor": "SmokeFruit",
+      "file": "Obj_ChemicalPlantSmoke_A.Obj_ChemicalPlantSmoke_A_02.bfres",
+      "model": "Obj_ChemicalPlantSmoke_A_02",
+      "role": "primary",
+      "source": {
+        "path": "work/battle_royale_items/bfres/Obj_ChemicalPlantSmoke_A.Obj_ChemicalPlantSmoke_A_02.bfres",
+        "sha256": "9e83699d23ca63520698741b28d4b6bcf5225301eb96bee2086880c0ea5131b3",
+        "bytes": 20480
+      },
+      "shapes": [
+        {
+          "name": "Rappa91_low__Mt_Plant_ChemicalPlantSmoke_A",
+          "material": "Mt_Plant_ChemicalPlantSmoke_A",
+          "lod_count": 2
+        }
+      ],
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BombFlower",
+      "itemKey": "BombFlower",
+      "actor": "BombFruit",
+      "file": "Obj_ChemicalPlantBomb_A.Obj_ChemicalPlantBomb_A_01.bfres",
+      "model": "Obj_ChemicalPlantBomb_A_01",
+      "role": "primary",
+      "source": {
+        "path": "work/battle_royale_items/bfres/Obj_ChemicalPlantBomb_A.Obj_ChemicalPlantBomb_A_01.bfres",
+        "sha256": "5613359c25d5cb0c9aa4488f5f5c85b786c2957aa7a4574155c1e8b83dcbc244",
+        "bytes": 24576
+      },
+      "shapes": [
+        {
+          "name": "pCylinder1_low__Mt_Plant_ChemicalPlantBomb_B",
+          "material": "Mt_Plant_ChemicalPlantBomb_B",
+          "lod_count": 2
+        }
+      ],
+      "bones": [
+        {
+          "name": "Root",
+          "parent_index": -1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "materials": {
+    "Item_Roast_01/Mt_Body": {
+      "name": "Mt_Body",
+      "textures": [
+        "CmnTex_aed92bc9a1434b8ad0c05e6a189cd03b",
+        "CmnTex_6006cdc2869bcbe6bbf746933ceeea1d",
+        "CmnTex_3e8bf1115a05501049775582eb132d27"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0",
+        "_s0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_s0",
+        "_n0": "_n0"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_b0": "_b0"
+      },
+      "shader_options": {
+        "o_material_behave": "10",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "10",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2395356617"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value3": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "npc"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "0"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "0"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Item_Roast_04/Mt_Body": {
+      "name": "Mt_Body",
+      "textures": [
+        "Item_Roast_04_Alb",
+        "CmnTex_2975feff7d7bc7cefebb799b72619d93"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_n0",
+        "_n0": "_n0"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_c0": "_c0",
+        "_b0": "_b0"
+      },
+      "shader_options": {
+        "o_wind_vtx_transform_channel": "41",
+        "o_normal_color": "1",
+        "o_material_attribute": "10",
+        "o_metal_color": "0",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "30",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_ao_color": "300",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2395356617"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value3": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_const_value4": 1.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "object"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "1"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "1"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "front"
+        ],
+        "gsys_render_state_mode": [
+          "opaque"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "false"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Obj_ChemicalPlantSmoke_A_02/Mt_Plant_ChemicalPlantSmoke_A": {
+      "name": "Mt_Plant_ChemicalPlantSmoke_A",
+      "textures": [
+        "Plant_ChemicalPlantSmoke_B_Alb",
+        "Plant_ChemicalPlantSmoke_B_Emm",
+        "Plant_ChemicalPlantSmoke_B_Nrm"
+      ],
+      "samplers": [
+        "_a0",
+        "_e0",
+        "_n0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_n0",
+        "_n0": "_e0",
+        "_e0": "_e0"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_c0": "_c0",
+        "_b0": "_b0"
+      },
+      "shader_options": {
+        "o_enable_wind_vtx_transform": "true",
+        "o_enable_wind_vtx_transform_lie": "true",
+        "o_enable_texcoord1": "true",
+        "o_enable_backface_modify": "true",
+        "o_enable_emission": "true",
+        "o_texture3_texcoord": "1",
+        "o_texture4_texcoord": "1",
+        "o_wind_vtx_transform_channel": "41",
+        "o_texcoord1_srt": "0",
+        "o_normal_color": "1",
+        "o_material_attribute": "10",
+        "o_material_behave": "105",
+        "o_metal_color": "201",
+        "o_metal_channel": "10",
+        "o_albedo_color": "200",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "30",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_emission_color": "201",
+        "o_transmission_color": "402",
+        "o_transmission_channel": "10",
+        "o_ao_color": "300",
+        "o_transparency_channel": "40",
+        "o_expression_post_normal": "2149403921"
+      },
+      "shader_parameters": {
+        "p_user_data": 0,
+        "p_user_data1": 0,
+        "p_const_value4": 1.2000000476837158,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 300.0,
+        "p_const_value2": 700.0,
+        "p_const_value3": 0.0,
+        "p_wind_vtx_transform_lie_intensity": 3.0,
+        "p_const_value5": 5.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_const_color0": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_tex_srt0": "TexSrt[MODE_MAYA (1.0, 1.0) 0.0 (0.0, 0.0)]"
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "field_ground"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "1"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "1"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "both"
+        ],
+        "gsys_render_state_mode": [
+          "mask"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "true"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Obj_ChemicalPlantBomb_A_01/Mt_Plant_ChemicalPlantBomb_B": {
+      "name": "Mt_Plant_ChemicalPlantBomb_B",
+      "textures": [
+        "Plant_ChemicalPlantBomb_A_Alb",
+        "Plant_ChemicalPlantBomb_A_Nrm"
+      ],
+      "samplers": [
+        "_a0",
+        "_n0"
+      ],
+      "shader_archive": "material",
+      "shading_model": "material",
+      "shader_sampler_assignments": {
+        "_a0": "_a0",
+        "_s0": "_n0",
+        "_n0": "_n0"
+      },
+      "shader_attribute_assignments": {
+        "_p0": "_p0",
+        "_n0": "_n0",
+        "_t0": "_t0",
+        "_u0": "_u0",
+        "_c0": "_c0",
+        "_b0": "_b0"
+      },
+      "shader_options": {
+        "o_enable_wind_vtx_transform": "true",
+        "o_wind_vtx_transform_channel": "41",
+        "o_normal_color": "1",
+        "o_material_attribute": "10",
+        "o_metal_color": "0",
+        "o_metal_channel": "10",
+        "o_specmask_scaler": "1",
+        "o_specular_channel": "30",
+        "o_specular_hair": "1",
+        "o_specular_hair_channel": "10",
+        "o_transmission_channel": "10",
+        "o_ao_color": "300",
+        "o_transparency_channel": "40",
+        "o_expression_pre_normal": "2395356617"
+      },
+      "shader_parameters": {
+        "p_user_data1": 0,
+        "p_user_data": 0,
+        "p_const_value4": 1.0,
+        "p_kari_mottled_ratio": 0.0,
+        "p_miasma_ratio": 0.0,
+        "p_mimicly_ratio": 0.0,
+        "p_object_attribute": 0.0,
+        "p_proc_discard": 1.0,
+        "p_proc_vanishing": 1.0,
+        "p_shadow_alpha": 1.0,
+        "p_special_effect_A": 0.0,
+        "p_attachment_effect": 0.0,
+        "p_blue_print_alternative": 0.0,
+        "p_blue_print_alternative_emission": 0.0,
+        "p_blue_print_alternative_vanishing": 1.0,
+        "p_const_value0": 1.0,
+        "p_const_value1": 1.0,
+        "p_const_value2": 1.0,
+        "p_const_value3": 1.0,
+        "p_wind_vtx_transform_lie_intensity": 3.0,
+        "p_const_value5": 1.0,
+        "p_const_value6": 1.0,
+        "p_const_value7": 1.0,
+        "p_cook_ratio": 0.0,
+        "p_enable_attachment": 0.0,
+        "p_figure": 0.0,
+        "p_frame_count_coef": 1.0,
+        "gsys_alpha_test_ref_value": 0.5,
+        "gsys_xlu_zprepass_alpha": 1.0,
+        "p_kari_chemical_ice_ratio0": 0.0,
+        "p_const_color1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_color5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_const_vector0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_vector1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_damage_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_const_color0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "render_info": {
+        "gsys_priority": [
+          0
+        ],
+        "gsys_priority_hint": [
+          "object"
+        ],
+        "gsys_env_obj_set": [
+          "Default"
+        ],
+        "gsys_pass": [
+          "no_setting"
+        ],
+        "gsys_cube_map": [
+          "1"
+        ],
+        "gsys_cube_map_only": [
+          "0"
+        ],
+        "r_cube_map_force": [
+          "0"
+        ],
+        "r_edit_sky_occlusion": [
+          "1"
+        ],
+        "r_edit_sky_occlusion_force": [
+          "0"
+        ],
+        "gsys_dynamic_depth_shadow": [
+          "1"
+        ],
+        "gsys_dynamic_depth_shadow_only": [
+          "0"
+        ],
+        "r_enable_cascade_only_back": [
+          "0"
+        ],
+        "r_enable_cascade_except_back": [
+          "0"
+        ],
+        "r_enable_cascade_to_back": [
+          "0"
+        ],
+        "r_enable_passive_depth_shadow": [
+          "0"
+        ],
+        "gsys_bake_texel_param": [
+          100.0
+        ],
+        "r_nbake_cast_ao": [
+          "true"
+        ],
+        "r_far_material": [
+          "0"
+        ],
+        "gsys_render_state_display_face": [
+          "both"
+        ],
+        "gsys_render_state_mode": [
+          "mask"
+        ],
+        "gsys_depth_test_enable": [
+          "true"
+        ],
+        "gsys_depth_test_write": [
+          "true"
+        ],
+        "gsys_depth_test_func": [
+          "lequal"
+        ],
+        "gsys_alpha_test_enable": [
+          "true"
+        ],
+        "gsys_alpha_test_func": [
+          "gequal"
+        ],
+        "gsys_alpha_test_value": [
+          0.5
+        ],
+        "gsys_render_state_blend_mode": [
+          "none"
+        ],
+        "gsys_color_blend_rgb_op": [
+          "add"
+        ],
+        "gsys_color_blend_rgb_src_func": [
+          "src_alpha"
+        ],
+        "gsys_color_blend_rgb_dst_func": [
+          "one_minus_src_alpha"
+        ],
+        "gsys_color_blend_alpha_op": [
+          "add"
+        ],
+        "gsys_color_blend_alpha_src_func": [
+          "one"
+        ],
+        "gsys_color_blend_alpha_dst_func": [
+          "zero"
+        ],
+        "gsys_color_blend_const_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "textures": [
+    {
+      "name": "CmnTex_2975feff7d7bc7cefebb799b72619d93",
+      "width": 64,
+      "height": 64,
+      "array_layers": 1,
+      "mips_in_source": 7,
+      "exported_mip": 0,
+      "format": "0x302",
+      "png": "Textures/CmnTex_2975feff7d7bc7cefebb799b72619d93.png",
+      "source": {
+        "path": "work/romfs/TexToGo/CmnTex_2975feff7d7bc7cefebb799b72619d93.txtg",
+        "sha256": "eb17a2f4e5be3a61f196c69bf958fecf53e053bd65cba84c6511ef5dfb062a79",
+        "bytes": 2017
+      },
+      "srgb": false
+    },
+    {
+      "name": "CmnTex_3e8bf1115a05501049775582eb132d27",
+      "width": 1,
+      "height": 1,
+      "array_layers": 1,
+      "mips_in_source": 1,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/CmnTex_3e8bf1115a05501049775582eb132d27.png",
+      "source": {
+        "path": "work/romfs/TexToGo/CmnTex_3e8bf1115a05501049775582eb132d27.txtg",
+        "sha256": "8cf18564452bfebdcc6dea4f6ce917ddf0c6fd49a3813a4d8a8014798e897fd0",
+        "bytes": 109
+      },
+      "srgb": false
+    },
+    {
+      "name": "CmnTex_6006cdc2869bcbe6bbf746933ceeea1d",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x707",
+      "png": "Textures/CmnTex_6006cdc2869bcbe6bbf746933ceeea1d.png",
+      "source": {
+        "path": "work/romfs/TexToGo/CmnTex_6006cdc2869bcbe6bbf746933ceeea1d.txtg",
+        "sha256": "03ccb1b034ba5d34256438dac526bf87367f11044ea9982cee761fb08712a8a2",
+        "bytes": 14881
+      },
+      "srgb": false
+    },
+    {
+      "name": "CmnTex_aed92bc9a1434b8ad0c05e6a189cd03b",
+      "width": 256,
+      "height": 256,
+      "array_layers": 1,
+      "mips_in_source": 9,
+      "exported_mip": 0,
+      "format": "0x302",
+      "png": "Textures/CmnTex_aed92bc9a1434b8ad0c05e6a189cd03b.png",
+      "source": {
+        "path": "work/romfs/TexToGo/CmnTex_aed92bc9a1434b8ad0c05e6a189cd03b.txtg",
+        "sha256": "764e299ec674d01b43dce8cdf71d7b91d78a5e98da011ff37185b666186b2455",
+        "bytes": 15965
+      },
+      "srgb": false
+    },
+    {
+      "name": "Item_Roast_04_Alb",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x302",
+      "png": "Textures/Item_Roast_04_Alb.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Item_Roast_04_Alb.txtg",
+        "sha256": "857e99b06b76b0e5a977ab1220952aebfce839175dbbc1aa24bd0f8959ea9620",
+        "bytes": 4310
+      },
+      "srgb": false
+    },
+    {
+      "name": "Plant_ChemicalPlantBomb_A_Alb",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Plant_ChemicalPlantBomb_A_Alb.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Plant_ChemicalPlantBomb_A_Alb.txtg",
+        "sha256": "975753b93c2792eb2a8df9b2235b0afbf628543aed2d899445fd02193144d997",
+        "bytes": 5762
+      },
+      "alphaDecoder": "BC1 c0<=c1 index3 transparency; original source channel swizzle retained.",
+      "srgb": false
+    },
+    {
+      "name": "Plant_ChemicalPlantBomb_A_Nrm",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Plant_ChemicalPlantBomb_A_Nrm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Plant_ChemicalPlantBomb_A_Nrm.txtg",
+        "sha256": "595f204dafb779f3751f6120be0007c545a57095b51d0fce0c4400648f8ff74f",
+        "bytes": 6655
+      },
+      "srgb": false
+    },
+    {
+      "name": "Plant_ChemicalPlantSmoke_B_Alb",
+      "width": 128,
+      "height": 128,
+      "array_layers": 1,
+      "mips_in_source": 8,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Plant_ChemicalPlantSmoke_B_Alb.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Plant_ChemicalPlantSmoke_B_Alb.txtg",
+        "sha256": "359a582ccbdaed25aa5f615802dd669377b7093fa6ba3ff7c70c6ea6fb9f65fa",
+        "bytes": 9070
+      },
+      "srgb": false
+    },
+    {
+      "name": "Plant_ChemicalPlantSmoke_B_Emm",
+      "width": 64,
+      "height": 64,
+      "array_layers": 1,
+      "mips_in_source": 7,
+      "exported_mip": 0,
+      "format": "0x606",
+      "png": "Textures/Plant_ChemicalPlantSmoke_B_Emm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Plant_ChemicalPlantSmoke_B_Emm.txtg",
+        "sha256": "113f3dda4d4fa507af739c4eb9cf1ad1b3918f89cc1e58fc2559cbfbd179f362",
+        "bytes": 1381
+      },
+      "srgb": false
+    },
+    {
+      "name": "Plant_ChemicalPlantSmoke_B_Nrm",
+      "width": 64,
+      "height": 64,
+      "array_layers": 1,
+      "mips_in_source": 7,
+      "exported_mip": 0,
+      "format": "0x202",
+      "png": "Textures/Plant_ChemicalPlantSmoke_B_Nrm.png",
+      "source": {
+        "path": "work/romfs/TexToGo/Plant_ChemicalPlantSmoke_B_Nrm.txtg",
+        "sha256": "2a9bbde8a115b5f50e3631fa2a95e29cf5b61d4f28fcf13f5df0cc390dab8e26",
+        "bytes": 2713
+      },
+      "srgb": false
+    }
+  ],
+  "texture_adaptations": [
+    {
+      "source_texture": "CmnTex_2975feff7d7bc7cefebb799b72619d93",
+      "png": "Textures/Unity/CmnTex_2975feff7d7bc7cefebb799b72619d93_Normal.png",
+      "operation": "Unity preview normal: retain RG and reconstruct positive Z; source texture remains separately retained."
+    },
+    {
+      "source_texture": "CmnTex_6006cdc2869bcbe6bbf746933ceeea1d",
+      "png": "Textures/Unity/CmnTex_6006cdc2869bcbe6bbf746933ceeea1d_Normal.png",
+      "operation": "Unity preview normal: retain RG and reconstruct positive Z; source texture remains separately retained."
+    },
+    {
+      "source_texture": "Plant_ChemicalPlantBomb_A_Nrm",
+      "png": "Textures/Unity/Plant_ChemicalPlantBomb_A_Nrm_Normal.png",
+      "operation": "Unity preview normal: retain RG and reconstruct positive Z; source texture remains separately retained."
+    },
+    {
+      "source_texture": "Plant_ChemicalPlantSmoke_B_Nrm",
+      "png": "Textures/Unity/Plant_ChemicalPlantSmoke_B_Nrm_Normal.png",
+      "operation": "Unity preview normal: retain RG and reconstruct positive Z; source texture remains separately retained."
+    }
+  ],
+  "scope": "Four physical pickup models. No item effects, animation or gameplay behavior is inferred from geometry.",
+  "identityEvidence": {
+    "staminaFood": "Item_Mushroom_A pack Drop/DropTableElementList/Item_Mushroom_A_BurnedOut_00.game__drop__DropTableElementList.bgyml explicitly drops Item_Roast_04.",
+    "roastedMeat": "Item_Roast_01 Actor pack references ProcessingMeat chemical component, Item_Meat_01 capture and Item_Meat_B physics."
+  }
+}

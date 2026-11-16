@@ -42,12 +42,13 @@ public sealed class CameraProc : SystemBaseProc, IFrameUpdate
     /// <param name="sensitivity">鼠标灵敏度，单位度/像素，应不小于 0。</param>
     /// <param name="limits">俯仰角范围，X 为最小角，Y 为最大角，单位度。</param>
     /// <param name="initialPitch">初始俯仰角，单位度；会限制在 limits 范围内。</param>
+    /// <param name="preserveAngles">切换观战目标时保留当前观察方向。</param>
     public void Init(CinemachineCamera camera, Transform target,
-        float sensitivity, Vector2 limits, float initialPitch)
+        float sensitivity, Vector2 limits, float initialPitch, bool preserveAngles = false)
     {
         // 先完成场景对象读取与绑定；失败时不发布 Update 会继续使用的半初始化引用。
-        float initialYaw = target.eulerAngles.y;
-        float clampedPitch = Mathf.Clamp(initialPitch, limits.x, limits.y);
+        float initialYaw = preserveAngles ? yaw : target.eulerAngles.y;
+        float clampedPitch = Mathf.Clamp(preserveAngles ? pitch : initialPitch, limits.x, limits.y);
         camera.Follow = target;
         camera.LookAt = target;
         target.rotation = Quaternion.Euler(clampedPitch, initialYaw, 0f);
@@ -65,6 +66,11 @@ public sealed class CameraProc : SystemBaseProc, IFrameUpdate
     public void Update(TimeSpan elapsed)
     {
         if (VirtualCamera == null) return;
+        if (orbitTarget == null)
+        {
+            Release(VirtualCamera);
+            return;
+        }
         // LookInput 已经是本帧鼠标位移或换算后的触摸位移，不乘 deltaTime。
         Vector2 delta = input.Blackboard.LookInput * mouseDegreesPerPixel;
         yaw = Mathf.Repeat(yaw + delta.x, 360f);

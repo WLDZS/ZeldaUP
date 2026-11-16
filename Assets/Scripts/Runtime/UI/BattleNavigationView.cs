@@ -31,20 +31,18 @@ namespace Zelda.Client
         {
             ClientBootstrap bootstrap = ClientBootstrap.Instance;
             ClientStage stage = bootstrap != null ? bootstrap.Flow.Stage : ClientStage.Boot;
-            bool available = bootstrap != null && (stage == ClientStage.BattleLoading
-                || stage == ClientStage.Battle || stage == ClientStage.Returning);
+            bool available = bootstrap != null && (bootstrap.CanReturnToRoom || bootstrap.IsLeavingBattle);
             if (panel.activeSelf != available) panel.SetActive(available);
-            bool canLeave = available && stage != ClientStage.Returning && !bootstrap.IsLeavingBattle;
+            bool canLeave = bootstrap != null && bootstrap.CanReturnToRoom;
             if (returnButton.interactable != canLeave) returnButton.interactable = canLeave;
-            returnLabel.text = stage == ClientStage.BattleLoading ? "取消加载" : "退出房间";
+            returnLabel.text = stage == ClientStage.BattleLoading ? "取消加载" : "返回房间";
             statusText.text = available ? bootstrap.BattleFeedback : string.Empty;
         }
 
         private void ReturnToRoom()
         {
             ClientBootstrap bootstrap = ClientBootstrap.Instance;
-            if (bootstrap != null && (bootstrap.Flow.Stage == ClientStage.BattleLoading
-                || bootstrap.Flow.Stage == ClientStage.Battle))
+            if (bootstrap != null && bootstrap.CanReturnToRoom)
                 bootstrap.ReturnToRoomAsync().Forget();
         }
 

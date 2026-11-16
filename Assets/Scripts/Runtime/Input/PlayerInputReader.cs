@@ -34,6 +34,10 @@ public sealed class PlayerInputReader : MonoBehaviour
     internal bool JumpPressed => jumpAction.WasPressedThisFrame();
     internal bool InteractPressed => Keyboard.current?.eKey.wasPressedThisFrame == true;
     internal bool SheathPressed => Keyboard.current?.xKey.wasPressedThisFrame == true;
+    internal bool UseSupplyPressed => Keyboard.current?.qKey.wasPressedThisFrame == true
+        || Gamepad.current?.dpad.up.wasPressedThisFrame == true;
+    internal bool ThrowPressed => Keyboard.current?.fKey.wasPressedThisFrame == true
+        || Gamepad.current?.rightShoulder.wasPressedThisFrame == true;
     internal bool AttackHeld => mouseAttackHeld || (mobileControls != null && mobileControls.AttackHeld);
     internal bool CanReadInput => isActiveAndEnabled && Application.isFocused && !paused && rootProc.Root.IsRunning;
     internal bool AttackPressed
@@ -161,6 +165,13 @@ public sealed class PlayerInputReader : MonoBehaviour
 
     public void RequestInteract() => rootProc.Root.Input.RequestInteract(this);
     public void RequestSheath() => rootProc.Root.Input.RequestSheath(this);
+
+    internal void ClearBattleInput()
+    {
+        mouseAttackHeld = false;
+        mouseAttackBlocked = true;
+        mobileControls?.ResetControls();
+    }
 
     private void ClearDeviceInput()
     {

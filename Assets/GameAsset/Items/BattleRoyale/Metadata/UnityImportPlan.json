@@ -1,0 +1,178 @@
+{
+  "models": [
+    {
+      "name": "RoastedMeat",
+      "key": "RoastedMeat",
+      "itemKey": "RoastedMeat",
+      "source_model": "Item_Roast_01",
+      "actor": "Item_Roast_01",
+      "role": "primary",
+      "fbx": "RoastedMeat.fbx",
+      "fbx_sha256": "a8762a3768522a431f4b04cf534e5a459ab49924e66749a862050f9b05699809",
+      "bones": 1,
+      "meshes": [
+        {
+          "name": "Root__Mt_Body",
+          "vertices": 295,
+          "triangles": 260,
+          "referenced_vertices": 188,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.420166015625,
+              0.436767578125
+            ],
+            [
+              -0.280517578125,
+              0.3193359375
+            ],
+            [
+              -0.00613781763240695,
+              0.2137450873851776
+            ]
+          ],
+          "materials": [
+            "Item_Roast_01__Mt_Body"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0,
+      "assetRoot": "Assets/GameAsset/Items/BattleRoyale"
+    },
+    {
+      "name": "StaminaFood",
+      "key": "StaminaFood",
+      "itemKey": "StaminaFood",
+      "source_model": "Item_Roast_04",
+      "actor": "Item_Roast_04",
+      "role": "primary",
+      "fbx": "StaminaFood.fbx",
+      "fbx_sha256": "b885d70c1f0dffa38a8c67bbba65587c7fa68674020c25b0eb52f2096be4f592",
+      "bones": 1,
+      "meshes": [
+        {
+          "name": "Root__Mt_Body",
+          "vertices": 362,
+          "triangles": 280,
+          "referenced_vertices": 225,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.33642578125,
+              0.341552734375
+            ],
+            [
+              -0.3171386420726776,
+              0.3203125298023224
+            ],
+            [
+              0.00196457770653069,
+              0.7724609375
+            ]
+          ],
+          "materials": [
+            "Item_Roast_04__Mt_Body"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0,
+      "assetRoot": "Assets/GameAsset/Items/BattleRoyale"
+    },
+    {
+      "name": "SmokeFruit",
+      "key": "SmokeFruit",
+      "itemKey": "SmokeFruit",
+      "source_model": "Obj_ChemicalPlantSmoke_A_02",
+      "actor": "SmokeFruit",
+      "role": "primary",
+      "fbx": "SmokeFruit.fbx",
+      "fbx_sha256": "f94a306290a4bebf5f9494fb4c8015feeac7962eff801f1732a7bdf59240dab9",
+      "bones": 1,
+      "meshes": [
+        {
+          "name": "Rappa91_low__Mt_Plant_ChemicalPlantSmoke_A",
+          "vertices": 313,
+          "triangles": 288,
+          "referenced_vertices": 188,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.2437744140625,
+              0.2418212890625
+            ],
+            [
+              -0.24548335373401642,
+              0.2551269829273224
+            ],
+            [
+              -0.0520935021340847,
+              0.56201171875
+            ]
+          ],
+          "materials": [
+            "Obj_ChemicalPlantSmoke_A_02__Mt_Plant_ChemicalPlantSmoke_A"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0,
+      "assetRoot": "Assets/GameAsset/Items/BattleRoyale"
+    },
+    {
+      "name": "BombFlower",
+      "key": "BombFlower",
+      "itemKey": "BombFlower",
+      "source_model": "Obj_ChemicalPlantBomb_A_01",
+      "actor": "BombFruit",
+      "role": "primary",
+      "fbx": "BombFlower.fbx",
+      "fbx_sha256": "e1e5ef1fedde5b2a0b76ca305fcd87eb54fba76f48d51b46726b40cf40933a28",
+      "bones": 1,
+      "meshes": [
+        {
+          "name": "pCylinder1_low__Mt_Plant_ChemicalPlantBomb_B",
+          "vertices": 580,
+          "triangles": 465,
+          "referenced_vertices": 381,
+          "triangle_bounds_meters_blender_xyz": [
+            [
+              -0.236083984375,
+              0.236083984375
+            ],
+            [
+              -0.2360839694738388,
+              0.2360839992761612
+            ],
+            [
+              0.0,
+              0.6201171875
+            ]
+          ],
+          "materials": [
+            "Obj_ChemicalPlantBomb_A_01__Mt_Plant_ChemicalPlantBomb_B"
+          ],
+          "uv_layers": [
+            "_u0"
+          ]
+        }
+      ],
+      "animations_exported": 0,
+      "lod": 0,
+      "scale": 1.0,
+      "assetRoot": "Assets/GameAsset/Items/BattleRoyale"
+    }
+  ],
+  "sourceMetadata": "SourceMetadata.json",
+  "materialBindings": "Bindings.json"
+}

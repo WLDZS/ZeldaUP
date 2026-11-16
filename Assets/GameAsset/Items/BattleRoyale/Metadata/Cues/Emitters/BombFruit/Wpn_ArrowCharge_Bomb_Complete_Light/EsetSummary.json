@@ -1,0 +1,70 @@
+{
+  "name": "Wpn_ArrowCharge_Bomb_Complete_Light",
+  "section": {
+    "magic": "ESET",
+    "offset": 96,
+    "bytes": 4780,
+    "childrenOffset": 212,
+    "siblingOffset": 4780,
+    "attributeOffset": 4294967295,
+    "binaryOffset": 32,
+    "childCount": 1
+  },
+  "rootEmitterCount": 1,
+  "emitterCount": 1,
+  "textureIds": [],
+  "emitters": [
+    {
+      "Name": "pointlight",
+      "path": "Wpn_ArrowCharge_Bomb_Complete_Light/000_pointlight.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 308,
+        "bytes": 4568,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4294967295,
+        "attributeOffset": 4500,
+        "binaryOffset": 204,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [],
+      "attributes": [
+        {
+          "magic": "CADP",
+          "offset": 4808,
+          "bytes": 68,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4294967295,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        }
+      ],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": false,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": false,
+        "Start": 0,
+        "Timing": 60,
+        "Duration": 1,
+        "Rate": 1.0,
+        "RateRandom": 0.0,
+        "Interval": 10000,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.0,
+        "GravityScale": 0.0,
+        "GravityDirX": 0.0,
+        "GravityDirY": -1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 1000
+    }
+  ]
+}

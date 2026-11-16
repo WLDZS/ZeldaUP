@@ -115,7 +115,7 @@ namespace Zelda.Client
         private void OpenCreate()
         {
             roomNameInput.text = string.Empty;
-            maxPlayersInput.text = "4";
+            maxPlayersInput.text = LobbyClient.BattleRoyaleMaxPlayers.ToString(CultureInfo.InvariantCulture);
             createFeedback.text = string.Empty;
             createPanel.SetActive(true);
             roomNameInput.ActivateInputField();
@@ -135,9 +135,9 @@ namespace Zelda.Client
                 return;
             }
             if (!int.TryParse(maxPlayersInput.text, NumberStyles.None, CultureInfo.InvariantCulture, out int maxPlayers)
-                || maxPlayers < 1 || maxPlayers > 16)
+                || maxPlayers < LobbyClient.BattleRoyaleMinPlayers || maxPlayers > LobbyClient.BattleRoyaleMaxPlayers)
             {
-                createFeedback.text = "人数为1-16，默认4。";
+                createFeedback.text = "人数为2-10，默认10。";
                 maxPlayersInput.ActivateInputField();
                 return;
             }

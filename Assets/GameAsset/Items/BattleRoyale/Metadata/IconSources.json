@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "gameTitleId": "0100F2C0115B6000",
+  "gameVersion": "1.0.0",
+  "icons": [
+    {
+      "itemKey": "RoastedMeat",
+      "actor": "Item_Roast_01",
+      "png": "Icons/Item_Roast_01.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundingBox": [
+        22,
+        35,
+        240,
+        213
+      ],
+      "hasTransparency": true,
+      "pngSha256": "84c48c97b2db6ef1cb4b8293569daccd946f3ec184b9c4cd73452d7f417142d3",
+      "rgbaSha256": "c43456809aa3f350a66584b4a02355e36ca6225e8ef341e5a021aa966ae5264f",
+      "source": {
+        "path": "UI/Tex/Icon/Item_Roast_01.bntx.zs",
+        "sha256": "0cd16043ae024f3b36fa495fedcd2ab29aeedd0e2610513fab14b987a7013d6c",
+        "bytes": 27913,
+        "retained": "Icons/Sources/Item_Roast_01.bntx.zs"
+      },
+      "actorSource": {
+        "pack": "Pack/Actor/Item_Roast_01.pack.zs",
+        "packSha256": "a54bbd6e3130d17eaa61d32faf6adb6677b7123319680e2614ca27bc904d0c53",
+        "actorMember": "Actor/Item_Roast_01.engine__actor__ActorParam.bgyml",
+        "actorMemberSha256": "0c85524f69ef0a0dcc31c2482285c06cc17c04bdf70875a0cfa6fe33bd342478",
+        "captureRef": "?Component/CaptureParam/Item_Meat_01.game__component__CaptureParam.bgyml",
+        "captureMember": "Component/CaptureParam/Item_Meat_01.game__component__CaptureParam.bgyml",
+        "captureMemberSha256": "3ade944a32183b3716331cfa78f8ad3473d28748b2280691881291281ea5336a",
+        "captureDocument": {
+          "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/Capture.engine__component__BlackboardParamTable.gyml",
+          "CaptureInfo": [
+            {
+              "ActorInfo": {
+                "ASFrame": 0.0,
+                "IsUseSkeletalAnim": false,
+                "Rot": {
+                  "X": 40.0,
+                  "Y": -10.0,
+                  "Z": -30.0
+                }
+              },
+              "CameraInfo": {
+                "CameraPos": {
+                  "X": -0.009999999776482582,
+                  "Y": 0.03999999910593033,
+                  "Z": 20.0
+                }
+              },
+              "LightInfo": "Work/Component/CaptureParam/CaptureLight/Default.game__capture__CaptureLight.gyml",
+              "SettingInfo": {
+                "Prefix": "",
+                "Suffix": "",
+                "Target": "Work/Component/CaptureParam/CaptureTarget/UIIcon.game__capture__CaptureTarget.gyml"
+              }
+            }
+          ]
+        }
+      },
+      "pouchActorInfo": {
+        "BundleActorNum": 1,
+        "BuyingPrice": 30,
+        "CureEffectType": "None",
+        "HitPointRecover": 6,
+        "IsUsable": true,
+        "PouchCategory": "Food",
+        "PouchGetType": "Small",
+        "PouchSpecialDeal": "None",
+        "PouchStockable": true,
+        "PouchUseType": "EatFood",
+        "PrimaryFoodMaterial": "Work/Actor/Item_Meat_01.engine__actor__ActorParam.gyml",
+        "SellingPrice": 12,
+        "__RowId": "Item_Roast_01"
+      },
+      "decoder": {
+        "format": "Astc",
+        "pixelType": "SRGB",
+        "mips": 1,
+        "channelSelectors": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "adaptation": "Original mip0 pixels/channel selectors decoded to RGBA8 PNG. No redraw, scaling, colour grading, crop, alpha replacement or compositing."
+    },
+    {
+      "itemKey": "StaminaFood",
+      "actor": "Item_Roast_04",
+      "png": "Icons/Item_Roast_04.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundingBox": [
+        33,
+        34,
+        201,
+        222
+      ],
+      "hasTransparency": true,
+      "pngSha256": "88049b8accfda39a092ff811343fbbe11c5624afe0be86dc3d79ecbc0ada9cbf",
+      "rgbaSha256": "ea2a924a6b58a41486e0a401dd7e8e9ca460136576cbe2d94f2518f62a1cbdd2",
+      "source": {
+        "path": "UI/Tex/Icon/Item_Roast_04.bntx.zs",
+        "sha256": "a885b15ec6a9aa55862762cc6eb5ce90d210639b89a932e6e114c448dc3e523b",
+        "bytes": 20111,
+        "retained": "Icons/Sources/Item_Roast_04.bntx.zs"
+      },
+      "actorSource": {
+        "pack": "Pack/Actor/Item_Roast_04.pack.zs",
+        "packSha256": "f874e48a4ed017499344ecd4dd653651d777964888de58f5972ebae37b6db732",
+        "actorMember": "Actor/Item_Roast_04.engine__actor__ActorParam.bgyml",
+        "actorMemberSha256": "ae4c50940004cc6e790cc35e10a1743f070cc13efc575701643076ff7adc1991",
+        "captureRef": "?Component/CaptureParam/Item_Mushroom_A.game__component__CaptureParam.bgyml",
+        "captureMember": "Component/CaptureParam/Item_Mushroom_A.game__component__CaptureParam.bgyml",
+        "captureMemberSha256": "a58acc3a36509cb25babb54850c13cdcd651970d0a4eed0df31d7bebc214ff35",
+        "captureDocument": {
+          "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/Capture.engine__component__BlackboardParamTable.gyml",
+          "CaptureInfo": [
+            {
+              "ActorInfo": {
+                "ASFrame": 0.0,
+                "IsUseSkeletalAnim": false,
+                "Rot": {
+                  "X": -24.0,
+                  "Y": 53.0,
+                  "Z": 5.400000095367432
+                }
+              },
+              "CameraInfo": {
+                "CameraPos": {
+                  "X": -0.1599999964237213,
+                  "Y": 0.3499999940395355,
+                  "Z": 20.0
+                }
+              },
+              "LightInfo": "Work/Component/CaptureParam/CaptureLight/Default.game__capture__CaptureLight.gyml",
+              "SettingInfo": {
+                "Prefix": "",
+                "Suffix": "",
+                "Target": "Work/Component/CaptureParam/CaptureTarget/UIIcon.game__capture__CaptureTarget.gyml"
+              }
+            }
+          ]
+        }
+      },
+      "pouchActorInfo": {
+        "BundleActorNum": 1,
+        "BuyingPrice": 13,
+        "CureEffectType": "None",
+        "HitPointRecover": 3,
+        "IsUsable": true,
+        "PouchCategory": "Food",
+        "PouchGetType": "Small",
+        "PouchSpecialDeal": "None",
+        "PouchStockable": true,
+        "PouchUseType": "EatFood",
+        "PrimaryFoodMaterial": "Work/Actor/Item_Mushroom_A.engine__actor__ActorParam.gyml",
+        "SellingPrice": 5,
+        "__RowId": "Item_Roast_04"
+      },
+      "decoder": {
+        "format": "Astc",
+        "pixelType": "SRGB",
+        "mips": 1,
+        "channelSelectors": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "adaptation": "Original mip0 pixels/channel selectors decoded to RGBA8 PNG. No redraw, scaling, colour grading, crop, alpha replacement or compositing."
+    },
+    {
+      "itemKey": "SmokeFruit",
+      "actor": "SmokeFruit",
+      "png": "Icons/SmokeFruit.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundingBox": [
+        38,
+        26,
+        215,
+        224
+      ],
+      "hasTransparency": true,
+      "pngSha256": "d0d81b5bee2aae39e8338ecc5cf98f76e24a1ddc767224a75b42e97c24333f5f",
+      "rgbaSha256": "343c2215e8388e236f1d692f453728211978f8b42e6774ae49b91301b2784f26",
+      "source": {
+        "path": "UI/Tex/Icon/SmokeFruit.bntx.zs",
+        "sha256": "ca3f3939199d16881ed3eeb64ffa5206386541e67936258a174a19c3f37dbdd7",
+        "bytes": 23892,
+        "retained": "Icons/Sources/SmokeFruit.bntx.zs"
+      },
+      "actorSource": {
+        "pack": "Pack/Actor/SmokeFruit.pack.zs",
+        "packSha256": "bd9e98a516220b861db3cc8d139ac7e1300fe4844f371c5c611406ae28ef1400",
+        "actorMember": "Actor/SmokeFruit.engine__actor__ActorParam.bgyml",
+        "actorMemberSha256": "28d218d2d736752d29833c0799881c30e646da16fa1ebfee400403614ba3508f",
+        "captureRef": "?Component/CaptureParam/SmokeFruit.game__component__CaptureParam.bgyml",
+        "captureMember": "Component/CaptureParam/SmokeFruit.game__component__CaptureParam.bgyml",
+        "captureMemberSha256": "e9ed5ab4bf00932969e8d209980823c0d497cde52cb585d75a4203331ad23dfb",
+        "captureDocument": {
+          "$parent": "Work/Component/CaptureParam/ChemicalFruit_Base.game__component__CaptureParam.gyml",
+          "CaptureInfo": [
+            {
+              "ActorInfo": {
+                "AS": "",
+                "ASFrame": 0.0,
+                "IsUseSkeletalAnim": false,
+                "Rot": {
+                  "X": 30.0,
+                  "Y": 0.0,
+                  "Z": 28.125
+                }
+              },
+              "CameraInfo": {
+                "CameraPos": {
+                  "X": -0.12999999523162842,
+                  "Y": 0.2199999988079071,
+                  "Z": 18.0
+                }
+              },
+              "LightInfo": "Work/Component/CaptureParam/CaptureLight/Default.game__capture__CaptureLight.gyml",
+              "SettingInfo": {
+                "Prefix": "",
+                "Suffix": "",
+                "Target": "Work/Component/CaptureParam/CaptureTarget/UIIcon.game__capture__CaptureTarget.gyml"
+              }
+            }
+          ]
+        }
+      },
+      "pouchActorInfo": {
+        "BundleActorNum": 1,
+        "BuyingPrice": 40,
+        "DyeColor": "Brown",
+        "PouchCategory": "Material",
+        "PouchGetType": "Small",
+        "PouchSortKey": 1418,
+        "PouchSpecialDeal": "None",
+        "PouchStockable": true,
+        "PouchUseType": "EatFood",
+        "SellingPrice": 10,
+        "__RowId": "SmokeFruit"
+      },
+      "decoder": {
+        "format": "Astc",
+        "pixelType": "SRGB",
+        "mips": 1,
+        "channelSelectors": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "adaptation": "Original mip0 pixels/channel selectors decoded to RGBA8 PNG. No redraw, scaling, colour grading, crop, alpha replacement or compositing."
+    },
+    {
+      "itemKey": "BombFlower",
+      "actor": "BombFruit",
+      "png": "Icons/BombFruit.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundingBox": [
+        36,
+        34,
+        213,
+        211
+      ],
+      "hasTransparency": true,
+      "pngSha256": "d5220f36fa2a0e6dade3ed85ac43add8fabde9c7308125743af5d37b058d091e",
+      "rgbaSha256": "43aac07b5c6b0da338b1428739c2501f3d4637e7010a130a285e08d75d627737",
+      "source": {
+        "path": "UI/Tex/Icon/BombFruit.bntx.zs",
+        "sha256": "eb3c818b210c3d4cc3102b6a1a9ca304c0fe7145c347dd5092f16969d9076959",
+        "bytes": 23087,
+        "retained": "Icons/Sources/BombFruit.bntx.zs"
+      },
+      "actorSource": {
+        "pack": "Pack/Actor/BombFruit.pack.zs",
+        "packSha256": "a1412eeb00c0da7601d7da659fa56803414adec3e14b800e06b75ea7c18215d0",
+        "actorMember": "Actor/BombFruit.engine__actor__ActorParam.bgyml",
+        "actorMemberSha256": "bddbf478da77d5a8fcf0636da030ca5b543feb01ece24145e530414ba9bd9cba",
+        "captureRef": "?Component/CaptureParam/BombFruit.game__component__CaptureParam.bgyml",
+        "captureMember": "Component/CaptureParam/BombFruit.game__component__CaptureParam.bgyml",
+        "captureMemberSha256": "ee1e0c3d9e739214b2204e215956df83e2ed550512d67c0d1accc5b095c0f278",
+        "captureDocument": {
+          "$parent": "Work/Component/CaptureParam/ChemicalFruit_Base.game__component__CaptureParam.gyml",
+          "BlackboardTableRef": "Work/Component/Blackboard/BlackboardParamTable/Capture.engine__component__BlackboardParamTable.gyml",
+          "CaptureInfo": [
+            {
+              "ActorInfo": {
+                "AS": "",
+                "ASFrame": 0.0,
+                "IsUseSkeletalAnim": false,
+                "Rot": {
+                  "X": 90.0,
+                  "Y": -55.0,
+                  "Z": -50.0
+                }
+              },
+              "CameraInfo": {
+                "CameraPos": {
+                  "X": -0.12999999523162842,
+                  "Y": 0.15000000596046448,
+                  "Z": 17.5
+                }
+              },
+              "LightInfo": "Work/Component/CaptureParam/CaptureLight/Default.game__capture__CaptureLight.gyml",
+              "SettingInfo": {
+                "Prefix": "",
+                "Suffix": "",
+                "Target": "Work/Component/CaptureParam/CaptureTarget/UIIcon.game__capture__CaptureTarget.gyml"
+              }
+            }
+          ]
+        }
+      },
+      "pouchActorInfo": {
+        "BundleActorNum": 1,
+        "BuyingPrice": 40,
+        "DyeColor": "Blue",
+        "PouchCategory": "Material",
+        "PouchGetType": "Small",
+        "PouchSortKey": 1420,
+        "PouchSpecialDeal": "None",
+        "PouchStockable": true,
+        "PouchUseType": "EatFood",
+        "SellingPrice": 10,
+        "__RowId": "BombFruit"
+      },
+      "decoder": {
+        "format": "Astc",
+        "pixelType": "SRGB",
+        "mips": 1,
+        "channelSelectors": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "adaptation": "Original mip0 pixels/channel selectors decoded to RGBA8 PNG. No redraw, scaling, colour grading, crop, alpha replacement or compositing."
+    }
+  ],
+  "pouchTable": {
+    "path": "RSDB/PouchActorInfo.Product.100.rstbl.byml.zs",
+    "sha256": "45f71ddcedf73c8c96c96ae8c93a611daa8c53b533d2c042fa32b60bb71ce077",
+    "retained": "Icons/Sources/PouchActorInfo.Product.100.rstbl.byml.zs"
+  },
+  "identityBasis": "Each exact Actor CaptureRef selects UIIcon with empty prefix/suffix; selected shipped UI/Tex/Icon/<Actor>.bntx.zs matches its exact PouchActorInfo RowId. PictureBook icons/details are excluded.",
+  "limitations": [
+    "Actor capture declarations and shipped file identities were inspected statically; native UI loader filename resolution and original in-game display were not runtime observed.",
+    "Unity Sprite import/atlas binding, HUD layout and runtime UI display require separate validation.",
+    "StaminaFood reuses toasted Stamella mushroom Item_Roast_04 appearance; this project's stamina recovery is an authored game rule, not the original item's effect."
+  ]
+}

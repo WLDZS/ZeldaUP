@@ -1,0 +1,74 @@
+[
+  {
+    "Set": "Chm_Explosion",
+    "Name": "PointLight",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": false,
+    "CommonPrefixEqual": false
+  },
+  {
+    "Set": "Chm_Explosion",
+    "Name": "ExplosionStripe_CircleDiv_01",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Chm_Explosion",
+    "Name": "ExplosionSmoke",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Chm_Explosion",
+    "Name": "Glow",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Chm_Explosion",
+    "Name": "ShockWave",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Chm_Explosion",
+    "Name": "Spark_S",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Chm_Explosion",
+    "Name": "Spark_M",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Chm_Explosion",
+    "Name": "Spike",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Chm_Explosion",
+    "Name": "Stone_M_Reflect",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  }
+]

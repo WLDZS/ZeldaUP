@@ -34,7 +34,8 @@ namespace Zelda.Editor.Catalogs
                     prefabs[key] = prefab;
                 }
             }
-            foreach (var entry in ItemConfigFiles.LoadItems().OrderBy(entry => entry.Key, StringComparer.Ordinal))
+            var items = ItemConfigFiles.LoadItems().OrderBy(entry => entry.Key, StringComparer.Ordinal).ToArray();
+            foreach (var entry in items)
             foreach (var weapon in entry.Value.ToConfig(entry.Key).Modules.OfType<WeaponItemModuleConfig>())
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(weapon.PrefabKey));
@@ -43,6 +44,15 @@ namespace Zelda.Editor.Catalogs
                 if (prefab.GetComponent<EquippedWeaponView>() == null)
                     throw new InvalidOperationException($"武器 {entry.Key} 的装备预制体缺少 EquippedWeaponView：{weapon.PrefabKey}");
                 prefabs[weapon.PrefabKey] = prefab;
+            }
+            foreach (var entry in items)
+            foreach (var throwable in entry.Value.ToConfig(entry.Key).Modules.OfType<ThrowableItemModuleConfig>())
+            {
+                if (string.IsNullOrEmpty(throwable.PrefabKey)) continue;
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(throwable.PrefabKey));
+                if (prefab == null || !PrefabUtility.IsPartOfPrefabAsset(prefab))
+                    throw new InvalidOperationException($"投掷物 {entry.Key} 的表现预制体不存在：{throwable.PrefabKey}");
+                prefabs[throwable.PrefabKey] = prefab;
             }
 
             var entries = prefabs.Select(pair => new PrefabCatalog.Entry

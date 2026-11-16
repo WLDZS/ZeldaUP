@@ -1,0 +1,360 @@
+{
+  "sourceFile": "/Users/my/Projects/Zelda/output/BattleRoyaleItems/Cues/Sources/Effect/BombFruit.ptcl",
+  "sourceSha256": "1e6b20ead8862a6e7fd3cf10baed2f72c7c72eb31c028b76743164e9ee301233",
+  "vfxVersion": 51,
+  "sourceEmitterSetCount": 6,
+  "exportedEmitterSetCount": 3,
+  "timeUnits": "Original serialized units; no automatic seconds conversion.",
+  "sets": [
+    {
+      "name": "Wpn_ArrowCharge_Bomb_Complete_Light",
+      "section": {
+        "magic": "ESET",
+        "offset": 96,
+        "bytes": 4780,
+        "childrenOffset": 212,
+        "siblingOffset": 4780,
+        "attributeOffset": 4294967295,
+        "binaryOffset": 32,
+        "childCount": 1
+      },
+      "rootEmitterCount": 1,
+      "emitterCount": 1,
+      "textureIds": [],
+      "emitters": [
+        {
+          "Name": "pointlight",
+          "path": "Wpn_ArrowCharge_Bomb_Complete_Light/000_pointlight.json",
+          "section": {
+            "magic": "EMTR",
+            "offset": 308,
+            "bytes": 4568,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4294967295,
+            "attributeOffset": 4500,
+            "binaryOffset": 204,
+            "childCount": 0
+          },
+          "parameterBytes": 4296,
+          "textureIds": [],
+          "attributes": [
+            {
+              "magic": "CADP",
+              "offset": 4808,
+              "bytes": 68,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0
+            }
+          ],
+          "originalEmission": {
+            "isOneTime": true,
+            "IsWorldGravity": false,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 60,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 10000,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "originalLife": 1000
+        }
+      ]
+    },
+    {
+      "name": "Wpn_ArrowCharge_Bomb_Complete_Smoke",
+      "section": {
+        "magic": "ESET",
+        "offset": 4876,
+        "bytes": 4952,
+        "childrenOffset": 212,
+        "siblingOffset": 4952,
+        "attributeOffset": 4294967295,
+        "binaryOffset": 32,
+        "childCount": 1
+      },
+      "rootEmitterCount": 1,
+      "emitterCount": 1,
+      "textureIds": [
+        36719611,
+        2600367123
+      ],
+      "emitters": [
+        {
+          "Name": "Smoke_01",
+          "path": "Wpn_ArrowCharge_Bomb_Complete_Smoke/000_Smoke_01.json",
+          "section": {
+            "magic": "EMTR",
+            "offset": 5088,
+            "bytes": 4740,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4294967295,
+            "attributeOffset": 4328,
+            "binaryOffset": 32,
+            "childCount": 0
+          },
+          "parameterBytes": 4296,
+          "textureIds": [
+            36719611,
+            2600367123
+          ],
+          "attributes": [
+            {
+              "magic": "CSDP",
+              "offset": 9416,
+              "bytes": 208,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 208,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0
+            },
+            {
+              "magic": "EP03",
+              "offset": 9624,
+              "bytes": 128,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 128,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0
+            },
+            {
+              "magic": "EASL",
+              "offset": 9752,
+              "bytes": 76,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0
+            }
+          ],
+          "originalEmission": {
+            "isOneTime": true,
+            "IsWorldGravity": false,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 60,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 3,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "originalLife": 50
+        }
+      ]
+    },
+    {
+      "name": "Wpn_ArrowCharge_Bomb_Complete_Spark",
+      "section": {
+        "magic": "ESET",
+        "offset": 9828,
+        "bytes": 14132,
+        "childrenOffset": 212,
+        "siblingOffset": 14132,
+        "attributeOffset": 4294967295,
+        "binaryOffset": 32,
+        "childCount": 3
+      },
+      "rootEmitterCount": 3,
+      "emitterCount": 3,
+      "textureIds": [
+        2763188037,
+        3033364396,
+        3943117301
+      ],
+      "emitters": [
+        {
+          "Name": "Spike",
+          "path": "Wpn_ArrowCharge_Bomb_Complete_Spark/000_Spike.json",
+          "section": {
+            "magic": "EMTR",
+            "offset": 10040,
+            "bytes": 4704,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4704,
+            "attributeOffset": 4496,
+            "binaryOffset": 200,
+            "childCount": 0
+          },
+          "parameterBytes": 4296,
+          "textureIds": [
+            3033364396
+          ],
+          "attributes": [
+            {
+              "magic": "CSDP",
+              "offset": 14536,
+              "bytes": 208,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0
+            }
+          ],
+          "originalEmission": {
+            "isOneTime": false,
+            "IsWorldGravity": false,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 60,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 2,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "originalLife": 10
+        },
+        {
+          "Name": "Spark",
+          "path": "Wpn_ArrowCharge_Bomb_Complete_Spark/001_Spark.json",
+          "section": {
+            "magic": "EMTR",
+            "offset": 14744,
+            "bytes": 4608,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4608,
+            "attributeOffset": 4400,
+            "binaryOffset": 104,
+            "childCount": 0
+          },
+          "parameterBytes": 4296,
+          "textureIds": [
+            3943117301
+          ],
+          "attributes": [
+            {
+              "magic": "CSDP",
+              "offset": 19144,
+              "bytes": 208,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0
+            }
+          ],
+          "originalEmission": {
+            "isOneTime": false,
+            "IsWorldGravity": true,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 60,
+            "Duration": 1,
+            "Rate": 3.0,
+            "RateRandom": 0.0,
+            "Interval": 0,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.008,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "originalLife": 24
+        },
+        {
+          "Name": "Glow_Near",
+          "path": "Wpn_ArrowCharge_Bomb_Complete_Spark/002_Glow_Near.json",
+          "section": {
+            "magic": "EMTR",
+            "offset": 19352,
+            "bytes": 4608,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4294967295,
+            "attributeOffset": 4400,
+            "binaryOffset": 104,
+            "childCount": 0
+          },
+          "parameterBytes": 4296,
+          "textureIds": [
+            2763188037
+          ],
+          "attributes": [
+            {
+              "magic": "CSDP",
+              "offset": 23752,
+              "bytes": 208,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0
+            }
+          ],
+          "originalEmission": {
+            "isOneTime": true,
+            "IsWorldGravity": false,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 60,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 10,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "originalLife": 100
+        }
+      ]
+    }
+  ]
+}

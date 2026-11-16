@@ -50,7 +50,7 @@ namespace Zelda.Client
             Feedback = string.Empty;
         }
 
-        public UniTask CreateAsync(string name, int maxPlayers) => OperateAsync(async token =>
+        public UniTask CreateAsync(string name, int maxPlayers = LobbyClient.BattleRoyaleMaxPlayers) => OperateAsync(async token =>
         {
             LobbyRoom room = await lobby.CreateRoomAsync(name, maxPlayers, token);
             token.ThrowIfCancellationRequested();
@@ -96,6 +96,13 @@ namespace Zelda.Client
         public UniTask StopAsync() => BattleOperationAsync(stop: true);
 
         public UniTask RefreshAsync() => OperateAsync(_ => UniTask.CompletedTask, mutation: false);
+
+        public async UniTask RestoreAsync(CancellationToken token)
+        {
+            await requests.WaitAsync(token);
+            try { await FetchAsync(token); }
+            finally { requests.Release(); }
+        }
 
         public void ShowMessage(string message)
         {
@@ -149,6 +156,7 @@ namespace Zelda.Client
         {
             if (activeLifetime == null || Current == null || lobby.Session == null
                 || Current.hostAccountId != lobby.Session.accountId
+                || !stop && Current.members.Length < LobbyClient.BattleRoyaleMinPlayers
                 || (stop ? IsStopping || commandBusy || Current.state == "waiting" : IsBusy || Current.state != "waiting")) return;
             CancellationToken token = activeLifetime.Token;
             string roomId = Current.roomId;

@@ -1,0 +1,589 @@
+{
+  "name": "Chm_Explosion",
+  "section": {
+    "magic": "ESET",
+    "offset": 576204,
+    "bytes": 42104,
+    "childrenOffset": 212,
+    "siblingOffset": 42104,
+    "attributeOffset": 4294967295,
+    "binaryOffset": 32,
+    "childCount": 9
+  },
+  "rootEmitterCount": 9,
+  "emitterCount": 9,
+  "textureIds": [
+    637093038,
+    1018328109,
+    1018328299,
+    1034283182,
+    1171335233,
+    1658044974,
+    1972611290,
+    2100057323,
+    2100057354,
+    2695201835,
+    2731410970,
+    3215249091,
+    3763166537
+  ],
+  "emitters": [
+    {
+      "Name": "PointLight",
+      "path": "Chm_Explosion/000_PointLight.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 576416,
+        "bytes": 4460,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4460,
+        "attributeOffset": 4392,
+        "binaryOffset": 96,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [],
+      "attributes": [
+        {
+          "magic": "CADP",
+          "offset": 580808,
+          "bytes": 68,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4294967295,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        }
+      ],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": false,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": false,
+        "Start": 0,
+        "Timing": 60,
+        "Duration": 1,
+        "Rate": 1.0,
+        "RateRandom": 0.0,
+        "Interval": 0,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.0,
+        "GravityScale": 0.0,
+        "GravityDirX": 0.0,
+        "GravityDirY": -1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 50
+    },
+    {
+      "Name": "ExplosionStripe_CircleDiv_01",
+      "path": "Chm_Explosion/001_ExplosionStripe_CircleDiv_01.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 580876,
+        "bytes": 4876,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4876,
+        "attributeOffset": 4540,
+        "binaryOffset": 244,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [
+        1018328299,
+        1034283182,
+        3763166537
+      ],
+      "attributes": [
+        {
+          "magic": "CSDP",
+          "offset": 585416,
+          "bytes": 208,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 208,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "EP03",
+          "offset": 585624,
+          "bytes": 128,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4294967295,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        }
+      ],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": true,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": true,
+        "Start": 0,
+        "Timing": 0,
+        "Duration": 1,
+        "Rate": 1.0,
+        "RateRandom": 0.0,
+        "Interval": 0,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.0,
+        "GravityScale": 0.0109,
+        "GravityDirX": 0.0,
+        "GravityDirY": -1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 125
+    },
+    {
+      "Name": "ExplosionSmoke",
+      "path": "Chm_Explosion/002_ExplosionSmoke.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 585752,
+        "bytes": 4944,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4944,
+        "attributeOffset": 4528,
+        "binaryOffset": 232,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [
+        1972611290,
+        1171335233,
+        2100057354
+      ],
+      "attributes": [
+        {
+          "magic": "CSDP",
+          "offset": 590280,
+          "bytes": 208,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 208,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "FCSF",
+          "offset": 590488,
+          "bytes": 100,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 100,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "EAC0",
+          "offset": 590588,
+          "bytes": 108,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4294967295,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        }
+      ],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": true,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": false,
+        "Start": 0,
+        "Timing": 60,
+        "Duration": 1,
+        "Rate": 1.0,
+        "RateRandom": 0.0,
+        "Interval": 0,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.0,
+        "GravityScale": 0.0021799998,
+        "GravityDirX": 0.0,
+        "GravityDirY": 1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 80
+    },
+    {
+      "Name": "Glow",
+      "path": "Chm_Explosion/003_Glow.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 590696,
+        "bytes": 4448,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4448,
+        "attributeOffset": 4294967295,
+        "binaryOffset": 152,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [
+        2695201835
+      ],
+      "attributes": [],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": false,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": false,
+        "Start": 0,
+        "Timing": 60,
+        "Duration": 1,
+        "Rate": 1.0,
+        "RateRandom": 0.0,
+        "Interval": 0,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.0,
+        "GravityScale": 0.0,
+        "GravityDirX": 0.0,
+        "GravityDirY": -1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 5
+    },
+    {
+      "Name": "ShockWave",
+      "path": "Chm_Explosion/004_ShockWave.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 595144,
+        "bytes": 4352,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4352,
+        "attributeOffset": 4294967295,
+        "binaryOffset": 56,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [
+        2100057323
+      ],
+      "attributes": [],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": false,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": false,
+        "Start": 2,
+        "Timing": 60,
+        "Duration": 1,
+        "Rate": 1.0,
+        "RateRandom": 0.0,
+        "Interval": 10,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.0,
+        "GravityScale": 0.0,
+        "GravityDirX": 0.0,
+        "GravityDirY": -1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 12
+    },
+    {
+      "Name": "Spark_S",
+      "path": "Chm_Explosion/005_Spark_S.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 599496,
+        "bytes": 4804,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4804,
+        "attributeOffset": 4352,
+        "binaryOffset": 56,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [
+        1658044974
+      ],
+      "attributes": [
+        {
+          "magic": "FCSF",
+          "offset": 603848,
+          "bytes": 100,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 100,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "FRND",
+          "offset": 603948,
+          "bytes": 244,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 244,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "EAC0",
+          "offset": 604192,
+          "bytes": 108,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4294967295,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        }
+      ],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": false,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": false,
+        "Start": 3,
+        "Timing": 60,
+        "Duration": 1,
+        "Rate": 512.0,
+        "RateRandom": 0.0,
+        "Interval": 0,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.5,
+        "GravityScale": 0.0,
+        "GravityDirX": 0.0,
+        "GravityDirY": -1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 150
+    },
+    {
+      "Name": "Spark_M",
+      "path": "Chm_Explosion/006_Spark_M.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 604300,
+        "bytes": 4728,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4728,
+        "attributeOffset": 4412,
+        "binaryOffset": 116,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [
+        1658044974
+      ],
+      "attributes": [
+        {
+          "magic": "FCSF",
+          "offset": 608712,
+          "bytes": 100,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 100,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "EAC0",
+          "offset": 608812,
+          "bytes": 108,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 108,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "EAC1",
+          "offset": 608920,
+          "bytes": 108,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4294967295,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        }
+      ],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": true,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": false,
+        "Start": 3,
+        "Timing": 60,
+        "Duration": 1,
+        "Rate": 80.0,
+        "RateRandom": 0.0,
+        "Interval": 0,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.0,
+        "GravityScale": 0.0109,
+        "GravityDirX": 0.0,
+        "GravityDirY": -1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 50
+    },
+    {
+      "Name": "Spike",
+      "path": "Chm_Explosion/007_Spike.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 609028,
+        "bytes": 4548,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4548,
+        "attributeOffset": 4294967295,
+        "binaryOffset": 252,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [
+        1018328109,
+        637093038
+      ],
+      "attributes": [],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": false,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": false,
+        "Start": 0,
+        "Timing": 0,
+        "Duration": 1,
+        "Rate": 12.0,
+        "RateRandom": 0.0,
+        "Interval": 10,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.0,
+        "GravityScale": 0.0,
+        "GravityDirX": 0.0,
+        "GravityDirY": -1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 3
+    },
+    {
+      "Name": "Stone_M_Reflect",
+      "path": "Chm_Explosion/008_Stone_M_Reflect.json",
+      "section": {
+        "magic": "EMTR",
+        "offset": 613576,
+        "bytes": 4732,
+        "childrenOffset": 4294967295,
+        "siblingOffset": 4294967295,
+        "attributeOffset": 4352,
+        "binaryOffset": 56,
+        "childCount": 0
+      },
+      "parameterBytes": 4296,
+      "textureIds": [
+        2731410970,
+        3215249091
+      ],
+      "attributes": [
+        {
+          "magic": "CSDP",
+          "offset": 617928,
+          "bytes": 128,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 128,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "FCSF",
+          "offset": 618056,
+          "bytes": 100,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 100,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "EAC0",
+          "offset": 618156,
+          "bytes": 76,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 76,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        },
+        {
+          "magic": "EAC1",
+          "offset": 618232,
+          "bytes": 76,
+          "childrenOffset": 4294967295,
+          "siblingOffset": 4294967295,
+          "attributeOffset": 4294967295,
+          "binaryOffset": 32,
+          "childCount": 0
+        }
+      ],
+      "originalEmission": {
+        "isOneTime": true,
+        "IsWorldGravity": false,
+        "IsEmitDistEnabled": false,
+        "IsWorldOrientedVelocity": false,
+        "Start": 0,
+        "Timing": 60,
+        "Duration": 1,
+        "Rate": 32.0,
+        "RateRandom": 0.0,
+        "Interval": 10,
+        "IntervalRandom": 0.0,
+        "PositionRandom": 0.0,
+        "GravityScale": 0.0109,
+        "GravityDirX": 0.0,
+        "GravityDirY": -1.0,
+        "GravityDirZ": 0.0,
+        "EmitterDistUnit": 1.0,
+        "EmitterDistMin": 0.0,
+        "EmitterDistMax": 10.0,
+        "EmitterDistMarg": 0.0,
+        "EmitterDistParticlesMax": 100
+      },
+      "originalLife": 100
+    }
+  ]
+}

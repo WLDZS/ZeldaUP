@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Zelda.Core;
 using Zelda.Simulation.Actors;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
@@ -12,6 +13,10 @@ using Zelda.Simulation.Skills;
 [DefaultExecutionOrder(100)]
 public sealed class PlayerAnimView : ActorView, IDisposable
 {
+    private const string EatMeatAnimation = "item_eat_meat";
+    private const string EatStaminaAnimation = "item_eat_stamina";
+    private const string ThrowAnimation = "item_throw";
+
     // 动画资源与模型引用
     [SerializeField, InspectorName("模型 Animator")]
     private Animator animator;
@@ -56,7 +61,7 @@ public sealed class PlayerAnimView : ActorView, IDisposable
     private SkillComp _confirmedSkill;
     private byte[] _confirmedSkillSnapshot;
 
-    /// <summary>本地只从此时间线补播漏过的权威受击；移动、朝向和普通技能仍读预测头。</summary>
+    /// <summary>本地从此时间线播放确认受击与道具动作；移动、朝向和普通技能仍读预测头。</summary>
     public ActorViewTimeline ConfirmedReactions { get; internal set; }
 
     // 角色独立的播放状态
@@ -230,8 +235,51 @@ public sealed class PlayerAnimView : ActorView, IDisposable
                     return;
                 }
         }
+        if (ApplyConfirmedItemPresentation(deltaTime, snap)) return;
         SkillAnimationKey = null;
         _animationPlayer.ApplySkill(null, 0f, deltaTime, snap);
+    }
+
+    private bool ApplyConfirmedItemPresentation(float deltaTime, bool snap)
+    {
+        // 与移动、受击共用同一确认播放游标，不能提前显示最新网络帧里的道具动作。
+        var timeline = Timeline ?? ConfirmedReactions;
+        if (timeline == null) return false;
+        var state = timeline.Current;
+        if (state.Health <= 0f) return false;
+        var use = state.ItemUse;
+        double frame = timeline.PlaybackFrame;
+        bool usingSupply = use.ItemId != 0 && frame >= use.StartFrame && frame < use.EndFrame
+            && state.LastDamageFrame <= use.DamageFrame;
+        bool throwing = state.ThrowFrame > 0 && frame >= state.ThrowFrame && state.LastDamageFrame <= state.ThrowFrame;
+        string key = usingSupply ? state.SupplyKind == SupplyKind.Health ? EatMeatAnimation : EatStaminaAnimation
+            : throwing ? ThrowAnimation : null;
+        if (key == null) return false;
+        // 这三项是可选资源；未绑定时沿用原有移动和技能表现，不产生缺少动画的警告。
+        foreach (var binding in animationSet.SkillAnimations ?? Array.Empty<CharacterAnimSet.SkillAnimationBinding>())
+        {
+            if (binding.Key != key || binding.Clip == null) continue;
+            float phase;
+            if (usingSupply)
+                phase = (float)((frame - use.StartFrame) / (use.EndFrame - use.StartFrame));
+            else
+            {
+                AnimationClip clip = binding.Clip;
+                foreach (var replacement in animationSet.Clips)
+                    if (replacement.Original == clip && replacement.Replacement != null)
+                    { clip = replacement.Replacement; break; }
+                float clipEnd = binding.ClipEndNormalized <= 0f ? 1f : binding.ClipEndNormalized;
+                int ticks = Mathf.Max(1, Mathf.CeilToInt(clip.length * clipEnd * RootProc.FixedTickRate));
+                double elapsed = frame - state.ThrowFrame;
+                if (elapsed >= ticks) return false;
+                phase = (float)(elapsed / ticks);
+            }
+            SkillAnimationKey = key;
+            SkillAnimationPhase = phase;
+            _animationPlayer.ApplySkill(key, phase, deltaTime, snap);
+            return true;
+        }
+        return false;
     }
 
     public void Dispose()

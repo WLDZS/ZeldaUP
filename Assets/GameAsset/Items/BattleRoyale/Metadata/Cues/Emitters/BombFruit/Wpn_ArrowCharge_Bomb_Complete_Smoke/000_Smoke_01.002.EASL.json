@@ -1,0 +1,32 @@
+{
+  "section": {
+    "magic": "EASL",
+    "offset": 9752,
+    "bytes": 76,
+    "childrenOffset": 4294967295,
+    "siblingOffset": 4294967295,
+    "attributeOffset": 4294967295,
+    "binaryOffset": 32,
+    "childCount": 0
+  },
+  "Enable": true,
+  "Loop": false,
+  "RandomizeStartFrame": false,
+  "LoopCount": 0,
+  "Reserved": 0,
+  "originalKeyFrames": [
+    {
+      "X": 0.04,
+      "Y": 0.04,
+      "Z": 0.04,
+      "Time": 0.0
+    },
+    {
+      "X": 0.5,
+      "Y": 0.5,
+      "Z": 0.5,
+      "Time": 12.0
+    }
+  ],
+  "timeUnits": "Original serialized units; not converted to seconds."
+}

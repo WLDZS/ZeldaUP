@@ -1,0 +1,42 @@
+[
+  {
+    "Set": "Wpn_ArrowCharge_Bomb_Complete_Light",
+    "Name": "pointlight",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": false,
+    "CommonPrefixEqual": false
+  },
+  {
+    "Set": "Wpn_ArrowCharge_Bomb_Complete_Smoke",
+    "Name": "Smoke_01",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Wpn_ArrowCharge_Bomb_Complete_Spark",
+    "Name": "Spike",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Wpn_ArrowCharge_Bomb_Complete_Spark",
+    "Name": "Spark",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  },
+  {
+    "Set": "Wpn_ArrowCharge_Bomb_Complete_Spark",
+    "Name": "Glow_Near",
+    "SourceBytes": 4296,
+    "ParsedBytes": 4296,
+    "RoundtripEqual": true,
+    "CommonPrefixEqual": true
+  }
+]

@@ -28,6 +28,12 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 089858b04505e47b48fa5396b27f4ef4, type: 2}
   - Original: {fileID: 7400000, guid: ebe9a5a12afd6458c9961e7584744109, type: 2}
     Replacement: {fileID: 7400000, guid: ebe9a5a12afd6458c9961e7584744109, type: 2}
+  - Original: {fileID: 7400000, guid: ade120a65c03642b6956d42fe7d77aa8, type: 2}
+    Replacement: {fileID: 7400000, guid: ade120a65c03642b6956d42fe7d77aa8, type: 2}
+  - Original: {fileID: 7400000, guid: d4886557ddff049498daae5552147f9f, type: 2}
+    Replacement: {fileID: 7400000, guid: d4886557ddff049498daae5552147f9f, type: 2}
+  - Original: {fileID: 7400000, guid: d8a9aa99d22104413b5cf455146ad3c5, type: 2}
+    Replacement: {fileID: 7400000, guid: d8a9aa99d22104413b5cf455146ad3c5, type: 2}
   - Original: {fileID: 7400000, guid: faa9ec04b88694b7b8637612a9deac04, type: 2}
     Replacement: {fileID: 7400000, guid: faa9ec04b88694b7b8637612a9deac04, type: 2}
   - Original: {fileID: 7400000, guid: 29f72c09045f54c7c9a09d381f3ede2b, type: 2}
@@ -1428,6 +1434,60 @@ MonoBehaviour:
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
+    MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
+    LayerWeights: []
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+    MovingLoopCycles: 0
+    MovingInputThreshold: 0
+    AfterMovingState: 
+    AfterMovingLoopCycles: 0
+  - Key: item_eat_meat
+    State: Base Layer.item_eat_meat
+    Clip: {fileID: 7400000, guid: d4886557ddff049498daae5552147f9f, type: 2}
+    Layer: 0
+    WeaponKind: 0
+    ClipEndNormalized: 0
+    EntryBlendTime: 0.06
+    MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
+    LayerWeights: []
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+    MovingLoopCycles: 0
+    MovingInputThreshold: 0
+    AfterMovingState: 
+    AfterMovingLoopCycles: 0
+  - Key: item_eat_stamina
+    State: Base Layer.item_eat_stamina
+    Clip: {fileID: 7400000, guid: d8a9aa99d22104413b5cf455146ad3c5, type: 2}
+    Layer: 0
+    WeaponKind: 0
+    ClipEndNormalized: 0
+    EntryBlendTime: 0.06
+    MovingEntryBlendTime: 0
+    ExitUpperState: 
+    ExitUpperLayer: 0
+    LayerWeights: []
+    Loop: 0
+    MovingState: 
+    MovingLayer: 0
+    MovingLoopCycles: 0
+    MovingInputThreshold: 0
+    AfterMovingState: 
+    AfterMovingLoopCycles: 0
+  - Key: item_throw
+    State: Base Layer.item_throw
+    Clip: {fileID: 7400000, guid: ade120a65c03642b6956d42fe7d77aa8, type: 2}
+    Layer: 0
+    WeaponKind: 0
+    ClipEndNormalized: 0
+    EntryBlendTime: 0.06
     MovingEntryBlendTime: 0
     ExitUpperState: 
     ExitUpperLayer: 0

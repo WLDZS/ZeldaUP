@@ -1,0 +1,916 @@
+{
+  "source": "work/romfs/ELink2/elink2.Product.100.belnk.zs",
+  "sourceSha256": "2a2d7cdd838c7e20623c8f574fba2ba4945e3456e078d6604448f05482d3ea3a",
+  "decodedSha256": "d35954ecf58b8825243473f873b992c3c11ed1b9840e23e297841a5533dbe077",
+  "users": {
+    "SmokeFruit": {
+      "name": "SmokeFruit",
+      "crc32": "0x632e0da1",
+      "fileOffset": 1246832,
+      "counts": {
+        "calls": 11,
+        "assets": 9,
+        "slots": 0,
+        "actions": 0,
+        "actionTriggers": 0,
+        "properties": 0,
+        "propertyTriggers": 0,
+        "alwaysTriggers": 1
+      },
+      "localProperties": [
+        "アタッチメントの接続先",
+        "ブループリント代替品",
+        "モデル表示状態"
+      ],
+      "params": {
+        "leafType": 0,
+        "scrabuildType": 2,
+        "scrabuildOffsetX": 0.0,
+        "scrabuildOffsetY": 0.0,
+        "scrabuildOffsetZ": 0.0,
+        "disableEmitOnPouch": true,
+        "footType": 0,
+        "AlwaysDisplayDistance": 0.0,
+        "UseCameraDistanceXZ": false
+      },
+      "callTables": [
+        {
+          "index": 0,
+          "key": "Chemical_Spark",
+          "guid": "0x35f0237c",
+          "keyHash": "0xec41db80",
+          "assetIndex": 0,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1246972,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Chemical_Spark",
+            "RuntimeAssetName": "Chm_Spark",
+            "Matrix": 0,
+            "EmissionRate": 0.0,
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 1,
+          "key": "ReactionEffect",
+          "guid": "0xc30ffbb8",
+          "keyHash": "0xa3ed6d31",
+          "assetIndex": 1,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1247020,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "ReactionEffect",
+            "RuntimeAssetName": "@Blank",
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 2,
+          "key": "Chemical_Fire",
+          "guid": "0x4a3348c1",
+          "keyHash": "0xbb4f2d8b",
+          "assetIndex": 2,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1247068,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Chemical_Fire",
+            "RuntimeAssetName": "Chm_Fire",
+            "Matrix": 0,
+            "Scale": 1.5,
+            "BitFlag": 2,
+            "ModelAlphaLink": true,
+            "ModelDispLinkOff": true
+          }
+        },
+        {
+          "index": 3,
+          "key": "Death_Burned",
+          "guid": "0x02142ad7",
+          "keyHash": "0x8e42df1b",
+          "assetIndex": 3,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1247116,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Death_Burned",
+            "RuntimeAssetName": "Chm_GItem_BurnedOut",
+            "Matrix": 6,
+            "PositionY": 0.20000000298023224
+          }
+        },
+        {
+          "index": 4,
+          "key": "Death_Transform",
+          "guid": "0x417a5945",
+          "keyHash": "0xda41f8f5",
+          "assetIndex": 4,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1247164,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Death_Transform",
+            "RuntimeAssetName": "Chemical_BurnedChange",
+            "Matrix": 6,
+            "Scale": 0.5,
+            "PositionY": 0.20000000298023224
+          }
+        },
+        {
+          "index": 5,
+          "key": "Smoke",
+          "guid": "0xc36d7d19",
+          "keyHash": "0x8887c67e",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1247212,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 0,
+          "blendByProperty": false,
+          "childStart": 9,
+          "childEnd": 9,
+          "switchProperty": "ブループリント代替品",
+          "propertyFlags": [
+            4294967295,
+            100,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 6,
+          "key": "ArrowCharge_Complete",
+          "guid": "0x9d296f49",
+          "keyHash": "0x4a9b44f9",
+          "assetIndex": 5,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1247260,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "ArrowCharge_Complete",
+            "RuntimeAssetName": "Obj_SmokeFruit_Smoke",
+            "EffectGroup": "スロー禁止",
+            "PositionY": 0.550000011920929,
+            "Alpha": {
+              "referenceType": "curve",
+              "index": 1,
+              "property": "モデル表示状態",
+              "isGlobal": false,
+              "curveType": 0,
+              "updateType": 0,
+              "points": [
+                [
+                  0.4000000059604645,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "EmissionScale": 2.0,
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 7,
+          "key": "ArrowTail",
+          "guid": "0x09194f2f",
+          "keyHash": "0xf573112a",
+          "assetIndex": 6,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1247308,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "ArrowTail",
+            "RuntimeAssetName": "Wpn_ArrowTail_Smoke",
+            "EffectGroup": "スロー禁止",
+            "PositionY": 0.6000000238418579,
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 8,
+          "key": "Plant_Revival",
+          "guid": "0xa5df6ae6",
+          "keyHash": "0xe0caf614",
+          "assetIndex": 7,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 1247356,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Plant_Revival",
+            "RuntimeAssetName": "Obj_SmokeFruit_Plant_Revival",
+            "Matrix": 2,
+            "PositionY": 0.20000000298023224,
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 9,
+          "key": "スクラビルドされているかどうか",
+          "guid": "0x13b946c6",
+          "keyHash": "0xc547f4a0",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": 5,
+          "fileOffset": 1247404,
+          "conditionOffset": 33528,
+          "conditionHex": "00000000000000001000000000000000f5fa0200000000000000000001000000",
+          "kind": "container",
+          "containerType": 0,
+          "blendByProperty": false,
+          "childStart": 10,
+          "childEnd": 10,
+          "switchProperty": "アタッチメントの接続先",
+          "propertyFlags": [
+            4294967295,
+            78,
+            0,
+            0
+          ]
+        },
+        {
+          "index": 10,
+          "key": "アタッチメントしていない時のみ出す",
+          "guid": "0x336082da",
+          "keyHash": "0x6d411f3f",
+          "assetIndex": 8,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 9,
+          "fileOffset": 1247452,
+          "conditionOffset": 33504,
+          "conditionHex": "000000000000000043000000000000000ca90400000000000000000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "アタッチメントしていない時のみ出す",
+            "RuntimeAssetName": "Obj_SmokeFruit_Smoke",
+            "EffectGroup": "スロー禁止",
+            "Delay": {
+              "referenceType": 3,
+              "randomIndex": 8,
+              "range": [
+                0.0,
+                30.0
+              ]
+            },
+            "Bone": "Root",
+            "PositionY": 0.550000011920929,
+            "EmissionScale": 2.0,
+            "BitFlag": 2
+          }
+        }
+      ],
+      "actionSlots": [],
+      "properties": [],
+      "alwaysTriggerTableOffset": 1247564
+    },
+    "BombFruit": {
+      "name": "BombFruit",
+      "crc32": "0x171304c2",
+      "fileOffset": 710352,
+      "counts": {
+        "calls": 18,
+        "assets": 15,
+        "slots": 0,
+        "actions": 0,
+        "actionTriggers": 0,
+        "properties": 0,
+        "propertyTriggers": 0,
+        "alwaysTriggers": 0
+      },
+      "localProperties": [
+        "モデル表示状態"
+      ],
+      "params": {
+        "leafType": 0,
+        "scrabuildType": 2,
+        "scrabuildOffsetX": 0.0,
+        "scrabuildOffsetY": 0.0,
+        "scrabuildOffsetZ": 0.0,
+        "disableEmitOnPouch": true,
+        "footType": 0,
+        "AlwaysDisplayDistance": 0.0,
+        "UseCameraDistanceXZ": false
+      },
+      "callTables": [
+        {
+          "index": 0,
+          "key": "Chemical_Spark",
+          "guid": "0x35f0237c",
+          "keyHash": "0xec41db80",
+          "assetIndex": 0,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 710488,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Chemical_Spark",
+            "RuntimeAssetName": "Chm_Spark",
+            "Matrix": 0,
+            "EmissionRate": 0.0,
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 1,
+          "key": "ReactionEffect",
+          "guid": "0xc30ffbb8",
+          "keyHash": "0xa3ed6d31",
+          "assetIndex": 1,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 710536,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "ReactionEffect",
+            "RuntimeAssetName": "@Blank",
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 2,
+          "key": "ArrowTail",
+          "guid": "0x8b76089f",
+          "keyHash": "0xf573112a",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 710584,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 3,
+          "blendByProperty": false,
+          "childStart": 9,
+          "childEnd": 11
+        },
+        {
+          "index": 3,
+          "key": "ArrowCharge_Complete",
+          "guid": "0x0765e1ed",
+          "keyHash": "0x4a9b44f9",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 710632,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 3,
+          "blendByProperty": false,
+          "childStart": 12,
+          "childEnd": 14
+        },
+        {
+          "index": 4,
+          "key": "Chemical_Fire",
+          "guid": "0x4a3348c1",
+          "keyHash": "0xbb4f2d8b",
+          "assetIndex": 2,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 710680,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Chemical_Fire",
+            "RuntimeAssetName": "Chm_Fire",
+            "Matrix": 0,
+            "Scale": 1.5,
+            "BitFlag": 2,
+            "ModelAlphaLink": true,
+            "ModelDispLinkOff": true
+          }
+        },
+        {
+          "index": 5,
+          "key": "Death_Burned",
+          "guid": "0x02142ad7",
+          "keyHash": "0x8e42df1b",
+          "assetIndex": 3,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 710728,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Death_Burned",
+            "RuntimeAssetName": "Chm_GItem_BurnedOut",
+            "Matrix": 6,
+            "PositionY": 0.20000000298023224
+          }
+        },
+        {
+          "index": 6,
+          "key": "Death_Transform",
+          "guid": "0x417a5945",
+          "keyHash": "0xda41f8f5",
+          "assetIndex": 4,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 710776,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Death_Transform",
+            "RuntimeAssetName": "Chemical_BurnedChange",
+            "Matrix": 6,
+            "Scale": 0.5,
+            "PositionY": 0.20000000298023224
+          }
+        },
+        {
+          "index": 7,
+          "key": "Throw_Item",
+          "guid": "0x33fcd32e",
+          "keyHash": "0x154cf746",
+          "assetIndex": -1,
+          "flags": 1,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 710824,
+          "conditionOffset": 4294967295,
+          "kind": "container",
+          "containerType": 3,
+          "blendByProperty": false,
+          "childStart": 15,
+          "childEnd": 17
+        },
+        {
+          "index": 8,
+          "key": "Display_Explosion",
+          "guid": "0x96e2c48a",
+          "keyHash": "0x0174362f",
+          "assetIndex": 5,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 710872,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Display_Explosion",
+            "RuntimeAssetName": "Chm_Explosion",
+            "Matrix": 3,
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 9,
+          "key": "煤煙",
+          "guid": "0x8e2d6ee1",
+          "keyHash": "0x6206bae2",
+          "assetIndex": 6,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 2,
+          "fileOffset": 710920,
+          "conditionOffset": 20392,
+          "conditionHex": "0000000002000000ffffffff0000803f00000000000000008200000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "煤煙",
+            "RuntimeAssetName": "Wpn_ArrowTail_Bomb_Smoke",
+            "EffectGroup": "スロー禁止",
+            "Bone": "Root",
+            "PositionY": 0.6000000238418579,
+            "PositionZ": -0.019999999552965164,
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 10,
+          "key": "火花",
+          "guid": "0x3e658779",
+          "keyHash": "0x7694ff7c",
+          "assetIndex": 7,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 2,
+          "fileOffset": 710968,
+          "conditionOffset": 20392,
+          "conditionHex": "0000000002000000ffffffff0000803f00000000000000008200000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "火花",
+            "RuntimeAssetName": "Wpn_ArrowTail_Bomb_Spark",
+            "EffectGroup": "スロー禁止",
+            "Bone": "Root",
+            "PositionY": 0.6000000238418579,
+            "PositionZ": -0.019999999552965164,
+            "BitFlag": 2,
+            "ModelAlphaLink": true
+          }
+        },
+        {
+          "index": 11,
+          "key": "ライト",
+          "guid": "0x44ab53a4",
+          "keyHash": "0x2ba317eb",
+          "assetIndex": 8,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 2,
+          "fileOffset": 711016,
+          "conditionOffset": 20392,
+          "conditionHex": "0000000002000000ffffffff0000803f00000000000000008200000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "ライト",
+            "RuntimeAssetName": "Wpn_ArrowTail_Bomb_Light",
+            "EffectGroup": "スロー禁止",
+            "Bone": "Root",
+            "PositionY": 0.6000000238418579,
+            "PositionZ": -0.019999999552965164,
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 12,
+          "key": "煙",
+          "guid": "0x65731426",
+          "keyHash": "0x9ccb58d9",
+          "assetIndex": 9,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 3,
+          "fileOffset": 711064,
+          "conditionOffset": 20392,
+          "conditionHex": "0000000002000000ffffffff0000803f00000000000000008200000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "煙",
+            "RuntimeAssetName": "Wpn_ArrowCharge_Bomb_Complete_Smoke",
+            "EffectGroup": "スロー禁止",
+            "Bone": "Root",
+            "PositionY": 0.6000000238418579,
+            "PositionZ": -0.019999999552965164,
+            "Alpha": {
+              "referenceType": "curve",
+              "index": 1,
+              "property": "モデル表示状態",
+              "isGlobal": false,
+              "curveType": 0,
+              "updateType": 0,
+              "points": [
+                [
+                  0.4000000059604645,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 13,
+          "key": "火花",
+          "guid": "0x4b5d5546",
+          "keyHash": "0x7694ff7c",
+          "assetIndex": 10,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 3,
+          "fileOffset": 711112,
+          "conditionOffset": 20392,
+          "conditionHex": "0000000002000000ffffffff0000803f00000000000000008200000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "火花",
+            "RuntimeAssetName": "Wpn_ArrowCharge_Bomb_Complete_Spark",
+            "EffectGroup": "スロー禁止",
+            "Bone": "Root",
+            "PositionY": 0.6000000238418579,
+            "PositionZ": -0.019999999552965164,
+            "Alpha": {
+              "referenceType": "curve",
+              "index": 1,
+              "property": "モデル表示状態",
+              "isGlobal": false,
+              "curveType": 0,
+              "updateType": 0,
+              "points": [
+                [
+                  0.4000000059604645,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "BitFlag": 2,
+            "ModelAlphaLink": true
+          }
+        },
+        {
+          "index": 14,
+          "key": "ライト",
+          "guid": "0x56dc4fc8",
+          "keyHash": "0x2ba317eb",
+          "assetIndex": 11,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 3,
+          "fileOffset": 711160,
+          "conditionOffset": 20392,
+          "conditionHex": "0000000002000000ffffffff0000803f00000000000000008200000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "ライト",
+            "RuntimeAssetName": "Wpn_ArrowCharge_Bomb_Complete_Light",
+            "EffectGroup": "スロー禁止",
+            "Bone": "Root",
+            "PositionY": 0.6000000238418579,
+            "PositionZ": -0.019999999552965164,
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 15,
+          "key": "煙",
+          "guid": "0x39ec44c4",
+          "keyHash": "0x9ccb58d9",
+          "assetIndex": 12,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 7,
+          "fileOffset": 711208,
+          "conditionOffset": 20392,
+          "conditionHex": "0000000002000000ffffffff0000803f00000000000000008200000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "煙",
+            "RuntimeAssetName": "Wpn_ArrowCharge_Bomb_Complete_Smoke",
+            "EffectGroup": "スロー禁止",
+            "Scale": 0.5,
+            "PositionY": 0.23499999940395355,
+            "Alpha": {
+              "referenceType": "curve",
+              "index": 1,
+              "property": "モデル表示状態",
+              "isGlobal": false,
+              "curveType": 0,
+              "updateType": 0,
+              "points": [
+                [
+                  0.4000000059604645,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 16,
+          "key": "火花",
+          "guid": "0x3ed2d6dd",
+          "keyHash": "0x7694ff7c",
+          "assetIndex": 13,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 7,
+          "fileOffset": 711256,
+          "conditionOffset": 20392,
+          "conditionHex": "0000000002000000ffffffff0000803f00000000000000008200000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "火花",
+            "RuntimeAssetName": "Wpn_ArrowCharge_Bomb_Complete_Spark",
+            "EffectGroup": "スロー禁止",
+            "Scale": 0.5,
+            "PositionY": 0.23499999940395355,
+            "Alpha": {
+              "referenceType": "curve",
+              "index": 1,
+              "property": "モデル表示状態",
+              "isGlobal": false,
+              "curveType": 0,
+              "updateType": 0,
+              "points": [
+                [
+                  0.4000000059604645,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "BitFlag": 2,
+            "ModelAlphaLink": true
+          }
+        },
+        {
+          "index": 17,
+          "key": "ライト",
+          "guid": "0x1338c89a",
+          "keyHash": "0x2ba317eb",
+          "assetIndex": 14,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": 7,
+          "fileOffset": 711304,
+          "conditionOffset": 20392,
+          "conditionHex": "0000000002000000ffffffff0000803f00000000000000008200000000000000",
+          "kind": "asset",
+          "params": {
+            "AssetName": "ライト",
+            "RuntimeAssetName": "Wpn_ArrowCharge_Bomb_Complete_Light",
+            "EffectGroup": "スロー禁止",
+            "Scale": 0.5,
+            "PositionY": 0.23499999940395355,
+            "Alpha": 0.009999999776482582,
+            "BitFlag": 2
+          }
+        }
+      ],
+      "actionSlots": [],
+      "properties": [],
+      "alwaysTriggerTableOffset": 711400
+    },
+    "GetItem": {
+      "name": "GetItem",
+      "crc32": "0xd6c61953",
+      "fileOffset": 2296188,
+      "counts": {
+        "calls": 5,
+        "assets": 5,
+        "slots": 0,
+        "actions": 0,
+        "actionTriggers": 0,
+        "properties": 0,
+        "propertyTriggers": 0,
+        "alwaysTriggers": 0
+      },
+      "localProperties": [],
+      "params": {
+        "leafType": 0,
+        "scrabuildType": 2,
+        "scrabuildOffsetX": 0.0,
+        "scrabuildOffsetY": 0.0,
+        "scrabuildOffsetZ": 0.0,
+        "disableEmitOnPouch": true,
+        "footType": 0,
+        "AlwaysDisplayDistance": 0.0,
+        "UseCameraDistanceXZ": false
+      },
+      "callTables": [
+        {
+          "index": 0,
+          "key": "Chemical_Spark",
+          "guid": "0x35f0237c",
+          "keyHash": "0xec41db80",
+          "assetIndex": 0,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 2296292,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Chemical_Spark",
+            "RuntimeAssetName": "Chm_Spark",
+            "Matrix": 0,
+            "EmissionRate": 0.0,
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 1,
+          "key": "ReactionEffect",
+          "guid": "0xc30ffbb8",
+          "keyHash": "0xa3ed6d31",
+          "assetIndex": 1,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 2296340,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "ReactionEffect",
+            "RuntimeAssetName": "@Blank",
+            "BitFlag": 2
+          }
+        },
+        {
+          "index": 2,
+          "key": "Chemical_Fire",
+          "guid": "0x3ed521fe",
+          "keyHash": "0xbb4f2d8b",
+          "assetIndex": 2,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 2296388,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Chemical_Fire",
+            "RuntimeAssetName": "Chm_Fire",
+            "Matrix": 0,
+            "Scale": 1.5,
+            "BitFlag": 2,
+            "ModelAlphaLink": true,
+            "ModelDispLinkOff": true
+          }
+        },
+        {
+          "index": 3,
+          "key": "Death_Burned",
+          "guid": "0x02142ad7",
+          "keyHash": "0x8e42df1b",
+          "assetIndex": 3,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 2296436,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Death_Burned",
+            "RuntimeAssetName": "Chm_GItem_BurnedOut",
+            "Matrix": 6,
+            "PositionY": 0.20000000298023224
+          }
+        },
+        {
+          "index": 4,
+          "key": "Death_Transform",
+          "guid": "0x417a5945",
+          "keyHash": "0xda41f8f5",
+          "assetIndex": 4,
+          "flags": 0,
+          "emitCount": 1,
+          "parentIndex": -1,
+          "fileOffset": 2296484,
+          "conditionOffset": 4294967295,
+          "kind": "asset",
+          "params": {
+            "AssetName": "Death_Transform",
+            "RuntimeAssetName": "Chemical_BurnedChange",
+            "Matrix": 6,
+            "Scale": 0.5,
+            "PositionY": 0.20000000298023224
+          }
+        }
+      ],
+      "actionSlots": [],
+      "properties": [],
+      "alwaysTriggerTableOffset": 2296532
+    }
+  },
+  "limits": "Original declarations; condition branches and native final mix are not executed."
+}

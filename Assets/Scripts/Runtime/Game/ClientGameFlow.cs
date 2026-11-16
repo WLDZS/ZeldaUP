@@ -33,9 +33,12 @@ namespace Zelda.Client
 
         public void EnterBattle() => ChangeStage(ClientStage.BattleLoading, ClientStage.Battle);
 
+        public void EnterSettlement() => ChangeStage(ClientStage.Battle, ClientStage.Settlement);
+
         public void BeginReturning()
         {
-            if (Stage != ClientStage.BattleLoading && Stage != ClientStage.Battle && Stage != ClientStage.Returning)
+            if (Stage != ClientStage.BattleLoading && Stage != ClientStage.Battle && Stage != ClientStage.Settlement
+                && Stage != ClientStage.Returning)
                 throw new InvalidOperationException($"当前客户端阶段为 {Stage}，不能返回房间。");
             machine.Transition(ClientStage.Returning);
         }

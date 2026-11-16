@@ -150,7 +150,8 @@ public sealed class CombatHud : MonoBehaviour
             if (entry.Bar.SetHealth(state.Health, state.MaxHealth, state.LastDamageFrame, state.IsLowHealth))
                 entry.VisibleUntil = Time.unscaledTime + opponentVisibleSeconds;
             bool show = worldCamera != null && worldCamera.isActiveAndEnabled
-                && Time.unscaledTime < entry.VisibleUntil && view.gameObject.activeInHierarchy;
+                && Time.unscaledTime < entry.VisibleUntil && view.gameObject.activeInHierarchy
+                && !root.Views.IsObscured(opponentActor.Id);
             if (show)
             {
                 Vector3 point = worldCamera.WorldToScreenPoint(view.transform.position + worldOffset);
@@ -160,7 +161,7 @@ public sealed class CombatHud : MonoBehaviour
                     opponentBars, point, uiCamera, out position) && opponentBars.rect.Contains(position);
                 if (show) ((RectTransform)entry.Bar.transform).anchoredPosition = position;
             }
-            entry.Bar.SetVisible(show);
+            entry.Bar.SetVisible(show, root.Views.IsObscured(opponentActor.Id));
         }
         removed.Clear();
         foreach (long id in opponents.Keys)

@@ -52,7 +52,8 @@ namespace Zelda.Client
             roomName.text = room.name;
             memberCount.text = room.members.Length + " / " + room.maxPlayers;
             roomState.text = LobbyRoomListView.StateLabel(room.state);
-            feedback.text = message ?? string.Empty;
+            feedback.text = string.IsNullOrEmpty(message) && room.state == "waiting"
+                && room.members.Length < LobbyClient.BattleRoyaleMinPlayers ? "至少2人才能开始正式比赛。" : message ?? string.Empty;
             bool waiting = room.state == "waiting";
             bool host = localAccountId == room.hostAccountId;
             LobbyRoomMember localMember = null;
@@ -76,7 +77,8 @@ namespace Zelda.Client
             readyLabel.text = localMember != null && localMember.isReady ? "取消准备" : "准备";
             readyButton.interactable = waiting && !busy && localMember != null;
             startButton.gameObject.SetActive(host && waiting);
-            startButton.interactable = !busy && allReady && localMember != null;
+            startButton.interactable = !busy && allReady && localMember != null
+                && room.members.Length >= LobbyClient.BattleRoyaleMinPlayers;
             bool locked = room.state == "starting" || room.state == "inBattle";
             stopButton.gameObject.SetActive(host && locked);
             stopLabel.text = room.state == "starting" ? "取消启动" : "终止对战";

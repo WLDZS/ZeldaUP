@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "editModeOnly": true,
+  "rendered": false,
+  "runtimeVerified": false,
+  "audio": [
+    {
+      "key": "supply.meat",
+      "path": "Assets/GameAsset/Items/BattleRoyale/Audio/Pl_Eating_L00.wav",
+      "samples": 38375,
+      "frequency": 48000,
+      "channels": 1
+    },
+    {
+      "key": "supply.stamina",
+      "path": "Assets/GameAsset/Items/BattleRoyale/Audio/Pl_Eating_S00.wav",
+      "samples": 18566,
+      "frequency": 48000,
+      "channels": 1
+    },
+    {
+      "key": "smoke.burst",
+      "path": "Assets/GameAsset/Items/BattleRoyale/Audio/Chemical_Smoke_Huge.wav",
+      "samples": 69082,
+      "frequency": 48000,
+      "channels": 1
+    },
+    {
+      "key": "bomb.warning",
+      "path": "Assets/GameAsset/Items/BattleRoyale/Audio/BombArrow_Charge_Complete_loop_no_intro.wav",
+      "samples": 27741,
+      "frequency": 48000,
+      "channels": 1
+    },
+    {
+      "key": "bomb.explosion",
+      "path": "Assets/GameAsset/Items/BattleRoyale/Audio/SE_BM_EXPLODE.wav",
+      "samples": 150336,
+      "frequency": 48000,
+      "channels": 1
+    }
+  ],
+  "cueLibrary": "Assets/GameAsset/Items/BattleRoyale/BattleRoyaleCueLibrary.asset",
+  "smoke": {
+    "path": "Assets/GameAsset/Items/BattleRoyale/Effects/Prefabs/SmokeCloud.prefab",
+    "systems": 1,
+    "loop": true,
+    "textures": [
+      "Assets/GameAsset/Items/BattleRoyale/Effects/Textures/Masks/HugeSmokeTexA_Alb_Alpha.png"
+    ],
+    "localOrigin": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "explosion": {
+    "path": "Assets/GameAsset/Items/BattleRoyale/Effects/Prefabs/BombExplosion.prefab",
+    "systems": 2,
+    "loop": false,
+    "textures": [
+      "Assets/GameAsset/Items/BattleRoyale/Effects/Textures/Masks/ExplosionSmoke_Fca_Alpha.png",
+      "Assets/GameAsset/Items/BattleRoyale/Effects/Textures/Masks/Bsc_Glow_02_Fi_Alpha.png"
+    ],
+    "localOrigin": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "warning": {
+    "path": "Assets/GameAsset/Items/BattleRoyale/Effects/Prefabs/BombWarning.prefab",
+    "systems": 2,
+    "loop": true,
+    "textures": [
+      "Assets/GameAsset/Items/BattleRoyale/Effects/Textures/Masks/Glow06_Alpha.png",
+      "Assets/GameAsset/Items/BattleRoyale/Effects/Textures/Masks/LineSpark_Alpha.png"
+    ],
+    "localOrigin": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "circleMaterial": "Assets/GameAsset/Items/BattleRoyale/Effects/Materials/Circle.mat",
+  "smokeEnvelope": {
+    "origin": "ground",
+    "horizontalRadiusMeters": 1.0,
+    "heightMeters": 3.0,
+    "runtimeScaling": "radius,1,radius"
+  },
+  "adaptation": "原纹理alpha用于真实粒子材质，原图/参数/曲线完整保留。体积、颜色混合、曲线、发射率与时长为Unity适配；未声称原生shader或实机效果一致。",
+  "masks": "生成白RGB+原图A，未裁剪重绘；烟2x2原图块随机选择。原爆炸纹理的RGBA着色通道不直接用作最终颜色。",
+  "sourceEmitters": [
+    "SmokeFruit/Obj_SmokeFruit_Smoke",
+    "static/Chm_Explosion",
+    "BombFruit/Wpn_ArrowCharge_Bomb_Complete_Spark"
+  ]
+}

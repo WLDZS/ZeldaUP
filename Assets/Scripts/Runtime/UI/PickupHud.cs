@@ -99,7 +99,7 @@ public sealed class PickupHud : MonoBehaviour
         SimulationWorld world = root?.World;
         ActorBase candidate = null;
         ActorView view = null;
-        if (root != null && root.IsRunning && world != null && !world.IsReplaying
+        if (root != null && root.IsRunning && root.Input.BattleInputEnabled && world != null && !world.IsReplaying
             && world.LocalActorId != 0)
         {
             ActorBase player = world.GetActor(world.LocalActorId);

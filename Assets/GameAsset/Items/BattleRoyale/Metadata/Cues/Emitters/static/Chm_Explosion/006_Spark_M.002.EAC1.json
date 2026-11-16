@@ -1,0 +1,44 @@
+{
+  "section": {
+    "magic": "EAC1",
+    "offset": 608920,
+    "bytes": 108,
+    "childrenOffset": 4294967295,
+    "siblingOffset": 4294967295,
+    "attributeOffset": 4294967295,
+    "binaryOffset": 32,
+    "childCount": 0
+  },
+  "Enable": true,
+  "Loop": false,
+  "RandomizeStartFrame": false,
+  "LoopCount": 0,
+  "Reserved": 0,
+  "originalKeyFrames": [
+    {
+      "X": 1.0,
+      "Y": 0.971,
+      "Z": 0.722,
+      "Time": 3.0
+    },
+    {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0,
+      "Time": 4.0
+    },
+    {
+      "X": 0.476,
+      "Y": 0.112,
+      "Z": 0.0,
+      "Time": 6.0
+    },
+    {
+      "X": 0.111,
+      "Y": 0.018,
+      "Z": 0.003,
+      "Time": 40.0
+    }
+  ],
+  "timeUnits": "Original serialized units; not converted to seconds."
+}

@@ -1,0 +1,145 @@
+{
+  "sourceFile": "/Users/my/Projects/Zelda/output/BattleRoyaleItems/Cues/Sources/Effect/SmokeFruit.ptcl",
+  "sourceSha256": "4e7559e123528f5627ad5bb94931d829fddce43922a0a438e6e02676214544bb",
+  "vfxVersion": 51,
+  "sourceEmitterSetCount": 3,
+  "exportedEmitterSetCount": 1,
+  "timeUnits": "Original serialized units; no automatic seconds conversion.",
+  "sets": [
+    {
+      "name": "Obj_SmokeFruit_Smoke",
+      "section": {
+        "magic": "ESET",
+        "offset": 9980,
+        "bytes": 9372,
+        "childrenOffset": 212,
+        "siblingOffset": 9372,
+        "attributeOffset": 4294967295,
+        "binaryOffset": 32,
+        "childCount": 2
+      },
+      "rootEmitterCount": 2,
+      "emitterCount": 2,
+      "textureIds": [
+        898860024,
+        1724725711,
+        2492297937,
+        3271113616,
+        4187392885
+      ],
+      "emitters": [
+        {
+          "Name": "Smoke_root",
+          "path": "Obj_SmokeFruit_Smoke/000_Smoke_root.json",
+          "section": {
+            "magic": "EMTR",
+            "offset": 10192,
+            "bytes": 4552,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4552,
+            "attributeOffset": 4344,
+            "binaryOffset": 48,
+            "childCount": 0
+          },
+          "parameterBytes": 4296,
+          "textureIds": [
+            898860024,
+            4187392885
+          ],
+          "attributes": [
+            {
+              "magic": "CSDP",
+              "offset": 14536,
+              "bytes": 208,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0
+            }
+          ],
+          "originalEmission": {
+            "isOneTime": false,
+            "IsWorldGravity": true,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 0,
+            "Duration": 1,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 44,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "originalLife": 7
+        },
+        {
+          "Name": "Smoke",
+          "path": "Obj_SmokeFruit_Smoke/001_Smoke.json",
+          "section": {
+            "magic": "EMTR",
+            "offset": 14744,
+            "bytes": 4608,
+            "childrenOffset": 4294967295,
+            "siblingOffset": 4294967295,
+            "attributeOffset": 4400,
+            "binaryOffset": 104,
+            "childCount": 0
+          },
+          "parameterBytes": 4296,
+          "textureIds": [
+            3271113616,
+            2492297937,
+            1724725711
+          ],
+          "attributes": [
+            {
+              "magic": "CSDP",
+              "offset": 19144,
+              "bytes": 208,
+              "childrenOffset": 4294967295,
+              "siblingOffset": 4294967295,
+              "attributeOffset": 4294967295,
+              "binaryOffset": 32,
+              "childCount": 0
+            }
+          ],
+          "originalEmission": {
+            "isOneTime": false,
+            "IsWorldGravity": true,
+            "IsEmitDistEnabled": false,
+            "IsWorldOrientedVelocity": false,
+            "Start": 0,
+            "Timing": 0,
+            "Duration": 8,
+            "Rate": 1.0,
+            "RateRandom": 0.0,
+            "Interval": 44,
+            "IntervalRandom": 0.0,
+            "PositionRandom": 0.0,
+            "GravityScale": 0.0001,
+            "GravityDirX": 0.0,
+            "GravityDirY": -1.0,
+            "GravityDirZ": 0.0,
+            "EmitterDistUnit": 1.0,
+            "EmitterDistMin": 0.0,
+            "EmitterDistMax": 10.0,
+            "EmitterDistMarg": 0.0,
+            "EmitterDistParticlesMax": 100
+          },
+          "originalLife": 24
+        }
+      ]
+    }
+  ]
+}

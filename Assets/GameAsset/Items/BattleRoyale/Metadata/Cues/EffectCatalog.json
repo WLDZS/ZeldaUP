@@ -1,0 +1,227 @@
+{
+  "effects": [
+    {
+      "package": "SmokeFruit",
+      "source": "work/romfs/Effect/SmokeFruit.Nin_NX_NVN.esetb.byml.zs",
+      "sourceSha256": "feefadb4c62387109a46141dadc1fe156e287c367b6d4e04ae71f256a3ae04db",
+      "particleSha256": "4e7559e123528f5627ad5bb94931d829fddce43922a0a438e6e02676214544bb",
+      "sets": [
+        "Obj_SmokeFruit_Smoke"
+      ],
+      "textures": [
+        {
+          "guid": 898860024,
+          "name": "Horse_Breath_Nose_01_Fc",
+          "png": "Textures/Horse_Breath_Nose_01_Fc/Horse_Breath_Nose_01_Fc.png",
+          "source": "work/romfs/TexToGo/Horse_Breath_Nose_01_Fc.bntx.zs",
+          "sourceSha256": "014f67e9f5b3984d8eb1992d45aa7b6a911bb0a16285f146ab41635ca0db6dd5",
+          "pngSha256": "c5dc6dd9661a906505a5f22b269c8fecfadafe19e85321f0baac14a2a039e17f"
+        },
+        {
+          "guid": 1724725711,
+          "name": "Stardust_Fia",
+          "png": "Textures/Stardust_Fia/Stardust_Fia.png",
+          "source": "work/romfs/TexToGo/Stardust_Fia.txtg",
+          "sourceSha256": "4a53c58992ab5c373ea7a3304fce6fb1f9c1f2a660cae20614f673c928b8d995",
+          "pngSha256": "3ef0674e72eac423b2c580f4b0b74c7a065dc89bba47d6142e71b810ee7c5f43"
+        },
+        {
+          "guid": 2492297937,
+          "name": "Abstract09",
+          "png": "Textures/Abstract09/Abstract09.png",
+          "source": "work/romfs/TexToGo/Abstract09.txtg",
+          "sourceSha256": "659a1b5366bba21eab197621d2b41af7f7565e529343699a58a8b6cf9c044f73",
+          "pngSha256": "cdd73e7f74e6e6502488161073d2a835102c94e414b4326244a4dbc69663f5d3"
+        },
+        {
+          "guid": 3271113616,
+          "name": "HugeSmokeTexA_Alb",
+          "png": "Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png",
+          "source": "work/romfs/TexToGo/HugeSmokeTexA_Alb.txtg",
+          "sourceSha256": "8df63e87c8dd4704bc439e0702b08e30dd525aaeb69455d68f47d5f0a83af41a",
+          "pngSha256": "9204246851c0e8145c672d1d230426dda3d14051d347a9838207d578eef01477"
+        },
+        {
+          "guid": 4187392885,
+          "name": "FireBall_Tex_02_Fia",
+          "png": "Textures/FireBall_Tex_02_Fia/FireBall_Tex_02_Fia.png",
+          "source": "work/romfs/TexToGo/FireBall_Tex_02_Fia.txtg",
+          "sourceSha256": "96c8cf4822adc80ee23b18af6134f0259d2a450a9776f77bac53f8028dbe0ef0",
+          "pngSha256": "cb96a9a8806acbf0cc9579c60ffd978b3deaaabd24444f5900b8387154d4a859"
+        }
+      ],
+      "dump": "Metadata/Emitters/SmokeFruit"
+    },
+    {
+      "package": "BombFruit",
+      "source": "work/romfs/Effect/BombFruit.Nin_NX_NVN.esetb.byml.zs",
+      "sourceSha256": "94c075e8c77f0d8eeba63e4b64d5a9242f01de9b277439eabba7f40ecd64461b",
+      "particleSha256": "1e6b20ead8862a6e7fd3cf10baed2f72c7c72eb31c028b76743164e9ee301233",
+      "sets": [
+        "Wpn_ArrowCharge_Bomb_Complete_Smoke",
+        "Wpn_ArrowCharge_Bomb_Complete_Spark",
+        "Wpn_ArrowCharge_Bomb_Complete_Light"
+      ],
+      "textures": [
+        {
+          "guid": 36719611,
+          "name": "smoke_016",
+          "png": "Textures/smoke_016/smoke_016.png",
+          "source": "work/romfs/TexToGo/smoke_016.txtg",
+          "sourceSha256": "4ee1704ce718b9cecad641ac5bb54d6a34aab0ee8255be3bab627185ed13c38c",
+          "pngSha256": "fd5ce1e8c527a81109a213f4e4910a445c74067fb2b709c1602c6336e10c0dec"
+        },
+        {
+          "guid": 2600367123,
+          "name": "HimoStripe01",
+          "png": "Textures/HimoStripe01/HimoStripe01.png",
+          "source": "work/romfs/TexToGo/HimoStripe01.txtg",
+          "sourceSha256": "a3787f4f19ee1691887776b60e1c7f0a7a4a3cdc9106f4cd54aca45b640a0d6b",
+          "pngSha256": "6430f1bac91473f5a79b91ecd488e47eb923333c3aab6b3dd3503a998305e98d"
+        },
+        {
+          "guid": 2763188037,
+          "name": "Glow06",
+          "png": "Textures/Glow06/Glow06.png",
+          "source": "work/romfs/TexToGo/Glow06.txtg",
+          "sourceSha256": "071c38be5f1fdfd948933c3dcade2617f72cade44f753665a134c49db7dac141",
+          "pngSha256": "894f75bae8468eab6536d86a9a238d77e88f2c6bda8cc826c7afa83836ab53e2"
+        },
+        {
+          "guid": 3033364396,
+          "name": "flash",
+          "png": "Textures/flash/flash.png",
+          "source": "work/romfs/TexToGo/flash.txtg",
+          "sourceSha256": "b95d7f81ebfaf2b0a0fe0efadb74d626877ac39ec7488e2c7d4c85c78b0a664a",
+          "pngSha256": "100e94450e35810c4d6cd7999eca21cf127faa7224707a09562f562e37ffb7ad"
+        },
+        {
+          "guid": 3943117301,
+          "name": "LineSpark",
+          "png": "Textures/LineSpark/LineSpark.png",
+          "source": "work/romfs/TexToGo/LineSpark.txtg",
+          "sourceSha256": "2edb99b33d8db4556bf0b6c18c03effa1f961788d07ab130f81e89cd046d2e94",
+          "pngSha256": "80e03e899178a80569faa42d11dc0044fcc313531a4b390bf385452b24556300"
+        }
+      ],
+      "dump": "Metadata/Emitters/BombFruit"
+    },
+    {
+      "package": "static",
+      "source": "work/romfs/Effect/static.Nin_NX_NVN.esetb.byml.zs",
+      "sourceSha256": "304bc02473840db9af661787905b45d52f4f17280ca85204e5f4ce7a465f5822",
+      "particleSha256": "db983c370fc7576618f47c8c1f8ab09989c67a6c913512d017767fb6de59a658",
+      "sets": [
+        "Chm_Explosion"
+      ],
+      "textures": [
+        {
+          "guid": 637093038,
+          "name": "Spike_3",
+          "png": "Textures/Spike_3/Spike_3.png",
+          "source": "work/romfs/TexToGo/Spike_3.txtg",
+          "sourceSha256": "437e4b4931b1d4e5f6f27a1bc366e7163def93baa45ec42717f87c5e3274df0b",
+          "pngSha256": "4db1306ef61fa4d5350a82fd4b73d5e3638090eb5e5481aa22f88559e1922f4e"
+        },
+        {
+          "guid": 1018328109,
+          "name": "Bsc_Abstract_12_Fi",
+          "png": "Textures/Bsc_Abstract_12_Fi/Bsc_Abstract_12_Fi.png",
+          "source": "work/romfs/TexToGo/Bsc_Abstract_12_Fi.txtg",
+          "sourceSha256": "46244269d3c8003a60b39ee92267aac7e0779bab5a595a9af52210170192440a",
+          "pngSha256": "e72a4025cc7df90b306d85c8944142d988bce12e2a6ada7c5f0de96dcf48e9e0"
+        },
+        {
+          "guid": 1018328299,
+          "name": "Bsc_Abstract_14_Fi",
+          "png": "Textures/Bsc_Abstract_14_Fi/Bsc_Abstract_14_Fi.png",
+          "source": "work/romfs/TexToGo/Bsc_Abstract_14_Fi.txtg",
+          "sourceSha256": "96f9ce995cc0830965f8f48abfe955f7f9b71e92b0b01058218e88dd5f986978",
+          "pngSha256": "67478b21bc9228aafeb4201d2a79ade40165ac5b5b13901ad722fe2a7fb85e8f"
+        },
+        {
+          "guid": 1034283182,
+          "name": "HimoStripe02",
+          "png": "Textures/HimoStripe02/HimoStripe02.png",
+          "source": "work/romfs/TexToGo/HimoStripe02.txtg",
+          "sourceSha256": "25bd6ee07ada5268a0e9524619ee9b72fdfe5762a4b1884416b1d831c06ee14b",
+          "pngSha256": "0eab3574e3085e85535c3d5373f727a47fe13344e33cba83efbe36c91fa6778f"
+        },
+        {
+          "guid": 1171335233,
+          "name": "ExplosionSmoke_Fca",
+          "png": "Textures/ExplosionSmoke_Fca/ExplosionSmoke_Fca_Atlas.png",
+          "source": "work/romfs/TexToGo/ExplosionSmoke_Fca.txtg",
+          "sourceSha256": "a5573a7665d87dc194f1fedf11ab3202a2551e8558e0446027a2458684f5d713",
+          "pngSha256": "9bf23e220d3413197274071c96ad11894fb4cff6e4eb9763e3f68e30f630012b"
+        },
+        {
+          "guid": 1658044974,
+          "name": "Debris30",
+          "png": "Textures/Debris30/Debris30.png",
+          "source": "work/romfs/TexToGo/Debris30.txtg",
+          "sourceSha256": "586f516db00191e2e84b43aaa48bcbc889ac53b67672d8c80a3cdfc1d39c14cf",
+          "pngSha256": "671db8851eca89287c2d2b1d4f711385f8c0b1a23e7ef64603423908772d0310"
+        },
+        {
+          "guid": 1972611290,
+          "name": "FlawUzu_03",
+          "png": "Textures/FlawUzu_03/FlawUzu_03.png",
+          "source": "work/romfs/TexToGo/FlawUzu_03.txtg",
+          "sourceSha256": "6f6c39f3e0d2c82ce8ff053c069551920991a8f9810d9cebc3e84bb719ecf0de",
+          "pngSha256": "f2cb10fbf18b9e2b02167813dbf711608ee98109c491b265e652cae9fa8f05eb"
+        },
+        {
+          "guid": 2100057323,
+          "name": "Bsc_Abstract_01_Fi",
+          "png": "Textures/Bsc_Abstract_01_Fi/Bsc_Abstract_01_Fi.png",
+          "source": "work/romfs/TexToGo/Bsc_Abstract_01_Fi.txtg",
+          "sourceSha256": "4fc46363e28bd3051ea5d906fa676d86ebc305c937dd6fbabd1e96ae26dce6c8",
+          "pngSha256": "0f20f7e9a1021ea04edd9fed9e2bcb6d9cbdcce5deffa792025bf3ea314cec88"
+        },
+        {
+          "guid": 2100057354,
+          "name": "Bsc_Abstract_00_Fi",
+          "png": "Textures/Bsc_Abstract_00_Fi/Bsc_Abstract_00_Fi.png",
+          "source": "work/romfs/TexToGo/Bsc_Abstract_00_Fi.txtg",
+          "sourceSha256": "9c4cafda4974426cd87ba86a89cac560d7503f7461370ca4f74e8ec5031a6f3a",
+          "pngSha256": "78eaf5bd4202646a26153b6f9d43fcf72dc0ac22ea30f40d616f07eca2b6456a"
+        },
+        {
+          "guid": 2695201835,
+          "name": "Bsc_Glow_02_Fi",
+          "png": "Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png",
+          "source": "work/romfs/TexToGo/Bsc_Glow_02_Fi.txtg",
+          "sourceSha256": "c00794668bbf2e8822c93be2d2b38f2991b4c7abc19fc66d3190a92a369c4e2f",
+          "pngSha256": "66c0294192f82c26b7e07b2302d3ec81c7d71419802abefb745018563e7c94a8"
+        },
+        {
+          "guid": 2731410970,
+          "name": "Debris_M_Fia",
+          "png": "Textures/Debris_M_Fia/Debris_M_Fia.png",
+          "source": "work/romfs/TexToGo/Debris_M_Fia.txtg",
+          "sourceSha256": "22bed6b860c4407acb738a156b0e0bd431380c96b4d27c0ab99b05ca11f63087",
+          "pngSha256": "6f54dc15b2921fa9ab3844693d5e10dc04662283b470e5b8b256f967360295b9"
+        },
+        {
+          "guid": 3215249091,
+          "name": "Debris_M_Nrm",
+          "png": "Textures/Debris_M_Nrm/Debris_M_Nrm.png",
+          "source": "work/romfs/TexToGo/Debris_M_Nrm.txtg",
+          "sourceSha256": "d4ff5db91742c76ac133bd678021ada5aa928c4de011e7a56008745fa5179645",
+          "pngSha256": "4e832b7c4bd00c9eb1a2c5044d9a566f990d1132749aa76ff6c60e207dc6369e"
+        },
+        {
+          "guid": 3763166537,
+          "name": "HimoStripe03",
+          "png": "Textures/HimoStripe03/HimoStripe03.png",
+          "source": "work/romfs/TexToGo/HimoStripe03.txtg",
+          "sourceSha256": "1edc13c9b86a6225d353660ba296095ef8efff4fd103b516454538d38d4aba97",
+          "pngSha256": "cc214d7593bb54297199e6b21cf40be7ba7985b966bd283d5b92d57e0102a253"
+        }
+      ],
+      "dump": "Metadata/Emitters/static"
+    }
+  ],
+  "scope": "Original emitter parameters/curves and masks retained. Unity ParticleSystem adaptation is a separate import step, not native shader/runtime parity."
+}
