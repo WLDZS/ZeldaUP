@@ -34,7 +34,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     private SkillLibrary skills;
     private PhysicsConfigLibrary physicsConfigs;
     private ItemLibrary items;
-    private string configHash;
+    private JoinRequest? pendingJoinRequest;
 
     // 权威帧队列
     private readonly Queue<FrameCommands> frames = new Queue<FrameCommands>();
@@ -45,6 +45,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     private PredictionLeadController predictionLead;
     private bool hasSnapshot;
     private bool snapshotRequested;
+    private bool battleLoadedReported;
 
     // 输入序号与握手计时
     private long inputSequence;
@@ -54,6 +55,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     // 当前会话与模拟上下文
     public long PlayerId { get; private set; }
     public bool IsJoined => hasSnapshot;
+    public BattleStatus? CurrentBattleStatus { get; private set; }
     public SimulationWorld World => Root.World;
 
     // 逻辑世界通知与本地玩家绑定；不依赖场景表现是否创建成功。
@@ -128,7 +130,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
 
     public bool Connect(string address, int port, IReadOnlyDictionary<string, ActorConfig> actorConfigs,
         SkillLibrary skills, string configHash, UnityEngine.Object context, PhysicsConfigLibrary physicsConfigs = null,
-        ItemLibrary items = null)
+        ItemLibrary items = null, JoinRequest? joinRequest = null)
     {
         serverAddress = address;
         serverPort = port;
@@ -136,7 +138,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         this.skills = skills;
         this.physicsConfigs = physicsConfigs;
         this.items = items;
-        this.configHash = configHash;
+        pendingJoinRequest = joinRequest ?? new JoinRequest(configHash);
         this.context = context;
         ConnectionStatus = "初始化中";
         LastError = "";
@@ -194,11 +196,13 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             {
                 ConnectionStatus = "等待加入";
                 joinRequestSentTime = Time.realtimeSinceStartupAsDouble;
-                Send(MessageCodec.Encode(new JoinRequest(configHash)));
+                try { Send(MessageCodec.Encode(pendingJoinRequest.Value)); }
+                finally { pendingJoinRequest = null; }
             },
             OnData: OnData,
             OnDisconnected: () =>
             {
+                pendingJoinRequest = null;
                 ConnectionStatus = "已断开";
                 Root.Game.ExitGame(ClearWorld);
             },
@@ -276,6 +280,10 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         {
             predictionLead.Observe(feedback.Sequence, feedback.TargetFrame, feedback.ServerFrame, feedback.SentAtTicks,
                 PredictionTimeTicks(Time.realtimeSinceStartupAsDouble));
+        }
+        else if (MessageCodec.TryDecode(data, out BattleStatus status) && PlayerId != 0)
+        {
+            CurrentBattleStatus = status;
         }
         else if (MessageCodec.TryDecode(data, out FrameCommands frame) && hasSnapshot)
         {
@@ -457,6 +465,14 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         SentInputCount++;
     }
 
+    /// <summary>场景加载和首快照均已完成后，上报当前连接就绪；同一连接只发送一次。</summary>
+    public void ReportBattleLoaded()
+    {
+        if (!hasSnapshot || battleLoadedReported) return;
+        Send(MessageCodec.Encode(new BattleLoaded()));
+        battleLoadedReported = true;
+    }
+
     private void Send(byte[] bytes)
     {
         client.Send(new ArraySegment<byte>(bytes), KcpChannel.Reliable);
@@ -475,6 +491,8 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     {
         hasSnapshot = false;
         snapshotRequested = false;
+        battleLoadedReported = false;
+        CurrentBattleStatus = null;
         SimulationMilliseconds = 0;
         frames.Clear();
         frameBatch.Clear();
@@ -493,6 +511,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
 
     public void Disconnect()
     {
+        pendingJoinRequest = null;
         if (IsDestroyed) return;
         Root.Game.ExitGame(() =>
         {

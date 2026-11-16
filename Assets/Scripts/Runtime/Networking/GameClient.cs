@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using Zelda.Client;
+using Zelda.Protocol;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Skills;
 using Zelda.Simulation.Physics;
@@ -23,8 +25,29 @@ public sealed class GameClient : MonoBehaviour
 
     private void OnEnable()
     {
+        string address = serverAddress;
+        int port = serverPort;
         try
         {
+            // 从房间流程进入时只能使用本场分配，不能悄悄退回 Inspector 的直连地址。
+            var bootstrap = ClientBootstrap.Instance;
+            LobbyBattleJoinInfo admission = bootstrap != null ? bootstrap.BattleAdmission : null;
+            if (bootstrap != null)
+            {
+                // 用户已取消入场时，迟到完成的场景只等待卸载，不再建立战斗连接。
+                if (bootstrap.IsLeavingBattle)
+                {
+                    enabled = false;
+                    return;
+                }
+                if (bootstrap.Flow.Stage != ClientStage.BattleLoading || admission == null)
+                    throw new InvalidOperationException("本场战斗尚未分配入场信息。");
+                address = admission.host;
+                port = admission.port;
+                if (admission.protocolVersion != MessageCodec.Version)
+                    throw new InvalidDataException("战斗服与客户端协议版本不一致，请同步程序版本。");
+            }
+
             Root.Game.BeginLoading();
             var configs = new Dictionary<string, string>(StringComparer.Ordinal);
             var actorConfigs = new Dictionary<string, ActorConfig>(StringComparer.Ordinal);
@@ -66,11 +89,22 @@ public sealed class GameClient : MonoBehaviour
             var physics = new PhysicsConfigLibrary(shapes, anchors);
             var items = new ItemLibrary(itemConfigs, skills);
             string configHash = ConfigFingerprint.Compute(configs);
-            if (!Proc.Connect(serverAddress, serverPort, actorConfigs, skills, configHash, this, physics, items)) enabled = false;
+            JoinRequest? joinRequest = null;
+            if (admission != null)
+            {
+                if (!string.Equals(configHash, admission.configHash, StringComparison.Ordinal))
+                    throw new InvalidDataException("战斗服与客户端配置不一致，请同步完整的 Configs 目录。");
+                if (!DateTimeOffset.TryParse(admission.expiresAtUtc, out DateTimeOffset expiresAt)
+                    || expiresAt <= DateTimeOffset.UtcNow)
+                    throw new InvalidDataException("本场入场凭据已过期，请返回房间重新开局。");
+                joinRequest = new JoinRequest(configHash, matchId: admission.matchId,
+                    accountId: admission.accountId, joinTicket: admission.joinTicket);
+            }
+            if (!Proc.Connect(address, port, actorConfigs, skills, configHash, this, physics, items, joinRequest)) enabled = false;
         }
         catch (System.Exception error)
         {
-            if (rootProc != null) Proc.ReportInitializationFailure(serverAddress, serverPort, error, this);
+            if (rootProc != null) Proc.ReportInitializationFailure(address, port, error, this);
             else Debug.LogException(error, this);
             enabled = false;
         }

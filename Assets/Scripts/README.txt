@@ -376,7 +376,25 @@ Proc 与 Actor 分层
   游戏流程的合法跳转、技能图窗口/条件/输入缓存以及退出清理属于各自领域层；公共内核只执行转换顺序与通知，不依赖 Unity、技能图、世界或快照协议。
   SkillStateMachine 用 StateMachine<string> 与 StringComparer.Ordinal 保存节点；SkillComp 先完成目标构造，再把 EndSkill 与新技能 Start 回调交给同一次 Transition。输入窗口、单槽缓存、Bool 条件及技能快照继续留在共享 Simulation/Skills。
 
-游戏整体流程
+客户端业务流程（2026-11-16）
+  Runtime/Game/ClientStage 定义 Boot、Login、Lobby、Room、BattleLoading、Battle、Settlement、Returning 八个阶段。目前实现 Boot -> Login -> Lobby <-> Room -> BattleLoading -> Battle -> Returning -> Room/Lobby，以及退出账号回Login；Settlement仍占位。
+  Runtime/Game/ClientGameFlow 组合共享 Zelda.Core.StateMachine<ClientStage>，不创建模拟根，不进入世界快照；CompleteBoot 表示本地启动准备完成，重复调用不重入登录，Dispose 终止当前流程并清除订阅。
+  Login.unity 是 Build Settings 第一个启用场景，Lobby.unity 也已加入构建；sandBox001 保留，可直接打开测试战斗。Boot 与 Login 共用登录场景。
+  独立根对象 ClientApp 上的 ClientBootstrap.Awake 创建并持有 ClientGameFlow、LobbyClient与ClientRooms，使用 DontDestroyOnLoad 跨场保留；各场景的 Canvas、Camera、EventSystem 各自生灭。sceneLoaded 绑定新界面，返回Login时新入口只销毁自身，不重建服务。Start 完成本地装配后进入Login；最终入口销毁时取消导航与轮询、解绑界面并释放客户端与流程。默认HTTPS地址与15秒超时沿用原配置。
+  当前未接入 YooAsset / HybridCLR；不执行版本检查、下载或 DLL 加载，也不以占位代码报告热更成功。登录流程不会创建 ClientRoot，不加载战斗配置，不连接 KCP。
+  LoginView 管理 Login.unity 内的登录和注册表单；未登录时，“注册账号”进入三字段注册页，“返回登录”保留账号并清空所有密码。注册先本地校验：账号为3–32位ASCII字母、数字或下划线；密码为8–128个UTF-16码元且不能全为空白，不Trim；确认密码按Ordinal比较一致，只在客户端使用，不发送给外围服。随后请求POST /auth/register，201后返回登录表单，回填服务器保存的账号名称并清空密码，不自动登录。
+  登录POST /auth/login成功后保存会话并清空密码；常驻入口GET /auth/me确认会话有效，异步加载Lobby，sceneLoaded绑定LobbyView，完成后提交Login -> Lobby。导航生命周期归入口，旧LoginView销毁只取消界面请求。加载失败可保留会话重试，登录页有会话时显示“进入大厅”和“退出登录”。LobbyView展示账号并提供退出；logout204或401后返回Login，其他请求失败保留重试。独立从Lobby启动会回Login。
+  LobbyRooms.cs复用LobbyClient的HTTPS、Bearer、取消与ProblemDetails，实现房间列表、创建、加入、本人房间、准备、开局、停止与本人入场信息。ClientRooms每两秒串行轮询；成员变更与读取串行，长时间start不占读取锁，因此可以显示starting及并发stop。修改请求超时只重新读取房间归属，不自动重放。进入大厅先查rooms/me恢复所属房；房内退出登录入口隐藏，先退出房间再注销，启动/战斗中不能新增成员，但个人可幂等离场；房主可结束整场，最后成员退出才回收实例。
+  LobbyRoomListView与RoomView是同Lobby场景的纯显示组件；LobbyView连接操作意图，ClientRooms拥有状态，ClientBootstrap协调阶段和导航。每位成员看到inBattle后各自GET本人的battle票据；先进入可取消的BattleLoading领取票据，有效后才加载sandBox001。GameClient使用分配host/port并验证协议36、完整配置指纹和有效期；场景与首快照完成后单次发送BattleLoaded，等待服务器BattleStatus为Playing才进入业务Battle。暖场/倒计时期间继续现有模拟活动，状态文字显示就绪人数与服务器倒计时，不新增计分胜负。凭据仅在内存短暂保存，不进入场景序列化/日志/PlayerPrefs，握手发送后清除；一次性票据开始连接后不自动重连同一场。
+  断线或手动返回由原GameClient/ClientProc/RootProcMono断开、清世界、释放单场根；常驻入口回Lobby场景并恢复房内，房间仍由服务器管理，返回不冒充stop或胜负结算。结算、回合与热更均尚未实现。
+  LobbyClient 使用UnityWebRequest与现有UniTask发送HTTPS，保留默认TLS校验，读取ProblemDetails与Retry-After，不自动重试。外围响应使用Newtonsoft JSON 3.2.2（UPM显式依赖）保留room:null语义；JsonUtility仅用于简单请求编码和错误文字读取。注册网络中断、5xx或异常成功响应提示结果未知。账号ID用long，密码与完整令牌不写日志；Session仅在常驻入口内存保存，正常切场保留，退出Play或入口销毁后清除，不写PlayerPrefs或磁盘。
+  请求期间禁用表单和重复提交，解绑取消界面请求并移除所属回调。密码掩码和TouchControlFeedback保留。Login使用296字符静态字库，Lobby使用同一完整322字符source统一重烘焙静态字库，保留原GUID与材质/图集子资源ID；另有独立Noto Sans CJK SC动态后备字库与正式源字体，支持用户中文房名，不依赖工作目录或ArtSource。
+  历史账号导航（2026-11-15）编译、25项隔离编辑检查及横竖屏预览通过；房间本轮证据见work/validation/room_flow_20261116，用户仍自行Play，隔离检查不能替代实际跨场输入体验。固定测试账号Test00001，统一密码仅存本机 /Users/my/.config/zelda/test-account.private.json（600权限），不进入源码、场景或Git。历史真实HTTPS账号及旧令牌检查见work/validation/lobby_navigation_20261115。
+  2026-11-16房间验收：Unity编译0错误0警告，63项契约、33项UI、13项接线和10项真实协调器检查通过。经用户授权部署房间版/战斗DLL并补齐远端BattleServers，真实单人创建/start/本人票据/KCP/首快照/Link表现/权威帧/清理通过，71次哈希零失配；临时房间、实例和会话全部清理。公网外围由既有zelda-lobby.service托管。实际Play场景切换、多人与设备包仍未验证。
+  先前账号表单接入的验证（早于大厅导航）：通过Unity编译；经用户授权从Login场景直接进入Play，最终34项真实按钮与HTTPS实库检查全部通过。覆盖本地校验、注册后回登录且不自动登录、大小写重复409、错误密码及密码首尾空格、Int64大ID、登录清密码、重复点击抑制、me/logout、注销后旧令牌服务端401、外部撤销后本机会话清理、解绑取消不回写、错误文案显示及无新增账号/取消异常。
+  验证使用独立随机MySQL库、同一Linux发布包与现有可信证书，运行时临时绑定 https://47.122.106.128:80；正式默认地址仍为 https://47.122.106.128:5288，未改场景连接配置或正式进程/数据库。两轮临时服务、测试库及私密配置均已清理，80端口恢复空闲；Unity已恢复Login场景、Play stopped、场景未脏，原自动更新/后台运行/NotAllowed设置保持原样，Console为0 errors/0 warnings且编译正常，未手动清日志。设备包仍未验证。报告见相邻LobbyServer/tests/artifacts/unity-login-ui-result.json，接口说明见LobbyServer/docs/Unity账号接口联调.md。
+
+游戏运行生命周期
   Game/GameProcess.cs 与 Game/GameState.cs 位于共享 Runtime/Game，命名空间为 Zelda.Game；GameProcess 是 Root.Game 对应的常驻 SystemBaseProc 子节点，早于平台模块挂载、晚于平台模块释放，不能由 Root.Remove 独立移除。
   GameState 只有 Initializing（初始化）、Ready（准备）、Loading（加载）、Playing（游戏中）、Exiting（退出）五个阶段；GameProcess 使用共享 StateMachine<GameState> 执行转换，只保留流程合法来源、世界就绪和退出清理规则，不建立状态对象或额外更新接口。
   共享根创建后的初态为 Initializing；ClientRoot/ServerRoot 在各自系统装配和事件连接完成后调用 CompleteInitialization 进入 Ready。
@@ -567,7 +585,7 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 29；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence、AttackHeld、ViewFrame 与 SentAtTicks（共67字节），类型 8 InputArrivalFeedback 回传序号、目标帧、收到时服务端帧号及原发送时刻（共33字节），仅用于计时控制，不是采用确认。客户端与服务器须配套更新。
+  当前协议版本 36，新增托管Loaded/暖场/倒计时通知，模拟包格式沿用34；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence、AttackHeld、ViewFrame 与 SentAtTicks（共67字节），类型 8 InputArrivalFeedback 回传序号、目标帧、收到时服务端帧号及原发送时刻（共33字节），仅用于计时控制，不是采用确认。客户端与服务器须配套更新。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
@@ -615,7 +633,9 @@ Actor 管理与创建委托
   详细协议、运行方式和检查命令见 LockstepServer/shared/Runtime/Protocol/README.txt。
 
 Unity 联机入口
-  Assets/GameAsset/Scenes/sandBox001.unity 使用场景中的 GameClient 配置服务器地址与端口。
+  Assets/GameAsset/Scenes/sandBox001.unity 复用场景中的GameClient与RootProcMono；从房间进入时使用ClientBootstrap的本场分配，无常驻入口时保留Inspector地址端口直连调试。
+  BattleNavigationView在加载和暖场期间可取消，立即通知leave并取消本地等待；Unity已提交的Scene加载完成后才回大厅，迟到且已取消的GameClient不会再连接KCP。主动离场/加载失败/断线均退出本人并重读归属，不自动重进旧Match，不实现断线重连。
+  本轮Unity编译及24项隔离编辑检查、横竖屏状态文字/取消按钮预览通过；未进入Play、未访问真实HTTP/KCP或执行实际Scene导航。结果在work/validation/loading_lifecycle_20261116，活动Login、dirty=false、Play=false保持原状。
   当前 Player.json 的 PrefabComp 使用 Assets/GameAsset/Characters/Link/Prefabs/LinkPlayer.prefab。
   GameClient 显式引用 RootProcMono，允许位于不同 GameObject；同一场模拟只由所属入口推进时间。
   GameClient 在 OnEnable 中先通过 Root.Game.BeginLoading 进入加载，再准备全部 Actors 配置与配置指纹，并传给常驻 ClientProc 发起连接；Inspector 不手选玩家 JSON，ClientRoot 构造时不加载 Resources。
@@ -623,7 +643,7 @@ Unity 联机入口
   世界创建/清理由 RootProc.WorldChanged 通知，ClientRoot 将其连接到 ActorViews.BindWorld；ClientProc 发布 SnapshotRestoring、SimulationReconciled、StateConfirmed 和 LocalActorChanged，不持有 ActorViews 或 PlayerView。完整快照先重置表现历史，确认样本随后记录，恢复结束再协调 View；输入逻辑 Actor 的绑定在采样前独立完成。
   没有 PrefabComp 的逻辑 Actor 不创建 View；只有本地受控玩家提供 CameraTarget。
   更换外观在 Actor 配置面板中选择“预制体”；GameClient 不再单独指定 playerPrefab，避免两个入口不一致。
-  sandBox001 的 GameClient 保留原有公网地址与端口；服务器 config 参数选择新玩家的默认配置。
+  sandBox001 的 GameClient 保留原有公网地址与端口作为手动模式配置，托管流程不使用它作为失败回退；服务器 config 参数选择新玩家的默认配置。
   运行公网测试前检出配套客户端与服务器版本，并同步整个 Configs JSON 目录及相对路径；本次未部署公网服务器。
   ClientProc.Update 接收网络、处理权威帧、采样输入并推进预测；Root 调用其 LateUpdate 刷新 KCP 发送。GameClient 本身不再承担画面 Update。每个新逻辑帧生成一条固定 TargetFrame 的输入。
   每个 Update 取出本轮待处理队列中的全部权威命令，复用列表统一登记后协调一次；保留收帧队列 64 条上限，不再按新增预测的 8 Tick 预算截断登记。本批命令造成的差异只重演一次，沿途使用全部已登记权威输入，连续权威帧仍分别校验哈希。随后最多新增 8 个预测 Tick；单次历史回放最多覆盖 9999 个未确认 Tick。
