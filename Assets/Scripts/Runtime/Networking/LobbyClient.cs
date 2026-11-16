@@ -58,9 +58,7 @@ namespace Zelda.Client
                 new AuthRequest { username = username, password = password }, null, cancellationToken);
             LobbySession session = ReadJson<LobbySession>(json);
             if (session == null || session.accountId <= 0 || string.IsNullOrWhiteSpace(session.username)
-                || string.IsNullOrWhiteSpace(session.accessToken)
-                || !DateTimeOffset.TryParse(session.expiresAtUtc, CultureInfo.InvariantCulture,
-                    DateTimeStyles.None, out DateTimeOffset expiresAt) || expiresAt.Offset != TimeSpan.Zero)
+                || string.IsNullOrWhiteSpace(session.accessToken))
                 throw InvalidResponse();
 
             lifetimeToken.ThrowIfCancellationRequested();
@@ -251,7 +249,6 @@ namespace Zelda.Client
         public long accountId;
         public string username;
         public string accessToken;
-        public string expiresAtUtc;
     }
 
     public sealed class LobbyApiException : Exception
