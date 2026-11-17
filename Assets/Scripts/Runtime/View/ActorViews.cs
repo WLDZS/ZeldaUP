@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using UnityEngine;
 using Zelda.Core;
@@ -8,7 +7,6 @@ using Zelda.Simulation.Actors;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Events;
 using Zelda.Simulation.Math;
-using Zelda.Simulation.Items;
 using Zelda.Simulation.Snapshots;
 using Zelda.Simulation.Skills;
 using Zelda.Simulation.World;
@@ -179,7 +177,6 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         {
             confirmedFrame = snapshot.Frame;
             cues.RecordConfirmed(snapshot.Frame);
-            Dictionary<long, long> throws = ReadThrowFrames(snapshot, world.Items);
             foreach (ActorSnapshot actorState in snapshot.Actors)
             {
                 // 使用技能的非玩家 Actor 也需要同一份确认播放时钟。
@@ -196,8 +193,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
                         foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
                             BindTimeline(component, actorState.ActorId, timeline);
                 }
-                throws.TryGetValue(actorState.ActorId, out long throwFrame);
-                timeline.Push(snapshot.Frame, actorState, throwFrame);
+                timeline.Push(snapshot.Frame, actorState);
             }
             foreach (ActorSnapshot actor in snapshot.Actors)
                 if (views.TryGetValue(actor.ActorId, out var view))
@@ -206,27 +202,6 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
                             confirmed.RecordConfirmed(snapshot.Frame, actor);
         }
         catch (Exception error) { ReportError(error); }
-    }
-
-    /// <summary>从实际确认的场内投掷物提取角色动作身份，不依赖场景特效或其资源。</summary>
-    internal static Dictionary<long, long> ReadThrowFrames(WorldSnapshot snapshot, ItemLibrary items)
-    {
-        var frames = new Dictionary<long, long>();
-        if (snapshot.ItemActions.Length == 0) return frames;
-        using (var stream = new MemoryStream(snapshot.ItemActions, false))
-        using (var reader = new BinaryReader(stream))
-        {
-            ThrownItemState[] states = ItemActionSystem.ReadProjectiles(reader, items);
-            try
-            {
-                if (stream.Position != stream.Length) throw new InvalidDataException("确认投掷动作快照长度不匹配。");
-                foreach (ThrownItemState state in states)
-                    if (!frames.TryGetValue(state.SourceActorId, out long frame) || state.SpawnFrame > frame)
-                        frames[state.SourceActorId] = state.SpawnFrame;
-            }
-            finally { foreach (ThrownItemState state in states) state.Item.Dispose(); }
-        }
-        return frames;
     }
 
     public void Update(TimeSpan elapsed)

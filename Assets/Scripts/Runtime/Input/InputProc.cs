@@ -19,6 +19,7 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
 
     // 本地玩家绑定与待发送输入
     private InputStateComp inputState;
+    private InventoryComp inventory;
     private long playerId;
     private long jumpSequence;
     private long attackSequence;
@@ -28,7 +29,9 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
     private long throwItemSequence;
     private Fix64 throwX;
     private Fix64 throwZ;
-    private bool throwDirectionPending;
+    private Fix64 throwY;
+    private bool touchThrowHeld;
+    private bool blockHeldThrow;
     private bool blockHeldAttack;
     private int clearedFrame = -1;
 
@@ -59,6 +62,7 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         // 同一个逻辑实例重复通知不丢弃尚未发送的输入；真正换角色才重新对齐。
         if (ReferenceEquals(inputState, nextInput) && playerId == id) return;
         inputState = nextInput;
+        inventory = actor?.Components.Get<InventoryComp>();
         playerId = id;
         ClearLocalInput();
     }
@@ -73,29 +77,30 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
     }
 
     /// <summary>网络协调后每画面调用一次；同一命令供本画面的全部新 Tick 复用。</summary>
-    public PlayerMove? CollectMoveInput(Vector3 movementForward)
+    public PlayerMove? CollectMoveInput(Vector3 movementForward, Vector3 aimForward)
     {
-        if (reader == null || inputState == null || !BattleInputEnabled) return null;
-        if (!reader.CanReadInput)
+        if (inputState == null || !BattleInputEnabled) return null;
+        if (reader == null || !reader.CanReadInput)
         {
             ClearLocalInput();
             return new PlayerMove(playerId, Fix64.Zero, Fix64.Zero, jumpSequence: jumpSequence, attackSequence: attackSequence,
                 interactSequence: interactSequence, sheathSequence: sheathSequence, useItemSequence: useItemSequence,
-                throwItemSequence: throwItemSequence, throwX: throwX, throwZ: throwZ);
+                throwItemSequence: throwItemSequence, throwX: throwX, throwZ: throwZ, throwY: throwY);
         }
         if (reader.AttackPressed) RequestAttack(reader);
         if (reader.JumpPressed) RequestJump(reader);
         if (reader.InteractPressed) RequestInteract(reader);
         if (reader.SheathPressed) RequestSheath(reader);
         if (reader.UseSupplyPressed) RequestUseSupply();
-        if (reader.ThrowPressed) RequestThrow();
+        if (!reader.ThrowHeld && !touchThrowHeld) blockHeldThrow = false;
+        if (reader.ThrowPressed && !blockHeldThrow) BeginThrow();
         bool attackHeld = reader.AttackHeld;
         if (!attackHeld) blockHeldAttack = false;
         return CreateMove(reader.MoveInput, reader.RunPressed || reader.MoveUsesAnalog, movementForward,
-            attackHeld && !blockHeldAttack);
+            attackHeld && !blockHeldAttack, aimForward);
     }
 
-    private PlayerMove CreateMove(Vector2 move, bool runPressed, Vector3 cameraForward, bool attackHeld)
+    private PlayerMove CreateMove(Vector2 move, bool runPressed, Vector3 cameraForward, bool attackHeld, Vector3 aimForward)
     {
         // 模拟摇杆的完整范围对应跑步速度；键盘仍以 Shift 选择走跑。
         move = Vector2.ClampMagnitude(move, 1f);
@@ -110,23 +115,16 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         interactSequence = System.Math.Max(interactSequence, inputState.InteractSequence);
         sheathSequence = System.Math.Max(sheathSequence, inputState.SheathSequence);
         useItemSequence = System.Math.Max(useItemSequence, inputState.UseItemSequence);
-        if (throwItemSequence < inputState.ThrowItemSequence)
-        {
-            throwItemSequence = inputState.ThrowItemSequence;
-            throwX = inputState.ThrowX;
-            throwZ = inputState.ThrowZ;
-            throwDirectionPending = false;
-        }
-        if (throwDirectionPending)
-        {
-            // 每次投掷锁定采集时的水平相机方向，后续转动镜头不改写同一序号。
-            throwX = Fix64.FromFloat(Mathf.Clamp(forward.x, -1f, 1f));
-            throwZ = Fix64.FromFloat(Mathf.Clamp(forward.z, -1f, 1f));
-            throwDirectionPending = false;
-        }
+        throwItemSequence = System.Math.Max(throwItemSequence, inputState.ThrowItemSequence);
+        // 瞄准期间镜头可持续转动；共享动作仅在松手进入投出时锁定方向。
+        Vector3 aim = aimForward.sqrMagnitude > .0001f ? aimForward.normalized : forward;
+        throwX = Fix64.FromFloat(Mathf.Clamp(aim.x, -1f, 1f));
+        throwY = Fix64.FromFloat(Mathf.Clamp(aim.y, -1f, 1f));
+        throwZ = Fix64.FromFloat(Mathf.Clamp(aim.z, -1f, 1f));
         return new PlayerMove(playerId, fixedDirection.X, fixedDirection.Z, runPressed, jumpSequence, attackSequence,
             attackHeld: attackHeld, interactSequence: interactSequence, sheathSequence: sheathSequence,
-            useItemSequence: useItemSequence, throwItemSequence: throwItemSequence, throwX: throwX, throwZ: throwZ);
+            useItemSequence: useItemSequence, throwItemSequence: throwItemSequence, throwX: throwX, throwZ: throwZ,
+            throwHeld: (reader.ThrowHeld || touchThrowHeld) && !blockHeldThrow, throwY: throwY);
     }
 
     /// <summary>键盘、手柄和触屏按钮共用的跳跃入口；序号保留到后续逻辑帧消费。</summary>
@@ -165,12 +163,23 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         useItemSequence = checked(System.Math.Max(useItemSequence, inputState.UseItemSequence) + 1);
     }
 
-    /// <summary>设备和战斗 HUD 共用的投掷请求；方向在本画面采集命令时固定。</summary>
+    /// <summary>触屏按下进入瞄准，抬手才投出；键盘/手柄直接采集各自持有状态。</summary>
     public void RequestThrow()
     {
-        if (reader == null || inputState == null || !BattleInputEnabled || !reader.CanReadInput || Time.frameCount == clearedFrame) return;
+        if (!CanRequestThrow()) return;
+        touchThrowHeld = true;
+        BeginThrow();
+    }
+
+    public void ReleaseThrow() => touchThrowHeld = false;
+
+    private bool CanRequestThrow() => reader != null && inputState != null && BattleInputEnabled
+        && reader.CanReadInput && Time.frameCount != clearedFrame;
+
+    private void BeginThrow()
+    {
+        if (!CanRequestThrow()) return;
         throwItemSequence = checked(System.Math.Max(throwItemSequence, inputState.ThrowItemSequence) + 1);
-        throwDirectionPending = true;
     }
 
     public void ClearLocalInput()
@@ -183,7 +192,12 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         throwItemSequence = inputState?.ThrowItemSequence ?? 0;
         throwX = inputState?.ThrowX ?? Fix64.Zero;
         throwZ = inputState?.ThrowZ ?? Fix64.Zero;
-        throwDirectionPending = false;
+        throwY = inputState?.ThrowY ?? Fix64.Zero;
+        // 失焦/暂停是取消，不能把旧长按解释为松手投出。与主动X/B取消共用既有序号。
+        if (inputState?.ThrowHeld == true || touchThrowHeld || inventory?.IsThrowing == true)
+            sheathSequence = checked(sheathSequence + 1);
+        touchThrowHeld = false;
+        blockHeldThrow = true;
         // 换角色或清理输入后，仍按住的旧触点必须先松手，不能继承为新角色的蓄力。
         blockHeldAttack = true;
         clearedFrame = Time.frameCount;

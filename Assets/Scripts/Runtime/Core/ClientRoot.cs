@@ -19,7 +19,7 @@ public sealed class ClientRoot : RootProc
         Client.CollectInput += () =>
         {
             Battle.RefreshControlGate();
-            return Input.CollectMoveInput(Camera.MovementForward);
+            return Input.CollectMoveInput(Camera.MovementForward, Camera.AimForward);
         };
         Client.CollectViewFrame += () => Views.ReferenceFrame;
         Client.LocalActorChanged += actor => Input.BindPlayer(actor, Client.PlayerId);

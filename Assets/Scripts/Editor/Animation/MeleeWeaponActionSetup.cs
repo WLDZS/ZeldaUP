@@ -5,9 +5,10 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
+using static AnimationMotionRecipeBuilder;
 
 /// <summary>
-/// 将原 AS 的近战武器片段窗口接入现有控制器。只维护动画资源，不进入 Play 或修改场景。
+/// 将原 AS 的近战片段与混合配方接入动作配置，Controller 仅维护持武器姿态。只维护动画资源，不进入 Play 或修改场景。
 /// 原帧与 BAEV 依据：work/research/MeleePickup20261109/Actions/OriginalActionContract.json。
 /// </summary>
 public static class MeleeWeaponActionSetup
@@ -73,16 +74,13 @@ public static class MeleeWeaponActionSetup
             binding.EntryBlendTime = action.Template.StartsWith("sword_charge", StringComparison.Ordinal) ? .1f : original.EntryBlendTime;
             if (action.Key.StartsWith("lsword_charge_start", StringComparison.Ordinal)) binding.EntryBlendTime = 4f / SourceFps;
             if (action.Key == "lsword_charge_spin") binding.EntryBlendTime = 0f;
-            binding.MovingState = binding.AfterMovingState = "";
+            binding.MovingMotion = binding.AfterMovingMotion = default;
             binding.MovingLayer = 0;
             binding.MovingLoopCycles = binding.AfterMovingLoopCycles = binding.MovingInputThreshold = 0f;
             binding.MovingEntryBlendTime = 0f;
-            binding.ExitUpperState = "";
+            binding.ExitUpperBody = false;
             binding.ExitUpperLayer = 0;
             binding.LayerWeights = Array.Empty<CharacterAnimSet.SkillLayerWeight>();
-            AddFloat("SkillTime_" + action.Key);
-            binding.State = AddState(original.Layer, "Skill_" + action.Key, binding.Clip,
-                State(original.State), "SkillTime_" + action.Key);
 
             if (action.Key.EndsWith("_draw", StringComparison.Ordinal) || action.Key.EndsWith("_draw_run", StringComparison.Ordinal))
             {
@@ -92,27 +90,21 @@ public static class MeleeWeaponActionSetup
                 binding.MovingEntryBlendTime = 6f / SourceFps;
                 binding.LayerWeights = set.WeaponLayerWeights.Select(w => new CharacterAnimSet.SkillLayerWeight
                 { Layer = w.Layer, Weight = w.Layer == "WeaponDrawUpper" ? 1f : 0f }).ToArray();
-                var drawMotion = Tree("Melee" + family + "DrawAmount", "WeaponMoveAmount",
-                    Child(Source("Equip_" + family + "_On_Natural"), .5f),
-                    Child(Source("Equip_" + family + "_On_Run"), .99f));
-                binding.MovingState = AddState(binding.MovingLayer, "Skill_" + action.Key + "_Moving",
-                    drawMotion, State(original.MovingState), "SkillTime_" + action.Key, false);
+                binding.MovingMotion = Blend("WeaponMoveAmount",
+                    (.5f, Clip(Source("Equip_" + family + "_On_Natural"))),
+                    (.99f, Clip(Source("Equip_" + family + "_On_Run"))));
             }
             if (action.Moving)
             {
-                AddFloat("SkillMoveTime_" + action.Key);
                 bool start = action.Key.StartsWith("spear_charge_start", StringComparison.Ordinal);
                 binding.MovingLayer = 0;
                 binding.MovingInputThreshold = .05f;
                 binding.MovingLoopCycles = start ? 2.5f : 4f;
-                binding.MovingState = AddState(0, "Skill_" + action.Key + "_Moving", spearMoving,
-                    State(original.MovingState), "SkillMoveTime_" + action.Key);
+                binding.MovingMotion = spearMoving;
                 if (start)
                 {
-                    AddFloat("SkillAfterMoveTime_" + action.Key);
                     binding.AfterMovingLoopCycles = .625f;
-                    binding.AfterMovingState = AddState(0, "Skill_" + action.Key + "_AfterMove", Source("Spear_Charge_Wait"),
-                        State(original.AfterMovingState), "SkillAfterMoveTime_" + action.Key);
+                    binding.AfterMovingMotion = Clip(Source("Spear_Charge_Wait"));
                 }
             }
             int existing = bindings.FindIndex(b => b.Key == action.Key);
@@ -126,8 +118,7 @@ public static class MeleeWeaponActionSetup
             var binding = bindings[index];
             if (binding.Layer != 0) continue;
             binding.ExitUpperLayer = drawUpperLayer;
-            binding.ExitUpperState = AddState(drawUpperLayer, "Exit_" + key, binding.Clip,
-                State(binding.State), "SkillTime_" + key, false);
+            binding.ExitUpperBody = true;
             bindings[index] = binding;
         }
 
@@ -177,36 +168,6 @@ public static class MeleeWeaponActionSetup
             throw new InvalidDataException("原有状态不存在：" + path);
         }
 
-        string AddState(int layerIndex, string name, Motion motion, AnimatorState template, string phase, bool copyTransitions = true)
-        {
-            var layer = controller.layers[layerIndex];
-            var machine = layer.stateMachine;
-            Undo.RegisterCompleteObjectUndo(machine, "接入近战动作状态");
-            var state = machine.states.Select(s => s.state).FirstOrDefault(s => s.name == name);
-            if (state == null) state = machine.AddState(name, new Vector3(1600, machine.states.Length * 60));
-            else Undo.RegisterCompleteObjectUndo(state, "更新近战动作状态");
-            if (state != template)
-            {
-                foreach (var transition in state.transitions) state.RemoveTransition(transition);
-                foreach (var transition in copyTransitions ? template.transitions : Array.Empty<AnimatorStateTransition>())
-                {
-                    var copy = transition.isExit ? state.AddExitTransition()
-                        : transition.destinationStateMachine != null ? state.AddTransition(transition.destinationStateMachine)
-                        : state.AddTransition(transition.destinationState);
-                    EditorUtility.CopySerialized(transition, copy);
-                }
-            }
-            state.motion = motion;
-            state.speed = 0f;
-            state.speedParameterActive = false;
-            state.timeParameter = phase;
-            state.timeParameterActive = true;
-            state.writeDefaultValues = template.writeDefaultValues;
-            EditorUtility.SetDirty(state);
-            EditorUtility.SetDirty(machine);
-            return layer.name + "." + state.name;
-        }
-
         void AddFloat(string name)
         {
             var parameter = controller.parameters.FirstOrDefault(p => p.name == name);
@@ -250,7 +211,7 @@ public static class MeleeWeaponActionSetup
             EditorUtility.SetDirty(state);
         }
 
-        Motion BuildSpearMoving()
+        CharacterAnimSet.MotionRecipe BuildSpearMoving()
         {
             const float period = .4f;
             var upper = Source("Spear_Charge_Wait");
@@ -281,9 +242,9 @@ public static class MeleeWeaponActionSetup
                 Finish(clip, true, created);
                 result.Add(direction, clip);
             }
-            var directions = Tree("SpearChargeMoveDirection", "SkillMoveAngle", Child(result["B"], -180f), Child(result["R"], -90f),
-                Child(result["F"], 0f), Child(result["L"], 90f), Child(result["B"], 180f));
-            return Tree("SpearChargeMoveAmount", "SkillMoveAmount", Child(result["N"], .05f), Child(directions, .9f));
+            var directions = Blend("SkillMoveAngle", (-180f, Clip(result["B"])), (-90f, Clip(result["R"])),
+                (0f, Clip(result["F"])), (90f, Clip(result["L"])), (180f, Clip(result["B"])));
+            return Blend("SkillMoveAmount", (.05f, Clip(result["N"])), (.9f, directions));
         }
 
         void ValidateWeaponLayers()
@@ -356,7 +317,7 @@ public static class MeleeWeaponActionSetup
             var weights = set.WeaponLayerWeights.ToList();
             var binding = new CharacterAnimSet.WeaponLayerWeight
             {
-                Layer = name, HoldWeight = 1f, SkillWeight = 1f,
+                Layer = name, Mask = mask, MotionLayer = layers[index].syncedLayerIndex, HoldWeight = 1f, SkillWeight = 1f,
                 Kinds = new[] { Zelda.Simulation.Configs.WeaponKind.TwoHanded, Zelda.Simulation.Configs.WeaponKind.Spear }
             };
             int configured = weights.FindIndex(w => w.Layer == name);
@@ -397,7 +358,7 @@ public static class MeleeWeaponActionSetup
             var weights = set.WeaponLayerWeights.ToList();
             var binding = new CharacterAnimSet.WeaponLayerWeight
             {
-                Layer = name, HoldWeight = 0f, SkillWeight = 0f,
+                Layer = name, Mask = mask, MotionLayer = index, HoldWeight = 0f, SkillWeight = 0f,
                 Kinds = new[] { Zelda.Simulation.Configs.WeaponKind.OneHanded, Zelda.Simulation.Configs.WeaponKind.TwoHanded, Zelda.Simulation.Configs.WeaponKind.Spear }
             };
             int configured = weights.FindIndex(w => w.Layer == name);

@@ -80,7 +80,7 @@ namespace Zelda.Editor.BattleRoyaleUI
                 Set(fields, "weaponText", Slot("Weapon", slots, font, "武器\n空手", out _));
                 Set(fields, "supplyText", Slot("Supply", slots, font, "补给 [Q]\n空", out UnityEngine.UI.Button supply));
                 Set(fields, "supplyButton", supply);
-                Set(fields, "throwableText", Slot("Throwable", slots, font, "投掷 [F]\n空", out UnityEngine.UI.Button throwable));
+                Set(fields, "throwableText", Slot("Throwable", slots, font, "按住投掷 [F]\n空", out UnityEngine.UI.Button throwable));
                 Set(fields, "throwButton", throwable);
                 Set(fields, "supplyIcon", ItemIcon(supply));
                 Set(fields, "throwableIcon", ItemIcon(throwable));
@@ -252,7 +252,8 @@ namespace Zelda.Editor.BattleRoyaleUI
             var image = rect.gameObject.AddComponent<UnityEngine.UI.Image>();
             image.color = new Color(.86f, .94f, .9f, .06f);
             image.raycastTarget = true;
-            var button = rect.gameObject.AddComponent<UnityEngine.UI.Button>();
+            var button = name == "Throwable" ? rect.gameObject.AddComponent<MobilePressButton>()
+                : rect.gameObject.AddComponent<UnityEngine.UI.Button>();
             var size = rect.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
             size.preferredHeight = 56f;
             size.flexibleWidth = 1f;

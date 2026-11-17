@@ -370,7 +370,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
                 jumpSequence: localInput.JumpSequence, attackSequence: localInput.AttackSequence,
                 interactSequence: localInput.InteractSequence, sheathSequence: localInput.SheathSequence,
                 useItemSequence: localInput.UseItemSequence, throwItemSequence: localInput.ThrowItemSequence,
-                throwX: localInput.ThrowX, throwZ: localInput.ThrowZ);
+                throwX: localInput.ThrowX, throwZ: localInput.ThrowZ, throwHeld: localInput.ThrowHeld, throwY: localInput.ThrowY);
             previousSteps = prediction.SimulatedFrameCount;
             for (int i = 0; i < steps && World.LocalActorId != 0; i++)
             {
@@ -384,11 +384,11 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
                         : (byte)System.Math.Min(HitSystem.MaxCompensationTicks, targetFrame - viewFrame);
                 var fixedInput = new PlayerMove(input.PlayerId, input.MoveX, input.MoveZ, input.RunPressed,
                     input.JumpSequence, input.AttackSequence, lagTicks, input.AttackHeld, input.InteractSequence, input.SheathSequence,
-                    input.UseItemSequence, input.ThrowItemSequence, input.ThrowX, input.ThrowZ);
+                    input.UseItemSequence, input.ThrowItemSequence, input.ThrowX, input.ThrowZ, input.ThrowHeld, input.ThrowY);
                 if (!prediction.Predict(fixedInput)) break;
                 SendInput(World.Frame, fixedInput.MoveX, fixedInput.MoveZ, fixedInput.RunPressed,
                     fixedInput.JumpSequence, fixedInput.AttackSequence, viewFrame, fixedInput.AttackHeld, fixedInput.InteractSequence, fixedInput.SheathSequence,
-                    fixedInput.UseItemSequence, fixedInput.ThrowItemSequence, fixedInput.ThrowX, fixedInput.ThrowZ);
+                    fixedInput.UseItemSequence, fixedInput.ThrowItemSequence, fixedInput.ThrowX, fixedInput.ThrowZ, fixedInput.ThrowHeld, fixedInput.ThrowY);
                 Root.ConfirmFrame(World.Frame);
             }
             SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
@@ -463,13 +463,13 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     }
 
     private void SendInput(long frame, Fix64 x, Fix64 z, bool runPressed, long jumpSequence, long attackSequence, long viewFrame, bool attackHeld, long interactSequence, long sheathSequence,
-        long useItemSequence, long throwItemSequence, Fix64 throwX, Fix64 throwZ)
+        long useItemSequence, long throwItemSequence, Fix64 throwX, Fix64 throwZ, bool throwHeld, Fix64 throwY)
     {
         long sequence = ++inputSequence;
         long sentAtTicks = PredictionTimeTicks(Time.realtimeSinceStartupAsDouble);
         predictionLead.RecordSent(sequence, frame, sentAtTicks);
         Send(MessageCodec.Encode(new MoveInput(sequence, frame, x, z, runPressed, jumpSequence, attackSequence,
-            viewFrame, sentAtTicks, attackHeld, interactSequence, sheathSequence, useItemSequence, throwItemSequence, throwX, throwZ)));
+            viewFrame, sentAtTicks, attackHeld, interactSequence, sheathSequence, useItemSequence, throwItemSequence, throwX, throwZ, throwHeld, throwY)));
         SentInputCount++;
     }
 

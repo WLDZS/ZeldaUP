@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BombExplosion_008_Stone_M_Reflect
+  m_Shader: {fileID: 4800000, guid: 4cfda305a208646ba9af5744ed8e7d6c, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _ZWRITE_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 8327c20b8f55c4ad4b6c005084489f9f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CurveMap:
+        m_Texture: {fileID: 2800000, guid: 610e8e21737e545cc8f2bea082341ddb, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMap:
+        m_Texture: {fileID: 2800000, guid: a5df59346aaa24c70be6c9953ee760d2, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlowMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaMode: 0
+    - _AlphaThreshold: 0.5
+    - _ColorScale: 1
+    - _DstBlend: 0
+    - _EffectSeconds: 0
+    - _EmitterFadeIn: 0
+    - _EventAlpha: 1
+    - _InfiniteLife: 0
+    - _Mode: 28
+    - _SmokeDensity: 1
+    - _SoftParticleDistance: 0
+    - _SourceLife: 100
+    - _SrcBlend: 1
+    - _ZTest: 4
+    - _ZWrite: 1
+    m_Colors:
+    - _NearDistance: {r: 10, g: 30, b: 0, a: 0}
+    - _RandomColorRows: {r: 0, g: 0, b: 0, a: 0}
+    - _SourceParameter: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv0Frames: {r: 16, g: 1, b: 0, a: 0}
+    - _Uv0Grid: {r: 4, g: 4, b: 1, a: 1}
+    - _Uv0Pattern: {r: 2, g: 4, b: 1, a: 0}
+    - _Uv0Random: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv0Rotation: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv0Transform: {r: 1, g: 1, b: 0, a: 0}
+    - _Uv0Velocity: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv0Wrap: {r: 1, g: 1, b: 0, a: 0}
+    - _Uv1Frames: {r: 16, g: 1, b: 0, a: 0}
+    - _Uv1Grid: {r: 4, g: 4, b: 1, a: 1}
+    - _Uv1Pattern: {r: 2, g: 4, b: 1, a: 0}
+    - _Uv1Random: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv1Rotation: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv1Transform: {r: 1, g: 1, b: 0, a: 0}
+    - _Uv1Velocity: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv1Wrap: {r: 1, g: 1, b: 0, a: 0}
+    - _Uv2Frames: {r: 2, g: 0, b: 0, a: 0}
+    - _Uv2Grid: {r: 1, g: 1, b: 1, a: 1}
+    - _Uv2Pattern: {r: 2, g: 0, b: 1, a: 0}
+    - _Uv2Random: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv2Rotation: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv2Transform: {r: 1, g: 1, b: 0, a: 0}
+    - _Uv2Velocity: {r: 0, g: 0, b: 0, a: 0}
+    - _Uv2Wrap: {r: 1, g: 1, b: 0, a: 0}
+    - _UvChannels: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

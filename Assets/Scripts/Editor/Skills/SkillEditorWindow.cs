@@ -360,7 +360,7 @@ namespace Zelda.Editor.Skills
                 }
             }
             controls.Add(hurtboxMenu);
-            previewStatus = new Label { tooltip = "主状态预览使用技能的主动画绑定；MovingState 移动变体和运行时走跑混合不参与此时间轴。" };
+            previewStatus = new Label { tooltip = "主动作预览使用技能的主动画片段；移动变体和运行时走跑混合不参与此时间轴。" };
             previewStatus.AddToClassList("skill-preview-status"); controls.Add(previewStatus);
             previewPane.Add(controls);
             previewViewport = new IMGUIContainer(() => skillPreview?.Draw(previewViewport.contentRect))
@@ -949,9 +949,9 @@ namespace Zelda.Editor.Skills
                 && previewTick >= skill.DurationTicks && PreviewDuration > skill.DurationTicks)
                 previewStatus.text += " · 音效尾部";
             if (previewStatus != null && string.IsNullOrEmpty(skillPreview.Status)
-                && previewProfile?.AnimationSet?.SkillAnimations?.Any(binding => !string.IsNullOrEmpty(binding.MovingState)
+                && previewProfile?.AnimationSet?.SkillAnimations?.Any(binding => binding.MovingMotion.HasMotion
                     && skill.Modules.Any(module => module.Type == "Animation" && module.AnimationKey == binding.Key)) == true)
-                previewStatus.text += " · 主状态预览";
+                previewStatus.text += " · 主动作预览";
             previewViewport?.MarkDirtyRepaint();
         }
 

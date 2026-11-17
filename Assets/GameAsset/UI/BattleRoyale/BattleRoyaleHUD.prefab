@@ -3011,7 +3011,7 @@ MonoBehaviour:
   smokeSprite: {fileID: 21300000, guid: 4a715e59452ca47ae91b5a367e43e47d, type: 3}
   bombSprite: {fileID: 21300000, guid: 20b4d649df09e4dbca484393a09a4957, type: 3}
   supplyButton: {fileID: 400627649686974452}
-  throwButton: {fileID: 3217660547443892376}
+  throwButton: {fileID: 9023994863219956805}
   spectatorPanel: {fileID: 2552646869897378542}
   spectatorText: {fileID: 5184149390897941493}
   placementText: {fileID: 1955266921454790135}
@@ -5938,8 +5938,8 @@ GameObject:
   - component: {fileID: 7336630402316735687}
   - component: {fileID: 4542825897178920859}
   - component: {fileID: 5145928250608413692}
-  - component: {fileID: 3217660547443892376}
   - component: {fileID: 4989989992499836074}
+  - component: {fileID: 9023994863219956805}
   m_Layer: 5
   m_Name: Throwable
   m_TagString: Untagged
@@ -6007,7 +6007,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &3217660547443892376
+--- !u!114 &4989989992499836074
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -6016,9 +6016,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 8607328594557582873}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: 70
+  m_FlexibleWidth: 1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
+--- !u!114 &9023994863219956805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8607328594557582873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b4b77eabfa2845298ebbba5c7c269ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MobilePressButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -6051,28 +6073,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &4989989992499836074
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8607328594557582873}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
-  m_IgnoreLayout: 0
-  m_MinWidth: -1
-  m_MinHeight: -1
-  m_PreferredWidth: -1
-  m_PreferredHeight: 70
-  m_FlexibleWidth: 1
-  m_FlexibleHeight: -1
-  m_LayoutPriority: 1
-  m_MaxWidth: -1
-  m_MaxHeight: -1
 --- !u!1 &8755467919644615758
 GameObject:
   m_ObjectHideFlags: 0

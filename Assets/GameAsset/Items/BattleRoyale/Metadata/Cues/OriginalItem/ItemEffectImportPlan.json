@@ -1,0 +1,1280 @@
+{
+  "schema": 1,
+  "clockStepsPerSecond": 30,
+  "unitsToMeters": 1,
+  "clockEvidence": "output/Link/Effects/Metadata/Charge/ChargeNativeClosure.txt: normalized effect delta 30 steps/s, scale 1, static package identical SHA; item-specific runtime pixel comparison not performed",
+  "sourcePackages": [
+    {
+      "source": "work/romfs/Effect/SmokeBomb_Smoke.Nin_NX_NVN.esetb.byml.zs",
+      "sourceSha256": "244c50b9f33f1d3d8c4514deb44b91b7e5430e9e1f9e37b724340c0e6f8d8d7d",
+      "particleSha256": "da241c3b6805aee6376b69718d564adb0306e6e2760e74d23f64fdeebb26a92a",
+      "set": "Chm_SmokeBomb_Smoke_LowCalc",
+      "dump": "work/research/OriginalPlayerPresentation20261117/Effects/Emitters/SmokeBomb_Smoke",
+      "textures": [
+        {
+          "guid": 127783939,
+          "name": "Smoke_Fi",
+          "source": "work/romfs/TexToGo/Smoke_Fi.txtg",
+          "sourceSha256": "d2db0998095ff7b64f5914bd2c04a36c10992d2b66f686480046fb2e77e29174",
+          "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png",
+          "pngSha256": "00786020da3e06e49f4c5543a32afa0eb4ba81738abd597a8b34c68455adce21",
+          "details": {
+            "name": "Smoke_Fi",
+            "width": 256,
+            "height": 256,
+            "layers": 1,
+            "columns": 1,
+            "rows": 1,
+            "frames": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png"
+            ],
+            "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png",
+            "outputs": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png"
+            ],
+            "atlasLayout": "row-major from top-left",
+            "format": "0x0606",
+            "mips": 9,
+            "channelSelectors": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "guid": 491299699,
+          "name": "StripeSmoke01",
+          "source": "work/romfs/TexToGo/StripeSmoke01.txtg",
+          "sourceSha256": "7606c18fbece780667537cd0e7d753bd9d0a52dfc995f0d4d9003fa28a361225",
+          "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png",
+          "pngSha256": "f577882a6a379a07e50291d6661683a06e321c8bd7c522a9d94045e7f60e3a62",
+          "details": {
+            "name": "StripeSmoke01",
+            "width": 128,
+            "height": 128,
+            "layers": 1,
+            "columns": 1,
+            "rows": 1,
+            "frames": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png"
+            ],
+            "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png",
+            "outputs": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png"
+            ],
+            "atlasLayout": "row-major from top-left",
+            "format": "0x0707",
+            "mips": 8,
+            "channelSelectors": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "guid": 2022815029,
+          "name": "GradationFire",
+          "source": "work/romfs/TexToGo/GradationFire.txtg",
+          "sourceSha256": "a7b4e078756e020b9667cce1aa1fb4d722459dc43277c089223994deaa78917d",
+          "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png",
+          "pngSha256": "8844a730eda6e424e283e8828f1197a783f7b4d7b507fda9584cf379c8a9253a",
+          "details": {
+            "name": "GradationFire",
+            "width": 64,
+            "height": 64,
+            "layers": 1,
+            "columns": 1,
+            "rows": 1,
+            "frames": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png"
+            ],
+            "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png",
+            "outputs": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png"
+            ],
+            "atlasLayout": "row-major from top-left",
+            "format": "0x0707",
+            "mips": 7,
+            "channelSelectors": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "guid": 2100057478,
+          "name": "Bsc_Abstract_04_Fi",
+          "source": "work/romfs/TexToGo/Bsc_Abstract_04_Fi.txtg",
+          "sourceSha256": "66fa424475ce968114cd51ae6c2f2d0ec298313467dbf83526191a0e1e3108e5",
+          "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png",
+          "pngSha256": "61648c85b23e83905ead524cd93bbb7b847ca595f1f0393c0c62526b1c4e47ff",
+          "details": {
+            "name": "Bsc_Abstract_04_Fi",
+            "width": 512,
+            "height": 512,
+            "layers": 1,
+            "columns": 1,
+            "rows": 1,
+            "frames": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png"
+            ],
+            "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png",
+            "outputs": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png"
+            ],
+            "atlasLayout": "row-major from top-left",
+            "format": "0x0606",
+            "mips": 10,
+            "channelSelectors": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "guid": 2492297937,
+          "name": "Abstract09",
+          "source": "work/romfs/TexToGo/Abstract09.txtg",
+          "sourceSha256": "659a1b5366bba21eab197621d2b41af7f7565e529343699a58a8b6cf9c044f73",
+          "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png",
+          "pngSha256": "cdd73e7f74e6e6502488161073d2a835102c94e414b4326244a4dbc69663f5d3",
+          "details": {
+            "name": "Abstract09",
+            "width": 200,
+            "height": 200,
+            "layers": 1,
+            "columns": 1,
+            "rows": 1,
+            "frames": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png"
+            ],
+            "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png",
+            "outputs": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png"
+            ],
+            "atlasLayout": "row-major from top-left",
+            "format": "0x0606",
+            "mips": 8,
+            "channelSelectors": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "guid": 2695201800,
+          "name": "Bsc_Glow_01_Fi",
+          "source": "work/romfs/TexToGo/Bsc_Glow_01_Fi.bntx.zs",
+          "sourceSha256": "0078aba6ba0b6ed1dc967d05585784adbb925eaffee842a9754396c7d708894f",
+          "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png",
+          "pngSha256": "325b933f1c17ac14f0f3b5388ac1e4ae3903942adb96127b3fa0ca25649e551d",
+          "details": {
+            "name": "Bsc_Glow_01_Fi",
+            "width": 256,
+            "height": 256,
+            "layers": 1,
+            "columns": 1,
+            "rows": 1,
+            "frames": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png"
+            ],
+            "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png",
+            "outputs": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png"
+            ],
+            "atlasLayout": "row-major from top-left",
+            "format": "BC4",
+            "pixelType": "UNORM",
+            "mips": 9,
+            "channelSelectors": [
+              2,
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "guid": 2695201835,
+          "name": "Bsc_Glow_02_Fi",
+          "source": "work/romfs/TexToGo/Bsc_Glow_02_Fi.txtg",
+          "sourceSha256": "c00794668bbf2e8822c93be2d2b38f2991b4c7abc19fc66d3190a92a369c4e2f",
+          "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png",
+          "pngSha256": "66c0294192f82c26b7e07b2302d3ec81c7d71419802abefb745018563e7c94a8",
+          "details": {
+            "name": "Bsc_Glow_02_Fi",
+            "width": 256,
+            "height": 256,
+            "layers": 1,
+            "columns": 1,
+            "rows": 1,
+            "frames": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png"
+            ],
+            "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png",
+            "outputs": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png"
+            ],
+            "atlasLayout": "row-major from top-left",
+            "format": "0x0606",
+            "mips": 9,
+            "channelSelectors": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "guid": 3271113616,
+          "name": "HugeSmokeTexA_Alb",
+          "source": "work/romfs/TexToGo/HugeSmokeTexA_Alb.txtg",
+          "sourceSha256": "8df63e87c8dd4704bc439e0702b08e30dd525aaeb69455d68f47d5f0a83af41a",
+          "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png",
+          "pngSha256": "9204246851c0e8145c672d1d230426dda3d14051d347a9838207d578eef01477",
+          "details": {
+            "name": "HugeSmokeTexA_Alb",
+            "width": 256,
+            "height": 256,
+            "layers": 1,
+            "columns": 1,
+            "rows": 1,
+            "frames": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png"
+            ],
+            "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png",
+            "outputs": [
+              "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png"
+            ],
+            "atlasLayout": "row-major from top-left",
+            "format": "0x0606",
+            "mips": 9,
+            "channelSelectors": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "limits": [
+        "Original emitter parameters and texture payloads only, no native particle simulation or shader rendering."
+      ]
+    },
+    {
+      "package": "SmokeFruit",
+      "source": "work/romfs/Effect/SmokeFruit.Nin_NX_NVN.esetb.byml.zs",
+      "sourceSha256": "feefadb4c62387109a46141dadc1fe156e287c367b6d4e04ae71f256a3ae04db",
+      "particleSha256": "4e7559e123528f5627ad5bb94931d829fddce43922a0a438e6e02676214544bb",
+      "sets": [
+        "Obj_SmokeFruit_Smoke"
+      ],
+      "textures": [
+        {
+          "guid": 898860024,
+          "name": "Horse_Breath_Nose_01_Fc",
+          "png": "Textures/Horse_Breath_Nose_01_Fc/Horse_Breath_Nose_01_Fc.png",
+          "source": "work/romfs/TexToGo/Horse_Breath_Nose_01_Fc.bntx.zs",
+          "sourceSha256": "014f67e9f5b3984d8eb1992d45aa7b6a911bb0a16285f146ab41635ca0db6dd5",
+          "pngSha256": "c5dc6dd9661a906505a5f22b269c8fecfadafe19e85321f0baac14a2a039e17f"
+        },
+        {
+          "guid": 1724725711,
+          "name": "Stardust_Fia",
+          "png": "Textures/Stardust_Fia/Stardust_Fia.png",
+          "source": "work/romfs/TexToGo/Stardust_Fia.txtg",
+          "sourceSha256": "4a53c58992ab5c373ea7a3304fce6fb1f9c1f2a660cae20614f673c928b8d995",
+          "pngSha256": "3ef0674e72eac423b2c580f4b0b74c7a065dc89bba47d6142e71b810ee7c5f43"
+        },
+        {
+          "guid": 2492297937,
+          "name": "Abstract09",
+          "png": "Textures/Abstract09/Abstract09.png",
+          "source": "work/romfs/TexToGo/Abstract09.txtg",
+          "sourceSha256": "659a1b5366bba21eab197621d2b41af7f7565e529343699a58a8b6cf9c044f73",
+          "pngSha256": "cdd73e7f74e6e6502488161073d2a835102c94e414b4326244a4dbc69663f5d3"
+        },
+        {
+          "guid": 3271113616,
+          "name": "HugeSmokeTexA_Alb",
+          "png": "Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png",
+          "source": "work/romfs/TexToGo/HugeSmokeTexA_Alb.txtg",
+          "sourceSha256": "8df63e87c8dd4704bc439e0702b08e30dd525aaeb69455d68f47d5f0a83af41a",
+          "pngSha256": "9204246851c0e8145c672d1d230426dda3d14051d347a9838207d578eef01477"
+        },
+        {
+          "guid": 4187392885,
+          "name": "FireBall_Tex_02_Fia",
+          "png": "Textures/FireBall_Tex_02_Fia/FireBall_Tex_02_Fia.png",
+          "source": "work/romfs/TexToGo/FireBall_Tex_02_Fia.txtg",
+          "sourceSha256": "96c8cf4822adc80ee23b18af6134f0259d2a450a9776f77bac53f8028dbe0ef0",
+          "pngSha256": "cb96a9a8806acbf0cc9579c60ffd978b3deaaabd24444f5900b8387154d4a859"
+        }
+      ],
+      "dump": "Metadata/Emitters/SmokeFruit"
+    },
+    {
+      "package": "BombFruit",
+      "source": "work/romfs/Effect/BombFruit.Nin_NX_NVN.esetb.byml.zs",
+      "sourceSha256": "94c075e8c77f0d8eeba63e4b64d5a9242f01de9b277439eabba7f40ecd64461b",
+      "particleSha256": "1e6b20ead8862a6e7fd3cf10baed2f72c7c72eb31c028b76743164e9ee301233",
+      "sets": [
+        "Wpn_ArrowCharge_Bomb_Complete_Smoke",
+        "Wpn_ArrowCharge_Bomb_Complete_Spark",
+        "Wpn_ArrowCharge_Bomb_Complete_Light"
+      ],
+      "textures": [
+        {
+          "guid": 36719611,
+          "name": "smoke_016",
+          "png": "Textures/smoke_016/smoke_016.png",
+          "source": "work/romfs/TexToGo/smoke_016.txtg",
+          "sourceSha256": "4ee1704ce718b9cecad641ac5bb54d6a34aab0ee8255be3bab627185ed13c38c",
+          "pngSha256": "fd5ce1e8c527a81109a213f4e4910a445c74067fb2b709c1602c6336e10c0dec"
+        },
+        {
+          "guid": 2600367123,
+          "name": "HimoStripe01",
+          "png": "Textures/HimoStripe01/HimoStripe01.png",
+          "source": "work/romfs/TexToGo/HimoStripe01.txtg",
+          "sourceSha256": "a3787f4f19ee1691887776b60e1c7f0a7a4a3cdc9106f4cd54aca45b640a0d6b",
+          "pngSha256": "6430f1bac91473f5a79b91ecd488e47eb923333c3aab6b3dd3503a998305e98d"
+        },
+        {
+          "guid": 2763188037,
+          "name": "Glow06",
+          "png": "Textures/Glow06/Glow06.png",
+          "source": "work/romfs/TexToGo/Glow06.txtg",
+          "sourceSha256": "071c38be5f1fdfd948933c3dcade2617f72cade44f753665a134c49db7dac141",
+          "pngSha256": "894f75bae8468eab6536d86a9a238d77e88f2c6bda8cc826c7afa83836ab53e2"
+        },
+        {
+          "guid": 3033364396,
+          "name": "flash",
+          "png": "Textures/flash/flash.png",
+          "source": "work/romfs/TexToGo/flash.txtg",
+          "sourceSha256": "b95d7f81ebfaf2b0a0fe0efadb74d626877ac39ec7488e2c7d4c85c78b0a664a",
+          "pngSha256": "100e94450e35810c4d6cd7999eca21cf127faa7224707a09562f562e37ffb7ad"
+        },
+        {
+          "guid": 3943117301,
+          "name": "LineSpark",
+          "png": "Textures/LineSpark/LineSpark.png",
+          "source": "work/romfs/TexToGo/LineSpark.txtg",
+          "sourceSha256": "2edb99b33d8db4556bf0b6c18c03effa1f961788d07ab130f81e89cd046d2e94",
+          "pngSha256": "80e03e899178a80569faa42d11dc0044fcc313531a4b390bf385452b24556300"
+        }
+      ],
+      "dump": "Metadata/Emitters/BombFruit"
+    },
+    {
+      "package": "static",
+      "source": "work/romfs/Effect/static.Nin_NX_NVN.esetb.byml.zs",
+      "sourceSha256": "304bc02473840db9af661787905b45d52f4f17280ca85204e5f4ce7a465f5822",
+      "particleSha256": "db983c370fc7576618f47c8c1f8ab09989c67a6c913512d017767fb6de59a658",
+      "sets": [
+        "Chm_Explosion"
+      ],
+      "textures": [
+        {
+          "guid": 637093038,
+          "name": "Spike_3",
+          "png": "Textures/Spike_3/Spike_3.png",
+          "source": "work/romfs/TexToGo/Spike_3.txtg",
+          "sourceSha256": "437e4b4931b1d4e5f6f27a1bc366e7163def93baa45ec42717f87c5e3274df0b",
+          "pngSha256": "4db1306ef61fa4d5350a82fd4b73d5e3638090eb5e5481aa22f88559e1922f4e"
+        },
+        {
+          "guid": 1018328109,
+          "name": "Bsc_Abstract_12_Fi",
+          "png": "Textures/Bsc_Abstract_12_Fi/Bsc_Abstract_12_Fi.png",
+          "source": "work/romfs/TexToGo/Bsc_Abstract_12_Fi.txtg",
+          "sourceSha256": "46244269d3c8003a60b39ee92267aac7e0779bab5a595a9af52210170192440a",
+          "pngSha256": "e72a4025cc7df90b306d85c8944142d988bce12e2a6ada7c5f0de96dcf48e9e0"
+        },
+        {
+          "guid": 1018328299,
+          "name": "Bsc_Abstract_14_Fi",
+          "png": "Textures/Bsc_Abstract_14_Fi/Bsc_Abstract_14_Fi.png",
+          "source": "work/romfs/TexToGo/Bsc_Abstract_14_Fi.txtg",
+          "sourceSha256": "96f9ce995cc0830965f8f48abfe955f7f9b71e92b0b01058218e88dd5f986978",
+          "pngSha256": "67478b21bc9228aafeb4201d2a79ade40165ac5b5b13901ad722fe2a7fb85e8f"
+        },
+        {
+          "guid": 1034283182,
+          "name": "HimoStripe02",
+          "png": "Textures/HimoStripe02/HimoStripe02.png",
+          "source": "work/romfs/TexToGo/HimoStripe02.txtg",
+          "sourceSha256": "25bd6ee07ada5268a0e9524619ee9b72fdfe5762a4b1884416b1d831c06ee14b",
+          "pngSha256": "0eab3574e3085e85535c3d5373f727a47fe13344e33cba83efbe36c91fa6778f"
+        },
+        {
+          "guid": 1171335233,
+          "name": "ExplosionSmoke_Fca",
+          "png": "Textures/ExplosionSmoke_Fca/ExplosionSmoke_Fca_Atlas.png",
+          "source": "work/romfs/TexToGo/ExplosionSmoke_Fca.txtg",
+          "sourceSha256": "a5573a7665d87dc194f1fedf11ab3202a2551e8558e0446027a2458684f5d713",
+          "pngSha256": "9bf23e220d3413197274071c96ad11894fb4cff6e4eb9763e3f68e30f630012b"
+        },
+        {
+          "guid": 1658044974,
+          "name": "Debris30",
+          "png": "Textures/Debris30/Debris30.png",
+          "source": "work/romfs/TexToGo/Debris30.txtg",
+          "sourceSha256": "586f516db00191e2e84b43aaa48bcbc889ac53b67672d8c80a3cdfc1d39c14cf",
+          "pngSha256": "671db8851eca89287c2d2b1d4f711385f8c0b1a23e7ef64603423908772d0310"
+        },
+        {
+          "guid": 1972611290,
+          "name": "FlawUzu_03",
+          "png": "Textures/FlawUzu_03/FlawUzu_03.png",
+          "source": "work/romfs/TexToGo/FlawUzu_03.txtg",
+          "sourceSha256": "6f6c39f3e0d2c82ce8ff053c069551920991a8f9810d9cebc3e84bb719ecf0de",
+          "pngSha256": "f2cb10fbf18b9e2b02167813dbf711608ee98109c491b265e652cae9fa8f05eb"
+        },
+        {
+          "guid": 2100057323,
+          "name": "Bsc_Abstract_01_Fi",
+          "png": "Textures/Bsc_Abstract_01_Fi/Bsc_Abstract_01_Fi.png",
+          "source": "work/romfs/TexToGo/Bsc_Abstract_01_Fi.txtg",
+          "sourceSha256": "4fc46363e28bd3051ea5d906fa676d86ebc305c937dd6fbabd1e96ae26dce6c8",
+          "pngSha256": "0f20f7e9a1021ea04edd9fed9e2bcb6d9cbdcce5deffa792025bf3ea314cec88"
+        },
+        {
+          "guid": 2100057354,
+          "name": "Bsc_Abstract_00_Fi",
+          "png": "Textures/Bsc_Abstract_00_Fi/Bsc_Abstract_00_Fi.png",
+          "source": "work/romfs/TexToGo/Bsc_Abstract_00_Fi.txtg",
+          "sourceSha256": "9c4cafda4974426cd87ba86a89cac560d7503f7461370ca4f74e8ec5031a6f3a",
+          "pngSha256": "78eaf5bd4202646a26153b6f9d43fcf72dc0ac22ea30f40d616f07eca2b6456a"
+        },
+        {
+          "guid": 2695201835,
+          "name": "Bsc_Glow_02_Fi",
+          "png": "Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png",
+          "source": "work/romfs/TexToGo/Bsc_Glow_02_Fi.txtg",
+          "sourceSha256": "c00794668bbf2e8822c93be2d2b38f2991b4c7abc19fc66d3190a92a369c4e2f",
+          "pngSha256": "66c0294192f82c26b7e07b2302d3ec81c7d71419802abefb745018563e7c94a8"
+        },
+        {
+          "guid": 2731410970,
+          "name": "Debris_M_Fia",
+          "png": "Textures/Debris_M_Fia/Debris_M_Fia.png",
+          "source": "work/romfs/TexToGo/Debris_M_Fia.txtg",
+          "sourceSha256": "22bed6b860c4407acb738a156b0e0bd431380c96b4d27c0ab99b05ca11f63087",
+          "pngSha256": "6f54dc15b2921fa9ab3844693d5e10dc04662283b470e5b8b256f967360295b9"
+        },
+        {
+          "guid": 3215249091,
+          "name": "Debris_M_Nrm",
+          "png": "Textures/Debris_M_Nrm/Debris_M_Nrm.png",
+          "source": "work/romfs/TexToGo/Debris_M_Nrm.txtg",
+          "sourceSha256": "d4ff5db91742c76ac133bd678021ada5aa928c4de011e7a56008745fa5179645",
+          "pngSha256": "4e832b7c4bd00c9eb1a2c5044d9a566f990d1132749aa76ff6c60e207dc6369e"
+        },
+        {
+          "guid": 3763166537,
+          "name": "HimoStripe03",
+          "png": "Textures/HimoStripe03/HimoStripe03.png",
+          "source": "work/romfs/TexToGo/HimoStripe03.txtg",
+          "sourceSha256": "1edc13c9b86a6225d353660ba296095ef8efff4fd103b516454538d38d4aba97",
+          "pngSha256": "cc214d7593bb54297199e6b21cf40be7ba7985b966bd283d5b92d57e0102a253"
+        }
+      ],
+      "dump": "Metadata/Emitters/static"
+    }
+  ],
+  "textures": [
+    {
+      "guid": 898860024,
+      "name": "Horse_Breath_Nose_01_Fc",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Horse_Breath_Nose_01_Fc/Horse_Breath_Nose_01_Fc.png",
+      "source": "work/romfs/TexToGo/Horse_Breath_Nose_01_Fc.bntx.zs",
+      "sourceSha256": "014f67e9f5b3984d8eb1992d45aa7b6a911bb0a16285f146ab41635ca0db6dd5",
+      "pngSha256": "c5dc6dd9661a906505a5f22b269c8fecfadafe19e85321f0baac14a2a039e17f"
+    },
+    {
+      "guid": 1724725711,
+      "name": "Stardust_Fia",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Stardust_Fia/Stardust_Fia.png",
+      "source": "work/romfs/TexToGo/Stardust_Fia.txtg",
+      "sourceSha256": "4a53c58992ab5c373ea7a3304fce6fb1f9c1f2a660cae20614f673c928b8d995",
+      "pngSha256": "3ef0674e72eac423b2c580f4b0b74c7a065dc89bba47d6142e71b810ee7c5f43"
+    },
+    {
+      "guid": 2492297937,
+      "name": "Abstract09",
+      "source": "work/romfs/TexToGo/Abstract09.txtg",
+      "sourceSha256": "659a1b5366bba21eab197621d2b41af7f7565e529343699a58a8b6cf9c044f73",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png",
+      "pngSha256": "cdd73e7f74e6e6502488161073d2a835102c94e414b4326244a4dbc69663f5d3",
+      "details": {
+        "name": "Abstract09",
+        "width": 200,
+        "height": 200,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0606",
+        "mips": 8,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "guid": 3271113616,
+      "name": "HugeSmokeTexA_Alb",
+      "source": "work/romfs/TexToGo/HugeSmokeTexA_Alb.txtg",
+      "sourceSha256": "8df63e87c8dd4704bc439e0702b08e30dd525aaeb69455d68f47d5f0a83af41a",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png",
+      "pngSha256": "9204246851c0e8145c672d1d230426dda3d14051d347a9838207d578eef01477",
+      "details": {
+        "name": "HugeSmokeTexA_Alb",
+        "width": 256,
+        "height": 256,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0606",
+        "mips": 9,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "guid": 4187392885,
+      "name": "FireBall_Tex_02_Fia",
+      "png": "output/BattleRoyaleItems/Cues/Textures/FireBall_Tex_02_Fia/FireBall_Tex_02_Fia.png",
+      "source": "work/romfs/TexToGo/FireBall_Tex_02_Fia.txtg",
+      "sourceSha256": "96c8cf4822adc80ee23b18af6134f0259d2a450a9776f77bac53f8028dbe0ef0",
+      "pngSha256": "cb96a9a8806acbf0cc9579c60ffd978b3deaaabd24444f5900b8387154d4a859"
+    },
+    {
+      "guid": 36719611,
+      "name": "smoke_016",
+      "png": "output/BattleRoyaleItems/Cues/Textures/smoke_016/smoke_016.png",
+      "source": "work/romfs/TexToGo/smoke_016.txtg",
+      "sourceSha256": "4ee1704ce718b9cecad641ac5bb54d6a34aab0ee8255be3bab627185ed13c38c",
+      "pngSha256": "fd5ce1e8c527a81109a213f4e4910a445c74067fb2b709c1602c6336e10c0dec"
+    },
+    {
+      "guid": 2600367123,
+      "name": "HimoStripe01",
+      "png": "output/BattleRoyaleItems/Cues/Textures/HimoStripe01/HimoStripe01.png",
+      "source": "work/romfs/TexToGo/HimoStripe01.txtg",
+      "sourceSha256": "a3787f4f19ee1691887776b60e1c7f0a7a4a3cdc9106f4cd54aca45b640a0d6b",
+      "pngSha256": "6430f1bac91473f5a79b91ecd488e47eb923333c3aab6b3dd3503a998305e98d"
+    },
+    {
+      "guid": 2763188037,
+      "name": "Glow06",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Glow06/Glow06.png",
+      "source": "work/romfs/TexToGo/Glow06.txtg",
+      "sourceSha256": "071c38be5f1fdfd948933c3dcade2617f72cade44f753665a134c49db7dac141",
+      "pngSha256": "894f75bae8468eab6536d86a9a238d77e88f2c6bda8cc826c7afa83836ab53e2"
+    },
+    {
+      "guid": 3033364396,
+      "name": "flash",
+      "png": "output/BattleRoyaleItems/Cues/Textures/flash/flash.png",
+      "source": "work/romfs/TexToGo/flash.txtg",
+      "sourceSha256": "b95d7f81ebfaf2b0a0fe0efadb74d626877ac39ec7488e2c7d4c85c78b0a664a",
+      "pngSha256": "100e94450e35810c4d6cd7999eca21cf127faa7224707a09562f562e37ffb7ad"
+    },
+    {
+      "guid": 3943117301,
+      "name": "LineSpark",
+      "png": "output/BattleRoyaleItems/Cues/Textures/LineSpark/LineSpark.png",
+      "source": "work/romfs/TexToGo/LineSpark.txtg",
+      "sourceSha256": "2edb99b33d8db4556bf0b6c18c03effa1f961788d07ab130f81e89cd046d2e94",
+      "pngSha256": "80e03e899178a80569faa42d11dc0044fcc313531a4b390bf385452b24556300"
+    },
+    {
+      "guid": 637093038,
+      "name": "Spike_3",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Spike_3/Spike_3.png",
+      "source": "work/romfs/TexToGo/Spike_3.txtg",
+      "sourceSha256": "437e4b4931b1d4e5f6f27a1bc366e7163def93baa45ec42717f87c5e3274df0b",
+      "pngSha256": "4db1306ef61fa4d5350a82fd4b73d5e3638090eb5e5481aa22f88559e1922f4e"
+    },
+    {
+      "guid": 1018328109,
+      "name": "Bsc_Abstract_12_Fi",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Bsc_Abstract_12_Fi/Bsc_Abstract_12_Fi.png",
+      "source": "work/romfs/TexToGo/Bsc_Abstract_12_Fi.txtg",
+      "sourceSha256": "46244269d3c8003a60b39ee92267aac7e0779bab5a595a9af52210170192440a",
+      "pngSha256": "e72a4025cc7df90b306d85c8944142d988bce12e2a6ada7c5f0de96dcf48e9e0"
+    },
+    {
+      "guid": 1018328299,
+      "name": "Bsc_Abstract_14_Fi",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Bsc_Abstract_14_Fi/Bsc_Abstract_14_Fi.png",
+      "source": "work/romfs/TexToGo/Bsc_Abstract_14_Fi.txtg",
+      "sourceSha256": "96f9ce995cc0830965f8f48abfe955f7f9b71e92b0b01058218e88dd5f986978",
+      "pngSha256": "67478b21bc9228aafeb4201d2a79ade40165ac5b5b13901ad722fe2a7fb85e8f"
+    },
+    {
+      "guid": 1034283182,
+      "name": "HimoStripe02",
+      "png": "output/BattleRoyaleItems/Cues/Textures/HimoStripe02/HimoStripe02.png",
+      "source": "work/romfs/TexToGo/HimoStripe02.txtg",
+      "sourceSha256": "25bd6ee07ada5268a0e9524619ee9b72fdfe5762a4b1884416b1d831c06ee14b",
+      "pngSha256": "0eab3574e3085e85535c3d5373f727a47fe13344e33cba83efbe36c91fa6778f"
+    },
+    {
+      "guid": 1171335233,
+      "name": "ExplosionSmoke_Fca",
+      "png": "output/BattleRoyaleItems/Cues/Textures/ExplosionSmoke_Fca/ExplosionSmoke_Fca_Atlas.png",
+      "source": "work/romfs/TexToGo/ExplosionSmoke_Fca.txtg",
+      "sourceSha256": "a5573a7665d87dc194f1fedf11ab3202a2551e8558e0446027a2458684f5d713",
+      "pngSha256": "9bf23e220d3413197274071c96ad11894fb4cff6e4eb9763e3f68e30f630012b"
+    },
+    {
+      "guid": 1658044974,
+      "name": "Debris30",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Debris30/Debris30.png",
+      "source": "work/romfs/TexToGo/Debris30.txtg",
+      "sourceSha256": "586f516db00191e2e84b43aaa48bcbc889ac53b67672d8c80a3cdfc1d39c14cf",
+      "pngSha256": "671db8851eca89287c2d2b1d4f711385f8c0b1a23e7ef64603423908772d0310"
+    },
+    {
+      "guid": 1972611290,
+      "name": "FlawUzu_03",
+      "png": "output/BattleRoyaleItems/Cues/Textures/FlawUzu_03/FlawUzu_03.png",
+      "source": "work/romfs/TexToGo/FlawUzu_03.txtg",
+      "sourceSha256": "6f6c39f3e0d2c82ce8ff053c069551920991a8f9810d9cebc3e84bb719ecf0de",
+      "pngSha256": "f2cb10fbf18b9e2b02167813dbf711608ee98109c491b265e652cae9fa8f05eb"
+    },
+    {
+      "guid": 2100057323,
+      "name": "Bsc_Abstract_01_Fi",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Bsc_Abstract_01_Fi/Bsc_Abstract_01_Fi.png",
+      "source": "work/romfs/TexToGo/Bsc_Abstract_01_Fi.txtg",
+      "sourceSha256": "4fc46363e28bd3051ea5d906fa676d86ebc305c937dd6fbabd1e96ae26dce6c8",
+      "pngSha256": "0f20f7e9a1021ea04edd9fed9e2bcb6d9cbdcce5deffa792025bf3ea314cec88"
+    },
+    {
+      "guid": 2100057354,
+      "name": "Bsc_Abstract_00_Fi",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Bsc_Abstract_00_Fi/Bsc_Abstract_00_Fi.png",
+      "source": "work/romfs/TexToGo/Bsc_Abstract_00_Fi.txtg",
+      "sourceSha256": "9c4cafda4974426cd87ba86a89cac560d7503f7461370ca4f74e8ec5031a6f3a",
+      "pngSha256": "78eaf5bd4202646a26153b6f9d43fcf72dc0ac22ea30f40d616f07eca2b6456a"
+    },
+    {
+      "guid": 2695201835,
+      "name": "Bsc_Glow_02_Fi",
+      "source": "work/romfs/TexToGo/Bsc_Glow_02_Fi.txtg",
+      "sourceSha256": "c00794668bbf2e8822c93be2d2b38f2991b4c7abc19fc66d3190a92a369c4e2f",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png",
+      "pngSha256": "66c0294192f82c26b7e07b2302d3ec81c7d71419802abefb745018563e7c94a8",
+      "details": {
+        "name": "Bsc_Glow_02_Fi",
+        "width": 256,
+        "height": 256,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0606",
+        "mips": 9,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "guid": 2731410970,
+      "name": "Debris_M_Fia",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Debris_M_Fia/Debris_M_Fia.png",
+      "source": "work/romfs/TexToGo/Debris_M_Fia.txtg",
+      "sourceSha256": "22bed6b860c4407acb738a156b0e0bd431380c96b4d27c0ab99b05ca11f63087",
+      "pngSha256": "6f54dc15b2921fa9ab3844693d5e10dc04662283b470e5b8b256f967360295b9"
+    },
+    {
+      "guid": 3215249091,
+      "name": "Debris_M_Nrm",
+      "png": "output/BattleRoyaleItems/Cues/Textures/Debris_M_Nrm/Debris_M_Nrm.png",
+      "source": "work/romfs/TexToGo/Debris_M_Nrm.txtg",
+      "sourceSha256": "d4ff5db91742c76ac133bd678021ada5aa928c4de011e7a56008745fa5179645",
+      "pngSha256": "4e832b7c4bd00c9eb1a2c5044d9a566f990d1132749aa76ff6c60e207dc6369e"
+    },
+    {
+      "guid": 3763166537,
+      "name": "HimoStripe03",
+      "png": "output/BattleRoyaleItems/Cues/Textures/HimoStripe03/HimoStripe03.png",
+      "source": "work/romfs/TexToGo/HimoStripe03.txtg",
+      "sourceSha256": "1edc13c9b86a6225d353660ba296095ef8efff4fd103b516454538d38d4aba97",
+      "pngSha256": "cc214d7593bb54297199e6b21cf40be7ba7985b966bd283d5b92d57e0102a253"
+    },
+    {
+      "guid": 127783939,
+      "name": "Smoke_Fi",
+      "source": "work/romfs/TexToGo/Smoke_Fi.txtg",
+      "sourceSha256": "d2db0998095ff7b64f5914bd2c04a36c10992d2b66f686480046fb2e77e29174",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png",
+      "pngSha256": "00786020da3e06e49f4c5543a32afa0eb4ba81738abd597a8b34c68455adce21",
+      "details": {
+        "name": "Smoke_Fi",
+        "width": 256,
+        "height": 256,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0606",
+        "mips": 9,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "guid": 491299699,
+      "name": "StripeSmoke01",
+      "source": "work/romfs/TexToGo/StripeSmoke01.txtg",
+      "sourceSha256": "7606c18fbece780667537cd0e7d753bd9d0a52dfc995f0d4d9003fa28a361225",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png",
+      "pngSha256": "f577882a6a379a07e50291d6661683a06e321c8bd7c522a9d94045e7f60e3a62",
+      "details": {
+        "name": "StripeSmoke01",
+        "width": 128,
+        "height": 128,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0707",
+        "mips": 8,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "guid": 2022815029,
+      "name": "GradationFire",
+      "source": "work/romfs/TexToGo/GradationFire.txtg",
+      "sourceSha256": "a7b4e078756e020b9667cce1aa1fb4d722459dc43277c089223994deaa78917d",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png",
+      "pngSha256": "8844a730eda6e424e283e8828f1197a783f7b4d7b507fda9584cf379c8a9253a",
+      "details": {
+        "name": "GradationFire",
+        "width": 64,
+        "height": 64,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0707",
+        "mips": 7,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "guid": 2100057478,
+      "name": "Bsc_Abstract_04_Fi",
+      "source": "work/romfs/TexToGo/Bsc_Abstract_04_Fi.txtg",
+      "sourceSha256": "66fa424475ce968114cd51ae6c2f2d0ec298313467dbf83526191a0e1e3108e5",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png",
+      "pngSha256": "61648c85b23e83905ead524cd93bbb7b847ca595f1f0393c0c62526b1c4e47ff",
+      "details": {
+        "name": "Bsc_Abstract_04_Fi",
+        "width": 512,
+        "height": 512,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0606",
+        "mips": 10,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "guid": 2695201800,
+      "name": "Bsc_Glow_01_Fi",
+      "source": "work/romfs/TexToGo/Bsc_Glow_01_Fi.bntx.zs",
+      "sourceSha256": "0078aba6ba0b6ed1dc967d05585784adbb925eaffee842a9754396c7d708894f",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png",
+      "pngSha256": "325b933f1c17ac14f0f3b5388ac1e4ae3903942adb96127b3fa0ca25649e551d",
+      "details": {
+        "name": "Bsc_Glow_01_Fi",
+        "width": 256,
+        "height": 256,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "BC4",
+        "pixelType": "UNORM",
+        "mips": 9,
+        "channelSelectors": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "layers": [
+    {
+      "group": "SmokeCloud",
+      "name": "000_SmokeInpact__Onetime_01",
+      "package": "SmokeBomb",
+      "shaderMode": 10,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Emitters/SmokeBomb_Smoke/Chm_SmokeBomb_Smoke_LowCalc/000_SmokeInpact__Onetime_01.json",
+      "sha256": "b8fd545c3bf09093c8fe7ec39e4e77bc24564294146ad28a9719f43678b89689",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1.5
+    },
+    {
+      "group": "SmokeCloud",
+      "name": "001_SmokeInpact__Onetime_02",
+      "package": "SmokeBomb",
+      "shaderMode": 11,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Emitters/SmokeBomb_Smoke/Chm_SmokeBomb_Smoke_LowCalc/001_SmokeInpact__Onetime_02.json",
+      "sha256": "1669e0d2505361819b6549fb12f1250357bd59bbd362184f35b73b46565d1ec5",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1.5
+    },
+    {
+      "group": "SmokeCloud",
+      "name": "002_BackGlow_Onetime_Small",
+      "package": "SmokeBomb",
+      "shaderMode": 12,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Emitters/SmokeBomb_Smoke/Chm_SmokeBomb_Smoke_LowCalc/002_BackGlow_Onetime_Small.json",
+      "sha256": "290fa11ff1acdc4ed4bee5a5a0edd72ade4c0c2cad7f200ce7b90fad6f6bc646",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1.5
+    },
+    {
+      "group": "SmokeCloud",
+      "name": "003_SmokeInOutLoop",
+      "package": "SmokeBomb",
+      "shaderMode": 13,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Emitters/SmokeBomb_Smoke/Chm_SmokeBomb_Smoke_LowCalc/003_SmokeInOutLoop.json",
+      "sha256": "0fde086264e678aa8b8b6a99be6a03ce93704fb881898437504dce5cb080e468",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1.5
+    },
+    {
+      "group": "SmokeCloud",
+      "name": "004_ImpactGlow_Shading_01",
+      "package": "SmokeBomb",
+      "shaderMode": 14,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Emitters/SmokeBomb_Smoke/Chm_SmokeBomb_Smoke_LowCalc/004_ImpactGlow_Shading_01.json",
+      "sha256": "cb8ca50abad513a8a4eaa8c346a5153fe5f9e6edfd982d8041e8bf288a2b250e",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1.5
+    },
+    {
+      "group": "BombExplosion",
+      "name": "000_PointLight",
+      "package": "Explosion",
+      "shaderMode": 20,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/static/Chm_Explosion/000_PointLight.json",
+      "sha256": "348d0fbc6dd21c1e07e2e66f17d32f5708cce054b55861012dc277017c6f415f",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1
+    },
+    {
+      "group": "BombExplosion",
+      "name": "001_ExplosionStripe_CircleDiv_01",
+      "package": "Explosion",
+      "shaderMode": 21,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/static/Chm_Explosion/001_ExplosionStripe_CircleDiv_01.json",
+      "sha256": "989611ba96fa8ccb19f087e3b36f4852ad58165315320b110be8a58de464fbe9",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1
+    },
+    {
+      "group": "BombExplosion",
+      "name": "002_ExplosionSmoke",
+      "package": "Explosion",
+      "shaderMode": 22,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/static/Chm_Explosion/002_ExplosionSmoke.json",
+      "sha256": "6adeae5623ef68759aee51e36322f4493cbcaffa25db2d22a06a2348f4058154",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1
+    },
+    {
+      "group": "BombExplosion",
+      "name": "003_Glow",
+      "package": "Explosion",
+      "shaderMode": 23,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/static/Chm_Explosion/003_Glow.json",
+      "sha256": "4d2acadbb8a2e0c4d97e7fc6578c8a69c7a73a71b26a300618e52d9549d6788d",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1
+    },
+    {
+      "group": "BombExplosion",
+      "name": "004_ShockWave",
+      "package": "Explosion",
+      "shaderMode": 24,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/static/Chm_Explosion/004_ShockWave.json",
+      "sha256": "3495ced775cf2b3699ddffad0667ea956f9d435c17c9a85285ac473a231d414e",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1
+    },
+    {
+      "group": "BombExplosion",
+      "name": "005_Spark_S",
+      "package": "Explosion",
+      "shaderMode": 25,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/static/Chm_Explosion/005_Spark_S.json",
+      "sha256": "13c5ff606868b7161b4766b83ef459064a65a1a8157fb2a417778d4315ddc871",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1
+    },
+    {
+      "group": "BombExplosion",
+      "name": "006_Spark_M",
+      "package": "Explosion",
+      "shaderMode": 26,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/static/Chm_Explosion/006_Spark_M.json",
+      "sha256": "323a5ea570b334e8648d89235bb145912c9e8fd70ab1a5163ce8d54e122a46b1",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1
+    },
+    {
+      "group": "BombExplosion",
+      "name": "007_Spike",
+      "package": "Explosion",
+      "shaderMode": 27,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/static/Chm_Explosion/007_Spike.json",
+      "sha256": "b990b681f29b02f5c2df53ec06cea8a13be298d2f8ddff78a6a586286eb35271",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1
+    },
+    {
+      "group": "BombExplosion",
+      "name": "008_Stone_M_Reflect",
+      "package": "Explosion",
+      "shaderMode": 28,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/static/Chm_Explosion/008_Stone_M_Reflect.json",
+      "sha256": "339609ccfdb4af1ed90ad4e630e66e096ce1b53fadf9f09dd53c6fc396bc3bcb",
+      "eventPosition": [
+        0,
+        0,
+        0
+      ],
+      "eventScale": 1
+    },
+    {
+      "group": "BombWarning",
+      "name": "000_Smoke_01",
+      "package": "BombFruit",
+      "shaderMode": 0,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/BombFruit/Wpn_ArrowCharge_Bomb_Complete_Smoke/000_Smoke_01.json",
+      "sha256": "6aeae6973a870bd4efedc1ffe555c3b1445e55d99c3e6ffb494d9975eee8e057",
+      "eventPosition": [
+        0,
+        0.235,
+        0
+      ],
+      "eventScale": 0.5
+    },
+    {
+      "group": "BombWarning",
+      "name": "000_Spike",
+      "package": "BombFruit",
+      "shaderMode": 1,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/BombFruit/Wpn_ArrowCharge_Bomb_Complete_Spark/000_Spike.json",
+      "sha256": "ec2d7bc8419e7586cd60ce69e1591cc6bdd5aac1e8a803010cb875eb18677530",
+      "eventPosition": [
+        0,
+        0.235,
+        0
+      ],
+      "eventScale": 0.5
+    },
+    {
+      "group": "BombWarning",
+      "name": "001_Spark",
+      "package": "BombFruit",
+      "shaderMode": 2,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/BombFruit/Wpn_ArrowCharge_Bomb_Complete_Spark/001_Spark.json",
+      "sha256": "e8770e0284952a995d10efc112d240eb6fd0875c28cfdbdb322c5768a9a375c3",
+      "eventPosition": [
+        0,
+        0.235,
+        0
+      ],
+      "eventScale": 0.5
+    },
+    {
+      "group": "BombWarning",
+      "name": "002_Glow_Near",
+      "package": "BombFruit",
+      "shaderMode": 3,
+      "json": "output/BattleRoyaleItems/Cues/Metadata/Emitters/BombFruit/Wpn_ArrowCharge_Bomb_Complete_Spark/002_Glow_Near.json",
+      "sha256": "02c2ab33fdad23f445f82534ebea9b592cb29bc469a853d44cf59a24ff78467e",
+      "eventPosition": [
+        0,
+        0.235,
+        0
+      ],
+      "eventScale": 0.5
+    }
+  ],
+  "meshes": [
+    {
+      "package": "SmokeBomb",
+      "id": 1646662213,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Geometry/SmokeBomb/1646662213.json",
+      "sha256": "337955158e72d7e3f5fceecbd52c349c8c1bae9d15fdaee7ae74734489f3470e"
+    },
+    {
+      "package": "SmokeBomb",
+      "id": 2166608823,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Geometry/SmokeBomb/2166608823.json",
+      "sha256": "99d5ae011951a48f7b5c27311ff518221179b8102874649fa02666928c2fb7b3"
+    },
+    {
+      "package": "SmokeBomb",
+      "id": 3019802122,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Geometry/SmokeBomb/3019802122.json",
+      "sha256": "316f74f1edb869e9149d0849412757cb34ccbf9d35b7379ae1fb71bac2c0214f"
+    },
+    {
+      "package": "SmokeBomb",
+      "id": 3136638972,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Geometry/SmokeBomb/3136638972.json",
+      "sha256": "b7615023fbb133ba77ccff3e16eca025ffb9d80e69aff0fdb5724341829a4c6a"
+    },
+    {
+      "package": "Explosion",
+      "id": 20326588,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Geometry/Explosion/20326588.json",
+      "sha256": "999fe682f1a4e9f907db82db7069e0fda4cc1fe74e1e592758c6b8cf4c437353"
+    },
+    {
+      "package": "Explosion",
+      "id": 20326589,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Geometry/Explosion/20326589.json",
+      "sha256": "85116a95b83565255c66a140a6c83fb0cf3d2fc51f8a748a0499dcc279c97b6e"
+    },
+    {
+      "package": "Explosion",
+      "id": 2133093413,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Geometry/Explosion/2133093413.json",
+      "sha256": "7fd61dd84a4b9fe0a4e569e5d3f7eb3d1011d3c70b5d3d5a7e97b908e5310901"
+    },
+    {
+      "package": "Explosion",
+      "id": 235546332,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Geometry/Explosion/235546332.json",
+      "sha256": "a2b4f9528b6278cf0ceb70657eab23b0729f7aa722dc0ada7a4644a2d5758fb0"
+    },
+    {
+      "package": "Explosion",
+      "id": 2604275948,
+      "json": "work/research/OriginalPlayerPresentation20261117/Effects/Geometry/Explosion/2604275948.json",
+      "sha256": "360fc79f569d4bfab724b80aff2b18abe3a024d187693a4ec500958879caa6a9"
+    }
+  ],
+  "sourceChain": {
+    "smoke": "SmokeFruit.AI OneShotCreateSmoke -> SmokeBomb_Smoke -> ELink Smoke/Chm_SmokeBomb_Smoke_LowCalc",
+    "bombWarning": "BombFruit.ELink Throw_Item Smoke/Spark children15..16 (Light child17 is IsParticleDraw0)",
+    "explosion": "BombFruit.ELink Display_Explosion -> Chm_Explosion"
+  },
+  "smokeDistribution": {
+    "NumSmoke": 10,
+    "SmokeDist": 6,
+    "distributionAlgorithm": "not decoded; prefab represents ONE source entity and does not imitate placement of ten"
+  },
+  "smokeDensityCurve": [
+    [
+      0,
+      0
+    ],
+    [
+      0.05,
+      0.32
+    ],
+    [
+      0.11,
+      0.54
+    ],
+    [
+      0.2,
+      0.72
+    ],
+    [
+      0.3,
+      0.84
+    ],
+    [
+      0.38,
+      0.9
+    ],
+    [
+      0.5,
+      0.94
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "limitations": [
+    "Source particle parameters/textures/primitive meshes and selected fragment operations are restored; Unity ParticleSystem is an adaptation, not native particle engine.",
+    "Original environment cubemap/light/fog/tonemap and full ELink SmokeDensity/ModelDisplayFlag drivers are not restored. Neutral lighting and steady-state density are explicit.",
+    "Emitter volume enums, particle random scheduling, air resistance and billboard velocity stretch are Unity adapters.",
+    "Explosion PointLight is original deferred-light draw path6, not a sprite; warning pointlight draw0/IsParticleDraw0 is retained only as metadata.",
+    "Source smoke scatter native algorithm and ExecuteSmoke density/wind lifecycle are unknown; BR gameplay radius/duration are separate.",
+    "Explosion mesh volume 3843044002 not present among G3PR primitive IDs; source ShapeInfo retained, renderer Smoke_L restored; spatial emission adapted."
+  ]
+}

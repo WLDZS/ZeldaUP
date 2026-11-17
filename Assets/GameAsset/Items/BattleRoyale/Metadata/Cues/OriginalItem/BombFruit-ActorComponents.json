@@ -1,0 +1,119 @@
+{
+  "source": "work/romfs/Pack/Actor/BombFruit.pack.zs",
+  "sourceSha256": "a1412eeb00c0da7601d7da659fa56803414adec3e14b800e06b75ea7c18215d0",
+  "members": {
+    "Component/ELink/BombFruit.engine__component__ELinkParam.bgyml": {
+      "sha256": "45fd464b991dc190f140ab3be1ef83be743b223b9abf5f9909060b5e99811c0d",
+      "value": {
+        "UserName": "BombFruit"
+      }
+    },
+    "Chemical/ElementParam/DefaultExplodeBlast.game__chm__ElementParam.bgyml": {
+      "sha256": "1e32a13c979012bb2de519ba3caf37230960362d1b2cd673491b9de7b4bbbb57",
+      "value": {
+        "AffectType": "Explosion",
+        "ElementType": "Blast",
+        "FireLevel": "StrongFire",
+        "Name": "【通常】爆発の爆風",
+        "Size": 15.0
+      }
+    },
+    "AI/AIInfo/BombFruit.engine__actor__AIInfo.bgyml": {
+      "sha256": "2b1bdf9ddfe759232f55d8cbea7d065daeab85814a2568796a8c742e46cdc603",
+      "value": {
+        "RootAIRef": "Work/AI/Root/BombFruit.root.ain"
+      }
+    },
+    "Component/ChemicalParam/BombFruit.game__component__ChemicalParam.bgyml": {
+      "sha256": "4bec0ed086eb5bec5309dc9cb9e3a5240d70f5feca3cc22741cd0b3632adb654",
+      "value": {
+        "Object": [
+          {
+            "AliasSensor": "",
+            "BoilingDuration": -1,
+            "CannotWetNaturally": false,
+            "ChemicalMaterial": "Work/Chemical/MaterialParam/BombFruit.game__chm__MaterialParam.gyml",
+            "DirectMass": 100.0,
+            "DirectVolume": 100.0,
+            "DisableInitialStateForAttach": false,
+            "FireProofDistance": 0.0,
+            "FixedBurningDuration": 1.0,
+            "IgnorePhysPause_ForLightRadiate": false,
+            "InitialBurn": false,
+            "InitialBurnBoosted": false,
+            "InitialDetonate": false,
+            "InitialElectrify": false,
+            "InitialIceMagic": false,
+            "InitialLightSource": false,
+            "InitialWaterMagic": false,
+            "InitialWetting": false,
+            "IsBurnoutPrevention": false,
+            "IsCreateTemperatureRB": false,
+            "IsElapseExtinguish": false,
+            "IsEnableFirstFrame": false,
+            "IsEquipmentAvoidLightningTarget": false,
+            "IsExternalTgt": false,
+            "IsIgnoreFarEnvWind": true,
+            "IsIndoorCheckActorPos": false,
+            "IsInnerAffect": false,
+            "IsLightRadiate": false,
+            "IsNPC": false,
+            "IsNotContactLifter": false,
+            "IsNotElectricWaterBallSource": false,
+            "IsNotUpdraftSource": false,
+            "IsOffensiveFired": false,
+            "IsRequestSmokePrepare": false,
+            "IsRigidDefault": true,
+            "IsSeparateObj": false,
+            "IsShootableCreatorOwner": false,
+            "IsSingleBurnEffect": false,
+            "IsSpecialSetting": false,
+            "IsSplitIce": false,
+            "IsStrongTerrorSource": false,
+            "IsSupressGrassIgnition": false,
+            "IsUseAliasSensor": false,
+            "IsUseMainRigidMass": true,
+            "IsUseMainRigidMassByVolume": true,
+            "IsUseMainRigidVolume": true,
+            "IsUseRigidVolume": true,
+            "LightRadiateDir": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 1.0
+            },
+            "LightRadiateLength": 125.0,
+            "LightRadiatePos": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "Name": "BombFruit",
+            "RequestDeathIfBurned": true,
+            "RequestDeathIfElectrified": false,
+            "RequestDeathIfExploded": true,
+            "RequestDeathIfFrozen": false,
+            "SpecifiedRigid": "AtkExplode",
+            "SpecifiedRigidSet": "Atk",
+            "WakeUp_IfWaterAmount": false,
+            "WindAffectType": "Default"
+          }
+        ]
+      }
+    },
+    "Component/DeathParam/ChemicalFruit.game__component__DeathParam.bgyml": {
+      "sha256": "f538c2fa34c2be796b097b103cbb825cd877083be162e44c75f2911ad0bf4cb7",
+      "value": {
+        "$parent": "Work/Component/DeathParam/Default.game__component__DeathParam.gyml",
+        "DeathProcedures": "Work/System/CombinationDataTableData/ChemicalFruit_game__death__DeathReasonProcedures.pp__CombinationDataTableData.gyml",
+        "IsAllowOverrideImaginaryActor": false
+      }
+    },
+    "Chemical/ElementParam/BombFruit_ExplodeBlast.game__chm__ElementParam.bgyml": {
+      "sha256": "06b510ef55ce02c2fda5adfa3c2d544d1b806cc5838d1d79b80ddfef95c359e4",
+      "value": {
+        "$parent": "Work/Chemical/ElementParam/DefaultExplodeBlast.game__chm__ElementParam.gyml",
+        "Name": "【爆発の実】爆発の爆風"
+      }
+    }
+  }
+}

@@ -34,6 +34,9 @@ public sealed class CameraProc : SystemBaseProc, IFrameUpdate
     /// <summary>水平移动参考；未绑定时朝 +Z，解除相机绑定后保留最后的水平视角。</summary>
     public Vector3 MovementForward => Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
 
+    /// <summary>材料投掷使用包含俯仰的瞄准方向，独立于水平移动参考。</summary>
+    public Vector3 AimForward => Quaternion.Euler(pitch, yaw, 0f) * Vector3.forward;
+
     public CameraProc(InputProc input) => this.input = input;
 
     /// <summary>绑定场景相机和环绕中心，设置初始视角。</summary>

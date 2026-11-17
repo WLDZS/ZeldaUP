@@ -1,0 +1,186 @@
+{
+  "source": "work/romfs/Pack/Actor/SmokeFruit.pack.zs",
+  "sourceSha256": "bd9e98a516220b861db3cc8d139ac7e1300fe4844f371c5c611406ae28ef1400",
+  "members": {
+    "Component/ELink/SmokeFruit.engine__component__ELinkParam.bgyml": {
+      "sha256": "8239c2ba22c03033c34ad0e19142a467b36c9f9e93835372cfceadcbb7ac8c99",
+      "value": {
+        "UserName": "SmokeFruit"
+      }
+    },
+    "AI/AIInfo/SmokeFruit.engine__actor__AIInfo.bgyml": {
+      "sha256": "7ea168a676ecf43c06dd98512d102dc1c481271ce618f8a6f8bb790e6e80fa86",
+      "value": {
+        "RootAIRef": "Work/AI/Root/SmokeFruit.root.ain"
+      }
+    },
+    "Component/DeathParam/ChemicalFruit.game__component__DeathParam.bgyml": {
+      "sha256": "f538c2fa34c2be796b097b103cbb825cd877083be162e44c75f2911ad0bf4cb7",
+      "value": {
+        "$parent": "Work/Component/DeathParam/Default.game__component__DeathParam.gyml",
+        "DeathProcedures": "Work/System/CombinationDataTableData/ChemicalFruit_game__death__DeathReasonProcedures.pp__CombinationDataTableData.gyml",
+        "IsAllowOverrideImaginaryActor": false
+      }
+    },
+    "Component/DeathParam/SmokeFruit.game__component__DeathParam.bgyml": {
+      "sha256": "309f7c70255c6661efc5cd10e83b7be047b1814cd69f62b37744cecb371d1607",
+      "value": {
+        "$parent": "Work/Component/DeathParam/ChemicalFruit.game__component__DeathParam.gyml",
+        "DeathProcedures": "Work/System/CombinationDataTableData/SmokeFruit__game__death__DeathReasonProcedures.pp__CombinationDataTableData.gyml"
+      }
+    },
+    "Component/ChemicalParam/ChemicalFruit.game__component__ChemicalParam.bgyml": {
+      "sha256": "b6c7cf762f054ae78c44bdb548d4924958b5f29a3261cbd3125d6291ff4c0610",
+      "value": {
+        "Object": [
+          {
+            "AliasSensor": "",
+            "BoilingDuration": -1,
+            "CannotWetNaturally": false,
+            "ChemicalMaterial": "Work/Chemical/MaterialParam/ChemicalFruit.game__chm__MaterialParam.gyml",
+            "DirectMass": 100.0,
+            "DirectVolume": 100.0,
+            "DisableInitialStateForAttach": false,
+            "FireProofDistance": 0.0,
+            "FixedBurningDuration": 60.0,
+            "IgnorePhysPause_ForLightRadiate": false,
+            "InitialBurn": false,
+            "InitialBurnBoosted": false,
+            "InitialDetonate": false,
+            "InitialElectrify": false,
+            "InitialIceMagic": false,
+            "InitialLightSource": false,
+            "InitialWaterMagic": false,
+            "InitialWetting": false,
+            "IsBurnoutPrevention": false,
+            "IsCreateTemperatureRB": false,
+            "IsElapseExtinguish": false,
+            "IsEnableFirstFrame": false,
+            "IsEquipmentAvoidLightningTarget": false,
+            "IsExternalTgt": false,
+            "IsIgnoreFarEnvWind": true,
+            "IsIndoorCheckActorPos": false,
+            "IsInnerAffect": false,
+            "IsLightRadiate": false,
+            "IsNPC": false,
+            "IsNotContactLifter": false,
+            "IsNotElectricWaterBallSource": false,
+            "IsNotUpdraftSource": false,
+            "IsOffensiveFired": false,
+            "IsRequestSmokePrepare": false,
+            "IsRigidDefault": true,
+            "IsSeparateObj": false,
+            "IsShootableCreatorOwner": false,
+            "IsSingleBurnEffect": false,
+            "IsSpecialSetting": false,
+            "IsSplitIce": false,
+            "IsStrongTerrorSource": false,
+            "IsSupressGrassIgnition": false,
+            "IsUseAliasSensor": false,
+            "IsUseMainRigidMass": true,
+            "IsUseMainRigidMassByVolume": true,
+            "IsUseMainRigidVolume": true,
+            "IsUseRigidVolume": true,
+            "LightRadiateDir": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 1.0
+            },
+            "LightRadiateLength": 125.0,
+            "LightRadiatePos": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "Name": "ケミカル実（耐火Lv1）",
+            "RequestDeathIfBurned": true,
+            "RequestDeathIfElectrified": false,
+            "RequestDeathIfExploded": true,
+            "RequestDeathIfFrozen": false,
+            "SpecifiedRigid": "",
+            "SpecifiedRigidSet": "",
+            "WakeUp_IfWaterAmount": false,
+            "WindAffectType": "Default"
+          }
+        ]
+      }
+    },
+    "Component/ChemicalParam/SmokeFruit.game__component__ChemicalParam.bgyml": {
+      "sha256": "767b391b35de2f8945c88c5d9f19ccee4a77977f4d7da5b7a93b29b7e5299619",
+      "value": {
+        "$parent": "Work/Component/ChemicalParam/ChemicalFruit.game__component__ChemicalParam.gyml",
+        "Object": [
+          {
+            "AliasSensor": "",
+            "BoilingDuration": -1,
+            "CannotWetNaturally": false,
+            "ChemicalMaterial": "Work/Chemical/MaterialParam/ChemicalFruit.game__chm__MaterialParam.gyml",
+            "DirectMass": 100.0,
+            "DirectVolume": 100.0,
+            "DisableInitialStateForAttach": false,
+            "FireProofDistance": 0.0,
+            "FixedBurningDuration": 60.0,
+            "IgnorePhysPause_ForLightRadiate": false,
+            "InitialBurn": false,
+            "InitialBurnBoosted": false,
+            "InitialDetonate": false,
+            "InitialElectrify": false,
+            "InitialIceMagic": false,
+            "InitialLightSource": false,
+            "InitialWaterMagic": false,
+            "InitialWetting": false,
+            "IsBurnoutPrevention": false,
+            "IsCreateTemperatureRB": false,
+            "IsElapseExtinguish": false,
+            "IsEnableFirstFrame": false,
+            "IsEquipmentAvoidLightningTarget": false,
+            "IsExternalTgt": false,
+            "IsIgnoreFarEnvWind": true,
+            "IsIndoorCheckActorPos": false,
+            "IsInnerAffect": false,
+            "IsLightRadiate": false,
+            "IsNPC": false,
+            "IsNotContactLifter": false,
+            "IsNotElectricWaterBallSource": false,
+            "IsNotUpdraftSource": false,
+            "IsOffensiveFired": false,
+            "IsRequestSmokePrepare": true,
+            "IsRigidDefault": true,
+            "IsSeparateObj": false,
+            "IsShootableCreatorOwner": false,
+            "IsSingleBurnEffect": false,
+            "IsSpecialSetting": false,
+            "IsSplitIce": false,
+            "IsStrongTerrorSource": false,
+            "IsSupressGrassIgnition": false,
+            "IsUseAliasSensor": false,
+            "IsUseMainRigidMass": true,
+            "IsUseMainRigidMassByVolume": true,
+            "IsUseMainRigidVolume": true,
+            "IsUseRigidVolume": true,
+            "LightRadiateDir": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 1.0
+            },
+            "LightRadiateLength": 125.0,
+            "LightRadiatePos": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "Name": "ケミカル実（耐火Lv1）",
+            "RequestDeathIfBurned": true,
+            "RequestDeathIfElectrified": false,
+            "RequestDeathIfExploded": true,
+            "RequestDeathIfFrozen": false,
+            "SpecifiedRigid": "",
+            "SpecifiedRigidSet": "",
+            "WakeUp_IfWaterAmount": false,
+            "WindAffectType": "Default"
+          }
+        ]
+      }
+    }
+  }
+}

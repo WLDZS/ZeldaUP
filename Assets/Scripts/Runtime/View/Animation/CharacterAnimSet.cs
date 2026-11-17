@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>角色共享的只读动画配置。状态与过渡由基础 Controller 定义，运行时进度由各个角色保存。</summary>
+/// <summary>角色共享动画配置；动作直接引用片段与混合配方，Controller 只保留移动与持武器姿态。</summary>
 [CreateAssetMenu(menuName = "Zelda/角色动画配置", fileName = "CharacterAnimSet")]
 public sealed class CharacterAnimSet : ScriptableObject
 {
     [Serializable]
     public struct ClipBinding
     {
-        [InspectorName("控制器原片段")]
+        [InspectorName("原始片段")]
         public AnimationClip Original;
         [InspectorName("替换片段"), Tooltip("为空时使用控制器原片段。")]
         public AnimationClip Replacement;
@@ -23,15 +23,35 @@ public sealed class CharacterAnimSet : ScriptableObject
     }
 
     [Serializable]
+    public struct MotionRecipe
+    {
+        public MotionNode[] Nodes;
+        public bool HasMotion => Nodes != null && Nodes.Length > 0;
+    }
+
+    [Serializable]
+    public struct MotionNode
+    {
+        public AnimationClip Clip;
+        public string BlendParameter;
+        public MotionChild[] Children;
+    }
+
+    [Serializable]
+    public struct MotionChild
+    {
+        public int Node;
+        public float Threshold;
+    }
+
+    [Serializable]
     public struct SkillAnimationBinding
     {
         [InspectorName("技能动画 Key")]
         public string Key;
-        [InspectorName("控制器状态完整路径")]
-        public string State;
-        [InspectorName("控制器原始片段"), Tooltip("与状态中的片段一致；如需替换，请修改上方动画槽位。")]
+        [InspectorName("动作片段"), Tooltip("由 AnimationKey 直接选择；如需替换，请修改上方动画槽位。")]
         public AnimationClip Clip;
-        [Min(0), InspectorName("控制器层")]
+        [Min(0), InspectorName("动作输出层")]
         public int Layer;
         [InspectorName("预览武器类型"), Tooltip("用于编辑器按同一武器层限制采样，运行时仍读取角色装备。")]
         public Zelda.Simulation.Configs.WeaponKind WeaponKind;
@@ -41,24 +61,24 @@ public sealed class CharacterAnimSet : ScriptableObject
         public float EntryBlendTime;
         [Min(0f), Tooltip("0沿用进入混合；用于移动变体独立的原始淡入窗口。")]
         public float MovingEntryBlendTime;
-        [InspectorName("退出时上身状态"), Tooltip("可选：退出全身状态时，将当前片段相位交给此上身状态完成过渡。")]
-        public string ExitUpperState;
-        [Min(0), InspectorName("退出时上身控制器层"), Tooltip("与退出时上身状态配对；未配置状态时保持0。")]
+        [InspectorName("退出时保留上身动作"), Tooltip("退出全身动作时，将当前片段相位交给退出上身层完成过渡。")]
+        public bool ExitUpperBody;
+        [Min(0), InspectorName("退出时上身输出层"), Tooltip("与退出时保留上身动作配对；未启用时保持0。")]
         public int ExitUpperLayer;
         [Tooltip("可选：上身技能覆盖指定层的默认技能权重；未列出的层保持默认值。")]
         public SkillLayerWeight[] LayerWeights;
         [InspectorName("循环播放"), Tooltip("按共享动画模块的循环相位播放，结束进度决定片段采样范围。")]
         public bool Loop;
-        [InspectorName("移动时状态路径"), Tooltip("可选：移动时使用同一技能相位播放的状态。")]
-        public string MovingState;
+        [InspectorName("移动时混合配方"), Tooltip("为空时沿用动作片段；节点0为根，只使用一维线性混合。")]
+        public MotionRecipe MovingMotion;
         [Min(0), InspectorName("移动时控制器层")]
         public int MovingLayer;
         [Min(0f), InspectorName("移动循环次数"), Tooltip("0沿用原相位；大于0时循环播放，并将技能相位乘此次数。")]
         public float MovingLoopCycles;
         [Range(0f, 1f), InspectorName("移动输入阈值"), Tooltip("0沿用原移动判定；大于0时按模拟输入幅度与移动模块历史判定。")]
         public float MovingInputThreshold;
-        [InspectorName("移动后停步状态"), Tooltip("可选：移动模块已经响应输入后，停步改用此状态，不重播起始动作。")]
-        public string AfterMovingState;
+        [InspectorName("移动后停步配方"), Tooltip("可选：移动模块已经响应输入后，停步改用此动作，不重播起始动作。")]
+        public MotionRecipe AfterMovingMotion;
         [Min(0f), InspectorName("停步循环次数")]
         public float AfterMovingLoopCycles;
     }
@@ -68,6 +88,9 @@ public sealed class CharacterAnimSet : ScriptableObject
     {
         [InspectorName("控制器层名称")]
         public string Layer;
+        public AvatarMask Mask;
+        public bool Additive;
+        [Min(0)] public int MotionLayer;
         [Range(0f, 1f), InspectorName("持武器权重")]
         public float HoldWeight;
         [Range(0f, 1f), InspectorName("技能权重")]
@@ -77,15 +100,25 @@ public sealed class CharacterAnimSet : ScriptableObject
     }
 
     [InspectorName("基础动画控制器")]
-    [Tooltip("使用 Animator Controller 定义状态、过渡和混合树；在下方替换各槽位的片段。")]
+    [Tooltip("只保存移动与持武器姿态的状态、混合树和分层；技能动作直接引用下方片段与混合配方。")]
     public RuntimeAnimatorController BaseController;
 
     [InspectorName("动画片段")]
     public ClipBinding[] Clips = Array.Empty<ClipBinding>();
 
     [InspectorName("技能动画")]
-    [Tooltip("技能逻辑中的 AnimationKey 对应控制器状态；片段替换仍由上方动画槽位处理。")]
+    [Tooltip("技能逻辑中的 AnimationKey 直接对应片段与可选混合配方，不创建 Animator 动作状态。")]
     public SkillAnimationBinding[] SkillAnimations = Array.Empty<SkillAnimationBinding>();
+
+    [Header("动作结束恢复状态")]
+    [InspectorName("地面待机状态完整路径")]
+    public string IdleState = "";
+    [InspectorName("地面移动状态完整路径")]
+    public string MovingState = "";
+    [InspectorName("空中上升状态完整路径")]
+    public string RisingState = "";
+    [InspectorName("空中下落状态完整路径")]
+    public string FallingState = "";
 
     // 提取的 FadeFrame/FadeIn 数据在 Unity 中的映射，不代表原版唯一的淡出秒数。
     [Header("技能与武器姿态")]
@@ -141,49 +174,52 @@ public sealed class CharacterAnimSet : ScriptableObject
     {
         if (BaseController == null || BaseController is AnimatorOverrideController)
             throw new InvalidOperationException($"动画配置 {name} 需要基础 Animator Controller，不能引用 Override Controller。");
+        if (string.IsNullOrWhiteSpace(IdleState) || string.IsNullOrWhiteSpace(MovingState)
+            || string.IsNullOrWhiteSpace(RisingState) || string.IsNullOrWhiteSpace(FallingState))
+            throw new InvalidOperationException($"动画配置 {name} 需要完整的地面待机、移动和空中上升、下落恢复状态。");
 
-        var controllerClips = new HashSet<AnimationClip>(BaseController.animationClips);
+        var referencedClips = GetReferencedClips();
         var configured = new HashSet<AnimationClip>();
-        if (controllerClips.Count == 0 || Clips == null)
+        if (referencedClips.Count == 0 || Clips == null)
             throw new InvalidOperationException($"动画配置 {name} 没有有效动画槽位，请同步控制器片段。");
         foreach (ClipBinding binding in Clips)
         {
-            if (binding.Original == null || !controllerClips.Contains(binding.Original)
+            if (binding.Original == null || !referencedClips.Contains(binding.Original)
                 || !configured.Add(binding.Original))
-                throw new InvalidOperationException($"动画配置 {name} 存在空、重复或不属于基础控制器的槽位，请同步控制器片段。");
+                throw new InvalidOperationException($"动画配置 {name} 存在空、重复或未被引用的槽位，请同步动画槽位。");
             AnimationClip clip = binding.Replacement != null ? binding.Replacement : binding.Original;
             if (clip.legacy)
                 throw new InvalidOperationException($"动画片段 {clip.name} 是 Legacy 动画，不能用于 Animator。");
         }
-        if (configured.Count != controllerClips.Count)
-            throw new InvalidOperationException($"动画配置 {name} 缺少控制器槽位，请同步控制器片段。");
+        if (configured.Count != referencedClips.Count)
+            throw new InvalidOperationException($"动画配置 {name} 缺少被引用的片段槽位，请同步动画槽位。");
 
         var skillKeys = new HashSet<string>(StringComparer.Ordinal);
         foreach (SkillAnimationBinding binding in SkillAnimations ?? Array.Empty<SkillAnimationBinding>())
         {
-            if (string.IsNullOrWhiteSpace(binding.Key) || string.IsNullOrWhiteSpace(binding.State)
-                || binding.Clip == null || !controllerClips.Contains(binding.Clip) || !skillKeys.Add(binding.Key)
+            if (string.IsNullOrWhiteSpace(binding.Key)
+                || binding.Clip == null || !skillKeys.Add(binding.Key)
                 || binding.Layer < 0 || binding.ClipEndNormalized < 0f || float.IsNaN(binding.ClipEndNormalized)
                 || float.IsInfinity(binding.ClipEndNormalized) || binding.ClipEndNormalized > 1f
                 || !NonNegative(binding.EntryBlendTime) || !NonNegative(binding.MovingEntryBlendTime) || !NonNegative(binding.MovingLoopCycles)
                 || !UnitWeight(binding.MovingInputThreshold) || !NonNegative(binding.AfterMovingLoopCycles))
                 throw new InvalidOperationException($"动画配置 {name} 的技能动画 Key、片段、控制器层或结束进度无效。");
 
-            if (!string.IsNullOrEmpty(binding.MovingState) && (string.IsNullOrWhiteSpace(binding.MovingState) || binding.MovingLayer < 0))
+            if (binding.MovingMotion.HasMotion && binding.MovingLayer < 0)
                 throw new InvalidOperationException($"动画配置 {name} 的移动技能状态或层无效。");
-            if (!string.IsNullOrEmpty(binding.AfterMovingState) && string.IsNullOrWhiteSpace(binding.AfterMovingState))
-                throw new InvalidOperationException($"动画配置 {name} 的移动后停步状态无效。");
-            if (string.IsNullOrEmpty(binding.ExitUpperState) ? binding.ExitUpperLayer != 0
-                : string.IsNullOrWhiteSpace(binding.ExitUpperState) || binding.ExitUpperLayer <= 0 || binding.Layer != 0)
+            ValidateMotion(binding.MovingMotion, binding.Key);
+            ValidateMotion(binding.AfterMovingMotion, binding.Key);
+            if (!binding.ExitUpperBody ? binding.ExitUpperLayer != 0
+                : binding.ExitUpperLayer <= 0 || binding.Layer != 0)
                 throw new InvalidOperationException($"动画配置 {name} 的退出上身状态与层必须配对，且源技能必须在基础层。");
-            if (binding.Loop && (Array.Find(Clips, slot => slot.Original == binding.Clip).Replacement ?? binding.Clip).length <= 0f)
+            if (binding.Loop && ResolveClip(binding.Clip).length <= 0f)
                 throw new InvalidOperationException($"动画配置 {name} 的循环技能片段长度必须大于零。");
         }
 
         var weaponLayers = new HashSet<string>(StringComparer.Ordinal);
         foreach (WeaponLayerWeight layer in WeaponLayerWeights ?? Array.Empty<WeaponLayerWeight>())
         {
-            if (string.IsNullOrWhiteSpace(layer.Layer) || !weaponLayers.Add(layer.Layer)
+            if (string.IsNullOrWhiteSpace(layer.Layer) || !weaponLayers.Add(layer.Layer) || layer.Mask == null || layer.MotionLayer < 0
                 || !UnitWeight(layer.HoldWeight) || !UnitWeight(layer.SkillWeight))
                 throw new InvalidOperationException($"动画配置 {name} 的武器层名称或权重无效。");
             foreach (var kind in layer.Kinds ?? Array.Empty<Zelda.Simulation.Configs.WeaponKind>())
@@ -225,10 +261,64 @@ public sealed class CharacterAnimSet : ScriptableObject
     {
         Validate();
         var result = new List<KeyValuePair<AnimationClip, AnimationClip>>(Clips.Length);
+        var controllerClips = new HashSet<AnimationClip>(BaseController.animationClips);
         foreach (ClipBinding binding in Clips)
-            result.Add(new KeyValuePair<AnimationClip, AnimationClip>(binding.Original,
-                binding.Replacement != null ? binding.Replacement : binding.Original));
+            if (controllerClips.Contains(binding.Original))
+                result.Add(new KeyValuePair<AnimationClip, AnimationClip>(binding.Original,
+                    binding.Replacement != null ? binding.Replacement : binding.Original));
         return result;
+    }
+
+    public AnimationClip ResolveClip(AnimationClip clip)
+    {
+        foreach (ClipBinding binding in Clips)
+            if (binding.Original == clip) return binding.Replacement != null ? binding.Replacement : clip;
+        return clip;
+    }
+
+    public HashSet<AnimationClip> GetReferencedClips()
+    {
+        var result = new HashSet<AnimationClip>();
+        if (BaseController != null) result.UnionWith(BaseController.animationClips);
+        foreach (var binding in SkillAnimations ?? Array.Empty<SkillAnimationBinding>())
+        {
+            if (binding.Clip != null) result.Add(binding.Clip);
+            Add(binding.MovingMotion);
+            Add(binding.AfterMovingMotion);
+        }
+        return result;
+
+        void Add(MotionRecipe recipe)
+        {
+            foreach (var node in recipe.Nodes ?? Array.Empty<MotionNode>())
+                if (node.Clip != null) result.Add(node.Clip);
+        }
+    }
+
+    private void ValidateMotion(MotionRecipe recipe, string key)
+    {
+        if (!recipe.HasMotion) return;
+        for (int i = 0; i < recipe.Nodes.Length; i++)
+        {
+            var node = recipe.Nodes[i];
+            if (node.Clip != null)
+            {
+                if (!string.IsNullOrEmpty(node.BlendParameter) || (node.Children != null && node.Children.Length > 0))
+                    throw new InvalidOperationException($"动画配置 {name} 的片段节点不能同时配置混合：{key}。");
+                continue;
+            }
+            if ((node.BlendParameter != "SkillMoveAmount" && node.BlendParameter != "SkillMoveAngle" && node.BlendParameter != "WeaponMoveAmount")
+                || node.Children == null || node.Children.Length < 2)
+                throw new InvalidOperationException($"动画配置 {name} 的一维混合参数或子节点无效：{key}。");
+            float previous = float.NegativeInfinity;
+            foreach (var child in node.Children)
+            {
+                if (child.Node <= i || child.Node >= recipe.Nodes.Length || float.IsNaN(child.Threshold)
+                    || float.IsInfinity(child.Threshold) || child.Threshold <= previous)
+                    throw new InvalidOperationException($"动画配置 {name} 的混合节点索引或阈值无效：{key}。");
+                previous = child.Threshold;
+            }
+        }
     }
 
     private static bool NonNegative(float value) => !float.IsNaN(value) && !float.IsInfinity(value) && value >= 0f;

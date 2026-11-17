@@ -32,6 +32,7 @@ public struct MovementTakeoffCue
 /// <summary>按显示中的移动状态和动画相位播放本地步伐、起跳与落地提示。</summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(ActorCueView))]
+[RequireComponent(typeof(PlayerAnimView))]
 [DefaultExecutionOrder(210)]
 public sealed class MovementCueView : ActorView, IResettableActorView, IDisposable
 {
@@ -42,6 +43,7 @@ public sealed class MovementCueView : ActorView, IResettableActorView, IDisposab
     [SerializeField] private MovementTakeoffCue[] takeoffCues = Array.Empty<MovementTakeoffCue>();
 
     private ActorCueView cues;
+    private PlayerAnimView animationView;
     private PlayerMoveComp movement;
     private int[] stateHashes = Array.Empty<int>();
     private bool ready, hasGrounded, wasGrounded, hasAnimation;
@@ -69,6 +71,7 @@ public sealed class MovementCueView : ActorView, IResettableActorView, IDisposab
     {
         ready = false;
         cues = GetComponent<ActorCueView>();
+        animationView = GetComponent<PlayerAnimView>();
         movement = actor.Components.Get<PlayerMoveComp>();
         ValidateConfiguration();
         ResetPresentation();
@@ -78,13 +81,13 @@ public sealed class MovementCueView : ActorView, IResettableActorView, IDisposab
 
     private void ValidateConfiguration()
     {
-        if (animator == null || animator.runtimeAnimatorController == null || cues.Library == null || movement == null)
+        if (animator == null || animationView == null || cues.Library == null || movement == null)
             throw new InvalidOperationException("移动提示需要 Animator、表现资源库和 PlayerMoveComp。");
         stateHashes = new int[steps.Length];
         for (int i = 0; i < steps.Length; i++)
         {
             MovementStepBinding step = steps[i];
-            if (string.IsNullOrWhiteSpace(step.State) || !animator.HasState(0, Animator.StringToHash(step.State)))
+            if (string.IsNullOrWhiteSpace(step.State) || !animationView.HasLocomotionState(Animator.StringToHash(step.State)))
                 throw new InvalidOperationException("移动提示的基础层状态不存在：" + step.State);
             if (float.IsNaN(step.Phase) || step.Phase < 0f || step.Phase >= 1f)
                 throw new InvalidOperationException("移动步伐相位必须在 [0, 1) 内。");
@@ -124,7 +127,8 @@ public sealed class MovementCueView : ActorView, IResettableActorView, IDisposab
             : new Vector3(movement.Velocity.X.ToFloat(), movement.Velocity.Y.ToFloat(), movement.Velocity.Z.ToFloat());
         bool grounded = Timeline != null ? Timeline.Current.IsGrounded : movement.IsGrounded;
         bool launched = Timeline != null ? Timeline.Current.IsLaunched : movement.IsLaunched;
-        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        var locomotion = animationView.AnimationPlayer.LocomotionController;
+        AnimatorStateInfo state = locomotion.GetCurrentAnimatorStateInfo(0);
         float previous = previousTime;
         bool sameState = hasAnimation && previousState == state.fullPathHash;
         bool rewound = sameState && state.normalizedTime < previous;
@@ -149,8 +153,8 @@ public sealed class MovementCueView : ActorView, IResettableActorView, IDisposab
         hasAnimation = true;
         // 跳帧超过一个循环时只建立新基线，避免恢复显示后补播历史脚步。
         if (!sameState || rewound || previousTime - previous > 1f
-            || !grounded || speed <= .01f) return;
-        if (animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).fullPathHash != state.fullPathHash) return;
+            || !grounded || speed <= .01f || animationView.AnimationPlayer.IsFullBodyPlaying) return;
+        if (locomotion.IsInTransition(0) && locomotion.GetNextAnimatorStateInfo(0).fullPathHash != state.fullPathHash) return;
         for (int i = 0; i < steps.Length; i++)
         {
             if (stateHashes[i] != state.fullPathHash) continue;

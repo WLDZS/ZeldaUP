@@ -1,0 +1,23 @@
+{
+  "source": "work/romfs/System/CombinationDataTableData/ChemicalFruit_game__death__DeathReasonProcedures.pp__CombinationDataTableData.bgyml",
+  "sourceSha256": "b88947798345fcb7863da39a97add6a68fc46f5f49838f34b33eab58c65a67d2",
+  "value": {
+    "$parent": "Work/System/CombinationDataTableData/ChemicalChuchuJelly_game__death__DeathReasonProcedures.pp__CombinationDataTableData.gyml",
+    "CellList": {
+      "Burned___Data": {
+        "$type": "game__death__DeathReasonProceduresCell",
+        "IsDropItem": false,
+        "IsWaitForSignal": true
+      },
+      "Electrified___Data": {
+        "$type": "game__death__DeathReasonProceduresCell",
+        "IsIgnoreThisDeathReason": true
+      },
+      "Frozen___Data": {
+        "$type": "game__death__DeathReasonProceduresCell",
+        "IsIgnoreThisDeathReason": true
+      }
+    },
+    "TableType": "Work/System/CombinationDataTable/game__death__DeathReasonProcedures.pp__CombinationDataTable.gyml"
+  }
+}

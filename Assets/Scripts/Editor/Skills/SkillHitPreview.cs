@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
-using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
@@ -401,10 +400,8 @@ namespace Zelda.Editor.Skills
                 if (animator == null || !binding.HasValue || binding.Value.Clip == null) Status = "动画绑定或片段不存在。";
                 else
                 {
-                    var b = binding.Value; AnimationClip clip = b.Clip;
+                    var b = binding.Value; AnimationClip clip = selectedSet.ResolveClip(b.Clip);
                     previewKind = b.WeaponKind;
-                    foreach (var slot in selectedSet.Clips ?? Array.Empty<CharacterAnimSet.ClipBinding>())
-                        if (slot.Original == clip && slot.Replacement != null) { clip = slot.Replacement; break; }
                     int sampleTick = skill.WaitForGrounded || module.AnimationLoopTicks > 0
                         ? Math.Min(poseTick, skill.DurationTicks - 1) : poseTick;
                     int localTick = sampleTick - module.StartTick;
@@ -509,45 +506,33 @@ namespace Zelda.Editor.Skills
             CharacterAnimSet.SkillLayerWeight[] overrides, AnimationClip clip, float time)
         {
             if (profile.ReferenceClip == null) { Status = "上身动画需要配置参考动画作为固定底层。"; return; }
-            var controller = set.BaseController as AnimatorController;
-            if (controller == null || skillLayer >= controller.layers.Length)
-            { Status = "上身动画的控制器或层不存在。"; return; }
-            var layers = controller.layers;
-            var matching = new List<int>();
-            for (int i = 1; i < layers.Length; i++)
-            {
-                if (i != skillLayer && layers[i].syncedLayerIndex != skillLayer) continue;
-                var configured = (set.WeaponLayerWeights ?? Array.Empty<CharacterAnimSet.WeaponLayerWeight>())
-                    .FirstOrDefault(w => w.Layer == layers[i].name);
-                if (configured.Kinds is { Length: > 0 } kinds && Array.IndexOf(kinds, kind) < 0) continue;
-                matching.Add(i);
-            }
-            if (matching.Any(i => layers[i].avatarMask == null))
+            var matching = (set.WeaponLayerWeights ?? Array.Empty<CharacterAnimSet.WeaponLayerWeight>())
+                .Where(layer => layer.MotionLayer == skillLayer
+                    && (layer.Kinds == null || layer.Kinds.Length == 0 || Array.IndexOf(layer.Kinds, kind) >= 0)).ToArray();
+            if (matching.Length == 0 || matching.Any(layer => layer.Mask == null))
             { Status = "上身动画层缺少 Avatar Mask，无法烘焙。"; return; }
             var graph = PlayableGraph.Create("SkillPreviewUpperBody");
             try
             {
                 graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
-                var mixer = AnimationLayerMixerPlayable.Create(graph, matching.Count + 1);
+                var mixer = AnimationLayerMixerPlayable.Create(graph, matching.Length + 1);
                 var reference = AnimationClipPlayable.Create(graph, profile.ReferenceClip);
                 reference.SetTime(Mathf.Clamp01(profile.ReferencePhase) * profile.ReferenceClip.length);
                 reference.SetSpeed(0);
                 graph.Connect(reference, 0, mixer, 0);
                 mixer.SetInputWeight(0, 1);
-                for (int i = 0; i < matching.Count; i++)
+                for (int i = 0; i < matching.Length; i++)
                 {
-                    int index = matching[i];
+                    var layer = matching[i];
                     var upper = AnimationClipPlayable.Create(graph, clip);
                     upper.SetTime(time); upper.SetSpeed(0);
                     graph.Connect(upper, 0, mixer, i + 1);
-                    var configured = (set.WeaponLayerWeights ?? Array.Empty<CharacterAnimSet.WeaponLayerWeight>())
-                        .Where(w => w.Layer == layers[index].name).ToArray();
-                    float weight = configured.Length > 0 ? configured[0].SkillWeight : layers[index].defaultWeight;
+                    float weight = layer.SkillWeight;
                     foreach (var value in overrides ?? Array.Empty<CharacterAnimSet.SkillLayerWeight>())
-                        if (value.Layer == layers[index].name) { weight = value.Weight; break; }
+                        if (value.Layer == layer.Layer) { weight = value.Weight; break; }
                     mixer.SetInputWeight(i + 1, weight);
-                    mixer.SetLayerMaskFromAvatarMask((uint)(i + 1), layers[index].avatarMask);
-                    mixer.SetLayerAdditive((uint)(i + 1), layers[index].blendingMode == AnimatorLayerBlendingMode.Additive);
+                    mixer.SetLayerMaskFromAvatarMask((uint)(i + 1), layer.Mask);
+                    mixer.SetLayerAdditive((uint)(i + 1), layer.Additive);
                 }
                 var output = AnimationPlayableOutput.Create(graph, "SkillPreview", animator);
                 output.SetSourcePlayable(mixer);

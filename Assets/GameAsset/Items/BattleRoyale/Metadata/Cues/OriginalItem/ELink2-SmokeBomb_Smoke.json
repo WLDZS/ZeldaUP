@@ -1,0 +1,139 @@
+{
+  "source": "output/BattleRoyaleItems/Cues/Sources/ELink2/elink2.Product.100.belnk",
+  "sourceSha256": "d35954ecf58b8825243473f873b992c3c11ed1b9840e23e297841a5533dbe077",
+  "user": {
+    "name": "SmokeBomb_Smoke",
+    "crc32": "0xdfff75c6",
+    "fileOffset": 2354632,
+    "counts": {
+      "calls": 3,
+      "assets": 3,
+      "slots": 0,
+      "actions": 0,
+      "actionTriggers": 0,
+      "properties": 0,
+      "propertyTriggers": 0,
+      "alwaysTriggers": 1
+    },
+    "localProperties": [
+      "SmokeDensity"
+    ],
+    "params": {
+      "leafType": 0,
+      "scrabuildType": 2,
+      "scrabuildOffsetX": 0.0,
+      "scrabuildOffsetY": 0.0,
+      "scrabuildOffsetZ": 0.0,
+      "disableEmitOnPouch": true,
+      "footType": 0,
+      "AlwaysDisplayDistance": 0.0,
+      "UseCameraDistanceXZ": false
+    },
+    "callTables": [
+      {
+        "index": 0,
+        "key": "Smoke",
+        "guid": "0x459a99ed",
+        "keyHash": "0x8887c67e",
+        "assetIndex": 0,
+        "flags": 0,
+        "emitCount": 1,
+        "parentIndex": -1,
+        "fileOffset": 2354740,
+        "conditionOffset": 4294967295,
+        "kind": "asset",
+        "params": {
+          "AssetName": "Smoke",
+          "RuntimeAssetName": "Chm_SmokeBomb_Smoke_LowCalc",
+          "Matrix": 2,
+          "Scale": 1.5,
+          "Alpha": {
+            "referenceType": "curve",
+            "index": 239,
+            "property": "SmokeDensity",
+            "isGlobal": false,
+            "curveType": 0,
+            "updateType": 0,
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.05000000074505806,
+                0.3199999928474426
+              ],
+              [
+                0.10999999940395355,
+                0.5400000214576721
+              ],
+              [
+                0.20000000298023224,
+                0.7200000286102295
+              ],
+              [
+                0.30000001192092896,
+                0.8399999737739563
+              ],
+              [
+                0.3799999952316284,
+                0.8999999761581421
+              ],
+              [
+                0.5,
+                0.9399999976158142
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          "BitFlag": 2
+        }
+      },
+      {
+        "index": 1,
+        "key": "Death_Burned",
+        "guid": "0xa8d5ee6a",
+        "keyHash": "0x8e42df1b",
+        "assetIndex": 1,
+        "flags": 0,
+        "emitCount": 1,
+        "parentIndex": -1,
+        "fileOffset": 2354788,
+        "conditionOffset": 4294967295,
+        "kind": "asset",
+        "params": {
+          "AssetName": "Death_Burned",
+          "RuntimeAssetName": "Chm_BurnedOut",
+          "Matrix": 0
+        }
+      },
+      {
+        "index": 2,
+        "key": "Death_Transform",
+        "guid": "0xad9dacb9",
+        "keyHash": "0xda41f8f5",
+        "assetIndex": 2,
+        "flags": 0,
+        "emitCount": 1,
+        "parentIndex": -1,
+        "fileOffset": 2354836,
+        "conditionOffset": 4294967295,
+        "kind": "asset",
+        "params": {
+          "AssetName": "Death_Transform",
+          "RuntimeAssetName": "Chemical_BurnedChange",
+          "Matrix": 0
+        }
+      }
+    ],
+    "actionSlots": [],
+    "properties": [],
+    "alwaysTriggerTableOffset": 2354884
+  },
+  "limits": [
+    "Static actor and XLink declarations, no original-game execution."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "editModeOnly": true,
+  "rendered": false,
+  "runtimeVerified": false,
+  "audio": [
+    {
+      "key": "supply.meat",
+      "path": "Assets/GameAsset/Items/BattleRoyale/Audio/Pl_Eating_L00.wav",
+      "samples": 38375,
+      "frequency": 48000,
+      "channels": 1
+    },
+    {
+      "key": "supply.stamina",
+      "path": "Assets/GameAsset/Items/BattleRoyale/Audio/Pl_Eating_S00.wav",
+      "samples": 18566,
+      "frequency": 48000,
+      "channels": 1
+    },
+    {
+      "key": "smoke.burst",
+      "path": "Assets/GameAsset/Items/BattleRoyale/Audio/Chemical_Smoke_Huge.wav",
+      "samples": 69082,
+      "frequency": 48000,
+      "channels": 1
+    },
+    {
+      "key": "bomb.warning",
+      "path": "Assets/GameAsset/Items/BattleRoyale/Audio/BombArrow_Charge_Complete_loop_no_intro.wav",
+      "samples": 27741,
+      "frequency": 48000,
+      "channels": 1
+    },
+    {
+      "key": "bomb.explosion",
+      "path": "Assets/GameAsset/Items/BattleRoyale/Audio/SE_BM_EXPLODE.wav",
+      "samples": 150336,
+      "frequency": 48000,
+      "channels": 1
+    }
+  ],
+  "cueLibrary": "Assets/GameAsset/Items/BattleRoyale/BattleRoyaleCueLibrary.asset",
+  "smoke": {
+    "path": "Assets/GameAsset/Items/BattleRoyale/Effects/Prefabs/SmokeCloud.prefab",
+    "systems": 5,
+    "visible": 5,
+    "meshes": 5,
+    "clock": true
+  },
+  "explosion": {
+    "path": "Assets/GameAsset/Items/BattleRoyale/Effects/Prefabs/BombExplosion.prefab",
+    "systems": 9,
+    "visible": 8,
+    "meshes": 5,
+    "clock": true
+  },
+  "warning": {
+    "path": "Assets/GameAsset/Items/BattleRoyale/Effects/Prefabs/BombWarning.prefab",
+    "systems": 4,
+    "visible": 4,
+    "meshes": 0,
+    "clock": true
+  },
+  "textures": 28,
+  "meshes": 9,
+  "stepsPerSecond": 30.0,
+  "unitsToMeters": 1.0,
+  "sourceChain": {
+    "smoke": "SmokeFruit.AI OneShotCreateSmoke -> SmokeBomb_Smoke -> ELink Smoke/Chm_SmokeBomb_Smoke_LowCalc",
+    "bombWarning": "BombFruit.ELink Throw_Item Smoke/Spark children15..16 (Light child17 is IsParticleDraw0)",
+    "explosion": "BombFruit.ELink Display_Explosion -> Chm_Explosion"
+  },
+  "smokeDistribution": {
+    "NumSmoke": 10,
+    "SmokeDist": 6,
+    "distributionAlgorithm": "not decoded; prefab represents ONE source entity and does not imitate placement of ten"
+  },
+  "limitations": [
+    "Source particle parameters/textures/primitive meshes and selected fragment operations are restored; Unity ParticleSystem is an adaptation, not native particle engine.",
+    "Original environment cubemap/light/fog/tonemap and full ELink SmokeDensity/ModelDisplayFlag drivers are not restored. Neutral lighting and steady-state density are explicit.",
+    "Emitter volume enums, particle random scheduling, air resistance and billboard velocity stretch are Unity adapters.",
+    "Explosion PointLight is original deferred-light draw path6, not a sprite; warning pointlight draw0/IsParticleDraw0 is retained only as metadata.",
+    "Source smoke scatter native algorithm and ExecuteSmoke density/wind lifecycle are unknown; BR gameplay radius/duration are separate.",
+    "Explosion mesh volume 3843044002 not present among G3PR primitive IDs; source ShapeInfo retained, renderer Smoke_L restored; spatial emission adapted."
+  ],
+  "adaptation": "原始纹理 RGBA、primitive 顶点/UV/Alpha、HDR 双色曲线、尺寸/寿命和事件比例进入运行资源；源 shader 核心公式按保留译码适配。原生环境、密度驱动、随机/体积/速度拉伸和全部着色程序未完整闭合；未声称原版像素一致。"
+}

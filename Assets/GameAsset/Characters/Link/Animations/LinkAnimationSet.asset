@@ -28,6 +28,10 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 089858b04505e47b48fa5396b27f4ef4, type: 2}
   - Original: {fileID: 7400000, guid: ebe9a5a12afd6458c9961e7584744109, type: 2}
     Replacement: {fileID: 7400000, guid: ebe9a5a12afd6458c9961e7584744109, type: 2}
+  - Original: {fileID: 7400000, guid: 50058469cc3934f19be1a0d7dbce6a81, type: 2}
+    Replacement: {fileID: 7400000, guid: 50058469cc3934f19be1a0d7dbce6a81, type: 2}
+  - Original: {fileID: 7400000, guid: 6397ffb75bdc64c73bfa88f84c4ad570, type: 2}
+    Replacement: {fileID: 7400000, guid: 6397ffb75bdc64c73bfa88f84c4ad570, type: 2}
   - Original: {fileID: 7400000, guid: ade120a65c03642b6956d42fe7d77aa8, type: 2}
     Replacement: {fileID: 7400000, guid: ade120a65c03642b6956d42fe7d77aa8, type: 2}
   - Original: {fileID: 7400000, guid: d4886557ddff049498daae5552147f9f, type: 2}
@@ -216,104 +220,108 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 5b25181b7a72f49f09163660891bf761, type: 2}
   SkillAnimations:
   - Key: sword_attack_01
-    State: Base Layer.Skill_sword_attack_01
     Clip: {fileID: 7400000, guid: e229dd767ed2c45aa8ebbaeb39d72b44, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_attack_02
-    State: Base Layer.Skill_sword_attack_02
     Clip: {fileID: 7400000, guid: 479d8118f4a0e4ddba994e11abd13e3d, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_attack_03
-    State: Base Layer.Skill_sword_attack_03
     Clip: {fileID: 7400000, guid: 089858b04505e47b48fa5396b27f4ef4, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_attack_04
-    State: Base Layer.Skill_sword_attack_04
     Clip: {fileID: 7400000, guid: ebe9a5a12afd6458c9961e7584744109, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_attack_run
-    State: Base Layer.Skill_sword_attack_run
     Clip: {fileID: 7400000, guid: 9b505e82f85eb40ae931224dda069ac1, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_draw
-    State: Base Layer.Skill_sword_draw
     Clip: {fileID: 7400000, guid: 73683308a3c2241f982d786bd79c6e5b, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0.2
-    ExitUpperState: WeaponDrawUpper.Exit_sword_draw
+    ExitUpperBody: 1
     ExitUpperLayer: 5
     LayerWeights:
     - Layer: WeaponUpper
@@ -327,21 +335,35 @@ MonoBehaviour:
     - Layer: WeaponDrawUpper
       Weight: 1
     Loop: 0
-    MovingState: WeaponDrawUpper.Skill_sword_draw_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: WeaponMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.5
+        - Node: 2
+          Threshold: 0.99
+      - Clip: {fileID: 7400000, guid: 73683308a3c2241f982d786bd79c6e5b, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: d0c77b82fb7844ee99eb6688ef9888eb, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 5
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_draw_run
-    State: Base Layer.Skill_sword_draw_run
     Clip: {fileID: 7400000, guid: 73683308a3c2241f982d786bd79c6e5b, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0.2
-    ExitUpperState: WeaponDrawUpper.Exit_sword_draw_run
+    ExitUpperBody: 1
     ExitUpperLayer: 5
     LayerWeights:
     - Layer: WeaponUpper
@@ -355,291 +377,519 @@ MonoBehaviour:
     - Layer: WeaponDrawUpper
       Weight: 1
     Loop: 0
-    MovingState: WeaponDrawUpper.Skill_sword_draw_run_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: WeaponMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.5
+        - Node: 2
+          Threshold: 0.99
+      - Clip: {fileID: 7400000, guid: 73683308a3c2241f982d786bd79c6e5b, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: d0c77b82fb7844ee99eb6688ef9888eb, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 5
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_sheath_run
-    State: WeaponUpper.Skill_sword_sheath_run
     Clip: {fileID: 7400000, guid: b28fb9cac63434c4d829c94a90e0fad9, type: 2}
     Layer: 1
     WeaponKind: 0
     ClipEndNormalized: 0.5416667
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: damage_small_front
-    State: Base Layer.Skill_damage_small_front
     Clip: {fileID: 7400000, guid: 982dbffa13f254c0d96ab23e3bbc285c, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: damage_large_front
-    State: Base Layer.Skill_damage_large_front
     Clip: {fileID: 7400000, guid: 63705f86f3dd245268f08e034351ab90, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.08
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: damage_getup_front
-    State: Base Layer.Skill_damage_getup_front
     Clip: {fileID: 7400000, guid: 53cefaec2d9dd4e61851e1e767a40ea3, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.12
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_charge_start
-    State: Base Layer.Skill_sword_charge_start
     Clip: {fileID: 7400000, guid: 31943ef2ad7a3422585bb8557247e36b, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: Base Layer.Skill_sword_charge_start_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 8516315906fc947aabc6a3c2be91be53, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: 67f8a32e8d0c1432d8b224bd5e867fe0, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 1ce174a4fcf204f088774f3d27c4a8d9, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 40b64e25dd2f94916a24efc6274ff75e, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 17b292537bace4fef9c3b2c189dcb28d, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 67f8a32e8d0c1432d8b224bd5e867fe0, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 3
     MovingInputThreshold: 0.05
-    AfterMovingState: Base Layer.Skill_sword_charge_start_AfterMove
+    AfterMovingMotion:
+      Nodes:
+      - Clip: {fileID: 7400000, guid: 2930fe3a194d34e11af2d024bef14bef, type: 2}
+        BlendParameter: 
+        Children: []
     AfterMovingLoopCycles: 0.75
   - Key: sword_charge_wait
-    State: Base Layer.Skill_sword_charge_wait
     Clip: {fileID: 7400000, guid: 2930fe3a194d34e11af2d024bef14bef, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
-    MovingState: Base Layer.Skill_sword_charge_wait_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 8516315906fc947aabc6a3c2be91be53, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: 67f8a32e8d0c1432d8b224bd5e867fe0, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 1ce174a4fcf204f088774f3d27c4a8d9, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 40b64e25dd2f94916a24efc6274ff75e, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 17b292537bace4fef9c3b2c189dcb28d, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 67f8a32e8d0c1432d8b224bd5e867fe0, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 4
     MovingInputThreshold: 0.05
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_charge_release
-    State: Base Layer.Skill_sword_charge_release
     Clip: {fileID: 7400000, guid: 834838603d3bb42cda2002754ab281da, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.08
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_jump_start
-    State: Base Layer.Skill_sword_jump_start
     Clip: {fileID: 7400000, guid: 014fa8429b7e147ef885f7d03ea7e96d, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.033333335
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_jump_dive
-    State: Base Layer.Skill_sword_jump_dive
     Clip: {fileID: 7400000, guid: 747bef03dce2d45d9be462ec46eaeab0, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_jump_loop
-    State: Base Layer.Skill_sword_jump_loop
     Clip: {fileID: 7400000, guid: ce054dab6092646078792d9421211dbe, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_jump_land
-    State: Base Layer.Skill_sword_jump_land
     Clip: {fileID: 7400000, guid: 6a41e4964f3df44ea9918394915380c8, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_charge_start_left
-    State: Base Layer.Skill_sword_charge_start_left
     Clip: {fileID: 7400000, guid: 97e054069a0224e8cb21a1f012423d6a, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: Base Layer.Skill_sword_charge_start_left_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 4e4abc191ff7c4464b6bb44926517aeb, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: dc41ab8b130d24a23b94b800dd5135fd, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: f145142b40fb94cbfb52c0535da7f2b3, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: dd53fe7f8bcc24d678cb2715b6b4163b, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: ec8384bb7cd0549cc872b6224661a0b2, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: dc41ab8b130d24a23b94b800dd5135fd, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 3
     MovingInputThreshold: 0.05
-    AfterMovingState: Base Layer.Skill_sword_charge_start_left_AfterMove
+    AfterMovingMotion:
+      Nodes:
+      - Clip: {fileID: 7400000, guid: abc318e72df6a4fb3a594e002ef4513d, type: 2}
+        BlendParameter: 
+        Children: []
     AfterMovingLoopCycles: 0.75
   - Key: sword_charge_start_s3
-    State: Base Layer.Skill_sword_charge_start_s3
     Clip: {fileID: 7400000, guid: 2e60576a407ff4404a40cb39ea8eac7c, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: Base Layer.Skill_sword_charge_start_s3_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 8516315906fc947aabc6a3c2be91be53, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: 67f8a32e8d0c1432d8b224bd5e867fe0, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 1ce174a4fcf204f088774f3d27c4a8d9, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 40b64e25dd2f94916a24efc6274ff75e, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 17b292537bace4fef9c3b2c189dcb28d, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 67f8a32e8d0c1432d8b224bd5e867fe0, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 3
     MovingInputThreshold: 0.05
-    AfterMovingState: Base Layer.Skill_sword_charge_start_s3_AfterMove
+    AfterMovingMotion:
+      Nodes:
+      - Clip: {fileID: 7400000, guid: 2930fe3a194d34e11af2d024bef14bef, type: 2}
+        BlendParameter: 
+        Children: []
     AfterMovingLoopCycles: 0.75
   - Key: sword_charge_wait_left
-    State: Base Layer.Skill_sword_charge_wait_left
     Clip: {fileID: 7400000, guid: abc318e72df6a4fb3a594e002ef4513d, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
-    MovingState: Base Layer.Skill_sword_charge_wait_left_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 4e4abc191ff7c4464b6bb44926517aeb, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: dc41ab8b130d24a23b94b800dd5135fd, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: f145142b40fb94cbfb52c0535da7f2b3, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: dd53fe7f8bcc24d678cb2715b6b4163b, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: ec8384bb7cd0549cc872b6224661a0b2, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: dc41ab8b130d24a23b94b800dd5135fd, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 4
     MovingInputThreshold: 0.05
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_charge_release_left
-    State: Base Layer.Skill_sword_charge_release_left
     Clip: {fileID: 7400000, guid: 7f3211fb436ae4eca892a4d4cdda4461, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.08
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_draw
-    State: Base Layer.Skill_lsword_draw
     Clip: {fileID: 7400000, guid: faa9ec04b88694b7b8637612a9deac04, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0.2
-    ExitUpperState: WeaponDrawUpper.Exit_lsword_draw
+    ExitUpperBody: 1
     ExitUpperLayer: 5
     LayerWeights:
     - Layer: WeaponUpper
@@ -653,21 +903,35 @@ MonoBehaviour:
     - Layer: WeaponDrawUpper
       Weight: 1
     Loop: 0
-    MovingState: WeaponDrawUpper.Skill_lsword_draw_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: WeaponMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.5
+        - Node: 2
+          Threshold: 0.99
+      - Clip: {fileID: 7400000, guid: faa9ec04b88694b7b8637612a9deac04, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 29f72c09045f54c7c9a09d381f3ede2b, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 5
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_draw_run
-    State: Base Layer.Skill_lsword_draw_run
     Clip: {fileID: 7400000, guid: faa9ec04b88694b7b8637612a9deac04, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0.2
-    ExitUpperState: WeaponDrawUpper.Exit_lsword_draw_run
+    ExitUpperBody: 1
     ExitUpperLayer: 5
     LayerWeights:
     - Layer: WeaponUpper
@@ -681,39 +945,54 @@ MonoBehaviour:
     - Layer: WeaponDrawUpper
       Weight: 1
     Loop: 0
-    MovingState: WeaponDrawUpper.Skill_lsword_draw_run_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: WeaponMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.5
+        - Node: 2
+          Threshold: 0.99
+      - Clip: {fileID: 7400000, guid: faa9ec04b88694b7b8637612a9deac04, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 29f72c09045f54c7c9a09d381f3ede2b, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 5
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_sheath_run
-    State: WeaponUpper.Skill_lsword_sheath_run
     Clip: {fileID: 7400000, guid: 86d525567c0574257bd69dbc740edb07, type: 2}
     Layer: 1
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_draw
-    State: Base Layer.Skill_spear_draw
     Clip: {fileID: 7400000, guid: 2a0ccf2ad25a544eb9cf506ef965fdf7, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0.2
-    ExitUpperState: WeaponDrawUpper.Exit_spear_draw
+    ExitUpperBody: 1
     ExitUpperLayer: 5
     LayerWeights:
     - Layer: WeaponUpper
@@ -727,21 +1006,35 @@ MonoBehaviour:
     - Layer: WeaponDrawUpper
       Weight: 1
     Loop: 0
-    MovingState: WeaponDrawUpper.Skill_spear_draw_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: WeaponMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.5
+        - Node: 2
+          Threshold: 0.99
+      - Clip: {fileID: 7400000, guid: 2a0ccf2ad25a544eb9cf506ef965fdf7, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 97783a73e4ca348b0834db891c94b9fb, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 5
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_draw_run
-    State: Base Layer.Skill_spear_draw_run
     Clip: {fileID: 7400000, guid: 2a0ccf2ad25a544eb9cf506ef965fdf7, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0.2
-    ExitUpperState: WeaponDrawUpper.Exit_spear_draw_run
+    ExitUpperBody: 1
     ExitUpperLayer: 5
     LayerWeights:
     - Layer: WeaponUpper
@@ -755,772 +1048,1166 @@ MonoBehaviour:
     - Layer: WeaponDrawUpper
       Weight: 1
     Loop: 0
-    MovingState: WeaponDrawUpper.Skill_spear_draw_run_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: WeaponMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.5
+        - Node: 2
+          Threshold: 0.99
+      - Clip: {fileID: 7400000, guid: 2a0ccf2ad25a544eb9cf506ef965fdf7, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 97783a73e4ca348b0834db891c94b9fb, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 5
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_sheath_run
-    State: WeaponUpper.Skill_spear_sheath_run
     Clip: {fileID: 7400000, guid: a0d8b1fe0baec422ab0c59f08d66dc3b, type: 2}
     Layer: 1
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_attack_01
-    State: Base Layer.Skill_lsword_attack_01
     Clip: {fileID: 7400000, guid: 35e2e5e3213a243b7bbe463efc31a568, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_attack_02
-    State: Base Layer.Skill_lsword_attack_02
     Clip: {fileID: 7400000, guid: 000b11f44a8f14c9992bfebb14ae10bc, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_attack_run
-    State: Base Layer.Skill_lsword_attack_run
     Clip: {fileID: 7400000, guid: d3a41cf533ace42a5bc9633b4b636240, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_attack_01
-    State: Base Layer.Skill_spear_attack_01
     Clip: {fileID: 7400000, guid: c8c24452900ca41e6a8fa3a248bd5bb2, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_attack_02
-    State: Base Layer.Skill_spear_attack_02
     Clip: {fileID: 7400000, guid: 121d33dd5008c4d20a13fbdef3c6d171, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_attack_03
-    State: Base Layer.Skill_spear_attack_03
     Clip: {fileID: 7400000, guid: 121d33dd5008c4d20a13fbdef3c6d171, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_attack_04
-    State: Base Layer.Skill_spear_attack_04
     Clip: {fileID: 7400000, guid: 121d33dd5008c4d20a13fbdef3c6d171, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_attack_05
-    State: Base Layer.Skill_spear_attack_05
     Clip: {fileID: 7400000, guid: 9af133b3ba5ab4192892fcc1ac783a90, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_attack_run
-    State: Base Layer.Skill_spear_attack_run
     Clip: {fileID: 7400000, guid: caf7750570bf044f4b08ceec8d775486, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_charge_start
-    State: Base Layer.Skill_lsword_charge_start
     Clip: {fileID: 7400000, guid: 4980abecfcfa94849848895f4c5982cd, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0.13333334
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_charge_start_attack_02
-    State: Base Layer.Skill_lsword_charge_start_attack_02
     Clip: {fileID: 7400000, guid: 4980abecfcfa94849848895f4c5982cd, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0.13333334
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_charge_spin
-    State: Base Layer.Skill_lsword_charge_spin
     Clip: {fileID: 7400000, guid: 445dc5ad909454422835480e628bd33d, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_charge_finish
-    State: Base Layer.Skill_lsword_charge_finish
     Clip: {fileID: 7400000, guid: 7e5013b6510c945679be71060f3fabfc, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_charge_start
-    State: Base Layer.Skill_spear_charge_start
     Clip: {fileID: 7400000, guid: f6efe6527053c444d825e1a3c6fa0dca, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: Base Layer.Skill_spear_charge_start_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 7b011cb4206d14c1cb27a4ea9daf95b5, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 86f384387c56e48909a5988fa5e340ea, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 4409a8bebac3c4483b97bbadb4326f65, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: a3222751ed99e435ba2fb584c1d85cca, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 2.5
     MovingInputThreshold: 0.05
-    AfterMovingState: Base Layer.Skill_spear_charge_start_AfterMove
+    AfterMovingMotion:
+      Nodes:
+      - Clip: {fileID: 7400000, guid: cf06a4e3f537440ae9f8aef07eb8f7bf, type: 2}
+        BlendParameter: 
+        Children: []
     AfterMovingLoopCycles: 0.625
   - Key: spear_charge_start_attack_02
-    State: Base Layer.Skill_spear_charge_start_attack_02
     Clip: {fileID: 7400000, guid: 63c043f7a536e49b7aa3bf85c314e114, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: Base Layer.Skill_spear_charge_start_attack_02_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 7b011cb4206d14c1cb27a4ea9daf95b5, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 86f384387c56e48909a5988fa5e340ea, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 4409a8bebac3c4483b97bbadb4326f65, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: a3222751ed99e435ba2fb584c1d85cca, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 2.5
     MovingInputThreshold: 0.05
-    AfterMovingState: Base Layer.Skill_spear_charge_start_attack_02_AfterMove
+    AfterMovingMotion:
+      Nodes:
+      - Clip: {fileID: 7400000, guid: cf06a4e3f537440ae9f8aef07eb8f7bf, type: 2}
+        BlendParameter: 
+        Children: []
     AfterMovingLoopCycles: 0.625
   - Key: spear_charge_start_attack_03
-    State: Base Layer.Skill_spear_charge_start_attack_03
     Clip: {fileID: 7400000, guid: 63c043f7a536e49b7aa3bf85c314e114, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: Base Layer.Skill_spear_charge_start_attack_03_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 7b011cb4206d14c1cb27a4ea9daf95b5, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 86f384387c56e48909a5988fa5e340ea, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 4409a8bebac3c4483b97bbadb4326f65, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: a3222751ed99e435ba2fb584c1d85cca, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 2.5
     MovingInputThreshold: 0.05
-    AfterMovingState: Base Layer.Skill_spear_charge_start_attack_03_AfterMove
+    AfterMovingMotion:
+      Nodes:
+      - Clip: {fileID: 7400000, guid: cf06a4e3f537440ae9f8aef07eb8f7bf, type: 2}
+        BlendParameter: 
+        Children: []
     AfterMovingLoopCycles: 0.625
   - Key: spear_charge_start_attack_04
-    State: Base Layer.Skill_spear_charge_start_attack_04
     Clip: {fileID: 7400000, guid: 63c043f7a536e49b7aa3bf85c314e114, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: Base Layer.Skill_spear_charge_start_attack_04_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 7b011cb4206d14c1cb27a4ea9daf95b5, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 86f384387c56e48909a5988fa5e340ea, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 4409a8bebac3c4483b97bbadb4326f65, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: a3222751ed99e435ba2fb584c1d85cca, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 2.5
     MovingInputThreshold: 0.05
-    AfterMovingState: Base Layer.Skill_spear_charge_start_attack_04_AfterMove
+    AfterMovingMotion:
+      Nodes:
+      - Clip: {fileID: 7400000, guid: cf06a4e3f537440ae9f8aef07eb8f7bf, type: 2}
+        BlendParameter: 
+        Children: []
     AfterMovingLoopCycles: 0.625
   - Key: spear_charge_start_attack_05
-    State: Base Layer.Skill_spear_charge_start_attack_05
     Clip: {fileID: 7400000, guid: 8849c5f686c4546cda74a46e5b2ca855, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: Base Layer.Skill_spear_charge_start_attack_05_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 7b011cb4206d14c1cb27a4ea9daf95b5, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 86f384387c56e48909a5988fa5e340ea, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 4409a8bebac3c4483b97bbadb4326f65, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: a3222751ed99e435ba2fb584c1d85cca, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 2.5
     MovingInputThreshold: 0.05
-    AfterMovingState: Base Layer.Skill_spear_charge_start_attack_05_AfterMove
+    AfterMovingMotion:
+      Nodes:
+      - Clip: {fileID: 7400000, guid: cf06a4e3f537440ae9f8aef07eb8f7bf, type: 2}
+        BlendParameter: 
+        Children: []
     AfterMovingLoopCycles: 0.625
   - Key: spear_charge_wait
-    State: Base Layer.Skill_spear_charge_wait
     Clip: {fileID: 7400000, guid: cf06a4e3f537440ae9f8aef07eb8f7bf, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
-    MovingState: Base Layer.Skill_spear_charge_wait_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 7b011cb4206d14c1cb27a4ea9daf95b5, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 86f384387c56e48909a5988fa5e340ea, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 4409a8bebac3c4483b97bbadb4326f65, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: a3222751ed99e435ba2fb584c1d85cca, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 4
     MovingInputThreshold: 0.05
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_charge_wait_sf
-    State: Base Layer.Skill_spear_charge_wait_sf
     Clip: {fileID: 7400000, guid: cf06a4e3f537440ae9f8aef07eb8f7bf, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
-    MovingState: Base Layer.Skill_spear_charge_wait_sf_Moving
+    MovingMotion:
+      Nodes:
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAmount
+        Children:
+        - Node: 1
+          Threshold: 0.05
+        - Node: 2
+          Threshold: 0.9
+      - Clip: {fileID: 7400000, guid: 7b011cb4206d14c1cb27a4ea9daf95b5, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 0}
+        BlendParameter: SkillMoveAngle
+        Children:
+        - Node: 3
+          Threshold: -180
+        - Node: 4
+          Threshold: -90
+        - Node: 5
+          Threshold: 0
+        - Node: 6
+          Threshold: 90
+        - Node: 7
+          Threshold: 180
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 86f384387c56e48909a5988fa5e340ea, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: 4409a8bebac3c4483b97bbadb4326f65, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: a3222751ed99e435ba2fb584c1d85cca, type: 2}
+        BlendParameter: 
+        Children: []
+      - Clip: {fileID: 7400000, guid: c1d3fa6ed783f471a9f99815170a07da, type: 2}
+        BlendParameter: 
+        Children: []
     MovingLayer: 0
     MovingLoopCycles: 4
     MovingInputThreshold: 0.05
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_charge_rush_1
-    State: Base Layer.Skill_spear_charge_rush_1
     Clip: {fileID: 7400000, guid: 0624fa67116f7453981be54a65298d85, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_charge_rush_2
-    State: Base Layer.Skill_spear_charge_rush_2
     Clip: {fileID: 7400000, guid: 49eb04f945ac8478d81d78639ca40b8e, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_charge_rush_3
-    State: Base Layer.Skill_spear_charge_rush_3
     Clip: {fileID: 7400000, guid: 17c07a5fcdbfc4c328202ebc2992e155, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_charge_finish
-    State: Base Layer.Skill_spear_charge_finish
     Clip: {fileID: 7400000, guid: 9af133b3ba5ab4192892fcc1ac783a90, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_jump_start
-    State: Base Layer.Skill_lsword_jump_start
     Clip: {fileID: 7400000, guid: 137aada26a32e41119619c22deaa05fd, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0.033333335
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_jump_dive
-    State: Base Layer.Skill_lsword_jump_dive
     Clip: {fileID: 7400000, guid: 687d056ac51e84fa9b2ae895bbfd587d, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_jump_loop
-    State: Base Layer.Skill_lsword_jump_loop
     Clip: {fileID: 7400000, guid: 64cb65d686405458ea6e3c5b0bb3d6a1, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 1
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_jump_land
-    State: Base Layer.Skill_lsword_jump_land
     Clip: {fileID: 7400000, guid: 5a2a7873f3782463d9c91c91e6d0cd87, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_jump_start
-    State: Base Layer.Skill_spear_jump_start
     Clip: {fileID: 7400000, guid: 0610a4404741f4043bf431c8d919f69f, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.033333335
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_jump_dive
-    State: Base Layer.Skill_spear_jump_dive
     Clip: {fileID: 7400000, guid: 935795506ffbb43eaae0c9afbf2499c9, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_jump_land
-    State: Base Layer.Skill_spear_jump_land
     Clip: {fileID: 7400000, guid: 0a23cd7e393e949f6ac620b66664a197, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_sheath
-    State: Base Layer.Skill_sword_sheath
     Clip: {fileID: 7400000, guid: 5b25181b7a72f49f09163660891bf761, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_sheath
-    State: Base Layer.Skill_lsword_sheath
     Clip: {fileID: 7400000, guid: e17347aaa2cdf452391fdb3ffc3348f9, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_sheath
-    State: Base Layer.Skill_spear_sheath
     Clip: {fileID: 7400000, guid: ea5561964686e44569ed35fcdb9847e6, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: lsword_charge_tired
-    State: Base Layer.Skill_lsword_charge_tired
     Clip: {fileID: 7400000, guid: 679642e4c6ebf40b884ff6fc5abd463f, type: 2}
     Layer: 0
     WeaponKind: 1
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: sword_charge_tired
-    State: Base Layer.Skill_sword_charge_tired
     Clip: {fileID: 7400000, guid: 00a7acdf5616c449eb691f47ebec70cd, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: spear_charge_tired
-    State: Base Layer.Skill_spear_charge_tired
     Clip: {fileID: 7400000, guid: 0ad472e68fdec41f086b83c25ce31026, type: 2}
     Layer: 0
     WeaponKind: 2
     ClipEndNormalized: 1
     EntryBlendTime: 0.1
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: item_eat_meat
-    State: Base Layer.item_eat_meat
     Clip: {fileID: 7400000, guid: d4886557ddff049498daae5552147f9f, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 0
     EntryBlendTime: 0.06
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: item_eat_stamina
-    State: Base Layer.item_eat_stamina
     Clip: {fileID: 7400000, guid: d8a9aa99d22104413b5cf455146ad3c5, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 0
     EntryBlendTime: 0.06
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
   - Key: item_throw
-    State: Base Layer.item_throw
     Clip: {fileID: 7400000, guid: ade120a65c03642b6956d42fe7d77aa8, type: 2}
     Layer: 0
     WeaponKind: 0
     ClipEndNormalized: 0
-    EntryBlendTime: 0.06
+    EntryBlendTime: 0
     MovingEntryBlendTime: 0
-    ExitUpperState: 
+    ExitUpperBody: 0
     ExitUpperLayer: 0
     LayerWeights: []
     Loop: 0
-    MovingState: 
+    MovingMotion:
+      Nodes: []
     MovingLayer: 0
     MovingLoopCycles: 0
     MovingInputThreshold: 0
-    AfterMovingState: 
+    AfterMovingMotion:
+      Nodes: []
     AfterMovingLoopCycles: 0
+  - Key: item_throw_charge
+    Clip: {fileID: 7400000, guid: 50058469cc3934f19be1a0d7dbce6a81, type: 2}
+    Layer: 0
+    WeaponKind: 0
+    ClipEndNormalized: 0
+    EntryBlendTime: 0.2
+    MovingEntryBlendTime: 0
+    ExitUpperBody: 0
+    ExitUpperLayer: 0
+    LayerWeights: []
+    Loop: 0
+    MovingMotion:
+      Nodes: []
+    MovingLayer: 0
+    MovingLoopCycles: 0
+    MovingInputThreshold: 0
+    AfterMovingMotion:
+      Nodes: []
+    AfterMovingLoopCycles: 0
+  - Key: item_throw_wait
+    Clip: {fileID: 7400000, guid: 6397ffb75bdc64c73bfa88f84c4ad570, type: 2}
+    Layer: 0
+    WeaponKind: 0
+    ClipEndNormalized: 0
+    EntryBlendTime: 0.2
+    MovingEntryBlendTime: 0
+    ExitUpperBody: 0
+    ExitUpperLayer: 0
+    LayerWeights: []
+    Loop: 1
+    MovingMotion:
+      Nodes: []
+    MovingLayer: 0
+    MovingLoopCycles: 0
+    MovingInputThreshold: 0
+    AfterMovingMotion:
+      Nodes: []
+    AfterMovingLoopCycles: 0
+  IdleState: Base Layer.Idle
+  MovingState: Base Layer.Walk
+  RisingState: Base Layer.JumpFallStart
+  FallingState: Base Layer.FallStart
   WeaponLayer: WeaponUpper
   WeaponEmptyState: WeaponUpper.Empty
   WeaponIdleState: WeaponUpper.HoldIdle
   WeaponMovingState: WeaponUpper.HoldRun
   WeaponLayerWeights:
   - Layer: WeaponUpper
+    Mask: {fileID: 31900000, guid: bc8167634706b4d87acac474c125fae3, type: 2}
+    Additive: 0
+    MotionLayer: 1
     HoldWeight: 1
     SkillWeight: 1
     Kinds: 
   - Layer: WeaponSpine1
+    Mask: {fileID: 31900000, guid: 5c9afe48b97d54fa5b8061d045c0549f, type: 2}
+    Additive: 0
+    MotionLayer: 1
     HoldWeight: 0.125
     SkillWeight: 1
     Kinds: 
   - Layer: WeaponSpine2
+    Mask: {fileID: 31900000, guid: b1f5bde7c5fa943029603419d839805b, type: 2}
+    Additive: 0
+    MotionLayer: 1
     HoldWeight: 0.25
     SkillWeight: 1
     Kinds: 
   - Layer: WeaponLeft
+    Mask: {fileID: 31900000, guid: 27146e5a0ec5845128e7a542c6ad178f, type: 2}
+    Additive: 0
+    MotionLayer: 1
     HoldWeight: 1
     SkillWeight: 1
     Kinds: 0100000002000000i
   - Layer: WeaponDrawUpper
+    Mask: {fileID: 31900000, guid: 756ad1c8d4a8a43169cd939b6572f966, type: 2}
+    Additive: 0
+    MotionLayer: 5
     HoldWeight: 0
     SkillWeight: 0
     Kinds: 000000000100000002000000i

@@ -1,0 +1,1207 @@
+{
+  "source": "work/romfs/Pack/Actor/SmokeFruit.pack.zs",
+  "member": "AI/SmokeFruit.root.ainb",
+  "memberSha256": "eb9a6b8596970866c30ec56e0a3188c17e80923fe172bf5eb125bd7d857bef25",
+  "ainbVersion": "0.2.16",
+  "value": {
+    "Version": 1031,
+    "Filename": "SmokeFruit.root",
+    "Category": "AI",
+    "Blackboard ID": 3451331441,
+    "Parent Blackboard ID": 0,
+    "Commands": [
+      {
+        "Name": "Root",
+        "GUID": "29043e9e-f8f8-468d-a5ca-2db25932096d",
+        "Root Node Index": 11
+      }
+    ],
+    "Nodes": [
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 0,
+        "Name": "QueryDeathIsDead",
+        "GUID": "ca9c3270-a5bf-44b5-b795-f88e748c949a",
+        "Flags": [
+          "Is Query"
+        ],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Bool": [
+            {
+              "Name": "OutputOnlyOnEnter",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {
+            "Int": [
+              {
+                "Name": "DeathReason",
+                "Is Output": true
+              },
+              {
+                "Name": "SubDeathReason",
+                "Is Output": false
+              }
+            ],
+            "Bool": [
+              {
+                "Name": "IsAttachmentIgnitionDeathReason",
+                "Is Output": true
+              },
+              {
+                "Name": "IsDead",
+                "Is Output": true
+              }
+            ]
+          }
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Generic": [
+            {
+              "Node Index": 2,
+              "Name": "DeathReason"
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "Element_BoolSelector",
+        "Node Index": 1,
+        "Name": "",
+        "GUID": "834d29e6-d3b4-4d6d-b356-e6722bc944be",
+        "Flags": [],
+        "Queries": [
+          0
+        ],
+        "Attachments": [],
+        "Properties": {
+          "Int": [
+            {
+              "Name": "CalculateTiming",
+              "Default Value": 0,
+              "Flags": []
+            }
+          ],
+          "Bool": [
+            {
+              "Name": "ChildFrameSync",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "InputValue",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "IsNoSelectWhenChildBusy",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {
+            "Bool": [
+              {
+                "Name": "Input",
+                "Default Value": false,
+                "Node Index": 0,
+                "Output Index": 1,
+                "Flags": []
+              }
+            ]
+          },
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Generic": [
+            {
+              "Node Index": 0,
+              "Name": "Input",
+              "Unknown 1": 0,
+              "Unknown 2": 0
+            }
+          ],
+          "Child": [
+            {
+              "Node Index": 2,
+              "Name": "True"
+            },
+            {
+              "Node Index": 9,
+              "Name": "False"
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "Element_S32Selector",
+        "Node Index": 2,
+        "Name": "",
+        "GUID": "aedc8942-b869-475d-b1ce-87ad8a486903",
+        "Flags": [],
+        "Queries": [
+          0
+        ],
+        "Attachments": [],
+        "Properties": {
+          "Int": [
+            {
+              "Name": "CalculateTiming",
+              "Default Value": 0,
+              "Flags": []
+            },
+            {
+              "Name": "InputValue",
+              "Default Value": 0,
+              "Flags": []
+            }
+          ],
+          "Bool": [
+            {
+              "Name": "ChildFrameSync",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "IsNoSelectIfSameInstance",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "IsNoSelectWhenChildBusy",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {
+            "Int": [
+              {
+                "Name": "Input",
+                "Default Value": 0,
+                "Node Index": 0,
+                "Output Index": 0,
+                "Flags": []
+              }
+            ]
+          },
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Child": [
+            {
+              "Node Index": 15,
+              "Name": "",
+              "Condition": 9
+            },
+            {
+              "Node Index": 16,
+              "Name": "",
+              "Is Default": true
+            }
+          ],
+          "Int": [
+            {
+              "Node Index": 0,
+              "Name": "Input",
+              "Unknown": 0,
+              "Default Value": 0
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 3,
+        "Name": "OneshotDoNothing",
+        "GUID": "f8940460-aeaf-4afe-b3b4-2dd7eb8df4cf",
+        "Flags": [],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Bool": [
+            {
+              "Name": "ExecuteEveryFrame",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {}
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 4,
+        "Name": "OneShotCreateSmoke",
+        "GUID": "a90e37fe-bdff-438c-abf8-1acc2d755d95",
+        "Flags": [],
+        "Queries": [
+          18
+        ],
+        "Attachments": [],
+        "Properties": {
+          "Int": [
+            {
+              "Name": "NumSmoke",
+              "Default Value": 10,
+              "Flags": []
+            }
+          ],
+          "Bool": [
+            {
+              "Name": "ExecuteEveryFrame",
+              "Default Value": false,
+              "Flags": []
+            }
+          ],
+          "Float": [
+            {
+              "Name": "SmokeDist",
+              "Default Value": 6.0,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {
+            "String": [
+              {
+                "Name": "ActorFileName",
+                "Default Value": "SmokeBomb_Smoke",
+                "Node Index": -1,
+                "Output Index": 0,
+                "Flags": [
+                  "Uses Default"
+                ]
+              }
+            ],
+            "Vector3F": [
+              {
+                "Name": "RequestPos",
+                "Default Value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Node Index": 18,
+                "Output Index": 0,
+                "Flags": []
+              }
+            ]
+          },
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {}
+      },
+      {
+        "Node Type": "Element_Sequential",
+        "Node Index": 5,
+        "Name": "",
+        "GUID": "789df734-0037-4875-a7f1-28a3fd3481c0",
+        "Flags": [],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Int": [
+            {
+              "Name": "BusyPolicy",
+              "Default Value": 0,
+              "Flags": []
+            },
+            {
+              "Name": "NumLoop",
+              "Default Value": 0,
+              "Flags": []
+            },
+            {
+              "Name": "PlayPolicy",
+              "Default Value": 0,
+              "Flags": []
+            },
+            {
+              "Name": "ResultPolicy",
+              "Default Value": 0,
+              "Flags": []
+            }
+          ],
+          "Bool": [
+            {
+              "Name": "IsDelayJudge",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "IsLoop",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "IsUpdateNextInFrame",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Child": [
+            {
+              "Node Index": 10,
+              "Name": ""
+            },
+            {
+              "Node Index": 20,
+              "Name": ""
+            },
+            {
+              "Node Index": 6,
+              "Name": ""
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 6,
+        "Name": "ExecuteDeathSignalDeathProcedure",
+        "GUID": "b6b86190-9bfc-42a7-b2c9-b89753543de6",
+        "Flags": [],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {},
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {}
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 7,
+        "Name": "AttachmentReuse.module",
+        "GUID": "22a93331-c8ac-4b6a-9be0-477981f4f690",
+        "Flags": [
+          "Is Module"
+        ],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Float": [
+            {
+              "Name": "CoolTime",
+              "Default Value": 30.0,
+              "Flags": [],
+              "Blackboard Index": 0
+            },
+            {
+              "Name": "InitCoolTime",
+              "Default Value": 0.0,
+              "Flags": [],
+              "Blackboard Index": 1
+            }
+          ],
+          "String": [
+            {
+              "Name": "OffAS",
+              "Default Value": "Off",
+              "Flags": []
+            },
+            {
+              "Name": "OnAS",
+              "Default Value": "Wait",
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Child": [
+            {
+              "Node Index": 3,
+              "Name": "CoolTime"
+            },
+            {
+              "Node Index": 3,
+              "Name": "CoolTimeEnd"
+            },
+            {
+              "Node Index": 20,
+              "Name": "ExecuteReuse"
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "Element_Simultaneous",
+        "Node Index": 8,
+        "Name": "",
+        "GUID": "7f9d80b3-f3eb-484e-ba60-2ff6153c5d99",
+        "Flags": [],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Int": [
+            {
+              "Name": "EndPolicy",
+              "Default Value": 0,
+              "Flags": []
+            },
+            {
+              "Name": "ResultPolicy",
+              "Default Value": 0,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Child": [
+            {
+              "Node Index": 19,
+              "Name": ""
+            },
+            {
+              "Node Index": 1,
+              "Name": ""
+            },
+            {
+              "Node Index": 7,
+              "Name": ""
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 9,
+        "Name": "ExecuteSmokeFruit",
+        "GUID": "2a9d75b1-9fef-4b30-b45b-d78088770b11",
+        "Flags": [],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {},
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {}
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 10,
+        "Name": "OneShotSetOnlyModelVisible",
+        "GUID": "1a98de01-eac6-4a3a-a609-c1610775fddc",
+        "Flags": [],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Bool": [
+            {
+              "Name": "ExecuteEveryFrame",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {
+            "Bool": [
+              {
+                "Name": "IsVisible",
+                "Default Value": false,
+                "Node Index": -1,
+                "Output Index": 0,
+                "Flags": [
+                  "Uses Default",
+                  "Is Output"
+                ]
+              }
+            ]
+          },
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {}
+      },
+      {
+        "Node Type": "Element_BoolSelector",
+        "Node Index": 11,
+        "Name": "",
+        "GUID": "696e68cb-48f9-4e2e-9338-22c588e68911",
+        "Flags": [
+          "Is Root Node"
+        ],
+        "Queries": [
+          12
+        ],
+        "Attachments": [],
+        "Properties": {
+          "Int": [
+            {
+              "Name": "CalculateTiming",
+              "Default Value": 0,
+              "Flags": []
+            }
+          ],
+          "Bool": [
+            {
+              "Name": "ChildFrameSync",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "InputValue",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "IsNoSelectWhenChildBusy",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {
+            "Bool": [
+              {
+                "Name": "Input",
+                "Default Value": false,
+                "Node Index": 12,
+                "Output Index": 0,
+                "Flags": []
+              }
+            ]
+          },
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Generic": [
+            {
+              "Node Index": 12,
+              "Name": "Input",
+              "Unknown 1": 0,
+              "Unknown 2": 0
+            }
+          ],
+          "Child": [
+            {
+              "Node Index": 13,
+              "Name": "True"
+            },
+            {
+              "Node Index": 8,
+              "Name": "False"
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 12,
+        "Name": "QueryActorIsPouchActor",
+        "GUID": "f16dd871-58cb-4e4a-849a-0dfa584d8553",
+        "Flags": [
+          "Is Query"
+        ],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Bool": [
+            {
+              "Name": "OutputOnlyOnEnter",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {
+            "Bool": [
+              {
+                "Name": "Bool",
+                "Is Output": true
+              }
+            ]
+          }
+        },
+        "XLink Actions": [],
+        "Plugs": {}
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 13,
+        "Name": "ExecuteGenericDummyAction",
+        "GUID": "ca5a67f8-30a6-40a5-9009-cf95d0080db2",
+        "Flags": [],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {},
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {}
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 14,
+        "Name": "QueryIsAttached",
+        "GUID": "1372fb4f-d11e-4904-a759-775fdd0e80fb",
+        "Flags": [
+          "Is Query"
+        ],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Bool": [
+            {
+              "Name": "OutputOnlyOnEnter",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {
+            "Bool": [
+              {
+                "Name": "Bool",
+                "Is Output": true
+              }
+            ]
+          }
+        },
+        "XLink Actions": [],
+        "Plugs": {}
+      },
+      {
+        "Node Type": "Element_BoolSelector",
+        "Node Index": 15,
+        "Name": "",
+        "GUID": "aae87ef2-35d8-49bd-a440-ffb06a4d7fef",
+        "Flags": [],
+        "Queries": [
+          14
+        ],
+        "Attachments": [],
+        "Properties": {
+          "Int": [
+            {
+              "Name": "CalculateTiming",
+              "Default Value": 0,
+              "Flags": []
+            }
+          ],
+          "Bool": [
+            {
+              "Name": "ChildFrameSync",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "InputValue",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "IsNoSelectWhenChildBusy",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {
+            "Bool": [
+              {
+                "Name": "Input",
+                "Default Value": false,
+                "Node Index": 14,
+                "Output Index": 0,
+                "Flags": []
+              }
+            ]
+          },
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Generic": [
+            {
+              "Node Index": 14,
+              "Name": "Input",
+              "Unknown 1": 0,
+              "Unknown 2": 0
+            }
+          ],
+          "Child": [
+            {
+              "Node Index": 6,
+              "Name": "True"
+            },
+            {
+              "Node Index": 5,
+              "Name": "False"
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "Element_BoolSelector",
+        "Node Index": 16,
+        "Name": "",
+        "GUID": "3dafe0c7-bd11-4ff5-928d-ee5eddc03c39",
+        "Flags": [],
+        "Queries": [
+          0
+        ],
+        "Attachments": [],
+        "Properties": {
+          "Int": [
+            {
+              "Name": "CalculateTiming",
+              "Default Value": 0,
+              "Flags": []
+            }
+          ],
+          "Bool": [
+            {
+              "Name": "ChildFrameSync",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "InputValue",
+              "Default Value": false,
+              "Flags": []
+            },
+            {
+              "Name": "IsNoSelectWhenChildBusy",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {
+            "Bool": [
+              {
+                "Name": "Input",
+                "Default Value": false,
+                "Node Index": 0,
+                "Output Index": 0,
+                "Flags": []
+              }
+            ]
+          },
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Generic": [
+            {
+              "Node Index": 0,
+              "Name": "Input",
+              "Unknown 1": 0,
+              "Unknown 2": 0
+            }
+          ],
+          "Child": [
+            {
+              "Node Index": 5,
+              "Name": "True"
+            },
+            {
+              "Node Index": 3,
+              "Name": "False"
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 17,
+        "Name": "QueryReceiveAttachmentIgnitionPos",
+        "GUID": "4527c8ed-b8ca-43f9-8ce1-e581e87bc150",
+        "Flags": [
+          "Is Query"
+        ],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Bool": [
+            {
+              "Name": "OutputOnlyOnEnter",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {
+            "Bool": [
+              {
+                "Name": "InCheckSafePos",
+                "Default Value": false,
+                "Node Index": 19,
+                "Output Index": 0,
+                "Flags": []
+              },
+              {
+                "Name": "InIsUsePos",
+                "Default Value": false,
+                "Node Index": 19,
+                "Output Index": 1,
+                "Flags": []
+              }
+            ],
+            "Vector3F": [
+              {
+                "Name": "InTargetPos",
+                "Default Value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Node Index": 19,
+                "Output Index": 0,
+                "Flags": []
+              }
+            ]
+          },
+          "Outputs": {
+            "Bool": [
+              {
+                "Name": "IsUsePos",
+                "Is Output": true
+              }
+            ],
+            "Vector3F": [
+              {
+                "Name": "TargetPos",
+                "Is Output": true
+              }
+            ]
+          }
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Generic": [
+            {
+              "Node Index": 18,
+              "Name": "TargetPos"
+            },
+            {
+              "Node Index": 19,
+              "Name": "InIsUsePos"
+            },
+            {
+              "Node Index": 19,
+              "Name": "InCheckSafePos"
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 18,
+        "Name": "QuerySelectVector3fByBool",
+        "GUID": "78c65215-202f-42a8-9a84-970425b69d20",
+        "Flags": [
+          "Is Query"
+        ],
+        "Queries": [
+          17,
+          17,
+          22
+        ],
+        "Attachments": [],
+        "Properties": {
+          "Bool": [
+            {
+              "Name": "OutputOnlyOnEnter",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {
+            "Bool": [
+              {
+                "Name": "Bool",
+                "Default Value": false,
+                "Node Index": 17,
+                "Output Index": 0,
+                "Flags": []
+              }
+            ],
+            "Vector3F": [
+              {
+                "Name": "A",
+                "Default Value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Node Index": 17,
+                "Output Index": 0,
+                "Flags": []
+              },
+              {
+                "Name": "B",
+                "Default Value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Node Index": 22,
+                "Output Index": 0,
+                "Flags": []
+              }
+            ]
+          },
+          "Outputs": {
+            "Vector3F": [
+              {
+                "Name": "Vector",
+                "Is Output": true
+              }
+            ]
+          }
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Generic": [
+            {
+              "Node Index": 21,
+              "Name": "Vector"
+            },
+            {
+              "Node Index": 17,
+              "Name": "Bool"
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 19,
+        "Name": "ExecuteReceiveAttachmentIgnitionPos",
+        "GUID": "32ded6f1-4820-4b8d-8d40-56fc1846de6e",
+        "Flags": [],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {},
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {
+            "Bool": [
+              {
+                "Name": "CheckSafePos",
+                "Is Output": true
+              },
+              {
+                "Name": "IsUsePos",
+                "Is Output": true
+              }
+            ],
+            "Vector3F": [
+              {
+                "Name": "TargetPos",
+                "Is Output": true
+              }
+            ]
+          }
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Generic": [
+            {
+              "Node Index": 17,
+              "Name": "TargetPos"
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "Element_Simultaneous",
+        "Node Index": 20,
+        "Name": "",
+        "GUID": "9dcba546-1a54-46e5-b495-2e859e8104bc",
+        "Flags": [],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Int": [
+            {
+              "Name": "EndPolicy",
+              "Default Value": 0,
+              "Flags": []
+            },
+            {
+              "Name": "ResultPolicy",
+              "Default Value": 0,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Child": [
+            {
+              "Node Index": 4,
+              "Name": ""
+            }
+          ]
+        }
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 21,
+        "Name": "ExecuteActorForceSetPos",
+        "GUID": "e1a9f0e1-8b70-423f-8102-a81e1ef66f1b",
+        "Flags": [
+          "Is Query"
+        ],
+        "Queries": [
+          18
+        ],
+        "Attachments": [],
+        "Properties": {},
+        "Parameters": {
+          "Inputs": {
+            "Vector3F": [
+              {
+                "Name": "Destination",
+                "Default Value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Node Index": 18,
+                "Output Index": 0,
+                "Flags": []
+              }
+            ]
+          },
+          "Outputs": {}
+        },
+        "XLink Actions": [],
+        "Plugs": {}
+      },
+      {
+        "Node Type": "UserDefined",
+        "Node Index": 22,
+        "Name": "QueryActorGetPosition",
+        "GUID": "ad59a874-10ac-4956-8c0c-1909190bc484",
+        "Flags": [
+          "Is Query"
+        ],
+        "Queries": [],
+        "Attachments": [],
+        "Properties": {
+          "Bool": [
+            {
+              "Name": "OutputOnlyOnEnter",
+              "Default Value": false,
+              "Flags": []
+            }
+          ]
+        },
+        "Parameters": {
+          "Inputs": {},
+          "Outputs": {
+            "Vector3F": [
+              {
+                "Name": "Position",
+                "Is Output": true
+              }
+            ]
+          }
+        },
+        "XLink Actions": [],
+        "Plugs": {
+          "Generic": [
+            {
+              "Node Index": 18,
+              "Name": "Position"
+            }
+          ]
+        }
+      }
+    ],
+    "Blackboard": {
+      "F32": [
+        {
+          "Blackboard Index": 0,
+          "Name": "ReuseCoolTime",
+          "Notes": "",
+          "Source File": "Work/Gdyml/game__component__AttachmentParam.gdyml",
+          "Inherit Mode": "InheritFromRoot",
+          "Default Value": 0.0
+        },
+        {
+          "Blackboard Index": 1,
+          "Name": "ReuseInitCoolTime",
+          "Notes": "",
+          "Source File": "Work/Gdyml/game__component__AttachmentParam.gdyml",
+          "Inherit Mode": "InheritFromRoot",
+          "Default Value": 0.0
+        }
+      ]
+    },
+    "Expressions": {},
+    "Replacement Table": [],
+    "Modules": [
+      {
+        "Path": "AttachmentReuse.module.ainb",
+        "Category": "AI",
+        "Instance Count": 1
+      }
+    ],
+    "Unknown Section 0x58": {},
+    "Has Section 0x6C": true
+  }
+}

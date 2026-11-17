@@ -1,0 +1,56 @@
+{
+  "packages": {
+    "SmokeFruit": {
+      "source": "work/romfs/Effect/SmokeFruit.Nin_NX_NVN.esetb.byml.zs",
+      "sha256": "feefadb4c62387109a46141dadc1fe156e287c367b6d4e04ae71f256a3ae04db",
+      "particleSha256": "4e7559e123528f5627ad5bb94931d829fddce43922a0a438e6e02676214544bb",
+      "matchingSets": [
+        "Obj_SmokeFruit_Plant_Revival",
+        "Obj_SmokeFruit_Smoke",
+        "Wpn_ArrowTail_Smoke"
+      ]
+    },
+    "BombFruit": {
+      "source": "work/romfs/Effect/BombFruit.Nin_NX_NVN.esetb.byml.zs",
+      "sha256": "94c075e8c77f0d8eeba63e4b64d5a9242f01de9b277439eabba7f40ecd64461b",
+      "particleSha256": "1e6b20ead8862a6e7fd3cf10baed2f72c7c72eb31c028b76743164e9ee301233",
+      "matchingSets": [
+        "Wpn_ArrowCharge_Bomb_Complete_Light",
+        "Wpn_ArrowCharge_Bomb_Complete_Smoke",
+        "Wpn_ArrowCharge_Bomb_Complete_Spark",
+        "Wpn_ArrowTail_Bomb_Light",
+        "Wpn_ArrowTail_Bomb_Smoke",
+        "Wpn_ArrowTail_Bomb_Spark"
+      ]
+    },
+    "static": {
+      "source": "work/romfs/Effect/static.Nin_NX_NVN.esetb.byml.zs",
+      "sha256": "304bc02473840db9af661787905b45d52f4f17280ca85204e5f4ce7a465f5822",
+      "particleSha256": "db983c370fc7576618f47c8c1f8ab09989c67a6c913512d017767fb6de59a658",
+      "matchingSets": [
+        "Chm_Explosion",
+        "Chm_Explosion_Lite",
+        "Chm_Smoke",
+        "Chm_Wpn_Shield_Smoke",
+        "ObjTree_FalldownSmoke_5m",
+        "Ply_FootEffect_Smoke",
+        "Ply_ShieldSurf_Smoke",
+        "Ply_ShieldSurf_Smoke_Rail",
+        "Ply_ShieldSurf_Smoke_Snow",
+        "Ply_ShockWave_Smoke",
+        "Ply_SlipSmoke_Grass_Black",
+        "Ply_SlipSmoke_Grass_Green",
+        "Ply_SlipSmoke_Grass_Purple",
+        "Ply_SlipSmoke_Grass_Yellow",
+        "Ply_SlipSmoke_Snow",
+        "Ply_SlipSmoke_Stone",
+        "Golem_ReFXSmoke",
+        "ReFX_Smoke_L",
+        "ReFX_Smoke_M"
+      ]
+    }
+  },
+  "limits": [
+    "Names are inventory candidates, not proof of the runtime-selected rupture branch."
+  ]
+}

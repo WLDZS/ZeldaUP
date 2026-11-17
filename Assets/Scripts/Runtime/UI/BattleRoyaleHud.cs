@@ -37,7 +37,7 @@ public sealed class BattleRoyaleHud : MonoBehaviour
     [SerializeField] private Sprite smokeSprite;
     [SerializeField] private Sprite bombSprite;
     [SerializeField] private UnityEngine.UI.Button supplyButton;
-    [SerializeField] private UnityEngine.UI.Button throwButton;
+    [SerializeField] private MobilePressButton throwButton;
     [SerializeField] private GameObject spectatorPanel;
     [SerializeField] private TMP_Text spectatorText;
     [SerializeField] private TMP_Text placementText;
@@ -97,6 +97,7 @@ public sealed class BattleRoyaleHud : MonoBehaviour
     {
         supplyButton.onClick.AddListener(UseSupply);
         throwButton.onClick.AddListener(Throw);
+        throwButton.Released += ReleaseThrow;
         previousButton.onClick.AddListener(Previous);
         nextButton.onClick.AddListener(Next);
         spectatorReturnButton.onClick.AddListener(ReturnToRoom);
@@ -107,6 +108,8 @@ public sealed class BattleRoyaleHud : MonoBehaviour
     {
         supplyButton.onClick.RemoveListener(UseSupply);
         throwButton.onClick.RemoveListener(Throw);
+        throwButton.Released -= ReleaseThrow;
+        root?.Input.ReleaseThrow();
         previousButton.onClick.RemoveListener(Previous);
         nextButton.onClick.RemoveListener(Next);
         spectatorReturnButton.onClick.RemoveListener(ReturnToRoom);
@@ -208,7 +211,7 @@ public sealed class BattleRoyaleHud : MonoBehaviour
     {
         weaponText.text = "武器\n空手";
         supplyText.text = "补给 [Q]\n空";
-        throwableText.text = "投掷 [F]\n空";
+        throwableText.text = "按住投掷 [F]\n空";
         itemActionText.text = string.Empty;
         supplyIcon.enabled = throwableIcon.enabled = false;
         supplyIcon.sprite = throwableIcon.sprite = null;
@@ -221,7 +224,7 @@ public sealed class BattleRoyaleHud : MonoBehaviour
             using (var stream = new MemoryStream(component.Data, false))
             using (var reader = new BinaryReader(stream))
             {
-                var items = InventoryComp.ReadItems(reader, root.World.Items, out _, out _, out _, out ItemUseState use);
+                var items = InventoryComp.ReadItems(reader, root.World.Items, out _, out _, out _, out ItemUseState use, out ItemThrowState throwing);
                 try
                 {
                     foreach (IItem item in items.Values)
@@ -237,7 +240,7 @@ public sealed class BattleRoyaleHud : MonoBehaviour
                                 hasSupply = true;
                                 break;
                             case ItemSlot.Throwable:
-                                throwableText.text = "投掷 [F]\n" + item.Config.DisplayName;
+                                throwableText.text = "按住投掷 [F]\n" + item.Config.DisplayName;
                                 throwableIcon.sprite = item.GetModule<ThrowableItemModule>().Config.Kind == ThrowableKind.Smoke
                                     ? smokeSprite : bombSprite;
                                 throwableIcon.enabled = true;
@@ -247,6 +250,10 @@ public sealed class BattleRoyaleHud : MonoBehaviour
                     }
                     if (use.ItemId != 0)
                         itemActionText.text = $"使用补给中 {Math.Max(0, use.EndFrame - snapshot.Frame) / (double)snapshot.TickRate:0.0} 秒";
+                    else if (throwing.Phase == ItemThrowPhase.Prepare || throwing.Phase == ItemThrowPhase.Hold)
+                        itemActionText.text = "松手投掷 · [X / B] 取消";
+                    else if (throwing.Phase == ItemThrowPhase.Release)
+                        itemActionText.text = throwing.Released ? "投掷收尾" : "正在投出";
                 }
                 finally { foreach (IItem item in items.Values) item.Dispose(); }
             }
@@ -256,6 +263,7 @@ public sealed class BattleRoyaleHud : MonoBehaviour
 
     private void UseSupply() => root?.Input.RequestUseSupply();
     private void Throw() => root?.Input.RequestThrow();
+    private void ReleaseThrow() => root?.Input.ReleaseThrow();
     private void Previous() => root?.Battle.CycleSpectator(-1);
     private void Next() => root?.Battle.CycleSpectator(1);
 

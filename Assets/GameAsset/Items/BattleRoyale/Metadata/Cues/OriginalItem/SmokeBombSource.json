@@ -1,0 +1,269 @@
+{
+  "source": "work/romfs/Effect/SmokeBomb_Smoke.Nin_NX_NVN.esetb.byml.zs",
+  "sourceSha256": "244c50b9f33f1d3d8c4514deb44b91b7e5430e9e1f9e37b724340c0e6f8d8d7d",
+  "particleSha256": "da241c3b6805aee6376b69718d564adb0306e6e2760e74d23f64fdeebb26a92a",
+  "set": "Chm_SmokeBomb_Smoke_LowCalc",
+  "dump": "work/research/OriginalPlayerPresentation20261117/Effects/Emitters/SmokeBomb_Smoke",
+  "textures": [
+    {
+      "guid": 127783939,
+      "name": "Smoke_Fi",
+      "source": "work/romfs/TexToGo/Smoke_Fi.txtg",
+      "sourceSha256": "d2db0998095ff7b64f5914bd2c04a36c10992d2b66f686480046fb2e77e29174",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png",
+      "pngSha256": "00786020da3e06e49f4c5543a32afa0eb4ba81738abd597a8b34c68455adce21",
+      "details": {
+        "name": "Smoke_Fi",
+        "width": 256,
+        "height": 256,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Smoke_Fi/Smoke_Fi.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0606",
+        "mips": 9,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "guid": 491299699,
+      "name": "StripeSmoke01",
+      "source": "work/romfs/TexToGo/StripeSmoke01.txtg",
+      "sourceSha256": "7606c18fbece780667537cd0e7d753bd9d0a52dfc995f0d4d9003fa28a361225",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png",
+      "pngSha256": "f577882a6a379a07e50291d6661683a06e321c8bd7c522a9d94045e7f60e3a62",
+      "details": {
+        "name": "StripeSmoke01",
+        "width": 128,
+        "height": 128,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/StripeSmoke01/StripeSmoke01.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0707",
+        "mips": 8,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "guid": 2022815029,
+      "name": "GradationFire",
+      "source": "work/romfs/TexToGo/GradationFire.txtg",
+      "sourceSha256": "a7b4e078756e020b9667cce1aa1fb4d722459dc43277c089223994deaa78917d",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png",
+      "pngSha256": "8844a730eda6e424e283e8828f1197a783f7b4d7b507fda9584cf379c8a9253a",
+      "details": {
+        "name": "GradationFire",
+        "width": 64,
+        "height": 64,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/GradationFire/GradationFire.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0707",
+        "mips": 7,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "guid": 2100057478,
+      "name": "Bsc_Abstract_04_Fi",
+      "source": "work/romfs/TexToGo/Bsc_Abstract_04_Fi.txtg",
+      "sourceSha256": "66fa424475ce968114cd51ae6c2f2d0ec298313467dbf83526191a0e1e3108e5",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png",
+      "pngSha256": "61648c85b23e83905ead524cd93bbb7b847ca595f1f0393c0c62526b1c4e47ff",
+      "details": {
+        "name": "Bsc_Abstract_04_Fi",
+        "width": 512,
+        "height": 512,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Abstract_04_Fi/Bsc_Abstract_04_Fi.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0606",
+        "mips": 10,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "guid": 2492297937,
+      "name": "Abstract09",
+      "source": "work/romfs/TexToGo/Abstract09.txtg",
+      "sourceSha256": "659a1b5366bba21eab197621d2b41af7f7565e529343699a58a8b6cf9c044f73",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png",
+      "pngSha256": "cdd73e7f74e6e6502488161073d2a835102c94e414b4326244a4dbc69663f5d3",
+      "details": {
+        "name": "Abstract09",
+        "width": 200,
+        "height": 200,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Abstract09/Abstract09.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0606",
+        "mips": 8,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "guid": 2695201800,
+      "name": "Bsc_Glow_01_Fi",
+      "source": "work/romfs/TexToGo/Bsc_Glow_01_Fi.bntx.zs",
+      "sourceSha256": "0078aba6ba0b6ed1dc967d05585784adbb925eaffee842a9754396c7d708894f",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png",
+      "pngSha256": "325b933f1c17ac14f0f3b5388ac1e4ae3903942adb96127b3fa0ca25649e551d",
+      "details": {
+        "name": "Bsc_Glow_01_Fi",
+        "width": 256,
+        "height": 256,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_01_Fi/Bsc_Glow_01_Fi.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "BC4",
+        "pixelType": "UNORM",
+        "mips": 9,
+        "channelSelectors": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "guid": 2695201835,
+      "name": "Bsc_Glow_02_Fi",
+      "source": "work/romfs/TexToGo/Bsc_Glow_02_Fi.txtg",
+      "sourceSha256": "c00794668bbf2e8822c93be2d2b38f2991b4c7abc19fc66d3190a92a369c4e2f",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png",
+      "pngSha256": "66c0294192f82c26b7e07b2302d3ec81c7d71419802abefb745018563e7c94a8",
+      "details": {
+        "name": "Bsc_Glow_02_Fi",
+        "width": 256,
+        "height": 256,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/Bsc_Glow_02_Fi/Bsc_Glow_02_Fi.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0606",
+        "mips": 9,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "guid": 3271113616,
+      "name": "HugeSmokeTexA_Alb",
+      "source": "work/romfs/TexToGo/HugeSmokeTexA_Alb.txtg",
+      "sourceSha256": "8df63e87c8dd4704bc439e0702b08e30dd525aaeb69455d68f47d5f0a83af41a",
+      "png": "work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png",
+      "pngSha256": "9204246851c0e8145c672d1d230426dda3d14051d347a9838207d578eef01477",
+      "details": {
+        "name": "HugeSmokeTexA_Alb",
+        "width": 256,
+        "height": 256,
+        "layers": 1,
+        "columns": 1,
+        "rows": 1,
+        "frames": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png"
+        ],
+        "image": "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png",
+        "outputs": [
+          "/Users/my/Projects/Zelda/work/research/OriginalPlayerPresentation20261117/Effects/Textures/HugeSmokeTexA_Alb/HugeSmokeTexA_Alb.png"
+        ],
+        "atlasLayout": "row-major from top-left",
+        "format": "0x0606",
+        "mips": 9,
+        "channelSelectors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "Original emitter parameters and texture payloads only, no native particle simulation or shader rendering."
+  ]
+}

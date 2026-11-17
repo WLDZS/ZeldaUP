@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 
 namespace Zelda.Editor.BattleRoyale
 {
-    /// <summary>显式导入原录音、原图与参数；ParticleSystem的体积、时长和着色为本项目适配。</summary>
+    /// <summary>原版道具 ELink、发射器、纹理、primitive 与曲线的显式导入；原生粒子调度/环境渲染仍是适配。</summary>
     public static class BattleRoyaleCueImporter
     {
         public const string Target = "Assets/GameAsset/Items/BattleRoyale";
@@ -22,7 +22,11 @@ namespace Zelda.Editor.BattleRoyale
         public const string ExplosionPrefabPath = Target + "/Effects/Prefabs/BombExplosion.prefab";
         public const string WarningPrefabPath = Target + "/Effects/Prefabs/BombWarning.prefab";
         public const string CircleMaterialPath = Target + "/Effects/Materials/Circle.mat";
-        private static string Source => Path.GetFullPath(Path.Combine(Application.dataPath, "../../output/BattleRoyaleItems/Cues"));
+        private static string Project => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
+        private static string Source => Project + "/output/BattleRoyaleItems/Cues";
+        private static string Research => Project + "/work/research/OriginalPlayerPresentation20261117/Effects";
+        private const float StepsPerSecond = 30f;
+        private const int CurveSamples = 128;
 
         [MenuItem("Tools/Zelda/大逃杀/导入道具音效与特效")]
         public static void Build()
@@ -30,44 +34,37 @@ namespace Zelda.Editor.BattleRoyale
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
                 throw new InvalidOperationException("请在脚本编译完成的编辑模式导入道具表现。");
             var audio = (JArray)JObject.Parse(File.ReadAllText(Source + "/AudioCatalog.json"))["clips"];
-            var effects = (JArray)JObject.Parse(File.ReadAllText(Source + "/EffectCatalog.json"))["effects"];
+            var plan = JObject.Parse(File.ReadAllText(Research + "/ItemEffectImportPlan.json"));
             string[] expectedKeys = { "supply.meat", "supply.stamina", "smoke.burst", "bomb.warning", "bomb.explosion" };
             if (!audio.Select(a => (string)a["key"]).OrderBy(k => k).SequenceEqual(expectedKeys.OrderBy(k => k)))
                 throw new InvalidDataException("道具音效清单必须正好包含五个既定Key。");
-            foreach (string folder in new[] { "Audio", "Effects/Textures/Original", "Effects/Textures/Masks", "Effects/Materials", "Effects/Prefabs", "Metadata/Cues" })
+            foreach (string folder in new[] { "Audio", "Effects/Textures/Original", "Effects/Materials/Original", "Effects/Meshes", "Effects/Prefabs", "Metadata/Cues/OriginalItem" })
                 Folder(Target + "/" + folder);
-            Shader shader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
-            if (shader == null) throw new InvalidDataException("缺少URP无光照粒子shader。");
-            var textures = new Dictionary<string, Texture2D>(StringComparer.Ordinal);
-            foreach (JObject row in effects.SelectMany(e => e["textures"]).GroupBy(t => (string)t["name"]).Select(g => g.First()))
+            Shader shader = Shader.Find("Zelda/Effects/OriginalItem");
+            if (shader == null) throw new InvalidDataException("缺少 Zelda/Effects/OriginalItem shader。");
+            var textures = new Dictionary<ulong, Texture2D>();
+            foreach (JObject row in plan["textures"])
             {
-                string name = (string)row["name"];
-                string path = Target + "/Effects/Textures/Original/" + name + ".png";
-                Copy((string)row["png"], path);
-                ImportTexture(path, true);
-                textures.Add(name, AssetDatabase.LoadAssetAtPath<Texture2D>(path));
+                string path = Target + "/Effects/Textures/Original/" + (string)row["name"] + ".png";
+                CopyAbsolute(Project + "/" + (string)row["png"], path);
+                ImportTexture(path);
+                textures.Add((ulong)row["guid"], AssetDatabase.LoadAssetAtPath<Texture2D>(path));
             }
-            Texture2D smokeMask = Mask(textures["HugeSmokeTexA_Alb"], "HugeSmokeTexA_Alb_Alpha");
-            Texture2D explosionMask = Mask(textures["ExplosionSmoke_Fca"], "ExplosionSmoke_Fca_Alpha");
-            Texture2D glowMask = Mask(textures["Bsc_Glow_02_Fi"], "Bsc_Glow_02_Fi_Alpha");
-            Texture2D warningMask = Mask(textures["Glow06"], "Glow06_Alpha");
-            Texture2D sparkMask = Mask(textures["LineSpark"], "LineSpark_Alpha");
-            var smokeMaterial = Material("SmokeCloud", shader, smokeMask);
-            var explosionMaterial = Material("ExplosionSmoke", shader, explosionMask);
-            var glowMaterial = Material("ExplosionGlow", shader, glowMask);
-            var warningMaterial = Material("BombWarning", shader, warningMask);
-            var sparkMaterial = Material("BombWarningSpark", shader, sparkMask);
-            Material("Circle", shader, null);
+            var meshes = BuildMeshes(plan);
+            var circle = AssetDatabase.LoadAssetAtPath<Material>(CircleMaterialPath);
+            if (circle == null)
+            {
+                circle = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
+                AssetDatabase.CreateAsset(circle, CircleMaterialPath);
+            }
             Scene active = SceneManager.GetActiveScene();
             Object[] selection = Selection.objects;
-            Scene stage = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
-            SceneManager.SetActiveScene(stage);
+            Scene stage = EditorSceneManager.NewPreviewScene();
             try
             {
-                JObject smokeSource = JObject.Parse(File.ReadAllText(Source + "/Metadata/Emitters/SmokeFruit/Obj_SmokeFruit_Smoke/001_Smoke.json"));
-                GameObject smoke = BuildSmoke(stage, smokeMaterial, SourceTint(smokeSource));
-                GameObject explosion = BuildExplosion(stage, explosionMaterial, glowMaterial);
-                GameObject warning = BuildWarning(stage, warningMaterial, sparkMaterial);
+                GameObject smoke = BuildEffect(stage, "SmokeCloud", SmokePrefabPath, plan, shader, textures, meshes);
+                GameObject explosion = BuildEffect(stage, "BombExplosion", ExplosionPrefabPath, plan, shader, textures, meshes);
+                GameObject warning = BuildEffect(stage, "BombWarning", WarningPrefabPath, plan, shader, textures, meshes);
                 var entries = new List<CueBinding>();
                 var audioReports = new List<object>();
                 foreach (JObject row in audio)
@@ -108,278 +105,406 @@ namespace Zelda.Editor.BattleRoyale
                     string relative = "Metadata/" + Path.GetRelativePath(Source + "/Metadata", file).Replace('\\', '/');
                     Copy(relative, Target + "/Metadata/Cues/" + relative.Substring("Metadata/".Length));
                 }
+                foreach (string file in Directory.GetFiles(Research, "*.json", SearchOption.TopDirectoryOnly))
+                    CopyAbsolute(file, Target + "/Metadata/Cues/OriginalItem/" + Path.GetFileName(file));
+                foreach (JToken row in plan["layers"])
+                    CopyAbsolute(Project + "/" + (string)row["json"], Target + "/Metadata/Cues/OriginalItem/" + (string)row["group"] + "/" + (string)row["name"] + ".json");
                 var report = new
                 {
                     passed = true, editModeOnly = true, rendered = false, runtimeVerified = false,
                     audio = audioReports, cueLibrary = CueLibraryPath,
-                    smoke = ValidatePrefab(smoke, true, "HugeSmokeTexA_Alb_Alpha"),
-                    explosion = ValidatePrefab(explosion, false, "ExplosionSmoke_Fca_Alpha"),
-                    warning = ValidatePrefab(warning, true, "Glow06_Alpha"), circleMaterial = CircleMaterialPath,
-                    smokeEnvelope = new { origin = "ground", horizontalRadiusMeters = 1f, heightMeters = 3f, runtimeScaling = "radius,1,radius" },
-                    adaptation = "原纹理alpha用于真实粒子材质，原图/参数/曲线完整保留。体积、颜色混合、曲线、发射率与时长为Unity适配；未声称原生shader或实机效果一致。",
-                    masks = "生成白RGB+原图A，未裁剪重绘；烟2x2原图块随机选择。原爆炸纹理的RGBA着色通道不直接用作最终颜色。",
-                    sourceEmitters = new[] { "SmokeFruit/Obj_SmokeFruit_Smoke", "static/Chm_Explosion", "BombFruit/Wpn_ArrowCharge_Bomb_Complete_Spark" }
+                    smoke = ValidatePrefab(smoke, 5), explosion = ValidatePrefab(explosion, 9), warning = ValidatePrefab(warning, 4),
+                    textures = textures.Count, meshes = meshes.Count, stepsPerSecond = StepsPerSecond, unitsToMeters = 1f,
+                    sourceChain = plan["sourceChain"], smokeDistribution = plan["smokeDistribution"],
+                    limitations = plan["limitations"],
+                    adaptation = "原始纹理 RGBA、primitive 顶点/UV/Alpha、HDR 双色曲线、尺寸/寿命和事件比例进入运行资源；源 shader 核心公式按保留译码适配。原生环境、密度驱动、随机/体积/速度拉伸和全部着色程序未完整闭合；未声称原版像素一致。"
                 };
-                string json = JsonConvert.SerializeObject(report, Formatting.Indented) + "\n";
-                File.WriteAllText(Source + "/UnityCueValidation.json", json);
-                Copy("UnityCueValidation.json", Target + "/Metadata/Cues/UnityCueValidation.json");
-                Debug.Log("已生成大逃杀音效库、烟雾、炸弹预告/爆炸和圈线材质；编辑态引用检查通过，未运行游戏。");
+                File.WriteAllText(Research + "/UnityCueValidation.json", JsonConvert.SerializeObject(report, Formatting.Indented) + "\n");
+                CopyAbsolute(Research + "/UnityCueValidation.json", Target + "/Metadata/Cues/OriginalItem/UnityCueValidation.json");
+                Debug.Log("已生成原道具特效：5 层破裂烟、4 层投掷炸弹预告、9 层爆炸（deferred Light 禁画）。仅编辑态构建，未声称原版运行画面一致。");
             }
             finally
             {
+                EditorSceneManager.ClosePreviewScene(stage);
                 if (active.IsValid() && active.isLoaded) SceneManager.SetActiveScene(active);
-                EditorSceneManager.CloseScene(stage, true);
                 Selection.objects = selection;
             }
         }
 
-        private static GameObject BuildSmoke(Scene stage, Material material, Color tint)
+        private static Dictionary<string, Mesh> BuildMeshes(JObject plan)
         {
-            var root = Root("SmokeCloud", stage);
+            var result = new Dictionary<string, Mesh>(StringComparer.Ordinal);
+            foreach (JToken row in plan["meshes"])
+            {
+                var source = JObject.Parse(File.ReadAllText(Project + "/" + (string)row["json"]));
+                JToken shape = source["shapes"].Single(), attributes = shape["attributes"];
+                string key = (string)row["package"] + "_" + (string)row["id"];
+                string path = Target + "/Effects/Meshes/" + key + ".asset";
+                var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+                if (mesh == null) { mesh = new Mesh { name = (string)source["Name"] }; AssetDatabase.CreateAsset(mesh, path); }
+                mesh.Clear();
+                // These source planar meshes already use the source VS local plane; no arbitrary axis/size bake.
+                mesh.vertices = attributes["_p0"]["data"].Select(Vec).ToArray();
+                mesh.normals = attributes["_n0"]["data"].Select(Vec).ToArray();
+                mesh.uv = attributes["_u0"]["data"].Select(Uv).ToArray();
+                mesh.uv2 = attributes["_u1"] != null ? attributes["_u1"]["data"].Select(Uv).ToArray() : mesh.uv;
+                mesh.colors32 = attributes["_c0"] != null
+                    ? attributes["_c0"]["data"].Select(v => (Color32)new Color((float)v[0], (float)v[1], (float)v[2], (float)v[3])).ToArray()
+                    : Enumerable.Repeat((Color32)Color.white, mesh.vertexCount).ToArray();
+                JToken lod = shape["lods"].First();
+                if ((string)lod["primitiveType"] != "Triangles") throw new InvalidDataException("尚未支持的源 mesh 索引模式。" + key);
+                mesh.triangles = lod["indices"].Select(v => (int)v + (int)lod["FirstVertex"]).ToArray();
+                mesh.RecalculateBounds();
+                EditorUtility.SetDirty(mesh);
+                AssetDatabase.SaveAssetIfDirty(mesh);
+                result.Add(key, mesh);
+            }
+            return result;
+        }
+
+        private static GameObject BuildEffect(Scene scene, string group, string path, JObject plan, Shader shader,
+            Dictionary<ulong, Texture2D> textures, Dictionary<string, Mesh> meshes)
+        {
+            var root = new GameObject(group);
+            SceneManager.MoveGameObjectToScene(root, scene);
             try
             {
-                ParticleSystem particles = Particles(root, "Smoke", material, true, 2.4f);
-                var main = particles.main;
-                main.duration = 4f;
-                main.startLifetime = new ParticleSystem.MinMaxCurve(1.8f, 2.4f);
-                main.startSize = 1f;
-                tint.a = .86f;
-                main.startColor = tint;
-                main.maxParticles = 64;
-                var shape = particles.shape;
-                shape.shapeType = ParticleSystemShapeType.Sphere;
-                shape.radius = .5f;
-                shape.scale = new Vector3(1f, 2f, 1f);
-                shape.position = new Vector3(0f, 1.5f, 0f);
-                var emission = particles.emission;
-                emission.rateOverTime = 16f;
-                emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 22) });
-                Sheet(particles, 2, 2, true);
-                Fade(particles, .08f, .8f);
-                var size = particles.sizeOverLifetime;
-                size.enabled = true;
-                size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, .7f), new Keyframe(.2f, 1f), new Keyframe(1f, 1f)));
-                return PrefabUtility.SaveAsPrefabAsset(root, SmokePrefabPath);
+                int order = 0;
+                foreach (JToken row in plan["layers"].Where(r => (string)r["group"] == group))
+                {
+                    JObject data = JObject.Parse(File.ReadAllText(Project + "/" + (string)row["json"]));
+                    var child = new GameObject((string)row["name"]);
+                    child.transform.SetParent(root.transform, false);
+                    var ps = child.AddComponent<ParticleSystem>();
+                    Configure(ps, row, data, BuildMaterial(shader, group, row, data, textures), meshes, order++);
+                }
+                root.AddComponent<OriginalItemEffectClock>();
+                return PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally { Object.DestroyImmediate(root); }
         }
 
-        private static GameObject BuildExplosion(Scene stage, Material smokeMaterial, Material glowMaterial)
+        private static void Configure(ParticleSystem ps, JToken row, JObject data, Material material,
+            Dictionary<string, Mesh> meshes, int order)
         {
-            var root = Root("BombExplosion", stage);
-            try
-            {
-                ParticleSystem smoke = Particles(root, "ExplosionSmoke", smokeMaterial, false, .85f);
-                var main = smoke.main;
-                main.startColor = new Color(.75f, .39f, .13f, .85f);
-                main.startSize = .75f;
-                var shape = smoke.shape;
-                shape.shapeType = ParticleSystemShapeType.Sphere;
-                shape.radius = .2f;
-                shape.position = new Vector3(0f, .4f, 0f);
-                var emission = smoke.emission;
-                emission.rateOverTime = 0f;
-                emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 12) });
-                Sheet(smoke, 2, 2, true);
-                Fade(smoke, .03f, .45f);
-                var size = smoke.sizeOverLifetime;
-                size.enabled = true;
-                size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, .35f, 1f, 1.8f));
-                ParticleSystem glow = Particles(root, "ExplosionGlow", glowMaterial, false, .25f);
-                main = glow.main;
-                main.startColor = new Color(1f, .65f, .12f, 1f);
-                main.startSize = 1.8f;
-                shape = glow.shape;
-                shape.enabled = false;
-                glow.transform.localPosition = Vector3.up * .25f;
-                emission = glow.emission;
-                emission.rateOverTime = 0f;
-                emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 1) });
-                Fade(glow, .01f, .1f);
-                return PrefabUtility.SaveAsPrefabAsset(root, ExplosionPrefabPath);
-            }
-            finally { Object.DestroyImmediate(root); }
-        }
-
-        private static GameObject BuildWarning(Scene stage, Material glowMaterial, Material sparkMaterial)
-        {
-            var root = Root("BombWarning", stage);
-            try
-            {
-                ParticleSystem glow = Particles(root, "WarningGlow", glowMaterial, true, .24f);
-                var main = glow.main;
-                main.startColor = new Color(1f, .32f, .05f, .8f);
-                main.startSize = .35f;
-                var shape = glow.shape;
-                shape.enabled = false;
-                var emission = glow.emission;
-                emission.rateOverTime = 8f;
-                emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 1) });
-                Fade(glow, .01f, .3f);
-                ParticleSystem sparks = Particles(root, "WarningSparks", sparkMaterial, true, .24f);
-                main = sparks.main;
-                main.startColor = new Color(1f, .65f, .15f, .9f);
-                main.startSize = .12f;
-                main.startSpeed = .5f;
-                main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
-                shape = sparks.shape;
-                shape.shapeType = ParticleSystemShapeType.Sphere;
-                shape.radius = .04f;
-                emission = sparks.emission;
-                emission.rateOverTime = 14f;
-                Sheet(sparks, 4, 2, true);
-                Fade(sparks, .02f, .3f);
-                return PrefabUtility.SaveAsPrefabAsset(root, WarningPrefabPath);
-            }
-            finally { Object.DestroyImmediate(root); }
-        }
-
-        private static GameObject Root(string name, Scene stage)
-        {
-            var root = new GameObject(name);
-            SceneManager.MoveGameObjectToScene(root, stage);
-            return root;
-        }
-
-        private static ParticleSystem Particles(GameObject root, string name, Material material, bool loop, float lifetime)
-        {
-            var child = new GameObject(name);
-            child.transform.SetParent(root.transform, false);
-            var particles = child.AddComponent<ParticleSystem>();
-            particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main = particles.main;
-            main.duration = 1f;
-            main.loop = loop;
+            JToken info = data["EmitterInfo"], emitData = data["Emission"], particle = data["ParticleData"], scale = data["ParticleScale"];
+            JToken animation = data["EmitterStatic"], velocity = data["ParticleVelocity"], volume = data["ShapeInfo"];
+            float eventScale = (float)row["eventScale"];
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            ps.transform.localPosition = Vec(row["eventPosition"]) + Vector(info, "Trans") * eventScale;
+            ps.transform.localRotation = Quaternion.Euler(Vector(info, "Rotate") * Mathf.Rad2Deg);
+            ps.transform.localScale = Vector(info, "Scale") * eventScale;
+            bool infinite = (bool)particle["InfiniteLife"], once = (bool)emitData["isOneTime"];
+            float life = Number(particle, "Life") / StepsPerSecond;
+            float interval = Mathf.Max(1f, Number(emitData, "Interval")) / StepsPerSecond;
+            int count = Mathf.RoundToInt(Number(emitData, "Rate"));
+            var main = ps.main;
+            main.duration = Mathf.Max(interval, life);
+            main.loop = !once;
             main.playOnAwake = true;
-            main.startLifetime = lifetime;
-            main.startSpeed = 0f;
+            main.startDelay = Number(emitData, "Start") / StepsPerSecond;
+            main.startLifetime = infinite ? new ParticleSystem.MinMaxCurve(float.PositiveInfinity)
+                : new ParticleSystem.MinMaxCurve(Mathf.Max(1f / StepsPerSecond, life * (1f - Number(particle, "LifeRandom") / 100f)), life);
+            main.startSpeed = RandomRange(Number(velocity, "AllDirection") * StepsPerSecond, Number(velocity, "VelRandom"));
+            main.startColor = Color.white;
+            main.startSize3D = true;
+            main.startSizeX = RandomRange(Number(scale, "ScaleX"), Number(scale, "ScaleRandomX"));
+            main.startSizeY = RandomRange(Number(scale, "ScaleY"), Number(scale, "ScaleRandomY"));
+            main.startSizeZ = RandomRange(Number(scale, "ScaleZ"), Number(scale, "ScaleRandomZ"));
+            main.startRotation3D = true;
+            main.startRotationX = Rotation(animation, "X");
+            main.startRotationY = Rotation(animation, "Y");
+            main.startRotationZ = Rotation(animation, "Z");
             main.gravityModifier = 0f;
             main.simulationSpace = ParticleSystemSimulationSpace.Local;
             main.scalingMode = ParticleSystemScalingMode.Hierarchy;
-            main.maxParticles = 64;
             main.cullingMode = ParticleSystemCullingMode.AlwaysSimulate;
-            var renderer = particles.GetComponent<ParticleSystemRenderer>();
+            main.maxParticles = Mathf.Max(count * 2, Mathf.CeilToInt(count * life / interval) + count);
+            var emission = ps.emission;
+            emission.rateOverTime = once ? 0f : Number(emitData, "Rate") / interval;
+            emission.SetBursts(once ? new[] { new ParticleSystem.Burst(0f, (short)count) } : Array.Empty<ParticleSystem.Burst>());
+            var shape = ps.shape;
+            int kind = (int)volume["VolumeType"];
+            shape.enabled = kind != 0;
+            // Source volume/RNG implementations are not native Unity enums; explicit adapters, raw fields retained.
+            shape.shapeType = kind == 2 ? ParticleSystemShapeType.Circle : kind == 6 ? ParticleSystemShapeType.Hemisphere : ParticleSystemShapeType.Sphere;
+            shape.radius = Mathf.Max(Number(volume, "VolumeRadiusX"), Number(volume, "VolumeRadiusY"), Number(volume, "VolumeRadiusZ"));
+            shape.randomPositionAmount = Number(emitData, "PositionRandom");
+            var force = ps.forceOverLifetime;
+            float gravity = Number(emitData, "GravityScale") * StepsPerSecond * StepsPerSecond;
+            force.enabled = gravity != 0f;
+            force.space = (bool)emitData["IsWorldGravity"] ? ParticleSystemSimulationSpace.World : ParticleSystemSimulationSpace.Local;
+            force.x = Number(emitData, "GravityDirX") * gravity;
+            force.y = Number(emitData, "GravityDirY") * gravity;
+            force.z = Number(emitData, "GravityDirZ") * gravity;
+            var movement = ps.velocityOverLifetime;
+            float designated = Number(velocity, "DesignatedDirScale") * StepsPerSecond;
+            movement.enabled = designated != 0f;
+            movement.space = ParticleSystemSimulationSpace.Local;
+            movement.x = Number(velocity, "DesignatedDirX") * designated;
+            movement.y = Number(velocity, "DesignatedDirY") * designated;
+            movement.z = Number(velocity, "DesignatedDirZ") * designated;
+            var size = ps.sizeOverLifetime;
+            size.enabled = true;
+            size.separateAxes = true;
+            size.x = new ParticleSystem.MinMaxCurve(1f, Curve(animation, "ScaleAnim", "NumScaleKeys", "X", 1f));
+            size.y = new ParticleSystem.MinMaxCurve(1f, Curve(animation, "ScaleAnim", "NumScaleKeys", "Y", 1f));
+            size.z = new ParticleSystem.MinMaxCurve(1f, Curve(animation, "ScaleAnim", "NumScaleKeys", "Z", 1f));
+            var spin = ps.rotationOverLifetime;
+            spin.enabled = Vector(animation, "RotateAdd") != Vector3.zero;
+            spin.separateAxes = true;
+            spin.x = Number(animation, "RotateAddX") * StepsPerSecond;
+            spin.y = Number(animation, "RotateAddY") * StepsPerSecond;
+            spin.z = Number(animation, "RotateAddZ") * StepsPerSecond;
+            var drag = ps.limitVelocityOverLifetime;
+            float air = Number(animation, "AirRes");
+            drag.enabled = air > 0f && air < 1f;
+            drag.drag = air > 0f ? -Mathf.Log(air) * StepsPerSecond : 0f;
+            drag.multiplyDragByParticleSize = false;
+            drag.multiplyDragByParticleVelocity = false;
+            drag.limit = float.MaxValue;
+            var renderer = ps.GetComponent<ParticleSystemRenderer>();
             renderer.sharedMaterial = material;
-            renderer.renderMode = ParticleSystemRenderMode.Billboard;
+            bool mesh = meshes.TryGetValue((string)row["package"] + "_" + (string)particle["PrimitiveID"], out Mesh primitive);
+            renderer.renderMode = mesh ? ParticleSystemRenderMode.Mesh : ParticleSystemRenderMode.Billboard;
+            if (mesh) renderer.mesh = primitive;
+            renderer.alignment = (int)particle["BillboardType"] == 3 ? ParticleSystemRenderSpace.Local : ParticleSystemRenderSpace.View;
+            renderer.enabled = (int)info["IsParticleDraw"] != 0 && (int)info["DrawPath"] != 6;
+            renderer.pivot = new Vector3(Number(animation, "CenterX") * .5f, Number(animation, "CenterY") * .5f, 0f);
+            renderer.sortingOrder = order;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
-            renderer.sortMode = ParticleSystemSortMode.Distance;
-            return particles;
+            renderer.SetActiveVertexStreams(new List<ParticleSystemVertexStream> { ParticleSystemVertexStream.Position,
+                ParticleSystemVertexStream.Color, ParticleSystemVertexStream.UV, ParticleSystemVertexStream.UV2,
+                ParticleSystemVertexStream.AgePercent, ParticleSystemVertexStream.StableRandomX });
         }
 
-        private static void Sheet(ParticleSystem particles, int columns, int rows, bool random)
+        private static Material BuildMaterial(Shader shader, string group, JToken row, JObject data, Dictionary<ulong, Texture2D> textures)
         {
-            var sheet = particles.textureSheetAnimation;
-            sheet.enabled = true;
-            sheet.numTilesX = columns;
-            sheet.numTilesY = rows;
-            sheet.animation = ParticleSystemAnimationType.WholeSheet;
-            sheet.frameOverTime = 0f;
-            if (random) sheet.startFrame = new ParticleSystem.MinMaxCurve(0f, 1f - 1f / (columns * rows));
-        }
-
-        private static void Fade(ParticleSystem particles, float fadeIn, float fadeOut)
-        {
-            var color = particles.colorOverLifetime;
-            color.enabled = true;
-            var gradient = new Gradient();
-            gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, fadeIn),
-                        new GradientAlphaKey(1f, Mathf.Max(fadeIn, fadeOut)), new GradientAlphaKey(0f, 1f) });
-            color.color = gradient;
-        }
-
-        private static Color SourceTint(JObject row)
-        {
-            JToken color = row["ParticleColor"];
-            return new Color((float)color["Color0R"], (float)color["Color0G"], (float)color["Color0B"], 1f);
-        }
-
-        private static Material Material(string name, Shader shader, Texture2D texture)
-        {
-            string path = Target + "/Effects/Materials/" + name + ".mat";
+            string name = group + "_" + (string)row["name"];
+            string path = Target + "/Effects/Materials/Original/" + name + ".mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null) { material = new Material(shader); AssetDatabase.CreateAsset(material, path); }
             material.shader = shader;
-            material.SetTexture("_BaseMap", texture);
-            material.SetColor("_BaseColor", Color.white);
-            material.SetFloat("_Surface", 1f);
-            material.SetFloat("_Blend", 0f);
-            material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
-            material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
-            material.SetFloat("_ZWrite", 0f);
-            material.SetFloat("_Cull", (float)CullMode.Off);
-            material.SetOverrideTag("RenderType", "Transparent");
-            material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-            material.DisableKeyword("_ALPHAPREMULTIPLY_ON");
-            material.DisableKeyword("_ALPHATEST_ON");
-            material.renderQueue = (int)RenderQueue.Transparent;
+            string[] slots = { "_BaseMap", "_DetailMap", "_GlowMap" };
+            for (int i = 0; i < 3; i++)
+            {
+                ulong id = (ulong)data["Sampler" + i]["TextureID"];
+                material.SetTexture(slots[i], textures.TryGetValue(id, out Texture2D texture) ? texture : Texture2D.whiteTexture);
+                ConfigureUv(material, data, i);
+            }
+            material.SetVector("_UvChannels", new Vector4((int)data["TextureAnim0"]["UvChannel"], (int)data["TextureAnim1"]["UvChannel"], (int)data["TextureAnim2"]["UvChannel"], 0f));
+            int mode = (int)row["shaderMode"];
+            material.SetFloat("_Mode", mode);
+            material.SetFloat("_InfiniteLife", (bool)data["ParticleData"]["InfiniteLife"] ? 1f : 0f);
+            material.SetFloat("_SourceLife", Number(data["ParticleData"], "Life"));
+            material.SetFloat("_ColorScale", Number(data["EmitterStatic"], "ColorScale"));
+            material.SetFloat("_SoftParticleDistance", (int)data["ParticleColor"]["IsSoftParticle"] == 0 ? 0f : Number(data["EmitterStatic"], "SoftPartcileDist"));
+            material.SetFloat("_AlphaThreshold", Number(data["EmitterStatic"], "AlphaThreshold"));
+            material.SetFloat("_SmokeDensity", 1f);
+            material.SetFloat("_EventAlpha", 1f);
+            material.SetFloat("_EmitterFadeIn", (int)data["EmitterInfo"]["IsAlphaFadeIn"] != 0 ? Number(data["EmitterInfo"], "FadeInTime") / StepsPerSecond : 0f);
+            material.SetVector("_NearDistance", new Vector4(Number(data["EmitterStatic"], "NearDistAlphaParam1"), Number(data["EmitterStatic"], "NearDistAlphaParam2"), (int)data["ParticleColor"]["IsNearDistAlpha"], 0f));
+            // SmokeBomb persistent distortion constants are recovered from BNSH frag constant bank1.
+            material.SetVector("_SourceParameter", mode == 13 ? new Vector4(.05f, .025f, 0f, 0f) : mode == 10 || mode == 11 ? new Vector4(.08f, .03f, 0f, 0f) : Vector4.zero);
+            material.SetTexture("_CurveMap", ColorCurves(name, data));
+            material.SetVector("_RandomColorRows", new Vector4((string)data["ParticleColor"]["Color0Type"] == "3" ? Mathf.Max(1, (int)data["EmitterStatic"]["NumColor0Keys"]) : 0,
+                (string)data["ParticleColor"]["Color1Type"] == "3" ? Mathf.Max(1, (int)data["EmitterStatic"]["NumColor1Keys"]) : 0, 0f, 0f));
+            JToken state = data["RenderState"];
+            bool blend = (bool)state["IsBlendEnable"];
+            material.SetFloat("_SrcBlend", (float)(blend ? BlendMode.SrcAlpha : BlendMode.One));
+            material.SetFloat("_DstBlend", (float)(!blend ? BlendMode.Zero : (int)state["BlendType"] == 0 ? BlendMode.OneMinusSrcAlpha : BlendMode.One));
+            material.SetFloat("_ZTest", (bool)state["IsDepthTest"] ? (float)CompareFunction.LessEqual : (float)CompareFunction.Always);
+            material.SetFloat("_ZWrite", (bool)state["IsDepthMask"] ? 1f : 0f);
             EditorUtility.SetDirty(material);
             AssetDatabase.SaveAssetIfDirty(material);
             return material;
         }
+    private static void ConfigureUv(UnityEngine.Material material, JObject data, int slot)
+    {
+        JToken animation = data["TextureAnim" + slot], sampler = data["Sampler" + slot];
+        JToken scroll = data["EmitterStatic"]["TexScrollAnim" + slot];
+        JToken pattern = data["EmitterStatic"]["TexPatternAnim" + slot];
+        bool scale = (bool)animation["IsScale"], move = (bool)animation["IsScroll"], rotate = (bool)animation["IsRotate"];
+        string prefix = "_Uv" + slot;
+        material.SetVector(prefix + "Transform", new Vector4(
+            scale ? Number(scroll, "ScaleX") : 1f, scale ? Number(scroll, "ScaleY") : 1f,
+            move ? Number(scroll, "ScrollX") : 0f, move ? Number(scroll, "ScrollY") : 0f));
+        material.SetVector(prefix + "Velocity", new Vector4(
+            scale ? Number(scroll, "ScaleAddX") : 0f, scale ? Number(scroll, "ScaleAddY") : 0f,
+            move ? Number(scroll, "ScrollAddX") : 0f, move ? Number(scroll, "ScrollAddY") : 0f));
+        material.SetVector(prefix + "Random", new Vector4(
+            scale ? Number(scroll, "ScaleRandomX") : 0f, scale ? Number(scroll, "ScaleRandomY") : 0f,
+            move ? Number(scroll, "ScrollRandomX") : 0f, move ? Number(scroll, "ScrollRandomY") : 0f));
+        material.SetVector(prefix + "Rotation", rotate
+            ? new Vector4(Number(scroll, "Rotation"), Number(scroll, "RotationAdd"), Number(scroll, "RotationRandom"), 0f)
+            : Vector4.zero);
+        material.SetVector(prefix + "Wrap", new Vector4(Wrap(sampler, "WrapU"), Wrap(sampler, "WrapV"), 0f, 0f));
+        int repeat = (int)animation["Repeat"];
+        bool arrayAtlas = (ulong)sampler["TextureID"] == 1171335233;
 
-        private static Texture2D Mask(Texture2D original, string name)
+        // 原顶点程序使用Repeat倍数/UVDiv；例如Spike的2/2=1，不能把整张尖峰再切半。
+        material.SetVector(prefix + "Grid", new Vector4(arrayAtlas ? 2f : Number(scroll, "UVDivX"), arrayAtlas ? 2f : Number(scroll, "UVDivY"),
+            (repeat & 1) != 0 ? 2f : 1f, (repeat & 2) != 0 ? 2f : 1f));
+        material.SetVector(prefix + "Pattern", new Vector4(Number(pattern, "Num"), (int)animation["PatternAnimType"],
+            Number(pattern, "Frequency"), (int)animation["IsPatAnimLoopRandom"]));
+        int patternType = (int)animation["PatternAnimType"];
+        // Random selects directly from NumRandom tiles; Num/Table belong to the
+        // timed pattern path. Debris30 is a 6x5 atlas with NumRandom=30 even
+        // though Num=2 and the unused Table is all-zero (source VS91/92).
+        bool randomPattern = patternType == 4;
+        int count = Mathf.Clamp(Mathf.RoundToInt(Number(pattern, randomPattern ? "NumRandom" : "Num")), 1, 32);
+        int[] frames = pattern["Table"].Take(count).Select(value => (int)value).ToArray();
+        bool identity = frames.SequenceEqual(Enumerable.Range(0, count));
+        if (patternType != 0 && !randomPattern && !identity && frames.Any(value => value != 0))
+            throw new InvalidOperationException("道具特效尚未支持此纹理帧表：" + slot);
+        material.SetVector(prefix + "Frames", new Vector4(arrayAtlas ? 4 : count, arrayAtlas || randomPattern || identity ? 1f : 0f,
+            (int)animation["InvRandU"], (int)animation["InvRandV"]));
+    }
+
+    private static float Wrap(JToken sampler, string axis)
+        => (string)sampler[axis] switch
         {
-            Color32[] pixels = original.GetPixels32();
-            for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(255, 255, 255, pixels[i].a);
-            var mask = new Texture2D(original.width, original.height, TextureFormat.RGBA32, false, true);
-            try
+            "ClampEdge" => 0f,
+            "Repeat" => 1f,
+            "Mirror" => 2f,
+            _ => throw new InvalidOperationException("道具特效尚未支持此纹理寻址模式：" + sampler[axis])
+        };
+
+    private static Texture2D ColorCurves(string name, JObject data)
+    {
+        string path = Target + "/Effects/Materials/Original/" + name + "_Curves.asset";
+        var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        if (texture == null)
+        {
+            texture = new Texture2D(CurveSamples, 4, TextureFormat.RGBAHalf, false, true) { name = name + " color curves" };
+            AssetDatabase.CreateAsset(texture, path);
+        }
+        texture.wrapMode = TextureWrapMode.Clamp;
+        texture.filterMode = FilterMode.Bilinear;
+        JToken animation = data["EmitterStatic"], color = data["ParticleColor"];
+        var pixels = new Color[CurveSamples * 4];
+        for (int row = 0; row < 2; row++)
+        {
+            string source = "Color" + row, alpha = "Alpha" + row;
+            var r = ColorCurve(animation, color, source, "X", Number(color, source + "R"));
+            var g = ColorCurve(animation, color, source, "Y", Number(color, source + "G"));
+            var b = ColorCurve(animation, color, source, "Z", Number(color, source + "B"));
+            var a = ColorCurve(animation, color, alpha, "X", Number(color, alpha));
+            for (int i = 0; i < CurveSamples; i++)
             {
-                mask.SetPixels32(pixels);
-                mask.Apply();
-                string path = Target + "/Effects/Textures/Masks/" + name + ".png";
-                File.WriteAllBytes(path, mask.EncodeToPNG());
-                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
-                ImportTexture(path, false);
-                return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                float t = i / (CurveSamples - 1f);
+                Color value = new Color(r.Evaluate(t), g.Evaluate(t), b.Evaluate(t), a.Evaluate(t));
+                // Source VS92 indexes Color0/1 palettes with the same stable particle random
+                // (92.vert.glsl:373-421); type3 is not an age curve despite stale decoder enum.
+                if ((string)color[source + "Type"] == "3")
+                {
+                    int count = Mathf.Max(1, (int)animation["Num" + source + "Keys"]);
+                    JToken entry = animation[source]["Keys"][Mathf.Min(count - 1, Mathf.FloorToInt(t * count))];
+                    value.r = Number(entry, "X"); value.g = Number(entry, "Y"); value.b = Number(entry, "Z");
+                }
+                pixels[row * CurveSamples + i] = value;
             }
-            finally { Object.DestroyImmediate(mask); }
         }
-
-        private static object ValidatePrefab(GameObject prefab, bool loop, string requiredMask)
+        for (int i = 0; i < CurveSamples; i++)
         {
-            ParticleSystem[] systems = prefab.GetComponentsInChildren<ParticleSystem>(true);
-            if (systems.Length == 0 || systems.Any(p => p.main.loop != loop))
-                throw new InvalidDataException("粒子循环设置不符：" + prefab.name);
-            string[] maps = systems.Select(p => p.GetComponent<ParticleSystemRenderer>().sharedMaterial)
-                .Select(m => m != null && m.shader != null && m.shader.name != "Hidden/InternalErrorShader" ? m.GetTexture("_BaseMap") : null)
-                .Select(t => t == null ? "" : AssetDatabase.GetAssetPath(t)).ToArray();
-            if (maps.Any(string.IsNullOrEmpty) || !maps.Any(p => p.EndsWith("/" + requiredMask + ".png", StringComparison.Ordinal)))
-                throw new InvalidDataException("原图未实际绑定粒子材质：" + prefab.name);
-            return new { path = AssetDatabase.GetAssetPath(prefab), systems = systems.Length, loop, textures = maps,
-                localOrigin = new[] { prefab.transform.localPosition.x, prefab.transform.localPosition.y, prefab.transform.localPosition.z } };
+            float t = i / (CurveSamples - 1f);
+            pixels[CurveSamples * 2 + i] = new Color(
+                Curve(animation, "Anim1Keys", "NumAnim2Keys", "X", 0f).Evaluate(t),
+                Curve(animation, "Anim1Keys", "NumAnim2Keys", "Y", 0f).Evaluate(t),
+                Curve(animation, "Anim1Keys", "NumAnim2Keys", "Z", 0f).Evaluate(t), 0f);
+            pixels[CurveSamples * 3 + i] = new Color(
+                Curve(animation, "Anim2Keys", "NumAnim3Keys", "X", 0f).Evaluate(t),
+                Curve(animation, "Anim2Keys", "NumAnim3Keys", "Y", 0f).Evaluate(t),
+                Curve(animation, "Anim2Keys", "NumAnim3Keys", "Z", 0f).Evaluate(t), 0f);
         }
+        texture.SetPixels(pixels);
+        texture.Apply(false, false);
+        EditorUtility.SetDirty(texture);
+        AssetDatabase.SaveAssetIfDirty(texture);
+        return texture;
+    }
 
-        private static void ImportTexture(string path, bool readable)
+    private static AnimationCurve ColorCurve(JToken animation, JToken color, string name, string axis, float initial)
+    {
+        switch ((string)color[name + "Type"])
+        {
+            case "3": // Source VS92 palette is baked separately; alpha still follows its own source type.
+            case "Constant": return AnimationCurve.Constant(0f, 1f, initial);
+            case "Animated8Key": return Curve(animation, name, "Num" + name + "Keys", axis, initial);
+            default: throw new InvalidOperationException("道具特效尚未支持此颜色模式：" + name + "=" + color[name + "Type"]);
+        }
+    }
+
+    private static AnimationCurve Curve(JToken animation, string name, string countName, string axis, float initial)
+    {
+        var points = new SortedDictionary<float, float> { [0f] = initial };
+        foreach (JToken point in animation[name]["Keys"].Take((int)animation[countName]))
+            points[Mathf.Clamp01(Number(point, "Time"))] = Number(point, axis);
+        if (!points.ContainsKey(1f)) points.Add(1f, points.Last().Value);
+        var curve = new AnimationCurve(points.Select(point => new Keyframe(point.Key, point.Value)).ToArray());
+        for (int i = 0; i < curve.length; i++)
+        {
+            AnimationUtility.SetKeyLeftTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
+            AnimationUtility.SetKeyRightTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
+        }
+        return curve;
+    }
+
+
+        // These percentage/random and volume scheduling mappings are Unity adapters; raw source remains in Metadata.
+        private static ParticleSystem.MinMaxCurve RandomRange(float value, float percent)
+            => new ParticleSystem.MinMaxCurve(Mathf.Max(0f, value * (1f - percent / 200f)), value * (1f + percent / 200f));
+        private static ParticleSystem.MinMaxCurve Rotation(JToken animation, string axis)
+            => new ParticleSystem.MinMaxCurve(Number(animation, "RotateInit" + axis) - Number(animation, "RotateInitRand" + axis) * .5f,
+                Number(animation, "RotateInit" + axis) + Number(animation, "RotateInitRand" + axis) * .5f);
+        private static Vector3 Vec(JToken v) => new Vector3((float)v[0], (float)v[1], (float)v[2]);
+        private static Vector2 Uv(JToken v) => new Vector2((float)v[0], (float)v[1]);
+        private static float Number(JToken value, string key) => (float)value[key];
+        private static Vector3 Vector(JToken value, string prefix) => new Vector3(Number(value, prefix + "X"), Number(value, prefix + "Y"), Number(value, prefix + "Z"));
+
+        private static object ValidatePrefab(GameObject prefab, int expectedLayers)
+        {
+            var systems = prefab.GetComponentsInChildren<ParticleSystem>(true);
+            if (systems.Length != expectedLayers) throw new InvalidDataException("原版层数不符：" + prefab.name);
+            foreach (var ps in systems)
+            {
+                var renderer = ps.GetComponent<ParticleSystemRenderer>();
+                if (renderer.sharedMaterial == null || renderer.sharedMaterial.shader.name != "Zelda/Effects/OriginalItem")
+                    throw new InvalidDataException("原版道具材质缺失：" + ps.name);
+            }
+            return new { path = AssetDatabase.GetAssetPath(prefab), systems = systems.Length,
+                visible = systems.Count(ps => ps.GetComponent<ParticleSystemRenderer>().enabled),
+                meshes = systems.Count(ps => ps.GetComponent<ParticleSystemRenderer>().renderMode == ParticleSystemRenderMode.Mesh),
+                clock = prefab.GetComponent<OriginalItemEffectClock>() != null };
+        }
+        private static void ImportTexture(string path)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.textureType = TextureImporterType.Default;
-            importer.isReadable = readable;
+            importer.isReadable = false;
             importer.sRGBTexture = false;
             importer.alphaSource = TextureImporterAlphaSource.FromInput;
             importer.alphaIsTransparency = false;
-            importer.mipmapEnabled = false;
+            importer.mipmapEnabled = true;
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.maxTextureSize = 4096;
             importer.SaveAndReimport();
         }
-
-        private static void Copy(string relative, string target)
+        private static void Copy(string relative, string target) => CopyAbsolute(Path.Combine(Source, relative), target);
+        private static void CopyAbsolute(string source, string target)
         {
             Folder(Path.GetDirectoryName(target).Replace('\\', '/'));
-            File.Copy(Path.Combine(Source, relative), target, true);
+            File.Copy(source, target, true);
             AssetDatabase.ImportAsset(target, ImportAssetOptions.ForceSynchronousImport);
         }
-
         private static void Folder(string path)
         {
             if (AssetDatabase.IsValidFolder(path)) return;
-            string parent = Path.GetDirectoryName(path).Replace('\\', '/');
-            Folder(parent);
-            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
+            Folder(Path.GetDirectoryName(path).Replace('\\', '/'));
+            AssetDatabase.CreateFolder(Path.GetDirectoryName(path), Path.GetFileName(path));
         }
     }
 }

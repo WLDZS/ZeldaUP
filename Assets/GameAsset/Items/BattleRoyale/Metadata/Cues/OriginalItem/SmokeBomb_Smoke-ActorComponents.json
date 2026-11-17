@@ -1,0 +1,812 @@
+{
+  "source": "work/romfs/Pack/Actor/SmokeBomb_Smoke.pack.zs",
+  "sourceSha256": "69b41eef76efd765981f8bcae52cf6c34c46fa1eab9703b682dc8a6e65077633",
+  "members": {
+    "Component/ELink/SmokeBomb_Smoke.engine__component__ELinkParam.bgyml": {
+      "sha256": "dcddd979782bee4e098df84fa0eb5095d26c5a1969f9ff3e38720ebc4f584e23",
+      "value": {
+        "UserName": "SmokeBomb_Smoke"
+      }
+    },
+    "GameParameter/GameParameterTable/SmokeBomb_Smoke.engine__actor__GameParameterTable.bgyml": {
+      "sha256": "d4260b737d989b95cea00576d6f23e471cceb1d84c307648e21046d9964ae855",
+      "value": {
+        "Category": "GameParameterTableDefault",
+        "Components": {
+          "ConstantEmitterParam": "?Perception/ConstantEmitterParam/SmokeBomb_Smoke.game__perception__ConstantEmitterParam.bgyml"
+        }
+      }
+    },
+    "AI/AIInfo/SmokeBomb_Smoke.engine__actor__AIInfo.bgyml": {
+      "sha256": "0c4bd8766e45cefd8ae6f07868d8cd8dbd90374e6a1364aa300aeefadde97534",
+      "value": {
+        "RootAIRef": "Work/AI/Root/SmokeBomb_Smoke.root.ain"
+      }
+    },
+    "AI/SmokeBomb_Smoke.root.ainb": {
+      "sha256": "f50202c48bae0a83ec4d4da50da4fe954a94149573620ee100eeaa07899d6294",
+      "value": {
+        "Version": 1031,
+        "Filename": "SmokeBomb_Smoke.root",
+        "Category": "AI",
+        "Blackboard ID": 1774173451,
+        "Parent Blackboard ID": 0,
+        "Commands": [
+          {
+            "Name": "Root",
+            "GUID": "8410ddbe-0a36-4aeb-86d7-99d0ea626954",
+            "Root Node Index": 10
+          }
+        ],
+        "Nodes": [
+          {
+            "Node Type": "Element_Sequential",
+            "Node Index": 0,
+            "Name": "",
+            "GUID": "dc83f357-6d25-42a5-b1dd-c9eee234a484",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Int": [
+                {
+                  "Name": "BusyPolicy",
+                  "Default Value": 0,
+                  "Flags": []
+                },
+                {
+                  "Name": "NumLoop",
+                  "Default Value": 0,
+                  "Flags": []
+                },
+                {
+                  "Name": "PlayPolicy",
+                  "Default Value": 0,
+                  "Flags": []
+                },
+                {
+                  "Name": "ResultPolicy",
+                  "Default Value": 0,
+                  "Flags": []
+                }
+              ],
+              "Bool": [
+                {
+                  "Name": "IsDelayJudge",
+                  "Default Value": false,
+                  "Flags": []
+                },
+                {
+                  "Name": "IsLoop",
+                  "Default Value": false,
+                  "Flags": []
+                },
+                {
+                  "Name": "IsUpdateNextInFrame",
+                  "Default Value": true,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {},
+              "Outputs": {}
+            },
+            "XLink Actions": [],
+            "Plugs": {
+              "Child": [
+                {
+                  "Node Index": 7,
+                  "Name": ""
+                },
+                {
+                  "Node Index": 3,
+                  "Name": ""
+                }
+              ]
+            }
+          },
+          {
+            "Node Type": "UserDefined",
+            "Node Index": 1,
+            "Name": "OneShotGenericDeleteThisActor",
+            "GUID": "dea18f4e-cde6-4551-9aac-8eb9578b7f5d",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Bool": [
+                {
+                  "Name": "ExecuteEveryFrame",
+                  "Default Value": false,
+                  "Flags": []
+                },
+                {
+                  "Name": "IsFade",
+                  "Default Value": false,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {},
+              "Outputs": {}
+            },
+            "XLink Actions": [],
+            "Plugs": {}
+          },
+          {
+            "Node Type": "UserDefined",
+            "Node Index": 2,
+            "Name": "QueryShootableIIsCreatorValidAndDependencySet",
+            "GUID": "824821af-9f6e-4782-9b46-9d222e0b8a7c",
+            "Flags": [
+              "Is Query"
+            ],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Bool": [
+                {
+                  "Name": "OutputOnlyOnEnter",
+                  "Default Value": false,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {},
+              "Outputs": {
+                "Bool": [
+                  {
+                    "Name": "Bool",
+                    "Is Output": true
+                  }
+                ]
+              }
+            },
+            "XLink Actions": [],
+            "Plugs": {}
+          },
+          {
+            "Node Type": "Element_BoolSelector",
+            "Node Index": 3,
+            "Name": "",
+            "GUID": "4550675f-252e-4d18-a14d-5c5dd7bbf734",
+            "Flags": [],
+            "Queries": [
+              2
+            ],
+            "Attachments": [],
+            "Properties": {
+              "Int": [
+                {
+                  "Name": "CalculateTiming",
+                  "Default Value": 0,
+                  "Flags": []
+                }
+              ],
+              "Bool": [
+                {
+                  "Name": "ChildFrameSync",
+                  "Default Value": false,
+                  "Flags": []
+                },
+                {
+                  "Name": "InputValue",
+                  "Default Value": false,
+                  "Flags": []
+                },
+                {
+                  "Name": "IsNoSelectWhenChildBusy",
+                  "Default Value": false,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {
+                "Bool": [
+                  {
+                    "Name": "Input",
+                    "Default Value": false,
+                    "Node Index": 2,
+                    "Output Index": 0,
+                    "Flags": []
+                  }
+                ]
+              },
+              "Outputs": {}
+            },
+            "XLink Actions": [
+              {
+                "Action Slot": "メインステート",
+                "Action": "消滅"
+              }
+            ],
+            "Plugs": {
+              "Generic": [
+                {
+                  "Node Index": 2,
+                  "Name": "Input",
+                  "Unknown 1": 0,
+                  "Unknown 2": 0
+                }
+              ],
+              "Child": [
+                {
+                  "Node Index": 4,
+                  "Name": "True"
+                },
+                {
+                  "Node Index": 1,
+                  "Name": "False"
+                }
+              ]
+            }
+          },
+          {
+            "Node Type": "UserDefined",
+            "Node Index": 4,
+            "Name": "OneShotShootableRequestSleep",
+            "GUID": "92cf1053-8a2f-43c3-90ff-29735e2cd714",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Bool": [
+                {
+                  "Name": "ExecuteEveryFrame",
+                  "Default Value": false,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {},
+              "Outputs": {}
+            },
+            "XLink Actions": [],
+            "Plugs": {}
+          },
+          {
+            "Node Type": "Element_Simultaneous",
+            "Node Index": 5,
+            "Name": "",
+            "GUID": "eeed94b7-6b49-445b-823b-f4e98853ca90",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Int": [
+                {
+                  "Name": "EndPolicy",
+                  "Default Value": 0,
+                  "Flags": []
+                },
+                {
+                  "Name": "ResultPolicy",
+                  "Default Value": 0,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {},
+              "Outputs": {}
+            },
+            "XLink Actions": [],
+            "Plugs": {
+              "Child": [
+                {
+                  "Node Index": 0,
+                  "Name": ""
+                },
+                {
+                  "Node Index": 8,
+                  "Name": ""
+                }
+              ]
+            }
+          },
+          {
+            "Node Type": "UserDefined",
+            "Node Index": 6,
+            "Name": "ExecuteBlackboardSetF32",
+            "GUID": "f1f264c4-e4d5-4c85-be57-e73f31412b9e",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Int": [
+                {
+                  "Name": "BlackboardType",
+                  "Default Value": 1,
+                  "Flags": []
+                }
+              ],
+              "Bool": [
+                {
+                  "Name": "ExecuteOnce",
+                  "Default Value": false,
+                  "Flags": []
+                },
+                {
+                  "Name": "IsIgnoreNotExistsError",
+                  "Default Value": false,
+                  "Flags": []
+                }
+              ],
+              "String": [
+                {
+                  "Name": "BlackboardKey",
+                  "Default Value": "SmokeDensity",
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {
+                "Float": [
+                  {
+                    "Name": "F32",
+                    "Default Value": 0.0,
+                    "Node Index": 9,
+                    "Output Index": 0,
+                    "Flags": []
+                  }
+                ]
+              },
+              "Outputs": {}
+            },
+            "XLink Actions": [],
+            "Plugs": {
+              "Generic": [
+                {
+                  "Node Index": 9,
+                  "Name": "F32"
+                }
+              ]
+            }
+          },
+          {
+            "Node Type": "Element_Simultaneous",
+            "Node Index": 7,
+            "Name": "",
+            "GUID": "908ff245-2437-4833-ad24-21f222c154da",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Int": [
+                {
+                  "Name": "EndPolicy",
+                  "Default Value": 0,
+                  "Flags": []
+                },
+                {
+                  "Name": "ResultPolicy",
+                  "Default Value": 0,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {},
+              "Outputs": {}
+            },
+            "XLink Actions": [
+              {
+                "Action Slot": "メインステート",
+                "Action": "出現中"
+              }
+            ],
+            "Plugs": {
+              "Child": [
+                {
+                  "Node Index": 9,
+                  "Name": ""
+                },
+                {
+                  "Node Index": 6,
+                  "Name": ""
+                }
+              ]
+            }
+          },
+          {
+            "Node Type": "UserDefined",
+            "Node Index": 8,
+            "Name": "ExecuteSmokeEntity",
+            "GUID": "c5b30117-ab05-4544-944e-e9c45d1bd26f",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {},
+            "Parameters": {
+              "Inputs": {},
+              "Outputs": {}
+            },
+            "XLink Actions": [],
+            "Plugs": {}
+          },
+          {
+            "Node Type": "UserDefined",
+            "Node Index": 9,
+            "Name": "ExecuteSmoke",
+            "GUID": "a1b5d4c0-a180-4602-9cc3-41c0a662f643",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Float": [
+                {
+                  "Name": "Duration",
+                  "Default Value": 300.0,
+                  "Flags": [],
+                  "Blackboard Index": 0
+                },
+                {
+                  "Name": "DurationAddRand",
+                  "Default Value": 60.0,
+                  "Flags": []
+                },
+                {
+                  "Name": "DurationForWind",
+                  "Default Value": 40.0,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {},
+              "Outputs": {
+                "Float": [
+                  {
+                    "Name": "SmokeDensity",
+                    "Is Output": true
+                  }
+                ]
+              }
+            },
+            "XLink Actions": [],
+            "Plugs": {}
+          },
+          {
+            "Node Type": "Element_SplitTiming",
+            "Node Index": 10,
+            "Name": "",
+            "GUID": "ea78b0ee-e07f-4fa4-8ab8-3b44b41ecc36",
+            "Flags": [
+              "Is Root Node"
+            ],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Int": [
+                {
+                  "Name": "ChildStateSyncPolicy",
+                  "Default Value": 0,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {},
+              "Outputs": {}
+            },
+            "XLink Actions": [],
+            "Plugs": {
+              "Child": [
+                {
+                  "Node Index": 13,
+                  "Name": "Enter"
+                },
+                {
+                  "Node Index": 5,
+                  "Name": "Update"
+                },
+                {
+                  "Node Index": 5,
+                  "Name": "Leave"
+                }
+              ]
+            }
+          },
+          {
+            "Node Type": "UserDefined",
+            "Node Index": 11,
+            "Name": "ExecutePerceptionEmitNoise",
+            "GUID": "7dbec149-70a4-469c-9058-7dde0a1edeba",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Bool": [
+                {
+                  "Name": "IsOnlyEnter",
+                  "Default Value": true,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {
+                "Bool": [
+                  {
+                    "Name": "IsHighFrequency",
+                    "Default Value": false,
+                    "Node Index": -1,
+                    "Output Index": 0,
+                    "Flags": [
+                      "Uses Default",
+                      "Is Output"
+                    ]
+                  },
+                  {
+                    "Name": "IsLoudNoise",
+                    "Default Value": false,
+                    "Node Index": -1,
+                    "Output Index": 0,
+                    "Flags": [
+                      "Uses Default",
+                      "Is Output"
+                    ]
+                  }
+                ],
+                "Float": [
+                  {
+                    "Name": "NoiseLevel",
+                    "Default Value": 1.0,
+                    "Node Index": -1,
+                    "Output Index": 0,
+                    "Flags": [
+                      "Uses Default",
+                      "Is Output"
+                    ]
+                  }
+                ],
+                "Vector3F": [
+                  {
+                    "Name": "TargetLastPosition",
+                    "Default Value": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "Node Index": -1,
+                    "Output Index": 0,
+                    "Flags": [
+                      "Uses Default",
+                      "Is Output"
+                    ]
+                  }
+                ],
+                "Pointer": [
+                  {
+                    "Name": "TargetPerceptionID",
+                    "Classname": "const u32",
+                    "Default Value": null,
+                    "Node Index": -1,
+                    "Output Index": 0,
+                    "Flags": [
+                      "Uses Default",
+                      "Is Output"
+                    ]
+                  }
+                ]
+              },
+              "Outputs": {}
+            },
+            "XLink Actions": [],
+            "Plugs": {}
+          },
+          {
+            "Node Type": "UserDefined",
+            "Node Index": 12,
+            "Name": "OneShotSetIsResident",
+            "GUID": "3cef55f6-91b2-4493-868e-4e3e440491fb",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Bool": [
+                {
+                  "Name": "ExecuteEveryFrame",
+                  "Default Value": false,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {
+                "Bool": [
+                  {
+                    "Name": "IsResident",
+                    "Default Value": false,
+                    "Node Index": -1,
+                    "Output Index": 0,
+                    "Flags": [
+                      "Uses Default"
+                    ]
+                  }
+                ]
+              },
+              "Outputs": {}
+            },
+            "XLink Actions": [],
+            "Plugs": {}
+          },
+          {
+            "Node Type": "Element_Simultaneous",
+            "Node Index": 13,
+            "Name": "",
+            "GUID": "e0be43e1-ed4a-4ff9-bd77-4a4969378a9d",
+            "Flags": [],
+            "Queries": [],
+            "Attachments": [],
+            "Properties": {
+              "Int": [
+                {
+                  "Name": "EndPolicy",
+                  "Default Value": 0,
+                  "Flags": []
+                },
+                {
+                  "Name": "ResultPolicy",
+                  "Default Value": 0,
+                  "Flags": []
+                }
+              ]
+            },
+            "Parameters": {
+              "Inputs": {},
+              "Outputs": {}
+            },
+            "XLink Actions": [],
+            "Plugs": {
+              "Child": [
+                {
+                  "Node Index": 11,
+                  "Name": ""
+                },
+                {
+                  "Node Index": 12,
+                  "Name": ""
+                }
+              ]
+            }
+          }
+        ],
+        "Blackboard": {
+          "F32": [
+            {
+              "Blackboard Index": 0,
+              "Name": "SmokeRemainTime",
+              "Notes": "",
+              "Source File": "Work/Component/Blackboard/BlackboardParamTable/SmokeBomb_Smoke.engine__component__BlackboardParamTable.gyml",
+              "Inherit Mode": "InheritFromRoot",
+              "Default Value": 0.0
+            }
+          ]
+        },
+        "Expressions": {},
+        "Replacement Table": [],
+        "Modules": [],
+        "Unknown Section 0x58": {},
+        "Has Section 0x6C": true
+      }
+    },
+    "Component/SLink/SmokeBomb_Smoke.engine__component__SLinkParam.bgyml": {
+      "sha256": "dcddd979782bee4e098df84fa0eb5095d26c5a1969f9ff3e38720ebc4f584e23",
+      "value": {
+        "UserName": "SmokeBomb_Smoke"
+      }
+    },
+    "Component/ChemicalParam/Smoke.game__component__ChemicalParam.bgyml": {
+      "sha256": "7868aa8881e13e367fa2cb41628b428a8f0c19a2a850da7cd6c935276b1f80ca",
+      "value": {
+        "Object": [
+          {
+            "AliasSensor": "",
+            "BoilingDuration": -1,
+            "CannotWetNaturally": false,
+            "ChemicalMaterial": "Work/Chemical/MaterialParam/Smoke.game__chm__MaterialParam.gyml",
+            "DirectMass": 100.0,
+            "DirectVolume": 100.0,
+            "DisableInitialStateForAttach": false,
+            "FireProofDistance": 0.0,
+            "FixedBurningDuration": -1.0,
+            "IgnorePhysPause_ForLightRadiate": false,
+            "InitialBurn": false,
+            "InitialBurnBoosted": false,
+            "InitialDetonate": false,
+            "InitialElectrify": false,
+            "InitialIceMagic": false,
+            "InitialLightSource": false,
+            "InitialWaterMagic": false,
+            "InitialWetting": false,
+            "IsBurnoutPrevention": false,
+            "IsCreateTemperatureRB": false,
+            "IsElapseExtinguish": false,
+            "IsEnableFirstFrame": false,
+            "IsEquipmentAvoidLightningTarget": false,
+            "IsExternalTgt": false,
+            "IsIgnoreFarEnvWind": true,
+            "IsIndoorCheckActorPos": false,
+            "IsInnerAffect": false,
+            "IsLightRadiate": false,
+            "IsNPC": false,
+            "IsNotContactLifter": false,
+            "IsNotElectricWaterBallSource": false,
+            "IsNotUpdraftSource": false,
+            "IsOffensiveFired": false,
+            "IsRequestSmokePrepare": false,
+            "IsRigidDefault": true,
+            "IsSeparateObj": false,
+            "IsShootableCreatorOwner": false,
+            "IsSingleBurnEffect": false,
+            "IsSpecialSetting": true,
+            "IsSplitIce": false,
+            "IsStrongTerrorSource": false,
+            "IsSupressGrassIgnition": false,
+            "IsUseAliasSensor": false,
+            "IsUseMainRigidMass": true,
+            "IsUseMainRigidMassByVolume": true,
+            "IsUseMainRigidVolume": true,
+            "IsUseRigidVolume": true,
+            "LightRadiateDir": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 1.0
+            },
+            "LightRadiateLength": 125.0,
+            "LightRadiatePos": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "Name": "",
+            "RequestDeathIfBurned": true,
+            "RequestDeathIfElectrified": false,
+            "RequestDeathIfExploded": true,
+            "RequestDeathIfFrozen": false,
+            "SpecifiedRigid": "",
+            "SpecifiedRigidSet": "",
+            "WakeUp_IfWaterAmount": false,
+            "WindAffectType": "Smoke"
+          }
+        ]
+      }
+    },
+    "Actor/SmokeBomb_Smoke.engine__actor__ActorParam.bgyml": {
+      "sha256": "0c3dd06f97e191d319d3d6b6b5eddf2bb553474ba652f992ff2561755f02fa15",
+      "value": {
+        "Category": "ObjectGeneralActive",
+        "Components": {
+          "AIInfoRef": "?AI/AIInfo/SmokeBomb_Smoke.engine__actor__AIInfo.bgyml",
+          "ActorGameDataSetting": "?Component/ActorGameDataSetting/AlwaysRespawn.game__component__ActorGameDataSetting.bgyml",
+          "ActorLogicNodeRef": "Work/Logic/NodeDefinition/Node/ActorLogicSimpleActor.aidefn",
+          "ActorPositionCalculatorRef": "?Component/ActorPositionCalculatorParam/Default.game__component__ActorPositionCalculatorParam.bgyml",
+          "AffiliationRef": "?Component/AffiliationParam/ObjectCommon.game__component__AffiliationParam.bgyml",
+          "BlackboardRef": "?Component/Blackboard/BlackboardInfo/SmokeBomb_Smoke.engine__component__BlackboardInfo.bgyml",
+          "ChemicalRef": "?Component/ChemicalParam/Smoke.game__component__ChemicalParam.bgyml",
+          "DeathRef": "?Component/DeathParam/Default.game__component__DeathParam.bgyml",
+          "ELinkRef": "?Component/ELink/SmokeBomb_Smoke.engine__component__ELinkParam.bgyml",
+          "EventMemberRef": "?Component/EventMemberParam/Common.engine__component__EventMemberParam.bgyml",
+          "GameParameterTableRef": "?GameParameter/GameParameterTable/SmokeBomb_Smoke.engine__actor__GameParameterTable.bgyml",
+          "ModelBindRef": "?Component/ModelBindParam/Default.engine__component__ModelBindParam.bgyml",
+          "NavMeshObjectRef": "?Component/NavMeshObjectParam/SmokeBomb_Smoke.game__component__NavMeshObjectParam.bgyml",
+          "PerceptionEmitterRef": "?Component/PerceptionEmitterParam/Default.game__component__PerceptionEmitterParam.bgyml",
+          "PhysicsRef": "?Component/Physics/SmokeBomb_Smoke.engine__component__PhysicsParam.bgyml",
+          "PreActorSettingRef": "?ActorSystem/PreActorSetting/ActorOnly.game__actor__PreActorSetting.bgyml",
+          "SLinkRef": "?Component/SLink/SmokeBomb_Smoke.engine__component__SLinkParam.bgyml",
+          "SoundOcclusionRef": "?Component/SoundOcclusionParam/default.game__component__SoundOcclusionParam.bgyml",
+          "SystemSetting": "?ActorSystem/ActorSystemSetting/GameActorDefault.engine__actor__ActorSystemSetting.bgyml",
+          "WorldInfoRef": "?Component/WorldInfoParam/Default.game__component__WorldInfoParam.bgyml",
+          "XLinkRef": "?Component/XLink/ActorBasic.engine__component__XLinkParam.bgyml"
+        }
+      }
+    }
+  }
+}

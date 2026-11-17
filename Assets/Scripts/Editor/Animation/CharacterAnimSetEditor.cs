@@ -25,7 +25,7 @@ public sealed class CharacterAnimSetEditor : Editor
         EditorGUI.BeginChangeCheck();
         EditorGUILayout.PropertyField(controller);
         bool controllerChanged = EditorGUI.EndChangeCheck();
-        bool synchronize = GUILayout.Button("同步控制器动画槽位");
+        bool synchronize = GUILayout.Button("同步动画槽位");
         if (controllerChanged || synchronize)
         {
             serializedObject.ApplyModifiedProperties();
@@ -35,10 +35,10 @@ public sealed class CharacterAnimSetEditor : Editor
             serializedObject.Update();
         }
 
-        EditorGUILayout.HelpBox("左侧是控制器原片段，右侧可拖入替换片段；为空时使用原片段。状态切换、过渡时间和混合树在 Controller 中编辑。", MessageType.Info);
+        EditorGUILayout.HelpBox("槽位包含基础控制器与技能配方引用的全部片段，右侧为空时使用原片段。技能 Key 直接选择片段与混合配方；动作层蒙版与权重在下方配置，基础移动和持武器混合树保留在 Controller。", MessageType.Info);
         using (new EditorGUILayout.HorizontalScope())
         {
-            EditorGUILayout.LabelField("控制器原片段", EditorStyles.boldLabel, GUILayout.MinWidth(80));
+            EditorGUILayout.LabelField("原始片段", EditorStyles.boldLabel, GUILayout.MinWidth(80));
             EditorGUILayout.LabelField("使用片段", EditorStyles.boldLabel, GUILayout.MinWidth(80));
         }
         for (int i = 0; i < clips.arraySize; i++)
@@ -67,8 +67,7 @@ public sealed class CharacterAnimSetEditor : Editor
             if (binding.Original != null && !previous.ContainsKey(binding.Original))
                 previous.Add(binding.Original, binding.Replacement);
 
-        settings.Clips = settings.BaseController == null ? Array.Empty<CharacterAnimSet.ClipBinding>()
-            : settings.BaseController.animationClips.Distinct().Where(clip => clip != null)
+        settings.Clips = settings.GetReferencedClips().Where(clip => clip != null)
                 .OrderBy(clip => clip.name, StringComparer.Ordinal)
                 .Select(clip => new CharacterAnimSet.ClipBinding
                 {

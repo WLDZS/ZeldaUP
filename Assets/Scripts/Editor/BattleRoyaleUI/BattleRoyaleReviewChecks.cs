@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
@@ -34,7 +33,7 @@ public static class BattleRoyaleReviewChecks
         CheckReturnCapability();
         CheckItemTimeline();
         CheckThrowTimeline();
-        CheckThrowDistribution();
+        CheckThrowOwnership();
         string output = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath,
             "../../work/implementation/battle_royale_v1/C-compile/review-checks.json"));
         Directory.CreateDirectory(Path.GetDirectoryName(output));
@@ -47,15 +46,15 @@ public static class BattleRoyaleReviewChecks
     {
         checks.Clear();
         CheckReturnCapability();
-        CheckThrowDistribution();
+        CheckThrowOwnership();
         var timeline = Timeline();
         var use = new ItemUseState(1, 101, 110, 0, 0, 0);
-        timeline.Push(105, Actor(105, use), 103);
+        timeline.Push(105, Actor(105, use));
         Check(timeline.Current.ItemUse.ItemId == 1 && timeline.Current.SupplyKind == SupplyKind.Stamina
-            && timeline.PlaybackFrame == 105 && timeline.Current.ThrowFrame == 0,
-            "R4 真实快照持续补给恢复与旧投掷过滤不依赖VFX");
-        timeline.Push(106, Actor(106), 106); timeline.Push(107, Actor(107, damage: 107), 106);
-        Check(timeline.Current.ItemUse.ItemId == 1 && timeline.Current.ThrowFrame == 0
+            && timeline.PlaybackFrame == 105 && timeline.Current.ItemThrow.Phase == ItemThrowPhase.None,
+            "R4 真实快照持续补给恢复与投掷阶段不依赖VFX");
+        timeline.Push(106, Actor(106)); timeline.Push(107, Actor(107, damage: 107));
+        Check(timeline.Current.ItemUse.ItemId == 1 && timeline.Current.ItemThrow.Phase == ItemThrowPhase.None
             && timeline.Current.Position.x == 105 && timeline.Current.LastDamageFrame == 0,
             "R4 批量入队不提前改变当前动作/中断/位置");
         string output = Path.GetFullPath("work/implementation/battle_royale_v1/C-compile/review-managed-checks.json");
@@ -117,54 +116,73 @@ public static class BattleRoyaleReviewChecks
     private static void CheckThrowTimeline()
     {
         var timeline = Timeline();
-        timeline.Push(100, Actor(100), 90);
-        Check(timeline.Current.ThrowFrame == 0, "R4/R5 首基准忽略旧投掷身份");
-        timeline.Push(101, Actor(101), 101);
-        timeline.Push(102, Actor(102), 101);
-        timeline.Push(103, Actor(103, damage: 103), 101);
-        timeline.Push(104, Actor(104, damage: 103));
-        timeline.Push(105, Actor(105, damage: 103));
-        Check(timeline.Current.ThrowFrame == 0, "R4 批量新投掷不早于角色游标播放");
+        timeline.Push(100, Actor(100));
+        var prepare = Throw(ItemThrowPhase.Prepare, 101, 101, 0, 121);
+        for (int frame = 101; frame <= 105; frame++) timeline.Push(frame, Actor(frame, throwing: prepare));
+        Check(timeline.Current.ItemThrow.Phase == ItemThrowPhase.None, "投掷准备不早于角色游标显示");
         timeline.Advance(1f / 64);
-        Check(timeline.Current.ThrowFrame == 101 && timeline.Current.Position.x == 101
-            && timeline.Current.LastDamageFrame == 0, "R4/R5 无Effects组件的新投掷随101游标到达身体状态");
-        timeline.Push(105, Actor(999), 105);
-        Check(timeline.Current.ThrowFrame == 101 && timeline.PlaybackFrame == 101,
-            "R4 重复确认不改动作身份或重置游标");
-        timeline.Advance(2f / 64);
-        Check(timeline.Current.ThrowFrame == 101 && timeline.Current.LastDamageFrame == 103,
-            "R4 已播放投掷与中断伤害共用103游标");
+        Check(timeline.Current.ItemThrow.Phase == ItemThrowPhase.Prepare && timeline.Current.Position.x == 101
+            && timeline.Current.ItemThrow.StartFrame == 101, "投掷准备与位置共用101游标和执行身份");
+        timeline.Push(105, Actor(999));
+        Check(timeline.Current.ItemThrow.StartFrame == 101 && timeline.PlaybackFrame == 101,
+            "重复确认不改投掷身份或重置游标");
+
+        var stages = Timeline();
+        var hold = Throw(ItemThrowPhase.Hold, 101, 121, 0, 0);
+        var release = Throw(ItemThrowPhase.Release, 101, 122, 131, 184);
+        stages.Push(119, Actor(119, throwing: prepare)); stages.Push(120, Actor(120, throwing: prepare));
+        stages.Push(121, Actor(121, throwing: hold)); stages.Push(122, Actor(122, throwing: release));
+        stages.Push(123, Actor(123, throwing: release)); stages.Push(124, Actor(124, throwing: release));
+        stages.Advance(2f / 64);
+        Check(stages.Current.ItemThrow.Phase == ItemThrowPhase.Hold && stages.Current.ItemThrow.PhaseStartFrame == 121,
+            "准备结束后保持原执行身份进入持物瞄准");
+        stages.Advance(1f / 64);
+        Check(stages.Current.ItemThrow.Phase == ItemThrowPhase.Release && !stages.Current.ItemThrow.Released
+            && stages.Current.ItemThrow.ReleaseFrame == 131, "开始释放动作不会立即丢掉手持物品");
+
+        var released = Throw(ItemThrowPhase.Release, 101, 122, 131, 184, true);
+        var handoff = Timeline();
+        handoff.Push(129, Actor(129, throwing: release)); handoff.Push(130, Actor(130, throwing: release));
+        handoff.Push(131, Actor(131, throwing: released)); handoff.Push(132, Actor(132, throwing: released));
+        handoff.Push(133, Actor(133, damage: 133)); handoff.Push(134, Actor(134, damage: 133));
+        handoff.Advance(1f / 64);
+        Check(!handoff.Current.ItemThrow.Released && handoff.PlaybackFrame == 130, "真实离手帧前保持手持所有权");
+        handoff.Advance(1f / 64);
+        Check(handoff.Current.ItemThrow.Released && handoff.Current.ItemThrow.ItemKey == "bomb"
+            && handoff.PlaybackFrame == 131, "131游标切换离手状态且保留动作物品定义");
+        handoff.Push(135, Actor(135, damage: 133)); handoff.Advance(2f / 64);
+        Check(handoff.Current.ItemThrow.Phase == ItemThrowPhase.None && handoff.Current.LastDamageFrame == 133,
+            "受击取消投掷与身体位置在同一游标生效");
         var restored = Timeline();
-        restored.Push(104, Actor(104), 101);
-        restored.Push(105, Actor(105), 101);
-        restored.Push(106, Actor(106), 101);
-        restored.Push(107, Actor(107), 101);
-        restored.Advance(1f / 64);
-        Check(restored.Current.ThrowFrame == 0, "R4/R5 全量恢复后仍存在的投掷物不重播身体动作");
+        restored.Push(140, Actor(140, throwing: released));
+        Check(restored.Current.ItemThrow.Phase == ItemThrowPhase.Release && restored.Current.ItemThrow.Released
+            && restored.Current.ItemThrow.PhaseStartFrame == 122,
+            "全量恢复从当前释放相位继续，不从准备重播或重建手持物品");
         var gaps = Timeline();
-        gaps.Push(100, Actor(100)); gaps.Push(104, Actor(104), 102); gaps.Push(106, Actor(106), 102);
+        var gapRelease = Throw(ItemThrowPhase.Release, 101, 102, 111, 164);
+        gaps.Push(100, Actor(100)); gaps.Push(104, Actor(104, throwing: gapRelease)); gaps.Push(106, Actor(106, throwing: gapRelease));
         gaps.Advance(4f / 64);
-        Check(gaps.PlaybackFrame == 104 && gaps.Current.ThrowFrame == 102,
-            "R4 缺帧补入保留真实投出帧，不从收到帧重新起算");
+        Check(gaps.PlaybackFrame == 104 && gaps.Current.ItemThrow.PhaseStartFrame == 102,
+            "缺帧补入仍用原阶段起点计算动作相位");
     }
 
-    private static void CheckThrowDistribution()
+    private static void CheckThrowOwnership()
     {
-        var snapshot = new WorldSnapshot { Frame = 105, ItemActions = Projectiles((2, 7, 101), (3, 7, 104), (4, 9, 103)) };
-        Dictionary<long, long> frames = ReadThrowFrames(snapshot);
-        Check(frames.Count == 2 && frames[7] == 104 && frames[9] == 103,
-            "R5 角色确认入口独立从A快照解析每个来源最新投掷，无VFX依赖");
-        Check(ReadThrowFrames(new WorldSnapshot()).Count == 0,
-            "R5 无投掷时确认入口不制造动作身份");
+        var timeline = Timeline();
+        timeline.Push(110, Actor(110, throwing: Throw(ItemThrowPhase.Prepare, 101, 101, 0, 121)));
+        Check(timeline.Current.ItemThrow.ItemId == 2 && timeline.Current.ItemThrow.Phase == ItemThrowPhase.Prepare,
+            "角色投掷状态直接读取库存快照，不依赖投掷物或VFX扫描");
+        var released = Timeline();
+        released.Push(140, Actor(140, throwing: Throw(ItemThrowPhase.Release, 101, 122, 131, 184, true)));
+        Check(released.Current.ItemThrow.Released && released.Current.ItemThrow.ItemKey == "bomb",
+            "物品离开库存后，快照仍保留释放动作的定义与身份");
+        var empty = Timeline(); empty.Push(150, Actor(150));
+        Check(empty.Current.ItemThrow.Phase == ItemThrowPhase.None, "无投掷阶段不制造身体动作");
     }
-
-    private static Dictionary<long, long> ReadThrowFrames(WorldSnapshot snapshot)
-        => (Dictionary<long, long>)typeof(ActorViews).GetMethod("ReadThrowFrames", BindingFlags.Static | BindingFlags.NonPublic)
-            .Invoke(null, new object[] { snapshot, items });
 
     private static ActorViewTimeline Timeline() => new ActorViewTimeline(64, Fix64.FromInt(100), items);
 
-    private static ActorSnapshot Actor(int position, ItemUseState use = default, long damage = 0)
+    private static ActorSnapshot Actor(int position, ItemUseState use = default, long damage = 0, ItemThrowState throwing = default)
     {
         var transform = new TransformComp { Position = new FixVector3(Fix64.FromInt(position), Fix64.Zero, Fix64.Zero) };
         var combat = new CombatStateComp();
@@ -179,6 +197,13 @@ public static class BattleRoyaleReviewChecks
                     .Invoke(inventory, new object[] { items.Create(use.ItemId, "supply") });
                 typeof(InventoryComp).GetProperty("Use").SetValue(inventory, use);
             }
+            if (throwing.Phase != ItemThrowPhase.None)
+            {
+                if (!throwing.Released)
+                    typeof(InventoryComp).GetMethod("Add", BindingFlags.Instance | BindingFlags.NonPublic)
+                        .Invoke(inventory, new object[] { items.Create(throwing.ItemId, "bomb") });
+                typeof(InventoryComp).GetProperty("Throw").SetValue(inventory, throwing);
+            }
             return new ActorSnapshot(7, "test") { Components = new[] { Component(transform), Component(combat), Component(inventory) } };
         }
     }
@@ -192,27 +217,10 @@ public static class BattleRoyaleReviewChecks
         }
     }
 
-    private static byte[] Projectiles(params (long ItemId, long ActorId, long Spawn)[] entries)
-    {
-        var actions = new ItemActionSystem(null);
-        var projectiles = (IDictionary)typeof(ItemActionSystem).GetField("projectiles", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(actions);
-        try
-        {
-            foreach (var entry in entries)
-            {
-                var state = (ThrownItemState)Activator.CreateInstance(typeof(ThrownItemState), BindingFlags.Instance | BindingFlags.NonPublic,
-                    null, new object[] { items.Create(entry.ItemId, "bomb"), entry.ActorId, entry.Spawn, entry.Spawn + 77,
-                        FixVector3.Zero, FixVector3.Zero }, null);
-                projectiles.Add(entry.ItemId, state);
-            }
-            using (var stream = new MemoryStream())
-            {
-                using (var writer = new BinaryWriter(stream, System.Text.Encoding.UTF8, true)) actions.WriteSnapshot(writer);
-                return stream.ToArray();
-            }
-        }
-        finally { foreach (ThrownItemState state in projectiles.Values) state.Item.Dispose(); }
-    }
+    private static ItemThrowState Throw(ItemThrowPhase phase, long start, long phaseStart, long release, long end, bool released = false)
+        => (ItemThrowState)Activator.CreateInstance(typeof(ItemThrowState), BindingFlags.Instance | BindingFlags.NonPublic,
+            null, new object[] { phase, 2L, "bomb", start, phaseStart, release, end,
+                new FixVector3(Fix64.Zero, Fix64.Zero, Fix64.One), released, 0L, 0L, 0L, 0L }, null);
 
     private static void Check(bool pass, string description)
     {

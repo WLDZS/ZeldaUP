@@ -1,0 +1,19 @@
+{
+  "source": "work/romfs/System/CombinationDataTableData/SmokeFruit__game__death__DeathReasonProcedures.pp__CombinationDataTableData.bgyml",
+  "sourceSha256": "ebaca17fe8093b7b48eacabf86878405b4f61095868dc7acf721250670e096d4",
+  "value": {
+    "$parent": "Work/System/CombinationDataTableData/ChemicalFruit_game__death__DeathReasonProcedures.pp__CombinationDataTableData.gyml",
+    "CellList": {
+      "Burned___Data": {
+        "$type": "game__death__DeathReasonProceduresCell",
+        "IsDropItem": true,
+        "IsWaitForSignal": true
+      },
+      "LifeDepleted___Data": {
+        "$type": "game__death__DeathReasonProceduresCell",
+        "IsWaitForSignal": true
+      }
+    },
+    "TableType": "Work/System/CombinationDataTable/game__death__DeathReasonProcedures.pp__CombinationDataTable.gyml"
+  }
+}

@@ -23,19 +23,25 @@ public sealed class BattleRoyaleEffects : MonoBehaviour
     [SerializeField] private CueLibrary cueLibrary;
     [SerializeField, Min(.01f)] private float circleWidth = .09f;
     [SerializeField, Min(.1f)] private float smokeHeight = 3f;
-    [SerializeField, Min(.1f)] private float explosionVisibleSeconds = 1f;
+
+    private readonly struct ProjectileSample
+    {
+        public readonly long Frame;
+        public readonly Vector3 Position;
+        public readonly bool IsSmoke;
+        public ProjectileSample(long frame, Vector3 position, bool isSmoke)
+        { Frame = frame; Position = position; IsSmoke = isSmoke; }
+    }
 
     private sealed class ProjectileVisual
     {
         public GameObject Root, Model, Cloud;
-        public LineRenderer Warning;
-        public ThrowableKind Kind;
-        public long ResolveFrame;
+        public long SourceActorId, SpawnFrame;
+        public long ConfirmedEndFrame = long.MaxValue;
+        public bool Confirmed, ExplodeOnEnd, SmokeBurstPending;
+        public readonly List<ProjectileSample> Samples = new List<ProjectileSample>();
         public Vector3 Position;
-        public float Radius;
         public bool IsSmoke;
-        public CuePlayer.Playback WarningAudio;
-        public CuePlayer.Playback WarningEffect;
     }
 
     private sealed class SupplySound
@@ -137,26 +143,17 @@ public sealed class BattleRoyaleEffects : MonoBehaviour
                         visual = CreateProjectile(state);
                         visuals.Add(id, visual);
                     }
-                    UpdateProjectile(visual, state, snapshot);
+                    RecordProjectile(visual, state, snapshot);
                 }
-            removed.Clear();
             foreach (var entry in visuals)
                 if (!seen.Contains(entry.Key))
                 {
                     ProjectileVisual visual = entry.Value;
-                    // 只在确认的到期移除时显示爆炸；重同步和终局清理不会补播旧爆炸。
-                    if (!terminal && confirmedFrame >= 0 && visual.Kind == ThrowableKind.Bomb
-                        && snapshot.Frame >= visual.ResolveFrame)
-                        ShowExplosion(visual);
-                    removed.Add(entry.Key);
+                    if (terminal) visual.ConfirmedEndFrame = snapshot.Frame;
+                    else if (visual.Confirmed && visual.ConfirmedEndFrame == long.MaxValue)
+                        // 无碰撞结果的飞行寿命结束仅消失，不能由“已移除”推断爆炸。
+                        visual.ConfirmedEndFrame = snapshot.Frame;
                 }
-            foreach (long id in removed)
-            {
-                visuals[id].WarningAudio?.Stop();
-                visuals[id].WarningEffect?.Stop();
-                DestroyObject(visuals[id].Root);
-                visuals.Remove(id);
-            }
             RecordSupplies(snapshot);
             if (terminal)
             {
@@ -243,9 +240,9 @@ public sealed class BattleRoyaleEffects : MonoBehaviour
         {
             GameObject model = string.IsNullOrEmpty(state.Config.PrefabKey) ? null
                 : Instantiate(prefabs.Get(state.Config.PrefabKey), go.transform);
-            LineRenderer warning = state.Config.Kind == ThrowableKind.Bomb
-                ? CreateRing("BombWarning", new Color(1f, .44f, .22f, .85f), go.transform) : null;
-            return new ProjectileVisual { Root = go, Model = model, Warning = warning };
+            if (model != null) model.SetActive(false);
+            return new ProjectileVisual { Root = go, Model = model,
+                SourceActorId = state.SourceActorId, SpawnFrame = state.SpawnFrame };
         }
         catch
         {
@@ -254,38 +251,128 @@ public sealed class BattleRoyaleEffects : MonoBehaviour
         }
     }
 
-    private void UpdateProjectile(ProjectileVisual visual, ThrownItemState state, WorldSnapshot snapshot)
+    private void RecordProjectile(ProjectileVisual visual, ThrownItemState state, WorldSnapshot snapshot)
     {
-        visual.Kind = state.Config.Kind;
-        visual.ResolveFrame = state.ResolveFrame;
+        visual.Confirmed = true;
+        bool resolvedBomb = state.Config.Kind == ThrowableKind.Bomb && state.ResolveFrame > 0;
+        visual.ConfirmedEndFrame = resolvedBomb ? state.ResolveFrame : long.MaxValue;
+        // 只有确认快照保留的实际碰撞帧允许爆炸；首份基准/重同步不补播旧事件。
+        visual.ExplodeOnEnd = resolvedBomb && confirmedFrame >= 0;
+        visual.SourceActorId = state.SourceActorId;
+        visual.SpawnFrame = state.SpawnFrame;
         visual.Position = ToVector(state.Position);
-        visual.Radius = state.Config.Radius.ToFloat();
-        visual.Root.transform.position = visual.Position;
-        if (visual.Model != null) visual.Model.SetActive(!state.IsSmoke);
-        if (state.IsSmoke && !visual.IsSmoke && confirmedFrame >= 0)
-            cuePlayer.Play(cueLibrary != null ? cueLibrary.Find("smoke.burst") : null,
-                SkillCueKind.Audio, visual.Root.transform);
+        visual.Samples.Add(new ProjectileSample(snapshot.Frame, visual.Position, state.IsSmoke));
+        if (visual.Samples.Count > 64) visual.Samples.RemoveAt(0);
+        // 只登记确认的烟状态；远端到达同一碰撞游标后才创建云和播放爆音。
+        if (state.IsSmoke && !visual.IsSmoke && confirmedFrame >= 0) visual.SmokeBurstPending = true;
         visual.IsSmoke = state.IsSmoke;
-        if (state.IsSmoke && visual.Cloud == null && smokeCloudPrefab != null)
+    }
+
+    private void UpdateProjectileModels(WorldSnapshot snapshot)
+    {
+        if (root.World == null || snapshot == null) return;
+        bool terminal = snapshot.Match.Phase == BattleMatchPhase.Finished || snapshot.Match.Phase == BattleMatchPhase.Cancelled;
+        seen.Clear();
+        // 本地身体直接显示预测头，离手模型使用同一份只读状态；不持有/改写预测 Item。
+        if (!terminal)
+            foreach (ThrownItemState state in root.World.ItemActions.Projectiles)
+            {
+                if (state.SourceActorId != root.World.LocalActorId) continue;
+                long id = state.Item.Id;
+                if (state.Config.Kind == ThrowableKind.Bomb && state.ResolveFrame > 0)
+                {
+                    // 本地预测碰撞只藏飞行模型；确认到达后才登记爆炸。
+                    if (visuals.TryGetValue(id, out ProjectileVisual impacted) && impacted.Model != null)
+                        impacted.Model.SetActive(false);
+                    continue;
+                }
+                seen.Add(id);
+                if (!visuals.TryGetValue(id, out ProjectileVisual visual))
+                {
+                    visual = CreateProjectile(state);
+                    visuals.Add(id, visual);
+                }
+                visual.Root.transform.position = ToVector(state.Position);
+                bool visible = root.World.Frame >= state.SpawnFrame && !state.IsSmoke;
+                if (visual.Model != null) visual.Model.SetActive(visible);
+            }
+        removed.Clear();
+        foreach (var entry in visuals)
+        {
+            ProjectileVisual visual = entry.Value;
+            bool local = visual.SourceActorId == root.World.LocalActorId;
+            double cursor = root.Views.TryGetView(visual.SourceActorId, out ActorView view) && view.Timeline != null
+                ? view.Timeline.PlaybackFrame : snapshot.Frame;
+            if (terminal || (!visual.Confirmed && !seen.Contains(entry.Key))
+                || (visual.ConfirmedEndFrame != long.MaxValue && (local || cursor >= visual.ConfirmedEndFrame)))
+            {
+                if (!terminal && visual.ExplodeOnEnd) ShowExplosion(visual);
+                removed.Add(entry.Key);
+                continue;
+            }
+            bool showSmoke = local && visual.Confirmed && visual.IsSmoke;
+            if (local)
+            {
+                if (!seen.Contains(entry.Key) && visual.Model != null) visual.Model.SetActive(false);
+            }
+            else
+            {
+                bool sampled = TrySample(visual.Samples, visual.SpawnFrame, cursor, out Vector3 position, out bool smoke);
+                bool visible = sampled && !smoke;
+                if (visible) visual.Root.transform.position = position;
+                if (visual.Model != null) visual.Model.SetActive(visible);
+                showSmoke = visual.Confirmed && visual.IsSmoke && sampled && smoke;
+            }
+            ShowSmokeCloud(visual, showSmoke);
+        }
+        foreach (long id in removed)
+        {
+            ProjectileVisual visual = visuals[id];
+            DestroyObject(visual.Root);
+            visuals.Remove(id);
+        }
+    }
+
+    private void ShowSmokeCloud(ProjectileVisual visual, bool visible)
+    {
+        if (visible && visual.Cloud == null && smokeCloudPrefab != null)
         {
             visual.Cloud = Instantiate(smokeCloudPrefab, visual.Root.transform);
-            visual.Cloud.transform.localPosition = Vector3.zero;
-            // 资源以水平半径一米、约三米高制作；半径缩放不能把高度再次放大。
-            visual.Cloud.transform.localScale = new Vector3(visual.Radius, 1f, visual.Radius);
+            // 源实体 ELink 比例已导入；BR 玩法半径只决定遮挡范围。
+            visual.Cloud.transform.localScale = Vector3.one;
         }
-        if (visual.Warning != null)
+        if (visual.Cloud != null)
         {
-            SetRing(visual.Warning, visual.Position, visual.Radius, true);
-            if (visual.WarningAudio == null && cueLibrary != null)
-                visual.WarningAudio = cuePlayer.Play(cueLibrary.Find("bomb.warning"), SkillCueKind.Audio,
-                    visual.Root.transform, null, null, null, loop: true, startAudio: false);
-            visual.WarningAudio?.SampleAudioWindow((snapshot.Frame - state.SpawnFrame) / (float)snapshot.TickRate);
-            if (visual.WarningEffect == null && cueLibrary != null)
-                visual.WarningEffect = cuePlayer.Play(cueLibrary.Find("bomb.warning"), SkillCueKind.Vfx,
-                    visual.Root.transform, loop: true);
-            visual.WarningEffect?.SampleWindow((snapshot.Frame - state.SpawnFrame) / (float)snapshot.TickRate,
-                state.Config.FuseTicks / (float)snapshot.TickRate);
+            visual.Cloud.SetActive(visible);
+            visual.Cloud.transform.position = visual.Position;
         }
+        if (!visible || !visual.SmokeBurstPending) return;
+        visual.SmokeBurstPending = false;
+        cuePlayer.Play(cueLibrary != null ? cueLibrary.Find("smoke.burst") : null,
+            SkillCueKind.Audio, visual.Root.transform, null, visual.Position, null);
+    }
+
+    private static bool TrySample(List<ProjectileSample> samples, long spawnFrame, double frame, out Vector3 position, out bool smoke)
+    {
+        position = default;
+        smoke = false;
+        if (frame < spawnFrame || samples.Count == 0) return false;
+        ProjectileSample before = samples[0];
+        for (int i = 1; i < samples.Count; i++)
+        {
+            ProjectileSample after = samples[i];
+            if (frame < after.Frame)
+            {
+                float t = Mathf.Clamp01((float)((frame - before.Frame) / (after.Frame - before.Frame)));
+                position = Vector3.Lerp(before.Position, after.Position, t);
+                smoke = before.IsSmoke;
+                return true;
+            }
+            before = after;
+        }
+        position = before.Position;
+        smoke = before.IsSmoke;
+        return true;
     }
 
     private void LateUpdate()
@@ -308,14 +395,22 @@ public sealed class BattleRoyaleEffects : MonoBehaviour
             if (currentCircle != null) currentCircle.enabled = false;
             if (nextCircle != null) nextCircle.enabled = false;
         }
+        UpdateProjectileModels(snapshot);
         UpdateSmokeVisibility(snapshot);
         if (snapshot != null)
             foreach (var entry in supplies)
             {
                 SupplySound sound = entry.Value;
                 if (sound.Suppress) continue;
-                if (sound.Audio == null && cueLibrary != null && root.Views.TryGetView(entry.Key, out ActorView view))
-                    sound.Audio = cuePlayer.Play(cueLibrary.Find(sound.Key), SkillCueKind.Audio,
+                CueBinding binding = cueLibrary != null ? cueLibrary.Find(sound.Key) : null;
+                if (binding != null && binding.LocalOnly && entry.Key != root.World.LocalActorId)
+                {
+                    sound.Audio?.Stop();
+                    sound.Audio = null;
+                    continue;
+                }
+                if (sound.Audio == null && binding != null && root.Views.TryGetView(entry.Key, out ActorView view))
+                    sound.Audio = cuePlayer.Play(binding, SkillCueKind.Audio,
                         view.transform, null, null, null, startAudio: false);
                 sound.Audio?.SampleAudioWindow((snapshot.Frame - sound.StartFrame) / (float)snapshot.TickRate);
             }
@@ -423,10 +518,13 @@ public sealed class BattleRoyaleEffects : MonoBehaviour
             ? Instantiate(explosionPrefab, visual.Position, Quaternion.identity, transform) : new GameObject("Bomb Explosion");
         instance.transform.SetParent(transform, false);
         instance.transform.position = visual.Position;
-        instance.transform.localScale = Vector3.one * visual.Radius;
+        instance.transform.localScale = Vector3.one;
         cuePlayer.Play(cueLibrary != null ? cueLibrary.Find("bomb.explosion") : null,
             SkillCueKind.Audio, instance.transform);
-        explosions.Add((instance, Time.unscaledTime + explosionVisibleSeconds));
+        float duration = 0f;
+        foreach (ParticleSystem particles in instance.GetComponentsInChildren<ParticleSystem>(true))
+            duration = Mathf.Max(duration, particles.main.startDelay.constantMax + particles.main.startLifetime.constantMax);
+        explosions.Add((instance, Time.unscaledTime + duration));
     }
 
     private void Clear()

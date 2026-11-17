@@ -148,7 +148,7 @@ namespace Zelda.Editor.BattleRoyale
                 else modules.Add(new JObject { ["Type"] = "Throwable", ["Throwable"] = new JObject
                 {
                     ["Kind"] = (int)(i == 2 ? ThrowableKind.Smoke : ThrowableKind.Bomb),
-                    ["FuseTicks"] = 77, ["DurationTicks"] = 256, ["RadiusRaw"] = Fix64.FromInt(3).RawValue,
+                    ["MaxFlightTicks"] = 1024, ["DurationTicks"] = 256, ["RadiusRaw"] = Fix64.FromInt(3).RawValue,
                     ["DamageRaw"] = i == 2 ? 0 : Fix64.FromInt(25).RawValue,
                     ["SpeedRaw"] = Fix64.FromInt(10).RawValue, ["UpwardSpeedRaw"] = Fix64.FromInt(5).RawValue,
                     ["GravityRaw"] = Fix64.FromInt(10).RawValue,

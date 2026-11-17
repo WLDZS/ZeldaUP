@@ -222,11 +222,12 @@ public sealed class CuePlayer : IDisposable
             foreach (AudioSource embedded in instance.GetComponentsInChildren<AudioSource>(true))
             { embedded.Stop(); embedded.mute = true; }
             particles = instance.GetComponentsInChildren<ParticleSystem>(true);
+            bool sourceEmitterLoops = instance.GetComponent<OriginalItemEffectClock>() != null;
             foreach (ParticleSystem particle in particles)
             {
                 particle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
                 var main = particle.main;
-                main.loop = loop;
+                if (!sourceEmitterLoops) main.loop = loop;
                 if (binding.LocalParticles) main.simulationSpace = ParticleSystemSimulationSpace.Local;
             }
         }

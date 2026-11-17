@@ -1,0 +1,7 @@
+{
+    "sourceFbx": "/Users/my/Projects/Zelda/output/Link/Animations/MaterialThrow/Link_BareHands_Throw_Charge_Wait.fbx",
+    "sourceInfo": "/Users/my/Projects/Zelda/output/Link/Animations/MaterialThrow/BareHands_Throw_Charge_WaitInfo.json",
+    "sourceFbxSha256": "6dec7a9cd02578715d6ee72588921def241ef8eb06f37d3fa6b8347fa57d6aa7",
+    "sourceInfoSha256": "ef58b92ee46918914923c503a2bc92b3694db936b9396435c4272c0161d9d506",
+    "clipAsset": "Assets/GameAsset/Characters/Link/Animations/Clips/MaterialThrow/BareHands_Throw_Charge_Wait.anim"
+}

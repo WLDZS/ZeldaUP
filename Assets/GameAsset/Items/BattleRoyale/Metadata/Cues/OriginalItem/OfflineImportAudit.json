@@ -1,0 +1,358 @@
+{
+  "passed": true,
+  "errors": [],
+  "layers": [
+    {
+      "group": "SmokeCloud",
+      "name": "000_SmokeInpact__Onetime_01",
+      "sourceShader": 0,
+      "mode": 10,
+      "lifeSteps": 26,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 30.0,
+      "sourceInterval": 9,
+      "primitiveId": 3136638972,
+      "drawPath": 8,
+      "eventScale": 1.5,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "SmokeCloud",
+      "name": "001_SmokeInpact__Onetime_02",
+      "sourceShader": 1,
+      "mode": 11,
+      "lifeSteps": 26,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 3.0,
+      "sourceInterval": 9,
+      "primitiveId": 2166608823,
+      "drawPath": 8,
+      "eventScale": 1.5,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "SmokeCloud",
+      "name": "002_BackGlow_Onetime_Small",
+      "sourceShader": 2,
+      "mode": 12,
+      "lifeSteps": 15,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 1.0,
+      "sourceInterval": 9,
+      "primitiveId": 1646662213,
+      "drawPath": 8,
+      "eventScale": 1.5,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "SmokeCloud",
+      "name": "003_SmokeInOutLoop",
+      "sourceShader": 3,
+      "mode": 13,
+      "lifeSteps": 450,
+      "infinite": true,
+      "oneTime": true,
+      "sourceRate": 1.0,
+      "sourceInterval": 9,
+      "primitiveId": 1646662213,
+      "drawPath": 8,
+      "eventScale": 1.5,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "SmokeCloud",
+      "name": "004_ImpactGlow_Shading_01",
+      "sourceShader": 4,
+      "mode": 14,
+      "lifeSteps": 16,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 1.0,
+      "sourceInterval": 9,
+      "primitiveId": 3019802122,
+      "drawPath": 8,
+      "eventScale": 1.5,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "BombExplosion",
+      "name": "000_PointLight",
+      "sourceShader": 86,
+      "mode": 20,
+      "lifeSteps": 50,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 1.0,
+      "sourceInterval": 0,
+      "primitiveId": 18446744073709551615,
+      "drawPath": 6,
+      "eventScale": 1,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "BombExplosion",
+      "name": "001_ExplosionStripe_CircleDiv_01",
+      "sourceShader": 87,
+      "mode": 21,
+      "lifeSteps": 125,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 1.0,
+      "sourceInterval": 0,
+      "primitiveId": 18446744073709551615,
+      "drawPath": 8,
+      "eventScale": 1,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "BombExplosion",
+      "name": "002_ExplosionSmoke",
+      "sourceShader": 88,
+      "mode": 22,
+      "lifeSteps": 80,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 1.0,
+      "sourceInterval": 0,
+      "primitiveId": 235546332,
+      "drawPath": 8,
+      "eventScale": 1,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "BombExplosion",
+      "name": "003_Glow",
+      "sourceShader": 89,
+      "mode": 23,
+      "lifeSteps": 5,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 1.0,
+      "sourceInterval": 0,
+      "primitiveId": 2133093413,
+      "drawPath": 8,
+      "eventScale": 1,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "BombExplosion",
+      "name": "004_ShockWave",
+      "sourceShader": 90,
+      "mode": 24,
+      "lifeSteps": 12,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 1.0,
+      "sourceInterval": 10,
+      "primitiveId": 20326588,
+      "drawPath": 8,
+      "eventScale": 1,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "BombExplosion",
+      "name": "005_Spark_S",
+      "sourceShader": 91,
+      "mode": 25,
+      "lifeSteps": 150,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 512.0,
+      "sourceInterval": 0,
+      "primitiveId": 2604275948,
+      "drawPath": 7,
+      "eventScale": 1,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "BombExplosion",
+      "name": "006_Spark_M",
+      "sourceShader": 92,
+      "mode": 26,
+      "lifeSteps": 50,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 80.0,
+      "sourceInterval": 0,
+      "primitiveId": 20326589,
+      "drawPath": 7,
+      "eventScale": 1,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "BombExplosion",
+      "name": "007_Spike",
+      "sourceShader": 93,
+      "mode": 27,
+      "lifeSteps": 3,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 12.0,
+      "sourceInterval": 10,
+      "primitiveId": 18446744073709551615,
+      "drawPath": 7,
+      "eventScale": 1,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "BombExplosion",
+      "name": "008_Stone_M_Reflect",
+      "sourceShader": 94,
+      "mode": 28,
+      "lifeSteps": 100,
+      "infinite": false,
+      "oneTime": true,
+      "sourceRate": 32.0,
+      "sourceInterval": 10,
+      "primitiveId": 18446744073709551615,
+      "drawPath": 18,
+      "eventScale": 1,
+      "eventPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "BombWarning",
+      "name": "000_Smoke_01",
+      "sourceShader": 1,
+      "mode": 0,
+      "lifeSteps": 50,
+      "infinite": true,
+      "oneTime": true,
+      "sourceRate": 1.0,
+      "sourceInterval": 3,
+      "primitiveId": 18446744073709551615,
+      "drawPath": 7,
+      "eventScale": 0.5,
+      "eventPosition": [
+        0,
+        0.235,
+        0
+      ]
+    },
+    {
+      "group": "BombWarning",
+      "name": "000_Spike",
+      "sourceShader": 2,
+      "mode": 1,
+      "lifeSteps": 10,
+      "infinite": false,
+      "oneTime": false,
+      "sourceRate": 1.0,
+      "sourceInterval": 2,
+      "primitiveId": 18446744073709551615,
+      "drawPath": 8,
+      "eventScale": 0.5,
+      "eventPosition": [
+        0,
+        0.235,
+        0
+      ]
+    },
+    {
+      "group": "BombWarning",
+      "name": "001_Spark",
+      "sourceShader": 3,
+      "mode": 2,
+      "lifeSteps": 24,
+      "infinite": false,
+      "oneTime": false,
+      "sourceRate": 3.0,
+      "sourceInterval": 0,
+      "primitiveId": 18446744073709551615,
+      "drawPath": 8,
+      "eventScale": 0.5,
+      "eventPosition": [
+        0,
+        0.235,
+        0
+      ]
+    },
+    {
+      "group": "BombWarning",
+      "name": "002_Glow_Near",
+      "sourceShader": 4,
+      "mode": 3,
+      "lifeSteps": 100,
+      "infinite": true,
+      "oneTime": true,
+      "sourceRate": 1.0,
+      "sourceInterval": 10,
+      "primitiveId": 18446744073709551615,
+      "drawPath": 8,
+      "eventScale": 0.5,
+      "eventPosition": [
+        0,
+        0.235,
+        0
+      ]
+    }
+  ],
+  "counts": {
+    "SmokeCloud": 5,
+    "BombExplosion": 9,
+    "BombWarning": 4
+  },
+  "textures": 28,
+  "usedSamplerTextures": 25,
+  "meshes": 9,
+  "rendered": false,
+  "unityExecuted": false
+}

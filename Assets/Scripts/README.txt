@@ -112,7 +112,7 @@ Editor/：仅编辑器使用的工具。
   模拟保存 JumpSequence 和已消费序号；只在地面接受新的起跳请求，空中请求立即消费，按住不会落地连跳。
   PlayerMoveConfig 默认重力 29、跳高 0.58 米，采用原版普通环境的静态基准；尚未复刻动态重力与环境起跳修正，不能视为原版全部运行时参数。起跳速度使用定点 Sqrt(2 * Gravity * JumpHeight) 计算。
   PlayerMoveComp 管理竖直速度，接地时由控制器探地贴地，起跳和腾空时积分重力；CharacterControllerComp.Move 负责扫掠、顶头与落地，预测和回放使用同一路径。
-  AnimatorPlayer 在起跳边沿发送一次 Jump Trigger，锁定离地速度和前脚选段，落地入口锁定当前脚姿势及是否有移动输入；Controller 负责混合与状态切换。
+  AnimatorPlayer 在起跳边沿发送一次 Jump Trigger，锁定离地速度和前脚选段，落地入口锁定当前脚姿势及是否有移动输入；Controller 保留普通移动、跳跃与落地的内部过渡和混合树。
   Jump 在到达顶点或播放至 85% 时进入 JumpFallStart，避免末帧停顿；JumpFallStart/Loop 与普通坠落 FallStart/Loop 使用相同片段、不同混合时间。跳后 0.15/0.30 秒，普通坠落 0.05/0.15 秒，是 Unity 适配值，不是已确认的原版时间单位换算。
   Land/LandMove 根据落地时的移动意图使用停止落地或落地接移动，站立、左右脚跑跳及六种落地片段均由 SO 的槽位映射绑定；动作播放不随空中实时速度改变。
   Clips/Jump/InPlace 下十一个播放副本固定 Link_Rig/Root 位置到 Idle 基准，源片段保留；由本次编辑器脚本生成，不在 Play 或构建时重复生成。
@@ -121,12 +121,12 @@ Editor/：仅编辑器使用的工具。
 玩家普通攻击
   鼠标左键在非 UI 区域按下，或右侧 MobilePressButton 攻击按钮按下，均经 PlayerInputReader → InputProc 增加 AttackSequence。AttackHeld 独立传递持续按压，不自动重复增加序号；点击其他 UI 不会触发鼠标攻击。失焦、暂停和角色切换后必须先松开旧长按。
   协议 v16 把 AttackSequence 传入逐 Tick 玩家命令，PlayerSkillComp 根据武器与上一 Tick 实际速度向动作图提交对应信号。跨无 Tick 画面保留新输入，失焦/暂停/角色更换清理未发送请求；重复沿用和回滚不会额外释放攻击。
-  CharacterAnimSet.SkillAnimations 保存 Key、Controller 状态路径和原始片段，替换片段仍使用 Clips 映射。技能编辑器的动画模块选择 AnimationKey；共享 JSON 不引用 Unity 资源对象。
-  PlayerAnimView 本地读取预测技能和武器姿态；远端读取 ActorViewTimeline 的确认快照，通过独立 SkillComp.ReadSnapshot 解析技能，并以同一确认时间线读取武器姿态和输入。每个技能状态用独立 SkillTime_<key> 参数采样，逐帧只更新相位，状态切换时才进入；回滚直接校正进度，不打断 Controller 的混合。
-  技能结束按接地与移动输入直接退出到 Walk、Idle 或空中状态；持剑上层的右臂、两节脊柱以同一进度恢复权重，不在移动中先绕回 Idle。退出与上层过渡时间由动画 SO 配置，原始数据与映射限制见适配记录。
-  武器表现按模拟的持刀状态切换预制体中配置的手部和收纳挂点。CharacterAnimSet 配置武器主层、空/待机/移动状态路径和各层的持武器/技能权重；Controller 配置遮罩、同步来源与转换，不限制固定层名、层数或角色骨骼。Link 的右臂与两节脊柱当前分别使用 1/0.125/0.25 的持武器权重，参数保存在角色 SO；大师剑原版收刀偏移保存在预制体挂点。通用编辑器不再提供角色专用的一键重建脚本。技能动画使用原地片段，所有技能位移由共享 Move 模块和角色控制器驱动。
+  CharacterAnimSet.SkillAnimations 保存 Key 与原始片段，MovingMotion/AfterMovingMotion 保存可选的一维混合配方；替换片段仍使用 Clips 映射。技能编辑器的动画模块选择 AnimationKey；共享 JSON 不引用 Unity 资源对象，动作不再映射 Controller 状态。
+  PlayerAnimView 本地读取预测技能和武器姿态；远端读取 ActorViewTimeline 的确认快照，通过独立 SkillComp.ReadSnapshot 解析技能，并以同一确认时间线读取武器姿态和输入。AnimatorPlayer 持有手动 PlayableGraph，基础移动由 ControllerPlayable 驱动，动作由 ClipPlayable/Mixer 直接采样；片段速度为零，进度只来自逻辑相位。PlayerAnimView 在本帧移动、装备与动作提交完后调用一次 Evaluate，LateUpdate 声画与布料读取最终骨骼。
+  AnimatorPlayer 统一处理技能、受击和道具动作的进入与退出；ConfiguredActionTrack 保存仍在显示的片段与混合权重，连续打断不延长旧片段寿命，淡出完成即释放。全身动作结束或转为上身动作时，按当前显示帧的接地、移动输入和竖直速度选择 IdleState、MovingState、RisingState 或 FallingState；正常退出按 SkillExitBlendTime 混合，快照定位直接恢复。ExitUpperBody 将同片段同相位交给配置蒙版层完成收尾。
+  武器表现按模拟的持刀状态切换预制体中配置的手部和收纳挂点。CharacterAnimSet 配置各动作层的 Mask、Additive、MotionLayer、持武器/技能权重；基础 Controller 保留原持武器姿态图。Link 的右臂与两节脊柱当前分别使用 1/0.125/0.25 的持武器权重，参数保存在角色 SO；大师剑原版收刀偏移保存在预制体挂点。技能动画使用原地片段，所有技能位移由共享 Move 模块和角色控制器驱动。
   持武器移动和拔刀共用WeaponMoveAmount：保留原输入幅度映射，但跑步请求必须同时满足当前显示状态没有IsStaminaExhausted。耗尽及部分恢复时即使Shift按住或摇杆满幅也停在走路侧；解除耗尽锁后恢复原映射。本地读所属CombatStateComp，远端读同一确认样本的ActorViewTimeline状态，不混用预测头；基础移动层仍按实际速度自然减速，不修改物理速度、转向、动画阈值或平滑参数。
-  静止拔刀未配置 Move 锁速模块，因此可直接响应移动与转向；该技能动画绑定通过 MovingState/MovingLayer 配置移动时的状态与层，继续使用同一个技能相位，停下后也不重启拔刀。
+  静止拔刀未配置 Move 锁速模块，因此可直接响应移动与转向；该技能动画绑定通过 MovingMotion/MovingLayer 配置移动时的混合配方与层，继续使用同一个技能相位，停下后也不重启拔刀。
   单手动作图包含拔刀、移动拔刀、高速收刀、跑攻和四连击；普通受击、击飞、起身由角色独立技能驱动，不属于武器图。静止收刀时第一次攻击只拔刀，高速收刀时新攻击直接跑攻。该跑攻规则按用户描述适配，尚未通过实机视频确认；来源、映射和待调参数见 work/research/OneHandSword/IntegrationNotes.txt。Hit 执行共享重叠检测并触发配置的受击 Skill。
 
 大师剑蓄力与跳跃攻击
@@ -135,7 +135,7 @@ Editor/：仅编辑器使用的工具。
   持剑Idle按攻击直接进入蓄力准备，不先打出普通攻击；准备期松手在SwordCancel开放后回普通攻击，ready后松手才按当前等级旋斩。连段按住进入准备时，早释仍回对应普通/跑攻链的下一击；已松开的缓存点击保留直接连段。空中按攻击仍进入准备、下劈、空中循环、落地链。
   普通常规准备在原16源帧的AcceptInput开放后起计，项目64Tick/s向上量化为35Tick；三个提示为准备入口后的35 / 99 / 227 Tick，对应有效起点及其后1 / 3秒。准备前3源帧尚未开放早释出口，项目等到第7Tick再转普攻。特殊加速/装备倍率没有套用这些固定常规门槛。
   ready后用输入驱动Move模块，死区0.05、满幅0.9、完整单轴速度约1.5m/s；按相对朝向的四方向混合并保持面朝，允许侧移与倒退，不套普通跑速。MoveModule保存HadInput以便停步后跳过准备姿态，回滚不丢失此状态；移动与停步不重置等级计时。
-  七个阶段片段与ChargeMovement下五个移动合成片段位于Clips/Attack/MasterSword/Special，根位置固定，无Unity AnimationEvent；全部位移仍由共享移动求解。移动合成按原上半身骨组叠加Sword_Charge_Wait四倍速，底层使用12源帧的五方向小步。MovingLoopCycles、MovingInputThreshold与AfterMovingState均由角色SO配置，通用播放代码不含角色或武器Key。
+  七个阶段片段与ChargeMovement下五个移动合成片段位于Clips/Attack/MasterSword/Special，根位置固定，无Unity AnimationEvent；全部位移仍由共享移动求解。移动合成按原上半身骨组叠加Sword_Charge_Wait四倍速，底层使用12源帧的五方向小步。MovingLoopCycles、MovingInputThreshold与AfterMovingMotion均由角色SO配置，通用播放代码不含角色或武器Key。
   CharacterAnimSet的Loop绑定与共享AnimationLoopTicks配套；AnimationLoopOffsetTicks保持等级阶段间的循环采样连续，当前等待150Tick后满级/保持阶段偏移47。MoveModule.HadInput是新增的1字节快照状态，保存准备期进入移动的事实；动画采样偏移仍是只读配置。
   特效与声音经 CueLibrary 绑定，Pitch 和 LocalScale 分别控制声音音高与预制体缩放乘数；旋斩配置换算后，最终圈尺寸为原映射的 2 / 3 / 4 / 4.5，避免和预制体已有缩放重复相乘。
   蓄力/旋斩按已核实的30归一化粒子步/秒和默认单位比例1重建；Life12为0.4秒，删除原先60步/秒与0.25缩放假设。旋斩网格换轴时，尺寸与寿命缩放同步转换Y/Z；材质曲线保留原关键帧并钳制两端，不补入0时刻常量。
@@ -170,8 +170,8 @@ Editor/：仅编辑器使用的工具。
   Runtime/View/Animation/CharacterAnimSet.cs 是统一动画 SO，保存基础 Animator Controller、片段替换及动画参考速度、播放倍率、起停阈值和转弯表现参数。
   林克配置为 GameAsset/Characters/Link/Animations/LinkAnimationSet.asset，已经绑定到玩家预制体；旧 LocomotionAnimationSettings 已迁入此配置。
   Runtime/View/Animation/PlayerAnimState.cs 保存每个角色独立的起停滞回与转向平滑状态，计算 Speed、PlaybackRate、Turn 与模型朝向。
-  Runtime/View/Animation/AnimatorPlayer.cs 为每个角色创建独立 AnimatorOverrideController，一次性批量绑定片段，逐帧只提交参数。
-  SO 与基础 Controller 作为只读共享资源；播放进度、当前参数和覆盖控制器属于角色实例。PlayerAnimView 实现 IDisposable，表现集合在销毁实例前显式释放，OnDestroy 也复用同一清理入口。
+  Runtime/View/Animation/AnimatorPlayer.cs 为每个角色创建独立覆盖控制器作为基础 ControllerPlayable 输入，并创建手动 PlayableGraph；动作按配置直接创建片段/混合节点。
+  SO 与基础 Controller 作为只读共享资源；播放图、进度、当前参数和覆盖控制器属于角色实例。PlayerAnimView 实现 IDisposable，表现集合在销毁实例前显式释放图与覆盖控制器、恢复原 Animator 控制器，OnDestroy 也复用同一清理入口。
   相同 Animator/配置重复 Init 时复用覆盖控制器并刷新片段，重置该角色的表现状态；不逐帧重建覆盖控制器；步态由 Controller 播放，技能动画显式定位到模拟相位。
   这些类型全部属于客户端 Runtime，不装配成 Simulation 组件，也不进入服务器配置指纹。
   Editor/Animation/AnimationImportUtility 为 AdditionalCharacterAssets 处理常量曲线压缩与骨架路径匹配；只有显式执行资源导入时才更新动画资源。
@@ -181,22 +181,22 @@ Editor/：仅编辑器使用的工具。
   Turn 由模拟采用方向 MoveX/MoveZ 与模型朝向的角差产生，正值左转、负值右转；不直接读取设备采样。
   模型朝向平滑跟随 TransformComp.Rotation 的完整三维旋转；玩家移动组件按实际水平速度更新旋转，停止后保留。快照绑定时立即对齐，静止时也继续完成三维旋转平滑。
   当前原始 WalkTurn 片段的上身倾斜很轻，明显压重心主要来自 RunTurn 片段；需要更夸张的慢走倾斜时在动画 SO 中替换对应片段。
-  关闭 Root Motion，使用 Animator Normal 更新；不回写逻辑位置、速度或输入，不修改角色根节点与 CameraTarget 的旋转。
+  关闭 Root Motion；播放图由 PlayerAnimView 在 Update 手动求值一次，不再依赖 Animator 自动推进。表现不回写逻辑位置、速度或输入，不修改角色根节点与 CameraTarget 的旋转。
   继续使用 Link_Locomotion.controller；其 Walk 状态包含走跑与左右转向混合树。参数持续更新，不逐帧重播状态。
-  Controller 继续独占状态切换条件、过渡时间、层和混合树；不在代码或 SO 中再维护第二套跳转表。
+  Controller 只保留基础移动、跳跃、落地与持武器姿态的状态及混合树；动作片段与混合配方直接来自 SO，没有每技能状态或 SkillTime 参数。MovementCueView 从播放器的 ControllerPlayable 读取步态相位，动作覆盖期间抑制脚步提示。
   Controller 参数约定：IsMoving(bool)、Speed(float，m/s)、PlaybackRate(float)、Turn(float，左正右负)。
   现有 WalkRunBlend.asset 的 Speed 阈值为 1.575048 / 5.5555515 m/s，与 Player.json 默认走跑速度一致。
   调整逻辑走跑速度时应同步核对混合树阈值，使走跑权重与 PlaybackRate 参考速度插值一致；动画参考速度由动作本身决定。
   动画按画面时间播放，各客户端循环步态相位可不同；网络停帧时暂保留最后的移动表现，技能动作则按确定性 Tick 相位定位，不沿用自由播放的步态相位。
 
 动画配置使用
-  Project 右键 Create > Zelda > 角色动画配置，选择基础 Animator Controller 后自动生成全部片段槽位，包含嵌套混合树中的片段。
+  Project 右键 Create > Zelda > 角色动画配置，选择基础 Animator Controller 后生成基础片段槽位；配置动作 Clip/混合配方后再同步，槽位覆盖两者引用的全部片段。
   Editor/Animation/CharacterAnimSetEditor.cs 沿用 IMGUI 检查器：左侧原片段只读，右侧拖入要使用的 AnimationClip；留空时使用原片段。
-  更新 Controller 中的片段后点击“同步控制器动画槽位”；仍存在的槽位保留已有替换，新增槽位默认使用原片段。
+  更新 Controller 或动作配置中的片段后点击“同步动画槽位”；仍存在的槽位保留已有替换，新增槽位默认使用原片段。
   同一原片段在 Controller 中多处引用时共用一个槽位；需要分别替换时，在 Controller 中使用不同的原片段资产。
   原片段按 Unity 对象引用匹配，不依赖字符串名称。配置验证拒绝空/重复/缺失/外来槽位、Legacy 片段和无效表现数值。
   复制动画 SO 可制作另一套角色动作，再赋给该角色 PlayerAnimView；替换片段需要与角色骨架兼容，循环设置在 AnimationClip 中维护。
-  新增动作仍需在 Controller 中加入相应状态和过渡，并由角色逻辑提供对应状态；本次仅实现既有待机、走跑与转弯，未增加攻击或跳跃逻辑。
+  新增技能、受击或道具动作只需配置 Key、Clip、层与混合参数，并由逻辑输出 AnimationKey，不向 Controller 添加动作状态。移动变体使用平面 MotionRecipe 节点表，当前支持实际使用的一维线性混合。
 
 本地玩家与摄像机
   Runtime/View/PlayerView.cs 保存 CameraTarget 引用，在预制体 Inspector 中拖入摄像机环绕节点。
@@ -461,7 +461,7 @@ Proc 与 Actor 分层
   松键减速时保留 Walk/Run，速度归零后变为 Idle；仅按跑步键而没有方向输入不会使静止玩家进入 Run。
   松键按 Braking 刹停，反向输入优先使用 ReversalAcceleration；移动组件不处理表现转向和动画；装配控制器时，坡度和台阶由控制器处理。
   控制器在 LastMove 保存 CharacterMoveResult；PlayerMoveComp 通过只读计算属性 HorizontalDisplacement 反馈水平速度，该属性从 X/Z 总位移中扣除解重叠修正并将 Y 置零。移动组件不自行拆分 Recovery，竖直速度规则、组件快照与协议格式保持不变。
-  Components/Player/InputStateComp.cs：只保存逻辑帧已采用的 MoveX/MoveZ（Fix64，世界水平面方向分量，范围 [-1, 1]）、RunPressed 和 JumpSequence。
+  Components/Player/InputStateComp.cs：保存逻辑帧已采用的 MoveX/MoveZ（Fix64，世界水平面方向分量，范围 [-1, 1]）、RunPressed、跳跃/攻击/拾取/收刀/补给/投掷序号、攻击/投掷持有与三维投掷方向；格式与协议39一致。
   黑板通过 SetMove 写入、Clear 清空；只保存输入，不读取设备或推进位置，服务器也保留完整源码。
   Components/ActorCompSet.cs：Add 添加组件，Get<T>() 按具体类型查找，未找到返回 null。
   同一种具体类型只允许添加一次；Ordered 为只读集合视图，保留添加顺序并反映后续添加。
@@ -702,3 +702,12 @@ Link 衣袖表现
   按用户规则，项目普通跑步就消耗体力；这与原版只对Dash扣费的资格不同。角色Player.Movement.RunStaminaPerSecondRaw与RunJumpStaminaPerSecondRaw分别配置跑步和跑跳费用（当前均300/秒），Actor面板可编辑。目标速度不超过WalkSpeed的低幅度摇杆免费；无输入、技能运动、击飞和死亡不扣普通跑步费用，顶墙没有额外免除。
   单手/枪就绪首Tick配置扣250，下一Tick起250/秒，满级保持继续扣；重剑就绪后300/秒、无250初费。各技能顶层配置持续费用、首次费用与阻止恢复，武器配置乘数；跨阶段首费不重复。空体力新起手进入原Sword/Spear/Lsword疲劳动作，中途扣空按已蓄档正常释放。两端协议34保存跑跳入口资格和蓄力初费已付标志，须重新加载配套程序/配置。
   显式MeleeWeaponActionSetup.Build()接入新增sword_charge_tired与spear_charge_tired原AS片段（141/96Tick），再由SkillHitTrackBaker.Bake更新HitTracks/AnchorTracks。进入Play/构建不自动重建。原版证据见工作区work/research/Stamina20261110，最终验证见work/validation/stamina_20261110。
+
+2026-11-17 材料投掷与原道具效果
+  F/右肩/触屏长按进入准备与持物瞄准，松手投出，X/手柄B取消准备或等待；失焦/缺失设备发取消序号，不误投快速点按后尚在准备的道具。ClientRoot把Camera.MovementForward和含俯仰AimForward分别用于移动和投掷。
+  PlayerAnimView直接读取InventoryComp.Throw：本地预测头，远端ActorViewTimeline相同游标；分别播放item_throw_charge/item_throw_wait/item_throw三段原片段，手持Prefab按ItemKey解析，Released和ReleaseFrame同时满足才移除。ActorViews不再扫描Projectile反推动作。
+  BattleRoyaleEffects本机飞行模型只读预测，远端使用有界确认样本与投出者同一游标；确认才有烟、预告、爆炸与遮挡。投掷准备/等待/释放不新增Animator动作节点，仍保留基础Controller、混合树和蒙版。
+  显式执行BattleRoyaleAnimationSetup.Build导入两新原片段、按64Hz离手Tick离线烘焙Weapon_R位置到共享Actors/Player.json，随后烘焙技能轨迹签名。普通地面冻结移动、武器收纳和取消准入是当前移植契约；原分层/最终取消门尚未完整闭合。
+  BattleRoyaleCueImporter.Build显式导入原烟5层、爆炸9层、预告4层及原mesh/纹理/HDR曲线，使用OriginalItem shader和本地InfiniteLife材质时钟。烟与爆炸的视觉比例不再乘玩法Radius，爆炸按最长层5.1秒回收。原十云分布/密度驱动与部分原生shader空间项仍有边界，不宣称像素一致。
+
+  普通投掷物不再使用77Tick定时爆炸、预告声或红圈。共享首次有效阻挡设置实际ResolveFrame，确认该事实才播爆炸，未碰撞超时只移除。MaxFlightTicks1024是清理时限而非原引信。资源中的原warning四层保留，不在普通飞行调用；原燃烧/附件等触发尚未接完整化学系统。

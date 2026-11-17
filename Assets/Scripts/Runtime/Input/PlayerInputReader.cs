@@ -33,11 +33,14 @@ public sealed class PlayerInputReader : MonoBehaviour
     internal bool RunPressed => runAction.IsPressed();
     internal bool JumpPressed => jumpAction.WasPressedThisFrame();
     internal bool InteractPressed => Keyboard.current?.eKey.wasPressedThisFrame == true;
-    internal bool SheathPressed => Keyboard.current?.xKey.wasPressedThisFrame == true;
+    internal bool SheathPressed => Keyboard.current?.xKey.wasPressedThisFrame == true
+        || Gamepad.current?.buttonEast.wasPressedThisFrame == true;
     internal bool UseSupplyPressed => Keyboard.current?.qKey.wasPressedThisFrame == true
         || Gamepad.current?.dpad.up.wasPressedThisFrame == true;
     internal bool ThrowPressed => Keyboard.current?.fKey.wasPressedThisFrame == true
         || Gamepad.current?.rightShoulder.wasPressedThisFrame == true;
+    internal bool ThrowHeld => Keyboard.current?.fKey.isPressed == true
+        || Gamepad.current?.rightShoulder.isPressed == true;
     internal bool AttackHeld => mouseAttackHeld || (mobileControls != null && mobileControls.AttackHeld);
     internal bool CanReadInput => isActiveAndEnabled && Application.isFocused && !paused && rootProc.Root.IsRunning;
     internal bool AttackPressed

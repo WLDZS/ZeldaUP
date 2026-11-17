@@ -43,7 +43,7 @@ public sealed class ActorViewTimeline
         public readonly bool IsStaminaExhausted;
         public readonly ItemUseState ItemUse;
         public readonly SupplyKind SupplyKind;
-        public readonly long ThrowFrame;
+        public readonly ItemThrowState ItemThrow;
 
         public State(Vector3 position, Quaternion rotation, Vector3 velocity,
             Vector3 moveDirection, bool isGrounded, byte[] skillSnapshot = null, float skillTickFraction = 0f,
@@ -51,7 +51,7 @@ public sealed class ActorViewTimeline
             float health = 0f, float maxHealth = 0f, bool isLowHealth = false, bool isInvulnerable = false,
             bool isLaunched = false, string weaponKey = "", Zelda.Simulation.Configs.WeaponKind weaponKind = default,
             string weaponPrefabKey = "", bool isStaminaExhausted = false,
-            ItemUseState itemUse = default, SupplyKind supplyKind = default, long throwFrame = 0)
+            ItemUseState itemUse = default, SupplyKind supplyKind = default, ItemThrowState itemThrow = default)
         {
             Position = position;
             Rotation = rotation;
@@ -75,7 +75,7 @@ public sealed class ActorViewTimeline
             IsStaminaExhausted = isStaminaExhausted;
             ItemUse = itemUse;
             SupplyKind = supplyKind;
-            ThrowFrame = throwFrame;
+            ItemThrow = itemThrow;
         }
     }
 
@@ -107,7 +107,6 @@ public sealed class ActorViewTimeline
     private bool initialized;
     private State confirmedState;
     private long baselineFrame;
-    private long latestThrowFrame;
     private Reaction playingLocalReaction;
     private readonly HashSet<(long Frame, long Source, int Module)> displayedLocalReactions
         = new HashSet<(long, long, int)>();
@@ -119,14 +118,11 @@ public sealed class ActorViewTimeline
     public ActorViewTimeline(int tickRate, Fix64 maxHealth = default, ItemLibrary items = null)
     { this.tickRate = tickRate; this.maxHealth = maxHealth; this.items = items; }
 
-    public void Push(long frame, ActorSnapshot snapshot, long throwFrame = 0)
+    public void Push(long frame, ActorSnapshot snapshot)
     {
         if (initialized && frame <= latestFrame) return;
 
         if (!initialized) baselineFrame = frame;
-        // 新基准只恢复持续状态，不重播基准及更早已发生的投掷动作。
-        if (throwFrame > baselineFrame && throwFrame <= frame)
-            latestThrowFrame = System.Math.Max(latestThrowFrame, throwFrame);
         var sample = new Sample(frame, ReadState(snapshot, frame));
         latestFrame = frame;
         if (!initialized)
@@ -175,7 +171,7 @@ public sealed class ActorViewTimeline
 
     private State ReadState(ActorSnapshot snapshot, long frame)
     {
-        var weapons = ReadInventory(snapshot, out ItemUseState use, out SupplyKind supplyKind);
+        var weapons = ReadInventory(snapshot, out ItemUseState use, out SupplyKind supplyKind, out ItemThrowState throwing);
         Vector3 position = Vector3.zero, velocity = Vector3.zero, direction = Vector3.zero;
         Quaternion rotation = Quaternion.identity;
         bool grounded = true, launched = false;
@@ -253,14 +249,15 @@ public sealed class ActorViewTimeline
             isLowHealth: CombatStateComp.IsHealthLow(health, maxHealth), isInvulnerable: invulnerable, isLaunched: launched,
             weaponKey: weaponKey, weaponKind: weaponKind, weaponPrefabKey: weaponPrefabKey,
             isStaminaExhausted: staminaExhausted, itemUse: use, supplyKind: supplyKind,
-            throwFrame: latestThrowFrame);
+            itemThrow: throwing);
     }
 
     private Dictionary<long, (string Key, WeaponItemModuleConfig Config)> ReadInventory(ActorSnapshot snapshot,
-        out ItemUseState use, out SupplyKind supplyKind)
+        out ItemUseState use, out SupplyKind supplyKind, out ItemThrowState throwing)
     {
         use = default;
         supplyKind = default;
+        throwing = default;
         var definitions = new Dictionary<long, (string, WeaponItemModuleConfig)>();
         foreach (CompSnapshot component in snapshot.Components)
         {
@@ -268,7 +265,7 @@ public sealed class ActorViewTimeline
             using (var stream = new MemoryStream(component.Data, false))
             using (var reader = new BinaryReader(stream))
             {
-                var inventory = InventoryComp.ReadItems(reader, items, out _, out _, out _, out use);
+                var inventory = InventoryComp.ReadItems(reader, items, out _, out _, out _, out use, out throwing);
                 try
                 {
                     if (stream.Position != stream.Length)
@@ -319,7 +316,7 @@ public sealed class ActorViewTimeline
                 previous.State.Health, previous.State.MaxHealth, previous.State.IsLowHealth, previous.State.IsInvulnerable,
                 previous.State.IsLaunched, previous.State.WeaponKey, previous.State.WeaponKind, previous.State.WeaponPrefabKey,
                 previous.State.IsStaminaExhausted, previous.State.ItemUse, previous.State.SupplyKind,
-                previous.State.ThrowFrame);
+                previous.State.ItemThrow);
         }
 
         Current = confirmedState;

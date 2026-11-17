@@ -1,0 +1,43 @@
+{
+  "source": "output/BattleRoyaleItems/Cues/Sources/SLink2/slink2.Product.100.bslnk",
+  "sourceSha256": "54a8940d8971d7fb9b9a729f4eaf254982dca0018b3983f2e42ca31d477821be",
+  "user": {
+    "name": "SmokeBomb_Smoke",
+    "crc32": "0xdfff75c6",
+    "fileOffset": 6759756,
+    "counts": {
+      "calls": 0,
+      "assets": 0,
+      "slots": 0,
+      "actions": 0,
+      "actionTriggers": 0,
+      "properties": 0,
+      "propertyTriggers": 0,
+      "alwaysTriggers": 0
+    },
+    "localProperties": [],
+    "params": {
+      "GroupName": "",
+      "DistanceParamSetName": "",
+      "LimitType": 0,
+      "PlayableLimitNum": -1,
+      "Priority": 0.5,
+      "DopplerFactor": -1.0,
+      "ArrangeGroupParams": {
+        "referenceType": 4,
+        "indexOrOffset": 84,
+        "packedHex": "0x04000054"
+      },
+      "BitFlag": 0,
+      "ManualDuckingName": "",
+      "ShapeListFileName": ""
+    },
+    "callTables": [],
+    "actionSlots": [],
+    "properties": [],
+    "alwaysTriggerTableOffset": 6759852
+  },
+  "limits": [
+    "Static actor and XLink declarations, no original-game execution."
+  ]
+}
