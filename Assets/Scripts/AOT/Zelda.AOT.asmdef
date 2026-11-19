@@ -1,0 +1,13 @@
+{
+  "name": "Zelda.AOT",
+  "rootNamespace": "Zelda",
+  "references": [
+    "Zelda.AOT.Content",
+    "YooAsset",
+    "UniTask",
+    "HybridCLR.Runtime",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "autoReferenced": true
+}

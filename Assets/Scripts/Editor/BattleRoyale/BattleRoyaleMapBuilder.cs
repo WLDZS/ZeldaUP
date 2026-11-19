@@ -51,11 +51,17 @@ namespace Zelda.Editor.BattleRoyale
                 SceneManager.SetActiveScene(scene);
                 CloneSystems(source, scene);
                 var hudInstance = (GameObject)PrefabUtility.InstantiatePrefab(hud, scene);
-                var hudFields = new SerializedObject(hudInstance.GetComponent<BattleRoyaleHud>());
+                var matchHud = hudInstance.GetComponent<BattleRoyaleHud>();
+                var hudFields = new SerializedObject(matchHud);
                 hudFields.FindProperty("rootProc").objectReferenceValue = scene.GetRootGameObjects()
                     .SelectMany(g => g.GetComponentsInChildren<RootProcMono>(true)).Single();
                 hudFields.ApplyModifiedPropertiesWithoutUndo();
-                PrefabUtility.RecordPrefabInstancePropertyModifications(hudInstance.GetComponent<BattleRoyaleHud>());
+                PrefabUtility.RecordPrefabInstancePropertyModifications(matchHud);
+                var navigation = scene.GetRootGameObjects()
+                    .SelectMany(g => g.GetComponentsInChildren<Zelda.Client.BattleNavigationView>(true)).Single();
+                var navigationFields = new SerializedObject(navigation);
+                navigationFields.FindProperty("matchHud").objectReferenceValue = matchHud;
+                navigationFields.ApplyModifiedPropertiesWithoutUndo();
                 AddEffects(scene);
                 BuildGeometry(scene);
                 AddMarkers(scene, items);

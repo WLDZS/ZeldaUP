@@ -1,0 +1,20 @@
+{
+  "name": "HotUpdate",
+  "rootNamespace": "Zelda",
+  "references": [
+    "Zelda.AOT.Content",
+    "Zelda.Simulation",
+    "UniTask",
+    "YooAsset",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "Unity.Cinemachine",
+    "Unity.Collections",
+    "Unity.Mathematics",
+    "MagicaClothV2",
+    "kcp2k",
+    "DOTween.Modules"
+  ],
+  "autoReferenced": false
+}

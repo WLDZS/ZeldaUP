@@ -6,19 +6,23 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/GameAsset/Scenes/Boot.unity
+    guid: c441f93a281a24c70b8580e065d1d6d9
+  - enabled: 0
     path: Assets/GameAsset/Scenes/Login.unity
     guid: a27266edc77c14662a3de6f0c71b18dc
   - enabled: 0
     path: Assets/GameAsset/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/GameAsset/Scenes/sandBox001.unity
     guid: fbb39ad3c8337490b81700e971c70370
-  - enabled: 1
+  - enabled: 0
     path: Assets/GameAsset/Scenes/Lobby.unity
     guid: dbe091db7c09a49289e1dc4a794e495a
-  - enabled: 1
+  - enabled: 0
     path: Assets/GameAsset/Scenes/BattleRoyale01.unity
     guid: bfd4dee951e714103b0d00461dc6c180
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_UseUCBPForAssetBundles: 0

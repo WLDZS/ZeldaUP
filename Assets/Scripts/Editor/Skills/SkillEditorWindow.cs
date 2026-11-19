@@ -7,7 +7,6 @@ using UnityEditor.IMGUI.Controls;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Unity.Scripting.LifecycleManagement;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Math;
@@ -22,7 +21,6 @@ namespace Zelda.Editor.Skills
     public sealed class SkillEditorWindow : EditorWindow
     {
         private const string EditorDirectory = "Assets/Scripts/Editor/Skills/";
-        [NoAutoStaticsCleanup]
         internal static readonly SkillModuleGroup[] ModuleGroups = (SkillModuleGroup[])Enum.GetValues(typeof(SkillModuleGroup));
         private enum LibraryCategory { All, Character = 1, OneHanded = 2, TwoHanded = 4, Spear = 8, Unclassified = 16 }
         [SerializeField] private bool graphMode, loaded;

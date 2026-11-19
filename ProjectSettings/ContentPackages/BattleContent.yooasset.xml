@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root Version="1">
+  <Common ShowPackageView="True" ShowEditorAlias="False" UniqueBundleName="True" />
+  <Package PackageName="BattleContent" PackageDesc="登录、大厅、正式对战场景、表现资源、共享配置及客户端热更新代码" AutoAddressable="False" SupportExtensionless="False" LocationToLower="False" IncludeAssetGUID="False" AutoCollectShaders="False" IgnoreRuleName="NormalIgnoreRule">
+    <Group GroupActiveRule="EnableGroup" GroupName="MenuScenes" GroupDesc="登录与大厅场景及其资源" AssetTags="">
+      <Collector CollectPath="Assets/GameAsset/Scenes/Login.unity" CollectGUID="a27266edc77c14662a3de6f0c71b18dc" CollectType="MainAssetCollector" AddressRule="AddressDisable" PackRule="PackSeparately" FilterRule="CollectScene" UserData="" AssetTags="" />
+      <Collector CollectPath="Assets/GameAsset/Scenes/Lobby.unity" CollectGUID="dbe091db7c09a49289e1dc4a794e495a" CollectType="MainAssetCollector" AddressRule="AddressDisable" PackRule="PackSeparately" FilterRule="CollectScene" UserData="" AssetTags="" />
+    </Group>
+    <Group GroupActiveRule="EnableGroup" GroupName="BattleScene" GroupDesc="正式地图及其场景依赖" AssetTags="">
+      <Collector CollectPath="Assets/GameAsset/Scenes/BattleRoyale01.unity" CollectGUID="bfd4dee951e714103b0d00461dc6c180" CollectType="MainAssetCollector" AddressRule="AddressDisable" PackRule="PackSeparately" FilterRule="CollectScene" UserData="" AssetTags="" />
+    </Group>
+    <Group GroupActiveRule="EnableGroup" GroupName="ActorPrefabs" GroupDesc="通过 GUID 引用的角色、武器、道具及其表现依赖" AssetTags="">
+      <Collector CollectPath="Assets/Resources/ActorPrefabs.asset" CollectGUID="287d38cde15a7425a9880c4e0f0da5e3" CollectType="MainAssetCollector" AddressRule="AddressDisable" PackRule="PackSeparately" FilterRule="CollectAll" UserData="" AssetTags="" />
+    </Group>
+    <Group GroupActiveRule="EnableGroup" GroupName="SimulationConfigs" GroupDesc="客户端与战斗服共享的 JSON 配置，用于联机指纹校验" AssetTags="">
+      <Collector CollectPath="Packages/com.zelda.shared/Resources/Configs" CollectGUID="67a0c4cc7f9d64c24bee2a8bdb948288" CollectType="MainAssetCollector" AddressRule="AddressDisable" PackRule="PackCollector" FilterRule="CollectAll" UserData="" AssetTags="" />
+    </Group>
+    <Group GroupActiveRule="EnableGroup" GroupName="HotUpdate" GroupDesc="客户端代码热更新 DLL" AssetTags="">
+      <Collector CollectPath="Assets/GameAsset/HotUpdate" CollectGUID="9b6d3f901193f4a4a99763c5821990e7" CollectType="MainAssetCollector" AddressRule="AddressDisable" PackRule="PackSeparately" FilterRule="CollectAll" UserData="" AssetTags="" />
+    </Group>
+    <Group GroupActiveRule="EnableGroup" GroupName="AotMetadata" GroupDesc="安装包对应的 HybridCLR AOT 补充元数据" AssetTags="">
+      <Collector CollectPath="Assets/GameAsset/AotMetadata" CollectGUID="21b08492f757a4801aed736c7b0bf821" CollectType="MainAssetCollector" AddressRule="AddressDisable" PackRule="PackGroup" FilterRule="CollectAll" UserData="" AssetTags="" />
+    </Group>
+  </Package>
+</root>

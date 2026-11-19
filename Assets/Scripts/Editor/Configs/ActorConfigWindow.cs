@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -76,7 +75,6 @@ namespace Zelda.Editor.Configs
 
         // 每次脚本重载后建立一次缓存；不在界面刷新时反射扫描。
         // 添加菜单按簇分类；簇顺序由枚举决定，配置列表仅决定同簇组件的顺序。
-        [NoAutoStaticsCleanup]
         private static readonly ComponentOption[] Options = TypeCache.GetTypesWithAttribute<ActorCompAttribute>()
             .Where(type => type.IsClass && !type.IsAbstract && !type.ContainsGenericParameters
                 && typeof(IActorComp).IsAssignableFrom(type))
@@ -84,7 +82,6 @@ namespace Zelda.Editor.Configs
             .OrderBy(option => option.Type, StringComparer.Ordinal)
             .ToArray();
 
-        [NoAutoStaticsCleanup]
         private static readonly ActorCompGroup[] Groups = (ActorCompGroup[])Enum.GetValues(typeof(ActorCompGroup));
 
         [SerializeField] private ActorConfig _config = new();

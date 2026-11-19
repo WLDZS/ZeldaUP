@@ -2,12 +2,15 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Zelda.Core;
 using Zelda.Editor.Skills;
 using Zelda.Simulation.Math;
+using Zelda.Simulation.Configs;
 
 namespace Zelda.Editor.BattleRoyale
 {
@@ -46,13 +49,22 @@ namespace Zelda.Editor.BattleRoyale
                 var binding = new CharacterAnimSet.SkillAnimationBinding
                 {
                     Key = key, Clip = clip,
-                    Layer = 0, EntryBlendTime = i == 2 ? 0f : i >= 3 ? 6f / 30f : .06f,
-                    Loop = i == 4, LayerWeights = Array.Empty<CharacterAnimSet.SkillLayerWeight>()
+                    Layer = i >= 2 ? 5 : 0, EntryBlendTime = i == 2 ? 0f : i >= 3 ? 6f / 30f : .06f,
+                    Loop = i == 4,
+                    LayerWeights = i < 2 ? Array.Empty<CharacterAnimSet.SkillLayerWeight>()
+                        : set.WeaponLayerWeights.Select(layer => new CharacterAnimSet.SkillLayerWeight
+                        { Layer = layer.Layer, Weight = layer.MotionLayer == 5 ? 1f : 0f }).ToArray()
                 };
                 int index = bindings.FindIndex(b => b.Key == key);
                 if (index < 0) bindings.Add(binding); else bindings[index] = binding;
             }
             set.SkillAnimations = bindings.ToArray();
+            // 复用现有完整上身槽；材料裸手姿态不受装备武器种类限制。
+            for (int i = 0; i < set.WeaponLayerWeights.Length; i++)
+                if (set.WeaponLayerWeights[i].MotionLayer == 5)
+                    set.WeaponLayerWeights[i].Kinds = Array.Empty<WeaponKind>();
+            set.ThrowAimEnabled = true;
+            ConfigureThrowMovement(set);
             CharacterAnimSetEditor.SynchronizeClips(set);
             set.Validate();
             EditorUtility.SetDirty(set);
@@ -65,7 +77,73 @@ namespace Zelda.Editor.BattleRoyale
                 if (EditorUtility.IsDirty(profile)) throw new InvalidOperationException("正式预览配置有未保存修改，请先保留并处理：" + profile.name);
                 Debug.Log(SkillHitTrackBaker.Bake(profile));
             }
-            Debug.Log("已更新吃食及材料投掷准备/等待/投出片段，并离线烘焙64Hz离手位置；共享状态决定物品转移。");
+            Debug.Log("已更新材料投掷上身动作、方向步态与俯仰支点；共享方向和64Hz离手事件决定物品转移。移动/限角是明确的项目适配。");
+        }
+
+        private static void ConfigureThrowMovement(CharacterAnimSet set)
+        {
+            var controller = (AnimatorController)set.BaseController;
+            string path = AssetDatabase.GetAssetPath(controller);
+            var state = controller.layers[0].stateMachine.states.Select(s => s.state)
+                .Single(s => controller.layers[0].name + "." + s.name == set.MovingState);
+            Undo.RegisterCompleteObjectUndo(controller, "接入投掷方向步态");
+            foreach (string name in new[] { "ThrowMoveBlend", "ThrowMoveAngle" })
+            {
+                var parameter = controller.parameters.FirstOrDefault(p => p.name == name);
+                if (parameter == null) controller.AddParameter(name, AnimatorControllerParameterType.Float);
+                else if (parameter.type != AnimatorControllerParameterType.Float)
+                    throw new InvalidDataException("投掷移动参数应为Float：" + name);
+            }
+            var existing = state.motion as BlendTree;
+            Motion normal = existing != null && existing.name == "ThrowLocomotion" ? existing.children[0].motion : state.motion;
+            var directional = Tree("ThrowDirectionalSpeed", "Speed",
+                Child(Direction("Walk", set.WalkReferenceSpeed), set.WalkReferenceSpeed),
+                Child(Direction("Run", set.RunReferenceSpeed), set.RunReferenceSpeed));
+            Undo.RegisterCompleteObjectUndo(state, "接入投掷方向步态");
+            state.motion = Tree("ThrowLocomotion", "ThrowMoveBlend", Child(normal, 0f), Child(directional, 1f));
+            EditorUtility.SetDirty(state);
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssetIfDirty(controller);
+
+            BlendTree Direction(string gait, float referenceSpeed)
+            {
+                string[] directions = { "B", "L", "F", "R", "B" };
+                var children = new ChildMotion[5];
+                for (int i = 0; i < directions.Length; i++)
+                {
+                    string name = "Nml_Lockon_" + gait + "_" + directions[i];
+                    var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimationRoot + "Clips/OneHandSword/Shared/LockOn/" + name + ".anim");
+                    if (clip == null) throw new FileNotFoundException("已导入的原方向移动Clip不存在。", name);
+                    string infoPath = Path.GetFullPath(Path.Combine(Application.dataPath,
+                        "../../output/Link/Animations/OneHandSword/" + name + "RootMotionInfo.json"));
+                    var info = JObject.Parse(File.ReadAllText(infoPath));
+                    float sourceSpeed = info.Value<float>("max_source_horizontal_root_range_meters") / info.Value<float>("duration_seconds");
+                    if (!(sourceSpeed > 0f)) throw new InvalidDataException("方向步态缺少有效原步幅：" + name);
+                    children[i] = Child(clip, -180f + i * 90f, referenceSpeed / sourceSpeed);
+                }
+                return Tree("ThrowDirectional" + gait, "ThrowMoveAngle", children);
+            }
+
+            BlendTree Tree(string name, string parameter, params ChildMotion[] children)
+            {
+                var tree = AssetDatabase.LoadAllAssetsAtPath(path).OfType<BlendTree>().SingleOrDefault(t => t.name == name);
+                if (tree == null)
+                {
+                    tree = new BlendTree { name = name };
+                    AssetDatabase.AddObjectToAsset(tree, controller);
+                    Undo.RegisterCreatedObjectUndo(tree, "新增投掷移动混合树");
+                }
+                else Undo.RegisterCompleteObjectUndo(tree, "更新投掷移动混合树");
+                tree.blendType = BlendTreeType.Simple1D;
+                tree.blendParameter = parameter;
+                tree.useAutomaticThresholds = false;
+                tree.children = children;
+                EditorUtility.SetDirty(tree);
+                return tree;
+            }
+
+            ChildMotion Child(Motion motion, float threshold, float speed = 1f) => new ChildMotion
+            { motion = motion, threshold = threshold, timeScale = speed };
         }
 
         private static void BakeThrowRelease(CharacterAnimSet set)
@@ -80,23 +158,41 @@ namespace Zelda.Editor.BattleRoyale
                 var serialized = new SerializedObject(view);
                 var animator = (Animator)serialized.FindProperty("animator").objectReferenceValue;
                 var hand = (Transform)serialized.FindProperty("handSocket").objectReferenceValue;
-                animator.enabled = false;
-                int releaseTicks = Mathf.CeilToInt(4f / 30f * 64f);
-                // 与客户端在离手Tick采样的相位一致；不把运行时浮点骨骼反馈进模拟。
-                set.SkillAnimations.Single(b => b.Key == ThrowKey).Clip.SampleAnimation(animator.gameObject, releaseTicks / 64f);
+                var leftToe = (Transform)serialized.FindProperty("leftToe").objectReferenceValue;
+                var rightToe = (Transform)serialized.FindProperty("rightToe").objectReferenceValue;
+                var spine = model.GetComponentsInChildren<Transform>(true).Single(bone => bone.name == set.ThrowAimBone);
+                int tickRate = RootProc.FixedTickRate;
+                int releaseTicks = Mathf.CeilToInt(4f / 30f * tickRate);
+                // 与客户端使用同一遮罩和离手相位；底层使用静止基准，避免全身片段改写根骨骼。
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                using var playback = new AnimatorPlayer(animator, set, leftToe, rightToe);
+                float releaseSeconds = releaseTicks / (float)tickRate;
+                float prepareSeconds = set.ResolveClip(set.SkillAnimations.Single(b => b.Key == ThrowPrepareKey).Clip).length;
+                float clipSeconds = set.ResolveClip(set.SkillAnimations.Single(b => b.Key == ThrowKey).Clip).length;
+                playback.Apply(new PlayerAnimState.Frame(false, 0f, 1f, 0f, Quaternion.identity), 0f, true);
+                playback.ApplySkill(ThrowKey, releaseSeconds / clipSeconds, 0f, true);
+                playback.Evaluate(0f);
                 Vector3 offset = model.transform.InverseTransformPoint(hand.position);
+                Vector3 pivot = model.transform.InverseTransformPoint(spine.position);
                 string path = Path.GetFullPath(Path.Combine(Application.dataPath,
                     "../../LockstepServer/shared/Resources/Configs/Actors/Player.json"));
                 var player = JObject.Parse(File.ReadAllText(path));
                 var inventory = (JObject)player["Components"].Single(c => (string)c["Type"] == "InventoryComp")["Inventory"];
-                inventory["Throw"] = new JObject
-                {
-                    ["PrepareTicks"] = 20, ["ReleaseTicks"] = releaseTicks, ["DurationTicks"] = 62,
-                    ["ReleaseXRaw"] = Fix64.FromFloat(offset.x).RawValue,
-                    ["ReleaseYRaw"] = Fix64.FromFloat(offset.y).RawValue,
-                    ["ReleaseZRaw"] = Fix64.FromFloat(offset.z).RawValue
-                };
+                var action = inventory["Throw"]?.ToObject<ItemThrowConfig>() ?? new ItemThrowConfig();
+                action.PrepareTicks = Mathf.CeilToInt(prepareSeconds * tickRate);
+                action.ReleaseTicks = releaseTicks;
+                action.DurationTicks = Mathf.CeilToInt(clipSeconds * tickRate);
+                action.ReleaseXRaw = Fix64.FromFloat(offset.x).RawValue;
+                action.ReleaseYRaw = Fix64.FromFloat(offset.y).RawValue;
+                action.ReleaseZRaw = Fix64.FromFloat(offset.z).RawValue;
+                action.ReleasePivotXRaw = Fix64.FromFloat(pivot.x).RawValue;
+                action.ReleasePivotYRaw = Fix64.FromFloat(pivot.y).RawValue;
+                action.ReleasePivotZRaw = Fix64.FromFloat(pivot.z).RawValue;
+                // 缺省限角来自唯一共享配置30°/65°；重跑生成保留已明确调整的项目限角。
+                action.Validate();
+                inventory["Throw"] = JObject.FromObject(action);
                 File.WriteAllText(path, player.ToString(Formatting.Indented) + "\n");
+                AssetDatabase.ImportAsset(FileUtil.GetLogicalPath(path), ImportAssetOptions.ForceSynchronousImport);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

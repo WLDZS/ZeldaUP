@@ -1,0 +1,8 @@
+{
+  "name": "DOTween.Modules",
+  "rootNamespace": "Zelda",
+  "references": [
+    "UnityEngine.UI"
+  ],
+  "autoReferenced": true
+}

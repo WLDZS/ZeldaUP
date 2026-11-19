@@ -8,7 +8,7 @@
 代码目录约定
 
 共享的 Core/、Game/、Simulation/ 与 Protocol/ 位于 LockstepServer/shared/Runtime；Core/ 指共享运行框架，Math/、Components/ 等模拟层短路径相对该目录内的 Simulation。
-本工程 Assets/Scripts 下保留 Runtime/ 与 Editor/，共享源码通过 com.zelda.shared 本地包引用。
+本工程 Assets/Scripts 下按 AOT/、Hotfix/ 与 Editor/ 分组，依然通过 com.zelda.shared 本地包引用共享源码。
 
 Core/：BaseProc、SystemBaseProc、ProcMgr 与 RootProc；Interface/ 保存 ISimulated、IFrameUpdate、ILateFrameUpdate；StateMachine/ 保存通用 StateMachine<TState>。命名空间统一为 Zelda.Core，仍与同包中的 ActorMgr、World 等实际游戏类型协作。
 
@@ -37,9 +37,14 @@ Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码。
 
 Protocol/：两端共用的消息类型与编解码，不依赖 Unity 或 KCP；握手只传递配置模块计算的指纹。
 
-Runtime/：依赖 Unity 的客户端适配与表现代码。
+AOT/ 由 Zelda.AOT 编译，安装包从 ClientBoot 启动，首包使用的 URP 特性留在 Rendering/。
+  Content/ 由 Zelda.AOT.Content 编译，ClientContent 管理 YooAsset 资源准备、共享配置指纹和包裹生命周期。更新页、菜单布局与触控反馈也供安装包使用。
+Hotfix/ 统一编译为 HotUpdate。ClientBootstrap 在 DLL 加载完成后启动常驻业务并协调场景切换。
+  Lobby/ 包含账号、HTTP 房间操作、本地阶段和大厅界面。
+  Battle/ 包含单场 Unity 客户端、设备输入和呈现。
+  以下战斗目录相对于 Hotfix/Battle/。
   Core/       ClientRoot 装配与 RootProcMono 驱动入口。
-  Configs/    客户端角色动作调参 SO 类型；共享 JSON 由 GameClient 从包内 Resources 读取。
+  Configs/    客户端角色动作调参 SO 类型。正式客户端的共享 JSON 由 ClientContent 从 BattleContent 读取，直连调试使用本地 Resources。
   Input/      设备采集、相机输入黑板与玩家输入转换。
   Camera/     摄像机绑定与 Cinemachine 视角控制。
   Networking/ KCP 连接、消息收发、预测运行适配、网络面板与失步报告。
@@ -51,7 +56,7 @@ Runtime/：依赖 Unity 的客户端适配与表现代码。
                  运行中可调整；收发保持顺序，关闭后释放待收/待发数据，断线也清除测量记录。设置按工程保存在本机EditorPrefs。
                  只在 Unity 编辑器生效，客户端构建仍直接使用 KcpClient。
   Physics/    场景碰撞编辑数据、Actor 物理配置预览与 Gizmos 绘制适配。
-  Rendering/  URP 渲染特性、场景光照与雾绑定、草地实例绘制；Shader、材质和模型留在 GameAsset。
+  Rendering/  战斗场景草地实例绘制。Shader、材质和模型留在 GameAsset。
   View/       ActorView、PositionView、PlayerView 与 ActorViews；ActorViewTimeline 保存远端玩家确认状态的播放缓冲，Animation/ 保存动画绑定、配置和播放状态。
                  Interface/ 保存 IConfirmedActorView 与 IResettableActorView；确认快照和完整恢复重置按能力分发到 ActorView 子组件，由各表现自己管理历史和播放资源。
                  ClothPoseDriver 按配置曲线修正肩袖及身体辅助骨；ClothProxyDriver 把 MagicCloth 代理网格的模拟结果写回衣骨。
@@ -79,16 +84,16 @@ Editor/：仅编辑器使用的工具。
   Networking/ 弱网模拟设置窗口。
 
 依赖方向
-  Runtime -> Simulation；Editor 可以读取 Unity 场景并导出模拟数据。
-  Simulation 不依赖 Runtime、UnityEngine、UnityEditor、KCP 或 MonoBehaviour。
+  Zelda.AOT 引用 Zelda.AOT.Content，在资源就绪后加载 HotUpdate.dll。HotUpdate 引用 Zelda.AOT.Content 和已编入客户端的 Zelda.Simulation。
+  Editor 可以读取 Unity 场景并导出模拟数据。Zelda.Simulation 使用纯 C# 实现。
   LockstepServer/shared/Runtime/Zelda.Simulation.asmdef 编译共享模拟与协议，使用 noEngineReferences 避免无意引用 Unity 类型。
-  Actor 组件属于共享 Simulation，两端按配置装配；客户端输入与表现位于 Runtime，服务端网络与会话位于 src/Networking。
+  Actor 组件属于共享 Simulation，两端按配置装配；客户端输入与表现位于 Hotfix/Battle，服务端网络与会话位于 src/Networking。
   逻辑位置以 Simulation 状态为准；Transform 是输出，不能成为下一帧模拟输入。
   编辑器把浮点配置统一量化后导出；运行时读取相同的逻辑数据。
 
 表现层位置同步
-  Runtime/View/ActorView.cs：继承 MonoBehaviour，Init(ActorBase actor) 关联逻辑 Actor。
-  Runtime/View/PositionView.cs：继承 ActorView；Init 缓存 TransformComp 并立即同步位置。
+  Hotfix/Battle/View/ActorView.cs：继承 MonoBehaviour，Init(ActorBase actor) 关联逻辑 Actor。
+  Hotfix/Battle/View/PositionView.cs：继承 ActorView；Init 缓存 TransformComp 并立即同步位置。
   后续 LateUpdate 将逻辑位置转换为 Vector3，让当前显示位置向最新逻辑位置插值靠近。
   Inspector 的“位置平滑时间（秒）”默认 0.04；越小越跟手，0 表示直接同步。
   插值比例为 1 - exp(-unscaledDeltaTime / smoothTime)，按经过时间调整，减少画面帧率变化的影响。
@@ -119,7 +124,7 @@ Editor/：仅编辑器使用的工具。
   原版来源及时间基准限制见 output/Link/Animations/Additional/README.txt、work/research/OriginalJump/AnimationEvidence.json 与 NativeEvidence.md；本轮适配记录见 work/validation/jump_refine/Summary.json。
 
 玩家普通攻击
-  鼠标左键在非 UI 区域按下，或右侧 MobilePressButton 攻击按钮按下，均经 PlayerInputReader → InputProc 增加 AttackSequence。AttackHeld 独立传递持续按压，不自动重复增加序号；点击其他 UI 不会触发鼠标攻击。失焦、暂停和角色切换后必须先松开旧长按。
+  鼠标在非 UI 区域按下、Player/Attack 绑定的手柄西键等非指针按键，以及触屏攻击按钮均经 PlayerInputReader → InputProc 增加 AttackSequence。AttackHeld 独立传递持续按压。失焦、暂停和角色切换后必须先松开旧长按。
   协议 v16 把 AttackSequence 传入逐 Tick 玩家命令，PlayerSkillComp 根据武器与上一 Tick 实际速度向动作图提交对应信号。跨无 Tick 画面保留新输入，失焦/暂停/角色更换清理未发送请求；重复沿用和回滚不会额外释放攻击。
   CharacterAnimSet.SkillAnimations 保存 Key 与原始片段，MovingMotion/AfterMovingMotion 保存可选的一维混合配方；替换片段仍使用 Clips 映射。技能编辑器的动画模块选择 AnimationKey；共享 JSON 不引用 Unity 资源对象，动作不再映射 Controller 状态。
   PlayerAnimView 本地读取预测技能和武器姿态；远端读取 ActorViewTimeline 的确认快照，通过独立 SkillComp.ReadSnapshot 解析技能，并以同一确认时间线读取武器姿态和输入。AnimatorPlayer 持有手动 PlayableGraph，基础移动由 ControllerPlayable 驱动，动作由 ClipPlayable/Mixer 直接采样；片段速度为零，进度只来自逻辑相位。PlayerAnimView 在本帧移动、装备与动作提交完后调用一次 Evaluate，LateUpdate 声画与布料读取最终骨骼。
@@ -149,7 +154,7 @@ Editor/：仅编辑器使用的工具。
   第四击绑定Attack04.anim，源为Sword_Attack_SF；原版CutSF还按DistanceToAttackTarget混合Sword_Attack_SF_Advance。当前只用基础版，未因素材核对自动新增目标距离或推进混合系统。对照见work/research/SwordJumpParity_20261108/Attack04Check.json。
 
 近战武器拾取与类型动作
-  靠近地面武器按 E，经 PlayerInputReader → InputProc → MoveInput.InteractSequence → 共享 PickupSystem 结算；后续 UI 可调用 PlayerInputReader.RequestInteract，当前不新增交互面板或背包菜单。
+  靠近地面武器时，Player/Interact 绑定的键盘 E 或手柄北键经 PlayerInputReader → InputProc → MoveInput.InteractSequence → 共享 PickupSystem 结算。触屏拾取按钮也调用 PlayerInputReader.RequestInteract。
   X 经独立 SheathSequence 请求收刀，后续 UI 可调用 RequestSheath；三类均有自然/移动收刀片段，按源 F4 的 WeaponHold 切回背挂。协议 v34 包含独立物品实例、容器与当前装备引用，以及装备连携图、独立技能执行模式及输入消费序号，须两端配套；忙碌请求消费后不延迟触发。
   成功后移除地面 Actor，直接装备并收起新武器。ItemComp将同一个Item转入InventoryComp，WeaponComp引用当前装备ItemId；旧武器继续保留在容器，不自动丢到地上，拾取序号与实例内容均进入快照。
   sandBox001 的共享 Items 包含三个大师剑版本、七宝匕首、碎岩巨剑与光鳞之枪；弓箭与盾牌未接入拾取。
@@ -165,17 +170,17 @@ Editor/：仅编辑器使用的工具。
   本轮补齐所列主流程与三类蓄力体力消费，不声称融合、特殊倍率或原版实机逐帧一致性。原始消费证据与实际验证边界见工作区笔记/01 当前工程/近战武器拾取与装备.md、笔记/03 原版研究/近战武器拾取与动作.md。
 
 玩家走跑动画
-  Runtime/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。
+  Hotfix/Battle/View/Animation/PlayerAnimView.cs 是 Actor 到表现的绑定入口，读取 PlayerMoveComp.Velocity、PlayerComp 的走跑速度与 InputStateComp 的当前模拟方向。
   挂在 LinkPlayer.prefab 根对象，Animator 和模型朝向节点引用子物体 Link；CameraTarget 是独立节点。
-  Runtime/View/Animation/CharacterAnimSet.cs 是统一动画 SO，保存基础 Animator Controller、片段替换及动画参考速度、播放倍率、起停阈值和转弯表现参数。
+  Hotfix/Battle/View/Animation/CharacterAnimSet.cs 是统一动画 SO，保存基础 Animator Controller、片段替换及动画参考速度、播放倍率、起停阈值和转弯表现参数。
   林克配置为 GameAsset/Characters/Link/Animations/LinkAnimationSet.asset，已经绑定到玩家预制体；旧 LocomotionAnimationSettings 已迁入此配置。
-  Runtime/View/Animation/PlayerAnimState.cs 保存每个角色独立的起停滞回与转向平滑状态，计算 Speed、PlaybackRate、Turn 与模型朝向。
-  Runtime/View/Animation/AnimatorPlayer.cs 为每个角色创建独立覆盖控制器作为基础 ControllerPlayable 输入，并创建手动 PlayableGraph；动作按配置直接创建片段/混合节点。
+  Hotfix/Battle/View/Animation/PlayerAnimState.cs 保存每个角色独立的起停滞回与转向平滑状态，计算 Speed、PlaybackRate、Turn 与模型朝向。
+  Hotfix/Battle/View/Animation/AnimatorPlayer.cs 为每个角色创建独立覆盖控制器作为基础 ControllerPlayable 输入，并创建手动 PlayableGraph；动作按配置直接创建片段/混合节点。
   SO 与基础 Controller 作为只读共享资源；播放图、进度、当前参数和覆盖控制器属于角色实例。PlayerAnimView 实现 IDisposable，表现集合在销毁实例前显式释放图与覆盖控制器、恢复原 Animator 控制器，OnDestroy 也复用同一清理入口。
   相同 Animator/配置重复 Init 时复用覆盖控制器并刷新片段，重置该角色的表现状态；不逐帧重建覆盖控制器；步态由 Controller 播放，技能动画显式定位到模拟相位。
-  这些类型全部属于客户端 Runtime，不装配成 Simulation 组件，也不进入服务器配置指纹。
+  这些类型属于客户端 Hotfix/Battle，不装配成 Simulation 组件，也不进入服务器配置指纹。
   Editor/Animation/AnimationImportUtility 为 AdditionalCharacterAssets 处理常量曲线压缩与骨架路径匹配；只有显式执行资源导入时才更新动画资源。
-  ActorViews 通过已有 ActorView.Init 流程绑定本地与远端玩家，动画表现由 Runtime 负责。
+  ActorViews 通过已有 ActorView.Init 流程绑定本地与远端玩家，动画表现位于 Hotfix/Battle/View。
   Init 直接缓存 Actor 已装配的组件，并立即采用快照恢复后的速度和朝向；远端玩家优先读取与位置同步的确认表现状态。Update 的执行顺序为 100，在 GameClient 后写入参数。
   IsMoving 根据实际水平速度并使用起停滞回判断；Speed 为实际 m/s；PlaybackRate 为速度除以走跑权重插值后的动画参考速度。
   Turn 由模拟采用方向 MoveX/MoveZ 与模型朝向的角差产生，正值左转、负值右转；不直接读取设备采样。
@@ -199,7 +204,7 @@ Editor/：仅编辑器使用的工具。
   新增技能、受击或道具动作只需配置 Key、Clip、层与混合参数，并由逻辑输出 AnimationKey，不向 Controller 添加动作状态。移动变体使用平面 MotionRecipe 节点表，当前支持实际使用的一维线性混合。
 
 本地玩家与摄像机
-  Runtime/View/PlayerView.cs 保存 CameraTarget 引用，在预制体 Inspector 中拖入摄像机环绕节点。
+  Hotfix/Battle/View/PlayerView.cs 保存 CameraTarget 引用，在预制体 Inspector 中拖入摄像机环绕节点。
   ClientRoot.Views.LocalPlayerView 保存本地玩家的 View；所有 View 完成 Init 后由 ActorViews 发布 LocalPlayerViewChanged。输入使用 ClientProc.LocalActorChanged 提供的逻辑 Actor，不依赖 View。
   本地玩家移除时先发布 null，再销毁 View；远端玩家创建、移除不改变该属性，也不触发该事件。
   CameraRig 在 Inspector 中引用同场景的 GameClient；OnEnable 通过 gameClient.Root.Views 订阅事件，并立即读取当前 LocalPlayerView。
@@ -212,8 +217,8 @@ Editor/：仅编辑器使用的工具。
   OutlineRing、AttackSolid、JumpSolid、PickupHand、DirectionArc 为圆框与实心图标素材；动作按钮内部透明，只显示浅色圆框和白色实心图标，无光晕。
   摇杆闲置显示144参考像素的空心小环，激活时用0.18秒过渡到216像素深灰圆盘，松手用0.26秒缩回并淡回小环。方向弧随推杆方向平滑转动，零幅度时隐藏，没有拖动手柄或中央白点。
   MobileJoystick 独占触点并调用 MobileJoystickFeedback；反馈的 DOTween 只改变图形的透明度、缩放和角度，240像素触摸范围、72像素输入半径和即时归零不受动画影响。
-  摇杆闲置圆环图形透明度0.12；动作按钮由 TouchControlFeedback 从闲置透明度0.4提亮到1，按下时轻微缩小图形，抬手平滑恢复。动效使用非缩放时间，失焦、切后台和禁用时立即清除，不延迟输入。
-  PickupHud 复用 World.Pickups.FindCandidate 的存活、接地、空闲、水平/垂直距离与共享静态盒遮挡规则，只提示最近的可拾取物品，同距按 ActorId。定位符可显示时，右侧手形按钮用0.16秒淡入；目标失效或定位符不可显示时立即停止接收触摸并用0.18秒淡出。按钮参考位置(-184,380)，触摸区域144×144。
+  摇杆闲置圆环透明度为0.27。TouchControlFeedback 将攻击图形从0.68、跳跃和拾取图形从0.55提亮到1，按下时轻微缩小，抬手恢复。动效使用非缩放时间。
+  PickupHud 复用 World.Pickups.FindCandidate 的存活、接地、空闲、水平/垂直距离与共享静态盒遮挡规则，只提示最近的可拾取物品，同距按 ActorId。定位符可显示时，右侧手形按钮用0.16秒淡入。目标失效或定位符不可显示时立即停止接收触摸并用0.18秒淡出。按钮参考位置(-159,362)，触摸区域144×144。
   最近物品上方使用 PickupMarkerGraphic 绘制空心白菱形、短细引线与落点，不显示名称，不修改原模型或材质。定位符是SafeArea下的独立节点，参考尺寸36×68，位于物品根锚点的屏幕位置上方14；用0.15秒从0.9缩放至1并淡入，使用非缩放时间。切换目标时立即隐藏旧位置，再在新位置淡入。此前的模型描边、深色衬线和表面提亮已撤回，旧组件、材质与shader已移除。
   定位投影当前ActorView.transform.position，与共享拾取所用的物品根锚点对应，实际位于武器握柄附近；模型bounds只用于可见性和近裁面检查，不再用包围盒上沿中心决定标记落点，避免相邻弯刀、重剑之间的指向歧义。相机到模型上沿另做只读共享静态盒遮挡查询；离屏、近裁面、超出安全区、相机剔除目标层或静态盒遮挡时，同时隐藏定位符与触屏拾取键，不将提示吸附到屏边。该查询不包含人物遮挡，不能视为完整画面深度可见性判断。
   MobileControls 的拾取按钮按下时重新查询目标和提示可见性，再经 PlayerInputReader.RequestInteract 进入既有 InteractSequence。键盘E与共享结算规则不变；UI不直接删物品或换装备，逻辑Tick移动后重新选最近物品，未锁定画面提示的物品ID。拾取成功、目标被别人取得、换世界、停服或解绑会清理提示与定位符。
@@ -226,8 +231,9 @@ Editor/：仅编辑器使用的工具。
   跳跃按钮使用 MobilePressButton 保留按压反馈与触点归属；MobileControls 绑定事件，经 PlayerInputReader 转交 InputProc.RequestJump，与键盘/手柄共用 JumpSequence，不新增协议或模拟状态。
   PlayerInputReader 只领取从 UI 外开始的镜头触点，滑动位移按屏幕高度换算到 1080 参考像素，沿用 CameraRig 灵敏度及俯仰限制。
   摇杆、按钮及视角使用不同触点；从控件开始的触摸拖出后也不接管镜头。触点结束、取消、失焦及切后台均释放。
-  Runtime/Input/MobileControls.cs 负责手机显示、安全区域适配，以及失焦/切后台时归零并释放按钮反馈。
-  手机端显示；编辑器默认开启“编辑器预览”，可用鼠标拖动；桌面构建隐藏触屏控件。
+  Hotfix/Battle/Input/MobileControls.cs 负责手机显示、安全区域适配，以及失焦/切后台时归零并释放按钮反馈。
+  手机与启用“编辑器预览”的编辑器在本地玩家可操作时显示触屏控件。进入观战或结算后，操作区随 InputProc.BattleInputEnabled 收起。
+  BattleRoyaleHUD 的补给、投掷位于右下，空槽放行镜头触摸。投掷按钮独占按住它的触点，滑动转向、松手投出。地图中的 BattleNavigation 与观战、结算面板共用返回房间流程。
   PlayerInputReader 屏蔽从 UI 开始的鼠标拖拽对镜头的影响，拖出摇杆区域也会持续屏蔽到松手。
   外观、偏移与大小在预制体中调整；MobileJoystick 的 Movement Radius 控制推满所需距离。
   正式贴图位于 GameAsset/UI/Mobile/Textures，PNG、.meta、预制体及输入代码一同纳入客户端版本管理。
@@ -247,7 +253,7 @@ Editor/：仅编辑器使用的工具。
   当前消耗来自共享配置：普通跑步/跑跳及三类近战蓄力已接入，普通走路、普通跳和普通攻击不扣体力；UI本身不发起消费，详见末尾体力配置与显示。
 
 联机调试面板
-  Runtime/Networking/NetworkDebugPanel.cs 使用原生 OnGUI/GUILayout，挂在 GameClient 的同一个对象上。
+  Hotfix/Battle/Networking/NetworkDebugPanel.cs 使用原生 OnGUI/GUILayout，挂在 GameClient 的同一个对象上。
   默认显示在左上角，F3 显示/隐藏；Inspector 可以调整位置和界面缩放，不需要 Canvas 或 UGUI。
   FPS、最慢画面帧、收帧/模拟/输入速率、应用流量和模拟耗时峰值统计最近 0.5 秒；文本每 0.5 秒刷新。
   逻辑目标频率固定为 64 Tick/s；收帧/模拟速率是本地观察到的实际帧数，不代表服务器 CPU 性能。
@@ -278,11 +284,11 @@ Editor/：仅编辑器使用的工具。
   Unity 的包依赖为 file:../../LockstepServer/shared；服务器主项目直接编译自身仓库 shared/Runtime 下同一份源码，无需 Unity 工程。
   shared 包源码、package.json、.asmdef、csc.rsp 及全部 .meta/GUID 由 LockstepServer Git 管理；ZeldaUP Git 保存客户端代码、资源和 Packages/manifest.json、packages-lock.json。
   新机器将两仓库克隆为同一父目录下的 ZeldaUP、LockstepServer，检出配套版本后再打开 Unity；file 本地依赖不锁定服务器 Git 提交。
-  共享源码只改 shared 一处并验证两端编译，不复制回 Assets 或 src；客户端设备采集仍位于 Runtime/Input。
+  共享源码只改 shared 一处并验证两端编译，不复制回 Assets 或 src；客户端设备采集仍位于 Hotfix/Battle/Input。
   JSON 只维护 LockstepServer/shared/Resources/Configs 一处，由服务器 Git 管理；Unity 通过同一个本地包读取。
   Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks 各组内平铺 .json；GameClient 将八组及根目录 PhysicsLayers.json 一起加载并计算指纹，技能库和物理配置库在创建世界时注入。
   shared/Runtime/csc.rsp 与共享 asmdef 同目录，为该程序集的 Unity Editor/Player 编译定义 ZELDA_CLIENT；.NET 服务器不定义此符号。
-  共享代码中的客户端绘制声明使用 #if ZELDA_CLIENT，由各端编译器选择；裁剪保留清单仍位于本工程 Assets/Scripts/Runtime/link.xml。
+  共享代码中的客户端绘制声明使用 #if ZELDA_CLIENT，由各端编译器选择；裁剪保留清单仍位于本工程 Assets/Scripts/AOT/link.xml。
   服务器可独立 dotnet build/dotnet publish；客户端、服务器部署各自构建产物及运行所需资源、配置，不依赖开发机源码或本地包路径。
 
 当前范围
@@ -376,17 +382,19 @@ Proc 与 Actor 分层
   游戏流程的合法跳转、技能图窗口/条件/输入缓存以及退出清理属于各自领域层；公共内核只执行转换顺序与通知，不依赖 Unity、技能图、世界或快照协议。
   SkillStateMachine 用 StateMachine<string> 与 StringComparer.Ordinal 保存节点；SkillComp 先完成目标构造，再把 EndSkill 与新技能 Start 回调交给同一次 Transition。输入窗口、单槽缓存、Bool 条件及技能快照继续留在共享 Simulation/Skills。
 
-客户端业务流程（2026-11-16）
-  Runtime/Game/ClientStage 定义 Boot、Login、Lobby、Room、BattleLoading、Battle、Settlement、Returning 八个阶段。目前实现 Boot -> Login -> Lobby <-> Room -> BattleLoading -> Battle -> Returning -> Room/Lobby，以及退出账号回Login；Settlement仍占位。
-  Runtime/Game/ClientGameFlow 组合共享 Zelda.Core.StateMachine<ClientStage>，不创建模拟根，不进入世界快照；CompleteBoot 表示本地启动准备完成，重复调用不重入登录，Dispose 终止当前流程并清除订阅。
-  Login.unity 是 Build Settings 第一个启用场景，Lobby.unity 也已加入构建；sandBox001 保留，可直接打开测试战斗。Boot 与 Login 共用登录场景。
-  独立根对象 ClientApp 上的 ClientBootstrap.Awake 创建并持有 ClientGameFlow、LobbyClient与ClientRooms，使用 DontDestroyOnLoad 跨场保留；各场景的 Canvas、Camera、EventSystem 各自生灭。sceneLoaded 绑定新界面，返回Login时新入口只销毁自身，不重建服务。Start 完成本地装配后进入Login；最终入口销毁时取消导航与轮询、解绑界面并释放客户端与流程。默认HTTPS地址与15秒超时沿用原配置。
-  当前未接入 YooAsset / HybridCLR；不执行版本检查、下载或 DLL 加载，也不以占位代码报告热更成功。登录流程不会创建 ClientRoot，不加载战斗配置，不连接 KCP。
+客户端业务流程
+  Hotfix/Lobby/ClientStage 定义 Boot、HotUpdate、Login、Lobby、Room、BattleLoading、Battle、Settlement、Returning 九个阶段。首次启动依次进入 Boot -> HotUpdate -> Login。确认本场结束后进入 Settlement，离场经 Returning 返回 Room 或 Lobby。
+  Hotfix/Lobby/ClientGameFlow 组合共享 Zelda.Core.StateMachine<ClientStage>。ClientSession 建立后依次调用 CompleteBoot、CompleteHotUpdate，将已完成的启动和更新推进到 Login。业务阶段独立于模拟根和世界快照，Dispose 终止当前流程并清除订阅。
+  Boot.unity 是正式安装包入口。ClientBoot 持有启动阶段的 ClientContent，绘制首帧后初始化 BattleContent 并检查清单。有缺失资源时，由启动页确认下载，完成后读取配置并计算指纹。准备失败时可点重试，详细错误记录在 Console。
+  正式客户端先加载随安装包交付的 AOT 补充元数据，再从 BattleContent 读取 HotUpdate.dll.bytes 并加载程序集。编辑器用本地 HotUpdate 程序集和 YooAsset 模拟包。ClientBoot 调用 ClientBootstrap.StartAsync，成功后向常驻 ClientSession 转交 ClientContent。ClientSession 创建 ClientGameFlow、LobbyClient 和 ClientRooms，再通过 BattleContent 加载 Login.unity。
+  发布代码更新时，切换到目标平台，执行 HybridCLR > CompileDll > ActiveBuildTarget_Release。从 Library/HybridCLR/HotUpdateDlls/<目标平台>/ 复制 HotUpdate.dll 到 Assets/GameAsset/HotUpdate/HotUpdate.dll.bytes。YooAsset > Bundle Collector 的 HotUpdate 分组会收集该文件，随后用 YooAsset > Bundle Builder 构建 BattleContent。
+  构建 IL2CPP 安装包前，用 HybridCLR > Generate > All 生成目标平台所需文件。根据 Assets/HybridCLR/Generate/AOTGenericReferences.cs 中的列表，将对应裁剪后的 AOT DLL 作为 .dll.bytes 放入 Assets/Resources/HybridCLR/AotMetadata/，再用 Unity 的 Build Profiles 构建以 Boot 场景启动的 Player。
+  AOT/Content/HotUpdateView 接收可下载大小、已下载字节、总字节和每秒速率，提供检查、待下载、下载中、校验、失败与就绪六种显示状态。总量未知时仅显示已下载大小和可用的速率。
   LoginView 管理 Login.unity 内的登录和注册表单；未登录时，“注册账号”进入三字段注册页，“返回登录”保留账号并清空所有密码。注册先本地校验：账号为3–32位ASCII字母、数字或下划线；密码为8–128个UTF-16码元且不能全为空白，不Trim；确认密码按Ordinal比较一致，只在客户端使用，不发送给外围服。随后请求POST /auth/register，201后返回登录表单，回填服务器保存的账号名称并清空密码，不自动登录。
-  登录POST /auth/login成功后保存会话并清空密码；常驻入口GET /auth/me确认会话有效，异步加载Lobby，sceneLoaded绑定LobbyView，完成后提交Login -> Lobby。导航生命周期归入口，旧LoginView销毁只取消界面请求。加载失败可保留会话重试，登录页有会话时显示“进入大厅”和“退出登录”。LobbyView展示账号并提供退出；logout204或401后返回Login，其他请求失败保留重试。独立从Lobby启动会回Login。
+  登录POST /auth/login成功后保存会话并清空密码。常驻入口GET /auth/me确认会话有效，通过 BattleContent 异步加载Lobby，sceneLoaded绑定LobbyView，完成后提交Login -> Lobby。导航生命周期归入口，旧LoginView销毁时取消界面请求。加载失败可保留会话重试，登录页有会话时显示“进入大厅”和“退出登录”。LobbyView展示账号并提供退出，logout204或401后返回Login，其他请求失败保留重试。编辑器直接启动未绑定的Login或Lobby会返回Boot。
   LobbyRooms.cs复用LobbyClient的HTTPS、Bearer、取消与ProblemDetails，实现房间列表、创建、加入、本人房间、准备、开局、停止与本人入场信息。ClientRooms每两秒串行轮询；成员变更与读取串行，长时间start不占读取锁，因此可以显示starting及并发stop。修改请求超时只重新读取房间归属，不自动重放。进入大厅先查rooms/me恢复所属房；房内退出登录入口隐藏，先退出房间再注销，启动/战斗中不能新增成员，但个人可幂等离场；房主可结束整场，最后成员退出才回收实例。
-  LobbyRoomListView与RoomView是同Lobby场景的纯显示组件；LobbyView连接操作意图，ClientRooms拥有状态，ClientBootstrap协调阶段和导航。每位成员看到inBattle后各自GET本人的battle票据；先进入可取消的BattleLoading领取票据，有效后才加载sandBox001。GameClient使用分配host/port并验证协议36、完整配置指纹和有效期；场景与首快照完成后单次发送BattleLoaded，等待服务器BattleStatus为Playing才进入业务Battle。暖场/倒计时期间继续现有模拟活动，状态文字显示就绪人数与服务器倒计时，不新增计分胜负。凭据仅在内存短暂保存，不进入场景序列化/日志/PlayerPrefs，握手发送后清除；一次性票据开始连接后不自动重连同一场。
-  断线或手动返回由原GameClient/ClientProc/RootProcMono断开、清世界、释放单场根；常驻入口回Lobby场景并恢复房内，房间仍由服务器管理，返回不冒充stop或胜负结算。结算、回合与热更均尚未实现。
+  LobbyRoomListView与RoomView是Lobby场景的显示组件。LobbyView连接操作意图，ClientRooms拥有房间状态，ClientBootstrap协调阶段和导航。成员进入BattleLoading后获取本场入场凭据，校验协议40和完整配置指纹，通过BattleContent加载BattleRoyale01，确认票据未过期后显式调用GameClient.ConnectFromRoom。场景与首快照完成后单次发送BattleLoaded，等服务器确认开战后进入业务Battle。凭据只在内存暂存，一次性票据开始连接后需要重新分配才能再入场。
+  断线或手动返回由原GameClient/ClientProc/RootProcMono断开、清世界、释放单场根；常驻入口回Lobby场景并恢复房内，房间仍由服务器管理，返回不冒充stop或胜负结算。
   LobbyClient 使用UnityWebRequest与现有UniTask发送HTTPS，保留默认TLS校验，读取ProblemDetails与Retry-After，不自动重试。外围响应使用Newtonsoft JSON 3.2.2（UPM显式依赖）保留room:null语义；JsonUtility仅用于简单请求编码和错误文字读取。注册网络中断、5xx或异常成功响应提示结果未知。账号ID用long，密码与完整令牌不写日志；Session仅在常驻入口内存保存，正常切场保留，退出Play或入口销毁后清除，不写PlayerPrefs或磁盘。
   请求期间禁用表单和重复提交，解绑取消界面请求并移除所属回调。密码掩码和TouchControlFeedback保留。Login使用296字符静态字库，Lobby使用同一完整322字符source统一重烘焙静态字库，保留原GUID与材质/图集子资源ID；另有独立Noto Sans CJK SC动态后备字库与正式源字体，支持用户中文房名，不依赖工作目录或ArtSource。
   历史账号导航（2026-11-15）编译、25项隔离编辑检查及横竖屏预览通过；房间本轮证据见work/validation/room_flow_20261116，用户仍自行Play，隔离检查不能替代实际跨场输入体验。固定测试账号Test00001，统一密码仅存本机 /Users/my/.config/zelda/test-account.private.json（600权限），不进入源码、场景或Git。历史真实HTTPS账号及旧令牌检查见work/validation/lobby_navigation_20261115。
@@ -461,8 +469,8 @@ Proc 与 Actor 分层
   松键减速时保留 Walk/Run，速度归零后变为 Idle；仅按跑步键而没有方向输入不会使静止玩家进入 Run。
   松键按 Braking 刹停，反向输入优先使用 ReversalAcceleration；移动组件不处理表现转向和动画；装配控制器时，坡度和台阶由控制器处理。
   控制器在 LastMove 保存 CharacterMoveResult；PlayerMoveComp 通过只读计算属性 HorizontalDisplacement 反馈水平速度，该属性从 X/Z 总位移中扣除解重叠修正并将 Y 置零。移动组件不自行拆分 Recovery，竖直速度规则、组件快照与协议格式保持不变。
-  Components/Player/InputStateComp.cs：保存逻辑帧已采用的 MoveX/MoveZ（Fix64，世界水平面方向分量，范围 [-1, 1]）、RunPressed、跳跃/攻击/拾取/收刀/补给/投掷序号、攻击/投掷持有与三维投掷方向；格式与协议39一致。
-  黑板通过 SetMove 写入、Clear 清空；只保存输入，不读取设备或推进位置，服务器也保留完整源码。
+  Components/Player/InputStateComp.cs：保存逻辑帧已采用的 PlayerMove，包括世界水平面移动、跑步、动作序号、攻击与投掷持有、三维投掷方向及命中补偿。快照持续保存输入状态，玩家身份在世界的控制关系中记录。
+  黑板通过 SetMove 接收 PlayerMove，通过 Clear 清空。Unity 的 PlayerInputReader 从 Player/Interact 读取拾取按下，从 Player/Attack 解析非指针攻击键；鼠标攻击按指针是否从 UI 上按下决定，触屏攻击沿用独立按钮。
   Components/ActorCompSet.cs：Add 添加组件，Get<T>() 按具体类型查找，未找到返回 null。
   同一种具体类型只允许添加一次；Ordered 为只读集合视图，保留添加顺序并反映后续添加。
   ActorBase.Components 持有容器，GameActor 通过继承使用；组件实例仍可修改自身状态。
@@ -471,7 +479,7 @@ Proc 与 Actor 分层
   组件需要释放资源时实现 IDisposable；管理器销毁 Actor 时逆序 Dispose，再通知世界移除索引和 View。
 
 Actor 输入采集
-  Runtime/Input/PlayerInputReader 取得项目 InputSystem_Actions 中的 Player/Move、Player/Sprint 与 Player/Jump；空格和手柄南侧键沿用 Jump 的已有绑定。
+  Hotfix/Battle/Input/PlayerInputReader 取得项目 InputSystem_Actions 中的 Player/Move、Player/Sprint 与 Player/Jump；空格和手柄南侧键沿用 Jump 的已有绑定。
   读取器桥接设备采集，InputProc 负责相机相对方向转换和本地 jumpSequence；InputStateComp 只保存模拟已采用值，不保存设备状态或待发送输入。
   读取器把摄像机前向投影到 XZ 平面，并据此构造正交的前/右方向；W/S 沿镜头水平前后移动，A/D 沿镜头左右移动。
   组合输入通过 Fix64.FromFloat 转成 FixVector3 并保留幅度，CollectMoveInput 返回包含 PlayerId、世界水平输入、RunPressed 与 JumpSequence 的完整 PlayerMove。
@@ -506,7 +514,7 @@ Actor 配置
   PrefabComp 是通用组件，两端均可装配；它只保存资源标识，Unity 表现层负责查找预制体、实例化和绑定 ActorView。
   Player.json 已装配 PrefabComp，PrefabKey 指向 LinkPlayer.prefab；服务器仓库保留相同 JSON。
   配置列表保存组件的簇内顺序；ActorMgr 按 ClassName 调用创建委托，CompFactory 按类型声明的固定簇顺序稳定装配，同簇沿用配置顺序。
-  客户端和服务器按同一组件列表装配；设备输入、摄像机和动画等客户端逻辑由 Runtime 独立管理。
+  客户端和服务器按同一组件列表装配；设备输入、摄像机和动画等客户端逻辑由 Hotfix/Battle 管理。
   组件标识作为 JSON 契约维护，改名时需同步现有配置与工厂映射。
 
 Actor 配置面板
@@ -534,7 +542,7 @@ Actor 配置面板
   旧的 Assets/... 路径仍可显示；新选择使用 GUID。服务器只保存字符串，不接触 Unity 对象。
   PrefabCatalogBuilder 在进入 Play 和构建前扫描共享包 Resources/Configs/Actors 下的 JSON，将 PrefabComp 的标识解析为预制体引用。
   自动生成 Assets/Resources/ActorPrefabs.asset；表与引用的预制体随客户端打包，无需手动维护这张表。
-  Runtime/View/PrefabCatalog.cs 用资源标识查找预制体；运行时不使用 AssetDatabase，服务器只保存相同标识。
+  Hotfix/Battle/View/PrefabCatalog.cs 用资源标识查找预制体；运行时不使用 AssetDatabase，服务器只保存相同标识。
   新组件实现 IActorComp（通常继承 GameCompBase），并在类上添加 [ActorComp("显示名称")]。
   Components/Attribute/ActorCompAttribute.cs 是两端共用的纯 C# 特性，声明显示名称、Description、Dependencies 与 Group。簇顺序由 ActorCompGroup 固定，类型归属由特性声明。
   依赖使用 Dependencies = new[] { typeof(TransformComp) } 声明，可声明多个依赖。
@@ -569,7 +577,7 @@ Actor 管理与创建委托
   有配置的组件实现 IConfigurableComp.ApplyConfig，直接读取 CompConfig；移动组件在此读取定点速度。
   装配前检查组件依赖；固定簇顺序保证动作决策、技能执行、移动求解的先后，同簇按配置顺序，全部装配后统一 Init/PostInit。
   Simulation 程序集由 ActorMgr 构造时登记；需要其他组件程序集时显式调用 RegisterAssembly，同一程序集可重复登记。
-  Runtime/link.xml 保留模拟组件的反射信息，避免构建裁剪移除仅通过配置引用的类型。
+  AOT/link.xml 保留模拟组件的反射信息，避免构建裁剪移除仅通过配置引用的类型。
   注册和创建均在单线程使用，不在帧更新中动态扫描程序集。
 
 调用示例与范围
@@ -585,13 +593,13 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 36，新增托管Loaded/暖场/倒计时通知，模拟包格式沿用34；MoveInput 包含 Sequence、TargetFrame、移动、JumpSequence、AttackSequence、AttackHeld、ViewFrame 与 SentAtTicks（共67字节），类型 8 InputArrivalFeedback 回传序号、目标帧、收到时服务端帧号及原发送时刻（共33字节），仅用于计时控制，不是采用确认。客户端与服务器须配套更新。
+  当前协议版本 40，用于校验投掷移动和离手点的模拟规则兼容性。MoveInput 包含目标帧、操作输入、观察帧与发送时刻；InputArrivalFeedback 回传序号、目标帧、服务端收包帧及原发送时刻，供预测时钟调整。线格式详见共享协议 README。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
   JSON 源文件只放在 LockstepServer/shared/Resources/Configs；服务器 build/publish 将 JSON 完整复制到输出 Configs，先清除旧文件。
-  Unity 将其识别为 Packages/com.zelda.shared/Resources/Configs 内的资源，并随客户端打包，无需配置清单。
-  GameClient.OnEnable 用 Resources.LoadAll<TextAsset> 读取 Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks 八组，并用 Resources.Load 读取 PhysicsLayers.json，以分组和文件名还原相对键。
+  Unity 通过 Packages/com.zelda.shared/Resources/Configs 访问唯一源目录。正式客户端将完整配置作为 BattleContent 的 SimulationConfigs 分组交付。
+  ClientContent 以包裹中的资源相对路径还原配置键并计算指纹。独立测试场景由 GameClient 从本地 Resources 读取 Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks、Items 和 PhysicsLayers.json。
   各组内只允许平铺的小写 .json 扩展名文件，不支持子目录；根目录另允许 PhysicsLayers.json。ConfigBuildProcessor 在进入 Play 和构建前检查目录、层名配置、导出已有场景碰撞并更新 PrefabCatalog。
   每次连接前反序列化配置，并将全部原始 JSON 与相对键交给共享指纹算法。
   GameClient 将 Actor 配置只读字典与指纹传入 ClientProc.Connect；ClientProc 按服务器下发的 ConfigKey 创建世界对象，不加载资源或计算配置指纹。
@@ -599,7 +607,7 @@ Actor 管理与创建委托
   服务器 ConfigFingerprint.Compute(目录) 读取磁盘 JSON；两端最终都调用 Compute(相对路径与内容集合)。
   算法统一按 Ordinal 排序路径并使用 /；对文件数量、路径和内容计算 SHA256，忽略 BOM、换行差异和 .meta。
   增删改名或修改任意 JSON 都会改变指纹；各类配置使用同一套规则。
-  JSON 由 Resources 随客户端打包，不额外复制到 StreamingAssets，也不生成指纹 txt。修改已安装客户端的配置仍需重新构建；没有热更新。
+  首包构建暂存 Unity 本地共享配置与战斗预制体目录，客户端按 BattleContent 清单读取配置。服务端返回的配置指纹要与客户端下载的完整配置一致。
   加入请求使用缓存的指纹；握手通过并恢复快照后才标记已加入、上报输入和模拟。
   指纹不一致时服务器拒绝加入，不分配玩家编号、不创建 Actor；TickRate 固定为 64，快照保留该字段用于协议检查，不包含在配置指纹中。
   ClientProc.PlayerId 在加入前和断开后为 0；IsJoined 表示加入结果与世界快照都已收到并恢复。
@@ -619,10 +627,10 @@ Actor 管理与创建委托
   静态配置、缓存引用、读取器的临时设备状态和 Unity 表现不序列化。新增需要保存和恢复状态的组件实现 ISnapshotComp 后即可纳入快照与哈希。
   shared/Runtime/Simulation/Snapshots 与协议、模拟层同属 shared/Runtime/Zelda.Simulation.asmdef 定义的 Zelda.Simulation 程序集。
   WorldSnapshotSerializer.Write 按 ActorId 排序对象、按组件类型名 Ordinal 排序状态、按 PlayerId 排序控制关系；StateHash 不参与散列。
-  WorldSnapshotHasher 使用 System.IO.Hashing.XxHash128，seed=0，返回两个 ulong 组成的 SnapshotHash；Unity 6.6 直接使用内置 BCL 扩展，服务器 ThirdParty/xxHash 保留微软原版 DLL、许可证、版本与 SHA256 清单。
+  WorldSnapshotHasher 使用 System.IO.Hashing.XxHash128，seed=0，返回两个 ulong 组成的 SnapshotHash。Unity 6.3 与服务器共用 shared/ThirdParty/xxHash 中的微软原版 System.IO.Hashing DLL，许可证、版本及 SHA256 在旁边。
   服务器 Step 后每帧算一次哈希；客户端用对应历史帧比较，预测命令不同先恢复其前一帧并重放，再比较权威同帧哈希。
   普通预测错误不计为失步；权威重放后哈希仍不同才记录报告并请求快照。初始加入/重同步恢复后捕获真实状态校验。
-  GameClient 桥接公开 Proc 的统计，Runtime/Networking/DesyncReport 输出首次失步报告，均不进入确定性模拟。
+  GameClient 桥接公开 Proc 的统计，Hotfix/Battle/Networking/DesyncReport 输出首次失步报告，均不进入确定性模拟。
   World/SimulationWorld.cs：Actors 从本场 ProcMgr.Objects 按编号获取所属对象，不另存完整对象表；Players 只保存 PlayerId→ActorId。
   世界对象通过 SpawnActors 或帧命令的 SpawnedActors 创建；快照按 World 归属收集 Actor。
   SimulationWorld 在 Init/PostInit 前设置 ConfigKey，BaseProc 建立完整 Parent 链，Actor.World 通过 ProcMgr.World 取得；SpawnActors 先创建整批对象，再恢复状态，最后发布 ActorCreated。
@@ -633,13 +641,13 @@ Actor 管理与创建委托
   详细协议、运行方式和检查命令见 LockstepServer/shared/Runtime/Protocol/README.txt。
 
 Unity 联机入口
-  Assets/GameAsset/Scenes/sandBox001.unity 复用场景中的GameClient与RootProcMono；从房间进入时使用ClientBootstrap的本场分配，无常驻入口时保留Inspector地址端口直连调试。
+  正式房间加载 BattleRoyale01.unity，使用 ClientBootstrap 获得的本场分配。直接打开开发战斗场景时，可用 GameClient 上的 Inspector 地址和端口调试。
   BattleNavigationView在加载和暖场期间可取消，立即通知leave并取消本地等待；Unity已提交的Scene加载完成后才回大厅，迟到且已取消的GameClient不会再连接KCP。主动离场/加载失败/断线均退出本人并重读归属，不自动重进旧Match，不实现断线重连。
   本轮Unity编译及24项隔离编辑检查、横竖屏状态文字/取消按钮预览通过；未进入Play、未访问真实HTTP/KCP或执行实际Scene导航。结果在work/validation/loading_lifecycle_20261116，活动Login、dirty=false、Play=false保持原状。
   当前 Player.json 的 PrefabComp 使用 Assets/GameAsset/Characters/Link/Prefabs/LinkPlayer.prefab。
   GameClient 显式引用 RootProcMono，允许位于不同 GameObject；同一场模拟只由所属入口推进时间。
-  GameClient 在 OnEnable 中先通过 Root.Game.BeginLoading 进入加载，再准备全部 Actors 配置与配置指纹，并传给常驻 ClientProc 发起连接；Inspector 不手选玩家 JSON，ClientRoot 构造时不加载 Resources。
-  Runtime/View/ActorViews 是 ClientRoot 登记的常驻表现系统，通过 BindWorld 绑定当前世界；从 PrefabComp 取得 GUID，通过现有 PrefabCatalog 实例化 GameObject 并绑定 ActorView。初始化/重绑失败清理对应实例、记录 LastError 并抑制同实例重复创建；移除或换世界释放表现和订阅，不使联机会话断开。普通对象不要求 PlayerView。
+  正式房间流程在战斗场景加载后调用 GameClient 的房间连接入口。独立测试场景在 OnEnable 走 Inspector 直连。两种入口都先推进 Root.Game，再装配共享配置并调用 ClientProc 发起连接。
+  Hotfix/Battle/View/ActorViews 是 ClientRoot 登记的常驻表现系统，通过 BindWorld 绑定当前世界；从 PrefabComp 取得 GUID，通过现有 PrefabCatalog 实例化 GameObject 并绑定 ActorView。初始化/重绑失败清理对应实例、记录 LastError 并抑制同实例重复创建；移除或换世界释放表现和订阅，不使联机会话断开。普通对象不要求 PlayerView。
   世界创建/清理由 RootProc.WorldChanged 通知，ClientRoot 将其连接到 ActorViews.BindWorld；ClientProc 发布 SnapshotRestoring、SimulationReconciled、StateConfirmed 和 LocalActorChanged，不持有 ActorViews 或 PlayerView。完整快照先重置表现历史，确认样本随后记录，恢复结束再协调 View；输入逻辑 Actor 的绑定在采样前独立完成。
   没有 PrefabComp 的逻辑 Actor 不创建 View；只有本地受控玩家提供 CameraTarget。
   更换外观在 Actor 配置面板中选择“预制体”；GameClient 不再单独指定 playerPrefab，避免两个入口不一致。
@@ -703,11 +711,11 @@ Link 衣袖表现
   单手/枪就绪首Tick配置扣250，下一Tick起250/秒，满级保持继续扣；重剑就绪后300/秒、无250初费。各技能顶层配置持续费用、首次费用与阻止恢复，武器配置乘数；跨阶段首费不重复。空体力新起手进入原Sword/Spear/Lsword疲劳动作，中途扣空按已蓄档正常释放。两端协议34保存跑跳入口资格和蓄力初费已付标志，须重新加载配套程序/配置。
   显式MeleeWeaponActionSetup.Build()接入新增sword_charge_tired与spear_charge_tired原AS片段（141/96Tick），再由SkillHitTrackBaker.Bake更新HitTracks/AnchorTracks。进入Play/构建不自动重建。原版证据见工作区work/research/Stamina20261110，最终验证见work/validation/stamina_20261110。
 
-2026-11-17 材料投掷与原道具效果
+材料投掷与道具表现
   F/右肩/触屏长按进入准备与持物瞄准，松手投出，X/手柄B取消准备或等待；失焦/缺失设备发取消序号，不误投快速点按后尚在准备的道具。ClientRoot把Camera.MovementForward和含俯仰AimForward分别用于移动和投掷。
-  PlayerAnimView直接读取InventoryComp.Throw：本地预测头，远端ActorViewTimeline相同游标；分别播放item_throw_charge/item_throw_wait/item_throw三段原片段，手持Prefab按ItemKey解析，Released和ReleaseFrame同时满足才移除。ActorViews不再扫描Projectile反推动作。
-  BattleRoyaleEffects本机飞行模型只读预测，远端使用有界确认样本与投出者同一游标；确认才有烟、预告、爆炸与遮挡。投掷准备/等待/释放不新增Animator动作节点，仍保留基础Controller、混合树和蒙版。
-  显式执行BattleRoyaleAnimationSetup.Build导入两新原片段、按64Hz离手Tick离线烘焙Weapon_R位置到共享Actors/Player.json，随后烘焙技能轨迹签名。普通地面冻结移动、武器收纳和取消准入是当前移植契约；原分层/最终取消门尚未完整闭合。
+  ActorViews 每个确认帧解析一次库存。补给音效和 HUD 读取最新确认库存，远端角色使用按播放游标推进的装备和道具动作。PlayerAnimView 每次更新从本地预测头或远端确认游标读取一次投掷状态，供手持物、item_throw_charge/item_throw_wait/item_throw 三段动作与瞄准俯仰共用。
+  投掷由上身蒙版播放动作，基础 Controller 按相对瞄准朝向选择方向步态。BattleRoyaleEffects 本机飞行模型读预测，远端使用与投出者同游标的确认样本。烟、爆炸与遮挡由确认驱动。
+  显式执行 BattleRoyaleAnimationSetup.Build 导入动作、保存角色 SO 和 Controller，按 64 Hz 离手 Tick 把手骨位置和俯仰支点烘焙到共享 Actors/Player.json，并更新技能轨迹来源签名。
   BattleRoyaleCueImporter.Build显式导入原烟5层、爆炸9层、预告4层及原mesh/纹理/HDR曲线，使用OriginalItem shader和本地InfiniteLife材质时钟。烟与爆炸的视觉比例不再乘玩法Radius，爆炸按最长层5.1秒回收。原十云分布/密度驱动与部分原生shader空间项仍有边界，不宣称像素一致。
 
   普通投掷物不再使用77Tick定时爆炸、预告声或红圈。共享首次有效阻挡设置实际ResolveFrame，确认该事实才播爆炸，未碰撞超时只移除。MaxFlightTicks1024是清理时限而非原引信。资源中的原warning四层保留，不在普通飞行调用；原燃烧/附件等触发尚未接完整化学系统。

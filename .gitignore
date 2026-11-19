@@ -11,8 +11,15 @@
 /[Oo]bj/
 /[Bb]uild/
 /[Bb]uilds/
+/Bundles/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+/Assets/GameAsset/HotUpdate/HotUpdate.dll.bytes
+/Assets/GameAsset/HotUpdate/HotUpdate.dll.bytes.meta
+/Assets/GameAsset/AotMetadata/*.dll.bytes
+/Assets/GameAsset/AotMetadata/*.dll.bytes.meta
+/Assets/GameAsset/AotMetadata/BuildGuid.txt
+/Assets/GameAsset/AotMetadata/BuildGuid.txt.meta
 *.log
 
 # Memory Profiler generated files

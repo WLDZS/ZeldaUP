@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 185f6993d5150494d98da50e26cb1c25, type: 3}
+  m_Name: BundleCollectorSetting
+  m_EditorClassIdentifier: YooAsset.Editor::YooAsset.Editor.BundleCollectorSetting
+  ShowPackageView: 1
+  ShowEditorAlias: 1
+  UniqueBundleName: 1
+  Packages:
+  - PackageName: BattleContent
+    PackageDesc: "\u6B63\u5F0F\u6218\u6597\u573A\u666F\u3001\u8868\u73B0\u8D44\u6E90\u53CA\u5171\u4EAB\u6A21\u62DF\u914D\u7F6E"
+    EnableAddressable: 0
+    SupportExtensionless: 0
+    LocationToLower: 0
+    IncludeAssetGUID: 0
+    AutoCollectShaders: 0
+    IgnoreRuleName: NormalIgnoreRule
+    Groups:
+    - GroupName: BattleScene
+      GroupDesc: "\u6B63\u5F0F\u5730\u56FE\u53CA\u5176\u573A\u666F\u4F9D\u8D56"
+      AssetTags: 
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/GameAsset/Scenes/BattleRoyale01.unity
+        CollectorGUID: bfd4dee951e714103b0d00461dc6c180
+        CollectorType: 0
+        AddressRuleName: AddressDisable
+        PackRuleName: PackSeparately
+        FilterRuleName: CollectScene
+        AssetTags: 
+        UserData: 
+    - GroupName: ActorPrefabs
+      GroupDesc: "\u901A\u8FC7 GUID \u5F15\u7528\u7684\u89D2\u8272\u3001\u6B66\u5668\u3001\u9053\u5177\u53CA\u5176\u8868\u73B0\u4F9D\u8D56"
+      AssetTags: 
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/Resources/ActorPrefabs.asset
+        CollectorGUID: 287d38cde15a7425a9880c4e0f0da5e3
+        CollectorType: 0
+        AddressRuleName: AddressDisable
+        PackRuleName: PackSeparately
+        FilterRuleName: CollectAll
+        AssetTags: 
+        UserData: 
+    - GroupName: SimulationConfigs
+      GroupDesc: "\u5BA2\u6237\u7AEF\u4E0E\u6218\u6597\u670D\u5171\u4EAB\u7684 JSON
+        \u914D\u7F6E\uFF0C\u7528\u4E8E\u8054\u673A\u6307\u7EB9\u6821\u9A8C"
+      AssetTags: 
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Packages/com.zelda.shared/Resources/Configs
+        CollectorGUID: 67a0c4cc7f9d64c24bee2a8bdb948288
+        CollectorType: 0
+        AddressRuleName: AddressDisable
+        PackRuleName: PackCollector
+        FilterRuleName: CollectAll
+        AssetTags: 
+        UserData: 
+    - GroupName: HotUpdate
+      GroupDesc: "\u5BA2\u6237\u7AEF\u4EE3\u7801\u70ED\u66F4\u65B0 DLL"
+      AssetTags: 
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/GameAsset/HotUpdate
+        CollectorGUID: 9b6d3f901193f4a4a99763c5821990e7
+        CollectorType: 0
+        AddressRuleName: AddressDisable
+        PackRuleName: PackSeparately
+        FilterRuleName: CollectAll
+        AssetTags: 
+        UserData: 
+    - GroupName: MenuScenes
+      GroupDesc: "\u767B\u5F55\u4E0E\u5927\u5385\u573A\u666F\u53CA\u5176\u8D44\u6E90"
+      AssetTags: 
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/GameAsset/Scenes/Login.unity
+        CollectorGUID: a27266edc77c14662a3de6f0c71b18dc
+        CollectorType: 0
+        AddressRuleName: AddressDisable
+        PackRuleName: PackSeparately
+        FilterRuleName: CollectScene
+        AssetTags: 
+        UserData: 
+      - CollectPath: Assets/GameAsset/Scenes/Lobby.unity
+        CollectorGUID: dbe091db7c09a49289e1dc4a794e495a
+        CollectorType: 0
+        AddressRuleName: AddressDisable
+        PackRuleName: PackSeparately
+        FilterRuleName: CollectScene
+        AssetTags: 
+        UserData: 
+    - GroupName: AotMetadata
+      GroupDesc: "\u5B89\u88C5\u5305\u5BF9\u5E94\u7684 HybridCLR AOT \u8865\u5145\u5143\u6570\u636E"
+      AssetTags: 
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/GameAsset/AotMetadata
+        CollectorGUID: 21b08492f757a4801aed736c7b0bf821
+        CollectorType: 0
+        AddressRuleName: AddressDisable
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: 
+        UserData: 

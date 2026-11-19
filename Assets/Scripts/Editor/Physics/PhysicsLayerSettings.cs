@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -17,7 +16,6 @@ namespace Zelda.Editor.Physics
     }
 
     // 编辑器缓存跨 Play 保留；控件订阅由面板挂载和卸载管理。
-    [NoAutoStaticsCleanup]
     public static class PhysicsLayerSettings
     {
         private static string FilePath => Path.Combine(ConfigBuildProcessor.ConfigDirectory, PhysicsLayerConfig.FileName);

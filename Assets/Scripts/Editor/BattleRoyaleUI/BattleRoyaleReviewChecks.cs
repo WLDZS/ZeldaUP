@@ -15,7 +15,6 @@ using Zelda.Simulation.Snapshots;
 
 namespace Zelda.Editor.BattleRoyaleUI
 {
-[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public static class BattleRoyaleReviewChecks
 {
     private static readonly List<string> checks = new List<string>();
@@ -31,6 +30,7 @@ public static class BattleRoyaleReviewChecks
         if (EditorApplication.isPlaying) throw new InvalidOperationException("审查回归只在编辑态运行。");
         checks.Clear();
         CheckReturnCapability();
+        CheckConfirmedInventory();
         CheckItemTimeline();
         CheckThrowTimeline();
         CheckThrowOwnership();
@@ -49,11 +49,11 @@ public static class BattleRoyaleReviewChecks
         CheckThrowOwnership();
         var timeline = Timeline();
         var use = new ItemUseState(1, 101, 110, 0, 0, 0);
-        timeline.Push(105, Actor(105, use));
+        Push(timeline, 105, Actor(105, use));
         Check(timeline.Current.ItemUse.ItemId == 1 && timeline.Current.SupplyKind == SupplyKind.Stamina
             && timeline.PlaybackFrame == 105 && timeline.Current.ItemThrow.Phase == ItemThrowPhase.None,
             "R4 真实快照持续补给恢复与投掷阶段不依赖VFX");
-        timeline.Push(106, Actor(106)); timeline.Push(107, Actor(107, damage: 107));
+        Push(timeline, 106, Actor(106)); Push(timeline, 107, Actor(107, damage: 107));
         Check(timeline.Current.ItemUse.ItemId == 1 && timeline.Current.ItemThrow.Phase == ItemThrowPhase.None
             && timeline.Current.Position.x == 105 && timeline.Current.LastDamageFrame == 0,
             "R4 批量入队不提前改变当前动作/中断/位置");
@@ -71,7 +71,7 @@ public static class BattleRoyaleReviewChecks
         using (var flow = new ClientGameFlow())
         {
             typeof(ClientBootstrap).GetProperty("Flow").SetValue(bootstrap, flow);
-            flow.CompleteBoot(); flow.EnterLobby(); flow.EnterRoom(); flow.BeginBattleLoading();
+            flow.CompleteBoot(); flow.CompleteHotUpdate(); flow.EnterLobby(); flow.EnterRoom(); flow.BeginBattleLoading();
             Check(bootstrap.CanReturnToRoom, "R3 加载阶段开放同一返回能力");
             flow.EnterBattle(); Check(bootstrap.CanReturnToRoom, "R3 战斗阶段开放同一返回能力");
             flow.EnterSettlement(); Check(bootstrap.CanReturnToRoom, "R3 结算阶段HUD可用的返回能力为真");
@@ -87,13 +87,13 @@ public static class BattleRoyaleReviewChecks
     private static void CheckItemTimeline()
     {
         var timeline = Timeline();
-        timeline.Push(100, Actor(100));
+        Push(timeline, 100, Actor(100));
         var use = new ItemUseState(1, 101, 110, 0, 0, 0);
-        timeline.Push(101, Actor(101, use));
-        timeline.Push(102, Actor(102, use));
-        timeline.Push(103, Actor(103, damage: 103));
-        timeline.Push(104, Actor(104, damage: 103));
-        timeline.Push(105, Actor(105, damage: 103));
+        Push(timeline, 101, Actor(101, use));
+        Push(timeline, 102, Actor(102, use));
+        Push(timeline, 103, Actor(103, damage: 103));
+        Push(timeline, 104, Actor(104, damage: 103));
+        Push(timeline, 105, Actor(105, damage: 103));
         Check(timeline.Current.ItemUse.ItemId == 0 && timeline.Current.LastDamageFrame == 0
             && timeline.Current.Position.x == 100, "R4 批量确认不会提前更新播放中的动作/伤害/位置");
         timeline.Advance(1f / 64);
@@ -108,7 +108,7 @@ public static class BattleRoyaleReviewChecks
             && timeline.Current.ItemUse.ItemId == 0 && timeline.Current.LastDamageFrame == 103,
             "R4 受击中断与位置在103游标同时生效");
         var restored = Timeline();
-        restored.Push(106, Actor(106, use));
+        Push(restored, 106, Actor(106, use));
         Check(restored.Current.ItemUse.ItemId == 1 && restored.PlaybackFrame == 106,
             "R4 完整恢复持续补给从新基准相位恢复而非从头播放");
     }
@@ -116,23 +116,23 @@ public static class BattleRoyaleReviewChecks
     private static void CheckThrowTimeline()
     {
         var timeline = Timeline();
-        timeline.Push(100, Actor(100));
+        Push(timeline, 100, Actor(100));
         var prepare = Throw(ItemThrowPhase.Prepare, 101, 101, 0, 121);
-        for (int frame = 101; frame <= 105; frame++) timeline.Push(frame, Actor(frame, throwing: prepare));
+        for (int frame = 101; frame <= 105; frame++) Push(timeline, frame, Actor(frame, throwing: prepare));
         Check(timeline.Current.ItemThrow.Phase == ItemThrowPhase.None, "投掷准备不早于角色游标显示");
         timeline.Advance(1f / 64);
         Check(timeline.Current.ItemThrow.Phase == ItemThrowPhase.Prepare && timeline.Current.Position.x == 101
             && timeline.Current.ItemThrow.StartFrame == 101, "投掷准备与位置共用101游标和执行身份");
-        timeline.Push(105, Actor(999));
+        Push(timeline, 105, Actor(999));
         Check(timeline.Current.ItemThrow.StartFrame == 101 && timeline.PlaybackFrame == 101,
             "重复确认不改投掷身份或重置游标");
 
         var stages = Timeline();
         var hold = Throw(ItemThrowPhase.Hold, 101, 121, 0, 0);
         var release = Throw(ItemThrowPhase.Release, 101, 122, 131, 184);
-        stages.Push(119, Actor(119, throwing: prepare)); stages.Push(120, Actor(120, throwing: prepare));
-        stages.Push(121, Actor(121, throwing: hold)); stages.Push(122, Actor(122, throwing: release));
-        stages.Push(123, Actor(123, throwing: release)); stages.Push(124, Actor(124, throwing: release));
+        Push(stages, 119, Actor(119, throwing: prepare)); Push(stages, 120, Actor(120, throwing: prepare));
+        Push(stages, 121, Actor(121, throwing: hold)); Push(stages, 122, Actor(122, throwing: release));
+        Push(stages, 123, Actor(123, throwing: release)); Push(stages, 124, Actor(124, throwing: release));
         stages.Advance(2f / 64);
         Check(stages.Current.ItemThrow.Phase == ItemThrowPhase.Hold && stages.Current.ItemThrow.PhaseStartFrame == 121,
             "准备结束后保持原执行身份进入持物瞄准");
@@ -142,25 +142,25 @@ public static class BattleRoyaleReviewChecks
 
         var released = Throw(ItemThrowPhase.Release, 101, 122, 131, 184, true);
         var handoff = Timeline();
-        handoff.Push(129, Actor(129, throwing: release)); handoff.Push(130, Actor(130, throwing: release));
-        handoff.Push(131, Actor(131, throwing: released)); handoff.Push(132, Actor(132, throwing: released));
-        handoff.Push(133, Actor(133, damage: 133)); handoff.Push(134, Actor(134, damage: 133));
+        Push(handoff, 129, Actor(129, throwing: release)); Push(handoff, 130, Actor(130, throwing: release));
+        Push(handoff, 131, Actor(131, throwing: released)); Push(handoff, 132, Actor(132, throwing: released));
+        Push(handoff, 133, Actor(133, damage: 133)); Push(handoff, 134, Actor(134, damage: 133));
         handoff.Advance(1f / 64);
         Check(!handoff.Current.ItemThrow.Released && handoff.PlaybackFrame == 130, "真实离手帧前保持手持所有权");
         handoff.Advance(1f / 64);
         Check(handoff.Current.ItemThrow.Released && handoff.Current.ItemThrow.ItemKey == "bomb"
             && handoff.PlaybackFrame == 131, "131游标切换离手状态且保留动作物品定义");
-        handoff.Push(135, Actor(135, damage: 133)); handoff.Advance(2f / 64);
+        Push(handoff, 135, Actor(135, damage: 133)); handoff.Advance(2f / 64);
         Check(handoff.Current.ItemThrow.Phase == ItemThrowPhase.None && handoff.Current.LastDamageFrame == 133,
             "受击取消投掷与身体位置在同一游标生效");
         var restored = Timeline();
-        restored.Push(140, Actor(140, throwing: released));
+        Push(restored, 140, Actor(140, throwing: released));
         Check(restored.Current.ItemThrow.Phase == ItemThrowPhase.Release && restored.Current.ItemThrow.Released
             && restored.Current.ItemThrow.PhaseStartFrame == 122,
             "全量恢复从当前释放相位继续，不从准备重播或重建手持物品");
         var gaps = Timeline();
         var gapRelease = Throw(ItemThrowPhase.Release, 101, 102, 111, 164);
-        gaps.Push(100, Actor(100)); gaps.Push(104, Actor(104, throwing: gapRelease)); gaps.Push(106, Actor(106, throwing: gapRelease));
+        Push(gaps, 100, Actor(100)); Push(gaps, 104, Actor(104, throwing: gapRelease)); Push(gaps, 106, Actor(106, throwing: gapRelease));
         gaps.Advance(4f / 64);
         Check(gaps.PlaybackFrame == 104 && gaps.Current.ItemThrow.PhaseStartFrame == 102,
             "缺帧补入仍用原阶段起点计算动作相位");
@@ -169,18 +169,46 @@ public static class BattleRoyaleReviewChecks
     private static void CheckThrowOwnership()
     {
         var timeline = Timeline();
-        timeline.Push(110, Actor(110, throwing: Throw(ItemThrowPhase.Prepare, 101, 101, 0, 121)));
+        Push(timeline, 110, Actor(110, throwing: Throw(ItemThrowPhase.Prepare, 101, 101, 0, 121)));
         Check(timeline.Current.ItemThrow.ItemId == 2 && timeline.Current.ItemThrow.Phase == ItemThrowPhase.Prepare,
             "角色投掷状态直接读取库存快照，不依赖投掷物或VFX扫描");
         var released = Timeline();
-        released.Push(140, Actor(140, throwing: Throw(ItemThrowPhase.Release, 101, 122, 131, 184, true)));
+        Push(released, 140, Actor(140, throwing: Throw(ItemThrowPhase.Release, 101, 122, 131, 184, true)));
         Check(released.Current.ItemThrow.Released && released.Current.ItemThrow.ItemKey == "bomb",
             "物品离开库存后，快照仍保留释放动作的定义与身份");
-        var empty = Timeline(); empty.Push(150, Actor(150));
+        var empty = Timeline(); Push(empty, 150, Actor(150));
         Check(empty.Current.ItemThrow.Phase == ItemThrowPhase.None, "无投掷阶段不制造身体动作");
     }
 
-    private static ActorViewTimeline Timeline() => new ActorViewTimeline(64, Fix64.FromInt(100), items);
+    private static ActorViewTimeline Timeline() => new ActorViewTimeline(64, Fix64.FromInt(100));
+
+    private static void Push(ActorViewTimeline timeline, long frame, ActorSnapshot actor)
+        => timeline.Push(frame, actor, ConfirmedInventory.Read(
+            Array.Find(actor.Components, component => component.Type == nameof(InventoryComp)).Data, items));
+
+    private static void CheckConfirmedInventory()
+    {
+        using var root = new ClientRoot();
+        root.CreateWorld(new Dictionary<string, ActorConfig>(), items: items);
+        var use = new ItemUseState(1, 101, 110, 0, 0, 0);
+        var first = new WorldSnapshot { Frame = 105, TickRate = 64, Actors = new[] { Actor(105, use) } };
+        root.Views.RecordConfirmed(first);
+        ConfirmedInventory inventory = root.Views.GetConfirmedInventory(first, 7);
+        Check(inventory.Supply.Item.DisplayName == "supply" && inventory.Supply.Kind == SupplyKind.Stamina
+            && inventory.Use.ItemId == 1, "确认库存缓存向同帧消费者提供栏位定义及补给动作");
+
+        var released = Throw(ItemThrowPhase.Release, 101, 122, 131, 184, true);
+        var next = new WorldSnapshot { Frame = 131, TickRate = 64, Actors = new[] { Actor(131, throwing: released) } };
+        root.Views.RecordConfirmed(next);
+        inventory = root.Views.GetConfirmedInventory(next, 7);
+        Check(inventory.Throw.Released && inventory.Throw.ItemKey == "bomb" && inventory.Throwable.Item == null
+            && root.Views.GetConfirmedInventory(first, 7).Use.ItemId == 0,
+            "确认库存跨帧清理旧数据，投出时栏位清空但保留动作");
+
+        root.Views.ResetTimeline();
+        Check(root.Views.GetConfirmedInventory(next, 7).Throw.Phase == ItemThrowPhase.None,
+            "完整恢复清理确认库存");
+    }
 
     private static ActorSnapshot Actor(int position, ItemUseState use = default, long damage = 0, ItemThrowState throwing = default)
     {

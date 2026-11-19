@@ -82,6 +82,22 @@ MonoBehaviour:
     Replacement: {fileID: 7400000, guid: 53cefaec2d9dd4e61851e1e767a40ea3, type: 2}
   - Original: {fileID: 7400000, guid: 982dbffa13f254c0d96ab23e3bbc285c, type: 2}
     Replacement: {fileID: 7400000, guid: 982dbffa13f254c0d96ab23e3bbc285c, type: 2}
+  - Original: {fileID: 7400000, guid: 11b173f1a3a304c6d96daba69b65907b, type: 2}
+    Replacement: {fileID: 7400000, guid: 11b173f1a3a304c6d96daba69b65907b, type: 2}
+  - Original: {fileID: 7400000, guid: 1ef92f6e3d5194ec89d3adb5e87872a9, type: 2}
+    Replacement: {fileID: 7400000, guid: 1ef92f6e3d5194ec89d3adb5e87872a9, type: 2}
+  - Original: {fileID: 7400000, guid: 6bef1e780a6c541a893980ba11fa05c9, type: 2}
+    Replacement: {fileID: 7400000, guid: 6bef1e780a6c541a893980ba11fa05c9, type: 2}
+  - Original: {fileID: 7400000, guid: 01b251a36ed2346df9c185d8a06946f3, type: 2}
+    Replacement: {fileID: 7400000, guid: 01b251a36ed2346df9c185d8a06946f3, type: 2}
+  - Original: {fileID: 7400000, guid: 67531dec4fe5e483cb4bb0c57ad0aa88, type: 2}
+    Replacement: {fileID: 7400000, guid: 67531dec4fe5e483cb4bb0c57ad0aa88, type: 2}
+  - Original: {fileID: 7400000, guid: 638b9f58b0cdf424585bdc5ddef626f2, type: 2}
+    Replacement: {fileID: 7400000, guid: 638b9f58b0cdf424585bdc5ddef626f2, type: 2}
+  - Original: {fileID: 7400000, guid: 24e4ff4dbc1184650a790402f907b8de, type: 2}
+    Replacement: {fileID: 7400000, guid: 24e4ff4dbc1184650a790402f907b8de, type: 2}
+  - Original: {fileID: 7400000, guid: 77f41a1a952f6428bba9dabe334a946b, type: 2}
+    Replacement: {fileID: 7400000, guid: 77f41a1a952f6428bba9dabe334a946b, type: 2}
   - Original: {fileID: 7400000, guid: b3308308e70d51df1bc50cc64ef09cf3, type: 2}
     Replacement: {fileID: 7400000, guid: b3308308e70d51df1bc50cc64ef09cf3, type: 2}
   - Original: {fileID: 7400000, guid: e7f02cbccb9ea4376a5df8f13af707eb, type: 2}
@@ -2112,14 +2128,24 @@ MonoBehaviour:
     AfterMovingLoopCycles: 0
   - Key: item_throw
     Clip: {fileID: 7400000, guid: ade120a65c03642b6956d42fe7d77aa8, type: 2}
-    Layer: 0
+    Layer: 5
     WeaponKind: 0
     ClipEndNormalized: 0
     EntryBlendTime: 0
     MovingEntryBlendTime: 0
     ExitUpperBody: 0
     ExitUpperLayer: 0
-    LayerWeights: []
+    LayerWeights:
+    - Layer: WeaponUpper
+      Weight: 0
+    - Layer: WeaponSpine1
+      Weight: 0
+    - Layer: WeaponSpine2
+      Weight: 0
+    - Layer: WeaponLeft
+      Weight: 0
+    - Layer: WeaponDrawUpper
+      Weight: 1
     Loop: 0
     MovingMotion:
       Nodes: []
@@ -2131,14 +2157,24 @@ MonoBehaviour:
     AfterMovingLoopCycles: 0
   - Key: item_throw_charge
     Clip: {fileID: 7400000, guid: 50058469cc3934f19be1a0d7dbce6a81, type: 2}
-    Layer: 0
+    Layer: 5
     WeaponKind: 0
     ClipEndNormalized: 0
     EntryBlendTime: 0.2
     MovingEntryBlendTime: 0
     ExitUpperBody: 0
     ExitUpperLayer: 0
-    LayerWeights: []
+    LayerWeights:
+    - Layer: WeaponUpper
+      Weight: 0
+    - Layer: WeaponSpine1
+      Weight: 0
+    - Layer: WeaponSpine2
+      Weight: 0
+    - Layer: WeaponLeft
+      Weight: 0
+    - Layer: WeaponDrawUpper
+      Weight: 1
     Loop: 0
     MovingMotion:
       Nodes: []
@@ -2150,14 +2186,24 @@ MonoBehaviour:
     AfterMovingLoopCycles: 0
   - Key: item_throw_wait
     Clip: {fileID: 7400000, guid: 6397ffb75bdc64c73bfa88f84c4ad570, type: 2}
-    Layer: 0
+    Layer: 5
     WeaponKind: 0
     ClipEndNormalized: 0
     EntryBlendTime: 0.2
     MovingEntryBlendTime: 0
     ExitUpperBody: 0
     ExitUpperLayer: 0
-    LayerWeights: []
+    LayerWeights:
+    - Layer: WeaponUpper
+      Weight: 0
+    - Layer: WeaponSpine1
+      Weight: 0
+    - Layer: WeaponSpine2
+      Weight: 0
+    - Layer: WeaponLeft
+      Weight: 0
+    - Layer: WeaponDrawUpper
+      Weight: 1
     Loop: 1
     MovingMotion:
       Nodes: []
@@ -2210,10 +2256,14 @@ MonoBehaviour:
     MotionLayer: 5
     HoldWeight: 0
     SkillWeight: 0
-    Kinds: 000000000100000002000000i
+    Kinds: 
   SkillExitBlendTime: 0.13333334
   WeaponWaitBlendTime: 0.26666668
   WeaponMoveBlendTime: 0.1
+  ThrowAimEnabled: 1
+  ThrowAimBone: Spine_1
+  ThrowMoveBlendTime: 0.1
+  ThrowAimRecoverTime: 0.2
   WalkReferenceSpeed: 1.7500533
   RunReferenceSpeed: 3.7037008
   MinimumPlaybackRate: 0.08

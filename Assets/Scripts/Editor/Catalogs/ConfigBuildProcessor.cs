@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;
+using Zelda.Client;
 using Zelda.Editor.Skills;
 using Zelda.Editor.Configs;
 using Zelda.Editor.Items;
@@ -39,6 +40,8 @@ namespace Zelda.Editor.Catalogs
 
         public override void PrepareForBuild(BuildPlayerContext buildPlayerContext)
         {
+            string[] scenes = buildPlayerContext.BuildPlayerOptions.scenes;
+            if (scenes?.Length == 1 && scenes[0] == ClientContent.BootScenePath) return;
             PrepareConfigs();
         }
 

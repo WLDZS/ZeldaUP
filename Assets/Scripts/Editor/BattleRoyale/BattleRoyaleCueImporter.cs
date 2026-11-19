@@ -148,6 +148,10 @@ namespace Zelda.Editor.BattleRoyale
                 mesh.normals = attributes["_n0"]["data"].Select(Vec).ToArray();
                 mesh.uv = attributes["_u0"]["data"].Select(Uv).ToArray();
                 mesh.uv2 = attributes["_u1"] != null ? attributes["_u1"]["data"].Select(Uv).ToArray() : mesh.uv;
+                // Keep the unscaled source plane for the original directional vertex path.
+                // Unity's Position stream has already been billboarded/rotated by its particle renderer.
+                mesh.SetUVs(2, mesh.vertices.Select(v => new Vector2(v.x, v.y)).ToList());
+                mesh.SetUVs(3, mesh.vertices.Select(v => new Vector2(v.z, 0f)).ToList());
                 mesh.colors32 = attributes["_c0"] != null
                     ? attributes["_c0"]["data"].Select(v => (Color32)new Color((float)v[0], (float)v[1], (float)v[2], (float)v[3])).ToArray()
                     : Enumerable.Repeat((Color32)Color.white, mesh.vertexCount).ToArray();
@@ -170,6 +174,7 @@ namespace Zelda.Editor.BattleRoyale
             try
             {
                 int order = 0;
+                var emitters = new List<OriginalItemEffectClock.Emitter>();
                 foreach (JToken row in plan["layers"].Where(r => (string)r["group"] == group))
                 {
                     JObject data = JObject.Parse(File.ReadAllText(Project + "/" + (string)row["json"]));
@@ -177,8 +182,9 @@ namespace Zelda.Editor.BattleRoyale
                     child.transform.SetParent(root.transform, false);
                     var ps = child.AddComponent<ParticleSystem>();
                     Configure(ps, row, data, BuildMaterial(shader, group, row, data, textures), meshes, order++);
+                    emitters.Add(EmitterCurves(ps, row, data));
                 }
-                root.AddComponent<OriginalItemEffectClock>();
+                root.AddComponent<OriginalItemEffectClock>().Emitters = emitters.ToArray();
                 return PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally { Object.DestroyImmediate(root); }
@@ -207,10 +213,17 @@ namespace Zelda.Editor.BattleRoyale
                 : new ParticleSystem.MinMaxCurve(Mathf.Max(1f / StepsPerSecond, life * (1f - Number(particle, "LifeRandom") / 100f)), life);
             main.startSpeed = RandomRange(Number(velocity, "AllDirection") * StepsPerSecond, Number(velocity, "VelRandom"));
             main.startColor = Color.white;
-            main.startSize3D = true;
-            main.startSizeX = RandomRange(Number(scale, "ScaleX"), Number(scale, "ScaleRandomX"));
-            main.startSizeY = RandomRange(Number(scale, "ScaleY"), Number(scale, "ScaleRandomY"));
-            main.startSizeZ = RandomRange(Number(scale, "ScaleZ"), Number(scale, "ScaleRandomZ"));
+            Vector3 initialSize = Vector(scale, "Scale"), sizeRandom = Vector(scale, "ScaleRandom");
+            bool uniform = initialSize.x == initialSize.y && initialSize.y == initialSize.z
+                && sizeRandom.x == sizeRandom.y && sizeRandom.y == sizeRandom.z;
+            main.startSize3D = !uniform;
+            if (uniform) main.startSize = SizeRange(initialSize.x, sizeRandom.x); // One native random shared by all XYZ.
+            else
+            {
+                main.startSizeX = SizeRange(initialSize.x, sizeRandom.x);
+                main.startSizeY = SizeRange(initialSize.y, sizeRandom.y);
+                main.startSizeZ = SizeRange(initialSize.z, sizeRandom.z);
+            }
             main.startRotation3D = true;
             main.startRotationX = Rotation(animation, "X");
             main.startRotationY = Rotation(animation, "Y");
@@ -276,7 +289,13 @@ namespace Zelda.Editor.BattleRoyale
             renderer.receiveShadows = false;
             renderer.SetActiveVertexStreams(new List<ParticleSystemVertexStream> { ParticleSystemVertexStream.Position,
                 ParticleSystemVertexStream.Color, ParticleSystemVertexStream.UV, ParticleSystemVertexStream.UV2,
-                ParticleSystemVertexStream.AgePercent, ParticleSystemVertexStream.StableRandomX });
+                ParticleSystemVertexStream.UV3, ParticleSystemVertexStream.UV4,
+                ParticleSystemVertexStream.AgePercent, ParticleSystemVertexStream.StableRandomX,
+                ParticleSystemVertexStream.InvStartLifetime, ParticleSystemVertexStream.Center,
+                ParticleSystemVertexStream.Velocity, ParticleSystemVertexStream.SizeXYZ, ParticleSystemVertexStream.Rotation3D });
+            material.SetFloat("_SourcePrimitive", mesh ? 1f : 0f);
+            EditorUtility.SetDirty(material);
+            AssetDatabase.SaveAssetIfDirty(material);
         }
 
         private static Material BuildMaterial(Shader shader, string group, JToken row, JObject data, Dictionary<ulong, Texture2D> textures)
@@ -299,6 +318,12 @@ namespace Zelda.Editor.BattleRoyale
             material.SetFloat("_InfiniteLife", (bool)data["ParticleData"]["InfiniteLife"] ? 1f : 0f);
             material.SetFloat("_SourceLife", Number(data["ParticleData"], "Life"));
             material.SetFloat("_ColorScale", Number(data["EmitterStatic"], "ColorScale"));
+            material.SetVector("_EmitterColor0", EmitterColor(data, 0));
+            material.SetVector("_EmitterColor1", EmitterColor(data, 1));
+            material.SetVector("_SourceGeometry", new Vector4((int)data["ParticleData"]["BillboardType"],
+                (int)data["ParticleScale"]["EnableAddScaleY"] == 0 ? 0f : Number(data["EmitterStatic"], "AddVelToScale"),
+                Number(data["EmitterStatic"], "CenterX"), Number(data["EmitterStatic"], "CenterY")));
+            material.SetFloat("_SourceDepthOffset", Number(data["EmitterStatic"], "Padding"));
             material.SetFloat("_SoftParticleDistance", (int)data["ParticleColor"]["IsSoftParticle"] == 0 ? 0f : Number(data["EmitterStatic"], "SoftPartcileDist"));
             material.SetFloat("_AlphaThreshold", Number(data["EmitterStatic"], "AlphaThreshold"));
             material.SetFloat("_SmokeDensity", 1f);
@@ -306,7 +331,9 @@ namespace Zelda.Editor.BattleRoyale
             material.SetFloat("_EmitterFadeIn", (int)data["EmitterInfo"]["IsAlphaFadeIn"] != 0 ? Number(data["EmitterInfo"], "FadeInTime") / StepsPerSecond : 0f);
             material.SetVector("_NearDistance", new Vector4(Number(data["EmitterStatic"], "NearDistAlphaParam1"), Number(data["EmitterStatic"], "NearDistAlphaParam2"), (int)data["ParticleColor"]["IsNearDistAlpha"], 0f));
             // SmokeBomb persistent distortion constants are recovered from BNSH frag constant bank1.
-            material.SetVector("_SourceParameter", mode == 13 ? new Vector4(.05f, .025f, 0f, 0f) : mode == 10 || mode == 11 ? new Vector4(.08f, .03f, 0f, 0f) : Vector4.zero);
+            material.SetVector("_SourceParameter", mode == 13 ? new Vector4(.05f, .025f, 0f, 0f)
+                : mode == 10 || mode == 11 ? new Vector4(.08f, .03f, 0f, 0f)
+                : new Vector4(Number(data["EmitterStatic"], "Coefficient0"), Number(data["EmitterStatic"], "Coefficient1"), 0f, 0f));
             material.SetTexture("_CurveMap", ColorCurves(name, data));
             material.SetVector("_RandomColorRows", new Vector4((string)data["ParticleColor"]["Color0Type"] == "3" ? Mathf.Max(1, (int)data["EmitterStatic"]["NumColor0Keys"]) : 0,
                 (string)data["ParticleColor"]["Color1Type"] == "3" ? Mathf.Max(1, (int)data["EmitterStatic"]["NumColor1Keys"]) : 0, 0f, 0f));
@@ -377,13 +404,15 @@ namespace Zelda.Editor.BattleRoyale
         var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         if (texture == null)
         {
-            texture = new Texture2D(CurveSamples, 4, TextureFormat.RGBAHalf, false, true) { name = name + " color curves" };
+            texture = new Texture2D(CurveSamples, 5, TextureFormat.RGBAHalf, false, true) { name = name + " color curves" };
             AssetDatabase.CreateAsset(texture, path);
         }
+        if (texture.width != CurveSamples || texture.height != 5)
+            texture.Reinitialize(CurveSamples, 5, TextureFormat.RGBAHalf, false);
         texture.wrapMode = TextureWrapMode.Clamp;
         texture.filterMode = FilterMode.Bilinear;
         JToken animation = data["EmitterStatic"], color = data["ParticleColor"];
-        var pixels = new Color[CurveSamples * 4];
+        var pixels = new Color[CurveSamples * 5];
         for (int row = 0; row < 2; row++)
         {
             string source = "Color" + row, alpha = "Alpha" + row;
@@ -417,6 +446,10 @@ namespace Zelda.Editor.BattleRoyale
                 Curve(animation, "Anim2Keys", "NumAnim3Keys", "X", 0f).Evaluate(t),
                 Curve(animation, "Anim2Keys", "NumAnim3Keys", "Y", 0f).Evaluate(t),
                 Curve(animation, "Anim2Keys", "NumAnim3Keys", "Z", 0f).Evaluate(t), 0f);
+            pixels[CurveSamples * 4 + i] = new Color(
+                Curve(animation, "ParamAnim", "NumParamKeys", "X", 0f).Evaluate(t),
+                Curve(animation, "ParamAnim", "NumParamKeys", "Y", 0f).Evaluate(t),
+                Curve(animation, "ParamAnim", "NumParamKeys", "Z", 0f).Evaluate(t), 0f);
         }
         texture.SetPixels(pixels);
         texture.Apply(false, false);
@@ -452,7 +485,58 @@ namespace Zelda.Editor.BattleRoyale
     }
 
 
-        // These percentage/random and volume scheduling mappings are Unity adapters; raw source remains in Metadata.
+        private static Color EmitterColor(JObject data, int index)
+        {
+            JToken info = data["EmitterInfo"];
+            string key = "Color" + index;
+            return new Color(Number(info, key + "R"), Number(info, key + "G"), Number(info, key + "B"), Number(info, key + "A"));
+        }
+
+        private static OriginalItemEffectClock.Emitter EmitterCurves(ParticleSystem ps, JToken row, JObject data)
+        {
+            string path = Project + "/" + (string)row["json"];
+            var sections = new Dictionary<string, JObject>();
+            foreach (string file in Directory.GetFiles(Path.GetDirectoryName(path), Path.GetFileNameWithoutExtension(path) + ".*.EA*.json"))
+            {
+                var section = JObject.Parse(File.ReadAllText(file));
+                if (!(bool)section["Enable"]) continue;
+                byte[] raw = File.ReadAllBytes(Path.ChangeExtension(file, ".bin"));
+                int payload = (int)section["section"]["binaryOffset"];
+                if (raw[payload + 1] != 0 || raw[payload + 2] != 0)
+                    throw new InvalidDataException("原道具发射器仅接入已闭合的非循环线性曲线：" + file);
+                sections.Add((string)section["section"]["magic"], section);
+            }
+            AnimationCurve SourceCurve(string magic, string axis, float fallback)
+            {
+                if (!sections.TryGetValue(magic, out JObject section)) return AnimationCurve.Constant(0f, 1f, fallback);
+                var curve = new AnimationCurve(section["originalKeyFrames"].Select(p => new Keyframe(Number(p, "Time"), Number(p, axis))).ToArray());
+                for (int i = 0; i < curve.length; i++)
+                {
+                    AnimationUtility.SetKeyLeftTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
+                    AnimationUtility.SetKeyRightTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
+                }
+                curve.preWrapMode = curve.postWrapMode = WrapMode.ClampForever;
+                return curve;
+            }
+            AnimationCurve[] ColorCurves(int index)
+            {
+                Color initial = EmitterColor(data, index);
+                return new[] { SourceCurve("EAC" + index, "X", initial.r), SourceCurve("EAC" + index, "Y", initial.g),
+                    SourceCurve("EAC" + index, "Z", initial.b), SourceCurve("EAA" + index, "X", initial.a) };
+            }
+            AnimationCurve[] size = Array.Empty<AnimationCurve>();
+            if (sections.ContainsKey("EASL"))
+            {
+                if (Vector(data["ParticleScale"], "ScaleRandom") != Vector3.zero)
+                    throw new InvalidDataException("此出生尺寸曲线还需要原随机组合证据：" + path);
+                size = new[] { SourceCurve("EASL", "X", 1f), SourceCurve("EASL", "Y", 1f), SourceCurve("EASL", "Z", 1f) };
+            }
+            return new OriginalItemEffectClock.Emitter { Particles = ps, Color0 = ColorCurves(0), Color1 = ColorCurves(1), BirthSize = size };
+        }
+
+        // Original 12188 birth scale is one-sided; velocity has its own still-adapted random mapping.
+        private static ParticleSystem.MinMaxCurve SizeRange(float value, float percent)
+            => new ParticleSystem.MinMaxCurve(Mathf.Max(0f, value * (1f - percent / 100f)), value);
         private static ParticleSystem.MinMaxCurve RandomRange(float value, float percent)
             => new ParticleSystem.MinMaxCurve(Mathf.Max(0f, value * (1f - percent / 200f)), value * (1f + percent / 200f));
         private static ParticleSystem.MinMaxCurve Rotation(JToken animation, string axis)

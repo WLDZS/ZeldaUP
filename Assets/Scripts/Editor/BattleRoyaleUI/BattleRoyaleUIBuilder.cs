@@ -12,8 +12,12 @@ namespace Zelda.Editor.BattleRoyaleUI
         public const string PrefabPath = "Assets/GameAsset/UI/BattleRoyale/BattleRoyaleHUD.prefab";
         private const string FontPath = "Assets/GameAsset/UI/Lobby/Fonts/LobbySans SDF.asset";
         private const string IconFolder = "Assets/GameAsset/Items/BattleRoyale/Icons/";
-        private static readonly Color Ink = new Color(.96f, .98f, .97f, .95f);
-        private static readonly Color Backing = new Color(.04f, .1f, .1f, .64f);
+        private const string Controls = "Assets/GameAsset/UI/Mobile/Textures/";
+        private static readonly Color Ink = new Color32(255, 250, 230, 255);
+        private static readonly Color Backing = new Color32(35, 40, 35, 194);
+        private static readonly Color Paper = new Color32(248, 244, 232, 255);
+        private static readonly Color Print = new Color32(43, 54, 45, 255);
+        private static readonly Color Sage = new Color32(58, 86, 66, 255);
 
         [MenuItem("Tools/Zelda/Battle Royale/Build HUD Prefab")]
         public static void Build()
@@ -36,7 +40,7 @@ namespace Zelda.Editor.BattleRoyaleUI
                 go.layer = 5;
                 Canvas canvas = go.GetComponent<Canvas>();
                 canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                canvas.sortingOrder = 105;
+                canvas.sortingOrder = 115;
                 var scaler = go.GetComponent<UnityEngine.UI.CanvasScaler>();
                 scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
                 scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -47,6 +51,8 @@ namespace Zelda.Editor.BattleRoyaleUI
                 Set(fields, "staminaSupplySprite", stamina);
                 Set(fields, "smokeSprite", smoke);
                 Set(fields, "bombSprite", bomb);
+                Set(fields, "emptySupplySprite", AssetDatabase.LoadAssetAtPath<Sprite>(Controls + "PocketSupply.png"));
+                Set(fields, "emptyThrowableSprite", AssetDatabase.LoadAssetAtPath<Sprite>(Controls + "PocketThrow.png"));
                 RectTransform safe = Rect("SafeArea", go.transform);
                 Stretch(safe);
                 Set(fields, "safeArea", safe);
@@ -54,39 +60,56 @@ namespace Zelda.Editor.BattleRoyaleUI
                 RectTransform battle = Rect("Battle", safe);
                 Stretch(battle);
                 Set(fields, "battlePanel", battle.gameObject);
-                RectTransform stats = Panel("MatchStatus", battle, new Vector2(1f, 1f), new Vector2(-40f, -40f), new Vector2(290f, 160f));
-                Set(fields, "aliveText", Label("Alive", stats, font, "存活 10 / 10", 29f, 42f));
-                Set(fields, "timeText", Label("Time", stats, font, "比赛时间 00:00", 22f, 32f));
-                Set(fields, "circleText", Label("Circle", stats, font, "安全区等待中", 21f, 56f));
+                RectTransform stats = Place(Rect("MatchStatus", battle), Vector2.one,
+                    new Vector2(-48, -42), new Vector2(326, 146));
+                var fade = stats.gameObject.AddComponent<UnityEngine.UI.RawImage>();
+                fade.texture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/GameAsset/UI/Menu/TitleShade.png");
+                fade.uvRect = new Rect(0, .72f, 1, -.7f);
+                fade.raycastTarget = false;
+                TMP_Text alive = Text("Alive", stats, font, "存活 10 / 10", 30, TextAlignmentOptions.MidlineLeft);
+                Place(alive.rectTransform, Vector2.up, new Vector2(22, -10), new Vector2(195, 50));
+                Set(fields, "aliveText", alive);
+                TMP_Text time = Text("Time", stats, font, "00:00", 25, TextAlignmentOptions.MidlineRight);
+                Place(time.rectTransform, Vector2.one, new Vector2(-22, -10), new Vector2(88, 50));
+                Set(fields, "timeText", time);
+                RectTransform rule = Rect("Divider", stats);
+                rule.anchorMin = Vector2.up; rule.anchorMax = Vector2.one;
+                rule.offsetMin = new Vector2(22, -65); rule.offsetMax = new Vector2(-22, -63);
+                Surface(rule, new Color32(221, 214, 182, 115));
+                TMP_Text circle = Text("Circle", stats, font, "等待比赛开始", 21, TextAlignmentOptions.MidlineLeft);
+                Shadow(circle);
+                Stretch(circle.rectTransform);
+                circle.rectTransform.offsetMin = new Vector2(22, 8);
+                circle.rectTransform.offsetMax = new Vector2(-14, -68);
+                Set(fields, "circleText", circle);
 
                 RectTransform phase = Place(Rect("Phase", battle), new Vector2(.5f, 1f), new Vector2(0f, -115f), new Vector2(560f, 72f));
                 TMP_Text phaseText = Text("Text", phase, font, "等待比赛开始", 30f, TextAlignmentOptions.Center);
                 Stretch((RectTransform)phaseText.transform);
+                Shadow(phaseText);
                 Set(fields, "phaseText", phaseText);
 
-                RectTransform inventory = Panel("Inventory", battle, new Vector2(.5f, 0f), new Vector2(0f, 48f), new Vector2(530f, 120f));
+                RectTransform inventory = Rect("Inventory", battle);
+                Stretch(inventory);
                 Set(fields, "inventoryPanel", inventory.gameObject);
-                var inventoryGroup = inventory.GetComponent<UnityEngine.UI.VerticalLayoutGroup>();
-                inventoryGroup.padding = new RectOffset(12, 12, 8, 8);
-                inventoryGroup.spacing = 3f;
-                RectTransform slots = Rect("Slots", inventory);
-                var slotsLayout = slots.gameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
-                slotsLayout.spacing = 12f;
-                slotsLayout.childControlWidth = slotsLayout.childControlHeight = true;
-                slotsLayout.childForceExpandWidth = true;
-                slotsLayout.childForceExpandHeight = false;
-                var slotsSize = slots.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
-                slotsSize.preferredHeight = 70f;
-                Set(fields, "weaponText", Slot("Weapon", slots, font, "武器\n空手", out _));
-                Set(fields, "supplyText", Slot("Supply", slots, font, "补给 [Q]\n空", out UnityEngine.UI.Button supply));
-                Set(fields, "supplyButton", supply);
-                Set(fields, "throwableText", Slot("Throwable", slots, font, "按住投掷 [F]\n空", out UnityEngine.UI.Button throwable));
-                Set(fields, "throwButton", throwable);
-                Set(fields, "supplyIcon", ItemIcon(supply));
-                Set(fields, "throwableIcon", ItemIcon(throwable));
-                Set(fields, "itemActionText", Label("ItemAction", inventory, font, string.Empty, 18f, 24f));
+                TMP_Text actionText = Text("ItemAction", inventory, font, string.Empty, 25, TextAlignmentOptions.Center);
+                Place(actionText.rectTransform, new Vector2(.5f, 0), new Vector2(0, 142), new Vector2(550, 60));
+                Shadow(actionText);
+                Set(fields, "itemActionText", actionText);
+                RectTransform weapon = Place(Rect("Weapon", inventory), Vector2.up, new Vector2(308, -43), new Vector2(244, 54));
+                var weaponMark = Rect("Icon", weapon).gameObject.AddComponent<UnityEngine.UI.Image>();
+                weaponMark.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Controls + "AttackSolid.png");
+                weaponMark.raycastTarget = false;
+                Place(weaponMark.rectTransform, Vector2.up, new Vector2(0, -8), new Vector2(39, 39));
+                TMP_Text weaponName = Text("Label", weapon, font, "空手", 23, TextAlignmentOptions.MidlineLeft);
+                Stretch(weaponName.rectTransform);
+                weaponName.rectTransform.offsetMin = new Vector2(46, 0);
+                Shadow(weaponName);
+                Set(fields, "weaponText", weaponName);
+                QuickSlot(inventory, font, fields, false);
+                QuickSlot(inventory, font, fields, true);
 
-                RectTransform spectator = Panel("Spectator", safe, new Vector2(.5f, 0f), new Vector2(0f, 190f), new Vector2(600f, 150f));
+                RectTransform spectator = Panel("Spectator", safe, new Vector2(.5f, 0f), new Vector2(0, 46), new Vector2(640, 172));
                 Set(fields, "spectatorPanel", spectator.gameObject);
                 Set(fields, "placementText", Label("Placement", spectator, font, "本局第 9 名", 23f, 32f));
                 TMP_Text targetText = Label("Target", spectator, font, "正在观战：玩家", 22f, 32f);
@@ -101,28 +124,41 @@ namespace Zelda.Editor.BattleRoyaleUI
                 RectTransform result = Rect("Result", safe);
                 Stretch(result);
                 var shade = result.gameObject.AddComponent<UnityEngine.UI.Image>();
-                shade.color = new Color(.015f, .04f, .04f, .88f);
+                shade.color = new Color32(32, 33, 28, 180);
                 shade.raycastTarget = true;
                 Set(fields, "resultPanel", result.gameObject);
-                RectTransform card = Panel("Scores", result, new Vector2(.5f, .5f), Vector2.zero, new Vector2(700f, 780f));
-                card.GetComponent<UnityEngine.UI.Image>().color = Color.clear;
+                RectTransform card = Panel("Scores", result, new Vector2(.5f, .5f), Vector2.zero, new Vector2(856f, 774f));
+                card.GetComponent<UnityEngine.UI.Image>().color = Paper;
                 var scoreLayout = card.GetComponent<UnityEngine.UI.VerticalLayoutGroup>();
-                scoreLayout.padding = new RectOffset(24, 24, 20, 20);
-                scoreLayout.spacing = 6f;
-                Set(fields, "resultTitle", Label("Title", card, font, "比赛结束", 40f, 52f));
-                Set(fields, "resultSummary", Label("Summary", card, font, "权威成绩确认后显示", 23f, 50f));
-                Label("Header", card, font, "名次 / 玩家 / 击杀 / 有效伤害 / 存活时间", 19f, 28f);
+                scoreLayout.padding = new RectOffset(42, 42, 28, 20);
+                scoreLayout.spacing = 5;
+                scoreLayout.childAlignment = TextAnchor.MiddleCenter;
+                TMP_Text title = Label("Title", card, font, "比赛结束", 48, 68);
+                title.color = Print;
+                Set(fields, "resultTitle", title);
+                TMP_Text summary = Label("Summary", card, font, string.Empty, 24, 48);
+                summary.color = Sage;
+                Set(fields, "resultSummary", summary);
+                TMP_Text header = Label("Header", card, font, "名次    玩家", 18, 38);
+                ScoreColumns(header, font, "击杀<pos=30%>有效伤害<pos=68%>存活时间", 18);
+                Set(fields, "resultHeader", header.gameObject);
                 SerializedProperty rows = fields.FindProperty("resultRows");
-                rows.arraySize = 10;
+                SerializedProperty metrics = fields.FindProperty("resultStats");
+                rows.arraySize = metrics.arraySize = 10;
                 for (int i = 0; i < 10; i++)
                 {
-                    TMP_Text row = Label("Player" + (i + 1), card, font, string.Empty, 22f, 32f);
+                    TMP_Text row = Label("Player" + (i + 1), card, font, string.Empty, 22, 38);
                     row.textWrappingMode = TextWrappingModes.NoWrap;
                     row.overflowMode = TextOverflowModes.Ellipsis;
+                    metrics.GetArrayElementAtIndex(i).objectReferenceValue = ScoreColumns(row, font, string.Empty, 21);
                     rows.GetArrayElementAtIndex(i).objectReferenceValue = row;
                 }
-                Set(fields, "resultReturnButton", Button("ReturnToRoom", card, font, "返回房间"));
-                Set(fields, "returnFeedback", Label("ReturnFeedback", card, font, string.Empty, 19f, 40f));
+                var returnButton = Button("ReturnToRoom", card, font, "返回房间");
+                returnButton.GetComponent<UnityEngine.UI.Image>().color = Sage;
+                Set(fields, "resultReturnButton", returnButton);
+                TMP_Text returnStatus = Label("ReturnFeedback", card, font, string.Empty, 18, 34);
+                returnStatus.color = Sage;
+                Set(fields, "returnFeedback", returnStatus);
                 battle.gameObject.SetActive(false);
                 spectator.gameObject.SetActive(false);
                 result.gameObject.SetActive(false);
@@ -136,6 +172,39 @@ namespace Zelda.Editor.BattleRoyaleUI
         private static void Set(SerializedObject fields, string name, UnityEngine.Object value)
             => fields.FindProperty(name).objectReferenceValue = value;
 
+        private static TMP_Text ScoreColumns(TMP_Text name, TMP_FontAsset font, string value, float size)
+        {
+            name.color = Print;
+            name.margin = new Vector4(0, 0, 368, 0);
+            TMP_Text stats = Text("Stats", name.transform, font, value, size, TextAlignmentOptions.MidlineLeft);
+            stats.color = Print;
+            stats.richText = true;
+            stats.textWrappingMode = TextWrappingModes.NoWrap;
+            stats.rectTransform.anchorMin = new Vector2(1, 0);
+            stats.rectTransform.anchorMax = Vector2.one;
+            stats.rectTransform.offsetMin = new Vector2(-360, 0);
+            stats.rectTransform.offsetMax = Vector2.zero;
+            RectTransform divider = Rect("Divider", name.transform);
+            divider.anchorMin = Vector2.zero; divider.anchorMax = Vector2.right;
+            divider.offsetMin = Vector2.zero; divider.offsetMax = Vector2.up;
+            Surface(divider, new Color32(204, 200, 181, 210));
+            return stats;
+        }
+
+        private static void Shadow(TMP_Text text)
+        {
+            var shadow = text.gameObject.AddComponent<UnityEngine.UI.Shadow>();
+            shadow.effectColor = new Color32(28, 33, 27, 195);
+            shadow.effectDistance = new Vector2(1.5f, -1.5f);
+        }
+
+        private static void Surface(RectTransform rect, Color color)
+        {
+            var image = rect.gameObject.AddComponent<UnityEngine.UI.Image>();
+            image.color = color;
+            image.raycastTarget = false;
+        }
+
         private static Sprite LoadIcon(string name)
         {
             string path = IconFolder + name + ".png";
@@ -144,20 +213,40 @@ namespace Zelda.Editor.BattleRoyaleUI
             return sprite;
         }
 
-        private static UnityEngine.UI.Image ItemIcon(UnityEngine.UI.Button button)
+        private static void QuickSlot(RectTransform inventory, TMP_FontAsset font, SerializedObject fields, bool throwing)
         {
-            RectTransform rect = Place(Rect("Icon", button.transform), new Vector2(0f, .5f),
-                new Vector2(6f, 0f), new Vector2(48f, 48f));
-            var image = rect.gameObject.AddComponent<UnityEngine.UI.Image>();
-            image.color = Color.white;
-            image.preserveAspect = true;
-            image.raycastTarget = false;
-            image.enabled = false;
-            TMP_Text label = button.GetComponentInChildren<TMP_Text>();
-            label.fontSize = 19f;
-            ((RectTransform)label.transform).offsetMin = new Vector2(58f, 0f);
-            ((RectTransform)label.transform).offsetMax = new Vector2(-4f, 0f);
-            return image;
+            RectTransform slot = Rect(throwing ? "Throwable" : "Supply", inventory);
+            slot.anchorMin = slot.anchorMax = Vector2.right;
+            slot.pivot = new Vector2(.5f, .5f);
+            slot.sizeDelta = new Vector2(124, 124);
+            slot.anchoredPosition = new Vector2(throwing ? -387 : -555, 114);
+            var ring = slot.gameObject.AddComponent<UnityEngine.UI.Image>();
+            ring.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Controls + "OutlineRing.png");
+            UnityEngine.UI.Button button = throwing ? slot.gameObject.AddComponent<MobilePressButton>()
+                : slot.gameObject.AddComponent<UnityEngine.UI.Button>();
+            button.targetGraphic = ring;
+            var colors = UnityEngine.UI.ColorBlock.defaultColorBlock;
+            colors.normalColor = colors.highlightedColor = colors.selectedColor = new Color(1, 1, 1, .65f);
+            colors.pressedColor = Color.white;
+            colors.disabledColor = new Color(1, 1, 1, .23f);
+            colors.fadeDuration = .08f;
+            button.colors = colors;
+            Set(fields, throwing ? "throwButton" : "supplyButton", button);
+            var icon = Rect("Icon", slot).gameObject.AddComponent<UnityEngine.UI.Image>();
+            Place(icon.rectTransform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(69, 69));
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            icon.enabled = false;
+            Set(fields, throwing ? "throwableIcon" : "supplyIcon", icon);
+            TMP_Text label = Text("Label", slot, font, string.Empty, 21, TextAlignmentOptions.Center);
+            label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(.5f, 0);
+            label.rectTransform.pivot = new Vector2(.5f, 1);
+            label.rectTransform.anchoredPosition = new Vector2(0, 3);
+            label.rectTransform.sizeDelta = new Vector2(164, 50);
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 17; label.fontSizeMax = 21;
+            Shadow(label);
+            Set(fields, throwing ? "throwableText" : "supplyText", label);
         }
 
         private static RectTransform Rect(string name, Transform parent)
@@ -234,26 +323,13 @@ namespace Zelda.Editor.BattleRoyaleUI
             return label;
         }
 
-        private static TMP_Text Slot(string name, Transform parent, TMP_FontAsset font, string value, out UnityEngine.UI.Button button)
-        {
-            button = Button(name, parent, font, value);
-            button.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 70f;
-            if (name == "Weapon")
-            {
-                button.interactable = false;
-                button.GetComponent<UnityEngine.UI.Image>().raycastTarget = false;
-            }
-            return button.GetComponentInChildren<TMP_Text>();
-        }
-
         private static UnityEngine.UI.Button Button(string name, Transform parent, TMP_FontAsset font, string value)
         {
             RectTransform rect = Rect(name, parent);
             var image = rect.gameObject.AddComponent<UnityEngine.UI.Image>();
-            image.color = new Color(.86f, .94f, .9f, .06f);
+            image.color = new Color32(74, 85, 73, 246);
             image.raycastTarget = true;
-            var button = name == "Throwable" ? rect.gameObject.AddComponent<MobilePressButton>()
-                : rect.gameObject.AddComponent<UnityEngine.UI.Button>();
+            var button = rect.gameObject.AddComponent<UnityEngine.UI.Button>();
             var size = rect.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
             size.preferredHeight = 56f;
             size.flexibleWidth = 1f;

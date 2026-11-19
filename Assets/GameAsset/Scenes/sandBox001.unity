@@ -337,6 +337,7 @@ MonoBehaviour:
   panel: {fileID: 197487797}
   returnButton: {fileID: 205623971}
   statusText: {fileID: 249089929}
+  matchHud: {fileID: 0}
 --- !u!114 &29333197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -733,6 +734,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -769,7 +772,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -780,21 +782,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -802,6 +800,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -838,7 +838,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -849,21 +848,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &103689531
@@ -1240,6 +1235,12 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &197487797
 GameObject:
   m_ObjectHideFlags: 0
@@ -1318,13 +1319,13 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.95, g: 0.97, b: 0.95, a: 0.55}
-    m_HighlightedColor: {r: 0.95, g: 0.97, b: 0.95, a: 0.9}
-    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_SelectedColor: {r: 0.95, g: 0.97, b: 0.95, a: 0.9}
-    m_DisabledColor: {r: 0.95, g: 0.97, b: 0.95, a: 0.2}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.81960785, b: 0.7254902, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.12
+    m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -1337,7 +1338,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 0
-  m_TargetGraphic: {fileID: 982114286}
+  m_TargetGraphic: {fileID: 205623973}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
@@ -1357,11 +1358,11 @@ RectTransform:
   - {fileID: 982114288}
   m_Father: {fileID: 197487798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -32}
-  m_SizeDelta: {x: 184, y: 64}
-  m_Pivot: {x: 0.5, y: 1}
+  m_AnchorMin: {x: 0.06, y: 1}
+  m_AnchorMax: {x: 0.06, y: 1}
+  m_AnchoredPosition: {x: 0, y: -107}
+  m_SizeDelta: {x: 155, y: 56}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &205623973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1375,7 +1376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_Color: {r: 0.20392157, g: 0.24313726, b: 0.21176471, a: 0.84705883}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1400,12 +1401,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 205623970}
   m_CullTransparentMesh: 1
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &206919269
 GameObject:
   m_ObjectHideFlags: 0
@@ -1477,6 +1472,12 @@ MonoBehaviour:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/ScrollWheel
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_ActionId: 0489e84a-4833-4c40-bfae-cea84b696689
 --- !u!1 &249089928
 GameObject:
   m_ObjectHideFlags: 0
@@ -1488,6 +1489,7 @@ GameObject:
   - component: {fileID: 249089931}
   - component: {fileID: 249089930}
   - component: {fileID: 249089929}
+  - component: {fileID: 249089932}
   m_Layer: 5
   m_Name: BattleStatus
   m_TagString: Untagged
@@ -1525,7 +1527,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.95, g: 0.97, b: 0.95, a: 0.9}
+  m_fontColor: {r: 1, g: 0.972549, b: 0.89411765, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1550,7 +1552,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1559,9 +1561,9 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 3
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -1613,15 +1615,24 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -110}
-  m_SizeDelta: {x: 620, y: 56}
+  m_AnchoredPosition: {x: 0, y: -32}
+  m_SizeDelta: {x: 550, y: 46}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &249089932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249089928}
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
-  m_Name: UI/ScrollWheel
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
-  m_Asset: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  m_ActionId: 0489e84a-4833-4c40-bfae-cea84b696689
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0.1254902, g: 0.16078432, b: 0.12941177, a: 0.8}
+  m_EffectDistance: {x: 1.5, y: -1.5}
+  m_UseGraphicAlpha: 1
 --- !u!114 &258237609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2116,6 +2127,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -2152,7 +2165,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -2163,21 +2175,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2185,6 +2193,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -2221,7 +2231,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -2232,21 +2241,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &488154530
@@ -2363,6 +2368,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -2399,7 +2406,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -2410,21 +2416,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2432,6 +2434,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -2468,7 +2472,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -2479,21 +2482,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &583790709
@@ -2683,6 +2682,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -2719,7 +2720,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -2730,21 +2730,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -2752,6 +2748,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -2788,7 +2786,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -2799,21 +2796,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &619087064
@@ -3113,6 +3106,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -3149,7 +3144,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -3160,21 +3154,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3182,6 +3172,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -3218,7 +3210,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -3229,21 +3220,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1001 &658841169
@@ -3591,6 +3578,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -3627,7 +3616,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -3638,21 +3626,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3660,6 +3644,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -3696,7 +3682,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -3707,21 +3692,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &793727867
@@ -3838,6 +3819,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -3874,7 +3857,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -3885,21 +3867,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -3907,6 +3885,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -3943,7 +3923,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -3954,21 +3933,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &869283510
@@ -4085,6 +4060,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -4121,7 +4098,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -4132,21 +4108,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -4154,6 +4126,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -4190,7 +4164,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -4201,21 +4174,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!114 &877504727
@@ -4346,6 +4315,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -4382,7 +4353,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -4393,21 +4363,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -4415,6 +4381,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -4425,6 +4393,55 @@ MonoBehaviour:
         PrefabKey: 
       Hurtbox:
         Bodies: []
+      BoxCollider:
+        Enabled: 1
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 0
+        CenterZRaw: 0
+        SizeXRaw: 3006477056
+        SizeYRaw: 9448928256
+        SizeZRaw: 3006477056
+        RotationXRaw: 0
+        RotationYRaw: 0
+        RotationZRaw: 0
+        RotationWRaw: 4294967296
+      CapsuleCollider:
+        Categories: 1
+        CenterXRaw: 0
+        CenterYRaw: 4294967296
+        CenterZRaw: 0
+        RadiusRaw: 1288490188
+        HeightRaw: 8589934592
+      CharacterController:
+        CollisionMask: 1
+        SkinWidthRaw: 85899345
+        StepOffsetRaw: 1073741824
+        SlopeLimitCosRaw: 3037000500
+        GroundProbeDistanceRaw: 343597383
+      PlayerSkills:
+        AutoSheathSpeedRaw: 15907270374
+        MoveInputThresholdRaw: 0
+        LandingPredictionTimeRaw: 0
+        LandingPredictionRadiusRaw: 0
+      CombatState:
+        MaxHealthRaw: 429496729600
+        MaxStaminaRaw: 429496729600
+        StaminaRecoveryPerSecondRaw: 85899345920
+        StaminaRecoveryDelayTicks: 64
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
+        FaceSource: 0
+        DeathAudioKey: 
+      Inventory:
+        ReachRaw: 10737418240
+        VerticalReachRaw: 6442450944
+      Item:
+        ItemKey: 
+  drawGizmos: 1
+  visual: {fileID: 0}
 --- !u!1 &982114285
 GameObject:
   m_ObjectHideFlags: 0
@@ -4473,7 +4490,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 1, g: 0.972549, b: 0.89411765, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4490,8 +4507,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 23
+  m_fontSizeBase: 23
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4507,9 +4524,9 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 3
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -4564,60 +4581,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
-      BoxCollider:
-        Enabled: 1
-        Categories: 1
-        CenterXRaw: 0
-        CenterYRaw: 0
-        CenterZRaw: 0
-        SizeXRaw: 3006477056
-        SizeYRaw: 9448928256
-        SizeZRaw: 3006477056
-        RotationXRaw: 0
-        RotationYRaw: 0
-        RotationZRaw: 0
-        RotationWRaw: 4294967296
-      CapsuleCollider:
-        Categories: 1
-        CenterXRaw: 0
-        CenterYRaw: 4294967296
-        CenterZRaw: 0
-        RadiusRaw: 1288490188
-        HeightRaw: 8589934592
-      CharacterController:
-        CollisionMask: 1
-        SkinWidthRaw: 85899345
-        StepOffsetRaw: 1073741824
-        SlopeLimitCosRaw: 3037000500
-        GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
-      PlayerSkills:
-        AutoSheathSpeedRaw: 15907270374
-        MoveInputThresholdRaw: 0
-        LandingPredictionTimeRaw: 0
-        LandingPredictionRadiusRaw: 0
-      CombatState:
-        MaxHealthRaw: 429496729600
-        MaxStaminaRaw: 429496729600
-        StaminaRecoveryPerSecondRaw: 85899345920
-        StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
-        FaceSource: 0
-        DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
-        ReachRaw: 10737418240
-        VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
-  drawGizmos: 1
-  visual: {fileID: 0}
 --- !u!114 &1005013758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4957,6 +4920,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -4993,7 +4958,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -5004,21 +4968,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -5026,6 +4986,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -5062,7 +5024,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -5073,21 +5034,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1314006654
@@ -5204,6 +5161,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -5240,7 +5199,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -5251,21 +5209,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -5273,6 +5227,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -5309,7 +5265,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -5320,21 +5275,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1399499981
@@ -5832,6 +5783,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -5868,7 +5821,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -5879,21 +5831,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -5901,6 +5849,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -5937,7 +5887,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -5948,21 +5897,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1457741343
@@ -6079,6 +6024,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -6115,7 +6062,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -6126,21 +6072,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -6148,6 +6090,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -6184,7 +6128,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -6195,21 +6138,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1521493276
@@ -6636,6 +6575,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -6672,7 +6613,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -6683,21 +6623,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -6705,6 +6641,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -6741,7 +6679,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -6752,21 +6689,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!114 &1647660415
@@ -7124,6 +7057,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -7160,7 +7095,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -7171,21 +7105,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -7193,6 +7123,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -7229,7 +7161,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -7240,21 +7171,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1819187044
@@ -7737,6 +7664,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -7773,7 +7702,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -7784,21 +7712,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -7806,6 +7730,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -7842,7 +7768,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -7853,21 +7778,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &1881248598
@@ -8167,6 +8088,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -8203,7 +8126,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -8214,21 +8136,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
     - Type: BoxColliderComp
       Movement:
         SpeedRaw: 21474836480
@@ -8236,6 +8154,8 @@ MonoBehaviour:
         Movement:
           WalkSpeedRaw: 6764779649
           RunSpeedRaw: 23860912003
+          RunStaminaPerSecondRaw: 1288490188800
+          RunJumpStaminaPerSecondRaw: 1288490188800
           AccelerationRaw: 51539607552
           BrakingRaw: 77309411328
           ReversalAccelerationRaw: 94489280512
@@ -8272,7 +8192,6 @@ MonoBehaviour:
         StepOffsetRaw: 1073741824
         SlopeLimitCosRaw: 3037000500
         GroundProbeDistanceRaw: 343597383
-      SkillGraphKey: 
       PlayerSkills:
         AutoSheathSpeedRaw: 15907270374
         MoveInputThresholdRaw: 0
@@ -8283,21 +8202,17 @@ MonoBehaviour:
         MaxStaminaRaw: 429496729600
         StaminaRecoveryPerSecondRaw: 85899345920
         StaminaRecoveryDelayTicks: 64
-        NodeKey: 
-        LaunchNodeKey: 
+        StaminaEmptyRecoveryDelayTicks: 64
+        HitSkillKey: 
+        LaunchSkillKey: 
+        GetUpSkillKey: 
         FaceSource: 0
         DeathAudioKey: 
-      Weapon:
-        InitialWeapon:
-          Key: 
-          Kind: 0
-          PrefabKey: 
+      Inventory:
         ReachRaw: 10737418240
         VerticalReachRaw: 6442450944
-      WeaponPickup:
-        Key: 
-        Kind: 0
-        PrefabKey: 
+      Item:
+        ItemKey: 
   drawGizmos: 1
   visual: {fileID: 0}
 --- !u!1 &2091806827
@@ -8608,7 +8523,6 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
-  - {fileID: 29333200}
     - target: {fileID: 9063575644713449659, guid: 5c5780b618f544117b3e526893059346, type: 3}
       propertyPath: m_AnchorMin.y
       value: 0
@@ -8711,3 +8625,4 @@ SceneRoots:
   - {fileID: 2091806830}
   - {fileID: 583790712}
   - {fileID: 658841169}
+  - {fileID: 29333200}
