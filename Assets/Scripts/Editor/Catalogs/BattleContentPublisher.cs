@@ -2,7 +2,6 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using UnityEditor;
 using UnityEngine;
@@ -36,16 +35,8 @@ namespace Zelda.Editor.Catalogs
         public static async Task<string> PublishAsync(BuildTarget target, string packageDirectory)
         {
             string platform = PlatformName(target) ?? throw new NotSupportedException($"客户端不支持目标平台 {target}。");
-            string channel = ClientContent.UpdateChannel;
-            string buildGuidFile = Path.Combine(packageDirectory, BattleContentReleaseBuild.AotBuildGuidFile);
-            if (File.Exists(buildGuidFile))
-            {
-                string buildGuid = File.ReadAllText(buildGuidFile);
-                if (target != BuildTarget.Android || !Regex.IsMatch(buildGuid, @"\A[0-9a-f]{32}\z"))
-                    throw new InvalidDataException("资源构建的 APK 标识无效。");
-                channel = ClientContent.AndroidAotChannelPrefix + buildGuid;
-            }
-            else
+            string remoteDirectory = $"{BaseDirectory}/{platform}";
+            if (target != BuildTarget.Android)
             {
                 const string package = BattleContentReleaseBuild.PackageName;
                 string version = File.ReadAllText(Path.Combine(packageDirectory, YooAssetConfiguration.GetPackageVersionFileName(package))).Trim();
@@ -53,10 +44,10 @@ namespace Zelda.Editor.Catalogs
                     throw new InvalidDataException("资源版本号无效。");
                 string reportPath = Path.Combine(packageDirectory, YooAssetConfiguration.GetBuildReportFileName(package, version));
                 var report = BuildReport.Deserialize(File.ReadAllText(reportPath));
-                if (report.AssetInfos.Exists(asset => asset.AssetPath == "Assets/Resources/ActorPrefabs.asset"))
-                    channel = "v2";
+                string directory = report.AssetInfos.Exists(asset => asset.AssetPath == "Assets/Resources/ActorPrefabs.asset")
+                    ? "v2" : ClientContent.NonAndroidUpdateDirectory;
+                remoteDirectory += "/" + directory;
             }
-            string remoteDirectory = $"{BaseDirectory}/{platform}/{channel}";
             string toolsDirectory = Path.GetFullPath(Path.Combine(Application.dataPath, "../ProjectSettings/ContentPackages"));
             var startInfo = new ProcessStartInfo
             {

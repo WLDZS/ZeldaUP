@@ -8,6 +8,8 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 using YooAsset;
+using YooAsset.Editor;
+using Zelda.Client;
 
 namespace Zelda.Editor.Catalogs
 {
@@ -118,7 +120,7 @@ namespace Zelda.Editor.Catalogs
             var choices = new List<string>();
             try
             {
-                if (Directory.Exists(packageRoot)) choices = FindBuiltVersions(packageRoot);
+                if (Directory.Exists(packageRoot)) choices = FindBuiltVersions(packageRoot, target);
             }
             catch (Exception error)
             {
@@ -130,7 +132,7 @@ namespace Zelda.Editor.Catalogs
             UpdateControls();
         }
 
-        private static List<string> FindBuiltVersions(string root)
+        private static List<string> FindBuiltVersions(string root, BuildTarget target)
         {
             const string package = BattleContentReleaseBuild.PackageName;
             string versionFile = YooAssetConfiguration.GetPackageVersionFileName(package);
@@ -141,11 +143,22 @@ namespace Zelda.Editor.Catalogs
                     && File.Exists(Path.Combine(output.Pointer.DirectoryName, YooAssetConfiguration.GetBuildReportFileName(package, output.Version)))
                     && File.Exists(Path.Combine(output.Pointer.DirectoryName, YooAssetConfiguration.GetPackageHashFileName(package, output.Version)))
                     && File.Exists(Path.Combine(output.Pointer.DirectoryName, YooAssetConfiguration.GetManifestBinaryFileName(package, output.Version)))
-                    && File.ReadAllText(output.Pointer.FullName).Trim() == output.Version)
+                    && File.ReadAllText(output.Pointer.FullName).Trim() == output.Version
+                    && (target != BuildTarget.Android || HasAndroidMetadata(output.Pointer.DirectoryName, output.Version)))
                 .OrderByDescending(output => output.Pointer.LastWriteTimeUtc)
                 .ThenByDescending(output => output.Version, StringComparer.Ordinal)
                 .Select(output => output.Version)
                 .ToList();
+        }
+
+        private static bool HasAndroidMetadata(string directory, string version)
+        {
+            if (File.Exists(Path.Combine(directory, "AotBuildGuid.txt"))) return false;
+            string reportName = YooAssetConfiguration.GetBuildReportFileName(BattleContentReleaseBuild.PackageName, version);
+            var report = BuildReport.Deserialize(File.ReadAllText(Path.Combine(directory, reportName)));
+            return report.AssetInfos.Exists(asset =>
+                asset.AssetPath.StartsWith(ClientContent.AotMetadataAssetDirectory, StringComparison.Ordinal) &&
+                asset.AssetPath.EndsWith(".dll.bytes", StringComparison.OrdinalIgnoreCase));
         }
 
         private string NewVersion()

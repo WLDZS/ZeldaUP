@@ -15,8 +15,7 @@ namespace Zelda.Client
     public sealed class ClientContent : IDisposable
     {
         private const string PackageName = "BattleContent";
-        public const string UpdateChannel = "v4";
-        public const string AndroidAotChannelPrefix = "v3-";
+        public const string NonAndroidUpdateDirectory = "v4";
         public const string BootScenePath = "Assets/GameAsset/Scenes/Boot.unity";
         public const string LoginScenePath = "Assets/GameAsset/Scenes/Login.unity";
         public const string LobbyScenePath = "Assets/GameAsset/Scenes/Lobby.unity";
@@ -27,19 +26,11 @@ namespace Zelda.Client
         public const string HotUpdateAssetPath = "Assets/GameAsset/HotUpdate/" + HotUpdateAssemblyName + ".dll.bytes";
         public const string AotMetadataResourcesPath = "HybridCLR/AotMetadata";
         public const string AotMetadataAssetDirectory = "Assets/GameAsset/AotMetadata/";
-        public const string AotBuildGuidAssetPath = AotMetadataAssetDirectory + "BuildGuid.txt";
         private const string ConfigPath = ConfigAssetDirectory + "/";
 
         public ResourcePackage Package { get; private set; }
         public IReadOnlyDictionary<string, string> Configs { get; private set; }
         public string ConfigHash { get; private set; }
-
-        public static string NormalizeBuildGuid(string buildGuid)
-        {
-            if (!Guid.TryParse(buildGuid, out Guid guid) || guid == Guid.Empty)
-                throw new InvalidDataException($"APK 构建标识无效：{buildGuid}。");
-            return guid.ToString("N");
-        }
 
         public async UniTask PrepareAsync(string baseUrl, int timeout, HotUpdateView view, CancellationToken token)
         {
@@ -70,14 +61,10 @@ namespace Zelda.Client
                         RuntimePlatform.LinuxPlayer => "linux",
                         _ => throw new PlatformNotSupportedException(Application.platform.ToString())
                     };
-                    string channel = Application.platform == RuntimePlatform.Android
-                        ? AndroidAotChannelPrefix + NormalizeBuildGuid(Application.buildGUID)
-                        : UpdateChannel;
-                    var remote = new RemoteService($"{baseUrl.TrimEnd('/')}/updates/{platform}/{channel}");
-                    string cacheRoot = Application.platform == RuntimePlatform.Android
-                        ? Path.Combine(Application.persistentDataPath, PackageName, channel)
-                        : null;
-                    var cache = FileSystemParameters.CreateDefaultSandboxFileSystemParameters(remote, cacheRoot);
+                    string directory = Application.platform == RuntimePlatform.Android
+                        ? platform : $"{platform}/{NonAndroidUpdateDirectory}";
+                    var remote = new RemoteService($"{baseUrl.TrimEnd('/')}/updates/{directory}");
+                    var cache = FileSystemParameters.CreateDefaultSandboxFileSystemParameters(remote);
                     cache.AddParameter(EFileSystemParameter.DownloadWatchdogTimeout, timeout);
                     options = new HostPlayModeOptions { CacheFileSystemParameters = cache };
                 }
@@ -97,8 +84,6 @@ namespace Zelda.Client
                 if (!Package.GetAssetInfo(path).IsValid) throw new InvalidDataException($"资源清单缺少 {path}。");
             if (!Application.isEditor && !Package.GetAssetInfo(HotUpdateAssetPath).IsValid)
                 throw new InvalidDataException($"资源清单缺少热更程序集 {HotUpdateAssemblyName}。");
-            if (Application.platform == RuntimePlatform.Android && !Package.GetAssetInfo(AotBuildGuidAssetPath).IsValid)
-                throw new InvalidDataException("资源清单缺少当前 APK 对应的 AOT 元数据标识。");
 
             var downloader = Package.CreateResourceDownloader(new ResourceDownloaderOptions(4, 2));
             if (downloader.TotalDownloadCount > 0)

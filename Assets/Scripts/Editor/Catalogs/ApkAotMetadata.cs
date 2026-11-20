@@ -87,7 +87,7 @@ namespace Zelda.Editor.Catalogs
             Debug.Log($"已归档当前 APK 的 {assemblies.Length} 个 AOT 程序集。{archive}");
         }
 
-        internal static (string Directory, string BuildGuid) GetLatest()
+        internal static string GetLatestDirectory()
         {
             if (File.Exists(LatestMarker)
                 && Guid.TryParseExact(File.ReadAllText(LatestMarker).Trim(), "N", out Guid guid)
@@ -98,7 +98,7 @@ namespace Zelda.Editor.Catalogs
                 string catalogPathFile = Path.Combine(archive, CatalogPathFile);
                 if (File.Exists(catalogPathFile) && File.ReadAllText(catalogPathFile) == ClientContent.CatalogPath &&
                     Directory.GetFiles(archive, "*.dll").Length > 0)
-                    return (archive, buildGuid);
+                    return archive;
             }
 
             throw new BuildFailedException("没有与当前资源目录匹配的 Android APK AOT 存档。请先在 Build Profiles 中只勾选 Boot 并构建 IL2CPP APK。");

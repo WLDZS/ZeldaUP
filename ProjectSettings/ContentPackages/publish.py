@@ -154,21 +154,20 @@ def validate_package(platform, directory):
         or dll_assets != {HOT_UPDATE_DLL}
         or list(assets.values()).count(assets[HOT_UPDATE_DLL]) != 1):
         raise ValueError("构建报告缺少首包所需资源，或未包含唯一的 HotUpdate.dll.bytes。")
-    build_guid_path = directory / AOT_BUILD_GUID_FILE
-    if aot_assets or build_guid_path.exists():
-        build_guid = regular_file(directory, AOT_BUILD_GUID_FILE).read_text(encoding="ascii")
-        if platform != "android" or not re.fullmatch(r"[0-9a-f]{32}", build_guid):
-            raise ValueError("资源构建的 APK 标识无效。")
-        if (AOT_MARKER not in aot_assets or len(aot_assets) < 2
-            or any(not re.fullmatch(r"[^/]+\.dll\.bytes", path[len(AOT_FOLDER):])
-                   for path in aot_assets - {AOT_MARKER})
-            or {path for path, bundle in assets.items() if bundle == assets[AOT_MARKER]} != aot_assets):
-            raise ValueError("构建报告缺少 APK 标识、AOT 元数据或对应的独立 Bundle。")
-        channel = "v3-" + build_guid
+    legacy_aot = AOT_MARKER in aot_assets or (directory / AOT_BUILD_GUID_FILE).exists()
+    if platform == "android":
+        if layouts[0] != "v4" or legacy_aot or not aot_assets:
+            raise ValueError("该 Android 资源包为旧构建或缺少 AOT 补充元数据，请用当前工具重新构建。")
+        if any(not re.fullmatch(r"[^/]+\.dll\.bytes", path[len(AOT_FOLDER):]) for path in aot_assets):
+            raise ValueError("构建报告包含无效的 Android AOT 元数据。")
+        metadata_bundle = assets[next(iter(aot_assets))]
+        if {path for path, bundle in assets.items() if bundle == metadata_bundle} != aot_assets:
+            raise ValueError("AOT 元数据必须在同一个独立 Bundle 里。")
+        destination = PurePosixPath(platform)
     else:
-        channel = layouts[0]
-        if platform == "android" and channel == "v4":
-            raise ValueError("新版 Android 资源包需要配套的 APK AOT 元数据。")
+        if aot_assets or legacy_aot:
+            raise ValueError("非 Android 资源包包含 Android AOT 补充元数据。")
+        destination = PurePosixPath(platform, layouts[0])
     bundle_files = {}
     bundle_records = {}
     for bundle in report_bundles:
@@ -197,7 +196,7 @@ def validate_package(platform, directory):
         raise ValueError(f"发布文件列表不匹配。缺少 {sorted(expected - actual)}，多出 {sorted(actual - expected)}。")
     for name, info in bundle_files.items():
         hashes[name] = bundle_sha256(regular_file(directory, name), *info)
-    return version, hashes, channel
+    return version, hashes, destination
 
 
 def add_file(archive, name, size, stream):
@@ -240,12 +239,11 @@ def main():
     try:
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.ssh_alias):
             raise ValueError("SSH 别名无效。")
-        if (not re.fullmatch(r"(/[A-Za-z0-9][A-Za-z0-9._-]*)+", args.remote_directory)
-            or PurePosixPath(args.remote_directory).parent.name != args.platform):
-            raise ValueError("远端发布目录与目标平台不一致。")
-        version, hashes, channel = validate_package(args.platform, args.package_directory)
-        if PurePosixPath(args.remote_directory).name != channel:
-            raise ValueError("远端目录与资源包对应的 APK 不匹配。")
+        if not re.fullmatch(r"(/[A-Za-z0-9][A-Za-z0-9._-]*)+", args.remote_directory):
+            raise ValueError("远端发布目录无效。")
+        version, hashes, destination = validate_package(args.platform, args.package_directory)
+        if PurePosixPath(args.remote_directory).parts[-len(destination.parts):] != destination.parts:
+            raise ValueError("远端目录与该资源包的更新目录不匹配。")
         print(f"已校验 {args.platform} {version} 的 {len(hashes)} 个发布文件，正在上传。", flush=True)
         publish(args.platform, args.package_directory, args.ssh_alias, args.remote_directory, hashes)
         print(f"已发布 {args.platform} {version}。", flush=True)

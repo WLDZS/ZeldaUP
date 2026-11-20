@@ -3,7 +3,7 @@
 | 交付内容 | 包含内容 |
 | --- | --- |
 | Android APK | Boot 场景、下载界面、AOT 代码、项目输入和渲染配置 |
-| BattleContent | 登录、大厅和正式战斗场景、依赖资源、`ActorPrefabs.asset`、共享 JSON 和一份 `HotUpdate.dll.bytes`。Android 构建额外包含对应 APK 的 AOT 补充元数据 |
+| BattleContent | 登录、大厅和正式战斗场景、依赖资源、`ActorPrefabs.asset`、共享 JSON 和一份 `HotUpdate.dll.bytes`。Android 构建还包含客户端从服务器下载的 AOT 补充元数据 |
 
 `Zelda.AOT` 启动 Boot，`Zelda.AOT.Content` 下载并验证资源和配置。Player 加载补充元数据后，从 `BattleContent` 加载一份 `HotUpdate.dll`，再调用 `ClientBootstrap.StartAsync` 进入登录。大厅、房间和战斗客户端代码统一编进 `HotUpdate`，源码仍按 `Lobby` 和 `Battle` 目录组织。`Zelda.Simulation` 由首包和战斗服分别编译，HotUpdate 调用其中的模拟和协议接口。
 
@@ -16,10 +16,10 @@
 | 按钮 | 操作 |
 | --- | --- |
 | 构建 | 校验共享配置，更新预制体目录并编译当前平台的发布版 DLL。Android 使用最近一次 Boot APK 对应的裁剪后 DLL，自动挑选所需元数据并写到 `Assets/GameAsset/AotMetadata`。YooAsset 将它们与其他资源一起构建到 `Bundles/<平台>/BattleContent/<版本>/` |
-| 发布 | 上传「已有构建版本」中选中的产物。带 AOT 元数据的 Android 版本发布到与该 APK 对应的目录 |
+| 发布 | 上传「已有构建版本」中选中的产物。Android 列表显示包含 AOT 补充元数据、可用于现行发布流程的构建 |
 | 构建并部署 | 构建新版本，成功后将本次输出发布到窗口显示的服务器目录。若上传失败，可在「已有构建版本」中选中同一版本重新发布 |
 
-发布使用 Python 3 和 SSH 别名 `aliyun`。带元数据的 Android 构建发布到 `/home/gameserver/zelda-content/android/v3-<APK 构建 GUID>/`，客户端从对应的 `/updates/android/v3-<APK 构建 GUID>/` 下载。其他平台的新目录产物使用 `v4`，原 `v2` 产物继续使用其对应的目录。上传并校验 Bundle 和清单之后才切换 `BattleContent.version`。窗口在发布成功后显示本次实际目录。
+发布使用 Python 3 和 SSH 别名 `aliyun`。Android 资源发布到 `/home/gameserver/zelda-content/android/`，Boot 从 `/updates/android/BattleContent.version` 获取当前资源版本，并按对应清单下载资源和 AOT 元数据。发布工具先上传并校验 Bundle 和清单，最后更新版本文件。Android 下载缓存使用 YooAsset 默认目录。
 
 ### 手动使用官方菜单
 
@@ -38,7 +38,9 @@
 
 1. 把资源包产物的 `link.xml` 放到 `Assets` 下，保留远端资源会使用的类型。预制体清单、受击闪白材质和共享 JSON 已由 `BattleContent` 收集，首包构建无需暂存这些资产。
 2. 在 Unity 的 `Build Profiles` 中只启用 `Boot.unity`，关闭 `Development Build`，执行 `HybridCLR → Generate → All` 生成首包需要的代码，再点 Unity 的 `Build` 构建 IL2CPP APK。APK 构建回调自动保存本次裁剪后的程序集到 `Build/AotMetadata/Android/<APK 构建 GUID>/`。 [HybridCLR 官方打包流程](https://www.hybridclr.cn/docs/basic/buildpipeline)
-3. 打开「资源构建与发布」。工具根据 APK 存档生成 YooAsset 可收集的元数据资产。发布后，Android Boot 会先下载并补载元数据，再加载 `HotUpdate.dll`。以后只改热更代码时，可用同一个 APK 继续构建和发布。
+3. 打开「资源构建与发布」。工具根据 APK 存档生成 YooAsset 可收集的元数据资产。发布后，Android Boot 会先下载并补载元数据，再加载 `HotUpdate.dll`。日常热更复用已发 APK 的 AOT 元数据。工具默认取最近一次构建的存档，发布前确认它对应线上客户端的 AOT 代码。 [HybridCLR 补充元数据说明](https://www.hybridclr.cn/docs/basic/aotgeneric#获得补充元数据dll)
+
+切换到 `/updates/android/` 需要构建并安装包含新版 Boot 的 APK。首次安装测试前，先通过「构建并部署」发布配套资源。
 
 2026-11-20 在小米 13（Android 16）上确认 Unity 6000.3.28f1 会在 `DrawSplashScreenBackground` 原生绘制阶段闪退。工程已关闭 Unity 启动画面。只含 Boot 的新 APK 在同一台手机上成功进入资源检查。
 

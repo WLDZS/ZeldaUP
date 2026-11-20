@@ -88,15 +88,6 @@ namespace Zelda.Client
 
         private void LoadDownloadedAotMetadata()
         {
-            using AssetHandle guidHandle = content.Package.LoadAssetSync<TextAsset>(ClientContent.AotBuildGuidAssetPath);
-            var marker = guidHandle.GetAssetObject<TextAsset>();
-            if (guidHandle.Status != EOperationStatus.Succeeded || marker == null)
-                throw new InvalidDataException($"读取 AOT 元数据的 APK 构建标识失败。{guidHandle.Error}");
-            string buildGuid = ClientContent.NormalizeBuildGuid(Application.buildGUID);
-            string downloadedGuid = marker.text.Trim();
-            if (!string.Equals(downloadedGuid, buildGuid, StringComparison.Ordinal))
-                throw new InvalidDataException($"下载的 AOT 元数据与当前 APK 不匹配。当前：{buildGuid}，下载：{downloadedGuid}。");
-
             int loaded = 0;
             foreach (AssetInfo info in content.Package.GetAllAssetInfos())
             {
@@ -113,8 +104,8 @@ namespace Zelda.Client
                 loaded++;
             }
             if (loaded == 0)
-                throw new InvalidDataException($"资源包缺少 APK {buildGuid} 的 AOT 元数据文件。");
-            Debug.Log($"已补充 APK {buildGuid} 的 AOT 元数据，共 {loaded} 份。");
+                throw new InvalidDataException("资源包缺少 AOT 补充元数据文件。");
+            Debug.Log($"已加载远端 AOT 补充元数据，共 {loaded} 份。");
         }
 
         private static void LoadAotMetadata(TextAsset asset)

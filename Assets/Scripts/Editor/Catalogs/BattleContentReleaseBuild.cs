@@ -16,7 +16,7 @@ namespace Zelda.Editor.Catalogs
     public static class BattleContentReleaseBuild
     {
         internal const string PackageName = "BattleContent";
-        internal const string AotBuildGuidFile = "AotBuildGuid.txt";
+        private const string LegacyMetadataMarker = "BuildGuid.txt";
 
         public static string GetPackageRoot(BuildTarget target) =>
             Path.Combine(BundleBuilderHelper.GetDefaultBuildOutputRoot(), target.ToString(), PackageName);
@@ -35,7 +35,7 @@ namespace Zelda.Editor.Catalogs
             if (EditorSceneUtility.HasDirtyScenes())
                 throw new BuildFailedException("当前有未保存的场景。请先保存要构建的场景，或选择已有版本进行发布。");
 
-            var apk = target == BuildTarget.Android ? ApkAotMetadata.GetLatest() : default;
+            string aotArchive = target == BuildTarget.Android ? ApkAotMetadata.GetLatestDirectory() : null;
             var metadataGroup = BundleCollectorSettingData.Setting.Packages.Single(package => package.PackageName == PackageName)
                 .Groups.Single(group => group.GroupName == "AotMetadata");
             string previousMetadataRule = metadataGroup.ActiveRuleName;
@@ -78,14 +78,14 @@ namespace Zelda.Editor.Catalogs
                 if (!File.Exists(compiledDll) || AssemblyName.GetAssemblyName(compiledDll).Name != ClientContent.HotUpdateAssemblyName)
                     throw new BuildFailedException($"目标平台编译未生成有效的 {ClientContent.HotUpdateAssemblyName}.dll。");
 
-                if (target == BuildTarget.Android)
+                if (aotArchive != null)
                 {
-                    string[] assemblies = BattleContentAotMetadata.SelectAssemblies(apk.Directory, workDirectory);
+                    string[] assemblies = BattleContentAotMetadata.SelectAssemblies(aotArchive, workDirectory);
                     Directory.CreateDirectory(previousMetadata);
                     foreach (string file in MetadataFiles(metadataDirectory))
                         File.Copy(file, Path.Combine(previousMetadata, Path.GetFileName(file)));
                     stagingMetadata = true;
-                    metadataPaths = StageMetadata(metadataDirectory, assemblies, apk.BuildGuid);
+                    metadataPaths = StageMetadata(metadataDirectory, assemblies);
                     metadataGroup.ActiveRuleName = nameof(EnableGroup);
                 }
                 else metadataGroup.ActiveRuleName = nameof(DisableGroup);
@@ -101,7 +101,6 @@ namespace Zelda.Editor.Catalogs
                 mayHaveCreatedOutput = result.FailedTask != nameof(TaskPrepare_SBP);
                 if (!result.Success) throw new BuildFailedException(result.ErrorInfo);
                 VerifyReport(outputDirectory, target, version, metadataPaths);
-                if (stagingMetadata) File.WriteAllText(Path.Combine(outputDirectory, AotBuildGuidFile), apk.BuildGuid);
 
                 built = true;
                 return outputDirectory;
@@ -147,11 +146,11 @@ namespace Zelda.Editor.Catalogs
                 string name = Path.GetFileName(file);
                 return name.EndsWith(".dll.bytes", StringComparison.OrdinalIgnoreCase)
                     || name.EndsWith(".dll.bytes.meta", StringComparison.OrdinalIgnoreCase)
-                    || name == Path.GetFileName(ClientContent.AotBuildGuidAssetPath)
-                    || name == Path.GetFileName(ClientContent.AotBuildGuidAssetPath) + ".meta";
+                    || name == LegacyMetadataMarker
+                    || name == LegacyMetadataMarker + ".meta";
             }).ToArray();
 
-        private static string[] StageMetadata(string directory, string[] assemblies, string buildGuid)
+        private static string[] StageMetadata(string directory, string[] assemblies)
         {
             string[] names = assemblies.Select(path => Path.GetFileName(path) + ".bytes").ToArray();
             foreach (string file in Directory.GetFiles(directory, "*.dll.bytes"))
@@ -163,10 +162,10 @@ namespace Zelda.Editor.Catalogs
 
             for (int index = 0; index < assemblies.Length; index++)
                 File.Copy(assemblies[index], Path.Combine(directory, names[index]), overwrite: true);
-            File.WriteAllText(Path.Combine(directory, Path.GetFileName(ClientContent.AotBuildGuidAssetPath)), buildGuid);
+            if (File.Exists(Path.Combine(directory, LegacyMetadataMarker)))
+                AssetDatabase.DeleteAsset(ClientContent.AotMetadataAssetDirectory + LegacyMetadataMarker);
 
-            string[] paths = names.Select(name => ClientContent.AotMetadataAssetDirectory + name)
-                .Append(ClientContent.AotBuildGuidAssetPath).ToArray();
+            string[] paths = names.Select(name => ClientContent.AotMetadataAssetDirectory + name).ToArray();
             foreach (string path in paths)
                 AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
             return paths;
