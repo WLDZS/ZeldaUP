@@ -185,8 +185,7 @@ Shader "Zelda/Original/Sandbox Surface"
                 #else
                     float4 shadowCoord = TransformWorldToShadowCoord(input.positionWS);
                 #endif
-                Light sun = GetMainLight(shadowCoord, input.positionWS,
-                    half4(1,1,1,1), true, false);
+                Light sun = GetMainLight(shadowCoord, input.positionWS, half4(1,1,1,1));
                 if (_ReceiveShadows < .5) sun.shadowAttenuation = 1;
                 float3 color = SourceFieldLighting(albedo.rgb, normal, viewDirection,
                     sun.direction, sun.shadowAttenuation, environment);
