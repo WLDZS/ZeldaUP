@@ -194,32 +194,58 @@ namespace Zelda.Editor.BattleRoyale
         {
             var source = JsonUtility.FromJson<ScenePhysicsConfig>(File.ReadAllText(
                 Path.Combine(ConfigBuildProcessor.ConfigDirectory, "Worlds/sandBox001.json")));
+            BoxColliderConfig ground = source.Boxes.Single(b => b.SizeXRaw >= 30 * Scale && b.SizeZRaw >= 30 * Scale && b.CenterYRaw < 0);
+            long sourceGroundTop = ground.CenterYRaw + ground.SizeYRaw / 2;
             var items = new List<SceneItemData>();
-            for (int i = 0; i < 10; i++) AddWeapon("MasterSwordIntact", Ring(17, i * 36));
-            string[] weapons = { "MasterSwordIntact", "BoulderBreaker", "LightscaleTrident", "BoulderBreaker",
-                "MasterSwordIntact", "LightscaleTrident", "BoulderBreaker", "LightscaleTrident" };
-            for (int i = 0; i < weapons.Length; i++) AddWeapon(weapons[i], Ring(9.5f, 22.5f + i * 45));
-            string[] supplies = { "RoastedMeat", "StaminaFood", "RoastedMeat", "RoastedMeat", "StaminaFood",
-                "RoastedMeat", "StaminaFood", "RoastedMeat" };
-            for (int i = 0; i < supplies.Length; i++) AddItem(supplies[i], Ring(19, 18 + i * 45));
-            for (int i = 0; i < 8; i++) AddItem(i % 2 == 0 ? "SmokeFruit" : "BombFlower", Ring(11, 30 + i * 45));
+
+            // 出生点各有一把基础剑，按出生点顺序记录其可拾取位置。
+            foreach (var (x, z) in new (float, float)[]
+            {
+                (-2.2f, 17.8f), (8.6f, 17.6f), (17.8f, 9f), (16.5f, -8.4f), (14.8f, -14.6f),
+                (2.8f, -17.3f), (-10.4f, -12.6f), (-18f, -3.2f), (-16f, 7.1f), (-14.9f, 15.4f)
+            }) AddWeapon("MasterSwordIntact", x, z);
+
+            // 替换武器沿中央通路分散，食物和投掷物分布到掩体周围及通路两侧。
+            AddWeapon("MasterSwordIntact", 2.7f, 10.7f);
+            AddWeapon("BoulderBreaker", 8.1f, 3.2f);
+            AddWeapon("LightscaleTrident", 5.9f, -7.1f);
+            AddWeapon("BoulderBreaker", 2.1f, -9.8f);
+            AddWeapon("MasterSwordIntact", -6.1f, -9.3f);
+            AddWeapon("LightscaleTrident", -8.5f, -1.1f);
+            AddWeapon("BoulderBreaker", -10.5f, 3.2f);
+            AddWeapon("LightscaleTrident", -4.3f, 7.7f);
+
+            AddItem("RoastedMeat", 4f, 16.6f);
+            AddItem("StaminaFood", 14.6f, 10.9f);
+            AddItem("RoastedMeat", 19.1f, -2.3f);
+            AddItem("RoastedMeat", 9.3f, -13.8f);
+            AddItem("StaminaFood", -3.1f, -12f);
+            AddItem("RoastedMeat", -15.1f, -8.7f);
+            AddItem("StaminaFood", -14.5f, 3f);
+            AddItem("RoastedMeat", -8.4f, 16.8f);
+            AddItem("SmokeFruit", 8.9f, 8.2f);
+            AddItem("BombFlower", 12.9f, -0.7f);
+            AddItem("SmokeFruit", 11.5f, -12.9f);
+            AddItem("BombFlower", 3.6f, -12.9f);
+            AddItem("SmokeFruit", -7.2f, -15.7f);
+            AddItem("BombFlower", -10.7f, -4.4f);
+            AddItem("SmokeFruit", -8f, 8.7f);
+            AddItem("BombFlower", -2f, 12f);
             return items.ToArray();
 
-            void AddWeapon(string key, Vector3 position)
+            void AddWeapon(string key, float x, float z)
             {
                 string actorKey = "Actors/WorldWeapon_" + key + ".json";
                 var pose = source.Items.Single(i => i.ActorConfigKey == actorKey);
-                BoxColliderConfig ground = source.Boxes.Single(b => b.SizeXRaw >= 30 * Scale && b.SizeZRaw >= 30 * Scale && b.CenterYRaw < 0);
-                long sourceGroundTop = ground.CenterYRaw + ground.SizeYRaw / 2;
-                items.Add(new SceneItemData { ActorConfigKey = actorKey, PositionXRaw = Raw(position.x),
-                    PositionYRaw = pose.PositionYRaw - sourceGroundTop, PositionZRaw = Raw(position.z),
+                items.Add(new SceneItemData { ActorConfigKey = actorKey, PositionXRaw = Raw(x),
+                    PositionYRaw = pose.PositionYRaw - sourceGroundTop, PositionZRaw = Raw(z),
                     RotationXRaw = pose.RotationXRaw, RotationYRaw = pose.RotationYRaw,
                     RotationZRaw = pose.RotationZRaw, RotationWRaw = pose.RotationWRaw });
             }
-            void AddItem(string key, Vector3 position) => items.Add(new SceneItemData
+            void AddItem(string key, float x, float z) => items.Add(new SceneItemData
             {
-                ActorConfigKey = "Actors/WorldItem_" + key + ".json", PositionXRaw = Raw(position.x),
-                PositionYRaw = Raw(0.02f), PositionZRaw = Raw(position.z)
+                ActorConfigKey = "Actors/WorldItem_" + key + ".json", PositionXRaw = Raw(x),
+                PositionYRaw = Raw(0.02f), PositionZRaw = Raw(z)
             });
         }
 

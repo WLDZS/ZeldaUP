@@ -85,6 +85,7 @@ internal sealed class SkillCuePlayback
         var valid = new HashSet<SkillCueId>();
         foreach (SkillCue cue in cues)
         {
+            if (cue.Kind == SkillCueKind.ProjectileImpact) continue;
             var id = new SkillCueId(cue);
             valid.Add(id);
             if (cue.Frame <= baseline) continue;
