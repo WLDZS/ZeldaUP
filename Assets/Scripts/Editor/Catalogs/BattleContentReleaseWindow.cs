@@ -138,6 +138,7 @@ namespace Zelda.Editor.Catalogs
                 .Where(directory => !string.Equals(directory.Name, "OutputCache", StringComparison.OrdinalIgnoreCase))
                 .Select(directory => (Version: directory.Name, Pointer: new FileInfo(Path.Combine(directory.FullName, versionFile))))
                 .Where(output => output.Pointer.Exists
+                    && File.Exists(Path.Combine(output.Pointer.DirectoryName, YooAssetConfiguration.GetBuildReportFileName(package, output.Version)))
                     && File.Exists(Path.Combine(output.Pointer.DirectoryName, YooAssetConfiguration.GetPackageHashFileName(package, output.Version)))
                     && File.Exists(Path.Combine(output.Pointer.DirectoryName, YooAssetConfiguration.GetManifestBinaryFileName(package, output.Version)))
                     && File.ReadAllText(output.Pointer.FullName).Trim() == output.Version)

@@ -12,6 +12,7 @@ namespace Zelda.Editor.Catalogs
 {
     internal sealed class ApkAotMetadata : BuildPlayerProcessor, IPostprocessBuildWithReport
     {
+        private const string CatalogPathFile = "CatalogPath.txt";
         private static string bootApkPath;
 
         private static string ArchiveRoot => Path.Combine(SettingsUtil.ProjectDir, "Build", "AotMetadata", "Android");
@@ -70,6 +71,7 @@ namespace Zelda.Editor.Catalogs
                     Directory.CreateDirectory(snapshot);
                     foreach (string assembly in assemblies)
                         File.Copy(assembly, Path.Combine(snapshot, Path.GetFileName(assembly)));
+                    File.WriteAllText(Path.Combine(snapshot, CatalogPathFile), ClientContent.CatalogPath);
                     Directory.Move(snapshot, archive);
                 }
 
@@ -93,11 +95,13 @@ namespace Zelda.Editor.Catalogs
             {
                 string buildGuid = guid.ToString("N");
                 string archive = Path.Combine(ArchiveRoot, buildGuid);
-                if (Directory.Exists(archive) && Directory.GetFiles(archive, "*.dll").Length > 0)
+                string catalogPathFile = Path.Combine(archive, CatalogPathFile);
+                if (File.Exists(catalogPathFile) && File.ReadAllText(catalogPathFile) == ClientContent.CatalogPath &&
+                    Directory.GetFiles(archive, "*.dll").Length > 0)
                     return (archive, buildGuid);
             }
 
-            throw new BuildFailedException("没有可发布的 Android APK AOT 元数据。请先在 Build Profiles 中只勾选 Boot 场景并构建 IL2CPP APK。");
+            throw new BuildFailedException("没有与当前资源目录匹配的 Android APK AOT 存档。请先在 Build Profiles 中只勾选 Boot 并构建 IL2CPP APK。");
         }
 
         private static bool HasBuildGuid(string apkPath, string buildGuid)

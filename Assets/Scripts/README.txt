@@ -285,7 +285,7 @@ Editor/：仅编辑器使用的工具。
   shared 包源码、package.json、.asmdef、csc.rsp 及全部 .meta/GUID 由 LockstepServer Git 管理；ZeldaUP Git 保存客户端代码、资源和 Packages/manifest.json、packages-lock.json。
   新机器将两仓库克隆为同一父目录下的 ZeldaUP、LockstepServer，检出配套版本后再打开 Unity；file 本地依赖不锁定服务器 Git 提交。
   共享源码只改 shared 一处并验证两端编译，不复制回 Assets 或 src；客户端设备采集仍位于 Hotfix/Battle/Input。
-  JSON 只维护 LockstepServer/shared/Resources/Configs 一处，由服务器 Git 管理；Unity 通过同一个本地包读取。
+  JSON 只维护 LockstepServer/shared/Configs 一处，由服务器 Git 管理；Unity 通过同一个本地包读取。
   Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks 各组内平铺 .json；GameClient 将八组及根目录 PhysicsLayers.json 一起加载并计算指纹，技能库和物理配置库在创建世界时注入。
   shared/Runtime/csc.rsp 与共享 asmdef 同目录，为该程序集的 Unity Editor/Player 编译定义 ZELDA_CLIENT；.NET 服务器不定义此符号。
   共享代码中的客户端绘制声明使用 #if ZELDA_CLIENT，由各端编译器选择；裁剪保留清单仍位于本工程 Assets/Scripts/AOT/link.xml。
@@ -323,7 +323,7 @@ Editor/：仅编辑器使用的工具。
   闪色按有效伤害帧去重，远端读取画面所选时间线，本地还登记确认伤害以补足深回滚中漏过的受伤。完整快照屏蔽基准旧记录，但保留快照之后仍要重演的已显示伤害身份。闪色不重施硬直或击飞，不写回模拟。
   CombatStateComp.IsLowHealth 由0<Health<=MaxHealth×25%推导，不新增快照字段。低血量角色默认每2秒启动一次同色、0.8秒淡出的脉冲；远端按显示时间线血量判断，本地按最终模拟血量判断。受伤与低血量脉冲取较强值，回血超过阈值或生命归零即停止周期闪色，仍在进行的伤害闪色正常结束；禁用、完整快照恢复和销毁重置周期，等待完整快照期间不闪色。
   成功击飞后保护覆盖飞行、倒地及整个起身链，实际回到正常节点后再保护32Tick（0.5秒）；第一次击倒所在Tick仍先结算全部伤害，保护期间的后续命中不扣血、不打断、不重复击飞，历史形状补偿也不能绕过当前保护。InvulnerabilityEndFrame 随快照恢复，协议v24要求客户端和服务器配套更新。
-  保护期优先显示白色脉冲，默认0.8秒一个周期、峰值强度100%，从底色平滑过渡到白色再恢复；周期与强度可在HitFlashView调整。本地读最终模拟状态，远端读所选显示时间线，不用画面时钟决定实际免伤。HitFlashView 初始化时按原材质复用本实例的运行时副本，固定启用发光，白闪随强度衰减基础色并增加白色发光，峰值覆盖为白色，保留透明裁切；结束/禁用恢复颜色，Dispose恢复原sharedMaterials并销毁副本，不修改共享材质资产。Resources/HitFlashVariants 中五份材质保留当前Link身体、剑与剑鞘的基础、法线、透明裁切发光组合，防止Player构建剥离白闪变体；它们不挂到场景或预制体。
+  保护期优先显示白色脉冲，默认0.8秒一个周期、峰值强度100%，从底色平滑过渡到白色再恢复；周期与强度可在HitFlashView调整。本地读最终模拟状态，远端读所选显示时间线，不用画面时钟决定实际免伤。HitFlashView 初始化时按原材质复用本实例的运行时副本，固定启用发光，白闪随强度衰减基础色并增加白色发光，峰值覆盖为白色，保留透明裁切；结束/禁用恢复颜色，Dispose恢复原sharedMaterials并销毁副本，不修改共享材质资产。Assets/GameAsset/Effects/HitFlashVariants 中五份材质保留当前 Link 身体、剑与剑鞘的基础、法线和透明裁切发光组合，由 BattleContent 的 ActorPrefabs 分组收集。
   当前第四击使用击飞 → 起身 → 空闲链，复用确定性重力与角色控制器，没有布娃娃。大受击和起身分别使用 Nml_Damage_L_F（32 Tick）、Nml_Damage_L_F_Standup（96 Tick）；根运动关闭，位移只来自共享模拟。初始击退/向上速度为 5/8 米每秒，是本项目的可调近似值，不是已验证的原版常数。
   CharacterAnimSet 的技能绑定可配置进入混合时间，用于击飞到起身的姿态衔接；回滚定位直接恢复相位。远端动画沿确认快照播放，等待接地时保持与共享 AnchorTracks 相同的最后采样点，不读取客户端物理骨骼。
   Actor 配置添加“受击体”组件后，可编辑多个名称、形状引用、骨骼路径、位置/旋转跟随、类别和启用；“物理形状库”独立保存 Box/Sphere/Capsule 的局部变换与尺寸。Player 的 Body_Tgt 绑定 Spine_1，使用原版躯干胶囊的尺寸配置。
@@ -525,7 +525,7 @@ Actor 配置面板
   地面武器列表和顶栏复用物品的中文 DisplayName，缺省时回退 Actor 文件名；支持中文显示名和英文配置 Key 搜索，悬停保留原路径。分类只读展示元数据，缺失或损坏的定义回退显示，不改配置键、文件名、JSON 或联机指纹。
   组件按基础数据、输入与动作、技能执行、移动与物理、战斗交互分为固定顺序的折叠簇，仅显示当前Actor有组件的簇，增删与Undo/Redo后同步显隐，仅允许簇内拖动。Actor 簇与组件簇各自共用外层滚动区域，组件新增菜单同样按簇归类。
   右上角保存；更多菜单提供另存为、复制 JSON 和显示文件位置。类名与路径放在悬停提示中。
-  默认保存目录 LockstepServer/shared/Resources/Configs/Actors；Player.json 是通过面板保存的玩家配置示例。
+  默认保存目录 LockstepServer/shared/Configs/Actors；Player.json 是通过面板保存的玩家配置示例。
   顶栏“Actor 类型”选择已注册的 ClassName；Player 是配置文件名，GameActor 是实例类名。
   同类型不能重复添加，保存时检查组件依赖；编辑中的未保存修改在切换或关闭窗口时提示。
   参数、组件增删与拖拽排序支持 Undo/Redo；排序后选中项和参数区跟随该组件，保存时按当前顺序写入 JSON 的 Components 数组。
@@ -540,8 +540,8 @@ Actor 配置面板
   添加“预制体”（G）组件后，右侧使用 Unity 对象选择框，可点击圆圈选择或从 Project 拖入预制体，选择 None 可清空。
   面板将资源 GUID 保存为 PrefabKey，重新打开时还原对象引用；保留 .meta 的移动、重命名不影响标识。
   旧的 Assets/... 路径仍可显示；新选择使用 GUID。服务器只保存字符串，不接触 Unity 对象。
-  PrefabCatalogBuilder 在进入 Play 和构建前扫描共享包 Resources/Configs/Actors 下的 JSON，将 PrefabComp 的标识解析为预制体引用。
-  自动生成 Assets/Resources/ActorPrefabs.asset；表与引用的预制体随客户端打包，无需手动维护这张表。
+  PrefabCatalogBuilder 在进入 Play 和构建前扫描共享包 Configs/Actors 下的 JSON，将 PrefabComp 的标识解析为预制体引用。
+  自动生成 Assets/GameAsset/ActorPrefabs.asset；BattleContent 打包清单与依赖，开发战斗场景通过 GameClient 引用同一张表。
   Hotfix/Battle/View/PrefabCatalog.cs 用资源标识查找预制体；运行时不使用 AssetDatabase，服务器只保存相同标识。
   新组件实现 IActorComp（通常继承 GameCompBase），并在类上添加 [ActorComp("显示名称")]。
   Components/Attribute/ActorCompAttribute.cs 是两端共用的纯 C# 特性，声明显示名称、Description、Dependencies 与 Group。簇顺序由 ActorCompGroup 固定，类型归属由特性声明。
@@ -597,9 +597,9 @@ Actor 管理与创建委托
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
-  JSON 源文件只放在 LockstepServer/shared/Resources/Configs；服务器 build/publish 将 JSON 完整复制到输出 Configs，先清除旧文件。
-  Unity 通过 Packages/com.zelda.shared/Resources/Configs 访问唯一源目录。正式客户端将完整配置作为 BattleContent 的 SimulationConfigs 分组交付。
-  ClientContent 以包裹中的资源相对路径还原配置键并计算指纹。独立测试场景由 GameClient 从本地 Resources 读取 Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks、Items 和 PhysicsLayers.json。
+  JSON 源文件只放在 LockstepServer/shared/Configs；服务器 build/publish 将 JSON 完整复制到输出 Configs，先清除旧文件。
+  Unity 通过 Packages/com.zelda.shared/Configs 访问唯一源目录。正式客户端将完整配置作为 BattleContent 的 SimulationConfigs 分组交付。
+  ClientContent 以包裹中的资源相对路径还原配置键并计算指纹。独立测试场景由 GameClient 直接读取相邻 LockstepServer 共享包的 Configs JSON，以同样的相对路径生成键。
   各组内只允许平铺的小写 .json 扩展名文件，不支持子目录；根目录另允许 PhysicsLayers.json。ConfigBuildProcessor 在进入 Play 和构建前检查目录、层名配置、导出已有场景碰撞并更新 PrefabCatalog。
   每次连接前反序列化配置，并将全部原始 JSON 与相对键交给共享指纹算法。
   GameClient 将 Actor 配置只读字典与指纹传入 ClientProc.Connect；ClientProc 按服务器下发的 ConfigKey 创建世界对象，不加载资源或计算配置指纹。
@@ -702,7 +702,7 @@ Link 衣袖表现
   显式Zelda.Editor.Items.PickupAudioSetup.Build()从工作区output/PickupAudio/UnityImportPlan.json绑定已导入录音，不重新提取、导入WAV或改场景；仅更新该Cue条目，并输出GameAsset/Audio/Pickup/Metadata/PlaybackBinding.json。源录音与事件增益已核对，原版最终总线混音未还原；当前简化拾取没有Get动作，不无条件叠加Player.Get动作声音。
   模块卡片使用编辑器Inspector标题区域底色，与内部按钮/选择框的原生底色区分；边框使用原生默认边框，不给卡片增加按钮状态。预览直接按物品Weapon模块的PrefabKey自动加载装备模型；支持旋转、中键平移、滚轮缩放和框选。无武器模块时可指定窗口级预览模型覆盖，该选择不写入共享JSON。PreviewRenderUtility使用隔离场景，禁用预览对象的逻辑、物理、声音和粒子；切换/关闭/Play/重载释放临时模型和预览资源。未修改当前游戏场景。
   Item与Actor地面物品预览统一调用ModelPreviewViewport.SetGroundHeight，将棋盘移到各自可见包围盒最低点下方5毫米，保留模型、包围盒与碰撞/Handles原坐标。清空Item模型、Actor切回非物品时恢复默认地面；Frame只负责相机框选，Skill预览沿用默认地面。装备预制体的握持原点与收纳偏移不变。
-  共享源为LockstepServer/shared/Resources/Configs/Items，武器参数内联Modules中的Weapon对象；进入Play/构建检查引用并更新PrefabCatalog，不自动保存面板草稿或重建动作资源。物品与模块配置变化会使判定轨迹来源签名过期，需显式烘焙判定轨迹；物品配置保存不热改已创建的世界，联机需重新加载两端配套配置。
+  共享源为LockstepServer/shared/Configs/Items，武器参数内联Modules中的Weapon对象；进入Play/构建检查引用并更新PrefabCatalog，不自动保存面板草稿或重建动作资源。物品与模块配置变化会使判定轨迹来源签名过期，需显式烘焙判定轨迹；物品配置保存不热改已创建的世界，联机需重新加载两端配套配置。
 
 体力配置与显示
   沿用MobileControls→CombatHud→StaminaBar本地细条，不新增第二套HUD。读取共享Stamina/MaxStamina/IsStaminaExhausted；初始满值隐藏，消耗和恢复显示，耗尽暖色直到回满，回满停留0.7秒后淡出。

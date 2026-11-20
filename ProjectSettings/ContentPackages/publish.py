@@ -30,8 +30,10 @@ REQUIRED_ASSETS = {
     "Assets/GameAsset/Scenes/Login.unity",
     "Assets/GameAsset/Scenes/Lobby.unity",
     "Assets/GameAsset/Scenes/BattleRoyale01.unity",
-    "Assets/Resources/ActorPrefabs.asset",
-    "Packages/com.zelda.shared/Resources/Configs/PhysicsLayers.json",
+}
+CONTENT_LAYOUTS = {
+    "v2": {"Assets/Resources/ActorPrefabs.asset", "Packages/com.zelda.shared/Resources/Configs/PhysicsLayers.json"},
+    "v4": {"Assets/GameAsset/ActorPrefabs.asset", "Packages/com.zelda.shared/Configs/PhysicsLayers.json"},
 }
 
 # Staging stays private until every staged file and public name has been checked.
@@ -144,10 +146,11 @@ def validate_package(platform, directory):
 
     report_assets, report_bundles = report["AssetInfos"], report["BundleInfos"]
     assets = {asset["AssetPath"]: asset["MainBundleName"] for asset in report_assets}
+    layouts = [channel for channel, paths in CONTENT_LAYOUTS.items() if paths.issubset(assets)]
     aot_assets = {path for path in assets if path.startswith(AOT_FOLDER)}
     dll_assets = {path for path in assets if path.lower().endswith(".dll.bytes")} - aot_assets
     if (len(assets) != len(report_assets) or len(assets) != summary["MainAssetTotalCount"]
-        or not REQUIRED_ASSETS.issubset(assets)
+        or not REQUIRED_ASSETS.issubset(assets) or len(layouts) != 1
         or dll_assets != {HOT_UPDATE_DLL}
         or list(assets.values()).count(assets[HOT_UPDATE_DLL]) != 1):
         raise ValueError("构建报告缺少首包所需资源，或未包含唯一的 HotUpdate.dll.bytes。")
@@ -163,7 +166,9 @@ def validate_package(platform, directory):
             raise ValueError("构建报告缺少 APK 标识、AOT 元数据或对应的独立 Bundle。")
         channel = "v3-" + build_guid
     else:
-        channel = "v2"
+        channel = layouts[0]
+        if platform == "android" and channel == "v4":
+            raise ValueError("新版 Android 资源包需要配套的 APK AOT 元数据。")
     bundle_files = {}
     bundle_records = {}
     for bundle in report_bundles:

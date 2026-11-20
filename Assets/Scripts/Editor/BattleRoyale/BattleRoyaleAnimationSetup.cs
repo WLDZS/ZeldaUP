@@ -8,6 +8,7 @@ using UnityEngine;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Zelda.Core;
+using Zelda.Editor.Catalogs;
 using Zelda.Editor.Skills;
 using Zelda.Simulation.Math;
 using Zelda.Simulation.Configs;
@@ -174,8 +175,7 @@ namespace Zelda.Editor.BattleRoyale
                 playback.Evaluate(0f);
                 Vector3 offset = model.transform.InverseTransformPoint(hand.position);
                 Vector3 pivot = model.transform.InverseTransformPoint(spine.position);
-                string path = Path.GetFullPath(Path.Combine(Application.dataPath,
-                    "../../LockstepServer/shared/Resources/Configs/Actors/Player.json"));
+                string path = Path.Combine(ConfigBuildProcessor.ConfigDirectory, "Actors/Player.json");
                 var player = JObject.Parse(File.ReadAllText(path));
                 var inventory = (JObject)player["Components"].Single(c => (string)c["Type"] == "InventoryComp")["Inventory"];
                 var action = inventory["Throw"]?.ToObject<ItemThrowConfig>() ?? new ItemThrowConfig();

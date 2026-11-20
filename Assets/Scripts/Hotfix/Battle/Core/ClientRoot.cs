@@ -1,4 +1,3 @@
-using UnityEngine;
 using Zelda.Core;
 
 /// <summary>客户端运行上下文，集中创建平台系统并连接输入与本地玩家通知。</summary>
@@ -9,13 +8,7 @@ public sealed class ClientRoot : RootProc
     public ClientProc Client { get; }
     public ActorViews Views { get; }
     public BattlePresentation Battle { get; }
-    private PrefabCatalog prefabs;
-
-    internal PrefabCatalog Prefabs
-    {
-        get => prefabs != null ? prefabs : prefabs = Resources.Load<PrefabCatalog>(PrefabCatalog.ResourceName);
-        set => prefabs = value;
-    }
+    internal PrefabCatalog Prefabs { get; set; }
 
     public ClientRoot()
     {

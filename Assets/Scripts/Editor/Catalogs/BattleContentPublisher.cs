@@ -1,10 +1,13 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using UnityEditor;
 using UnityEngine;
+using YooAsset;
+using YooAsset.Editor;
 using Zelda.Client;
 
 namespace Zelda.Editor.Catalogs
@@ -42,6 +45,17 @@ namespace Zelda.Editor.Catalogs
                     throw new InvalidDataException("资源构建的 APK 标识无效。");
                 channel = ClientContent.AndroidAotChannelPrefix + buildGuid;
             }
+            else
+            {
+                const string package = BattleContentReleaseBuild.PackageName;
+                string version = File.ReadAllText(Path.Combine(packageDirectory, YooAssetConfiguration.GetPackageVersionFileName(package))).Trim();
+                if (!BattleContentReleaseBuild.IsValidVersion(version))
+                    throw new InvalidDataException("资源版本号无效。");
+                string reportPath = Path.Combine(packageDirectory, YooAssetConfiguration.GetBuildReportFileName(package, version));
+                var report = BuildReport.Deserialize(File.ReadAllText(reportPath));
+                if (report.AssetInfos.Exists(asset => asset.AssetPath == "Assets/Resources/ActorPrefabs.asset"))
+                    channel = "v2";
+            }
             string remoteDirectory = $"{BaseDirectory}/{platform}/{channel}";
             string toolsDirectory = Path.GetFullPath(Path.Combine(Application.dataPath, "../ProjectSettings/ContentPackages"));
             var startInfo = new ProcessStartInfo
@@ -52,8 +66,10 @@ namespace Zelda.Editor.Catalogs
                 CreateNoWindow = true,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
+                StandardOutputEncoding = Encoding.UTF8,
+                StandardErrorEncoding = Encoding.UTF8,
             };
-            foreach (string argument in new[] { "-I", "-u", "publish.py", platform, Path.GetFullPath(packageDirectory), Host, remoteDirectory })
+            foreach (string argument in new[] { "-I", "-X", "utf8", "-u", "publish.py", platform, Path.GetFullPath(packageDirectory), Host, remoteDirectory })
                 startInfo.ArgumentList.Add(argument);
             using var process = Process.Start(startInfo);
             Task<string> stdout = process.StandardOutput.ReadToEndAsync();

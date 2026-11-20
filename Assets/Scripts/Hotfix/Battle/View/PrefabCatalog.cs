@@ -5,8 +5,6 @@ using UnityEngine;
 /// <summary>Unity 表现层的资源对照表，由编辑器根据 Actor 配置生成。</summary>
 public sealed class PrefabCatalog : ScriptableObject
 {
-    public const string ResourceName = "ActorPrefabs";
-
     [Serializable]
     public struct Entry
     {

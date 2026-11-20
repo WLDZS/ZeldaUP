@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using Zelda.Client;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Editor.Items;
@@ -13,7 +14,7 @@ namespace Zelda.Editor.Catalogs
     /// <summary>进入 Play 和打包前，将 Actor 配置中的资源标识转换为可打包的 Unity 引用。</summary>
     public static class PrefabCatalogBuilder
     {
-        public const string AssetPath = "Assets/Resources/" + PrefabCatalog.ResourceName + ".asset";
+        public const string AssetPath = ClientContent.CatalogPath;
 
         public static PrefabCatalog Build()
         {
@@ -60,8 +61,6 @@ namespace Zelda.Editor.Catalogs
             var catalog = AssetDatabase.LoadAssetAtPath<PrefabCatalog>(AssetPath);
             if (catalog == null)
             {
-                if (!AssetDatabase.IsValidFolder("Assets/Resources"))
-                    AssetDatabase.CreateFolder("Assets", "Resources");
                 catalog = ScriptableObject.CreateInstance<PrefabCatalog>();
                 catalog.Entries = entries;
                 AssetDatabase.CreateAsset(catalog, AssetPath);

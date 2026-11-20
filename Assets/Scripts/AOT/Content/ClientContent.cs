@@ -15,19 +15,20 @@ namespace Zelda.Client
     public sealed class ClientContent : IDisposable
     {
         private const string PackageName = "BattleContent";
-        public const string UpdateChannel = "v2";
+        public const string UpdateChannel = "v4";
         public const string AndroidAotChannelPrefix = "v3-";
         public const string BootScenePath = "Assets/GameAsset/Scenes/Boot.unity";
         public const string LoginScenePath = "Assets/GameAsset/Scenes/Login.unity";
         public const string LobbyScenePath = "Assets/GameAsset/Scenes/Lobby.unity";
         public const string BattleScenePath = "Assets/GameAsset/Scenes/BattleRoyale01.unity";
-        public const string CatalogPath = "Assets/Resources/ActorPrefabs.asset";
+        public const string CatalogPath = "Assets/GameAsset/ActorPrefabs.asset";
+        public const string ConfigAssetDirectory = "Packages/com.zelda.shared/Configs";
         public const string HotUpdateAssemblyName = "HotUpdate";
         public const string HotUpdateAssetPath = "Assets/GameAsset/HotUpdate/" + HotUpdateAssemblyName + ".dll.bytes";
         public const string AotMetadataResourcesPath = "HybridCLR/AotMetadata";
         public const string AotMetadataAssetDirectory = "Assets/GameAsset/AotMetadata/";
         public const string AotBuildGuidAssetPath = AotMetadataAssetDirectory + "BuildGuid.txt";
-        private const string ConfigPath = "Packages/com.zelda.shared/Resources/Configs/";
+        private const string ConfigPath = ConfigAssetDirectory + "/";
 
         public ResourcePackage Package { get; private set; }
         public IReadOnlyDictionary<string, string> Configs { get; private set; }

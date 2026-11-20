@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using Zelda.Protocol;
 using Zelda.Simulation.Configs;
@@ -14,6 +15,7 @@ public sealed class GameClient : MonoBehaviour
 {
     // 场景绑定与连接配置
     [SerializeField] private RootProcMono rootProc;
+    [SerializeField] private PrefabCatalog previewCatalog;
 
     [Header("服务器连接")]
     [SerializeField] private string serverAddress = "47.122.106.128";
@@ -29,7 +31,7 @@ public sealed class GameClient : MonoBehaviour
     private void OnEnable()
     {
         roomScene |= RoomSceneLoading;
-        if (!roomScene) Connect(serverAddress, serverPort, null, null, null);
+        if (!roomScene) Connect(serverAddress, serverPort, null, null, previewCatalog);
     }
 
     public bool ConnectFromRoom(string host, int port, JoinRequest joinRequest,
@@ -44,15 +46,12 @@ public sealed class GameClient : MonoBehaviour
     {
         try
         {
-            if (joinRequest.HasValue)
-            {
-                if (configs == null || prefabs == null)
-                    throw new InvalidDataException("本场战斗尚未准备好配置和预制体目录。");
-                Root.Prefabs = prefabs;
-            }
+            if (prefabs == null || (joinRequest.HasValue && configs == null))
+                throw new InvalidDataException("本场战斗尚未准备好配置和预制体目录。");
+            Root.Prefabs = prefabs;
 
             Root.Game.BeginLoading();
-            configs ??= LoadBuiltinConfigs();
+            configs ??= LoadPreviewConfigs();
             var actorConfigs = new Dictionary<string, ActorConfig>(StringComparer.Ordinal);
             var skillConfigs = new List<SkillConfig>();
             var skillGraphs = new List<SkillGraphConfig>();
@@ -93,16 +92,12 @@ public sealed class GameClient : MonoBehaviour
         return false;
     }
 
-    private static Dictionary<string, string> LoadBuiltinConfigs()
+    private static Dictionary<string, string> LoadPreviewConfigs()
     {
-        var configs = new Dictionary<string, string>(StringComparer.Ordinal);
-        var layers = Resources.Load<TextAsset>("Configs/" + Path.GetFileNameWithoutExtension(PhysicsLayerConfig.FileName));
-        if (layers == null) throw new InvalidDataException("缺少交互层配置：" + PhysicsLayerConfig.FileName);
-        configs.Add(PhysicsLayerConfig.FileName, layers.text);
-        foreach (string group in new[] { "Actors", "Worlds", "Skills", "SkillGraphs", "HitDetectors", "HitTracks", "PhysicsShapes", "AnchorTracks", "Items" })
-            foreach (TextAsset asset in Resources.LoadAll<TextAsset>("Configs/" + group))
-                configs.Add(group + "/" + asset.name + ".json", asset.text);
-        return configs;
+        string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../LockstepServer/shared/Configs"));
+        return ConfigFingerprint.GetFiles(directory).ToDictionary(
+            file => Path.GetRelativePath(directory, file).Replace('\\', '/'),
+            File.ReadAllText, StringComparer.Ordinal);
     }
 
     private void OnDisable()

@@ -19,7 +19,7 @@ namespace Zelda.Editor.Catalogs
     [InitializeOnLoad]
     public sealed class ConfigBuildProcessor : BuildPlayerProcessor
     {
-        public const string AssetDirectory = "Packages/com.zelda.shared/Resources/Configs";
+        public const string AssetDirectory = ClientContent.ConfigAssetDirectory;
         public static string ConfigDirectory => FileUtil.GetPhysicalPath(AssetDirectory);
 
         static ConfigBuildProcessor()
@@ -55,7 +55,7 @@ namespace Zelda.Editor.Catalogs
         /// <summary>只读检查配置目录、技能定义及 Actor 引用，不导出场景或生成资产。</summary>
         public static void ValidateConfigs()
         {
-            // Resources 只提供资源名；固定分组和扁平目录，才能无损还原指纹使用的相对路径。
+            // 配置和编辑面板使用固定分组及平铺文件名。
             foreach (string file in Directory.GetFiles(ConfigDirectory, "*", SearchOption.AllDirectories))
             {
                 if (Path.GetExtension(file) == ".meta") continue;

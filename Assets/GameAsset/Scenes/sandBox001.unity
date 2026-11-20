@@ -5637,6 +5637,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameClient
   rootProc: {fileID: 1686582739}
+  previewCatalog: {fileID: 11400000, guid: 287d38cde15a7425a9880c4e0f0da5e3, type: 2}
   serverAddress: 47.122.106.128
   serverPort: 7777
 --- !u!4 &1420757619

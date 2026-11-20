@@ -19,16 +19,16 @@
 | 发布 | 上传「已有构建版本」中选中的产物。带 AOT 元数据的 Android 版本发布到与该 APK 对应的目录 |
 | 构建并部署 | 构建新版本，成功后将本次输出发布到窗口显示的服务器目录。若上传失败，可在「已有构建版本」中选中同一版本重新发布 |
 
-发布使用 Python 3 和 SSH 别名 `aliyun`。带元数据的 Android 构建发布到 `/home/gameserver/zelda-content/android/v3-<APK 构建 GUID>/`，客户端从对应的 `/updates/android/v3-<APK 构建 GUID>/` 下载。已有 v2 产物和其他平台继续使用原渠道。上传并校验 Bundle 和清单之后才切换 `BattleContent.version`。窗口在发布成功后显示本次实际目录。
+发布使用 Python 3 和 SSH 别名 `aliyun`。带元数据的 Android 构建发布到 `/home/gameserver/zelda-content/android/v3-<APK 构建 GUID>/`，客户端从对应的 `/updates/android/v3-<APK 构建 GUID>/` 下载。其他平台的新目录产物使用 `v4`，原 `v2` 产物继续使用其对应的目录。上传并校验 Bundle 和清单之后才切换 `BattleContent.version`。窗口在发布成功后显示本次实际目录。
 
 ### 手动使用官方菜单
 
-1. 在编辑器进入一次 Play，让工程检查共享配置并生成 `Assets/Resources/ActorPrefabs.asset`。先处理 Play 前置检查提示的配置错误。
+1. 在编辑器进入一次 Play，让工程检查共享配置并生成 `Assets/GameAsset/ActorPrefabs.asset`。先处理 Play 前置检查提示的配置错误。
 2. 切到目标构建平台。在 `HybridCLR → Settings` 的程序集列表中确认只有 `HotUpdate`。执行 `HybridCLR → CompileDll → ActiveBuildTarget_Release`，将 `Library/HybridCLR/HotUpdateDlls/<平台>/HotUpdate.dll` 复制成 `Assets/GameAsset/HotUpdate/HotUpdate.dll.bytes`。 [HybridCLR 编译说明](https://www.hybridclr.cn/docs/basic/com.code-philosophy.hybridclr#compiledll)
 3. 在 `YooAsset → Bundle Collector` 查看 `BattleContent → HotUpdate`。这个分组用内置的 `MainAssetCollector`、`CollectAll` 和 `PackSeparately` 收集该目录。放入 DLL 后会显示一个主资源，取出后显示零个。首次配置空项目时可导入同目录的 `BattleContent.yooasset.xml`。 [YooAsset 资源配置](https://www.yooasset.com/docs/guide-editor/AssetBundleCollector)
 4. 在 `YooAsset → Bundle Builder` 选择 `BattleContent` 和 `ScriptableBuildPipeline`，填写新包版本。文件名风格选择 `HashName`，压缩选择 `LZ4`，首包文件拷贝选 `None`，点击构建。产物默认在 `Bundles/<平台>/BattleContent/<版本>/`。用报告核对 `HotUpdate.dll.bytes` 和三个业务场景。 [YooAsset 资源构建](https://www.yooasset.com/docs/guide-editor/AssetBundleBuilder)
 
-`MenuScenes` 收集登录和大厅场景。正式战斗场景与 `ActorPrefabs` 的引用决定战斗场景和角色资源的打包范围。`SimulationConfigs` 收集 `LockstepServer/shared/Resources/Configs` 中的 JSON。客户端和战斗服分别用完整配置计算指纹。
+`MenuScenes` 收集登录和大厅场景。`ActorPrefabs` 分组收集预制体清单和 `Assets/GameAsset/Effects/HitFlashVariants`。`SimulationConfigs` 收集 `LockstepServer/shared/Configs` 中的 JSON。客户端和战斗服分别用完整配置计算指纹。
 
 制作新版 Android 发布包时用「资源构建与发布」，它会自动填充分组并记录 APK 构建标识。手动用 YooAsset 菜单可以预览收集结果，已有 v2 版本仍按原有格式发布。
 
@@ -36,8 +36,10 @@
 
 在构建副本中保持 `ZeldaUP` 与 `LockstepServer/shared` 相邻，并安装对应 Unity 版本的 HybridCLR 补丁。
 
-1. 把资源包产物的 `link.xml` 复制到 `Assets` 下的临时目录，保留远端资源会使用的类型。把 `Assets/Resources/ActorPrefabs.asset`、共享包的 `Resources/Configs` 和各自的 `.meta` 暂存到 Unity 资源导入范围以外，以便首包从下载的资源包读取它们。
+1. 把资源包产物的 `link.xml` 放到 `Assets` 下，保留远端资源会使用的类型。预制体清单、受击闪白材质和共享 JSON 已由 `BattleContent` 收集，首包构建无需暂存这些资产。
 2. 在 Unity 的 `Build Profiles` 中只启用 `Boot.unity`，关闭 `Development Build`，执行 `HybridCLR → Generate → All` 生成首包需要的代码，再点 Unity 的 `Build` 构建 IL2CPP APK。APK 构建回调自动保存本次裁剪后的程序集到 `Build/AotMetadata/Android/<APK 构建 GUID>/`。 [HybridCLR 官方打包流程](https://www.hybridclr.cn/docs/basic/buildpipeline)
-3. 恢复暂存的资源后打开「资源构建与发布」。构建时工具生成 YooAsset 可收集的元数据资产。发布后，Android Boot 会先下载并补载元数据，再加载 `HotUpdate.dll`。以后只改热更代码时，可用同一个 APK 继续构建和发布。
+3. 打开「资源构建与发布」。工具根据 APK 存档生成 YooAsset 可收集的元数据资产。发布后，Android Boot 会先下载并补载元数据，再加载 `HotUpdate.dll`。以后只改热更代码时，可用同一个 APK 继续构建和发布。
+
+2026-11-20 在小米 13（Android 16）上确认 Unity 6000.3.28f1 会在 `DrawSplashScreenBackground` 原生绘制阶段闪退。工程已关闭 Unity 启动画面。只含 Boot 的新 APK 在同一台手机上成功进入资源检查。
 
 非 Android Player 仍从 `Assets/Resources/HybridCLR/AotMetadata/` 读取补充元数据，编辑器继续从本地程序集启动。

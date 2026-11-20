@@ -43,11 +43,19 @@ MonoBehaviour:
       AssetTags: 
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/Resources/ActorPrefabs.asset
+      - CollectPath: Assets/GameAsset/ActorPrefabs.asset
         CollectorGUID: 287d38cde15a7425a9880c4e0f0da5e3
         CollectorType: 0
         AddressRuleName: AddressDisable
         PackRuleName: PackSeparately
+        FilterRuleName: CollectAll
+        AssetTags: 
+        UserData: 
+      - CollectPath: Assets/GameAsset/Effects/HitFlashVariants
+        CollectorGUID: 5ae6aa39a57434b8683661a9d0127308
+        CollectorType: 0
+        AddressRuleName: AddressDisable
+        PackRuleName: PackCollector
         FilterRuleName: CollectAll
         AssetTags: 
         UserData: 
@@ -57,7 +65,7 @@ MonoBehaviour:
       AssetTags: 
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Packages/com.zelda.shared/Resources/Configs
+      - CollectPath: Packages/com.zelda.shared/Configs
         CollectorGUID: 67a0c4cc7f9d64c24bee2a8bdb948288
         CollectorType: 0
         AddressRuleName: AddressDisable
