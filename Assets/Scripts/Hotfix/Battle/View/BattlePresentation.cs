@@ -116,7 +116,7 @@ public sealed class BattlePresentation : SystemBaseProc, IFrameUpdate
         SetTargetView(null);
     }
 
-    protected override void Destroy()
+    protected internal override void Destroy()
     {
         Reset();
         TargetViewChanged = null;

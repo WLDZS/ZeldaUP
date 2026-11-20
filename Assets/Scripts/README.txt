@@ -84,9 +84,8 @@ Editor/：仅编辑器使用的工具。
   Networking/ 弱网模拟设置窗口。
 
 依赖方向
-  Zelda.AOT 引用 Zelda.AOT.Content，在资源就绪后加载 HotUpdate.dll。HotUpdate 引用 Zelda.AOT.Content 和已编入客户端的 Zelda.Simulation。
-  Editor 可以读取 Unity 场景并导出模拟数据。Zelda.Simulation 使用纯 C# 实现。
-  LockstepServer/shared/Runtime/Zelda.Simulation.asmdef 编译共享模拟与协议，使用 noEngineReferences 避免无意引用 Unity 类型。
+  Zelda.AOT 引用 Zelda.AOT.Content，在资源就绪后加载 HotUpdate.dll。HotUpdate 引用 Zelda.AOT.Content，并编译共享的纯 C# 模拟与协议源码。
+  Editor 引用 HotUpdate，可以读取 Unity 场景并导出模拟数据。
   Actor 组件属于共享 Simulation，两端按配置装配；客户端输入与表现位于 Hotfix/Battle，服务端网络与会话位于 src/Networking。
   逻辑位置以 Simulation 状态为准；Transform 是输出，不能成为下一帧模拟输入。
   编辑器把浮点配置统一量化后导出；运行时读取相同的逻辑数据。
@@ -280,14 +279,14 @@ Editor/：仅编辑器使用的工具。
   移动 Unity 资源时同时保留 .meta/GUID，优先通过 AssetDatabase 或编辑器操作。
 
 共享源码与仓库
-  LockstepServer/shared/package.json 声明 com.zelda.shared；包根为 shared，Runtime 下同级保存 Zelda.Simulation.asmdef、csc.rsp、Core/、Game/、Simulation/ 与 Protocol/。
+  LockstepServer/shared/package.json 声明 com.zelda.shared；包根为 shared，Runtime 下的 HotUpdate.asmref 将同级 Core/、Game/、Simulation/ 与 Protocol/ 的源码归入客户端 HotUpdate 程序集。
   Unity 的包依赖为 file:../../LockstepServer/shared；服务器主项目直接编译自身仓库 shared/Runtime 下同一份源码，无需 Unity 工程。
-  shared 包源码、package.json、.asmdef、csc.rsp 及全部 .meta/GUID 由 LockstepServer Git 管理；ZeldaUP Git 保存客户端代码、资源和 Packages/manifest.json、packages-lock.json。
+  shared 包源码、package.json、.asmref 及全部 .meta/GUID 由 LockstepServer Git 管理；ZeldaUP Git 保存客户端代码、资源和 Packages/manifest.json、packages-lock.json。
   新机器将两仓库克隆为同一父目录下的 ZeldaUP、LockstepServer，检出配套版本后再打开 Unity；file 本地依赖不锁定服务器 Git 提交。
   共享源码只改 shared 一处并验证两端编译，不复制回 Assets 或 src；客户端设备采集仍位于 Hotfix/Battle/Input。
   JSON 只维护 LockstepServer/shared/Configs 一处，由服务器 Git 管理；Unity 通过同一个本地包读取。
   Actors、Worlds、Skills、SkillGraphs、HitDetectors、HitTracks、PhysicsShapes、AnchorTracks 各组内平铺 .json；GameClient 将八组及根目录 PhysicsLayers.json 一起加载并计算指纹，技能库和物理配置库在创建世界时注入。
-  shared/Runtime/csc.rsp 与共享 asmdef 同目录，为该程序集的 Unity Editor/Player 编译定义 ZELDA_CLIENT；.NET 服务器不定义此符号。
+  Hotfix/csc.rsp 为 HotUpdate 的 Unity Editor/Player 编译定义 ZELDA_CLIENT；.NET 服务器不定义此符号。
   共享代码中的客户端绘制声明使用 #if ZELDA_CLIENT，由各端编译器选择；裁剪保留清单仍位于本工程 Assets/Scripts/AOT/link.xml。
   服务器可独立 dotnet build/dotnet publish；客户端、服务器部署各自构建产物及运行所需资源、配置，不依赖开发机源码或本地包路径。
 
@@ -385,15 +384,15 @@ Proc 与 Actor 分层
 客户端业务流程
   Hotfix/Lobby/ClientStage 定义 Boot、HotUpdate、Login、Lobby、Room、BattleLoading、Battle、Settlement、Returning 九个阶段。首次启动依次进入 Boot -> HotUpdate -> Login。确认本场结束后进入 Settlement，离场经 Returning 返回 Room 或 Lobby。
   Hotfix/Lobby/ClientGameFlow 组合共享 Zelda.Core.StateMachine<ClientStage>。ClientSession 建立后依次调用 CompleteBoot、CompleteHotUpdate，将已完成的启动和更新推进到 Login。业务阶段独立于模拟根和世界快照，Dispose 终止当前流程并清除订阅。
-  Boot.unity 是正式安装包入口。ClientBoot 持有启动阶段的 ClientContent，绘制首帧后初始化 BattleContent 并检查清单。有缺失资源时，由启动页确认下载，完成后读取配置并计算指纹。准备失败时可点重试，详细错误记录在 Console。
-  Android 客户端从 /updates/android/ 下载 BattleContent，先加载其中的 AOT 补充元数据，再加载 HotUpdate.dll.bytes。其他平台从 Resources 读取补充元数据，编辑器用本地 HotUpdate 程序集和 YooAsset 模拟包。ClientBoot 调用 ClientBootstrap.StartAsync，成功后向常驻 ClientSession 转交 ClientContent。ClientSession 创建 ClientGameFlow、LobbyClient 和 ClientRooms，再通过 BattleContent 加载 Login.unity。
+  Boot.unity 是正式安装包入口。ClientBoot 持有启动阶段的 ClientContent，绘制首帧后初始化 BattleContent 并检查清单。有缺失资源时由启动页确认下载。准备失败时可点重试，详细错误记录在 Console。
+  Android 客户端从 /updates/android/ 下载 BattleContent，先加载其中的 AOT 补充元数据，再加载 HotUpdate.dll.bytes。其他平台从 Resources 读取补充元数据，编辑器用本地 HotUpdate 程序集和 YooAsset 模拟包。ClientBoot 调用 ClientBootstrap.StartAsync。ClientSession 创建 ClientGameFlow、LobbyClient 和 ClientRooms，读取战斗配置并计算指纹，再通过 BattleContent 加载 Login.unity。成功后 ClientBoot 向 ClientSession 转交 ClientContent。
   发布代码更新时，切换到目标平台，执行 HybridCLR > CompileDll > ActiveBuildTarget_Release。从 Library/HybridCLR/HotUpdateDlls/<目标平台>/ 复制 HotUpdate.dll 到 Assets/GameAsset/HotUpdate/HotUpdate.dll.bytes。YooAsset > Bundle Collector 的 HotUpdate 分组会收集该文件，随后用 YooAsset > Bundle Builder 构建 BattleContent。
   构建 IL2CPP 安装包前，用 HybridCLR > Generate > All 生成目标平台所需文件，再用 Unity 的 Build Profiles 构建以 Boot 场景启动的 Player。Android 打包时自动保存裁剪后的 AOT DLL，资源构建工具从存档取出所需文件交给 YooAsset。发布细节见 ProjectSettings/ContentPackages/README.md。
   AOT/Content/HotUpdateView 接收可下载大小、已下载字节、总字节和每秒速率，提供检查、待下载、下载中、校验、失败与就绪六种显示状态。总量未知时仅显示已下载大小和可用的速率。
   LoginView 管理 Login.unity 内的登录和注册表单；未登录时，“注册账号”进入三字段注册页，“返回登录”保留账号并清空所有密码。注册先本地校验：账号为3–32位ASCII字母、数字或下划线；密码为8–128个UTF-16码元且不能全为空白，不Trim；确认密码按Ordinal比较一致，只在客户端使用，不发送给外围服。随后请求POST /auth/register，201后返回登录表单，回填服务器保存的账号名称并清空密码，不自动登录。
   登录POST /auth/login成功后保存会话并清空密码。常驻入口GET /auth/me确认会话有效，通过 BattleContent 异步加载Lobby，sceneLoaded绑定LobbyView，完成后提交Login -> Lobby。导航生命周期归入口，旧LoginView销毁时取消界面请求。加载失败可保留会话重试，登录页有会话时显示“进入大厅”和“退出登录”。LobbyView展示账号并提供退出，logout204或401后返回Login，其他请求失败保留重试。编辑器直接启动未绑定的Login或Lobby会返回Boot。
   LobbyRooms.cs复用LobbyClient的HTTPS、Bearer、取消与ProblemDetails，实现房间列表、创建、加入、本人房间、准备、开局、停止与本人入场信息。ClientRooms每两秒串行轮询；成员变更与读取串行，长时间start不占读取锁，因此可以显示starting及并发stop。修改请求超时只重新读取房间归属，不自动重放。进入大厅先查rooms/me恢复所属房；房内退出登录入口隐藏，先退出房间再注销，启动/战斗中不能新增成员，但个人可幂等离场；房主可结束整场，最后成员退出才回收实例。
-  LobbyRoomListView与RoomView是Lobby场景的显示组件。LobbyView连接操作意图，ClientRooms拥有房间状态，ClientBootstrap协调阶段和导航。成员进入BattleLoading后获取本场入场凭据，校验协议40和完整配置指纹，通过BattleContent加载BattleRoyale01，确认票据未过期后显式调用GameClient.ConnectFromRoom。场景与首快照完成后单次发送BattleLoaded，等服务器确认开战后进入业务Battle。凭据只在内存暂存，一次性票据开始连接后需要重新分配才能再入场。
+  LobbyRoomListView与RoomView是Lobby场景的显示组件。LobbyView连接操作意图，ClientRooms拥有房间状态，ClientBootstrap协调阶段和导航。成员进入BattleLoading后获取本场入场凭据，校验协议版本和完整配置指纹，通过BattleContent加载BattleRoyale01，确认票据未过期后显式调用GameClient.ConnectFromRoom。场景与首快照完成后单次发送BattleLoaded，等服务器确认开战后进入业务Battle。凭据只在内存暂存，一次性票据开始连接后需要重新分配才能再入场。
   断线或手动返回由原GameClient/ClientProc/RootProcMono断开、清世界、释放单场根；常驻入口回Lobby场景并恢复房内，房间仍由服务器管理，返回不冒充stop或胜负结算。
   LobbyClient 使用UnityWebRequest与现有UniTask发送HTTPS，保留默认TLS校验，读取ProblemDetails与Retry-After，不自动重试。外围响应使用Newtonsoft JSON 3.2.2（UPM显式依赖）保留room:null语义；JsonUtility仅用于简单请求编码和错误文字读取。注册网络中断、5xx或异常成功响应提示结果未知。账号ID用long，密码与完整令牌不写日志；Session仅在常驻入口内存保存，正常切场保留，退出Play或入口销毁后清除，不写PlayerPrefs或磁盘。
   请求期间禁用表单和重复提交，解绑取消界面请求并移除所属回调。密码掩码和TouchControlFeedback保留。Login使用296字符静态字库，Lobby使用同一完整322字符source统一重烘焙静态字库，保留原GUID与材质/图集子资源ID；另有独立Noto Sans CJK SC动态后备字库与正式源字体，支持用户中文房名，不依赖工作目录或ArtSource。
@@ -593,7 +592,7 @@ Actor 管理与创建委托
 加入协议
   LockstepServer/shared/Runtime/Protocol 保存两端共用的消息类型与编码，不依赖 Unity 或 KCP；两端编译这份共享源码。
   KCP 连接成功后发送 JoinRequest(版本、配置哈希)，服务器校验后返回 JoinResponse(PlayerId) 和 WorldSnapshot。
-  当前协议版本 40，用于校验投掷移动和离手点的模拟规则兼容性。MoveInput 包含目标帧、操作输入、观察帧与发送时刻；InputArrivalFeedback 回传序号、目标帧、服务端收包帧及原发送时刻，供预测时钟调整。线格式详见共享协议 README。
+  当前协议版本 41，包含持物投掷期间的走速上限。MoveInput 包含目标帧、操作输入、观察帧与发送时刻；InputArrivalFeedback 回传序号、目标帧、服务端收包帧及原发送时刻，供预测时钟调整。线格式详见共享协议 README。
   TransformComp 保存 Position 和三维 Rotation，帧命令/快照末尾保存 16 字节 StateHash；Comp 类型名用作配置与快照组件标识，并参与配置指纹与状态哈希。
   客户端、服务器程序及完整 Configs 目录必须一起升级；旧协议在握手时拒绝。
   快照保存所有世界 Actor 的配置标识和组件状态；玩家表仅保存控制关系。客户端先恢复完整世界，再上报输入并处理后续帧。
@@ -625,7 +624,7 @@ Actor 管理与创建委托
   ActorSnapshot 保存 ActorId、ConfigKey、组件类型名和状态字节；ConfigKey 是 Configs 下的相对路径，例如 Actors/Player.json。
   需要纳入快照的共享组件实现 ISnapshotComp.WriteSnapshot/ReadSnapshot；当前位置与完整三维旋转、普通/玩家移动速度、玩家移动状态和确认输入均已接入。
   静态配置、缓存引用、读取器的临时设备状态和 Unity 表现不序列化。新增需要保存和恢复状态的组件实现 ISnapshotComp 后即可纳入快照与哈希。
-  shared/Runtime/Simulation/Snapshots 与协议、模拟层同属 shared/Runtime/Zelda.Simulation.asmdef 定义的 Zelda.Simulation 程序集。
+  shared/Runtime/Simulation/Snapshots 与协议、模拟层通过 shared/Runtime/HotUpdate.asmref 一起编进客户端 HotUpdate 程序集。
   WorldSnapshotSerializer.Write 按 ActorId 排序对象、按组件类型名 Ordinal 排序状态、按 PlayerId 排序控制关系；StateHash 不参与散列。
   WorldSnapshotHasher 使用 System.IO.Hashing.XxHash128，seed=0，返回两个 ulong 组成的 SnapshotHash。Unity 6.3 与服务器共用 shared/ThirdParty/xxHash 中的微软原版 System.IO.Hashing DLL，许可证、版本及 SHA256 在旁边。
   服务器 Step 后每帧算一次哈希；客户端用对应历史帧比较，预测命令不同先恢复其前一帧并重放，再比较权威同帧哈希。
@@ -713,6 +712,7 @@ Link 衣袖表现
 
 材料投掷与道具表现
   F/右肩/触屏长按进入准备与持物瞄准，松手投出，X/手柄B取消准备或等待；失焦/缺失设备发取消序号，不误投快速点按后尚在准备的道具。ClientRoot把Camera.MovementForward和含俯仰AimForward分别用于移动和投掷。
+  开始准备到物品实际离手的 Tick，水平移动速度最高为角色走速，无跑步体力消耗。物品离手后下一 Tick 恢复普通走跑判定。
   ActorViews 每个确认帧解析一次库存。补给音效和 HUD 读取最新确认库存，远端角色使用按播放游标推进的装备和道具动作。PlayerAnimView 每次更新从本地预测头或远端确认游标读取一次投掷状态，供手持物、item_throw_charge/item_throw_wait/item_throw 三段动作与瞄准俯仰共用。
   投掷由上身蒙版播放动作，基础 Controller 按相对瞄准朝向选择方向步态。BattleRoyaleEffects 本机飞行模型读预测，远端使用与投出者同游标的确认样本。烟、爆炸与遮挡由确认驱动。
   显式执行 BattleRoyaleAnimationSetup.Build 导入动作、保存角色 SO 和 Controller，按 64 Hz 离手 Tick 把手骨位置和俯仰支点烘焙到共享 Actors/Player.json，并更新技能轨迹来源签名。

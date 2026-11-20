@@ -96,7 +96,7 @@ public sealed class CameraProc : SystemBaseProc, IFrameUpdate
         orbitTarget = null;
     }
 
-    protected override void Destroy()
+    protected internal override void Destroy()
     {
         if (VirtualCamera != null) Release(VirtualCamera);
     }

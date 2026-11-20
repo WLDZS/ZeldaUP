@@ -533,5 +533,5 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         });
     }
 
-    protected override void Destroy() => Disconnect();
+    protected internal override void Destroy() => Disconnect();
 }

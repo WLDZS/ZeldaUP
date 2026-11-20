@@ -44,13 +44,15 @@ namespace Zelda.Client
             try
             {
                 await content.PrepareAsync(lobbyBaseUrl, requestTimeoutSeconds, updateView, lifetime.Token);
+                updateView.ShowVerifying();
+                await UniTask.Yield(PlayerLoopTiming.Update, lifetime.Token);
                 Assembly entry = LoadHotUpdate();
                 var start = (Func<ClientContent, string, int, CancellationToken, UniTask>)Delegate.CreateDelegate(
                     typeof(Func<ClientContent, string, int, CancellationToken, UniTask>),
                     entry.GetType("Zelda.Client.ClientBootstrap", throwOnError: true), "StartAsync");
 
-                updateView.ShowReady();
                 await start(content, lobbyBaseUrl, requestTimeoutSeconds, lifetime.Token);
+                updateView.ShowReady();
                 content = null;
                 Destroy(gameObject);
             }

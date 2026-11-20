@@ -6,8 +6,6 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using YooAsset;
-using Zelda.Simulation.Configs;
-using Zelda.Simulation.Physics;
 
 namespace Zelda.Client
 {
@@ -26,11 +24,8 @@ namespace Zelda.Client
         public const string HotUpdateAssetPath = "Assets/GameAsset/HotUpdate/" + HotUpdateAssemblyName + ".dll.bytes";
         public const string AotMetadataResourcesPath = "HybridCLR/AotMetadata";
         public const string AotMetadataAssetDirectory = "Assets/GameAsset/AotMetadata/";
-        private const string ConfigPath = ConfigAssetDirectory + "/";
 
         public ResourcePackage Package { get; private set; }
-        public IReadOnlyDictionary<string, string> Configs { get; private set; }
-        public string ConfigHash { get; private set; }
 
         public async UniTask PrepareAsync(string baseUrl, int timeout, HotUpdateView view, CancellationToken token)
         {
@@ -89,15 +84,7 @@ namespace Zelda.Client
             if (downloader.TotalDownloadCount > 0)
                 await DownloadAsync(downloader, view, token);
 
-            view.ShowVerifying();
-            await UniTask.Yield(PlayerLoopTiming.Update, token);
-            Configs = ReadConfigs();
-            ConfigHash = ConfigFingerprint.Compute(Configs);
-            var unload = Package.UnloadUnusedAssetsAsync();
-            await unload;
-            RequireSucceeded(unload, "释放配置资源失败", token);
-            Debug.Log($"BattleContent ready: {version.PackageVersion}, {downloader.TotalDownloadCount} downloaded files, "
-                + $"{Configs.Count} configs, config hash {ConfigHash}.");
+            Debug.Log($"BattleContent ready: {version.PackageVersion}, {downloader.TotalDownloadCount} downloaded files.");
         }
 
         private static async UniTask DownloadAsync(ResourceDownloaderOperation downloader, HotUpdateView view,
@@ -124,25 +111,6 @@ namespace Zelda.Client
                 RequireSucceeded(downloader, "下载资源失败", token);
             }
             finally { downloader.DownloadProgressChanged -= Progress; }
-        }
-
-        private Dictionary<string, string> ReadConfigs()
-        {
-            var configs = new Dictionary<string, string>(StringComparer.Ordinal);
-            foreach (AssetInfo info in Package.GetAllAssetInfos())
-            {
-                string path = info.AssetPath;
-                if (!path.StartsWith(ConfigPath, StringComparison.Ordinal)
-                    || !path.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) continue;
-                using AssetHandle handle = Package.LoadAssetSync<TextAsset>(path);
-                TextAsset asset = handle.GetAssetObject<TextAsset>();
-                if (handle.Status != EOperationStatus.Succeeded || asset == null)
-                    throw new InvalidDataException($"加载配置失败：{path}。{handle.Error}");
-                configs.Add(path.Substring(ConfigPath.Length), asset.text);
-            }
-            if (!configs.ContainsKey(PhysicsLayerConfig.FileName))
-                throw new InvalidDataException("战斗资源缺少交互层配置。");
-            return configs;
         }
 
         public async UniTask LoadSceneAsync(string path)

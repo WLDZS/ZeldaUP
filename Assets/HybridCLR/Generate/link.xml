@@ -36,6 +36,9 @@
     <type fullname="Newtonsoft.Json.JsonConvert" preserve="all" />
     <type fullname="Newtonsoft.Json.JsonException" preserve="all" />
   </assembly>
+  <assembly fullname="System.IO.Hashing">
+    <type fullname="System.IO.Hashing.XxHash128" preserve="all" />
+  </assembly>
   <assembly fullname="UniTask">
     <type fullname="Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskMethodBuilder" preserve="all" />
     <type fullname="Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskMethodBuilder`1" preserve="all" />
@@ -168,7 +171,6 @@
     <type fullname="UnityEngine.Rendering.ShadowCastingMode" preserve="all" />
     <type fullname="UnityEngine.RequireComponent" preserve="all" />
     <type fullname="UnityEngine.Resolution" preserve="all" />
-    <type fullname="UnityEngine.Resources" preserve="all" />
     <type fullname="UnityEngine.SceneManagement.CreateSceneParameters" preserve="all" />
     <type fullname="UnityEngine.SceneManagement.LoadSceneMode" preserve="all" />
     <type fullname="UnityEngine.SceneManagement.LocalPhysicsMode" preserve="all" />
@@ -274,6 +276,8 @@
   </assembly>
   <assembly fullname="YooAsset">
     <type fullname="YooAsset.AssetHandle" preserve="all" />
+    <type fullname="YooAsset.AssetInfo" preserve="all" />
+    <type fullname="YooAsset.AsyncOperationBase" preserve="all" />
     <type fullname="YooAsset.EOperationStatus" preserve="all" />
     <type fullname="YooAsset.HandleBase" preserve="all" />
     <type fullname="YooAsset.OperationAwaiter" preserve="all" />
@@ -283,127 +287,6 @@
   <assembly fullname="Zelda.AOT.Content">
     <type fullname="TouchControlFeedback" preserve="all" />
     <type fullname="Zelda.Client.ClientContent" preserve="all" />
-  </assembly>
-  <assembly fullname="Zelda.Simulation">
-    <type fullname="Zelda.Core.BaseProc" preserve="all" />
-    <type fullname="Zelda.Core.IFrameUpdate" preserve="all" />
-    <type fullname="Zelda.Core.ILateFrameUpdate" preserve="all" />
-    <type fullname="Zelda.Core.ProcMgr" preserve="all" />
-    <type fullname="Zelda.Core.RootProc" preserve="all" />
-    <type fullname="Zelda.Core.StateMachine`1" preserve="all" />
-    <type fullname="Zelda.Core.SystemBaseProc" preserve="all" />
-    <type fullname="Zelda.Game.GameProcess" preserve="all" />
-    <type fullname="Zelda.Game.GameState" preserve="all" />
-    <type fullname="Zelda.Protocol.BattleLoaded" preserve="all" />
-    <type fullname="Zelda.Protocol.BattlePhase" preserve="all" />
-    <type fullname="Zelda.Protocol.BattleStatus" preserve="all" />
-    <type fullname="Zelda.Protocol.InputArrivalFeedback" preserve="all" />
-    <type fullname="Zelda.Protocol.JoinRejected" preserve="all" />
-    <type fullname="Zelda.Protocol.JoinRequest" preserve="all" />
-    <type fullname="Zelda.Protocol.JoinResponse" preserve="all" />
-    <type fullname="Zelda.Protocol.MessageCodec" preserve="all" />
-    <type fullname="Zelda.Protocol.MoveInput" preserve="all" />
-    <type fullname="Zelda.Protocol.SnapshotRequest" preserve="all" />
-    <type fullname="Zelda.Simulation.Actors.ActorBase" preserve="all" />
-    <type fullname="Zelda.Simulation.Battle.BattleCircleState" preserve="all" />
-    <type fullname="Zelda.Simulation.Battle.BattleMatch" preserve="all" />
-    <type fullname="Zelda.Simulation.Battle.BattleMatchPhase" preserve="all" />
-    <type fullname="Zelda.Simulation.Battle.BattleMatchSnapshot" preserve="all" />
-    <type fullname="Zelda.Simulation.Battle.BattleParticipant" preserve="all" />
-    <type fullname="Zelda.Simulation.Battle.BattleParticipantStatus" preserve="all" />
-    <type fullname="Zelda.Simulation.Battle.BattleRoyaleConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Commands.FrameCommands" preserve="all" />
-    <type fullname="Zelda.Simulation.Commands.PlayerMove" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.ActorCompSet" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.BoxColliderComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.CapsuleColliderComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.CharacterControllerComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.CombatStateComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.GameCompBase" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.IActorComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.ISnapshotComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.InputStateComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.InventoryComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.PlayerComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.PlayerMoveComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.PrefabComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.SkillComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.TransformComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Components.WeaponComp" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.ActorConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.AnchorTrackSetData" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.AnimationModuleConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.BoxColliderConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.CapsuleColliderConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.CharacterControllerConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.CompConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.ConfigFingerprint" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.CueModuleConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.HitDetectorConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.HitDetectorData" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.HitTrackSetData" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.ItemConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.ItemConfigData" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.ItemModuleConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.ItemThrowConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.PhysicsLayerConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.PhysicsShapeData" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.ScenePhysicsConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.SkillConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.SkillConfigData" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.SkillGraphConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.SkillGraphConfigData" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.SkillModuleConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.SupplyItemModuleConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.SupplyKind" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.ThrowableItemModuleConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.ThrowableKind" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.WeaponItemModuleConfig" preserve="all" />
-    <type fullname="Zelda.Simulation.Configs.WeaponKind" preserve="all" />
-    <type fullname="Zelda.Simulation.Events.ActorCreated" preserve="all" />
-    <type fullname="Zelda.Simulation.Events.ActorRemoved" preserve="all" />
-    <type fullname="Zelda.Simulation.Events.EventBus" preserve="all" />
-    <type fullname="Zelda.Simulation.Events.SimulationStopped" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.IItem" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.ItemActionSystem" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.ItemLibrary" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.ItemSlot" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.ItemThrowPhase" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.ItemThrowState" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.ItemUseState" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.PickupSystem" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.SupplyItemModule" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.ThrowableItemModule" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.ThrownItemState" preserve="all" />
-    <type fullname="Zelda.Simulation.Items.WeaponItemModule" preserve="all" />
-    <type fullname="Zelda.Simulation.Math.Fix64" preserve="all" />
-    <type fullname="Zelda.Simulation.Math.FixQuaternion" preserve="all" />
-    <type fullname="Zelda.Simulation.Math.FixVector3" preserve="all" />
-    <type fullname="Zelda.Simulation.Physics.BoxShape" preserve="all" />
-    <type fullname="Zelda.Simulation.Physics.CapsuleShape" preserve="all" />
-    <type fullname="Zelda.Simulation.Physics.IPhysicsDebugDraw" preserve="all" />
-    <type fullname="Zelda.Simulation.Physics.IPhysicsDebugDrawable" preserve="all" />
-    <type fullname="Zelda.Simulation.Physics.PhysicsConfigLibrary" preserve="all" />
-    <type fullname="Zelda.Simulation.Physics.PhysicsCore" preserve="all" />
-    <type fullname="Zelda.Simulation.Physics.SphereSweepHit" preserve="all" />
-    <type fullname="Zelda.Simulation.Prediction.ClientPrediction" preserve="all" />
-    <type fullname="Zelda.Simulation.Prediction.PredictionLeadController" preserve="all" />
-    <type fullname="Zelda.Simulation.Skills.AnimationModule" preserve="all" />
-    <type fullname="Zelda.Simulation.Skills.ISkill" preserve="all" />
-    <type fullname="Zelda.Simulation.Skills.ISkillModule" preserve="all" />
-    <type fullname="Zelda.Simulation.Skills.MoveModule" preserve="all" />
-    <type fullname="Zelda.Simulation.Skills.Skill" preserve="all" />
-    <type fullname="Zelda.Simulation.Skills.SkillBase" preserve="all" />
-    <type fullname="Zelda.Simulation.Skills.SkillCue" preserve="all" />
-    <type fullname="Zelda.Simulation.Skills.SkillCueKind" preserve="all" />
-    <type fullname="Zelda.Simulation.Skills.SkillLibrary" preserve="all" />
-    <type fullname="Zelda.Simulation.Snapshots.ActorSnapshot" preserve="all" />
-    <type fullname="Zelda.Simulation.Snapshots.CompSnapshot" preserve="all" />
-    <type fullname="Zelda.Simulation.Snapshots.PlayerBinding" preserve="all" />
-    <type fullname="Zelda.Simulation.Snapshots.SnapshotHash" preserve="all" />
-    <type fullname="Zelda.Simulation.Snapshots.WeaponSnapshot" preserve="all" />
-    <type fullname="Zelda.Simulation.Snapshots.WorldSnapshot" preserve="all" />
-    <type fullname="Zelda.Simulation.World.SimulationWorld" preserve="all" />
   </assembly>
   <assembly fullname="kcp2k">
     <type fullname="kcp2k.ErrorCode" preserve="all" />
@@ -416,6 +299,8 @@
     <type fullname="System.Action" preserve="all" />
     <type fullname="System.Action`1" preserve="all" />
     <type fullname="System.Action`2" preserve="all" />
+    <type fullname="System.Activator" preserve="all" />
+    <type fullname="System.AggregateException" preserve="all" />
     <type fullname="System.ArgumentException" preserve="all" />
     <type fullname="System.ArgumentNullException" preserve="all" />
     <type fullname="System.ArgumentOutOfRangeException" preserve="all" />
@@ -424,6 +309,8 @@
     <type fullname="System.Attribute" preserve="all" />
     <type fullname="System.AttributeTargets" preserve="all" />
     <type fullname="System.AttributeUsageAttribute" preserve="all" />
+    <type fullname="System.BitConverter" preserve="all" />
+    <type fullname="System.Buffers.Binary.BinaryPrimitives" preserve="all" />
     <type fullname="System.Byte" preserve="all" />
     <type fullname="System.Char" preserve="all" />
     <type fullname="System.Collections.Generic.Dictionary`2" preserve="all" />
@@ -432,8 +319,11 @@
     <type fullname="System.Collections.Generic.Dictionary`2/KeyCollection/Enumerator" preserve="all" />
     <type fullname="System.Collections.Generic.Dictionary`2/ValueCollection" preserve="all" />
     <type fullname="System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator" preserve="all" />
+    <type fullname="System.Collections.Generic.EqualityComparer`1" preserve="all" />
     <type fullname="System.Collections.Generic.HashSet`1" preserve="all" />
     <type fullname="System.Collections.Generic.HashSet`1/Enumerator" preserve="all" />
+    <type fullname="System.Collections.Generic.IComparer`1" preserve="all" />
+    <type fullname="System.Collections.Generic.IDictionary`2" preserve="all" />
     <type fullname="System.Collections.Generic.IEnumerable`1" preserve="all" />
     <type fullname="System.Collections.Generic.IEnumerator`1" preserve="all" />
     <type fullname="System.Collections.Generic.IEqualityComparer`1" preserve="all" />
@@ -447,61 +337,87 @@
     <type fullname="System.Collections.Generic.List`1/Enumerator" preserve="all" />
     <type fullname="System.Collections.Generic.Queue`1" preserve="all" />
     <type fullname="System.Collections.Generic.SortedDictionary`2" preserve="all" />
+    <type fullname="System.Collections.Generic.SortedDictionary`2/Enumerator" preserve="all" />
+    <type fullname="System.Collections.Generic.SortedDictionary`2/KeyCollection" preserve="all" />
+    <type fullname="System.Collections.Generic.SortedDictionary`2/KeyCollection/Enumerator" preserve="all" />
     <type fullname="System.Collections.Generic.SortedDictionary`2/ValueCollection" preserve="all" />
     <type fullname="System.Collections.Generic.SortedDictionary`2/ValueCollection/Enumerator" preserve="all" />
+    <type fullname="System.Collections.Generic.SortedSet`1" preserve="all" />
+    <type fullname="System.Collections.Generic.SortedSet`1/Enumerator" preserve="all" />
     <type fullname="System.Collections.Generic.Stack`1" preserve="all" />
     <type fullname="System.Collections.IComparer" preserve="all" />
     <type fullname="System.Collections.IEnumerable" preserve="all" />
     <type fullname="System.Collections.IEnumerator" preserve="all" />
+    <type fullname="System.Collections.ObjectModel.ReadOnlyCollection`1" preserve="all" />
+    <type fullname="System.Collections.ObjectModel.ReadOnlyDictionary`2" preserve="all" />
     <type fullname="System.Comparison`1" preserve="all" />
     <type fullname="System.Convert" preserve="all" />
     <type fullname="System.Converter`2" preserve="all" />
     <type fullname="System.DateTime" preserve="all" />
     <type fullname="System.DateTimeOffset" preserve="all" />
+    <type fullname="System.Decimal" preserve="all" />
     <type fullname="System.Delegate" preserve="all" />
     <type fullname="System.Diagnostics.DebuggableAttribute" preserve="all" />
     <type fullname="System.Diagnostics.DebuggableAttribute/DebuggingModes" preserve="all" />
     <type fullname="System.Diagnostics.DebuggerHiddenAttribute" preserve="all" />
     <type fullname="System.Diagnostics.Stopwatch" preserve="all" />
+    <type fullname="System.DivideByZeroException" preserve="all" />
     <type fullname="System.Double" preserve="all" />
     <type fullname="System.Enum" preserve="all" />
+    <type fullname="System.Environment" preserve="all" />
     <type fullname="System.Exception" preserve="all" />
+    <type fullname="System.FlagsAttribute" preserve="all" />
+    <type fullname="System.FormatException" preserve="all" />
     <type fullname="System.Func`1" preserve="all" />
     <type fullname="System.Func`2" preserve="all" />
+    <type fullname="System.Func`3" preserve="all" />
     <type fullname="System.Globalization.CultureInfo" preserve="all" />
     <type fullname="System.Globalization.DateTimeStyles" preserve="all" />
     <type fullname="System.Globalization.NumberStyles" preserve="all" />
     <type fullname="System.Globalization.StringInfo" preserve="all" />
     <type fullname="System.Guid" preserve="all" />
+    <type fullname="System.HashCode" preserve="all" />
+    <type fullname="System.IComparable`1" preserve="all" />
     <type fullname="System.IDisposable" preserve="all" />
     <type fullname="System.IEquatable`1" preserve="all" />
     <type fullname="System.IFormatProvider" preserve="all" />
     <type fullname="System.IO.BinaryReader" preserve="all" />
+    <type fullname="System.IO.BinaryWriter" preserve="all" />
     <type fullname="System.IO.Directory" preserve="all" />
     <type fullname="System.IO.DirectoryInfo" preserve="all" />
+    <type fullname="System.IO.EndOfStreamException" preserve="all" />
     <type fullname="System.IO.File" preserve="all" />
     <type fullname="System.IO.IOException" preserve="all" />
     <type fullname="System.IO.InvalidDataException" preserve="all" />
     <type fullname="System.IO.MemoryStream" preserve="all" />
     <type fullname="System.IO.Path" preserve="all" />
+    <type fullname="System.IO.SearchOption" preserve="all" />
     <type fullname="System.IO.Stream" preserve="all" />
     <type fullname="System.Int32" preserve="all" />
     <type fullname="System.Int64" preserve="all" />
     <type fullname="System.InvalidOperationException" preserve="all" />
     <type fullname="System.Linq.Enumerable" preserve="all" />
+    <type fullname="System.Linq.IOrderedEnumerable`1" preserve="all" />
     <type fullname="System.Math" preserve="all" />
+    <type fullname="System.NotSupportedException" preserve="all" />
     <type fullname="System.Nullable`1" preserve="all" />
     <type fullname="System.Object" preserve="all" />
     <type fullname="System.ObjectDisposedException" preserve="all" />
     <type fullname="System.OperationCanceledException" preserve="all" />
     <type fullname="System.OverflowException" preserve="all" />
+    <type fullname="System.ParamArrayAttribute" preserve="all" />
     <type fullname="System.Predicate`1" preserve="all" />
+    <type fullname="System.ReadOnlySpan`1" preserve="all" />
+    <type fullname="System.Reflection.Assembly" preserve="all" />
+    <type fullname="System.Reflection.BindingFlags" preserve="all" />
     <type fullname="System.Reflection.MemberInfo" preserve="all" />
+    <type fullname="System.Reflection.MethodInfo" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.AsyncStateMachineAttribute" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.CompilationRelaxationsAttribute" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.CompilerGeneratedAttribute" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.IAsyncStateMachine" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.IsReadOnlyAttribute" preserve="all" />
+    <type fullname="System.Runtime.CompilerServices.IteratorStateMachineAttribute" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.RuntimeCompatibilityAttribute" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.RuntimeHelpers" preserve="all" />
     <type fullname="System.Runtime.CompilerServices.TaskAwaiter" preserve="all" />
@@ -509,10 +425,14 @@
     <type fullname="System.Runtime.ExceptionServices.ExceptionDispatchInfo" preserve="all" />
     <type fullname="System.RuntimeFieldHandle" preserve="all" />
     <type fullname="System.RuntimeTypeHandle" preserve="all" />
+    <type fullname="System.Security.Cryptography.HashAlgorithm" preserve="all" />
+    <type fullname="System.Security.Cryptography.SHA256" preserve="all" />
     <type fullname="System.Single" preserve="all" />
+    <type fullname="System.Span`1" preserve="all" />
     <type fullname="System.String" preserve="all" />
     <type fullname="System.StringComparer" preserve="all" />
     <type fullname="System.StringComparison" preserve="all" />
+    <type fullname="System.StringSplitOptions" preserve="all" />
     <type fullname="System.Text.Encoding" preserve="all" />
     <type fullname="System.Text.RegularExpressions.Regex" preserve="all" />
     <type fullname="System.Text.StringBuilder" preserve="all" />
@@ -525,6 +445,7 @@
     <type fullname="System.TimeSpan" preserve="all" />
     <type fullname="System.Type" preserve="all" />
     <type fullname="System.UInt32" preserve="all" />
+    <type fullname="System.UInt64" preserve="all" />
     <type fullname="System.UnauthorizedAccessException" preserve="all" />
     <type fullname="System.Uri" preserve="all" />
     <type fullname="System.UriHostNameType" preserve="all" />

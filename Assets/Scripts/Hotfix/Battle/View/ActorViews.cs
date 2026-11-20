@@ -331,7 +331,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         failedActors.Clear();
     }
 
-    protected override void Destroy()
+    protected internal override void Destroy()
     {
         ClearWorld();
         LocalPlayerViewChanged = null;

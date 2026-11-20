@@ -5,7 +5,7 @@
 | Android APK | Boot 场景、下载界面、AOT 代码、项目输入和渲染配置 |
 | BattleContent | 登录、大厅和正式战斗场景、依赖资源、`ActorPrefabs.asset`、共享 JSON 和一份 `HotUpdate.dll.bytes`。Android 构建还包含客户端从服务器下载的 AOT 补充元数据 |
 
-`Zelda.AOT` 启动 Boot，`Zelda.AOT.Content` 下载并验证资源和配置。Player 加载补充元数据后，从 `BattleContent` 加载一份 `HotUpdate.dll`，再调用 `ClientBootstrap.StartAsync` 进入登录。大厅、房间和战斗客户端代码统一编进 `HotUpdate`，源码仍按 `Lobby` 和 `Battle` 目录组织。`Zelda.Simulation` 由首包和战斗服分别编译，HotUpdate 调用其中的模拟和协议接口。
+`Zelda.AOT` 启动 Boot，`Zelda.AOT.Content` 检查资源清单并下载资源。Player 补载 AOT 元数据后，从 `BattleContent` 加载一份 `HotUpdate.dll`。`ClientBootstrap.StartAsync` 读取战斗配置、计算指纹，再进入登录。客户端业务和 `LockstepServer/shared/Runtime` 中的共享模拟及协议一起编进 `HotUpdate`，战斗服用 .NET 编译同一份共享源码。
 
 编辑器从 `Boot.unity` 进入 Play 时，YooAsset 使用 EditorSimulate 读取项目资源，Boot 加载编辑器已编译的 `HotUpdate` 程序集。正式 IL2CPP 客户端用远端资源包验证下载及 DLL 加载。
 

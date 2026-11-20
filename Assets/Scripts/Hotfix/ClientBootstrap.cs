@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.IO;
 using System.Threading;
@@ -9,6 +10,8 @@ using YooAsset;
 using Zelda.Game;
 using Zelda.Protocol;
 using Zelda.Simulation.Battle;
+using Zelda.Simulation.Configs;
+using Zelda.Simulation.Physics;
 
 namespace Zelda.Client
 {
@@ -16,8 +19,12 @@ namespace Zelda.Client
     [DisallowMultipleComponent]
     public sealed class ClientBootstrap : MonoBehaviour
     {
+        private const string ConfigPath = ClientContent.ConfigAssetDirectory + "/";
+
         private LoginView loginView;
         private AssetHandle battleCatalog;
+        private IReadOnlyDictionary<string, string> configs;
+        private string configHash;
         private bool ownsContent;
 
         public static ClientBootstrap Instance { get; private set; }
@@ -94,9 +101,36 @@ namespace Zelda.Client
             Instance = this;
             SceneManager.sceneLoaded += OnSceneLoaded;
             Flow.CompleteBoot();
+            configs = ReadConfigs();
+            configHash = ConfigFingerprint.Compute(configs);
+            var unload = Content.Package.UnloadUnusedAssetsAsync();
+            await unload;
+            lifetimeToken.ThrowIfCancellationRequested();
+            if (unload.Status != EOperationStatus.Succeeded)
+                throw new IOException("释放配置资源失败。" + unload.Error);
+            Debug.Log($"BattleContent configs: {configs.Count}, config hash {configHash}.", this);
             Flow.CompleteHotUpdate();
             await LoadSceneAsync(ClientContent.LoginScenePath);
             if (loginView == null) throw new InvalidOperationException("登录界面尚未绑定。");
+        }
+
+        private IReadOnlyDictionary<string, string> ReadConfigs()
+        {
+            var result = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (AssetInfo info in Content.Package.GetAllAssetInfos())
+            {
+                string path = info.AssetPath;
+                if (!path.StartsWith(ConfigPath, StringComparison.Ordinal)
+                    || !path.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) continue;
+                using AssetHandle handle = Content.Package.LoadAssetSync<TextAsset>(path);
+                TextAsset asset = handle.GetAssetObject<TextAsset>();
+                if (handle.Status != EOperationStatus.Succeeded || asset == null)
+                    throw new InvalidDataException($"加载配置失败：{path}。{handle.Error}");
+                result.Add(path.Substring(ConfigPath.Length), asset.text);
+            }
+            if (!result.ContainsKey(PhysicsLayerConfig.FileName))
+                throw new InvalidDataException("战斗资源缺少交互层配置。");
+            return result;
         }
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -232,7 +266,7 @@ namespace Zelda.Client
                 // Unity 的场景加载不会随入场取消而停止；离场必须等它完成后再加载大厅。
                 if (BattleAdmission.protocolVersion != MessageCodec.Version)
                     throw new LobbyApiException(409, "protocol_mismatch", "战斗服与客户端协议版本不一致，请同步程序版本。");
-                if (!string.Equals(Content.ConfigHash, BattleAdmission.configHash, StringComparison.Ordinal))
+                if (!string.Equals(configHash, BattleAdmission.configHash, StringComparison.Ordinal))
                     throw new LobbyApiException(409, "config_mismatch", "战斗服与客户端配置不一致，请同步完整的 Configs 目录。");
                 battleCatalog = Content.Package.LoadAssetAsync<PrefabCatalog>(ClientContent.CatalogPath);
                 await battleCatalog;
@@ -248,10 +282,10 @@ namespace Zelda.Client
                 if (!DateTimeOffset.TryParse(BattleAdmission.expiresAtUtc, out DateTimeOffset expiresAt)
                     || expiresAt <= DateTimeOffset.UtcNow)
                     throw new LobbyApiException(409, "battle_ticket_expired", "本场入场凭据已过期，请返回房间重新开局。");
-                var request = new JoinRequest(Content.ConfigHash, matchId: BattleAdmission.matchId,
+                var request = new JoinRequest(configHash, matchId: BattleAdmission.matchId,
                     accountId: BattleAdmission.accountId, joinTicket: BattleAdmission.joinTicket);
                 if (!battleClient.ConnectFromRoom(BattleAdmission.host, BattleAdmission.port, request,
-                    Content.Configs, battleCatalog.GetAssetObject<PrefabCatalog>()))
+                    configs, battleCatalog.GetAssetObject<PrefabCatalog>()))
                     throw new LobbyApiException(0, "battle_disconnected", BattleFailure(battleClient.Proc));
                 await WaitForBattleStartAsync(battleClient.Proc, token);
                 token.ThrowIfCancellationRequested();

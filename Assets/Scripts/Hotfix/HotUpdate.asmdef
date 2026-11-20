@@ -3,7 +3,6 @@
   "rootNamespace": "Zelda",
   "references": [
     "Zelda.AOT.Content",
-    "Zelda.Simulation",
     "UniTask",
     "YooAsset",
     "UnityEngine.UI",

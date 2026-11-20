@@ -212,7 +212,7 @@ public sealed class InputProc : SystemBaseProc, IFrameUpdate
         clearedFrame = Time.frameCount;
     }
 
-    protected override void Destroy()
+    protected internal override void Destroy()
     {
         PointerOverOverlay = null;
         reader = null;
