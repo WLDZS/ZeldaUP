@@ -83,6 +83,7 @@ Shader "Zelda/Effects/OriginalItem"
                 float4 _EmitterColor0, _EmitterColor1, _SourceGeometry;
                 float _SourcePrimitive, _SourceDepthOffset;
                 float _AlphaThreshold, _SoftParticleDistance;
+                float4 _CurveMap_TexelSize;
                 float4 _UvChannels;
                 float4 _Uv0Transform, _Uv1Transform, _Uv2Transform;
                 float4 _Uv0Velocity, _Uv1Velocity, _Uv2Velocity;
@@ -97,7 +98,7 @@ Shader "Zelda/Effects/OriginalItem"
             {
                 float4 positionOS : POSITION;
                 float4 uv : TEXCOORD0;
-                float4 sourcePlane : TEXCOORD1; // UV3.xy / UV4.xy: untouched source position XYZ.
+                float4 sourcePlane : TEXCOORD1; // Old assets pack age/seed here, newer assets pack UV3/UV4.
                 float4 ageRandomInvLifeCenterX : TEXCOORD2;
                 float4 centerYZVelocityXY : TEXCOORD3;
                 float4 velocityZSizeXYZ : TEXCOORD4;
@@ -116,6 +117,10 @@ Shader "Zelda/Effects/OriginalItem"
                 float sourceSizeX : TEXCOORD4;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
+            bool UsesLegacyParticleData()
+            {
+                return _CurveMap_TexelSize.w == 4.0;
+            }
             float3 SourceRotation(float3 position, float3 rotationRadians)
             {
                 // Original directional VS91/92 uses Rx * Rz * Ry, not Unity's Euler order.
@@ -131,16 +136,17 @@ Shader "Zelda/Effects/OriginalItem"
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
                 float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
-                float3 centerWS = TransformObjectToWorld(float3(input.ageRandomInvLifeCenterX.w, input.centerYZVelocityXY.xy));
-                float3 velocityWS = TransformObjectToWorldDir(float3(input.centerYZVelocityXY.zw, input.velocityZSizeXYZ.x), false);
-                float3 size = input.velocityZSizeXYZ.yzw;
+                bool legacy = UsesLegacyParticleData();
+                float3 centerWS = legacy ? positionWS : TransformObjectToWorld(float3(input.ageRandomInvLifeCenterX.w, input.centerYZVelocityXY.xy));
+                float3 velocityWS = legacy ? 0.0 : TransformObjectToWorldDir(float3(input.centerYZVelocityXY.zw, input.velocityZSizeXYZ.x), false);
+                float3 size = legacy ? 0.0 : input.velocityZSizeXYZ.yzw;
                 float3 toCamera = _WorldSpaceCameraPos - centerWS;
                 float distanceToCenter = max(length(toCamera), 0.00001);
                 float3 towardCamera = dot(toCamera, toCamera) > 0.00000001 ? toCamera / distanceToCenter : UNITY_MATRIX_V[2].xyz;
                 float sourcePerspective = abs(1.0 - _SourceDepthOffset / distanceToCenter);
                 float3 offset = positionWS - centerWS;
-                bool directional = abs(_SourceGeometry.x - 5.0) < 0.1;
-                bool shockWave = abs(_Mode - 24.0) < 0.1;
+                bool directional = !legacy && abs(_SourceGeometry.x - 5.0) < 0.1;
+                bool shockWave = !legacy && abs(_Mode - 24.0) < 0.1;
                 if (directional || shockWave)
                 {
                     float3 plane = _SourcePrimitive > 0.5 ? input.sourcePlane.xyz : float3(input.uv.xy - 0.5, 0.0);
@@ -175,7 +181,7 @@ Shader "Zelda/Effects/OriginalItem"
                 output.positionCS = TransformWorldToHClip(positionWS);
                 output.eyeDepth = -TransformWorldToView(positionWS).z;
                 output.uv = input.uv;
-                output.ageRandomInvLife = input.ageRandomInvLifeCenterX.xyz;
+                output.ageRandomInvLife = legacy ? float3(input.sourcePlane.xy, 0.0) : input.ageRandomInvLifeCenterX.xyz;
                 output.color = input.color;
                 output.positionWS = positionWS;
                 output.sourceSizeX = size.x * sourcePerspective;
@@ -228,23 +234,28 @@ Shader "Zelda/Effects/OriginalItem"
                 // branch or a lerp must never mix NaN into the valid local effect time.
                 float finiteAge = input.ageRandomInvLife.x;
                 if (!isfinite(finiteAge)) finiteAge = 0.0;
+                bool legacy = UsesLegacyParticleData();
                 float invLife = input.ageRandomInvLife.z;
-                float steps = isfinite(invLife) && invLife > 0.0 ? saturate(finiteAge) * 30.0 / invLife : 0.0;
+                float lifeSteps = isfinite(invLife) && invLife > 0.0 ? 30.0 / invLife : _SourceLife;
+                float steps = saturate(finiteAge) * lifeSteps;
                 [branch] if (_InfiniteLife > 0.5) steps = _EffectSeconds * 30.0;
                 float age = saturate(finiteAge);
                 // Original 12188 uses 0x4D800000 source steps for InfiniteLife.
                 [branch] if (_InfiniteLife > 0.5) age = saturate(steps / 268435456.0);
                 float curveU = age * (127.0 / 128.0) + (0.5 / 128.0);
-                float4 c0 = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2(curveU, 0.1));
-                float4 c1 = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2(curveU, 0.3));
-                float4 param0 = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2(curveU, 0.5));
-                float4 customParam = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2(curveU, 0.9));
+                float rowHeight = _CurveMap_TexelSize.y;
+                float color0Row = 0.5 * rowHeight;
+                float color1Row = 1.5 * rowHeight;
+                float4 c0 = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2(curveU, color0Row));
+                float4 c1 = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2(curveU, color1Row));
+                float4 param0 = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2(curveU, 2.5 * rowHeight));
+                float customDisplacement = legacy ? 1.0 : SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2(curveU, 4.5 * rowHeight)).x;
                 float seed = input.ageRandomInvLife.y;
                 float paletteRandom = RandomValues(seed).x;
                 if (_RandomColorRows.x > 0.5)
-                    c0.rgb = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2((floor(paletteRandom * _RandomColorRows.x) + 0.5) / _RandomColorRows.x, 0.1)).rgb;
+                    c0.rgb = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2((floor(paletteRandom * _RandomColorRows.x) + 0.5) / _RandomColorRows.x, color0Row)).rgb;
                 if (_RandomColorRows.y > 0.5)
-                    c1.rgb = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2((floor(paletteRandom * _RandomColorRows.y) + 0.5) / _RandomColorRows.y, 0.3)).rgb;
+                    c1.rgb = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, float2((floor(paletteRandom * _RandomColorRows.y) + 0.5) / _RandomColorRows.y, color1Row)).rgb;
                 c0 *= _EmitterColor0;
                 c1 *= _EmitterColor1;
                 float2 uv0 = SourceUV(_UvChannels.x > 0.5 ? input.uv.zw : input.uv.xy, steps, seed, _Uv0Transform, _Uv0Velocity, _Uv0Random, _Uv0Rotation, _Uv0Wrap, _Uv0Grid, _Uv0Pattern, _Uv0Frames);
@@ -285,7 +296,7 @@ Shader "Zelda/Effects/OriginalItem"
                 }
                 else if (_Mode < 12.5) // SmokeBomb shader 2: original distortion + alpha.
                 {
-                    t1 = SAMPLE_TEXTURE2D(_DetailMap, sampler_DetailMap, uv1 + (t0.rg * 2.0 - 1.0) * _SourceParameter.xy * customParam.x);
+                    t1 = SAMPLE_TEXTURE2D(_DetailMap, sampler_DetailMap, uv1 + (t0.rg * 2.0 - 1.0) * _SourceParameter.xy * customDisplacement);
                     color = lerp(c1.rgb, c0.rgb, t1.rgb);
                     alpha = saturate(t1.a * c0.a);
                 }
@@ -331,21 +342,22 @@ Shader "Zelda/Effects/OriginalItem"
                     float radius = max(0.00001, input.sourceSizeX * 0.25);
                     float slice = sqrt(saturate((depthGap - radius * input.color.r * input.color.r) / radius));
                     float mask = saturate(t0.a * slice - c0.a) * saturate(vertexAlpha - c1.a);
-                    alpha = saturate(saturate(mask * param0.x) * param0.y);
+                    alpha = legacy ? saturate(t0.a - c0.a) * saturate(vertexAlpha - c1.a)
+                        : saturate(saturate(mask * param0.x) * param0.y);
                     vertexAlpha = 1.0;
                 }
                 else if (_Mode < 25.5) color = input.color.rgb * c0.rgb;
                 else if (_Mode < 26.5) color = lerp(c1.rgb, c0.rgb, 1.0 - t0.rgb) * input.color.rgb;
                 else if (_Mode < 27.5) // Explosion shader 93: source two-channel noise displaces Spike_3.
                 {
-                    t1 = SAMPLE_TEXTURE2D(_DetailMap, sampler_DetailMap, uv1 + (t0.rg * 2.0 - 1.0) * _SourceParameter.xy * customParam.x);
+                    t1 = SAMPLE_TEXTURE2D(_DetailMap, sampler_DetailMap, uv1 + (t0.rg * 2.0 - 1.0) * _SourceParameter.xy * customDisplacement);
                     color = lerp(c1.rgb, c0.rgb, t1.rgb);
                     alpha = saturate(t1.a * c0.a);
                 }
-                else // Original stone albedo; native normal lighting/G-buffer is not reproduced.
+                else // Opaque stone fragments retain the atlas alpha for the cutout below.
                 {
                     color = t0.rgb * c0.rgb;
-                    alpha = 1.0;
+                    alpha = saturate(t0.a * c0.a * c1.a);
                 }
                 if (_NearDistance.z > 0.5) alpha *= saturate((distanceToCamera - _NearDistance.x) / max(0.00001, _NearDistance.y - _NearDistance.x));
                 alpha *= vertexAlpha * soft * _EventAlpha;

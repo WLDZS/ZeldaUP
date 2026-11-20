@@ -25,6 +25,9 @@ namespace Zelda.Editor.BattleRoyale
         private static string Project => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
         private static string Source => Project + "/output/BattleRoyaleItems/Cues";
         private static string Research => Project + "/work/research/OriginalPlayerPresentation20261117/Effects";
+        private const string ExplosionSmokeName = "002_ExplosionSmoke";
+        private const string ExplosionSmokeMeshPath = Target + "/Effects/Meshes/ExplosionEmission_3843044002.asset";
+        private const ulong ExplosionSmokeMeshId = 3843044002;
         private const float StepsPerSecond = 30f;
         private const int CurveSamples = 128;
 
@@ -131,6 +134,88 @@ namespace Zelda.Editor.BattleRoyale
             }
         }
 
+        [MenuItem("Tools/Zelda/大逃杀/更新炸弹爆炸素材")]
+        public static void ImportExplosionSources()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+                throw new InvalidOperationException("请在脚本编译完成的编辑模式更新爆炸素材。");
+
+            string sourceDirectory = Project + "/output/BattleRoyaleItems/BombExplosion/Emitters/Chm_Explosion";
+            var root = PrefabUtility.LoadPrefabContents(ExplosionPrefabPath);
+            try
+            {
+                var clock = root.GetComponent<OriginalItemEffectClock>();
+                var particles = root.GetComponentsInChildren<ParticleSystem>(true);
+                var smoke = particles.SingleOrDefault(ps => ps.name == ExplosionSmokeName);
+                if (clock == null || particles.Length != 9 || smoke == null)
+                    throw new InvalidDataException("BombExplosion 必须包含时钟及主烟在内的九个爆炸发射器。");
+
+                JToken volume = null;
+                clock.Emitters = particles.Select(ps =>
+                {
+                    string path = Path.Combine(sourceDirectory, ps.name + ".json");
+                    var data = JObject.Parse(File.ReadAllText(path));
+                    if (ps == smoke) volume = data["ShapeInfo"];
+                    return EmitterCurves(ps, path, data);
+                }).ToArray();
+                ConfigureExplosionSmokeShape(smoke, volume);
+                PrefabUtility.SaveAsPrefabAsset(root, ExplosionPrefabPath, out bool saved);
+                if (!saved)
+                    throw new IOException("无法保存爆炸特效 prefab。");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        private static void ConfigureExplosionSmokeShape(ParticleSystem smoke, JToken volume)
+        {
+            string path = Project + $"/output/BattleRoyaleItems/BombExplosion/Geometry/PRIM-{ExplosionSmokeMeshId}.json";
+            var source = JObject.Parse(File.ReadAllText(path));
+            if ((int)volume["VolumeType"] != 15 || (ulong)volume["PrimitiveIndex"] != ExplosionSmokeMeshId
+                || (ulong)source["primitiveId"] != ExplosionSmokeMeshId)
+                throw new InvalidDataException("爆炸主烟的原发射网格引用不匹配。");
+
+            Vector3[] vertices = source["positions"].Select(Vec).ToArray();
+            Vector3[] normals = source["normals"].Select(Vec).ToArray();
+            int[] triangles = source["indices"].Select(v => (int)v).ToArray();
+            if (vertices.Length == 0 || normals.Length != vertices.Length
+                || triangles.Length == 0 || triangles.Length % 3 != 0 || triangles.Any(i => i < 0 || i >= vertices.Length))
+                throw new InvalidDataException("爆炸主烟的原发射网格顶点或索引无效。");
+
+            var imported = new Mesh
+            {
+                name = "ExplosionEmission_3843044002",
+                vertices = vertices,
+                normals = normals,
+                triangles = triangles
+            };
+            imported.RecalculateBounds();
+            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(ExplosionSmokeMeshPath);
+            if (mesh == null)
+            {
+                mesh = imported;
+                AssetDatabase.CreateAsset(mesh, ExplosionSmokeMeshPath);
+            }
+            else
+            {
+                // The existing prefab can already reference this mesh during a reimport.
+                EditorUtility.CopySerialized(imported, mesh);
+                Object.DestroyImmediate(imported);
+                EditorUtility.SetDirty(mesh);
+                AssetDatabase.SaveAssetIfDirty(mesh);
+            }
+
+            // Unity samples the source triangles for birth positions. Existing Smoke_L stays the render mesh.
+            var shape = smoke.shape;
+            shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Mesh;
+            shape.meshShapeType = ParticleSystemMeshShapeType.Triangle;
+            shape.mesh = mesh;
+            shape.scale = Vector(volume, "VolumeFormScale");
+        }
+
         private static Dictionary<string, Mesh> BuildMeshes(JObject plan)
         {
             var result = new Dictionary<string, Mesh>(StringComparer.Ordinal);
@@ -177,12 +262,13 @@ namespace Zelda.Editor.BattleRoyale
                 var emitters = new List<OriginalItemEffectClock.Emitter>();
                 foreach (JToken row in plan["layers"].Where(r => (string)r["group"] == group))
                 {
-                    JObject data = JObject.Parse(File.ReadAllText(Project + "/" + (string)row["json"]));
+                    string source = Project + "/" + (string)row["json"];
+                    JObject data = JObject.Parse(File.ReadAllText(source));
                     var child = new GameObject((string)row["name"]);
                     child.transform.SetParent(root.transform, false);
                     var ps = child.AddComponent<ParticleSystem>();
                     Configure(ps, row, data, BuildMaterial(shader, group, row, data, textures), meshes, order++);
-                    emitters.Add(EmitterCurves(ps, row, data));
+                    emitters.Add(EmitterCurves(ps, source, data));
                 }
                 root.AddComponent<OriginalItemEffectClock>().Emitters = emitters.ToArray();
                 return PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -239,9 +325,14 @@ namespace Zelda.Editor.BattleRoyale
             var shape = ps.shape;
             int kind = (int)volume["VolumeType"];
             shape.enabled = kind != 0;
-            // Source volume/RNG implementations are not native Unity enums; explicit adapters, raw fields retained.
-            shape.shapeType = kind == 2 ? ParticleSystemShapeType.Circle : kind == 6 ? ParticleSystemShapeType.Hemisphere : ParticleSystemShapeType.Sphere;
-            shape.radius = Mathf.Max(Number(volume, "VolumeRadiusX"), Number(volume, "VolumeRadiusY"), Number(volume, "VolumeRadiusZ"));
+            if ((string)row["group"] == "BombExplosion" && (string)row["name"] == ExplosionSmokeName)
+                ConfigureExplosionSmokeShape(ps, volume);
+            else
+            {
+                // Other source volume types use their existing Unity shape adapters.
+                shape.shapeType = kind == 2 ? ParticleSystemShapeType.Circle : kind == 6 ? ParticleSystemShapeType.Hemisphere : ParticleSystemShapeType.Sphere;
+                shape.radius = Mathf.Max(Number(volume, "VolumeRadiusX"), Number(volume, "VolumeRadiusY"), Number(volume, "VolumeRadiusZ"));
+            }
             shape.randomPositionAmount = Number(emitData, "PositionRandom");
             var force = ps.forceOverLifetime;
             float gravity = Number(emitData, "GravityScale") * StepsPerSecond * StepsPerSecond;
@@ -492,9 +583,8 @@ namespace Zelda.Editor.BattleRoyale
             return new Color(Number(info, key + "R"), Number(info, key + "G"), Number(info, key + "B"), Number(info, key + "A"));
         }
 
-        private static OriginalItemEffectClock.Emitter EmitterCurves(ParticleSystem ps, JToken row, JObject data)
+        private static OriginalItemEffectClock.Emitter EmitterCurves(ParticleSystem ps, string path, JObject data)
         {
-            string path = Project + "/" + (string)row["json"];
             var sections = new Dictionary<string, JObject>();
             foreach (string file in Directory.GetFiles(Path.GetDirectoryName(path), Path.GetFileNameWithoutExtension(path) + ".*.EA*.json"))
             {
