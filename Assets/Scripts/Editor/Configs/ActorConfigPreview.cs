@@ -98,11 +98,14 @@ namespace Zelda.Editor.Configs
             if (model != null) UnityEngine.Object.DestroyImmediate(model);
             ClearMeshes();
             prefab = asset;
+            referenceStatus = "";
             if (asset == null) return;
             var matches = AssetDatabase.FindAssets("t:SkillPreviewProfile")
                 .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<SkillPreviewProfile>)
                 .Where(p => p != null && p.ActorConfig != null && !string.IsNullOrEmpty(owner.ConfigPath)
-                    && Path.GetFullPath(FileUtil.GetPhysicalPath(AssetDatabase.GetAssetPath(p.ActorConfig))) == Path.GetFullPath(owner.ConfigPath)) .ToArray();
+                    && Path.GetFullPath(FileUtil.GetPhysicalPath(AssetDatabase.GetAssetPath(p.ActorConfig))) == Path.GetFullPath(owner.ConfigPath)).ToArray();
+            var primaryProfiles = matches.Where(profile => !profile.PreviewOnly).ToArray();
+            if (primaryProfiles.Length > 0) matches = primaryProfiles;
             referenceStatus = matches.Length > 1 ? "多个预览配置关联此 Actor，显示预制体静态姿态。"
                 : matches.Length == 0 ? "未关联预览配置，显示预制体静态姿态。" : "";
             SkillPreviewProfile profile = matches.Length == 1 ? matches[0] : null;

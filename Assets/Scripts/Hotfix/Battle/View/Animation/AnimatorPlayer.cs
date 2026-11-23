@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
+using Zelda.Simulation.Configs;
 
 /// <summary>移动与持武器使用原混合图，动作按配置直接采样片段；整个表现图由所属 View 每帧求值一次。</summary>
 public sealed class AnimatorPlayer : IDisposable
@@ -25,6 +26,36 @@ public sealed class AnimatorPlayer : IDisposable
     private static readonly int WeaponKindId = Animator.StringToHash("WeaponKind");
     private static readonly int ThrowMoveBlendId = Animator.StringToHash("ThrowMoveBlend");
     private static readonly int ThrowMoveAngleId = Animator.StringToHash("ThrowMoveAngle");
+
+    public readonly struct ActionPose
+    {
+        public readonly string Key;
+        public readonly float Phase, LoopPhase;
+        public readonly bool HadMoveInput;
+        public readonly long ExecutionId, StartFrame;
+
+        public ActionPose(string key, float phase, float loopPhase = -1f, bool hadMoveInput = false,
+            long executionId = 0, long startFrame = 0)
+        {
+            Key = key;
+            Phase = phase;
+            LoopPhase = loopPhase;
+            HadMoveInput = hadMoveInput;
+            ExecutionId = executionId;
+            StartFrame = startFrame;
+        }
+    }
+
+    private struct ResolvedAction
+    {
+        public CharacterAnimSet.SkillAnimationBinding Binding;
+        public CharacterAnimSet.MotionRecipe Motion;
+        public int Variant, Layer;
+        public float Phase, EntryBlend;
+        public bool Changed, TransferUpper;
+        public bool Active => Layer >= 0;
+        public bool FullBody => Layer == 0;
+    }
 
     private struct FadeWeight
     {
@@ -61,7 +92,7 @@ public sealed class AnimatorPlayer : IDisposable
         public int Index, MotionLayer, Port;
         public string Name;
         public float Hold, Skill;
-        public Zelda.Simulation.Configs.WeaponKind[] Kinds;
+        public WeaponKind[] Kinds;
         public AvatarMask Mask;
         public bool Additive, AppliesToKind = true;
         public FadeWeight Weight, HoldContribution;
@@ -81,8 +112,8 @@ public sealed class AnimatorPlayer : IDisposable
     private AnimationLayerMixerPlayable layers;
     private FadeWeight bodyWeight, throwMoveWeight;
     private float throwMoveAngle;
-    private bool wasGrounded = true, resumeMoving, weaponDrawn, wasFullBody, hadSkill, disposed;
-    private float previousVerticalSpeed, skillMoveAmount, skillMoveAngle, weaponMoveAmount;
+    private bool wasGrounded = true, resumeMoving, wasFullBody, disposed;
+    private float previousVerticalSpeed, skillMoveAmount, skillMoveAngle;
     private string activeKey, missingSkillKey;
     private long activeExecutionId, activeStartFrame;
     private int activeVariant = -1, activeLayer = -1, exitCoverLayer = -1;
@@ -203,7 +234,16 @@ public sealed class AnimatorPlayer : IDisposable
         ResetActions();
     }
 
-    public void Apply(PlayerAnimState.Frame frame, float deltaTime, bool throwing = false)
+    public void ApplyPose(PlayerAnimState.Frame frame, (bool Drawn, float MoveAmount, WeaponKind Kind) weapon,
+        in ActionPose action, float deltaTime, bool throwing, bool snap)
+    {
+        ApplyLocomotion(frame, deltaTime, throwing);
+        float weaponMoveAmount = Mathf.Clamp01(weapon.MoveAmount);
+        ApplyWeapon(weapon.Drawn, weaponMoveAmount, weapon.Kind);
+        ApplyAction(action, weapon.Drawn, weaponMoveAmount, deltaTime, snap);
+    }
+
+    private void ApplyLocomotion(PlayerAnimState.Frame frame, float deltaTime, bool throwing)
     {
         resumeMoving = frame.IsMoving || frame.HasMoveInput;
         Vector3 localMove = Quaternion.Inverse(frame.FacingRotation) * frame.MoveDirection;
@@ -252,80 +292,102 @@ public sealed class AnimatorPlayer : IDisposable
         else locomotion.SetFloat(TurnId, frame.Turn);
     }
 
-    public void ApplyWeapon(bool drawn, float moveAmount, Zelda.Simulation.Configs.WeaponKind kind = default)
+    private void ApplyWeapon(bool drawn, float moveAmount, WeaponKind kind)
     {
-        weaponDrawn = drawn;
-        weaponMoveAmount = Mathf.Clamp01(moveAmount);
         if (weaponLayers.Length == 0) return;
         locomotion.SetBool(WeaponDrawnId, drawn);
-        locomotion.SetFloat(WeaponMoveAmountId, weaponMoveAmount);
+        locomotion.SetFloat(WeaponMoveAmountId, moveAmount);
         locomotion.SetFloat(WeaponKindId, (float)kind);
         foreach (var layer in weaponLayers)
-        {
             layer.AppliesToKind = layer.Kinds == null || layer.Kinds.Length == 0 || Array.IndexOf(layer.Kinds, kind) >= 0;
+    }
+
+    private void ApplyAction(in ActionPose pose, bool weaponDrawn, float weaponMoveAmount, float deltaTime, bool snap)
+    {
+        var action = ResolveAction(pose, snap);
+        if (snap) ResetActions();
+        if (!action.FullBody && (wasFullBody || snap)) ResumeLocomotion(snap);
+        wasFullBody = action.FullBody;
+        locomotion.SetBool(SkillActiveId, action.FullBody);
+
+        UpdateActionTracks(action, weaponDrawn, weaponMoveAmount, deltaTime, snap);
+        UpdateLayerWeights(action, weaponDrawn, deltaTime, snap);
+
+        activeKey = action.Active ? pose.Key : null;
+        activeExecutionId = action.Active ? pose.ExecutionId : 0;
+        activeStartFrame = action.Active ? pose.StartFrame : 0;
+        activeLayer = action.Layer;
+        activeVariant = action.Active ? action.Variant : -1;
+        if (action.Active)
+        {
+            lastSkill = action.Binding;
+            missingSkillKey = null;
+        }
+        else if (!string.IsNullOrEmpty(pose.Key) && missingSkillKey != pose.Key)
+        {
+            missingSkillKey = pose.Key;
+            Debug.LogWarning($"动画配置 {settings.name} 未绑定技能动画：{pose.Key}。", animator);
         }
     }
 
-    /// <summary>逻辑时间线直接给出动作相位；正常帧只更新现有节点，切招保留仍在混合的旧片段。</summary>
-    public void ApplySkill(string key, float normalizedTime, float deltaTime, bool snap, float loopNormalizedTime = -1f,
-        bool hadMoveInput = false, long executionId = 0, long startFrame = 0)
+    private ResolvedAction ResolveAction(in ActionPose pose, bool snap)
     {
-        CharacterAnimSet.SkillAnimationBinding binding = default;
-        bool active = !string.IsNullOrEmpty(key) && skills.TryGetValue(key, out binding);
-        int variant = 0, layerIndex = binding.Layer;
-        var recipe = default(CharacterAnimSet.MotionRecipe);
-        float cycles = 0f, entryBlend = binding.EntryBlendTime;
-        if (active)
-        {
-            bool moving = binding.MovingInputThreshold > 0f
-                ? hadMoveInput && skillMoveAmount > binding.MovingInputThreshold : resumeMoving;
-            if (moving && binding.MovingMotion.HasMotion)
-            {
-                variant = 1; recipe = binding.MovingMotion; layerIndex = binding.MovingLayer; cycles = binding.MovingLoopCycles;
-                if (binding.MovingEntryBlendTime > 0f) entryBlend = binding.MovingEntryBlendTime;
-            }
-            else if (!moving && hadMoveInput && binding.AfterMovingMotion.HasMotion)
-            {
-                variant = 2; recipe = binding.AfterMovingMotion; cycles = binding.AfterMovingLoopCycles;
-            }
-        }
-        bool fullBody = active && layerIndex == 0;
-        bool sameExecution = hadSkill && activeKey == key && activeExecutionId == executionId && activeStartFrame == startFrame;
-        bool newAction = active && (!sameExecution || activeVariant != variant || activeLayer != layerIndex);
-        bool transferUpper = !snap && active && layerIndex > 0 && hadSkill && activeLayer == 0
-            && lastSkill.ExitUpperBody && lastSkill.ExitUpperLayer == layerIndex && sameExecution;
-        float exitBlend = resumeMoving ? settings.WeaponMoveBlendTime : settings.WeaponWaitBlendTime;
-        if (snap) ResetActions();
-        if (!fullBody && (wasFullBody || snap)) ResumeLocomotion(snap);
-        wasFullBody = fullBody;
-        locomotion.SetBool(SkillActiveId, fullBody);
+        if (string.IsNullOrEmpty(pose.Key) || !skills.TryGetValue(pose.Key, out var binding))
+            return new ResolvedAction { Layer = -1 };
 
-        if (active)
+        var action = new ResolvedAction { Binding = binding, Layer = binding.Layer, EntryBlend = binding.EntryBlendTime };
+        bool moving = binding.MovingInputThreshold > 0f
+            ? pose.HadMoveInput && skillMoveAmount > binding.MovingInputThreshold : resumeMoving;
+        float cycles = 0f;
+        if (moving && binding.MovingMotion.HasMotion)
         {
-            missingSkillKey = null;
-            if (exitCoverLayer >= 0 && exitCoverLayer != layerIndex)
+            action.Variant = 1;
+            action.Motion = binding.MovingMotion;
+            action.Layer = binding.MovingLayer;
+            cycles = binding.MovingLoopCycles;
+            if (binding.MovingEntryBlendTime > 0f) action.EntryBlend = binding.MovingEntryBlendTime;
+        }
+        else if (!moving && pose.HadMoveInput && binding.AfterMovingMotion.HasMotion)
+        {
+            action.Variant = 2;
+            action.Motion = binding.AfterMovingMotion;
+            cycles = binding.AfterMovingLoopCycles;
+        }
+
+        bool sameExecution = activeKey == pose.Key && activeExecutionId == pose.ExecutionId && activeStartFrame == pose.StartFrame;
+        action.Changed = !sameExecution || activeVariant != action.Variant || activeLayer != action.Layer;
+        action.TransferUpper = !snap && action.Layer > 0 && activeLayer == 0 && lastSkill.ExitUpperBody
+            && lastSkill.ExitUpperLayer == action.Layer && sameExecution;
+        float end = binding.ClipEndNormalized <= 0f ? 1f : binding.ClipEndNormalized;
+        action.Phase = Mathf.Clamp01(pose.Phase) * end;
+        if (binding.Loop || cycles > 0f)
+        {
+            float time = pose.LoopPhase >= 0f ? pose.LoopPhase : pose.Phase;
+            action.Phase = Mathf.Repeat(time * (cycles > 0f ? cycles : 1f), 1f) * end;
+        }
+        return action;
+    }
+
+    private void UpdateActionTracks(in ResolvedAction action, bool weaponDrawn, float weaponMoveAmount, float deltaTime, bool snap)
+    {
+        if (action.Active)
+        {
+            if (exitCoverLayer >= 0 && exitCoverLayer != action.Layer)
             {
                 exitCoverLayer = -1;
                 finishingExitCover = false;
             }
-            var track = tracks[layerIndex];
-            float sourceCoverage = layerIndex == 0 ? bodyWeight.Value : 0f;
-            if (layerIndex > 0)
+            var track = tracks[action.Layer];
+            float sourceCoverage = action.FullBody ? bodyWeight.Value : 0f;
+            if (!action.FullBody)
                 foreach (var layer in weaponLayers)
-                    if (layer.MotionLayer == layerIndex) sourceCoverage = Mathf.Max(sourceCoverage, layer.Weight.Value);
-            if (transferUpper) track.CopyPoseFrom(tracks[0]);
-            if (snap || newAction)
-                track.Play(binding.Clip, recipe, entryBlend, snap, transferUpper ? 1f : sourceCoverage);
-            float end = binding.ClipEndNormalized <= 0f ? 1f : binding.ClipEndNormalized;
-            float phase = Mathf.Clamp01(normalizedTime) * end;
-            if (binding.Loop || cycles > 0f)
-            {
-                float time = loopNormalizedTime >= 0f ? loopNormalizedTime : normalizedTime;
-                phase = Mathf.Repeat(time * (cycles > 0f ? cycles : 1f), 1f) * end;
-            }
-            track.Sample(phase, skillMoveAmount, skillMoveAngle, weaponMoveAmount);
+                    if (layer.MotionLayer == action.Layer) sourceCoverage = Mathf.Max(sourceCoverage, layer.Weight.Value);
+            if (action.TransferUpper) track.CopyPoseFrom(tracks[0]);
+            if (snap || action.Changed)
+                track.Play(action.Binding.Clip, action.Motion, action.EntryBlend, snap, action.TransferUpper ? 1f : sourceCoverage);
+            track.Sample(action.Phase, skillMoveAmount, skillMoveAngle, weaponMoveAmount);
         }
-        else if (hadSkill && weaponDrawn && !snap)
+        else if (activeLayer >= 0 && weaponDrawn && !snap)
         {
             if (activeLayer == 0 && lastSkill.ExitUpperBody)
             {
@@ -346,23 +408,28 @@ public sealed class AnimatorPlayer : IDisposable
             track.UpdateParameters(skillMoveAmount, skillMoveAngle, weaponMoveAmount);
             track.Advance(deltaTime);
         }
+    }
+
+    private void UpdateLayerWeights(in ResolvedAction action, bool drawn, float deltaTime, bool snap)
+    {
+        float exitBlend = resumeMoving ? settings.WeaponMoveBlendTime : settings.WeaponWaitBlendTime;
         // Track 的未归一源权重就是可见覆盖率，新片段只经过这一处进入混合。
-        if (fullBody) bodyWeight.Set(tracks[0].Coverage, 0f, true);
+        if (action.FullBody) bodyWeight.Set(tracks[0].Coverage, 0f, true);
         else bodyWeight.Set(0f, settings.SkillExitBlendTime, snap);
         bodyWeight.Advance(deltaTime);
         foreach (var layer in weaponLayers)
         {
-            bool activeOnLayer = active && layerIndex > 0 && layer.MotionLayer == layerIndex && layer.AppliesToKind;
-            if (activeOnLayer) layer.Weight.Set(SkillWeight(binding, layer) * tracks[layerIndex].Coverage, 0f, true);
+            bool activeOnLayer = action.Active && action.Layer > 0 && layer.MotionLayer == action.Layer && layer.AppliesToKind;
+            if (activeOnLayer) layer.Weight.Set(SkillWeight(action.Binding, layer) * tracks[action.Layer].Coverage, 0f, true);
             else if (finishingExitCover && layer.MotionLayer == exitCoverLayer)
                 layer.Weight.Set(SkillWeight(lastSkill, layer) * tracks[exitCoverLayer].Coverage, 0f, true);
-            else layer.Weight.Set(0f, active ? entryBlend : exitBlend, snap);
+            else layer.Weight.Set(0f, action.Active ? action.EntryBlend : exitBlend, snap);
             layer.Weight.Advance(deltaTime);
             layers.SetInputWeight(layer.Port, layer.Weight.Value);
-            float hold = !layer.AppliesToKind || fullBody ? 0f
-                : active && layerIndex > 0 ? (layer.MotionLayer == layerIndex ? 0f : SkillWeight(binding, layer))
-                : weaponDrawn ? layer.Hold : 0f;
-            layer.HoldContribution.Set(hold, active ? entryBlend : exitBlend, snap, newAction);
+            float hold = !layer.AppliesToKind || action.FullBody ? 0f
+                : action.Active && action.Layer > 0 ? (layer.MotionLayer == action.Layer ? 0f : SkillWeight(action.Binding, layer))
+                : drawn ? layer.Hold : 0f;
+            layer.HoldContribution.Set(hold, action.Active ? action.EntryBlend : exitBlend, snap, action.Changed);
             layer.HoldContribution.Advance(deltaTime);
             // 只让剩余的基础姿态承载 Hold；动作和同步蒙版层不会再叠加同一份持武器姿态。
             float remaining = (1f - bodyWeight.Value) * (1f - layer.Weight.Value);
@@ -374,23 +441,11 @@ public sealed class AnimatorPlayer : IDisposable
         {
             bool visible = pair.Key == 0 ? bodyWeight.Value > 0f
                 : Array.Exists(weaponLayers, l => l.MotionLayer == pair.Key && l.Weight.Value > 0f);
-            if (!visible && (!active || layerIndex != pair.Key)) pair.Value.Clear();
+            if (!visible && (!action.Active || action.Layer != pair.Key)) pair.Value.Clear();
         }
         if (finishingExitCover && tracks[exitCoverLayer].Coverage >= .999f) finishingExitCover = false;
-        if (!active && !finishingExitCover && !Array.Exists(weaponLayers, l => l.MotionLayer == exitCoverLayer && l.Weight.Value > 0f))
+        if (!action.Active && !finishingExitCover && !Array.Exists(weaponLayers, l => l.MotionLayer == exitCoverLayer && l.Weight.Value > 0f))
             exitCoverLayer = -1;
-        hadSkill = active;
-        activeKey = active ? key : null;
-        activeExecutionId = active ? executionId : 0;
-        activeStartFrame = active ? startFrame : 0;
-        activeLayer = active ? layerIndex : -1;
-        activeVariant = active ? variant : -1;
-        if (active) lastSkill = binding;
-        else if (!string.IsNullOrEmpty(key) && missingSkillKey != key)
-        {
-            missingSkillKey = key;
-            Debug.LogWarning($"动画配置 {settings.name} 未绑定技能动画：{key}。", animator);
-        }
     }
 
     private static float SkillWeight(CharacterAnimSet.SkillAnimationBinding binding, WeaponLayerState layer)
@@ -409,7 +464,6 @@ public sealed class AnimatorPlayer : IDisposable
             layer.Weight.Set(0f, 0f, true);
             layer.HoldContribution.Set(0f, 0f, true);
         }
-        hadSkill = false;
         activeKey = null;
         activeExecutionId = activeStartFrame = 0;
         activeLayer = activeVariant = -1;

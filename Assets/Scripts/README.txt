@@ -17,7 +17,7 @@ Game/：GameProcess 与 GameState，命名空间 Zelda.Game；保存根下整体
 Simulation/：客户端与服务器共用的纯 C# 确定性模拟代码。
   Math/       定点数、向量和旋转。
   Physics/    碰撞形状、查询与角色控制器求解。
-  Actors/     ActorBase、GameActor 与 ActorMgr，按当前职责平铺。
+  Actors/     ActorBase 和 ActorMgr，分别保存实例状态与负责创建装配。
   Components/ GameCompBase、ActorCompSet 与 CompFactory 保留在根目录。
     Interface/ IActorComp、IConfigurableComp 与 ISnapshotComp。
     Attribute/ ActorCompAttribute。
@@ -62,9 +62,9 @@ Hotfix/ 统一编译为 HotUpdate。ClientBootstrap 在 DLL 加载完成后启�
   Physics/    场景碰撞编辑数据、Actor 物理配置预览与 Gizmos 绘制适配。
   Rendering/  战斗场景草地实例绘制。Shader、材质和模型留在 GameAsset。
   View/       ActorView、PositionView、PlayerView 与 ActorViews；ActorViewTimeline 保存远端玩家确认状态的播放缓冲，Animation/ 保存动画绑定、配置和播放状态。
-                 Interface/ 保存 IConfirmedActorView 与 IResettableActorView；确认快照和完整恢复重置按能力分发到 ActorView 子组件，由各表现自己管理历史和播放资源。
+                 Interface/ 保存 IConfirmedActorView 与 IResettableActorView；时间线读取确认位姿和离散状态，动画和技能提示复用同一个显示样本的技能解码。受击闪色和布娃娃接收已解码的确认状态，完整快照恢复时重置各表现的播放资源。
                  ClothPoseDriver 按配置曲线修正肩袖及身体辅助骨；ClothProxyDriver 把 MagicCloth 代理网格的模拟结果写回衣骨。
-                 Effects/CueLibrary 保存 Key 到粒子预制体、音频变体、挂点及局部偏移的绑定；ActorCueView 在动画求值后播放技能提示。
+                 Effects/CueLibrary 保存 Key 到粒子预制体、音频变体、挂点及局部偏移的绑定；ActorCueView 在动画求值后播放技能提示和补给音效，补给声画共用角色的确认游标。
                  CuePlayer 管理本地播放实例与可配置AudioChannel；同角色Voice声道互斥，武器和脚步仍可叠音。ParticleEffectPlayer 保留预制体独立声画播放，技能分开配置声画时关闭内嵌音频，避免叠音。
                  ParticleEmitterSpace 只为带发射器旋转曲线的粒子提供当前局部SRT，使已经烘入世界空间的网格顶点围绕自身旋转；不写回模拟。
                  SkillCuePlayback 复制确认帧提示并按显示游标播放；本人挥刀可预测，实际命中提示等待确认。回滚取消失效实例，完整快照不补播旧声音；循环按当前显示技能窗口恢复。
@@ -130,7 +130,7 @@ Editor/：仅编辑器使用的工具。
   鼠标在非 UI 区域按下、Player/Attack 绑定的手柄西键等非指针按键，以及触屏攻击按钮均经 PlayerInputReader → InputProc 增加 AttackSequence。AttackHeld 独立传递持续按压。失焦、暂停和角色切换后必须先松开旧长按。
   协议 v16 把 AttackSequence 传入逐 Tick 玩家命令，PlayerSkillComp 根据武器与上一 Tick 实际速度向动作图提交对应信号。跨无 Tick 画面保留新输入，失焦/暂停/角色更换清理未发送请求；重复沿用和回滚不会额外释放攻击。
   CharacterAnimSet.SkillAnimations 保存 Key 与原始片段，MovingMotion/AfterMovingMotion 保存可选的一维混合配方；替换片段仍使用 Clips 映射。技能编辑器的动画模块选择 AnimationKey；共享 JSON 不引用 Unity 资源对象，动作不再映射 Controller 状态。
-  PlayerAnimView 本地读取预测技能和武器姿态；远端读取 ActorViewTimeline 的确认快照，通过独立 SkillComp.ReadSnapshot 解析技能，并以同一确认时间线读取武器姿态和输入。AnimatorPlayer 持有手动 PlayableGraph，基础移动由 ControllerPlayable 驱动，动作由 ClipPlayable/Mixer 直接采样；片段速度为零，进度只来自逻辑相位。PlayerAnimView 在本帧移动、装备与动作提交完后调用一次 Evaluate，LateUpdate 声画与布料读取最终骨骼。
+  PlayerAnimView 本地读取预测技能和武器姿态。远端按同一个 ActorViewTimeline 样本读取技能、武器姿态和输入，技能快照由时间线解码一次并与 ActorCueView 共用。AnimatorPlayer 持有手动 PlayableGraph，基础移动由 ControllerPlayable 驱动，动作由 ClipPlayable/Mixer 直接采样；片段速度为零，进度只来自逻辑相位。PlayerAnimView 在本帧移动、装备与动作提交完后调用一次 Evaluate，LateUpdate 声画与布料读取最终骨骼。
   AnimatorPlayer 统一处理技能、受击和道具动作的进入与退出；ConfiguredActionTrack 保存仍在显示的片段与混合权重，连续打断不延长旧片段寿命，淡出完成即释放。全身动作结束或转为上身动作时，按当前显示帧的接地、移动输入和竖直速度选择 IdleState、MovingState、RisingState 或 FallingState；正常退出按 SkillExitBlendTime 混合，快照定位直接恢复。ExitUpperBody 将同片段同相位交给配置蒙版层完成收尾。
   武器表现按模拟的持刀状态切换预制体中配置的手部和收纳挂点。CharacterAnimSet 配置各动作层的 Mask、Additive、MotionLayer、持武器/技能权重；基础 Controller 保留原持武器姿态图。Link 的右臂与两节脊柱当前分别使用 1/0.125/0.25 的持武器权重，参数保存在角色 SO；大师剑原版收刀偏移保存在预制体挂点。技能动画使用原地片段，所有技能位移由共享 Move 模块和角色控制器驱动。
   持武器移动和拔刀共用WeaponMoveAmount：保留原输入幅度映射，但跑步请求必须同时满足当前显示状态没有IsStaminaExhausted。耗尽及部分恢复时即使Shift按住或摇杆满幅也停在走路侧；解除耗尽锁后恢复原映射。本地读所属CombatStateComp，远端读同一确认样本的ActorViewTimeline状态，不混用预测头；基础移动层仍按实际速度自然减速，不修改物理速度、转向、动画阈值或平滑参数。
@@ -208,9 +208,8 @@ Editor/：仅编辑器使用的工具。
 
 本地玩家与摄像机
   Hotfix/Battle/View/PlayerView.cs 保存 CameraTarget 引用，在预制体 Inspector 中拖入摄像机环绕节点。
-  ClientRoot.Views.LocalPlayerView 保存本地玩家的 View；所有 View 完成 Init 后由 ActorViews 发布 LocalPlayerViewChanged。输入使用 ClientProc.LocalActorChanged 提供的逻辑 Actor，不依赖 View。
-  本地玩家移除时先发布 null，再销毁 View；远端玩家创建、移除不改变该属性，也不触发该事件。
-  CameraRig 在 Inspector 中引用同场景的 GameClient；OnEnable 通过 gameClient.Root.Views 订阅事件，并立即读取当前 LocalPlayerView。
+  输入使用 ClientProc.LocalActorChanged 提供的逻辑 Actor。BattlePresentation 为本地玩家或观战对象选定相机目标。
+  CameraRig 在 Inspector 中引用同场景的 GameClient。OnEnable 订阅 BattlePresentation.TargetViewChanged，并立即绑定当前 TargetView。
   因而相机先启用、玩家先创建，或相机重新启用，都使用同一条绑定流程。
   CameraProc 接收 PlayerView.CameraTarget，绑定 Cinemachine 的 Follow/LookAt；离开或相机停用时清空绑定，保留 yaw 作为 MovementForward 的参考；初始未绑定时默认朝向世界前方。
   场景保留一份 CameraRig 和 PlayerInputReader；玩家预制体不负责创建相机或采集鼠标视角输入。
@@ -276,7 +275,7 @@ Editor/：仅编辑器使用的工具。
 命名与文件
   文件名与主要类型名一致；目录按职责划分，不把无关代码堆到 Core/Utils。
   共享运行基础使用 Zelda.Core；模拟类型按职责域使用 Zelda.Simulation.Math、Zelda.Simulation.Actors、Zelda.Simulation.Components 等命名空间。
-  Actors 根的 ActorBase、GameActor、ActorMgr 使用 Zelda.Simulation.Actors；Components 的根目录与职责分组共用 Zelda.Simulation.Components。
+  Actors 根的 ActorBase 和 ActorMgr 使用 Zelda.Simulation.Actors；Components 的根目录与职责分组共用 Zelda.Simulation.Components。
   Configs 按 Common、Player、Physics 归组，ActorConfig 与 CompConfig 保留在根目录；类型仍共用 Zelda.Simulation.Configs。
   Prediction 与 Snapshots 分别使用 Zelda.Simulation.Prediction、Zelda.Simulation.Snapshots。
   Unity 自动生成的 .csproj/.slnx 不作为手工配置文件修改。
@@ -355,7 +354,7 @@ FixVector3 当前范围
   归一化存在定点截断误差；PlayerMoveComp 保留输入幅度，仅对长度超过 1 的向量归一化限幅；Dot 判断反向，MoveTowards 按加速度逼近目标速度。
 
 Proc 与 Actor 分层
-  BaseProc -> ActorBase -> GameActor；ActorBase 实现 ISimulated。
+  ActorBase 继承 BaseProc 并实现 ISimulated。
   BaseProc -> SystemBaseProc；RootProc、GameProcess、SimulationWorld 与平台 Proc 继承 SystemBaseProc。ProcMgr 直接继承 BaseProc。
   运行归属保持 RootProc -> SimulationWorld -> ProcMgr -> Actor；GameProcess、平台 Proc 与 World 同为 Root 的直接子节点。
   BaseProc 提供 Id、Parent、Root、只读 Children 以及统一挂载、初始化和子树释放；SystemBaseProc 只提供 UpdateOrder。
@@ -373,7 +372,7 @@ Proc 与 Actor 分层
 运行根与编号域
   RootProc 自身 Id=-1、Parent=null；Root.Add 先分配负编号并挂载系统，再初始化。Root.Systems 只枚举根的直接、初始化完成的 SystemBaseProc 子节点，包含 GameProcess、World 与平台 Proc，不包含根自身、嵌套 ProcMgr 或普通 ActorMgr。
   根统一分配 GameProcess、平台系统、World 与 ProcMgr 的负编号；世界 Actor 使用 world.Procs 分配的正编号。框架节点不占用 Actor 编号，也不进入世界快照或哈希。
-  Root.TryGet 按负编号递归查框架节点，包含嵌套 ProcMgr；按正编号直接查当前 World.Procs。Root.Remove 的正编号分支仍经 World.RemoveActor，必需 ProcMgr 只随所属 World 销毁。
+  平台系统通过装配保存的引用访问，世界通过 ProcMgr 按正编号查询 Actor。Root.Remove 委托 World.RemoveActor 移除 Actor，ProcMgr 随 World 销毁。
   ClientRoot 构造函数集中登记 InputProc、CameraProc、ClientProc 与 ActorViews，连接逻辑 Actor 输入绑定、相机方向与会话/表现通知；共享 RootProc 不依赖这些具体 Unity 类型。
 
 通用状态机
@@ -394,7 +393,7 @@ Proc 与 Actor 分层
   构建 IL2CPP 安装包前，用 HybridCLR > Generate > All 生成目标平台所需文件，再用 Unity 的 Build Profiles 构建以 Boot 场景启动的 Player。Android 打包时自动保存裁剪后的 AOT DLL，资源构建工具从存档取出所需文件交给 YooAsset。发布细节见 ProjectSettings/ContentPackages/README.md。
   AOT/Content/HotUpdateView 接收可下载大小、已下载字节、总字节和每秒速率，提供检查、待下载、下载中、校验、失败与就绪六种显示状态。总量未知时仅显示已下载大小和可用的速率。
   LoginView 管理 Login.unity 内的登录和注册表单；未登录时，“注册账号”进入三字段注册页，“返回登录”保留账号并清空所有密码。注册先本地校验：账号为3–32位ASCII字母、数字或下划线；密码为8–128个UTF-16码元且不能全为空白，不Trim；确认密码按Ordinal比较一致，只在客户端使用，不发送给外围服。随后请求POST /auth/register，201后返回登录表单，回填服务器保存的账号名称并清空密码，不自动登录。
-  登录POST /auth/login成功后保存会话并清空密码。常驻入口GET /auth/me确认会话有效，通过 BattleContent 异步加载Lobby，sceneLoaded绑定LobbyView，完成后提交Login -> Lobby。导航生命周期归入口，旧LoginView销毁时取消界面请求。加载失败可保留会话重试，登录页有会话时显示“进入大厅”和“退出登录”。LobbyView展示账号并提供退出，logout204或401后返回Login，其他请求失败保留重试。编辑器直接启动未绑定的Login或Lobby会返回Boot。
+  登录POST /auth/login成功后保存会话并清空密码。常驻入口GET /auth/me确认会话有效，通过 BattleContent 异步加载 Lobby，场景激活后由常驻入口绑定 LobbyView，再提交 Login -> Lobby。导航生命周期归入口，旧LoginView销毁时取消界面请求。加载失败可保留会话重试，登录页有会话时显示“进入大厅”和“退出登录”。LobbyView展示账号并提供退出，logout204或401后返回Login，其他请求失败保留重试。编辑器直接启动未绑定的Login或Lobby会返回Boot。
   LobbyRooms.cs复用LobbyClient的HTTPS、Bearer、取消与ProblemDetails，实现房间列表、创建、加入、本人房间、准备、开局、停止与本人入场信息。ClientRooms每两秒串行轮询；成员变更与读取串行，长时间start不占读取锁，因此可以显示starting及并发stop。修改请求超时只重新读取房间归属，不自动重放。进入大厅先查rooms/me恢复所属房；房内退出登录入口隐藏，先退出房间再注销，启动/战斗中不能新增成员，但个人可幂等离场；房主可结束整场，最后成员退出才回收实例。
   LobbyRoomListView与RoomView是Lobby场景的显示组件。LobbyView连接操作意图，ClientRooms拥有房间状态，ClientBootstrap协调阶段和导航。成员进入BattleLoading后获取本场入场凭据，校验协议版本和完整配置指纹，通过BattleContent加载BattleRoyale01，确认票据未过期后显式调用GameClient.ConnectFromRoom。场景与首快照完成后单次发送BattleLoaded，等服务器确认开战后进入业务Battle。凭据只在内存暂存，一次性票据开始连接后需要重新分配才能再入场。
   断线或手动返回由原GameClient/ClientProc/RootProcMono断开、清世界、释放单场根；常驻入口回Lobby场景并恢复房内，房间仍由服务器管理，返回不冒充stop或胜负结算。
@@ -433,8 +432,7 @@ Proc 与 Actor 分层
   RootProcMono.Root 是直接创建的完整 ClientRoot；入口不再按需登记 Input、Camera、网络或表现系统。OnEnable 调用 Root.Start，成功后开始外部计时；Update/LateUpdate 转发到 Root.UpdateFrame/LateUpdateFrame，OnDisable 只 Stop，OnDestroy 才 Dispose。
   Started 通知失败时入口主动 Stop 并保留原始异常；订阅者在自身生命周期结束时释放订阅。
   外部使用 Stopwatch，不受 Unity timeScale 影响；长时间停顿也会保留待补算时间。
-  NetworkDriven 模式下 UpdateTicks 不推进；ClientProc 向 GetPredictionSteps 传入本地经过时间，消费预算后预测并发送输入，再调用 ConfirmFrame 登记首次完成的帧。
-  GetPredictionSteps 复用 RootProc 的计时余量，不提前改变 TickCount 或发布 Tick；历史重放不消费新的本地 Tick。
+  NetworkDriven 模式由 PredictionLeadController.GetPredictionSteps 计算可推进帧数。ClientProc 推进预测、发送输入，再通过 RootProc.ConfirmFrame 登记首次完成的帧。
   TickCount 是当前首次完成的模拟进度，不代表权威确认；确认进度由 ClientPrediction.ConfirmedFrame 保存。
   历史回放不再次调用 ConfirmFrame，也不发布旧 Tick；服务器快照重建基准并重放剩余输入后才 ResetClock。
   SimulationWorld 写入帧输入后调用 world.Procs.SimulateAll(Fix64)；ActorBase.Simulate(Fix64) 按组件顺序分发 ISimulated。命中结算与帧号推进仍由 World.Step 组织，Root 不递归模拟整树；回放不重新采设备输入或更新相机、网络与表现模块。
@@ -472,11 +470,11 @@ Proc 与 Actor 分层
   松键减速时保留 Walk/Run，速度归零后变为 Idle；仅按跑步键而没有方向输入不会使静止玩家进入 Run。
   松键按 Braking 刹停，反向输入优先使用 ReversalAcceleration；移动组件不处理表现转向和动画；装配控制器时，坡度和台阶由控制器处理。
   控制器在 LastMove 保存 CharacterMoveResult；PlayerMoveComp 通过只读计算属性 HorizontalDisplacement 反馈水平速度，该属性从 X/Z 总位移中扣除解重叠修正并将 Y 置零。移动组件不自行拆分 Recovery，竖直速度规则、组件快照与协议格式保持不变。
-  Components/Player/InputStateComp.cs：保存逻辑帧已采用的 PlayerMove，包括世界水平面移动、跑步、动作序号、攻击与投掷持有、三维投掷方向及命中补偿。快照持续保存输入状态，玩家身份在世界的控制关系中记录。
+  Components/Player/InputStateComp.cs：保存逻辑帧采用的 PlayerInput 与命中补偿量。PlayerMove 和 MoveInput 共用 PlayerInput，分别携带权威身份与网络采样信息。玩家身份在世界的控制关系中记录。
   黑板通过 SetMove 接收 PlayerMove，通过 Clear 清空。Unity 的 PlayerInputReader 从 Player/Interact 读取拾取按下，从 Player/Attack 解析非指针攻击键；鼠标攻击按指针是否从 UI 上按下决定，触屏攻击沿用独立按钮。
   Components/ActorCompSet.cs：Add 添加组件，Get<T>() 按具体类型查找，未找到返回 null。
   同一种具体类型只允许添加一次；Ordered 为只读集合视图，保留添加顺序并反映后续添加。
-  ActorBase.Components 持有容器，GameActor 通过继承使用；组件实例仍可修改自身状态。
+  ActorBase.Components 持有组件容器，组件实例维护自身状态。
   组件装配完成后由 ProcMgr 初始化：先执行全部 Init，再执行全部 PostInit。
   两个阶段均按 Ordered 的添加顺序执行，当前没有拓扑排序；初始化中不增删组件。
   组件需要释放资源时实现 IDisposable；管理器销毁 Actor 时逆序 Dispose，再通知世界移除索引和 View。
@@ -487,7 +485,7 @@ Actor 输入采集
   读取器把摄像机前向投影到 XZ 平面，并据此构造正交的前/右方向；W/S 沿镜头水平前后移动，A/D 沿镜头左右移动。
   组合输入通过 Fix64.FromFloat 转成 FixVector3 并保留幅度，CollectMoveInput 返回包含 PlayerId、世界水平输入、RunPressed 与 JumpSequence 的完整 PlayerMove。
   网络发送两个输入分量的 RawValue；共享模拟只对超过单位长度的输入限幅，斜向不加速。RunPressed 选择速度上限，摇杆使用跑步上限。
-  服务器、客户端预测与回放都通过 SetMove 将采用的命令写入 InputStateComp；WriteSnapshot 仍依次写入两个方向 RawValue、RunPressed 与 JumpSequence，状态格式不变。
+  服务器、客户端预测与回放都通过 SetMove 将采用的命令写入 InputStateComp；WriteSnapshot 使用与权威帧一致的输入字段布局，命中补偿量位于攻击持有和拾取序号之间。
   本地采集数据用于生成逐帧输入；预测使用已固定的本地样本和远端上次模拟输入，权威确认后按同帧真实命令纠正。
   历史重放只读原量化命令，不重新采样相机/设备，也不重复发送；读取器的临时状态不进入世界快照与共享状态哈希。
   CameraRig 绑定本地 View 与视角参数；PlayerInputReader 桥接 InputAction、鼠标 UI 屏蔽和焦点变化。InputProc 持有玩家绑定、方向转换和跳跃计数。
@@ -516,7 +514,7 @@ Actor 配置
   CompConfig.Prefab 使用 PrefabConfig，保存 PrefabKey 字符串；工厂将它写入 PrefabComp。
   PrefabComp 是通用组件，两端均可装配；它只保存资源标识，Unity 表现层负责查找预制体、实例化和绑定 ActorView。
   Player.json 已装配 PrefabComp，PrefabKey 指向 LinkPlayer.prefab；服务器仓库保留相同 JSON。
-  配置列表保存组件的簇内顺序；ActorMgr 按 ClassName 调用创建委托，CompFactory 按类型声明的固定簇顺序稳定装配，同簇沿用配置顺序。
+  配置列表保存组件的簇内顺序；ActorMgr 校验 ClassName 后创建 ActorBase，CompFactory 按类型声明的固定簇顺序稳定装配，同簇沿用配置顺序。
   客户端和服务器按同一组件列表装配；设备输入、摄像机和动画等客户端逻辑由 Hotfix/Battle 管理。
   组件标识作为 JSON 契约维护，改名时需同步现有配置与工厂映射。
 
@@ -529,7 +527,7 @@ Actor 配置面板
   组件按基础数据、输入与动作、技能执行、移动与物理、战斗交互分为固定顺序的折叠簇，仅显示当前Actor有组件的簇，增删与Undo/Redo后同步显隐，仅允许簇内拖动。Actor 簇与组件簇各自共用外层滚动区域，组件新增菜单同样按簇归类。
   右上角保存；更多菜单提供另存为、复制 JSON 和显示文件位置。类名与路径放在悬停提示中。
   默认保存目录 LockstepServer/shared/Configs/Actors；Player.json 是通过面板保存的玩家配置示例。
-  顶栏“Actor 类型”选择已注册的 ClassName；Player 是配置文件名，GameActor 是实例类名。
+  顶栏“Actor 类型”显示配置的 ClassName，当前唯一有效值为 GameActor。Player 是配置文件名。
   同类型不能重复添加，保存时检查组件依赖；编辑中的未保存修改在切换或关闭窗口时提示。
   参数、组件增删与拖拽排序支持 Undo/Redo；排序后选中项和参数区跟随该组件，保存时按当前顺序写入 JSON 的 Components 数组。
   每簇列表保存原配置槽位索引，原生拖拽后先记录 Undo，再只改写该簇槽位；撤销后同步刷新列表、参数与校验提示。预览辅助线按当前选中组件绘制：碰撞体显示自身，角色控制器显示绿色求解边界，受击体显示受击范围，其余组件只显示模型。
@@ -557,31 +555,15 @@ Actor 配置面板
   面板直接保存共享 JSON；服务器 build/publish 将其复制到输出 Configs。面板不提交 Git 或上传公网服务器。
   服务器使用 System.Text.Json 读取时设置 JsonSerializerOptions.IncludeFields=true。
 
-Actor 管理与创建委托
-  Actors/ActorMgr.cs 是根直接创建并通过 root.Actors 持有的普通类，跨世界保留；不继承 SystemBaseProc、不分配负编号，也不订阅逻辑 Tick。
-  ActorMgr 保存 Dictionary<string, Func<ActorBase>> 和 CompFactory；每个类名对应一个创建委托，不保存存活 Actor 实例。
-  默认 Register(nameof(GameActor), () => new GameActor())；多份配置可通过相同 ClassName 复用委托。
-  类名使用 StringComparer.Ordinal 精确匹配；Register 直接 Add，创建时按配置 ClassName 取出委托执行。
-  原版组织依据见 work/research/OriginalArchitecture/ClassOrganization/ClassOrganizationFindings.txt；C# 创建/初始化机制是本项目适配。
-  内部 Create(config) 按 ClassName 取出并调用创建委托，装配后返回未初始化的 ActorBase；实际 GameActor 经 ActorBase 继承 BaseProc。
-  ActorMgr 不依赖 SimulationWorld 或 ProcMgr，也不反查世界；SimulationWorld 调用创建服务，先设置 ConfigKey，再经 ProcMgr 挂载 Actor。
-  内部 world.Procs.InitializeAndRegister 通过 BaseProc 在 Init/PostInit 前建立正编号与 Actor -> ProcMgr -> World 父链；Actor 只保存在 ProcMgr.Children，世界组织控制关系、快照及创建/移除事件。
-  初始化失败撤销 Actor 挂载并清理资源，不发布 ActorCreated；已分配或为命令预留的正编号不回收。构造与初始化中不创建其他 Actor，各端须按相同顺序创建。
-  回调须返回全新、未装配的 Actor；不缓存运行时 Actor 或组件实例。
+Actor 创建与装配
+  RootProc 持有 ActorMgr，ActorMgr 校验 ClassName 为 GameActor，然后装配一个新的 ActorBase。
+  SimulationWorld 设置 ConfigKey 后经 ProcMgr 挂载 Actor。BaseProc 在 Init/PostInit 之前建立正编号与 Actor → ProcMgr → World 的父链。
+  ProcMgr.Children 保存存活 Actor。初始化失败时撤销挂载、清理资源，已分配的正编号保留。
 
-组件反射缓存
-  Components/CompFactory.cs 由 ActorMgr 持有。CompFactory.RegisterAssembly(assembly) 在启动阶段扫描一次。
-  自动发现带 ActorComp 特性、实现 IActorComp 的非抽象具体类；要求公开无参构造、无泛型参数。
-  缓存类型、依赖和 Func<IActorComp> 构造委托；同一程序集再次登记立即返回。
-  反射获取特性、MakeGenericMethod/CreateDelegate 均只在登记阶段执行。
-  装配时只按配置查表并调用缓存委托，不执行 GetTypes/GetCustomAttribute/GetConstructor/MethodInfo.Invoke。
-  每次仍构造新的组件对象；原生的按槽组件布局未在本步复刻。
-  新组件放入已登记程序集并添加 ActorComp 特性即可，无需修改逐组件创建清单。
-  有配置的组件实现 IConfigurableComp.ApplyConfig，直接读取 CompConfig；移动组件在此读取定点速度。
-  装配前检查组件依赖；固定簇顺序保证动作决策、技能执行、移动求解的先后，同簇按配置顺序，全部装配后统一 Init/PostInit。
-  Simulation 程序集由 ActorMgr 构造时登记；需要其他组件程序集时显式调用 RegisterAssembly，同一程序集可重复登记。
-  AOT/link.xml 保留模拟组件的反射信息，避免构建裁剪移除仅通过配置引用的类型。
-  注册和创建均在单线程使用，不在帧更新中动态扫描程序集。
+组件装配
+  CompFactory 显式登记支持的组件，并从 ActorComp 特性读取依赖与装配簇。Unity 的 Actor 配置面板也从该特性读取组件元数据。
+  工厂检查重复组件和缺少的依赖，再按固定簇顺序构造组件，同簇沿用配置顺序。
+  有配置的组件实现 IConfigurableComp.ApplyConfig。装配完成后统一调用 Init 和 PostInit。
 
 调用示例与范围
     using var root = new RootProc();
@@ -662,8 +644,8 @@ Unity 联机入口
   客户端与服务器的 KCP 发送窗均为 128 段，接收窗沿用默认 128 段；避免高延迟下启动预测填满默认 32 段发送窗，导致后续有效输入排队迟到。
   首次加入从最新收帧、RTT和2Tick安全余量预热；首个KCP RTT样本前使用实际加入往返耗时，无测量才退回100ms。普通快照保留自适应统计，权威越过预测头时向前重建基准。
   PredictionLeadController直接使用回传发送时刻，不保存逐条发送匹配缓存；迟到输入也采样，128份统计样本从反馈收到起保留2秒，以ServerFrame-发送时本地时钟帧+2归一化，防止调高后的旧反馈重复推高目标。近期P99决定所需偏移，P99-P50表示抖动，单次迟到尖峰也按其归一化需求立即调高。面板显示有效反馈样本数与距今时间，反馈过期时明确标记旧值。
-  校准周期、调速幅度、追赶阈值及快增决策统一由该控制器的ResetClock/GetPredictionSteps负责；RootProc只累计/消费预算并登记已完成Tick。ClientProc传入100ns时间、世界帧进度和运行状态，执行输入采集、预测及网络上报，不另存一份校准状态。
-  目标恶化时立即补齐100%缺口，本轮就给RootProc建立有界预算；稳定后每500ms消除当前偏移与近期P99所需偏移差值的50%，按整数向下取均值，要求调参后新发送的反馈，无新反馈不自行减小。常态时钟每秒最多校准一次且需要有效新样本，一Tick死区，误差按一秒64Tick换算为调度速率比例，最多加速5%或减速25%，大幅落后达到8Tick则向前重建预算。缩小实际超前距离时暂时少运行一些Tick，不倒退世界或改写已固定输入。
+  PredictionLeadController 的 ResetClock 和 GetPredictionSteps 负责累计、校准和消费预测预算。ClientProc 传入本地 100ns 时间、预测和确认帧，在重建时同步对齐 RootProc 帧号，每完成一个新 Tick 后登记帧号。
+  目标恶化时立即补齐100%缺口，当轮为预测时钟建立有界预算；稳定后每500ms消除当前偏移与近期P99所需偏移差值的50%，按整数向下取均值，要求调参后新发送的反馈，无新反馈不自行减小。常态时钟每秒最多校准一次且需要有效新样本，一Tick死区，误差按一秒64Tick换算为调度速率比例，最多加速5%或减速25%，大幅落后达到8Tick则向前重建预算。缩小实际超前距离时暂时少运行一些Tick，不倒退世界或改写已固定输入。
   每轮最多新增8Tick，始终P-C<=9999；触顶/等待恢复清积压，冻结期间不积欠账。反馈触发的快增也只消费可用窗口，不修改、重发旧输入，模拟步长始终1/64秒。
   权威队列最多 64 条，超过则合并为一个恢复请求；等待快照期间不累积旧帧，也不继续新增预测。
   本地窗口失焦时读取器返回中性命令，下一个新逻辑帧上报停止；已固定的历史输入不改写。远端未确认输入暂沿用上一模拟状态，权威到达后纠正。PositionView 平滑显示逻辑位置，相机跟随角色的 CameraTarget。

@@ -35,7 +35,7 @@ public sealed class MobileControls : MonoBehaviour
 
     private Rect lastSafeArea;
     private Vector2Int lastScreenSize;
-    private PlayerInputReader reader;
+    private ClientRoot root;
     internal bool AttackHeld => attackButton is MobilePressButton button && button.IsHeld;
 
     private void Awake()
@@ -47,7 +47,7 @@ public sealed class MobileControls : MonoBehaviour
     private void Update()
     {
         bool visible = (Application.isMobilePlatform || (Application.isEditor && showInEditor))
-            && reader != null && reader.Root.Input.BattleInputEnabled;
+            && root != null && root.Input.BattleInputEnabled;
         if (moveStick.gameObject.activeSelf != visible) SetActionsVisible(visible);
         if (Screen.safeArea != lastSafeArea
             || Screen.width != lastScreenSize.x || Screen.height != lastScreenSize.y)
@@ -67,35 +67,35 @@ public sealed class MobileControls : MonoBehaviour
         attackButton.onClick.AddListener(Attack);
         jumpButton.onClick.AddListener(Jump);
         pickupButton.onClick.AddListener(Pickup);
-        if (reader != null)
+        if (root != null)
         {
-            combatHud.Bind(reader.Root);
-            pickupHud.Bind(reader.Root);
+            combatHud.Bind(root);
+            pickupHud.Bind(root);
         }
     }
 
-    internal void BindReader(PlayerInputReader value)
+    internal void Bind(ClientRoot value)
     {
-        reader = value;
-        combatHud.Bind(value.Root);
-        pickupHud.Bind(value.Root);
+        root = value;
+        combatHud.Bind(value);
+        pickupHud.Bind(value);
     }
 
-    internal void UnbindReader(PlayerInputReader value)
+    internal void Unbind(ClientRoot value)
     {
-        if (reader != value) return;
-        reader = null;
+        if (root != value) return;
+        root = null;
         combatHud.Unbind();
         pickupHud.Unbind();
     }
 
-    private void Attack() => reader?.RequestAttack();
+    private void Attack() => root?.Input.RequestAttack();
 
-    private void Jump() => reader?.RequestJump();
+    private void Jump() => root?.Input.RequestJump();
 
     private void Pickup()
     {
-        if (pickupHud.CanPickUp()) reader?.RequestInteract();
+        if (pickupHud.CanPickUp()) root?.Input.RequestInteract();
     }
 
     private void ApplySafeArea()

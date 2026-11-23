@@ -14,15 +14,16 @@ using Zelda.Simulation.World;
 /// <summary>客户端根持有的表现系统；拥有当前世界的 View、确认时间线和相机目标通知。</summary>
 public sealed class ActorViews : SystemBaseProc, IFrameUpdate
 {
-    // 世界资源与本地玩家通知
+    // 世界资源与确认进度
     private SimulationWorld world;
     private PrefabCatalog prefabs;
     private readonly SkillCuePlayback cues;
-    private long confirmedFrame;
+    internal long ConfirmedFrame { get; private set; }
     private WorldSnapshot inventorySnapshot;
+    internal long ConfirmedBaseline { get; private set; } = -1;
+    internal CueLibrary BattleCueLibrary { get; set; }
     private RagdollWorld ragdolls;
     public override int UpdateOrder => 100;
-    public event Action<PlayerView> LocalPlayerViewChanged;
     public string LastError { get; private set; } = "";
 
     // 表现对象与确认历史
@@ -36,7 +37,6 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
     private IDisposable createdSubscription;
     private IDisposable removedSubscription;
 
-    public PlayerView LocalPlayerView { get; private set; }
 
     public bool TryGetView(long actorId, out ActorView view)
     {
@@ -80,7 +80,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         cues = new SkillCuePlayback(readCues, FindCueView);
     }
 
-    private ActorCueView FindCueView(long actorId) => views.TryGetValue(actorId, out var entry)
+    internal ActorCueView FindCueView(long actorId) => views.TryGetValue(actorId, out var entry)
         ? entry.Instance.GetComponentInChildren<ActorCueView>(true) : null;
 
     /// <summary>当前远端实际显示的最早整数帧；没有有效远端样本时为 0。</summary>
@@ -137,10 +137,9 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
             {
                 BindTimeline(view, message.Actor.Id, timeline);
                 if (view is RagdollView ragdoll) ragdoll.Bind(ragdolls);
-                if (view is ActorCueView cue) cue.Bind(FindCueView);
+                if (view is ActorCueView cue) cue.Bind(this);
                 view.Init(message.Actor);
             }
-            if (message.Actor.Id == world.LocalActorId) SetLocalPlayerView(instance.GetComponent<PlayerView>());
         }
         catch (Exception error)
         {
@@ -152,13 +151,6 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         }
     }
 
-    private void SetLocalPlayerView(PlayerView view)
-    {
-        LocalPlayerView = view;
-        try { LocalPlayerViewChanged?.Invoke(view); }
-        catch (Exception error) { ReportError(error); }
-    }
-
     private void RemoveView(ActorRemoved message)
     {
         if (world == null || world.IsReplaying) return;
@@ -168,11 +160,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         views.Remove(message.ActorId);
         obscuredActors.Remove(message.ActorId);
         timelines.Remove(message.ActorId);
-        try
-        {
-            if (LocalPlayerView != null && LocalPlayerView.Actor.Id == message.ActorId) SetLocalPlayerView(null);
-        }
-        finally { DestroyView(view.Instance); }
+        DestroyView(view.Instance);
     }
 
     /// <summary>只接收已通过同帧校验的历史状态，不从重放后的预测头提取远端表现。</summary>
@@ -181,6 +169,7 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         if (world == null) return;
         confirmedInventories.Clear();
         inventorySnapshot = snapshot;
+        if (ConfirmedBaseline < 0) ConfirmedBaseline = snapshot.Frame;
         foreach (ActorSnapshot actor in snapshot.Actors)
             foreach (CompSnapshot component in actor.Components)
             {
@@ -192,31 +181,44 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
 
         try
         {
-            confirmedFrame = snapshot.Frame;
+            ConfirmedFrame = snapshot.Frame;
             cues.RecordConfirmed(snapshot.Frame);
             foreach (ActorSnapshot actorState in snapshot.Actors)
             {
-                // 使用技能的非玩家 Actor 也需要同一份确认播放时钟。
-                if (!actorState.Components.Any(component => component.Type == nameof(SkillComp))
-                    && !snapshot.Players.Any(player => player.ActorId == actorState.ActorId)) continue;
-                if (!timelines.TryGetValue(actorState.ActorId, out var timeline))
+                bool playsHistory = false;
+                bool hasCombatState = false;
+                for (int i = 0; i < actorState.Components.Length; i++)
                 {
-                    // 确认历史可能包含已在本批重演的预测头移除的玩家。
-                    if (!world.Procs.TryGet(actorState.ActorId, out var proc) || !(proc is ActorBase actor)) continue;
+                    string type = actorState.Components[i].Type;
+                    if (type == nameof(SkillComp))
+                    {
+                        playsHistory = true;
+                        break;
+                    }
+                    if (type == nameof(CombatStateComp)) hasCombatState = true;
+                }
+                for (int i = 0; !playsHistory && i < snapshot.Players.Length; i++)
+                    playsHistory = snapshot.Players[i].ActorId == actorState.ActorId;
+                if (!playsHistory && !hasCombatState) continue;
+                if (!timelines.TryGetValue(actorState.ActorId, out var timeline) || (playsHistory && !timeline.PlaysHistory))
+                {
+                    // 预测重演可能先移除逻辑 Actor，仍在等待协调的 View 也要接收该帧的伤害。
+                    var actor = world.Procs.TryGet(actorState.ActorId, out var proc) ? proc as ActorBase : null;
+                    if (actor == null && views.TryGetValue(actorState.ActorId, out var pendingView)) actor = pendingView.Actor;
+                    if (actor == null) continue;
                     Fix64 maxHealth = actor.Components.Get<CombatStateComp>()?.MaxHealth ?? Fix64.Zero;
-                    timeline = new ActorViewTimeline(snapshot.TickRate, maxHealth);
-                    timelines.Add(actorState.ActorId, timeline);
+                    timeline = new ActorViewTimeline(snapshot.TickRate, maxHealth, playsHistory);
+                    timelines[actorState.ActorId] = timeline;
                     if (views.TryGetValue(actorState.ActorId, out var view))
                         foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
                             BindTimeline(component, actorState.ActorId, timeline);
                 }
-                timeline.Push(snapshot.Frame, actorState, GetConfirmedInventory(snapshot, actorState.ActorId));
-            }
-            foreach (ActorSnapshot actor in snapshot.Actors)
-                if (views.TryGetValue(actor.ActorId, out var view))
-                    foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
+                var state = timeline.Push(snapshot.Frame, actorState, GetConfirmedInventory(snapshot, actorState.ActorId));
+                if (state.HasValue && views.TryGetValue(actorState.ActorId, out var confirmedView))
+                    foreach (ActorView component in confirmedView.Instance.GetComponentsInChildren<ActorView>(true))
                         if (component is IConfirmedActorView confirmed)
-                            confirmed.RecordConfirmed(snapshot.Frame, actor);
+                            confirmed.RecordConfirmed(snapshot.Frame, state.Value);
+            }
         }
         catch (Exception error) { ReportError(error); }
     }
@@ -228,9 +230,6 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
             ragdolls?.Update((float)elapsed.TotalSeconds);
             foreach (var timeline in timelines.Values)
                 timeline.Advance((float)elapsed.TotalSeconds);
-            foreach (var entry in views.Values)
-                foreach (ActorCueView cue in entry.Instance.GetComponentsInChildren<ActorCueView>(true))
-                    cue.ConfirmedFrame = confirmedFrame;
             cues.Update();
         }
         catch (Exception error) { ReportError(error); }
@@ -241,12 +240,13 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
     {
         confirmedInventories.Clear();
         inventorySnapshot = null;
+        ConfirmedBaseline = -1;
         try
         {
             foreach (long id in obscuredActors.Keys.ToArray()) SetObscured(id, false);
             cues.Reset();
             timelines.Clear();
-            confirmedFrame = 0;
+            ConfirmedFrame = 0;
             foreach (var view in views.Values)
                 foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true))
                 {
@@ -260,8 +260,10 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
     private void BindTimeline(ActorView view, long actorId, ActorViewTimeline timeline)
     {
         bool local = actorId == world.LocalActorId;
+        if (timeline?.PlaysHistory == false) timeline = null;
         view.Timeline = local ? null : timeline;
         if (view is PlayerAnimView animation) animation.ConfirmedReactions = local ? timeline : null;
+        if (view is ActorCueView cue) cue.SupplyTimeline = timeline;
     }
 
     /// <summary>恢复/重放完成后按最终对象集合协调；普通状态回滚保留 Actor、View 和动画播放。</summary>
@@ -294,7 +296,6 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
                     foreach (ActorView component in view.Instance.GetComponentsInChildren<ActorView>(true)) component.Init(actor);
                     view.Instance.transform.SetPositionAndRotation(position, rotation);
                     views[id] = (actor, view.Instance);
-                    if (id == world.LocalActorId) SetLocalPlayerView(view.Instance.GetComponent<PlayerView>());
                 }
                 catch (Exception error)
                 {
@@ -318,7 +319,6 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         world = null;
         cues.BindWorld(null);
         prefabs = null;
-        if (LocalPlayerView != null) SetLocalPlayerView(null);
         foreach (var view in views.Values) DestroyView(view.Instance);
         ragdolls?.Dispose();
         ragdolls = null;
@@ -327,15 +327,12 @@ public sealed class ActorViews : SystemBaseProc, IFrameUpdate
         timelines.Clear();
         confirmedInventories.Clear();
         inventorySnapshot = null;
-        confirmedFrame = 0;
+        ConfirmedBaseline = -1;
+        ConfirmedFrame = 0;
         failedActors.Clear();
     }
 
-    protected internal override void Destroy()
-    {
-        ClearWorld();
-        LocalPlayerViewChanged = null;
-    }
+    protected internal override void Destroy() => ClearWorld();
 
     private void ReportError(Exception error)
     {

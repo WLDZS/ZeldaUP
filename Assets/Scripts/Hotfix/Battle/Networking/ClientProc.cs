@@ -9,7 +9,6 @@ using Zelda.Simulation.Actors;
 using Zelda.Simulation.Commands;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
-using Zelda.Simulation.Math;
 using Zelda.Simulation.Snapshots;
 using Zelda.Simulation.Skills;
 using Zelda.Simulation.World;
@@ -23,12 +22,15 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     private const int MaxPendingFrameCount = 64;
 
     // 连接配置与日志上下文
-    private string serverAddress = string.Empty;
-    private int serverPort;
     private UnityEngine.Object context;
     public override int UpdateOrder => 0;
+    internal ClientNetworkMetrics Metrics { get; } = new ClientNetworkMetrics();
+    public string LastError { get; private set; } = "";
+    public long ConfirmedFrame => prediction?.ConfirmedFrame ?? 0;
 
     // 连接与入口提供的世界配置
+    internal string ServerAddress { get; private set; } = "";
+    internal int ServerPort { get; private set; }
     private KcpClient client;
     private IReadOnlyDictionary<string, ActorConfig> actorConfigs;
     private SkillLibrary skills;
@@ -37,6 +39,8 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     private JoinRequest? pendingJoinRequest;
 
     // 权威帧队列
+    internal long LatestReceivedFrame { get; private set; }
+    internal double LastFrameReceivedTime { get; private set; } = -1;
     private readonly Queue<FrameCommands> frames = new Queue<FrameCommands>();
     private readonly List<FrameCommands> frameBatch = new List<FrameCommands>(MaxPendingFrameCount);
 
@@ -75,74 +79,31 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
 
     internal IReadOnlyList<SkillCue> GetPresentationCues(long frame) => prediction?.GetCues(frame);
 
-    // 预测、恢复与输入到达统计
-    public long ConfirmedFrame => prediction?.ConfirmedFrame ?? 0;
-    public int PredictionDepth => prediction == null ? 0 : (int)(prediction.PredictedFrame - prediction.ConfirmedFrame);
-    public long RollbackCount => prediction?.RollbackCount ?? 0;
-    public int LastRollbackDepth => prediction?.LastRollbackDepth ?? 0;
-    public bool IsRecovering => snapshotRequested;
-    public long SnapshotRequestCount { get; private set; }
-    public int TargetPredictionDepth => predictionLead?.TargetPredictionDepth ?? 0;
-    public int ArrivalJitterFrames => predictionLead?.JitterFrames ?? 0;
-    public long LastInputArrivalLead => predictionLead?.LastArrivalLeadFrames ?? 0;
-    public long InputFeedbackCount => predictionLead?.FeedbackCount ?? 0;
-    public long LateInputCount => predictionLead?.LateInputCount ?? 0;
-    public int InputFeedbackSampleCount => predictionLead?.SampleCount ?? 0;
-    public double InputFeedbackAgeSeconds => InputFeedbackCount == 0 ? -1
-        : Math.Max(0, Time.realtimeSinceStartupAsDouble - predictionLead.LastFeedbackTimeTicks / (double)TimeSpan.TicksPerSecond);
-    public bool HasFreshInputFeedback => predictionLead?.HasFreshFeedback(
-        PredictionTimeTicks(Time.realtimeSinceStartupAsDouble)) ?? false;
-
-    // 调试面板只读取这些统计，不参与协议或模拟状态。
-    public string ServerAddress => serverAddress;
-    public int ServerPort => serverPort;
-    public string ConnectionStatus { get; private set; } = "未连接";
-    public string LastError { get; private set; } = "";
-    public uint RoundTripMilliseconds => client?.rttInMilliseconds ?? 0;
-    public int KcpSendQueue => client?.SendQueueCount ?? 0;
-    public int KcpSendBuffer => client?.SendBufferCount ?? 0;
-    public int KcpReceiveQueue => client?.ReceiveQueueCount ?? 0;
-    public int KcpReceiveBuffer => client?.ReceiveBufferCount ?? 0;
-
-    // 收帧与模拟执行统计
-    public int PendingFrameCount => frames.Count;
-    public int PeakPendingFrameCount { get; private set; }
-    public long LatestReceivedFrame { get; private set; }
-    public double LastFrameReceivedTime { get; private set; } = -1;
-    public double LongestFrameGapMilliseconds { get; private set; }
-    public double SimulationMilliseconds { get; private set; }
-
-    /// <summary>本次连接的同帧状态校验统计；断开后保留，下一次连接时重置。</summary>
-    public long HashCheckCount { get; private set; }
-    public long LastHashFrame { get; private set; } = -1;
-    public SnapshotHash LocalStateHash { get; private set; }
-    public SnapshotHash ServerStateHash { get; private set; }
-    public long HashMismatchCount { get; private set; }
-    public long FirstDesyncFrame { get; private set; } = -1;
-    public bool HasDesync => FirstDesyncFrame >= 0;
-    public string DesyncLogPath { get; private set; } = "";
-    public double ReconciliationMilliseconds { get; private set; }
-
-    // 累计值在同一个 ClientProc 生命周期内单调增加，面板取差值计算速率。
-    public long ReceivedFrameCount { get; private set; }
-    public long SimulatedFrameCount { get; private set; }
-    public long SentInputCount { get; private set; }
-    public long ReceivedBytes { get; private set; }
-    public long SentBytes { get; private set; }
+    internal uint RoundTripMilliseconds => client?.rttInMilliseconds ?? 0;
+    internal int KcpSendQueue => client?.SendQueueCount ?? 0;
+    internal int KcpSendBuffer => client?.SendBufferCount ?? 0;
+    internal int KcpReceiveQueue => client?.ReceiveQueueCount ?? 0;
+    internal int KcpReceiveBuffer => client?.ReceiveBufferCount ?? 0;
+    internal int PendingFrameCount => frames.Count;
+    internal bool IsRecovering => snapshotRequested;
+    internal int PredictionDepth => prediction == null ? 0 : (int)(prediction.PredictedFrame - prediction.ConfirmedFrame);
+    internal long RollbackCount => prediction?.RollbackCount ?? 0;
+    internal int LastRollbackDepth => prediction?.LastRollbackDepth ?? 0;
+    internal PredictionLeadController PredictionLead => predictionLead;
 
     public bool Connect(string address, int port, IReadOnlyDictionary<string, ActorConfig> actorConfigs,
         SkillLibrary skills, string configHash, UnityEngine.Object context, PhysicsConfigLibrary physicsConfigs = null,
         ItemLibrary items = null, JoinRequest? joinRequest = null)
     {
-        serverAddress = address;
-        serverPort = port;
+        ServerAddress = address;
+        ServerPort = port;
         this.actorConfigs = actorConfigs;
         this.skills = skills;
         this.physicsConfigs = physicsConfigs;
         this.items = items;
         pendingJoinRequest = joinRequest ?? new JoinRequest(configHash);
         this.context = context;
-        ConnectionStatus = "初始化中";
+        Metrics.ConnectionStatus = "初始化中";
         LastError = "";
         try
         {
@@ -160,33 +121,23 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     /// <summary>配置准备或连接初始化失败时，清理会话并保留诊断信息。</summary>
     internal void ReportInitializationFailure(string address, int port, Exception error, UnityEngine.Object context)
     {
-        serverAddress = address;
-        serverPort = port;
+        ServerAddress = address;
+        ServerPort = port;
         LastError = $"客户端初始化失败：{error.Message}";
         Debug.LogException(error, context);
         Disconnect();
-        ConnectionStatus = "初始化失败";
+        Metrics.ConnectionStatus = "初始化失败";
     }
 
     private void InitializeAndConnect()
     {
-        PeakPendingFrameCount = 0;
-        LongestFrameGapMilliseconds = 0;
+        Metrics.Reset();
         LatestReceivedFrame = 0;
         LastFrameReceivedTime = -1;
-        HashCheckCount = 0;
-        LastHashFrame = -1;
-        LocalStateHash = default;
-        ServerStateHash = default;
-        HashMismatchCount = 0;
-        FirstDesyncFrame = -1;
-        DesyncLogPath = "";
-        ReconciliationMilliseconds = 0;
-        SnapshotRequestCount = 0;
         snapshotRequested = false;
         joinRoundTripSeconds = 0;
-        if (serverPort < 1 || serverPort > ushort.MaxValue)
-            throw new ArgumentOutOfRangeException(nameof(serverPort));
+        if (ServerPort < 1 || ServerPort > ushort.MaxValue)
+            throw new ArgumentOutOfRangeException(nameof(ServerPort));
         inputSequence = 0;
         Root.ResetClock(0, networkDriven: true);
 #if UNITY_EDITOR
@@ -196,7 +147,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
 #endif
             OnConnected: () =>
             {
-                ConnectionStatus = "等待加入";
+                Metrics.ConnectionStatus = "等待加入";
                 joinRequestSentTime = Time.realtimeSinceStartupAsDouble;
                 try { Send(MessageCodec.Encode(pendingJoinRequest.Value)); }
                 finally { pendingJoinRequest = null; }
@@ -205,7 +156,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             OnDisconnected: () =>
             {
                 pendingJoinRequest = null;
-                ConnectionStatus = "已断开";
+                Metrics.ConnectionStatus = "已断开";
                 Root.Game.ExitGame(ClearWorld);
             },
             OnError: (error, message) =>
@@ -215,14 +166,14 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             },
             // 默认32个发送段会被弱网启动预测填满，后续输入排队后会错过目标帧。
             config: new KcpConfig(FastResend: 2, SendWindowSize: 128));
-        ConnectionStatus = "连接中";
-        client.Connect(serverAddress.Trim(), (ushort)serverPort);
+        Metrics.ConnectionStatus = "连接中";
+        client.Connect(ServerAddress.Trim(), (ushort)ServerPort);
     }
 
     private void OnData(ArraySegment<byte> data, KcpChannel channel)
     {
         if (channel != KcpChannel.Reliable) return;
-        ReceivedBytes += data.Count;
+        Metrics.ReceivedBytes += data.Count;
         if (MessageCodec.TryDecode(data, out JoinRejected rejected))
         {
             LastError = rejected.Reason;
@@ -235,7 +186,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             joinRoundTripSeconds = Math.Max(0, Time.realtimeSinceStartupAsDouble - joinRequestSentTime);
             ClearWorld();
             PlayerId = joined.PlayerId;
-            ConnectionStatus = "等待快照";
+            Metrics.ConnectionStatus = "等待快照";
             Root.CreateWorld(actorConfigs, PlayerId, skills, physicsConfigs, items);
             prediction = new ClientPrediction(World, PlayerId);
             prediction.StateChecked += CheckStateHash;
@@ -257,14 +208,14 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             finally { World.IsReplaying = false; }
             UpdateLocalActor();
             SimulationReconciled?.Invoke();
-            SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
-            ReconciliationMilliseconds += (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
+            Metrics.SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
+            Metrics.ReconciliationMilliseconds += (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
             if (prediction.NeedsSnapshot)
                 throw new InvalidOperationException("权威快照恢复后的状态哈希仍不一致，无法继续预测。");
             frames.Clear();
             hasSnapshot = true;
             snapshotRequested = false;
-            ConnectionStatus = "已加入";
+            Metrics.ConnectionStatus = "已加入";
             LastError = "";
             LatestReceivedFrame = snapshot.Frame;
             LastFrameReceivedTime = Time.realtimeSinceStartupAsDouble;
@@ -292,10 +243,10 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         {
             double now = Time.realtimeSinceStartupAsDouble;
             if (LastFrameReceivedTime >= 0)
-                LongestFrameGapMilliseconds = Math.Max(LongestFrameGapMilliseconds, (now - LastFrameReceivedTime) * 1000);
+                Metrics.LongestFrameGapMilliseconds = Math.Max(Metrics.LongestFrameGapMilliseconds, (now - LastFrameReceivedTime) * 1000);
             LastFrameReceivedTime = now;
             LatestReceivedFrame = frame.Frame;
-            ReceivedFrameCount++;
+            Metrics.ReceivedFrameCount++;
             if (snapshotRequested) return;
             if (frames.Count >= MaxPendingFrameCount)
             {
@@ -305,7 +256,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
                 return;
             }
             frames.Enqueue(frame);
-            PeakPendingFrameCount = Math.Max(PeakPendingFrameCount, frames.Count);
+            Metrics.PeakPendingFrameCount = Math.Max(Metrics.PeakPendingFrameCount, frames.Count);
         }
         else
         {
@@ -317,8 +268,8 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
 
     public void Update(TimeSpan elapsed)
     {
-        SimulationMilliseconds = 0;
-        ReconciliationMilliseconds = 0;
+        Metrics.SimulationMilliseconds = 0;
+        Metrics.ReconciliationMilliseconds = 0;
         long simulateStart = Stopwatch.GetTimestamp();
         try
         {
@@ -344,8 +295,8 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             }
             UpdateLocalActor();
             SimulationReconciled?.Invoke();
-            SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
-            ReconciliationMilliseconds += (Stopwatch.GetTimestamp() - reconcileStart) * 1000.0 / Stopwatch.Frequency;
+            Metrics.SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
+            Metrics.ReconciliationMilliseconds += (Stopwatch.GetTimestamp() - reconcileStart) * 1000.0 / Stopwatch.Frequency;
             double now = Time.realtimeSinceStartupAsDouble;
             // 权威进度已经越过预测头时建立新时钟基准；普通历史重放不改变本地计时。
             if (World.Frame > previousPrediction)
@@ -355,22 +306,18 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             }
             if (prediction.NeedsSnapshot || snapshotRequested)
             {
-                predictionLead.GetPredictionSteps(Root, PredictionTimeTicks(now),
+                predictionLead.GetPredictionSteps(PredictionTimeTicks(now),
                     World.Frame, ConfirmedFrame, canPredict: false);
                 RequestSnapshot();
                 return;
             }
             PlayerMove? sampledInput = CollectInput?.Invoke();
             long sampledViewFrame = CollectViewFrame?.Invoke() ?? 0;
-            int steps = predictionLead.GetPredictionSteps(Root, PredictionTimeTicks(Time.realtimeSinceStartupAsDouble),
+            int steps = predictionLead.GetPredictionSteps(PredictionTimeTicks(Time.realtimeSinceStartupAsDouble),
                 World.Frame, ConfirmedFrame, canPredict: World.LocalActorId != 0);
             if (World.LocalActorId == 0) return;
             var localInput = World.GetActor(World.LocalActorId).Components.Get<InputStateComp>();
-            PlayerMove input = sampledInput ?? new PlayerMove(PlayerId, Fix64.Zero, Fix64.Zero,
-                jumpSequence: localInput.JumpSequence, attackSequence: localInput.AttackSequence,
-                interactSequence: localInput.InteractSequence, sheathSequence: localInput.SheathSequence,
-                useItemSequence: localInput.UseItemSequence, throwItemSequence: localInput.ThrowItemSequence,
-                throwX: localInput.ThrowX, throwZ: localInput.ThrowZ, throwHeld: localInput.ThrowHeld, throwY: localInput.ThrowY);
+            PlayerMove input = sampledInput ?? new PlayerMove(PlayerId, localInput.Input.WithZeroMotion(keepThrowHeld: true));
             previousSteps = prediction.SimulatedFrameCount;
             for (int i = 0; i < steps && World.LocalActorId != 0; i++)
             {
@@ -379,7 +326,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
                 var priorInput = World.GetActor(World.LocalActorId).Components.Get<InputStateComp>();
                 // 同一次攻击保留已固定的偏移，普通移动样本不因播放游标变化而改变模拟输入。
                 byte lagTicks = priorInput.LagCompensationTicks;
-                if (input.AttackSequence > priorInput.AttackSequence)
+                if (input.Input.AttackSequence > priorInput.Input.AttackSequence)
                     lagTicks = viewFrame == 0 ? (byte)0
                         : (byte)System.Math.Min(HitSystem.MaxCompensationTicks, targetFrame - viewFrame);
                 PlayerMove fixedInput = input.WithLagCompensationTicks(lagTicks);
@@ -387,7 +334,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
                 SendInput(World.Frame, viewFrame, fixedInput);
                 Root.ConfirmFrame(World.Frame);
             }
-            SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
+            Metrics.SimulatedFrameCount += prediction.SimulatedFrameCount - previousSteps;
         }
         catch (Exception error)
         {
@@ -397,7 +344,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         }
         finally
         {
-            SimulationMilliseconds = (Stopwatch.GetTimestamp() - simulateStart) * 1000.0 / Stopwatch.Frequency;
+            Metrics.SimulationMilliseconds = (Stopwatch.GetTimestamp() - simulateStart) * 1000.0 / Stopwatch.Frequency;
         }
     }
 
@@ -405,7 +352,8 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
 
     private long BootstrapPredictionFrame(double now)
     {
-        double rttSeconds = RoundTripMilliseconds > 0 ? RoundTripMilliseconds / 1000.0
+        uint rttMilliseconds = RoundTripMilliseconds;
+        double rttSeconds = rttMilliseconds > 0 ? rttMilliseconds / 1000.0
             : joinRoundTripSeconds > 0 ? joinRoundTripSeconds : 0.1;
         return LatestReceivedFrame + (long)Math.Ceiling((Math.Max(0, now - LastFrameReceivedTime) + rttSeconds)
             * Root.TickRate) + PredictionLeadController.SafetyMarginFrames;
@@ -419,7 +367,9 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             predictionLead = new PredictionLeadController();
             predictionLead.Reset(nowTicks, BootstrapPredictionFrame(now));
         }
-        predictionLead.ResetClock(Root, nowTicks, World.Frame, ConfirmedFrame);
+        long predictedFrame = World.Frame;
+        Root.ResetClock(predictedFrame, networkDriven: true);
+        predictionLead.ResetClock(nowTicks, predictedFrame, ConfirmedFrame);
     }
 
     public void LateUpdate(TimeSpan elapsed)
@@ -433,29 +383,29 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         if (snapshotRequested) return;
         Send(MessageCodec.Encode(new SnapshotRequest()));
         snapshotRequested = true;
-        SnapshotRequestCount++;
-        ConnectionStatus = "恢复中";
+        Metrics.SnapshotRequestCount++;
+        Metrics.ConnectionStatus = "恢复中";
     }
 
     private void CheckStateHash(WorldSnapshot snapshot, SnapshotHash expectedHash)
     {
-        LocalStateHash = snapshot.StateHash;
-        ServerStateHash = expectedHash;
-        LastHashFrame = snapshot.Frame;
-        HashCheckCount++;
-        if (LocalStateHash == expectedHash)
+        Metrics.LocalStateHash = snapshot.StateHash;
+        Metrics.ServerStateHash = expectedHash;
+        Metrics.LastHashFrame = snapshot.Frame;
+        Metrics.HashCheckCount++;
+        if (snapshot.StateHash == expectedHash)
         {
             ConfirmedSnapshot = snapshot;
             StateConfirmed?.Invoke(snapshot);
             return;
         }
 
-        HashMismatchCount++;
-        if (HasDesync) return;
-        FirstDesyncFrame = snapshot.Frame;
+        Metrics.HashMismatchCount++;
+        if (Metrics.HasDesync) return;
+        Metrics.FirstDesyncFrame = snapshot.Frame;
         LastError = $"第 {snapshot.Frame} 帧世界状态失步，已记录首次差异。";
-        DesyncLogPath = DesyncReport.Write(snapshot, ServerStateHash, LocalStateHash,
-            $"{serverAddress}:{serverPort}", PlayerId, context);
+        Metrics.DesyncLogPath = DesyncReport.Write(snapshot, Metrics.ServerStateHash, Metrics.LocalStateHash,
+            $"{ServerAddress}:{ServerPort}", PlayerId, context);
     }
 
     private void SendInput(long frame, long viewFrame, PlayerMove input)
@@ -463,11 +413,8 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         long sequence = ++inputSequence;
         long sentAtTicks = PredictionTimeTicks(Time.realtimeSinceStartupAsDouble);
         predictionLead.RecordSent(sequence, frame, sentAtTicks);
-        Send(MessageCodec.Encode(new MoveInput(sequence, frame, input.MoveX, input.MoveZ, input.RunPressed,
-            input.JumpSequence, input.AttackSequence, viewFrame, sentAtTicks, input.AttackHeld, input.InteractSequence,
-            input.SheathSequence, input.UseItemSequence, input.ThrowItemSequence,
-            throwX: input.ThrowX, throwZ: input.ThrowZ, throwHeld: input.ThrowHeld, throwY: input.ThrowY)));
-        SentInputCount++;
+        Send(MessageCodec.Encode(new MoveInput(sequence, frame, input.Input, viewFrame, sentAtTicks)));
+        Metrics.SentInputCount++;
     }
 
     /// <summary>场景加载和首快照均已完成后，上报当前连接就绪；同一连接只发送一次。</summary>
@@ -481,7 +428,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
     private void Send(byte[] bytes)
     {
         client.Send(new ArraySegment<byte>(bytes), KcpChannel.Reliable);
-        SentBytes += bytes.Length;
+        Metrics.SentBytes += bytes.Length;
     }
 
     private void UpdateLocalActor()
@@ -499,7 +446,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
         battleLoadedReported = false;
         CurrentBattleStatus = null;
         ConfirmedSnapshot = null;
-        SimulationMilliseconds = 0;
+        Metrics.SimulationMilliseconds = 0;
         frames.Clear();
         frameBatch.Clear();
         try
@@ -527,7 +474,7 @@ public sealed class ClientProc : SystemBaseProc, IFrameUpdate, ILateFrameUpdate
             finally
             {
                 ClearWorld();
-                if (connection != null) ConnectionStatus = "已停止";
+                if (connection != null) Metrics.ConnectionStatus = "已停止";
                 context = null;
             }
         });

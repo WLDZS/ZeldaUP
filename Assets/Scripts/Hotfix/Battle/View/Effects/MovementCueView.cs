@@ -125,8 +125,8 @@ public sealed class MovementCueView : ActorView, IResettableActorView, IDisposab
         if (!animator.isActiveAndEnabled) { ResetPresentation(); return; }
         var velocity = Timeline != null ? Timeline.Current.Velocity
             : new Vector3(movement.Velocity.X.ToFloat(), movement.Velocity.Y.ToFloat(), movement.Velocity.Z.ToFloat());
-        bool grounded = Timeline != null ? Timeline.Current.IsGrounded : movement.IsGrounded;
-        bool launched = Timeline != null ? Timeline.Current.IsLaunched : movement.IsLaunched;
+        bool grounded = Timeline != null ? Timeline.Current.Data.IsGrounded : movement.IsGrounded;
+        bool launched = Timeline != null ? Timeline.Current.Data.IsLaunched : movement.IsLaunched;
         var locomotion = animationView.AnimationPlayer.LocomotionController;
         AnimatorStateInfo state = locomotion.GetCurrentAnimatorStateInfo(0);
         float previous = previousTime;

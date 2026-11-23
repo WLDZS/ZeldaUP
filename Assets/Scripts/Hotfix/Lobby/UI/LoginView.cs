@@ -35,10 +35,12 @@ namespace Zelda.Client
         private string loginCaption;
         private string registrationCaption;
         private bool busy;
+        private readonly MobileKeyboardAvoider keyboard = new MobileKeyboardAvoider();
 
         private void Start()
         {
-            if (flow == null) SceneManager.LoadSceneAsync(SceneUtility.GetBuildIndexByScenePath(ClientContent.BootScenePath));
+            if (flow == null && ClientBootstrap.Instance == null)
+                SceneManager.LoadSceneAsync(SceneUtility.GetBuildIndexByScenePath(ClientContent.BootScenePath));
         }
 
         public void Bind(ClientGameFlow gameFlow, LobbyClient lobbyClient, Func<UniTask> enterLobby)
@@ -58,6 +60,12 @@ namespace Zelda.Client
             if (ReferenceEquals(flow, gameFlow) && ReferenceEquals(lobby, lobbyClient)) return;
 
             Unbind();
+            if (Application.isMobilePlatform)
+            {
+                usernameInput.restoreOriginalTextOnEscape = passwordInput.restoreOriginalTextOnEscape =
+                    registerUsernameInput.restoreOriginalTextOnEscape = registerPasswordInput.restoreOriginalTextOnEscape =
+                    confirmPasswordInput.restoreOriginalTextOnEscape = false;
+            }
             flow = gameFlow;
             lobby = lobbyClient;
             this.enterLobby = enterLobby;
@@ -77,6 +85,7 @@ namespace Zelda.Client
         public void Unbind()
         {
             if (flow == null) return;
+            keyboard.Restore();
             bindingLifetime.Cancel();
             bindingLifetime.Dispose();
             flow.StageChanged -= OnStageChanged;
@@ -157,6 +166,7 @@ namespace Zelda.Client
 
         private void ShowRegistration(bool value)
         {
+            keyboard.Restore();
             usernameInput.DeactivateInputField();
             passwordInput.DeactivateInputField();
             registerUsernameInput.DeactivateInputField();
@@ -165,6 +175,19 @@ namespace Zelda.Client
             passwordInput.text = registerPasswordInput.text = confirmPasswordInput.text = string.Empty;
             loginForm.SetActive(!value);
             registrationForm.SetActive(value);
+        }
+
+        private void LateUpdate()
+        {
+            if (Application.isMobilePlatform && flow != null)
+                keyboard.Update(loginForm.activeSelf ? loginForm : registrationForm);
+        }
+
+        private void OnDisable() => keyboard.Restore();
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused) keyboard.Restore();
         }
 
         private void SubmitRegistration()

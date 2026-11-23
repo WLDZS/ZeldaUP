@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using Zelda.Simulation.Actors;
 using Zelda.Simulation.Components;
 using Zelda.Simulation.Configs;
 using Zelda.Simulation.Items;
 using Zelda.Simulation.Math;
 using Zelda.Simulation.Snapshots;
+using Zelda.Simulation.Skills;
 
 /// <summary>按确认历史播放远端状态，并为本地角色保留已确认受击的补播记录。</summary>
 public sealed class ActorViewTimeline
@@ -20,62 +22,39 @@ public sealed class ActorViewTimeline
             && ModuleIndex == other.ModuleIndex;
     }
 
+    public struct DiscreteState
+    {
+        public Vector3 MoveDirection;
+        public bool IsGrounded, IsLaunched;
+        internal byte[] SkillSnapshot;
+        public bool WeaponDrawn;
+        public string WeaponKey, WeaponPrefabKey;
+        public WeaponKind WeaponKind;
+        public bool RunPressed;
+        public Reaction Reaction;
+        public long LastDamageFrame;
+        public float Health, MaxHealth;
+        public bool HasCombatState, IsLowHealth, IsInvulnerable, IsStaminaExhausted;
+        public ItemUseState ItemUse;
+        public SupplyKind SupplyKind;
+        public ItemThrowState ItemThrow;
+    }
+
     public readonly struct State
     {
         public readonly Vector3 Position;
         public readonly Quaternion Rotation;
         public readonly Vector3 Velocity;
-        public readonly Vector3 MoveDirection;
-        public readonly bool IsGrounded;
-        public readonly bool IsLaunched;
-        public readonly byte[] SkillSnapshot;
         public readonly float SkillTickFraction;
-        public readonly bool WeaponDrawn;
-        public readonly string WeaponKey;
-        public readonly string WeaponPrefabKey;
-        public readonly Zelda.Simulation.Configs.WeaponKind WeaponKind;
-        public readonly bool RunPressed;
-        public readonly Reaction Reaction;
-        public readonly long LastDamageFrame;
-        public readonly float Health, MaxHealth;
-        public readonly bool IsLowHealth;
-        public readonly bool IsInvulnerable;
-        public readonly bool IsStaminaExhausted;
-        public readonly ItemUseState ItemUse;
-        public readonly SupplyKind SupplyKind;
-        public readonly ItemThrowState ItemThrow;
+        public readonly DiscreteState Data;
 
-        public State(Vector3 position, Quaternion rotation, Vector3 velocity,
-            Vector3 moveDirection, bool isGrounded, byte[] skillSnapshot = null, float skillTickFraction = 0f,
-            bool weaponDrawn = false, bool runPressed = false, Reaction reaction = default, long lastDamageFrame = 0,
-            float health = 0f, float maxHealth = 0f, bool isLowHealth = false, bool isInvulnerable = false,
-            bool isLaunched = false, string weaponKey = "", Zelda.Simulation.Configs.WeaponKind weaponKind = default,
-            string weaponPrefabKey = "", bool isStaminaExhausted = false,
-            ItemUseState itemUse = default, SupplyKind supplyKind = default, ItemThrowState itemThrow = default)
+        public State(Vector3 position, Quaternion rotation, Vector3 velocity, DiscreteState data, float skillTickFraction = 0f)
         {
             Position = position;
             Rotation = rotation;
             Velocity = velocity;
-            MoveDirection = moveDirection;
-            IsGrounded = isGrounded;
-            IsLaunched = isLaunched;
-            SkillSnapshot = skillSnapshot;
+            Data = data;
             SkillTickFraction = skillTickFraction;
-            WeaponDrawn = weaponDrawn;
-            WeaponKey = weaponKey;
-            WeaponPrefabKey = weaponPrefabKey;
-            WeaponKind = weaponKind;
-            RunPressed = runPressed;
-            Reaction = reaction;
-            LastDamageFrame = lastDamageFrame;
-            Health = health;
-            MaxHealth = maxHealth;
-            IsLowHealth = isLowHealth;
-            IsInvulnerable = isInvulnerable;
-            IsStaminaExhausted = isStaminaExhausted;
-            ItemUse = itemUse;
-            SupplyKind = supplyKind;
-            ItemThrow = itemThrow;
         }
     }
 
@@ -98,13 +77,15 @@ public sealed class ActorViewTimeline
     private readonly InputStateComp inputState = new InputStateComp();
     private readonly CharacterControllerComp controllerState = new CharacterControllerComp();
     private readonly CombatStateComp reactionState = new CombatStateComp();
+    private ActorBase skillOwner;
+    private SkillComp skillReader;
+    private byte[] decodedSkillSnapshot;
 
     // 播放游标与当前状态
     private Sample previous;
-    private long latestFrame;
+    private long latestFrame = -1;
     private double cursor;
     private bool initialized;
-    private State confirmedState;
     private long baselineFrame;
     private Reaction playingLocalReaction;
     private readonly HashSet<(long Frame, long Source, int Module)> displayedLocalReactions
@@ -113,24 +94,41 @@ public sealed class ActorViewTimeline
     public State Current { get; private set; }
     public long ReferenceFrame => initialized ? (long)System.Math.Floor(cursor) : 0;
     public double PlaybackFrame => initialized ? cursor : 0;
-
-    public ActorViewTimeline(int tickRate, Fix64 maxHealth = default)
-    { this.tickRate = tickRate; this.maxHealth = maxHealth; }
-
-    public void Push(long frame, ActorSnapshot snapshot, ConfirmedInventory inventory)
+    public ItemUseState ActiveSupply
     {
-        if (initialized && frame <= latestFrame) return;
+        get
+        {
+            var state = Current.Data;
+            var use = state.ItemUse;
+            return use.ItemId != 0 && state.Health > 0f && state.LastDamageFrame <= use.DamageFrame
+                && cursor >= use.StartFrame && cursor < use.EndFrame ? use : default;
+        }
+    }
 
-        if (!initialized) baselineFrame = frame;
+    internal bool PlaysHistory { get; }
+
+    public ActorViewTimeline(int tickRate, Fix64 maxHealth = default, bool playsHistory = true)
+    {
+        this.tickRate = tickRate;
+        this.maxHealth = maxHealth;
+        PlaysHistory = playsHistory;
+    }
+
+    public State? Push(long frame, ActorSnapshot snapshot, ConfirmedInventory inventory)
+    {
+        if (frame <= latestFrame) return null;
+
         var sample = new Sample(frame, ReadState(snapshot, frame, inventory));
         latestFrame = frame;
+        if (!PlaysHistory) return sample.State;
         if (!initialized)
         {
+            baselineFrame = frame;
             initialized = true;
             previous = sample;
             cursor = frame;
-            Current = confirmedState = sample.State;
-            return;
+            Current = sample.State;
+            return sample.State;
         }
 
         future.Enqueue(sample);
@@ -140,9 +138,10 @@ public sealed class ActorViewTimeline
             if (cursor < previous.Frame)
             {
                 cursor = previous.Frame;
-                confirmedState = previous.State;
+                Current = previous.State;
             }
         }
+        return sample.State;
     }
 
     /// <summary>本地优先显示当前技能；只补播确认历史中从未显示过的受击。</summary>
@@ -155,9 +154,9 @@ public sealed class ActorViewTimeline
             return null;
         }
 
-        Reaction reaction = confirmedState.Reaction;
+        Reaction reaction = Current.Data.Reaction;
         if (!initialized || reaction.Frame <= baselineFrame || reaction.EndFrame != 0
-            || confirmedState.SkillSnapshot == null)
+            || Current.Data.SkillSnapshot == null)
         {
             playingLocalReaction = default;
             return null;
@@ -165,24 +164,24 @@ public sealed class ActorViewTimeline
         var key = (reaction.Frame, reaction.SourceActorId, reaction.ModuleIndex);
         if (!playingLocalReaction.SameHit(reaction) && !displayedLocalReactions.Add(key)) return null;
         playingLocalReaction = reaction;
-        return confirmedState;
+        return Current;
     }
 
     private State ReadState(ActorSnapshot snapshot, long frame, ConfirmedInventory inventory)
     {
-        Vector3 position = Vector3.zero, velocity = Vector3.zero, direction = Vector3.zero;
+        Vector3 position = Vector3.zero, velocity = Vector3.zero;
         Quaternion rotation = Quaternion.identity;
-        bool grounded = true, launched = false;
-        bool weaponDrawn = false;
-        string weaponKey = "";
-        string weaponPrefabKey = "";
-        Zelda.Simulation.Configs.WeaponKind weaponKind = default;
-        bool runPressed = false;
-        byte[] skillSnapshot = null;
-        Reaction reaction = default;
-        long damageFrame = 0;
+        bool grounded = true;
         Fix64 health = Fix64.Zero;
-        bool invulnerable = false, staminaExhausted = false;
+        var state = new DiscreteState
+        {
+            WeaponKey = "",
+            WeaponPrefabKey = "",
+            MaxHealth = maxHealth.ToFloat(),
+            ItemUse = inventory.Use,
+            SupplyKind = inventory.Use.ItemId != 0 ? inventory.Supply.Kind : default,
+            ItemThrow = inventory.Throw
+        };
         foreach (CompSnapshot component in snapshot.Components)
         {
             switch (component.Type)
@@ -197,59 +196,78 @@ public sealed class ActorViewTimeline
                 case nameof(PlayerMoveComp):
                     Read(movementState, component.Data);
                     velocity = ToVector(movementState.Velocity);
-                    launched = movementState.IsLaunched;
+                    state.IsLaunched = movementState.IsLaunched;
                     break;
                 case nameof(InputStateComp):
                     Read(inputState, component.Data);
-                    direction = new Vector3(inputState.MoveX.ToFloat(), 0f, inputState.MoveZ.ToFloat());
-                    runPressed = inputState.RunPressed;
+                    state.MoveDirection = new Vector3(inputState.Input.MoveX.ToFloat(), 0f, inputState.Input.MoveZ.ToFloat());
+                    state.RunPressed = inputState.Input.RunPressed;
                     break;
                 case nameof(CharacterControllerComp):
                     Read(controllerState, component.Data);
                     grounded = controllerState.IsGrounded;
                     break;
                 case nameof(SkillComp):
-                    // 延迟交给独立的 SkillComp 读取，继续使用共享快照格式，不窥探字段偏移。
-                    skillSnapshot = component.Data;
+                    state.SkillSnapshot = component.Data;
                     break;
                 case nameof(WeaponComp):
                     using (var stream = new MemoryStream(component.Data, false))
                     using (var reader = new BinaryReader(stream))
                     {
-                        var state = WeaponSnapshot.Read(reader);
-                        if (stream.Position != stream.Length || state.EquippedItemId < 0
-                            || state.EquippedItemId == 0 && state.IsDrawn)
+                        var equipped = WeaponSnapshot.Read(reader);
+                        if (stream.Position != stream.Length || equipped.EquippedItemId < 0
+                            || equipped.EquippedItemId == 0 && equipped.IsDrawn)
                             throw new InvalidDataException("确认装备快照无效。");
-                        if (state.EquippedItemId == 0) break;
+                        if (equipped.EquippedItemId == 0) break;
                         var weapon = inventory.Weapon;
-                        if (state.EquippedItemId != weapon.Id)
+                        if (equipped.EquippedItemId != weapon.Id)
                             throw new InvalidDataException("确认装备没有对应的容器武器物品。");
-                        weaponDrawn = state.IsDrawn;
-                        weaponKey = weapon.Item.Key;
-                        weaponPrefabKey = weapon.Module.PrefabKey;
-                        weaponKind = weapon.Module.Kind;
+                        state.WeaponDrawn = equipped.IsDrawn;
+                        state.WeaponKey = weapon.Item.Key;
+                        state.WeaponPrefabKey = weapon.Module.PrefabKey;
+                        state.WeaponKind = weapon.Module.Kind;
                     }
                     break;
                 case nameof(CombatStateComp):
                     Read(reactionState, component.Data);
-                    reaction = new Reaction(reactionState.ReactionFrame, reactionState.SourceActorId,
+                    state.HasCombatState = true;
+                    state.Reaction = new Reaction(reactionState.ReactionFrame, reactionState.SourceActorId,
                         reactionState.ModuleIndex, reactionState.EndFrame);
-                    damageFrame = reactionState.LastDamageFrame;
+                    state.LastDamageFrame = reactionState.LastDamageFrame;
                     health = reactionState.Health;
-                    invulnerable = reactionState.IsInvulnerableAt(frame);
-                    staminaExhausted = reactionState.IsStaminaExhausted;
+                    state.IsInvulnerable = reactionState.IsInvulnerableAt(frame);
+                    state.IsStaminaExhausted = reactionState.IsStaminaExhausted;
                     break;
             }
         }
 
-        return new State(position, rotation, velocity, direction, grounded && !launched, skillSnapshot,
-            weaponDrawn: weaponDrawn, runPressed: runPressed, reaction: reaction, lastDamageFrame: damageFrame,
-            health: health.ToFloat(), maxHealth: maxHealth.ToFloat(),
-            isLowHealth: CombatStateComp.IsHealthLow(health, maxHealth), isInvulnerable: invulnerable, isLaunched: launched,
-            weaponKey: weaponKey, weaponKind: weaponKind, weaponPrefabKey: weaponPrefabKey,
-            isStaminaExhausted: staminaExhausted, itemUse: inventory.Use,
-            supplyKind: inventory.Use.ItemId != 0 ? inventory.Supply.Kind : default,
-            itemThrow: inventory.Throw);
+        state.IsGrounded = grounded && !state.IsLaunched;
+        state.Health = health.ToFloat();
+        state.IsLowHealth = CombatStateComp.IsHealthLow(health, maxHealth);
+        return new State(position, rotation, velocity, state);
+    }
+
+    // 同一显示样本由动画和提示共享解码，解析用组件不参与 Actor 生命周期。
+    internal Skill ReadSkill(ActorBase actor, in State sample)
+    {
+        byte[] snapshot = sample.Data.SkillSnapshot;
+        if (snapshot == null) return null;
+        if (!ReferenceEquals(skillOwner, actor))
+        {
+            skillOwner = actor;
+            skillReader = new SkillComp();
+            skillReader.Init(actor);
+            decodedSkillSnapshot = null;
+        }
+        if (!ReferenceEquals(snapshot, decodedSkillSnapshot))
+        {
+            using var stream = new MemoryStream(snapshot, false);
+            using var reader = new BinaryReader(stream);
+            skillReader.ReadSnapshot(reader);
+            if (stream.Position != stream.Length) throw new InvalidDataException("技能表现快照长度不匹配。");
+            decodedSkillSnapshot = snapshot;
+        }
+        return skillReader.CurrentSkill;
     }
 
     public void Advance(float deltaTime)
@@ -262,30 +280,22 @@ public sealed class ActorViewTimeline
         while (future.Count > 0 && future.Peek().Frame <= cursor)
             previous = future.Dequeue();
         // 播放游标越过且已不再使用的受击身份可释放。
-        Reaction currentReaction = previous.State.Reaction;
+        Reaction currentReaction = previous.State.Data.Reaction;
         displayedLocalReactions.RemoveWhere(value => value.Frame < previous.Frame
             && (value.Frame != currentReaction.Frame || value.Source != currentReaction.SourceActorId
                 || value.Module != currentReaction.ModuleIndex));
 
         if (future.Count == 0)
-            confirmedState = previous.State;
+            Current = previous.State;
         else
         {
             Sample next = future.Peek();
             float fraction = (float)((cursor - previous.Frame) / (next.Frame - previous.Frame));
-            confirmedState = new State(Vector3.Lerp(previous.State.Position, next.State.Position, fraction),
+            Current = new State(Vector3.Lerp(previous.State.Position, next.State.Position, fraction),
                 Quaternion.Slerp(previous.State.Rotation, next.State.Rotation, fraction),
                 Vector3.Lerp(previous.State.Velocity, next.State.Velocity, fraction),
-                previous.State.MoveDirection, previous.State.IsGrounded, previous.State.SkillSnapshot,
-                (float)System.Math.Min(1d, System.Math.Max(0d, cursor - previous.Frame)), previous.State.WeaponDrawn,
-                previous.State.RunPressed, previous.State.Reaction, previous.State.LastDamageFrame,
-                previous.State.Health, previous.State.MaxHealth, previous.State.IsLowHealth, previous.State.IsInvulnerable,
-                previous.State.IsLaunched, previous.State.WeaponKey, previous.State.WeaponKind, previous.State.WeaponPrefabKey,
-                previous.State.IsStaminaExhausted, previous.State.ItemUse, previous.State.SupplyKind,
-                previous.State.ItemThrow);
+                previous.State.Data, Mathf.Clamp01((float)(cursor - previous.Frame)));
         }
-
-        Current = confirmedState;
     }
 
     private static void Read(ISnapshotComp component, byte[] data)

@@ -1,4 +1,3 @@
-using Zelda.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -90,7 +89,6 @@ namespace Zelda.Editor.Configs
         [SerializeField] private string _search = "";
         private string _savedJson = "";
         private List<ActorEntry> actorEntries = new();
-        private readonly RootProc root = new RootProc();
 
         private Label configTitle;
         private ToolbarMenu actorType;
@@ -134,8 +132,6 @@ namespace Zelda.Editor.Configs
             EditorApplication.playModeStateChanged -= OnPlayModeChanged;
             ClosePreview();
         }
-        private void OnDestroy() => root.Dispose();
-
         public void CreateGUI()
         {
             var content = rootVisualElement;
@@ -178,13 +174,12 @@ namespace Zelda.Editor.Configs
             configTitle.AddToClassList("actor-config-title");
             toolbar.Add(configTitle);
             actorType = new ToolbarMenu { name = "actorType" };
-            foreach (string name in root.Actors.Creators.Keys)
-                actorType.menu.AppendAction(name, _ =>
-                {
-                    Undo.RecordObject(this, "修改 Actor 类型");
-                    _config.ClassName = name;
-                    Changed();
-                }, _ => _config.ClassName == name ? DropdownMenuAction.Status.Checked : DropdownMenuAction.Status.Normal);
+            actorType.menu.AppendAction(ActorConfig.DefaultClassName, _ =>
+            {
+                Undo.RecordObject(this, "修改 Actor 类型");
+                _config.ClassName = ActorConfig.DefaultClassName;
+                Changed();
+            }, _ => _config.ClassName == ActorConfig.DefaultClassName ? DropdownMenuAction.Status.Checked : DropdownMenuAction.Status.Normal);
             toolbar.Add(actorType);
             previewToggle = new ToolbarToggle { text = "预览", name = "modelPreview", tooltip = "在面板中显示模型与碰撞体" };
             previewToggle.RegisterValueChangedCallback(evt =>
@@ -1096,7 +1091,7 @@ namespace Zelda.Editor.Configs
         {
             string error = ValidateStructure(config);
             if (!string.IsNullOrEmpty(error)) return error;
-            if (!root.Actors.Creators.ContainsKey(config.ClassName)) return $"Actor 类型尚未注册：{config.ClassName}";
+            if (config.ClassName != ActorConfig.DefaultClassName) return $"Actor 类型尚未注册：{config.ClassName}";
             try { config.ValidatePhysics(); }
             catch (Exception exception) when (exception is ArgumentException || exception is OverflowException) { return exception.Message; }
             foreach (CompConfig component in config.Components)

@@ -170,8 +170,8 @@ namespace Zelda.Editor.BattleRoyale
                 float releaseSeconds = releaseTicks / (float)tickRate;
                 float prepareSeconds = set.ResolveClip(set.SkillAnimations.Single(b => b.Key == ThrowPrepareKey).Clip).length;
                 float clipSeconds = set.ResolveClip(set.SkillAnimations.Single(b => b.Key == ThrowKey).Clip).length;
-                playback.Apply(new PlayerAnimState.Frame(false, 0f, 1f, 0f, Quaternion.identity), 0f, true);
-                playback.ApplySkill(ThrowKey, releaseSeconds / clipSeconds, 0f, true);
+                playback.ApplyPose(new PlayerAnimState.Frame(false, 0f, 1f, 0f, Quaternion.identity),
+                    default, new AnimatorPlayer.ActionPose(ThrowKey, releaseSeconds / clipSeconds), 0f, throwing: true, snap: true);
                 playback.Evaluate(0f);
                 Vector3 offset = model.transform.InverseTransformPoint(hand.position);
                 Vector3 pivot = model.transform.InverseTransformPoint(spine.position);

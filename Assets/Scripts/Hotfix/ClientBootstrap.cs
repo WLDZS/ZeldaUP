@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
+using System.Runtime.ExceptionServices;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -31,29 +32,26 @@ namespace Zelda.Client
         public ClientGameFlow Flow { get; private set; }
         public LobbyClient Lobby { get; private set; }
         public ClientRooms Rooms { get; private set; }
-        public LobbyBattleJoinInfo BattleAdmission { get; private set; }
         private ClientContent Content { get; set; }
 
         private LobbyView lobbyView;
-        private MenuPageLayout.Backdrop? menuBackdrop;
         private GameClient battleClient;
         private CancellationTokenSource lifetime;
         private CancellationToken lifetimeToken;
         private bool navigating;
-        private bool returning;
         private string attemptedMatchId;
         private string battleRoomId;
-        private CancellationTokenSource battleEntry;
-        private UniTaskCompletionSource battleEntryFinished;
+        private CancellationTokenSource battleEntryCts;
+        private UniTaskCompletionSource activeBattleEntry;
 
-        public bool IsLeavingBattle => returning;
-        public bool CanReturnToRoom => !returning && (Flow.Stage == ClientStage.BattleLoading
-            || Flow.Stage == ClientStage.Battle || Flow.Stage == ClientStage.Settlement);
+        public bool IsLeavingBattle => Flow.Stage == ClientStage.Returning;
+        public bool CanReturnToRoom => Flow.Stage == ClientStage.BattleLoading
+            || Flow.Stage == ClientStage.Battle || Flow.Stage == ClientStage.Settlement;
         public string BattleFeedback
         {
             get
             {
-                if (returning) return "正在返回房间…";
+                if (IsLeavingBattle) return "正在返回房间…";
                 if (Flow.Stage == ClientStage.Settlement) return "本场已结束，即将返回房间。";
                 BattleStatus? current = battleClient != null ? battleClient.Proc.CurrentBattleStatus : null;
                 if (!current.HasValue) return battleClient == null ? Rooms.Feedback : "正在加载场景…";
@@ -100,7 +98,6 @@ namespace Zelda.Client
             lifetime = new CancellationTokenSource();
             lifetimeToken = lifetime.Token;
             Instance = this;
-            SceneManager.sceneLoaded += OnSceneLoaded;
             Flow.CompleteBoot();
             configs = ReadConfigs();
             configHash = ConfigFingerprint.Compute(configs);
@@ -111,8 +108,7 @@ namespace Zelda.Client
                 throw new IOException("释放配置资源失败。" + unload.Error);
             Debug.Log($"BattleContent configs: {configs.Count}, config hash {configHash}.", this);
             Flow.CompleteHotUpdate();
-            await LoadSceneAsync(ClientContent.LoginScenePath);
-            if (loginView == null) throw new InvalidOperationException("登录界面尚未绑定。");
+            await LoadLoginAsync();
         }
 
         private IReadOnlyDictionary<string, string> ReadConfigs()
@@ -134,42 +130,34 @@ namespace Zelda.Client
             return result;
         }
 
-        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        private UniTask LoadLoginAsync(MenuPageLayout outgoing = null, MenuPageLayout.Backdrop? backdrop = null) =>
+            LoadMenuSceneAsync(ClientContent.LoginScenePath, outgoing, backdrop.HasValue, scene =>
+            {
+                var view = FindView<LoginView>(scene);
+                view.Bind(Flow, Lobby, EnterLobbyAsync);
+                EnterMenu(view, backdrop);
+                lobbyView = null;
+                loginView = view;
+            });
+
+        private UniTask LoadLobbyAsync(MenuPageLayout outgoing = null, MenuPageLayout.Backdrop? backdrop = null)
         {
-            if (scene.path == ClientContent.LoginScenePath)
+            if (Lobby.Session == null) throw new InvalidOperationException("进入大厅前必须登录。");
+            return LoadMenuSceneAsync(ClientContent.LobbyScenePath, outgoing, backdrop.HasValue, scene =>
             {
-                lobbyView = null;
-                BindLogin(FindView<LoginView>(scene));
-                EnterMenu(loginView);
-            }
-            else if (scene.path == ClientContent.LobbyScenePath && Lobby.Session != null)
-            {
-                loginView = null;
                 var view = FindView<LobbyView>(scene);
-                view.Bind(Flow, Lobby, Rooms, () => NavigateAsync(ClientStage.Login),
+                view.Bind(Flow, Lobby, Rooms, ReturnToLoginAsync,
                     () => BattleFeedback, () => CanReturnToRoom, () => ReturnToRoomAsync());
-                EnterMenu(view);
+                EnterMenu(view, backdrop);
+                loginView = null;
                 lobbyView = view;
-            }
-            else if (scene.path == ClientContent.BattleScenePath && (Flow.Stage == ClientStage.BattleLoading
-                || Flow.Stage == ClientStage.Returning && battleEntry != null))
-            {
-                lobbyView = null;
-                battleClient = FindView<GameClient>(scene);
-                foreach (var root in scene.GetRootGameObjects())
-                {
-                    foreach (var view in root.GetComponentsInChildren<BattleNavigationView>(true))
-                        view.BindRoomNavigation(ReadBattleNavigationState, RequestReturnToRoom);
-                    foreach (var view in root.GetComponentsInChildren<BattleRoyaleHud>(true))
-                        view.BindRoomNavigation(ReadBattleNavigationState, RequestReturnToRoom);
-                }
-            }
+            });
         }
 
-        private void EnterMenu(Component view)
+        private static void EnterMenu(Component view, MenuPageLayout.Backdrop? backdrop)
         {
-            if (menuBackdrop.HasValue && view.TryGetComponent<MenuPageLayout>(out var menu))
-                menu.EnterFrom(menuBackdrop.Value);
+            if (backdrop.HasValue && view.TryGetComponent<MenuPageLayout>(out var menu))
+                menu.EnterFrom(backdrop.Value);
         }
 
         private BattleRoomNavigationState ReadBattleNavigationState() => new BattleRoomNavigationState(
@@ -177,91 +165,92 @@ namespace Zelda.Client
 
         private void RequestReturnToRoom() => ReturnToRoomAsync().Forget();
 
-        private void BindLogin(LoginView view)
-        {
-            if (loginView != null && loginView != view) loginView.Unbind();
-            loginView = view;
-            view.Bind(Flow, Lobby, () => NavigateAsync(ClientStage.Lobby));
-        }
-
         private static T FindView<T>(Scene scene) where T : Component =>
             scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<T>(true)).Single();
 
-        private async UniTask NavigateAsync(ClientStage target)
+        private async UniTask EnterLobbyAsync()
         {
-            if (navigating) return;
-            if (target == ClientStage.Lobby ? Flow.Stage != ClientStage.Login
-                : Flow.Stage != ClientStage.Lobby && Flow.Stage != ClientStage.Room && Flow.Stage != ClientStage.Returning)
-                throw new InvalidOperationException($"当前客户端阶段为 {Flow.Stage}，不能进入 {target}。");
+            if (navigating || lifetimeToken.IsCancellationRequested) return;
+            if (Flow.Stage != ClientStage.Login)
+                throw new InvalidOperationException($"当前客户端阶段为 {Flow.Stage}，不能进入大厅。");
 
             MenuPageLayout outgoing = null;
-            Func<bool> canActivate = null;
+            MenuPageLayout.Backdrop? backdrop = null;
             navigating = true;
             try
             {
                 // 重试进入大厅也要确认会话有效；导航不随登录界面销毁而取消。
-                if (target == ClientStage.Lobby)
-                {
-                    await Lobby.GetMeAsync(lifetimeToken);
-                    lifetimeToken.ThrowIfCancellationRequested();
-                    Rooms.Clear();
-                }
-                else Rooms.Deactivate(); // 房间列表保留至退场结束。
-                Component source = target == ClientStage.Lobby ? (Component)loginView : lobbyView;
-                if (source != null && source.TryGetComponent(out outgoing))
-                    menuBackdrop = outgoing.PlayFormExit();
-                if (menuBackdrop.HasValue)
-                    canActivate = () => lifetimeToken.IsCancellationRequested || outgoing == null || !outgoing.HasPendingTransition;
-                attemptedMatchId = null;
-                string path = target == ClientStage.Lobby ? ClientContent.LobbyScenePath : ClientContent.LoginScenePath;
-                await LoadSceneAsync(path, canActivate);
+                await Lobby.GetMeAsync(lifetimeToken);
                 lifetimeToken.ThrowIfCancellationRequested();
-                if (target == ClientStage.Lobby)
-                {
-                    if (lobbyView == null) throw new InvalidOperationException("大厅界面尚未绑定。");
-                    Flow.EnterLobby();
-                }
-                else
-                {
-                    if (loginView == null) throw new InvalidOperationException("登录界面尚未绑定。");
-                    Rooms.Clear();
-                    Flow.ReturnToLogin();
-                }
+                Rooms.Clear();
+                if (loginView != null && loginView.TryGetComponent(out outgoing)) backdrop = outgoing.PlayFormExit();
+                attemptedMatchId = null;
+                await LoadLobbyAsync(outgoing, backdrop);
+                Flow.EnterLobby();
             }
             catch (OperationCanceledException) when (lifetimeToken.IsCancellationRequested) { }
             catch (LobbyApiException) { throw; }
             catch (Exception error)
             {
+                if (lifetimeToken.IsCancellationRequested) return;
                 Debug.LogError("场景切换失败：" + error.GetType().Name, this);
-                if (target == ClientStage.Lobby && menuBackdrop.HasValue)
+                if (outgoing != null && backdrop.HasValue) outgoing.RestoreForm();
+                if (SceneManager.GetActiveScene().path != ClientContent.LoginScenePath || loginView == null)
                 {
-                    if (outgoing != null) outgoing.RestoreForm();
-                    menuBackdrop = null;
-                    canActivate = null;
+                    try { await LoadLoginAsync(); }
+                    catch (OperationCanceledException) when (lifetimeToken.IsCancellationRequested) { return; }
                 }
-                if (SceneManager.GetActiveScene().path != ClientContent.LoginScenePath)
+                if (lifetimeToken.IsCancellationRequested) return;
+                Rooms.Clear();
+                Flow.ReturnToLogin();
+                loginView.ShowMessage("场景加载失败，请重试。");
+            }
+            finally
+            {
+                navigating = false;
+                if (!lifetimeToken.IsCancellationRequested && Flow.Stage == ClientStage.Lobby) Rooms.Activate();
+            }
+        }
+
+        private async UniTask ReturnToLoginAsync()
+        {
+            if (navigating || IsLeavingBattle || lifetimeToken.IsCancellationRequested) return;
+            if (Flow.Stage != ClientStage.Lobby && Flow.Stage != ClientStage.Room)
+                throw new InvalidOperationException($"当前客户端阶段为 {Flow.Stage}，不能返回登录。");
+
+            MenuPageLayout outgoing = null;
+            MenuPageLayout.Backdrop? backdrop = null;
+            navigating = true;
+            try
+            {
+                Rooms.Deactivate();
+                if (lobbyView != null && lobbyView.TryGetComponent(out outgoing)) backdrop = outgoing.PlayFormExit();
+                attemptedMatchId = null;
+                await LoadLoginAsync(outgoing, backdrop);
+            }
+            catch (OperationCanceledException) when (lifetimeToken.IsCancellationRequested) { return; }
+            catch (Exception error)
+            {
+                if (lifetimeToken.IsCancellationRequested) return;
+                Debug.LogError("场景切换失败：" + error.GetType().Name, this);
+                if (SceneManager.GetActiveScene().path != ClientContent.LoginScenePath || loginView == null)
                 {
-                    try { await LoadSceneAsync(ClientContent.LoginScenePath, canActivate); }
-                    catch (Exception) when (target == ClientStage.Login && !lifetimeToken.IsCancellationRequested && lobbyView != null)
+                    try { await LoadLoginAsync(outgoing, backdrop); }
+                    catch (OperationCanceledException) when (lifetimeToken.IsCancellationRequested) { return; }
+                    catch (Exception) when (!lifetimeToken.IsCancellationRequested && lobbyView != null)
                     {
-                        if (outgoing != null && menuBackdrop.HasValue) outgoing.RestoreForm();
+                        if (outgoing != null && backdrop.HasValue) outgoing.RestoreForm();
                         Rooms.Clear();
                         Rooms.ShowMessage("登录界面加载失败，请再次点击退出登录。");
                         return;
                     }
                 }
-                lifetimeToken.ThrowIfCancellationRequested();
-                Rooms.Clear();
-                Flow.ReturnToLogin();
-                if (target == ClientStage.Lobby && loginView != null) loginView.ShowMessage("场景加载失败，请重试。");
             }
-            finally
-            {
-                menuBackdrop = null;
-                navigating = false;
-                if (!lifetimeToken.IsCancellationRequested && target == ClientStage.Lobby && Flow.Stage == ClientStage.Lobby)
-                    Rooms.Activate();
-            }
+            finally { navigating = false; }
+
+            if (lifetimeToken.IsCancellationRequested) return;
+            Rooms.Clear();
+            Flow.ReturnToLogin();
         }
 
         private void OnRoomsChanged()
@@ -269,7 +258,7 @@ namespace Zelda.Client
             if (navigating || Flow.Stage != ClientStage.Lobby && Flow.Stage != ClientStage.Room) return;
             if (Lobby.Session == null)
             {
-                NavigateAsync(ClientStage.Login).Forget();
+                ReturnToLoginAsync().Forget();
                 return;
             }
             if (Rooms.Current == null)
@@ -287,30 +276,30 @@ namespace Zelda.Client
 
         private async UniTask EnterBattleAsync(LobbyRoom room)
         {
-            if (navigating || returning || Flow.Stage != ClientStage.Room) return;
-            navigating = true;
-            Rooms.Deactivate();
-            attemptedMatchId = room.matchId;
-            battleRoomId = room.roomId;
-            var entry = CancellationTokenSource.CreateLinkedTokenSource(lifetimeToken);
+            if (navigating || activeBattleEntry != null || Flow.Stage != ClientStage.Room
+                || lifetimeToken.IsCancellationRequested) return;
+            using var entry = CancellationTokenSource.CreateLinkedTokenSource(lifetimeToken);
             var finished = new UniTaskCompletionSource();
-            battleEntry = entry;
-            battleEntryFinished = finished;
+            battleEntryCts = entry;
+            activeBattleEntry = finished;
             CancellationToken token = entry.Token;
             string failure = null;
             try
             {
-                Rooms.ShowMessage("正在获取本场入场凭据…");
+                attemptedMatchId = room.matchId;
+                battleRoomId = room.roomId;
+                Rooms.Deactivate();
                 Flow.BeginBattleLoading();
-                BattleAdmission = await GetBattleAdmissionAsync(room.roomId, token);
                 token.ThrowIfCancellationRequested();
-                if (BattleAdmission.matchId != room.matchId)
+                Rooms.ShowMessage("正在获取本场入场凭据…");
+                var admission = await GetBattleAdmissionAsync(room.roomId, token);
+                token.ThrowIfCancellationRequested();
+                if (admission.matchId != room.matchId)
                     throw new LobbyApiException(409, "battle_not_ready", "房间对战已变化，请重新确认房间。");
                 Rooms.ShowMessage("正在加载场景…");
-                // Unity 的场景加载不会随入场取消而停止；离场必须等它完成后再加载大厅。
-                if (BattleAdmission.protocolVersion != MessageCodec.Version)
+                if (admission.protocolVersion != MessageCodec.Version)
                     throw new LobbyApiException(409, "protocol_mismatch", "战斗服与客户端协议版本不一致，请同步程序版本。");
-                if (!string.Equals(configHash, BattleAdmission.configHash, StringComparison.Ordinal))
+                if (!string.Equals(configHash, admission.configHash, StringComparison.Ordinal))
                     throw new LobbyApiException(409, "config_mismatch", "战斗服与客户端配置不一致，请同步完整的 Configs 目录。");
                 battleCatalog = Content.Package.LoadAssetAsync<PrefabCatalog>(ClientContent.CatalogPath);
                 await battleCatalog;
@@ -318,42 +307,49 @@ namespace Zelda.Client
                 if (battleCatalog.Status != EOperationStatus.Succeeded || battleCatalog.GetAssetObject<PrefabCatalog>() == null)
                     throw new InvalidDataException("加载战斗预制体目录失败。" + battleCatalog.Error);
 
-                GameClient.RoomSceneLoading = true;
-                try { await Content.LoadSceneAsync(ClientContent.BattleScenePath); }
-                finally { GameClient.RoomSceneLoading = false; }
+                // Unity 的场景加载不会随入场取消而停止；离场等加载完成后再加载大厅。
+                await Content.LoadSceneAsync(ClientContent.BattleScenePath);
                 token.ThrowIfCancellationRequested();
-                if (battleClient == null) throw new InvalidOperationException("对战场景缺少战斗连接入口。");
-                if (!DateTimeOffset.TryParse(BattleAdmission.expiresAtUtc, out DateTimeOffset expiresAt)
+                Scene scene = SceneManager.GetActiveScene();
+                battleClient = FindView<GameClient>(scene);
+                lobbyView = null;
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    foreach (var view in root.GetComponentsInChildren<BattleNavigationView>(true))
+                        view.BindRoomNavigation(ReadBattleNavigationState, RequestReturnToRoom);
+                    foreach (var view in root.GetComponentsInChildren<BattleRoyaleHud>(true))
+                        view.BindRoomNavigation(ReadBattleNavigationState, RequestReturnToRoom);
+                }
+                if (!DateTimeOffset.TryParse(admission.expiresAtUtc, out DateTimeOffset expiresAt)
                     || expiresAt <= DateTimeOffset.UtcNow)
                     throw new LobbyApiException(409, "battle_ticket_expired", "本场入场凭据已过期，请返回房间重新开局。");
-                var request = new JoinRequest(configHash, matchId: BattleAdmission.matchId,
-                    accountId: BattleAdmission.accountId, joinTicket: BattleAdmission.joinTicket);
-                if (!battleClient.ConnectFromRoom(BattleAdmission.host, BattleAdmission.port, request,
+                var request = new JoinRequest(configHash, matchId: admission.matchId,
+                    accountId: admission.accountId, joinTicket: admission.joinTicket);
+                if (!battleClient.ConnectFromRoom(admission.host, admission.port, request,
                     configs, battleCatalog.GetAssetObject<PrefabCatalog>()))
                     throw new LobbyApiException(0, "battle_disconnected", BattleFailure(battleClient.Proc));
                 await WaitForBattleStartAsync(battleClient.Proc, token);
                 token.ThrowIfCancellationRequested();
-                BattleAdmission = null;
                 Flow.EnterBattle();
                 WatchBattleAsync(battleClient).Forget();
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+            catch (LobbyApiException error) { failure = error.Message; }
             catch (Exception error)
             {
-                failure = error is LobbyApiException api ? api.Message : "进入游戏场景失败，请返回大厅重试。";
-                if (!(error is LobbyApiException)) Debug.LogError("进入对战异常：" + error.GetType().Name, this);
+                if (!token.IsCancellationRequested)
+                {
+                    Debug.LogError("进入对战异常：" + error.GetType().Name, this);
+                    failure = "进入游戏场景失败，请返回大厅重试。";
+                }
             }
             finally
             {
-                BattleAdmission = null;
-                battleEntry = null;
-                battleEntryFinished = null;
-                navigating = false;
-                entry.Dispose();
+                activeBattleEntry = null;
+                battleEntryCts = null;
                 finished.TrySetResult();
             }
-            if (failure != null && !lifetimeToken.IsCancellationRequested && !returning)
-                await ReturnToRoomAsync(failure, notifyBattle: false);
+            if (failure != null) await ReturnToRoomAsync(failure, notifyBattle: false);
         }
 
         private async UniTask<LobbyBattleJoinInfo> GetBattleAdmissionAsync(string roomId, CancellationToken token)
@@ -442,13 +438,12 @@ namespace Zelda.Client
 
         public async UniTask ReturnToRoomAsync(string message = "已离开本场对战。", bool notifyBattle = true)
         {
-            if (!CanReturnToRoom) return;
+            if (lifetimeToken.IsCancellationRequested || !CanReturnToRoom) return;
             string roomId = battleRoomId;
             string matchId = attemptedMatchId;
-            returning = true;
+            UniTask entryFinished = activeBattleEntry?.Task ?? UniTask.CompletedTask;
             Flow.BeginReturning();
             Rooms.ShowMessage("正在返回房间…");
-            UniTaskCompletionSource entryFinished = battleEntryFinished;
             async UniTask LeaveAsync()
             {
                 if (!notifyBattle || roomId == null || Lobby.Session == null) return;
@@ -466,17 +461,12 @@ namespace Zelda.Client
             {
                 // 离场通知立即发出，让其他玩家不必等本机场景加载；导航仍等旧加载真正结束。
                 UniTask leave = LeaveAsync();
-                GameClient leavingClient = battleClient;
-                if (leavingClient != null) leavingClient.Proc.Disconnect();
-                battleEntry?.Cancel();
-                await UniTask.WhenAll(entryFinished != null ? entryFinished.Task : UniTask.CompletedTask, leave);
+                if (battleClient != null) battleClient.Proc.Disconnect();
+                battleEntryCts?.Cancel();
+                await entryFinished;
+                await leave;
                 lifetimeToken.ThrowIfCancellationRequested();
-                navigating = true;
-                Rooms.Deactivate();
-                // 取消加载时旧场景可能刚完成绑定，也要释放后来出现的连接。
-                if (battleClient != null && !ReferenceEquals(battleClient, leavingClient)) battleClient.Proc.Disconnect();
                 battleClient = null;
-                BattleAdmission = null;
                 Rooms.Clear();
                 battleRoomId = null;
                 if (Lobby.Session != null)
@@ -487,34 +477,67 @@ namespace Zelda.Client
                         if (error.StatusCode != 401) message = "暂时无法读取原房间，请刷新确认。";
                     }
                 }
-                bool loggedIn = Lobby.Session != null;
-                await LoadSceneAsync(loggedIn ? ClientContent.LobbyScenePath : ClientContent.LoginScenePath);
-                if (loggedIn) Flow.CompleteReturning(Rooms.Current != null);
-                else Flow.ReturnToLogin();
+                if (Lobby.Session != null)
+                {
+                    await LoadLobbyAsync();
+                    Flow.CompleteReturning(Rooms.Current != null);
+                }
+                else
+                {
+                    await LoadLoginAsync();
+                    Flow.ReturnToLogin();
+                }
             }
             catch (OperationCanceledException) when (lifetimeToken.IsCancellationRequested) { return; }
             catch (Exception error)
             {
+                if (lifetimeToken.IsCancellationRequested) return;
                 Debug.LogError("返回房间场景失败：" + error.GetType().Name, this);
-                await LoadSceneAsync(ClientContent.LoginScenePath);
+                try { await LoadLoginAsync(); }
+                catch (OperationCanceledException) when (lifetimeToken.IsCancellationRequested) { return; }
+                if (lifetimeToken.IsCancellationRequested) return;
                 Rooms.Clear();
                 Flow.ReturnToLogin();
                 loginView.ShowMessage("返回大厅场景失败，请重新进入大厅。");
             }
-            finally
-            {
-                navigating = false;
-                returning = false;
-            }
             if (lifetimeToken.IsCancellationRequested || Flow.Stage == ClientStage.Login) return;
-            if (Lobby.Session == null) await NavigateAsync(ClientStage.Login);
+            if (Lobby.Session == null) await ReturnToLoginAsync();
             else Rooms.Activate(message);
         }
 
-        private async UniTask LoadSceneAsync(string path, Func<bool> canActivate = null)
+        private async UniTask LoadMenuSceneAsync(string path, MenuPageLayout outgoing, bool waitForExit, Action<Scene> onSceneLoaded)
         {
-            await Content.LoadSceneAsync(path, canActivate);
             lifetimeToken.ThrowIfCancellationRequested();
+            Func<bool> canActivate = waitForExit
+                ? () => lifetimeToken.IsCancellationRequested || outgoing == null || !outgoing.HasPendingTransition
+                : null;
+            Scene boundScene = default;
+            ExceptionDispatchInfo bindingError = null;
+
+            // YooAsset 的等待可能跨过新场景的首帧。视图与幕布在 Unity 激活场景时一起接管。
+            void BindTargetScene(Scene scene, LoadSceneMode mode)
+            {
+                if (mode != LoadSceneMode.Single || scene.path != path || lifetimeToken.IsCancellationRequested
+                    || boundScene.IsValid() || bindingError != null) return;
+                try
+                {
+                    onSceneLoaded(scene);
+                    boundScene = scene;
+                }
+                catch (Exception error) { bindingError = ExceptionDispatchInfo.Capture(error); }
+            }
+
+            SceneManager.sceneLoaded += BindTargetScene;
+            try { await Content.LoadSceneAsync(path, canActivate); }
+            catch (Exception) when (lifetimeToken.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(lifetimeToken);
+            }
+            finally { SceneManager.sceneLoaded -= BindTargetScene; }
+            lifetimeToken.ThrowIfCancellationRequested();
+            bindingError?.Throw();
+            if (!boundScene.IsValid() || boundScene != SceneManager.GetActiveScene())
+                throw new InvalidOperationException($"场景已加载但界面未绑定：{path}。");
             ReleaseBattleCatalog();
         }
 
@@ -530,14 +553,12 @@ namespace Zelda.Client
         {
             if (Instance != this) return;
             Instance = null;
-            SceneManager.sceneLoaded -= OnSceneLoaded;
             lifetime.Cancel();
             Rooms.Changed -= OnRoomsChanged;
             if (loginView != null) loginView.Unbind();
             if (lobbyView != null) lobbyView.Unbind();
             Lobby?.Dispose();
             Rooms.Dispose();
-            BattleAdmission = null;
             ReleaseBattleCatalog();
             if (ownsContent) Content.Dispose();
             Flow?.Dispose();

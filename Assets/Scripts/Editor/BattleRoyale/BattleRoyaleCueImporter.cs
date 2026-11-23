@@ -159,6 +159,7 @@ namespace Zelda.Editor.BattleRoyale
                     return EmitterCurves(ps, path, data);
                 }).ToArray();
                 ConfigureExplosionSmokeShape(smoke, volume);
+                ConfigureExplosionPresentation(root);
                 PrefabUtility.SaveAsPrefabAsset(root, ExplosionPrefabPath, out bool saved);
                 if (!saved)
                     throw new IOException("无法保存爆炸特效 prefab。");
@@ -167,6 +168,70 @@ namespace Zelda.Editor.BattleRoyale
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
+        }
+
+        internal static void ConfigureExplosionPresentation(GameObject root)
+        {
+            ConfigureExplosionSpark(root.transform.Find("005_Spark_S").GetComponent<ParticleSystem>(),
+                new Vector2(.024f, .059f), new Vector2(10f, 24f), 1.1f, 0f);
+            ConfigureExplosionSpark(root.transform.Find("006_Spark_M").GetComponent<ParticleSystem>(),
+                new Vector2(.038f, .080f), new Vector2(8f, 17f), 1.55f, .35f);
+
+            Transform lightNode = root.transform.Find("000_PointLight");
+            lightNode.localPosition = Vector3.up * .32f;
+            var light = lightNode.GetComponent<Light>();
+            if (light == null) light = lightNode.gameObject.AddComponent<Light>();
+            light.type = LightType.Point;
+            light.color = new Color(1f, .58f, .28f);
+            light.intensity = 6.5f;
+            light.range = 4.6f;
+            light.shadows = LightShadows.None;
+        }
+
+        private static void ConfigureExplosionSpark(ParticleSystem particles, Vector2 width, Vector2 speed, float peak, float gravity)
+        {
+            var main = particles.main;
+            main.startSize3D = false;
+            main.startSize = new ParticleSystem.MinMaxCurve(width.x, width.y);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(speed.x, speed.y);
+            main.startRotation3D = false;
+            main.startRotation = 0f;
+            main.gravityModifier = gravity;
+            var shape = particles.shape;
+            shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Sphere;
+            shape.radius = .12f;
+            shape.randomPositionAmount = 0f;
+            var force = particles.forceOverLifetime;
+            force.enabled = false;
+            var velocity = particles.velocityOverLifetime;
+            velocity.enabled = false;
+            var spin = particles.rotationOverLifetime;
+            spin.enabled = false;
+            var drag = particles.limitVelocityOverLifetime;
+            drag.separateAxes = false;
+            drag.limit = float.MaxValue;
+
+            var size = particles.sizeOverLifetime;
+            size.enabled = true;
+            size.separateAxes = false;
+            var taper = new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(.40f, .63f), new Keyframe(1f, .18f));
+            size.size = new ParticleSystem.MinMaxCurve(1f, taper);
+
+            var renderer = particles.GetComponent<ParticleSystemRenderer>();
+            renderer.renderMode = ParticleSystemRenderMode.Stretch;
+            renderer.cameraVelocityScale = 0f;
+            renderer.velocityScale = .012f;
+            renderer.lengthScale = 1.9f;
+            renderer.rotateWithStretchDirection = true;
+            Material material = renderer.sharedMaterial;
+            material.SetVector("_SourceGeometry", Vector4.zero);
+            material.SetFloat("_SourcePrimitive", 0f);
+            material.SetFloat("_SourceDepthOffset", 0f);
+            material.SetFloat("_SparkDisplayPeak", peak);
+            material.SetVector("_SparkTint", new Vector4(1f, .91f, .30f, 1f));
+            EditorUtility.SetDirty(material);
+            AssetDatabase.SaveAssetIfDirty(material);
         }
 
         private static void ConfigureExplosionSmokeShape(ParticleSystem smoke, JToken volume)
@@ -271,6 +336,7 @@ namespace Zelda.Editor.BattleRoyale
                     emitters.Add(EmitterCurves(ps, source, data));
                 }
                 root.AddComponent<OriginalItemEffectClock>().Emitters = emitters.ToArray();
+                if (group == "BombExplosion") ConfigureExplosionPresentation(root);
                 return PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally { Object.DestroyImmediate(root); }

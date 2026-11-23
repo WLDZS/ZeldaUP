@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using Zelda.Simulation.Actors;
 using Zelda.Simulation.Components;
-using Zelda.Simulation.Snapshots;
 
 /// <summary>伤害与低血量闪红、击倒保护闪白；不改变共享材质资产或模拟状态。</summary>
 [DisallowMultipleComponent]
@@ -81,7 +79,6 @@ public sealed class HitFlashView : ActorView, IConfirmedActorView, IResettableAc
     private readonly List<(Renderer Renderer, Material[] Materials)> originalMaterials = new List<(Renderer, Material[])>();
     private readonly Dictionary<Material, Material> emissionMaterials = new Dictionary<Material, Material>();
     private MaterialPropertyBlock properties;
-    private readonly CombatStateComp confirmedState = new CombatStateComp();
     private readonly DamageState damage = new DamageState();
     private CombatStateComp combat;
     private float remaining;
@@ -134,16 +131,9 @@ public sealed class HitFlashView : ActorView, IConfirmedActorView, IResettableAc
         }
     }
 
-    public void RecordConfirmed(long frame, ActorSnapshot snapshot)
+    public void RecordConfirmed(long frame, in ActorViewTimeline.State state)
     {
-        foreach (CompSnapshot component in snapshot.Components)
-        {
-            if (component.Type != nameof(CombatStateComp)) continue;
-            using (var stream = new MemoryStream(component.Data, false))
-            using (var reader = new BinaryReader(stream)) confirmedState.ReadSnapshot(reader);
-            damage.Confirm(frame, confirmedState.LastDamageFrame);
-            return;
-        }
+        if (state.Data.HasCombatState) damage.Confirm(frame, state.Data.LastDamageFrame);
     }
 
     /// <summary>完整快照恢复时等待新确认基准，避免把旧伤害当成新命中。</summary>
@@ -158,18 +148,18 @@ public sealed class HitFlashView : ActorView, IConfirmedActorView, IResettableAc
     private void Update()
     {
         if (combat == null || damage.IsAwaitingSnapshot) return;
-        long frame = Timeline != null ? Timeline.Current.LastDamageFrame : combat.LastDamageFrame;
+        long frame = Timeline != null ? Timeline.Current.Data.LastDamageFrame : combat.LastDamageFrame;
         long visibleFrame = Timeline != null ? Timeline.ReferenceFrame : Actor.World.Frame;
         bool local = Actor.Id == Actor.World.LocalActorId;
         if (damage.Observe(frame, visibleFrame, local)) remaining = duration;
-        bool lowHealth = Timeline != null ? Timeline.Current.IsLowHealth : combat.IsLowHealth;
+        bool lowHealth = Timeline != null ? Timeline.Current.Data.IsLowHealth : combat.IsLowHealth;
         if (!lowHealth) lowHealthElapsed = 0f;
         float lowHealthAmount = lowHealth ? Mathf.Clamp01(1f - lowHealthElapsed / duration) : 0f;
         float amount = flashColor.a * Mathf.Max(Mathf.Clamp01(remaining / duration), lowHealthAmount);
         remaining = Mathf.Max(0f, remaining - Time.unscaledDeltaTime);
         if (lowHealth)
             lowHealthElapsed = (lowHealthElapsed + Time.unscaledDeltaTime) % Mathf.Max(lowHealthInterval, duration);
-        bool invulnerable = Timeline != null ? Timeline.Current.IsInvulnerable : combat.IsInvulnerable;
+        bool invulnerable = Timeline != null ? Timeline.Current.Data.IsInvulnerable : combat.IsInvulnerable;
         if (!invulnerable) invulnerabilityElapsed = 0f;
         float whiteAmount = invulnerable ? invulnerabilityFlashStrength
             * (0.5f - 0.5f * Mathf.Cos(invulnerabilityElapsed / invulnerabilityFlashInterval * Mathf.PI * 2f)) : 0f;

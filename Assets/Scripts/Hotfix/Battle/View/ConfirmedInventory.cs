@@ -34,18 +34,18 @@ public readonly struct ConfirmedInventory
             (long, ItemConfig, WeaponItemModuleConfig) weapon = default;
             (ItemConfig, SupplyKind) supply = default;
             (ItemConfig, ThrowableKind) throwable = default;
-            foreach (IItem item in items.Values)
+            foreach (Item item in items.Values)
             {
-                switch (InventoryComp.GetSlot(item))
+                switch (InventoryComp.GetSlot(item.Config))
                 {
                     case ItemSlot.Weapon:
-                        weapon = (item.Id, item.Config, item.GetModule<WeaponItemModule>().Config);
+                        weapon = (item.Id, item.Config, item.Config.Weapon);
                         break;
                     case ItemSlot.Supply:
-                        supply = (item.Config, item.GetModule<SupplyItemModule>().Config.Kind);
+                        supply = (item.Config, item.Config.Supply.Kind);
                         break;
                     case ItemSlot.Throwable:
-                        throwable = (item.Config, item.GetModule<ThrowableItemModule>().Config.Kind);
+                        throwable = (item.Config, item.Config.Throwable.Kind);
                         break;
                 }
             }
@@ -53,7 +53,7 @@ public readonly struct ConfirmedInventory
         }
         finally
         {
-            foreach (IItem item in items.Values) item.Dispose();
+            foreach (Item item in items.Values) item.Dispose();
         }
     }
 }

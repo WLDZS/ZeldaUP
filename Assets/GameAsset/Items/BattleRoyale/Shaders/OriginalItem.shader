@@ -22,6 +22,8 @@ Shader "Zelda/Effects/OriginalItem"
         _RandomColorRows("Source randomized color palette counts", Vector) = (0,0,0,0)
         _AlphaMode("Source alpha operation", Float) = 0
         _ColorScale("Source RGB scale", Float) = 1
+        _SparkDisplayPeak("Spark RGB peak", Float) = 0
+        _SparkTint("Spark RGB tint", Vector) = (1,1,1,1)
         _SourceLife("Source lifetime in steps", Float) = 1
         _AlphaThreshold("Source alpha test threshold", Float) = 0
         _SoftParticleDistance("Soft intersection distance", Float) = 0
@@ -79,6 +81,8 @@ Shader "Zelda/Effects/OriginalItem"
                 float _Mode, _InfiniteLife, _EffectSeconds, _SmokeDensity;
                 float _EmitterFadeIn;
                 float _EventAlpha, _AlphaMode, _ColorScale, _SourceLife;
+                float _SparkDisplayPeak;
+                float4 _SparkTint;
                 float4 _SourceParameter, _NearDistance, _RandomColorRows;
                 float4 _EmitterColor0, _EmitterColor1, _SourceGeometry;
                 float _SourcePrimitive, _SourceDepthOffset;
@@ -362,8 +366,19 @@ Shader "Zelda/Effects/OriginalItem"
                 if (_NearDistance.z > 0.5) alpha *= saturate((distanceToCamera - _NearDistance.x) / max(0.00001, _NearDistance.y - _NearDistance.x));
                 alpha *= vertexAlpha * soft * _EventAlpha;
                 if (_EmitterFadeIn > 0.0) alpha *= saturate(_EffectSeconds / _EmitterFadeIn);
+                float3 radiance = color * _ColorScale;
+                if (_SparkDisplayPeak > 0.0)
+                {
+                    float2 fromCenter = abs(input.uv.xy * 2.0 - 1.0);
+                    float width = lerp(1.0, 0.14, fromCenter.y * fromCenter.y);
+                    alpha *= (1.0 - smoothstep(0.12, 1.0, fromCenter.x / width))
+                        * (1.0 - smoothstep(0.27, 1.0, fromCenter.y));
+                    radiance *= _SparkTint.rgb;
+                    float peak = max(radiance.r, max(radiance.g, radiance.b));
+                    radiance *= _SparkDisplayPeak / max(_SparkDisplayPeak, peak);
+                }
                 clip(alpha - max(_AlphaThreshold, 0.00001));
-                return half4(color * _ColorScale, saturate(alpha));
+                return half4(radiance, saturate(alpha));
             }
             ENDHLSL
         }

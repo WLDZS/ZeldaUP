@@ -21,6 +21,7 @@ public sealed class PlayerInputReader : MonoBehaviour
     private bool mouseAttackHeld;
     private bool mouseAttackBlocked;
     private int lookTouchId = -1;
+    private Vector2 lookDelta;
     private bool paused;
     private MobileControls mobileControls;
     private System.IDisposable stoppedSubscription;
@@ -79,19 +80,22 @@ public sealed class PlayerInputReader : MonoBehaviour
         attackAction = InputSystem.actions.FindAction("Player/Attack", throwIfNotFound: true);
         interactAction = InputSystem.actions.FindAction("Player/Interact", throwIfNotFound: true);
         mobileControls = moveStick != null ? moveStick.GetComponentInParent<MobileControls>(true) : null;
-        mobileControls?.BindReader(this);
-        rootProc.Root.Input.SetReader(this);
+        mobileControls?.Bind(Root);
+        Root.Input.SetReader(this);
         stoppedSubscription = rootProc.Root.Events.Subscribe<SimulationStopped>(_ => ClearDeviceInput());
     }
 
-    internal Vector2 ReadLookInput()
+    internal Vector2 ReadLookInput() => lookDelta;
+
+    internal void SamplePointerFrame()
     {
+        lookDelta = Vector2.zero;
         if (!CanReadInput)
         {
             draggingUI = false;
             mouseAttackHeld = false;
             lookTouchId = -1;
-            return Vector2.zero;
+            return;
         }
         var touchscreen = Touchscreen.current;
         if (touchscreen != null)
@@ -112,11 +116,14 @@ public sealed class PlayerInputReader : MonoBehaviour
                     !IsOverUI(touch.startPosition.ReadValue()))
                 {
                     lookTouchId = touch.touchId.ReadValue();
-                    return Vector2.zero;
+                    return;
                 }
 
                 if (touch.touchId.ReadValue() == lookTouchId && touch.press.isPressed)
-                    return touch.delta.ReadValue() * (1080f / Mathf.Max(1, Screen.height));
+                {
+                    lookDelta = touch.delta.ReadValue() * (1080f / Mathf.Max(1, Screen.height));
+                    return;
+                }
             }
         }
         else
@@ -145,7 +152,7 @@ public sealed class PlayerInputReader : MonoBehaviour
         // 指针是本帧位移，摇杆是持续转向速率；只对摇杆积分时间。
         bool usingStick = lookAction.activeControl?.device is Gamepad
             || lookAction.activeControl?.device is Joystick;
-        return usingStick ? lookAction.ReadValue<Vector2>() * gamepadLookPixelsPerSecond * Time.unscaledDeltaTime
+        lookDelta = usingStick ? lookAction.ReadValue<Vector2>() * gamepadLookPixelsPerSecond * Time.unscaledDeltaTime
             : pointerDelta;
     }
 
@@ -167,9 +174,13 @@ public sealed class PlayerInputReader : MonoBehaviour
         lookTouchId = -1;
         stoppedSubscription?.Dispose();
         stoppedSubscription = null;
-        mobileControls?.UnbindReader(this);
+        if (rootProc != null)
+        {
+            var root = rootProc.Root;
+            mobileControls?.Unbind(root);
+            root.Input.RemoveReader(this);
+        }
         mobileControls = null;
-        if (rootProc != null) rootProc.Root.Input.RemoveReader(this);
     }
 
     private void OnApplicationPause(bool paused)
@@ -183,13 +194,6 @@ public sealed class PlayerInputReader : MonoBehaviour
         if (hasFocus) return;
         ClearDeviceInput();
     }
-
-    internal void RequestAttack() => rootProc.Root.Input.RequestAttack(this);
-
-    internal void RequestJump() => rootProc.Root.Input.RequestJump(this);
-
-    public void RequestInteract() => rootProc.Root.Input.RequestInteract(this);
-    public void RequestSheath() => rootProc.Root.Input.RequestSheath(this);
 
     internal void ClearBattleInput()
     {
@@ -206,7 +210,6 @@ public sealed class PlayerInputReader : MonoBehaviour
         mouseAttackBlocked = true;
         lookTouchId = -1;
         mobileControls?.ResetControls();
-        rootProc.Root.Input.Blackboard.Clear();
-        rootProc.Root.Input.ClearLocalInput();
+        rootProc.Root.Input.ClearDeviceInput();
     }
 }

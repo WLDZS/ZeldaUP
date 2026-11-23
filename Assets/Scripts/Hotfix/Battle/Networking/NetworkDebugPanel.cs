@@ -44,6 +44,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
 
     // 客户端与界面缓存
     private ClientProc gameClient;
+    private ClientNetworkMetrics metrics;
     private InputProc input;
     private GUIStyle labelStyle;
     private GUIStyle valueStyle;
@@ -73,6 +74,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
     {
         var client = GetComponent<GameClient>();
         gameClient = client.Proc;
+        metrics = gameClient.Metrics;
         input = client.Root.Input;
         // 样式只创建一次，不在 OnGUI 每次重绘时创建。
         labelStyle = new GUIStyle
@@ -122,8 +124,8 @@ public sealed class NetworkDebugPanel : MonoBehaviour
 
         renderFrames++;
         maxFrameMilliseconds = Math.Max(maxFrameMilliseconds, Time.unscaledDeltaTime * 1000.0);
-        maxSimulationMilliseconds = Math.Max(maxSimulationMilliseconds, gameClient.SimulationMilliseconds);
-        maxReconciliationMilliseconds = Math.Max(maxReconciliationMilliseconds, gameClient.ReconciliationMilliseconds);
+        maxSimulationMilliseconds = Math.Max(maxSimulationMilliseconds, metrics.SimulationMilliseconds);
+        maxReconciliationMilliseconds = Math.Max(maxReconciliationMilliseconds, metrics.ReconciliationMilliseconds);
         double now = Time.realtimeSinceStartupAsDouble;
         double elapsed = now - sampleStarted;
         if (elapsed < SampleInterval) return;
@@ -139,57 +141,63 @@ public sealed class NetworkDebugPanel : MonoBehaviour
 
     private void RefreshValues(double now, double elapsed)
     {
-        double receivedRate = (gameClient.ReceivedFrameCount - previousReceivedFrames) / elapsed;
-        double simulatedRate = (gameClient.SimulatedFrameCount - previousSimulatedFrames) / elapsed;
-        double inputRate = (gameClient.SentInputCount - previousInputs) / elapsed;
-        double receiveKiB = (gameClient.ReceivedBytes - previousReceivedBytes) / elapsed / 1024;
-        double sendKiB = (gameClient.SentBytes - previousSentBytes) / elapsed / 1024;
-        values[0] = gameClient.ConnectionStatus + (gameClient.IsJoined ? $" · 玩家 {gameClient.PlayerId}" : "")
+        double receivedRate = (metrics.ReceivedFrameCount - previousReceivedFrames) / elapsed;
+        double simulatedRate = (metrics.SimulatedFrameCount - previousSimulatedFrames) / elapsed;
+        double inputRate = (metrics.SentInputCount - previousInputs) / elapsed;
+        double receiveKiB = (metrics.ReceivedBytes - previousReceivedBytes) / elapsed / 1024;
+        double sendKiB = (metrics.SentBytes - previousSentBytes) / elapsed / 1024;
+        values[0] = metrics.ConnectionStatus + (gameClient.IsJoined ? $" · 玩家 {gameClient.PlayerId}" : "")
             + (Application.isFocused ? "" : " · 失焦");
         values[1] = $"{gameClient.ServerAddress}:{gameClient.ServerPort}";
         values[2] = $"{renderFrames / elapsed:F0} FPS / {elapsed * 1000 / renderFrames:F1} ms";
         values[3] = $"{maxFrameMilliseconds:F1} ms";
-        values[4] = !gameClient.IsJoined ? "—"
-            : gameClient.RoundTripMilliseconds == 0 ? "采样中" : $"{gameClient.RoundTripMilliseconds} ms";
+        uint rttMilliseconds = gameClient.RoundTripMilliseconds;
+        values[4] = !gameClient.IsJoined ? "—" : rttMilliseconds == 0 ? "采样中" : $"{rttMilliseconds} ms";
         values[5] = gameClient.IsJoined
             ? $"{gameClient.Root.TickRate} Tick/s / {1000.0 / gameClient.Root.TickRate:F2} ms" : "—";
         values[6] = $"{receivedRate:F1} / {simulatedRate:F1} 帧/s";
         values[7] = gameClient.IsJoined ? $"{gameClient.LatestReceivedFrame} / {gameClient.World.Frame}" : "—";
-        values[8] = $"{gameClient.PendingFrameCount} / 峰值 {gameClient.PeakPendingFrameCount}";
+        values[8] = $"{gameClient.PendingFrameCount} / 峰值 {metrics.PeakPendingFrameCount}";
         values[9] = gameClient.IsJoined && gameClient.LastFrameReceivedTime >= 0
-            ? $"距今 {(now - gameClient.LastFrameReceivedTime) * 1000:F0} / 最长 {gameClient.LongestFrameGapMilliseconds:F0} ms" : "—";
+            ? $"距今 {(now - gameClient.LastFrameReceivedTime) * 1000:F0} / 最长 {metrics.LongestFrameGapMilliseconds:F0} ms" : "—";
         values[10] = $"{maxSimulationMilliseconds:F2} ms / Update";
         values[11] = $"{inputRate:F1} 次/s";
         values[12] = $"↓ {receiveKiB:F2} / ↑ {sendKiB:F2} KiB/s";
         values[13] = $"{gameClient.KcpSendQueue} / {gameClient.KcpSendBuffer}";
         values[14] = $"{gameClient.KcpReceiveQueue} / {gameClient.KcpReceiveBuffer}";
-        values[15] = gameClient.HasDesync ? $"失步 · 首次第 {gameClient.FirstDesyncFrame} 帧"
-            : gameClient.HashCheckCount > 0 ? "一致 · XXH3_128bits" : "等待快照";
-        values[16] = gameClient.HashCheckCount > 0 ? $"{gameClient.LastHashFrame} / {gameClient.HashCheckCount}" : "—";
+        values[15] = metrics.HasDesync ? $"失步 · 首次第 {metrics.FirstDesyncFrame} 帧"
+            : metrics.HashCheckCount > 0 ? "一致 · XXH3_128bits" : "等待快照";
+        values[16] = metrics.HashCheckCount > 0 ? $"{metrics.LastHashFrame} / {metrics.HashCheckCount}" : "—";
         values[17] = $"{maxReconciliationMilliseconds:F2} ms / Update";
-        values[18] = gameClient.HashCheckCount > 0 ? gameClient.LocalStateHash.ToString() : "—";
-        values[19] = gameClient.HashCheckCount > 0 ? gameClient.ServerStateHash.ToString() : "—";
-        values[20] = gameClient.HashMismatchCount.ToString();
+        values[18] = metrics.HashCheckCount > 0 ? metrics.LocalStateHash.ToString() : "—";
+        values[19] = metrics.HashCheckCount > 0 ? metrics.ServerStateHash.ToString() : "—";
+        values[20] = metrics.HashMismatchCount.ToString();
         values[21] = gameClient.IsJoined ? $"{gameClient.ConfirmedFrame} / {gameClient.PredictionDepth} / 上限 {ClientPrediction.MaxPredictionFrames}" : "—";
         values[22] = $"{gameClient.RollbackCount} / {gameClient.LastRollbackDepth} 帧";
-        values[23] = gameClient.SnapshotRequestCount + (gameClient.IsRecovering ? " · 恢复中" : "");
-        values[24] = gameClient.IsJoined ? $"{gameClient.TargetPredictionDepth} / {gameClient.ArrivalJitterFrames} Tick" : "—";
-        values[25] = gameClient.InputFeedbackCount > 0
-            ? (gameClient.HasFreshInputFeedback ? "" : "旧反馈 · ")
-                + $"{gameClient.LastInputArrivalLead:+0;-0;0} Tick / {gameClient.LateInputCount} / {gameClient.InputFeedbackCount}" : "等待反馈";
-        values[26] = gameClient.InputFeedbackCount == 0 ? "等待反馈"
-            : $"{gameClient.InputFeedbackSampleCount} 份 / {gameClient.InputFeedbackAgeSeconds * 1000:F0} ms";
+        values[23] = metrics.SnapshotRequestCount + (gameClient.IsRecovering ? " · 恢复中" : "");
+        var lead = gameClient.PredictionLead;
+        values[24] = gameClient.IsJoined
+            ? $"{lead?.TargetPredictionDepth ?? 0} / {lead?.JitterFrames ?? 0} Tick" : "—";
+        if (lead != null && lead.FeedbackCount > 0)
+        {
+            bool freshFeedback = lead.HasFreshFeedback((long)(now * TimeSpan.TicksPerSecond));
+            double feedbackAge = Math.Max(0, now - lead.LastFeedbackTimeTicks / (double)TimeSpan.TicksPerSecond);
+            values[25] = (freshFeedback ? "" : "旧反馈 · ")
+                + $"{lead.LastArrivalLeadFrames:+0;-0;0} Tick / {lead.LateInputCount} / {lead.FeedbackCount}";
+            values[26] = $"{lead.SampleCount} 份 / {feedbackAge * 1000:F0} ms";
+        }
+        else values[25] = values[26] = "等待反馈";
         errorText = gameClient.LastError.Replace('\n', ' ').Replace('\r', ' ');
         if (errorText.Length > 100) errorText = errorText.Substring(0, 100) + "…";
     }
 
     private void SaveCounters()
     {
-        previousReceivedFrames = gameClient.ReceivedFrameCount;
-        previousSimulatedFrames = gameClient.SimulatedFrameCount;
-        previousInputs = gameClient.SentInputCount;
-        previousReceivedBytes = gameClient.ReceivedBytes;
-        previousSentBytes = gameClient.SentBytes;
+        previousReceivedFrames = metrics.ReceivedFrameCount;
+        previousSimulatedFrames = metrics.SimulatedFrameCount;
+        previousInputs = metrics.SentInputCount;
+        previousReceivedBytes = metrics.ReceivedBytes;
+        previousSentBytes = metrics.SentBytes;
     }
 
     private void OnGUI()
@@ -219,7 +227,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
             if (validation)
             {
                 title += "  ·  " + values[15];
-                if (gameClient.HasDesync) GUI.color = new Color(1f, 0.45f, 0.35f);
+                if (metrics.HasDesync) GUI.color = new Color(1f, 0.45f, 0.35f);
             }
             if (GUILayout.Button(title, groupStyle)) groups[group].Expanded = !expanded;
             GUI.color = Color.white;
@@ -229,7 +237,7 @@ public sealed class NetworkDebugPanel : MonoBehaviour
             {
                 GUILayout.BeginHorizontal();
                 GUILayout.Label(labels[row], labelStyle, labelWidth);
-                if (row == 15 && gameClient.HasDesync) GUI.color = new Color(1f, 0.45f, 0.35f);
+                if (row == 15 && metrics.HasDesync) GUI.color = new Color(1f, 0.45f, 0.35f);
                 GUILayout.Label(values[row], row == 18 || row == 19 ? hashStyle : valueStyle);
                 GUI.color = Color.white;
                 GUILayout.EndHorizontal();

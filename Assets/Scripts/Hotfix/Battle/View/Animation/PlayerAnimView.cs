@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Zelda.Core;
@@ -43,20 +42,15 @@ public sealed class PlayerAnimView : ActorView, IResettableActorView, IDisposabl
     [SerializeField, InspectorName("收纳骨骼")]
     private Transform storedParent;
 
-    private PrefabCatalog prefabs;
-    private EquippedWeaponView equippedWeapon;
-    private string presentedWeaponPrefabKey;
-    private GameObject heldThrowable;
-    private long heldThrowableId;
-    private long heldThrowableStart;
-    private (long ItemId, long ReleaseFrame) throwableHandoff;
+    private MountedWeapon mountedWeapon;
+    private HeldThrowable heldThrowable;
     private Transform throwAimBone;
     private Vector3 throwAimPivot;
     private float throwAimPitch;
     private Vector3 unposedThrowAimPosition;
     private Quaternion unposedThrowAimRotation;
 
-    internal Transform Weapon => equippedWeapon != null ? equippedWeapon.Weapon : null;
+    internal Transform Weapon => mountedWeapon?.Weapon;
     internal string SkillAnimationKey { get; private set; }
     internal float SkillAnimationPhase { get; private set; }
 
@@ -69,10 +63,6 @@ public sealed class PlayerAnimView : ActorView, IResettableActorView, IDisposabl
     private CombatStateComp _combatState;
     private WeaponComp _weaponState;
     private InventoryComp _inventory;
-
-    // 独立组件解析时间线中的确认快照，只读取，不推进技能。
-    private SkillComp _confirmedSkill;
-    private byte[] _confirmedSkillSnapshot;
 
     /// <summary>本地从此时间线播放确认受击与道具动作；移动、朝向和普通技能仍读预测头。</summary>
     public ActorViewTimeline ConfirmedReactions { get; internal set; }
@@ -110,20 +100,13 @@ public sealed class PlayerAnimView : ActorView, IResettableActorView, IDisposabl
                 Zelda.Simulation.Math.Fix64.FromRaw(config.ReleasePivotZRaw).ToFloat());
         }
         throwAimPitch = 0f;
-        ResetPresentation();
-        if (equippedWeapon != null) equippedWeapon.Release();
-        equippedWeapon = null;
-        presentedWeaponPrefabKey = null;
         if (handSocket == null || storedParent == null || _weaponState == null)
             throw new InvalidOperationException("武器表现需要手部、收纳骨骼挂点和 WeaponComp。");
-        prefabs = ((ClientRoot)actor.Root).Prefabs;
-        _confirmedSkill = null;
-        _confirmedSkillSnapshot = null;
-        if (_skill != null)
-        {
-            _confirmedSkill = new SkillComp();
-            _confirmedSkill.Init(actor);
-        }
+        var prefabs = ((ClientRoot)actor.Root).Prefabs;
+        mountedWeapon?.Dispose();
+        mountedWeapon = new MountedWeapon(prefabs, handSocket, storedParent);
+        heldThrowable?.Dispose();
+        heldThrowable = new HeldThrowable(prefabs, actor.World.Items, handSocket);
 
         // 覆盖控制器属于当前角色；重复绑定同一配置时复用，不修改共享资源。
         if (_animationPlayer == null || !_animationPlayer.IsBoundTo(animator, animationSet))
@@ -145,32 +128,113 @@ public sealed class PlayerAnimView : ActorView, IResettableActorView, IDisposabl
         UpdatePresentation(Time.deltaTime, false);
     }
 
+    private readonly struct Presentation
+    {
+        public readonly ActorViewTimeline.State Motion;
+        public readonly ItemThrowState Throw;
+        public readonly double ThrowFrame;
+        public readonly float WeaponMoveAmount;
+        public readonly AnimatorPlayer.ActionPose Action;
+
+        public Presentation(ActorViewTimeline.State motion, ItemThrowState throwing, double throwFrame,
+            float weaponMoveAmount, AnimatorPlayer.ActionPose action)
+        {
+            Motion = motion;
+            Throw = throwing;
+            ThrowFrame = throwFrame;
+            WeaponMoveAmount = weaponMoveAmount;
+            Action = action;
+        }
+    }
+
     private void UpdatePresentation(float deltaTime, bool snapFacing)
     {
-        var logicVelocity = _movement.Velocity;
-        var velocity = Timeline != null ? Timeline.Current.Velocity
-            : new Vector3(logicVelocity.X.ToFloat(), logicVelocity.Y.ToFloat(), logicVelocity.Z.ToFloat());
-        var planarVelocity = new Vector3(velocity.x, 0f, velocity.z);
-        var rotation = _logicTransform.Rotation;
-        var facingRotation = Timeline != null ? Timeline.Current.Rotation
-            : new Quaternion(rotation.X.ToFloat(), rotation.Y.ToFloat(), rotation.Z.ToFloat(), rotation.W.ToFloat());
-        // 读取最终模拟输入：可能是权威确认，也可能是客户端预测；不直接读取设备状态。
-        var simulatedMoveDirection = Timeline != null ? Timeline.Current.MoveDirection
-            : new Vector3(_input.MoveX.ToFloat(), 0f, _input.MoveZ.ToFloat());
-        ItemThrowState throwing = ReadThrowPresentation(out double throwFrame);
+        var presentation = ReadPresentation();
+        var motion = presentation.Motion;
+        var data = motion.Data;
+        var throwing = presentation.Throw;
+        double throwFrame = presentation.ThrowFrame;
         bool aiming = throwing.Phase != ItemThrowPhase.None && throwFrame >= throwing.StartFrame;
-        var frame = _state.Evaluate(planarVelocity, simulatedMoveDirection, facingRotation, _player.WalkSpeed.ToFloat(), _player.RunSpeed.ToFloat(),
-            visualRoot.rotation, deltaTime, snapFacing || aiming, Timeline != null ? Timeline.Current.IsGrounded : _movement.IsGrounded, velocity.y);
-        if (snapFacing || aiming || deltaTime > 0f)
-            visualRoot.rotation = frame.FacingRotation;
-        ApplyWeaponPresentation();
-        throwableHandoff = default;
-        ApplyHeldThrowablePresentation(throwing, throwFrame, snapFacing);
-        _animationPlayer.Apply(frame, deltaTime, aiming);
-        ApplySkillPresentation(throwing, throwFrame, deltaTime, snapFacing);
+        var planarVelocity = new Vector3(motion.Velocity.x, 0f, motion.Velocity.z);
+        var frame = _state.Evaluate(planarVelocity, data.MoveDirection, motion.Rotation,
+            _player.WalkSpeed.ToFloat(), _player.RunSpeed.ToFloat(), visualRoot.rotation, deltaTime,
+            snapFacing || aiming, data.IsGrounded, motion.Velocity.y);
+        if (snapFacing || aiming || deltaTime > 0f) visualRoot.rotation = frame.FacingRotation;
+
+        mountedWeapon.Update(data.WeaponKey, data.WeaponPrefabKey, data.WeaponDrawn);
+        heldThrowable.Update(throwing, throwFrame, snapFacing);
+        SkillAnimationKey = presentation.Action.Key;
+        SkillAnimationPhase = presentation.Action.Phase;
+        var weapon = (data.WeaponDrawn, presentation.WeaponMoveAmount, data.WeaponKind);
+        _animationPlayer.ApplyPose(frame, weapon, presentation.Action, deltaTime, aiming, snapFacing);
         RestoreThrowAimPose();
         _animationPlayer.Evaluate(deltaTime);
         ApplyThrowAimPose(throwing, throwFrame, aiming, deltaTime, snapFacing);
+    }
+
+    private Presentation ReadPresentation()
+    {
+        var remote = Timeline;
+        if (remote != null)
+        {
+            var state = remote.Current;
+            var data = state.Data;
+            var throwing = data.Health > 0f && data.LastDamageFrame <= data.ItemThrow.DamageFrame ? data.ItemThrow : default;
+            double frame = remote.PlaybackFrame;
+            var action = ResolveAction(remote.ReadSkill(Actor, state), state.SkillTickFraction, throwing, frame, remote);
+            return new Presentation(state, throwing, frame, WeaponMoveAmount(data), action);
+        }
+
+        // 未分配控制关系时仅显示移动。武器和普通技能需要本人预测或远端确认。
+        var velocity = _movement.Velocity;
+        var rotation = _logicTransform.Rotation;
+        var localData = new ActorViewTimeline.DiscreteState
+        {
+            MoveDirection = new Vector3(_input.Input.MoveX.ToFloat(), 0f, _input.Input.MoveZ.ToFloat()),
+            IsGrounded = _movement.IsGrounded
+        };
+        bool local = Actor.Id == Actor.World.LocalActorId;
+        if (local)
+        {
+            localData.WeaponDrawn = _weaponState.IsDrawn;
+            localData.WeaponKey = _weaponState.EquippedItem?.Config.Key;
+            localData.WeaponPrefabKey = _weaponState.Equipped?.PrefabKey;
+            localData.WeaponKind = _weaponState.Equipped?.Kind ?? default;
+            localData.RunPressed = _input.Input.RunPressed;
+            localData.IsStaminaExhausted = _combatState?.IsStaminaExhausted == true;
+        }
+        var motion = new ActorViewTimeline.State(Vector3.zero,
+            new Quaternion(rotation.X.ToFloat(), rotation.Y.ToFloat(), rotation.Z.ToFloat(), rotation.W.ToFloat()),
+            new Vector3(velocity.X.ToFloat(), velocity.Y.ToFloat(), velocity.Z.ToFloat()), localData);
+        long predictedFrame = Actor.World.Frame;
+        if (!local) return new Presentation(motion, default, predictedFrame, 0f, default);
+
+        ItemThrowState localThrow = _inventory != null && _combatState?.IsDead != true
+            && (_combatState == null || _combatState.LastDamageFrame <= _inventory.Throw.DamageFrame)
+            ? _inventory.Throw : default;
+        Skill skill = _skill?.CurrentSkill;
+        float fraction = 0f;
+        var confirmed = ConfirmedReactions;
+        if (confirmed != null)
+        {
+            var reaction = _combatState == null ? default : new ActorViewTimeline.Reaction(_combatState.ReactionFrame,
+                _combatState.SourceActorId, _combatState.ModuleIndex, _combatState.EndFrame);
+            var sample = confirmed.SelectLocalReaction(reaction);
+            if (sample.HasValue)
+            {
+                skill = confirmed.ReadSkill(Actor, sample.Value);
+                fraction = sample.Value.SkillTickFraction;
+            }
+        }
+        var localAction = ResolveAction(skill, fraction, localThrow, predictedFrame, confirmed);
+        return new Presentation(motion, localThrow, predictedFrame, WeaponMoveAmount(localData), localAction);
+    }
+
+    private static float WeaponMoveAmount(ActorViewTimeline.DiscreteState data)
+    {
+        // 保留模拟摇杆幅度；跑步输入映射到全幅，走路映射到低输入侧。
+        bool run = data.RunPressed && !data.IsStaminaExhausted;
+        return Mathf.Clamp01(data.MoveDirection.magnitude) * (run ? 1f : 0.5f);
     }
 
     private void ApplyThrowAimPose(ItemThrowState throwing, double frame, bool aiming, float deltaTime, bool snap)
@@ -205,85 +269,10 @@ public sealed class PlayerAnimView : ActorView, IResettableActorView, IDisposabl
             throwAimBone.SetLocalPositionAndRotation(unposedThrowAimPosition, unposedThrowAimRotation);
     }
 
-    private void ApplyWeaponPresentation()
+    private AnimatorPlayer.ActionPose ResolveAction(Skill skill, float fraction, ItemThrowState throwing,
+        double throwFrame, ActorViewTimeline confirmed)
     {
-        // 控制关系尚未确定或远端没有确认时间线时，不能读取远端预测头的武器状态。
-        bool local = Actor.World.LocalActorId != 0 && Actor.Id == Actor.World.LocalActorId;
-        bool drawn = Timeline != null ? Timeline.Current.WeaponDrawn
-            : local && _weaponState != null && _weaponState.IsDrawn;
-        string key = Timeline != null ? Timeline.Current.WeaponKey ?? "" : local ? _weaponState?.EquippedItem?.Config.Key ?? "" : "";
-        string prefabKey = Timeline != null ? Timeline.Current.WeaponPrefabKey ?? ""
-            : local ? _weaponState?.Equipped?.PrefabKey ?? "" : "";
-        WeaponKind kind = Timeline != null ? Timeline.Current.WeaponKind : local ? _weaponState?.Equipped?.Kind ?? default : default;
-        if (presentedWeaponPrefabKey != prefabKey)
-        {
-            if (equippedWeapon != null) equippedWeapon.Release();
-            equippedWeapon = null;
-            if (prefabKey.Length != 0)
-            {
-                var source = prefabs.Get(prefabKey).GetComponent<EquippedWeaponView>();
-                if (source == null) throw new InvalidOperationException("装备预制体缺少 EquippedWeaponView：" + prefabKey);
-                equippedWeapon = Instantiate(source);
-                equippedWeapon.name = key;
-                try { equippedWeapon.Bind(handSocket, storedParent); }
-                catch
-                {
-                    equippedWeapon.Release();
-                    equippedWeapon = null;
-                    throw;
-                }
-            }
-            presentedWeaponPrefabKey = prefabKey;
-        }
-        if (equippedWeapon != null) equippedWeapon.SetDrawn(drawn);
-        var direction = Timeline != null ? Timeline.Current.MoveDirection
-            : local ? new Vector3(_input.MoveX.ToFloat(), 0f, _input.MoveZ.ToFloat()) : Vector3.zero;
-        // 跑步混合受当前显示状态的耗尽锁限制，远端只读取同帧确认状态。
-        bool run = Timeline != null ? Timeline.Current.RunPressed && !Timeline.Current.IsStaminaExhausted
-            : local && _input.RunPressed && _combatState?.IsStaminaExhausted != true;
-        // 模拟摇杆保留幅度；键盘走路映射到低输入侧，Shift 跑步映射到全幅度。
-        float amount = Mathf.Clamp01(direction.magnitude) * (run ? 1f : 0.5f);
-        _animationPlayer.ApplyWeapon(drawn, amount, kind);
-    }
-
-    private void ApplySkillPresentation(ItemThrowState throwing, double throwFrame, float deltaTime, bool snap)
-    {
-        SkillComp source = _skill;
-        float fraction = 0f;
-        byte[] snapshot = null;
-        // 远端尚未建立确认时间线时先保持移动表现，不能短暂显示预测头中的攻击。
-        if (Timeline == null && (Actor.World.LocalActorId == 0 || Actor.Id != Actor.World.LocalActorId))
-            source = null;
-        if (Timeline != null)
-        {
-            snapshot = Timeline.Current.SkillSnapshot;
-            source = snapshot == null ? null : _confirmedSkill;
-            fraction = Timeline.Current.SkillTickFraction;
-        }
-        else if (ConfirmedReactions != null)
-        {
-            var reaction = _combatState == null ? default : new ActorViewTimeline.Reaction(_combatState.ReactionFrame,
-                _combatState.SourceActorId, _combatState.ModuleIndex, _combatState.EndFrame);
-            var confirmed = ConfirmedReactions.SelectLocalReaction(reaction);
-            if (confirmed.HasValue)
-            {
-                snapshot = confirmed.Value.SkillSnapshot;
-                fraction = confirmed.Value.SkillTickFraction;
-                source = _confirmedSkill;
-            }
-        }
-        if (snapshot != null && !ReferenceEquals(snapshot, _confirmedSkillSnapshot))
-        {
-            using (var stream = new MemoryStream(snapshot, false))
-            using (var reader = new BinaryReader(stream))
-            {
-                source.ReadSnapshot(reader);
-                if (stream.Position != stream.Length) throw new InvalidDataException("技能表现快照长度不匹配。");
-            }
-            _confirmedSkillSnapshot = snapshot;
-        }
-
-        if (source?.CurrentSkill is Skill skill)
+        if (skill != null)
         {
             bool hadMoveInput = false;
             foreach (ISkillModule module in skill.Modules)
@@ -295,142 +284,66 @@ public sealed class PlayerAnimView : ActorView, IResettableActorView, IDisposabl
                         && animation.Config.EndTick == skill.Config.DurationTicks)))
                 {
                     int duration = animation.Config.EndTick - animation.Config.StartTick;
-                    // 保持最后一个逻辑采样点，与受击挂点轨迹的 elapsed - 1 索引一致。
+                    // 最后一个采样点与受击挂点轨迹都使用 elapsed - 1。
                     float phase = skill.ElapsedTicks == skill.Config.DurationTicks ? (duration - 1f) / duration
                         : animation.IsPlaying ? (animation.ElapsedTicks - 1f + fraction) / duration : 0f;
-                    // 循环进度来自共享模块快照，与命中挂点使用同一个周期。
                     float loopPhase = animation.Config.LoopTicks > 0
                         ? (animation.Config.LoopOffsetTicks + Mathf.Max(0f, animation.ElapsedTicks - 1f + fraction))
                             / animation.Config.LoopTicks : -1f;
-                    SkillAnimationKey = animation.Config.AnimationKey;
-                    SkillAnimationPhase = phase;
-                    _animationPlayer.ApplySkill(animation.Config.AnimationKey, phase, deltaTime, snap, loopPhase, hadMoveInput,
+                    return new AnimatorPlayer.ActionPose(animation.Config.AnimationKey, phase, loopPhase, hadMoveInput,
                         skill.ExecutionId, skill.StartFrame);
-                    return;
                 }
         }
-        if (ApplyThrowPresentation(throwing, throwFrame, deltaTime, snap) || ApplyConfirmedItemPresentation(deltaTime, snap)) return;
-        SkillAnimationKey = null;
-        _animationPlayer.ApplySkill(null, 0f, deltaTime, snap);
+
+        var throwAction = ResolveThrowAction(throwing, throwFrame);
+        return throwAction.Key != null ? throwAction : ResolveSupplyAction(confirmed);
     }
 
-    private bool ApplyConfirmedItemPresentation(float deltaTime, bool snap)
+    private AnimatorPlayer.ActionPose ResolveThrowAction(ItemThrowState throwing, double frame)
     {
-        // 与移动、受击共用同一确认播放游标，不能提前显示最新网络帧里的道具动作。
-        var timeline = Timeline ?? ConfirmedReactions;
-        if (timeline == null) return false;
-        var state = timeline.Current;
-        if (state.Health <= 0f) return false;
-        var use = state.ItemUse;
-        double frame = timeline.PlaybackFrame;
-        bool usingSupply = use.ItemId != 0 && frame >= use.StartFrame && frame < use.EndFrame
-            && state.LastDamageFrame <= use.DamageFrame;
-        string key = usingSupply ? state.SupplyKind == SupplyKind.Health ? EatMeatAnimation : EatStaminaAnimation
-            : null;
-        if (key == null) return false;
-        // 补给动作是可选资源；未绑定时沿用移动和技能表现，不产生缺少动画的警告。
-        foreach (var binding in animationSet.SkillAnimations ?? Array.Empty<CharacterAnimSet.SkillAnimationBinding>())
+        string key = throwing.Phase switch
         {
-            if (binding.Key != key || binding.Clip == null) continue;
-            float phase = (float)((frame - use.StartFrame) / (use.EndFrame - use.StartFrame));
-            SkillAnimationKey = key;
-            SkillAnimationPhase = phase;
-            _animationPlayer.ApplySkill(key, phase, deltaTime, snap, startFrame: use.StartFrame);
-            return true;
-        }
-        return false;
-    }
-
-    private ItemThrowState ReadThrowPresentation(out double frame)
-    {
-        if (Timeline != null)
-        {
-            frame = Timeline.PlaybackFrame;
-            var state = Timeline.Current;
-            return state.Health > 0f && state.LastDamageFrame <= state.ItemThrow.DamageFrame ? state.ItemThrow : default;
-        }
-        frame = Actor.World.Frame;
-        bool local = Actor.World.LocalActorId != 0 && Actor.Id == Actor.World.LocalActorId;
-        return local && _inventory != null && _combatState?.IsDead != true
-            && (_combatState == null || _combatState.LastDamageFrame <= _inventory.Throw.DamageFrame)
-                ? _inventory.Throw : default;
-    }
-
-    private bool ApplyThrowPresentation(ItemThrowState throwing, double frame, float deltaTime, bool snap)
-    {
-        string key = throwing.Phase == ItemThrowPhase.Prepare ? ThrowPrepareAnimation
-            : throwing.Phase == ItemThrowPhase.Hold ? ThrowHoldAnimation
-            : throwing.Phase == ItemThrowPhase.Release ? ThrowAnimation : null;
-        if (key == null || frame < throwing.PhaseStartFrame) return false;
+            ItemThrowPhase.Prepare => ThrowPrepareAnimation,
+            ItemThrowPhase.Hold => ThrowHoldAnimation,
+            ItemThrowPhase.Release => ThrowAnimation,
+            _ => null
+        };
+        if (key == null || frame < throwing.PhaseStartFrame) return default;
         foreach (var binding in animationSet.SkillAnimations)
         {
             if (binding.Key != key) continue;
             AnimationClip clip = animationSet.ResolveClip(binding.Clip);
-            // EndFrame 只量化共享阶段边界；原片段按自己的秒长播放，末端最多保持不足一 Tick。
+            // 共享阶段边界按 Tick 量化，动画仍按原片段秒长采样。
             float end = binding.ClipEndNormalized <= 0f ? 1f : binding.ClipEndNormalized;
             float phase = (float)((frame - throwing.PhaseStartFrame) / (clip.length * end * RootProc.FixedTickRate));
-            SkillAnimationKey = key;
-            SkillAnimationPhase = phase;
-            _animationPlayer.ApplySkill(key, phase, deltaTime, snap, startFrame: throwing.StartFrame);
-            return true;
+            return new AnimatorPlayer.ActionPose(key, phase, startFrame: throwing.StartFrame);
         }
-        return false;
+        return default;
+    }
+
+    private AnimatorPlayer.ActionPose ResolveSupplyAction(ActorViewTimeline confirmed)
+    {
+        if (confirmed == null) return default;
+        var state = confirmed.Current.Data;
+        var use = confirmed.ActiveSupply;
+        if (use.ItemId == 0) return default;
+
+        string key = state.SupplyKind == SupplyKind.Health ? EatMeatAnimation : EatStaminaAnimation;
+        foreach (var binding in animationSet.SkillAnimations ?? Array.Empty<CharacterAnimSet.SkillAnimationBinding>())
+            if (binding.Key == key && binding.Clip != null)
+                return new AnimatorPlayer.ActionPose(key, (float)((confirmed.PlaybackFrame - use.StartFrame) / (use.EndFrame - use.StartFrame)),
+                    startFrame: use.StartFrame);
+        return default;
     }
 
     internal bool TryGetThrowableReleaseHand(long itemId, long releaseFrame, out Vector3 position)
     {
-        if (throwableHandoff == (itemId, releaseFrame))
-        {
-            position = handSocket.position;
-            return true;
-        }
+        if (heldThrowable != null) return heldThrowable.TryGetReleaseHand(itemId, releaseFrame, out position);
         position = default;
         return false;
     }
 
-    private void ApplyHeldThrowablePresentation(ItemThrowState throwing, double frame, bool snap)
-    {
-        bool holding = throwing.Phase != ItemThrowPhase.None && frame >= throwing.StartFrame
-            && !(throwing.Released && frame >= throwing.ReleaseFrame);
-        if (!holding)
-        {
-            if (!snap && throwing.Released && heldThrowable != null && heldThrowableId == throwing.ItemId
-                && heldThrowableStart == throwing.StartFrame)
-                throwableHandoff = (throwing.ItemId, throwing.ReleaseFrame);
-            ClearHeldThrowable();
-            return;
-        }
-        if (heldThrowable != null && heldThrowableId == throwing.ItemId && heldThrowableStart == throwing.StartFrame) return;
-        ClearHeldThrowable();
-        string prefabKey = null;
-        foreach (var module in Actor.World.Items.Get(throwing.ItemKey).Modules)
-            if (module is ThrowableItemModuleConfig config) { prefabKey = config.PrefabKey; break; }
-        if (string.IsNullOrEmpty(prefabKey)) return;
-        heldThrowable = Instantiate(prefabs.Get(prefabKey), handSocket, false);
-        heldThrowable.name = throwing.ItemKey + " (Held)";
-        heldThrowable.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-        heldThrowableId = throwing.ItemId;
-        heldThrowableStart = throwing.StartFrame;
-    }
-
-    private void ClearHeldThrowable()
-    {
-        if (heldThrowable != null)
-        {
-            heldThrowable.SetActive(false);
-            if (Application.isPlaying) Destroy(heldThrowable);
-            else DestroyImmediate(heldThrowable);
-        }
-        heldThrowable = null;
-        heldThrowableId = 0;
-        heldThrowableStart = 0;
-    }
-
-    public void ResetPresentation()
-    {
-        throwableHandoff = default;
-        ClearHeldThrowable();
-    }
+    public void ResetPresentation() => heldThrowable?.Dispose();
 
     public void Dispose()
     {
@@ -442,17 +355,124 @@ public sealed class PlayerAnimView : ActorView, IResettableActorView, IDisposabl
         _combatState = null;
         _weaponState = null;
         _inventory = null;
-        ResetPresentation();
-        if (equippedWeapon != null) equippedWeapon.Release();
-        equippedWeapon = null;
-        presentedWeaponPrefabKey = null;
-        prefabs = null;
-        _confirmedSkill = null;
-        _confirmedSkillSnapshot = null;
+        heldThrowable?.Dispose();
+        heldThrowable = null;
+        mountedWeapon?.Dispose();
+        mountedWeapon = null;
         ConfirmedReactions = null;
         _animationPlayer?.Dispose();
         _animationPlayer = null;
     }
 
     private void OnDestroy() => Dispose();
+}
+
+internal sealed class MountedWeapon : IDisposable
+{
+    private readonly PrefabCatalog prefabs;
+    private readonly Transform hand, storage;
+    private EquippedWeaponView instance;
+    private string prefabKey;
+
+    public Transform Weapon => instance != null ? instance.Weapon : null;
+
+    public MountedWeapon(PrefabCatalog prefabs, Transform hand, Transform storage)
+    {
+        this.prefabs = prefabs;
+        this.hand = hand;
+        this.storage = storage;
+    }
+
+    public void Update(string key, string requestedPrefab, bool drawn)
+    {
+        if (prefabKey != requestedPrefab)
+        {
+            Dispose();
+            if (!string.IsNullOrEmpty(requestedPrefab))
+            {
+                var original = prefabs.Get(requestedPrefab).GetComponent<EquippedWeaponView>();
+                if (original == null) throw new InvalidOperationException("装备预制体缺少 EquippedWeaponView：" + requestedPrefab);
+                instance = UnityEngine.Object.Instantiate(original);
+                instance.name = key;
+                try { instance.Bind(hand, storage); }
+                catch
+                {
+                    Dispose();
+                    throw;
+                }
+            }
+            prefabKey = requestedPrefab;
+        }
+        if (instance != null) instance.SetDrawn(drawn);
+    }
+
+    public void Dispose()
+    {
+        if (instance != null) instance.Release();
+        instance = null;
+        prefabKey = null;
+    }
+}
+
+internal sealed class HeldThrowable : IDisposable
+{
+    private readonly PrefabCatalog prefabs;
+    private readonly ItemLibrary items;
+    private readonly Transform hand;
+    private GameObject instance;
+    private (long ItemId, long StartFrame) held;
+    private (long ItemId, long ReleaseFrame) handoff;
+
+    public HeldThrowable(PrefabCatalog prefabs, ItemLibrary items, Transform hand)
+    {
+        this.prefabs = prefabs;
+        this.items = items;
+        this.hand = hand;
+    }
+
+    public void Update(ItemThrowState throwing, double frame, bool snap)
+    {
+        handoff = default;
+        var execution = (throwing.ItemId, throwing.StartFrame);
+        bool holding = throwing.Phase != ItemThrowPhase.None && frame >= throwing.StartFrame
+            && !(throwing.Released && frame >= throwing.ReleaseFrame);
+        if (!holding)
+        {
+            bool released = !snap && throwing.Released && instance != null && held == execution;
+            Dispose();
+            if (released) handoff = (throwing.ItemId, throwing.ReleaseFrame);
+            return;
+        }
+        if (instance != null && held == execution) return;
+        Dispose();
+        string prefabKey = items.Get(throwing.ItemKey).Throwable?.PrefabKey;
+        if (string.IsNullOrEmpty(prefabKey)) return;
+        instance = UnityEngine.Object.Instantiate(prefabs.Get(prefabKey), hand, false);
+        instance.name = throwing.ItemKey + " (Held)";
+        instance.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        held = execution;
+    }
+
+    public bool TryGetReleaseHand(long itemId, long releaseFrame, out Vector3 position)
+    {
+        if (handoff == (itemId, releaseFrame))
+        {
+            position = hand.position;
+            return true;
+        }
+        position = default;
+        return false;
+    }
+
+    public void Dispose()
+    {
+        if (instance != null)
+        {
+            instance.SetActive(false);
+            if (Application.isPlaying) UnityEngine.Object.Destroy(instance);
+            else UnityEngine.Object.DestroyImmediate(instance);
+        }
+        instance = null;
+        held = handoff = default;
+    }
 }

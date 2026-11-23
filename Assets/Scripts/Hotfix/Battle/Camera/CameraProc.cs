@@ -4,7 +4,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 
 /// <summary>
-/// 相机管理器：读取输入黑板，控制跟随目标的视角。
+/// 相机管理器读取镜头输入，控制跟随目标的视角。
 /// 相机位置、阻尼和避障由 Cinemachine 计算。
 /// </summary>
 public sealed class CameraProc : SystemBaseProc, IFrameUpdate
@@ -75,7 +75,7 @@ public sealed class CameraProc : SystemBaseProc, IFrameUpdate
             return;
         }
         // LookInput 已经是本帧鼠标位移或换算后的触摸位移，不乘 deltaTime。
-        Vector2 delta = input.Blackboard.LookInput * mouseDegreesPerPixel;
+        Vector2 delta = input.LookInput * mouseDegreesPerPixel;
         yaw = Mathf.Repeat(yaw + delta.x, 360f);
         // 鼠标向上移动时 Y 为正，减小俯仰角，让镜头向上看。
         pitch = Mathf.Clamp(pitch - delta.y, pitchLimits.x, pitchLimits.y);

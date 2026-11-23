@@ -50,12 +50,12 @@ public static class BattleRoyaleReviewChecks
         var timeline = Timeline();
         var use = new ItemUseState(1, 101, 110, 0, 0, 0);
         Push(timeline, 105, Actor(105, use));
-        Check(timeline.Current.ItemUse.ItemId == 1 && timeline.Current.SupplyKind == SupplyKind.Stamina
-            && timeline.PlaybackFrame == 105 && timeline.Current.ItemThrow.Phase == ItemThrowPhase.None,
+        Check(timeline.Current.Data.ItemUse.ItemId == 1 && timeline.Current.Data.SupplyKind == SupplyKind.Stamina
+            && timeline.PlaybackFrame == 105 && timeline.Current.Data.ItemThrow.Phase == ItemThrowPhase.None,
             "R4 真实快照持续补给恢复与投掷阶段不依赖VFX");
         Push(timeline, 106, Actor(106)); Push(timeline, 107, Actor(107, damage: 107));
-        Check(timeline.Current.ItemUse.ItemId == 1 && timeline.Current.ItemThrow.Phase == ItemThrowPhase.None
-            && timeline.Current.Position.x == 105 && timeline.Current.LastDamageFrame == 0,
+        Check(timeline.Current.Data.ItemUse.ItemId == 1 && timeline.Current.Data.ItemThrow.Phase == ItemThrowPhase.None
+            && timeline.Current.Position.x == 105 && timeline.Current.Data.LastDamageFrame == 0,
             "R4 批量入队不提前改变当前动作/中断/位置");
         string output = Path.GetFullPath("work/implementation/battle_royale_v1/C-compile/review-managed-checks.json");
         Directory.CreateDirectory(Path.GetDirectoryName(output));
@@ -75,11 +75,9 @@ public static class BattleRoyaleReviewChecks
             Check(bootstrap.CanReturnToRoom, "R3 加载阶段开放同一返回能力");
             flow.EnterBattle(); Check(bootstrap.CanReturnToRoom, "R3 战斗阶段开放同一返回能力");
             flow.EnterSettlement(); Check(bootstrap.CanReturnToRoom, "R3 结算阶段HUD可用的返回能力为真");
-            var returning = typeof(ClientBootstrap).GetField("returning", BindingFlags.Instance | BindingFlags.NonPublic);
-            returning.SetValue(bootstrap, true);
-            Check(!bootstrap.CanReturnToRoom, "R3 返回中拒绝再次提交");
-            returning.SetValue(bootstrap, false);
-            flow.BeginReturning(); Check(!bootstrap.CanReturnToRoom, "R3 Returning流程阶段拒绝再次提交");
+            flow.BeginReturning();
+            Check(bootstrap.IsLeavingBattle, "R3 返回阶段使用同一业务状态");
+            Check(!bootstrap.CanReturnToRoom, "R3 Returning流程阶段拒绝再次提交");
             flow.CompleteReturning(true); Check(!bootstrap.CanReturnToRoom, "R3 回到房间后不再开放战斗返回");
         }
     }
@@ -94,22 +92,22 @@ public static class BattleRoyaleReviewChecks
         Push(timeline, 103, Actor(103, damage: 103));
         Push(timeline, 104, Actor(104, damage: 103));
         Push(timeline, 105, Actor(105, damage: 103));
-        Check(timeline.Current.ItemUse.ItemId == 0 && timeline.Current.LastDamageFrame == 0
+        Check(timeline.Current.Data.ItemUse.ItemId == 0 && timeline.Current.Data.LastDamageFrame == 0
             && timeline.Current.Position.x == 100, "R4 批量确认不会提前更新播放中的动作/伤害/位置");
         timeline.Advance(1f / 64);
         Check(timeline.PlaybackFrame == 101 && timeline.Current.Position.x == 101
-            && timeline.Current.ItemUse.ItemId == 1 && timeline.Current.SupplyKind == SupplyKind.Stamina
-            && timeline.Current.LastDamageFrame == 0, "R4 同一101游标显示供给/位置且不提前受击中断");
+            && timeline.Current.Data.ItemUse.ItemId == 1 && timeline.Current.Data.SupplyKind == SupplyKind.Stamina
+            && timeline.Current.Data.LastDamageFrame == 0, "R4 同一101游标显示供给/位置且不提前受击中断");
         timeline.Advance(.5f / 64);
         Check(timeline.PlaybackFrame == 101.5 && timeline.Current.Position.x == 101.5f
-            && timeline.Current.ItemUse.StartFrame == 101, "R4 小数游标同时推进位置和补给相位");
+            && timeline.Current.Data.ItemUse.StartFrame == 101, "R4 小数游标同时推进位置和补给相位");
         timeline.Advance(1.5f / 64);
         Check(timeline.PlaybackFrame == 103 && timeline.Current.Position.x == 103
-            && timeline.Current.ItemUse.ItemId == 0 && timeline.Current.LastDamageFrame == 103,
+            && timeline.Current.Data.ItemUse.ItemId == 0 && timeline.Current.Data.LastDamageFrame == 103,
             "R4 受击中断与位置在103游标同时生效");
         var restored = Timeline();
         Push(restored, 106, Actor(106, use));
-        Check(restored.Current.ItemUse.ItemId == 1 && restored.PlaybackFrame == 106,
+        Check(restored.Current.Data.ItemUse.ItemId == 1 && restored.PlaybackFrame == 106,
             "R4 完整恢复持续补给从新基准相位恢复而非从头播放");
     }
 
@@ -119,12 +117,12 @@ public static class BattleRoyaleReviewChecks
         Push(timeline, 100, Actor(100));
         var prepare = Throw(ItemThrowPhase.Prepare, 101, 101, 0, 121);
         for (int frame = 101; frame <= 105; frame++) Push(timeline, frame, Actor(frame, throwing: prepare));
-        Check(timeline.Current.ItemThrow.Phase == ItemThrowPhase.None, "投掷准备不早于角色游标显示");
+        Check(timeline.Current.Data.ItemThrow.Phase == ItemThrowPhase.None, "投掷准备不早于角色游标显示");
         timeline.Advance(1f / 64);
-        Check(timeline.Current.ItemThrow.Phase == ItemThrowPhase.Prepare && timeline.Current.Position.x == 101
-            && timeline.Current.ItemThrow.StartFrame == 101, "投掷准备与位置共用101游标和执行身份");
+        Check(timeline.Current.Data.ItemThrow.Phase == ItemThrowPhase.Prepare && timeline.Current.Position.x == 101
+            && timeline.Current.Data.ItemThrow.StartFrame == 101, "投掷准备与位置共用101游标和执行身份");
         Push(timeline, 105, Actor(999));
-        Check(timeline.Current.ItemThrow.StartFrame == 101 && timeline.PlaybackFrame == 101,
+        Check(timeline.Current.Data.ItemThrow.StartFrame == 101 && timeline.PlaybackFrame == 101,
             "重复确认不改投掷身份或重置游标");
 
         var stages = Timeline();
@@ -134,11 +132,11 @@ public static class BattleRoyaleReviewChecks
         Push(stages, 121, Actor(121, throwing: hold)); Push(stages, 122, Actor(122, throwing: release));
         Push(stages, 123, Actor(123, throwing: release)); Push(stages, 124, Actor(124, throwing: release));
         stages.Advance(2f / 64);
-        Check(stages.Current.ItemThrow.Phase == ItemThrowPhase.Hold && stages.Current.ItemThrow.PhaseStartFrame == 121,
+        Check(stages.Current.Data.ItemThrow.Phase == ItemThrowPhase.Hold && stages.Current.Data.ItemThrow.PhaseStartFrame == 121,
             "准备结束后保持原执行身份进入持物瞄准");
         stages.Advance(1f / 64);
-        Check(stages.Current.ItemThrow.Phase == ItemThrowPhase.Release && !stages.Current.ItemThrow.Released
-            && stages.Current.ItemThrow.ReleaseFrame == 131, "开始释放动作不会立即丢掉手持物品");
+        Check(stages.Current.Data.ItemThrow.Phase == ItemThrowPhase.Release && !stages.Current.Data.ItemThrow.Released
+            && stages.Current.Data.ItemThrow.ReleaseFrame == 131, "开始释放动作不会立即丢掉手持物品");
 
         var released = Throw(ItemThrowPhase.Release, 101, 122, 131, 184, true);
         var handoff = Timeline();
@@ -146,23 +144,23 @@ public static class BattleRoyaleReviewChecks
         Push(handoff, 131, Actor(131, throwing: released)); Push(handoff, 132, Actor(132, throwing: released));
         Push(handoff, 133, Actor(133, damage: 133)); Push(handoff, 134, Actor(134, damage: 133));
         handoff.Advance(1f / 64);
-        Check(!handoff.Current.ItemThrow.Released && handoff.PlaybackFrame == 130, "真实离手帧前保持手持所有权");
+        Check(!handoff.Current.Data.ItemThrow.Released && handoff.PlaybackFrame == 130, "真实离手帧前保持手持所有权");
         handoff.Advance(1f / 64);
-        Check(handoff.Current.ItemThrow.Released && handoff.Current.ItemThrow.ItemKey == "bomb"
+        Check(handoff.Current.Data.ItemThrow.Released && handoff.Current.Data.ItemThrow.ItemKey == "bomb"
             && handoff.PlaybackFrame == 131, "131游标切换离手状态且保留动作物品定义");
         Push(handoff, 135, Actor(135, damage: 133)); handoff.Advance(2f / 64);
-        Check(handoff.Current.ItemThrow.Phase == ItemThrowPhase.None && handoff.Current.LastDamageFrame == 133,
+        Check(handoff.Current.Data.ItemThrow.Phase == ItemThrowPhase.None && handoff.Current.Data.LastDamageFrame == 133,
             "受击取消投掷与身体位置在同一游标生效");
         var restored = Timeline();
         Push(restored, 140, Actor(140, throwing: released));
-        Check(restored.Current.ItemThrow.Phase == ItemThrowPhase.Release && restored.Current.ItemThrow.Released
-            && restored.Current.ItemThrow.PhaseStartFrame == 122,
+        Check(restored.Current.Data.ItemThrow.Phase == ItemThrowPhase.Release && restored.Current.Data.ItemThrow.Released
+            && restored.Current.Data.ItemThrow.PhaseStartFrame == 122,
             "全量恢复从当前释放相位继续，不从准备重播或重建手持物品");
         var gaps = Timeline();
         var gapRelease = Throw(ItemThrowPhase.Release, 101, 102, 111, 164);
         Push(gaps, 100, Actor(100)); Push(gaps, 104, Actor(104, throwing: gapRelease)); Push(gaps, 106, Actor(106, throwing: gapRelease));
         gaps.Advance(4f / 64);
-        Check(gaps.PlaybackFrame == 104 && gaps.Current.ItemThrow.PhaseStartFrame == 102,
+        Check(gaps.PlaybackFrame == 104 && gaps.Current.Data.ItemThrow.PhaseStartFrame == 102,
             "缺帧补入仍用原阶段起点计算动作相位");
     }
 
@@ -170,14 +168,14 @@ public static class BattleRoyaleReviewChecks
     {
         var timeline = Timeline();
         Push(timeline, 110, Actor(110, throwing: Throw(ItemThrowPhase.Prepare, 101, 101, 0, 121)));
-        Check(timeline.Current.ItemThrow.ItemId == 2 && timeline.Current.ItemThrow.Phase == ItemThrowPhase.Prepare,
+        Check(timeline.Current.Data.ItemThrow.ItemId == 2 && timeline.Current.Data.ItemThrow.Phase == ItemThrowPhase.Prepare,
             "角色投掷状态直接读取库存快照，不依赖投掷物或VFX扫描");
         var released = Timeline();
         Push(released, 140, Actor(140, throwing: Throw(ItemThrowPhase.Release, 101, 122, 131, 184, true)));
-        Check(released.Current.ItemThrow.Released && released.Current.ItemThrow.ItemKey == "bomb",
+        Check(released.Current.Data.ItemThrow.Released && released.Current.Data.ItemThrow.ItemKey == "bomb",
             "物品离开库存后，快照仍保留释放动作的定义与身份");
         var empty = Timeline(); Push(empty, 150, Actor(150));
-        Check(empty.Current.ItemThrow.Phase == ItemThrowPhase.None, "无投掷阶段不制造身体动作");
+        Check(empty.Current.Data.ItemThrow.Phase == ItemThrowPhase.None, "无投掷阶段不制造身体动作");
     }
 
     private static ActorViewTimeline Timeline() => new ActorViewTimeline(64, Fix64.FromInt(100));

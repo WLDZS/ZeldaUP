@@ -1,3 +1,4 @@
+using Zelda.Client;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -21,23 +22,17 @@ public sealed class GameClient : MonoBehaviour
     [SerializeField] private string serverAddress = "47.122.106.128";
     [SerializeField] private int serverPort = 7777;
 
-    private bool roomScene;
-
-    /// <summary>房间场景加载期间由外层设置，场景启用后等待显式连接。</summary>
-    public static bool RoomSceneLoading { get; set; }
     public ClientRoot Root => rootProc.Root;
     public ClientProc Proc => Root.Client;
 
     private void OnEnable()
     {
-        roomScene |= RoomSceneLoading;
-        if (!roomScene) Connect(serverAddress, serverPort, null, null, previewCatalog);
+        if (ClientBootstrap.Instance == null) Connect(serverAddress, serverPort, null, null, previewCatalog);
     }
 
     public bool ConnectFromRoom(string host, int port, JoinRequest joinRequest,
         IReadOnlyDictionary<string, string> configs, PrefabCatalog prefabs)
     {
-        roomScene = true;
         return Connect(host, port, joinRequest, configs, prefabs);
     }
 
@@ -50,7 +45,6 @@ public sealed class GameClient : MonoBehaviour
                 throw new InvalidDataException("本场战斗尚未准备好配置和预制体目录。");
             Root.Prefabs = prefabs;
 
-            Root.Game.BeginLoading();
             configs ??= LoadPreviewConfigs();
             var actorConfigs = new Dictionary<string, ActorConfig>(StringComparer.Ordinal);
             var skillConfigs = new List<SkillConfig>();

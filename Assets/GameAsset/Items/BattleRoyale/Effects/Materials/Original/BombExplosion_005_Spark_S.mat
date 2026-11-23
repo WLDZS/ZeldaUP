@@ -52,14 +52,21 @@ Material:
     - _Mode: 25
     - _SmokeDensity: 1
     - _SoftParticleDistance: 0
+    - _SourceDepthOffset: 0
     - _SourceLife: 150
+    - _SourcePrimitive: 0
+    - _SparkDisplayPeak: 1.1
     - _SrcBlend: 5
     - _ZTest: 4
     - _ZWrite: 0
     m_Colors:
+    - _EmitterColor0: {r: 1, g: 1, b: 1, a: 1}
+    - _EmitterColor1: {r: 1, g: 1, b: 1, a: 1}
     - _NearDistance: {r: 5, g: 6, b: 0, a: 0}
     - _RandomColorRows: {r: 0, g: 0, b: 0, a: 0}
+    - _SourceGeometry: {r: 0, g: 0, b: 0, a: 0}
     - _SourceParameter: {r: 0, g: 0, b: 0, a: 0}
+    - _SparkTint: {r: 1, g: 0.91, b: 0.3, a: 1}
     - _Uv0Frames: {r: 30, g: 1, b: 0, a: 0}
     - _Uv0Grid: {r: 6, g: 5, b: 1, a: 1}
     - _Uv0Pattern: {r: 2, g: 4, b: 1, a: 0}

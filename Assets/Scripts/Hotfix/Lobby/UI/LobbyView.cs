@@ -30,7 +30,8 @@ namespace Zelda.Client
         private void Start()
         {
             // 单独从大厅场景启动时，仍经过启动页与登录流程。
-            if (flow == null) SceneManager.LoadSceneAsync(SceneUtility.GetBuildIndexByScenePath(ClientContent.BootScenePath));
+            if (flow == null && ClientBootstrap.Instance == null)
+                SceneManager.LoadSceneAsync(SceneUtility.GetBuildIndexByScenePath(ClientContent.BootScenePath));
         }
 
         public void Bind(ClientGameFlow gameFlow, LobbyClient lobbyClient, ClientRooms clientRooms,

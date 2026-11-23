@@ -131,7 +131,7 @@ public sealed class CombatHud : MonoBehaviour
             if (opponentActor.Id == world.LocalActorId
                 || !root.Views.TryGetView(opponentActor.Id, out ActorView view)
                 || view.Timeline == null || view.Timeline.ReferenceFrame <= 0) continue;
-            ActorViewTimeline.State state = view.Timeline.Current;
+            var state = view.Timeline.Current.Data;
             if (state.MaxHealth <= 0f) continue;
             seen.Add(opponentActor.Id);
             if (opponents.TryGetValue(opponentActor.Id, out Opponent entry)
