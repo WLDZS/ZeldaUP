@@ -68,8 +68,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6B63\u5728\u6821\u9A8C\u8D44\u6E90"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -207,8 +207,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u8D44\u6E90\u5DF2\u5C31\u7EEA"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -422,8 +422,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6821\u9A8C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -561,8 +561,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u68C0\u67E5"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -776,8 +776,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u4E0B\u8F7D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -915,8 +915,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u68C0\u67E5"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1091,8 +1091,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6B63\u5728\u68C0\u67E5\u66F4\u65B0"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1171,6 +1171,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8211408151710140927}
+  - component: {fileID: 1028426918790722772}
+  - component: {fileID: 7061592385834514636}
   m_Layer: 5
   m_Name: Ready
   m_TagString: Untagged
@@ -1202,6 +1204,33 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &1028426918790722772
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649939052996731385}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &7061592385834514636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649939052996731385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d863457353248638a9e6f10dce03af, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Zelda.AOT.Content::Zelda.Client.MenuPanelEntrance
+  delay: 0
+  duration: 0.2
+  rise: 0
 --- !u!1 &792917706838897096
 GameObject:
   m_ObjectHideFlags: 0
@@ -1346,8 +1375,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u4E0B\u8F7D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1485,8 +1514,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u53D1\u73B0\u53EF\u7528\u66F4\u65B0"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1624,8 +1653,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6821\u9A8C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1854,8 +1883,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u68C0\u67E5"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2069,8 +2098,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u91CD\u8BD5\u66F4\u65B0"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2436,8 +2465,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6B63\u5728\u8FDB\u5165\u767B\u5F55\u9875\u2026"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2575,8 +2604,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2714,8 +2743,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u8D44\u6E90\u66F4\u65B0"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2929,8 +2958,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u66F4\u65B0\u672A\u5B8C\u6210"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3220,8 +3249,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u4E0B\u8F7D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3300,6 +3329,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4065574141879456178}
+  - component: {fileID: 1506290281136935256}
+  - component: {fileID: 5614862597621107899}
   m_Layer: 5
   m_Name: Failed
   m_TagString: Untagged
@@ -3331,6 +3362,33 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &1506290281136935256
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2390206787229721669}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &5614862597621107899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2390206787229721669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d863457353248638a9e6f10dce03af, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Zelda.AOT.Content::Zelda.Client.MenuPanelEntrance
+  delay: 0
+  duration: 0.2
+  rise: 0
 --- !u!1 &2411284425587114166
 GameObject:
   m_ObjectHideFlags: 0
@@ -3475,8 +3533,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u672C\u6B21\u4E0B\u8F7D\u5927\u5C0F"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3926,8 +3984,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6821\u9A8C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4217,8 +4275,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4432,8 +4490,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6821\u9A8C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4875,8 +4933,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0%
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5090,8 +5148,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5334,6 +5392,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6395762546022344475}
+  - component: {fileID: 7000137079494899187}
+  - component: {fileID: 4321532390544503122}
   m_Layer: 5
   m_Name: States
   m_TagString: Untagged
@@ -5367,6 +5427,34 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &7000137079494899187
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5733225106698808855}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &4321532390544503122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5733225106698808855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d863457353248638a9e6f10dce03af, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Zelda.AOT.Content::Zelda.Client.MenuPanelEntrance
+  afterPageReveal: 1
+  delay: 0.84
+  duration: 0.5
+  rise: 9
 --- !u!1 &5850528134995425299
 GameObject:
   m_ObjectHideFlags: 0
@@ -5435,8 +5523,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 9e66d7a00902d4ad1a4abad10c3b638b, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -5498,6 +5586,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5863034479164574109}
+  - component: {fileID: 3237467906952775277}
+  - component: {fileID: 9026322035430086822}
   m_Layer: 5
   m_Name: Verifying
   m_TagString: Untagged
@@ -5529,6 +5619,33 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &3237467906952775277
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6026044113502953118}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &9026322035430086822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6026044113502953118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d863457353248638a9e6f10dce03af, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Zelda.AOT.Content::Zelda.Client.MenuPanelEntrance
+  delay: 0
+  duration: 0.2
+  rise: 0
 --- !u!1 &6282266193281046480
 GameObject:
   m_ObjectHideFlags: 0
@@ -5597,8 +5714,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6B63\u5728\u6BD4\u5BF9\u8D44\u6E90\u6E05\u5355\u2026"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5812,8 +5929,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 9e66d7a00902d4ad1a4abad10c3b638b, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -5927,7 +6044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.972549, g: 0.95686275, b: 0.9137255, a: 1}
+  m_Color: {r: 0.972549, g: 0.95686275, b: 0.9137255, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6266,8 +6383,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u4E0B\u8F7D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6422,6 +6539,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3175639696687639661}
+  - component: {fileID: 5793621415710093793}
+  - component: {fileID: 386670074242396247}
   m_Layer: 5
   m_Name: Downloading
   m_TagString: Untagged
@@ -6456,6 +6575,33 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &5793621415710093793
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7196427610370336833}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &386670074242396247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7196427610370336833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d863457353248638a9e6f10dce03af, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Zelda.AOT.Content::Zelda.Client.MenuPanelEntrance
+  delay: 0
+  duration: 0.2
+  rise: 0
 --- !u!1 &7290036275880920555
 GameObject:
   m_ObjectHideFlags: 0
@@ -7024,8 +7170,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6B63\u5728\u6838\u5BF9\u6587\u4EF6\u5B8C\u6574\u6027\u2026"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7163,8 +7309,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6821\u9A8C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7302,8 +7448,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u6B63\u5728\u4E0B\u8F7D\u8D44\u6E90"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7441,8 +7587,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u8BF7\u91CD\u8BD5\u8D44\u6E90\u66F4\u65B0\u3002"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7558,6 +7704,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7041900569313785937}
+  - component: {fileID: 5011621156201944396}
+  - component: {fileID: 9143083159706372702}
   m_Layer: 5
   m_Name: Checking
   m_TagString: Untagged
@@ -7589,6 +7737,33 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &5011621156201944396
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8375894261881699698}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &9143083159706372702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8375894261881699698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d863457353248638a9e6f10dce03af, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Zelda.AOT.Content::Zelda.Client.MenuPanelEntrance
+  delay: 0
+  duration: 0.2
+  rise: 0
 --- !u!1 &8504377974502684598
 GameObject:
   m_ObjectHideFlags: 0
@@ -7598,6 +7773,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2657080775790230385}
+  - component: {fileID: 3305381249626417145}
+  - component: {fileID: 3981070908343751461}
   m_Layer: 5
   m_Name: Available
   m_TagString: Untagged
@@ -7631,6 +7808,33 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &3305381249626417145
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8504377974502684598}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &3981070908343751461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8504377974502684598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d863457353248638a9e6f10dce03af, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Zelda.AOT.Content::Zelda.Client.MenuPanelEntrance
+  delay: 0
+  duration: 0.2
+  rise: 0
 --- !u!1 &8629763766551307664
 GameObject:
   m_ObjectHideFlags: 0
@@ -7699,8 +7903,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u5F00\u59CB\u4E0B\u8F7D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7838,8 +8042,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u4E0B\u8F7D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7977,8 +8181,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u68C0\u67E5"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8116,8 +8320,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u68C0\u67E5"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
-  m_sharedMaterial: {fileID: 1844793618881676359, guid: 3d9f677ddaac744578ee9db69257f10f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
+  m_sharedMaterial: {fileID: -8332452223952715698, guid: d51e2d79bc37c4b48aa27bc0b7467e9d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8318,6 +8522,8 @@ GameObject:
   - component: {fileID: 2675619597299790620}
   - component: {fileID: 1535853081254612395}
   - component: {fileID: 6915613559624290644}
+  - component: {fileID: 6288285346974824739}
+  - component: {fileID: 4864818744687601347}
   m_Layer: 5
   m_Name: Map
   m_TagString: Untagged
@@ -8383,3 +8589,31 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &6288285346974824739
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9177552513449568637}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &4864818744687601347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9177552513449568637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d863457353248638a9e6f10dce03af, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Zelda.AOT.Content::Zelda.Client.MenuPanelEntrance
+  afterPageReveal: 1
+  delay: 0.64
+  duration: 0.48
+  rise: 9

@@ -114,12 +114,14 @@ namespace Zelda.Client
         private void Refresh()
         {
             LobbyRoom current = rooms.Current;
-            bool available = rooms.IsActive && (flow.Stage == ClientStage.Lobby || flow.Stage == ClientStage.Room);
+            bool signedOut = lobby.Session == null;
+            bool available = !signedOut && rooms.IsActive && (flow.Stage == ClientStage.Lobby || flow.Stage == ClientStage.Room);
             bool locked = busy || rooms.IsBusy || !available;
             bool loading = flow.Stage == ClientStage.BattleLoading;
             long accountId = lobby.Session?.accountId ?? 0;
             logoutButton.gameObject.SetActive(current == null);
-            logoutButton.interactable = available && current == null && !locked;
+            logoutButton.interactable = current == null && (signedOut ? !busy : !locked);
+            if (signedOut) roomList.CancelCreate();
             roomList.Render(current == null ? rooms.List : null, locked, rooms.Feedback);
             roomView.Render(current, accountId, locked,
                 available && !rooms.IsStopping && current != null && current.state != "waiting"
@@ -144,20 +146,24 @@ namespace Zelda.Client
 
         private async UniTask LogoutAsync()
         {
-            if (flow == null || flow.Stage != ClientStage.Lobby || busy || !rooms.IsActive
-                || rooms.IsBusy || rooms.Current != null) return;
+            if (flow == null || busy) return;
+            bool signedIn = lobby.Session != null;
+            if (signedIn && (flow.Stage != ClientStage.Lobby || !rooms.IsActive || rooms.IsBusy || rooms.Current != null)) return;
             CancellationToken token = bindingLifetime.Token;
             busy = true;
-            rooms.Deactivate();
-            rooms.ShowMessage("正在退出登录…");
-            Refresh();
             try
             {
-                try { await lobby.LogoutAsync(token); }
-                catch (LobbyApiException error) when (error.StatusCode == 401)
+                if (signedIn)
                 {
-                    // 服务端已拒绝会话，本地会话也已清除，直接回登录。
+                    rooms.Deactivate();
+                    rooms.ShowMessage("正在退出登录…");
+                    try { await lobby.LogoutAsync(token); }
+                    catch (LobbyApiException error) when (error.StatusCode == 401)
+                    {
+                        // 会话已失效，与注销成功共用返回登录的流程。
+                    }
                 }
+                else Refresh();
                 token.ThrowIfCancellationRequested();
                 await returnToLogin();
             }
@@ -178,7 +184,7 @@ namespace Zelda.Client
                 if (!token.IsCancellationRequested)
                 {
                     busy = false;
-                    rooms.Activate(rooms.Feedback);
+                    if (lobby.Session != null) rooms.Activate(rooms.Feedback);
                     Refresh();
                 }
             }

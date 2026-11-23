@@ -62,34 +62,38 @@ namespace Zelda.Client
             }
 
             rendering = true;
-            bool selectedExists = false;
+            Row selected = null;
+            int joinableCount = 0;
             try
             {
-                // 清除复用行的旧选中状态，再激活或重排，避免 ToggleGroup 恢复旧行时取消新选择。
-                foreach (var row in rows) row.Toggle.SetIsOnWithoutNotify(false);
                 panel.SetActive(true);
                 for (int i = 0; i < rooms.Length; i++)
                 {
                     if (i == rows.Count) rows.Add(CreateRow());
                     Row row = rows[i];
                     row.Room = rooms[i];
-                    row.Toggle.gameObject.SetActive(true);
                     row.Name.text = row.Room.name;
                     row.Count.text = row.Room.playerCount + " / " + row.Room.maxPlayers;
-                    row.State.text = StateLabel(row.Room.state);
                     bool joinable = row.Room.state == "waiting" && row.Room.playerCount < row.Room.maxPlayers;
+                    row.State.text = row.Room.state == "waiting"
+                        ? (joinable ? "可加入" : "已满员") : StateLabel(row.Room.state);
+                    row.State.color = joinable ? new Color32(47, 87, 66, 255) : new Color32(102, 92, 76, 255);
+                    if (joinable) joinableCount++;
+                    if (joinable && row.Room.roomId == selectedRoomId) selected = row;
+                    else row.Toggle.SetIsOnWithoutNotify(false);
+                    row.Toggle.gameObject.SetActive(true);
                     row.Toggle.interactable = !busy && joinable;
-                    bool selected = joinable && row.Room.roomId == selectedRoomId;
-                    row.Toggle.SetIsOnWithoutNotify(selected);
-                    selectedExists |= selected;
                 }
                 for (int i = rooms.Length; i < rows.Count; i++) rows[i].Toggle.gameObject.SetActive(false);
-                if (!selectedExists) selectedRoomId = null;
+                // 房间重排后才恢复选择，同一间房轮询刷新时保留高亮。
+                if (selected != null) selected.Toggle.SetIsOnWithoutNotify(true);
+                else selectedRoomId = null;
             }
             finally { rendering = false; }
             emptyState.gameObject.SetActive(rooms.Length == 0);
-            emptyState.text = busy ? "正在加载房间…" : "暂无可加入的房间";
-            feedback.text = message ?? string.Empty;
+            emptyState.text = busy ? "正在加载房间…" : "暂无房间";
+            bool showAvailability = rooms.Length > 0 && string.IsNullOrEmpty(message);
+            feedback.text = showAvailability ? $"共 {rooms.Length} 个房间　·　{joinableCount} 个可加入" : message ?? string.Empty;
             createRoomButton.interactable = refreshButton.interactable = !busy;
             joinRoomButton.interactable = !busy && selectedRoomId != null;
             roomNameInput.interactable = maxPlayersInput.interactable = !busy;
@@ -121,7 +125,7 @@ namespace Zelda.Client
             roomNameInput.ActivateInputField();
         }
 
-        private void CancelCreate() => createPanel.SetActive(false);
+        internal void CancelCreate() => createPanel.SetActive(false);
         private void Refresh() => RefreshRequested?.Invoke();
         private void Join() { if (selectedRoomId != null) JoinRequested?.Invoke(selectedRoomId); }
 

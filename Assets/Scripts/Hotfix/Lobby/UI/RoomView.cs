@@ -50,7 +50,7 @@ namespace Zelda.Client
             panel.SetActive(room != null);
             if (room == null) return;
             roomName.text = room.name;
-            memberCount.text = room.members.Length + " / " + room.maxPlayers;
+            memberCount.text = $"成员 {room.members.Length} / {room.maxPlayers}";
             roomState.text = LobbyRoomListView.StateLabel(room.state);
             feedback.text = string.IsNullOrEmpty(message) && room.state == "waiting"
                 && room.members.Length < LobbyClient.BattleRoyaleMinPlayers ? "至少2人才能开始正式比赛。" : message ?? string.Empty;

@@ -113,9 +113,20 @@ namespace Zelda.Client
             finally { downloader.DownloadProgressChanged -= Progress; }
         }
 
-        public async UniTask LoadSceneAsync(string path)
+        public UniTask LoadSceneAsync(string path) => LoadSceneAsync(path, null);
+
+        public async UniTask LoadSceneAsync(string path, Func<bool> canActivate)
         {
-            var scene = Package.LoadSceneAsync(path, LoadSceneMode.Single);
+            var scene = Package.LoadSceneAsync(path, LoadSceneMode.Single, allowSceneActivation: canActivate == null);
+            if (canActivate != null && !scene.IsDone)
+            {
+                try { await UniTask.WaitUntil(() => !scene.IsValid || scene.IsDone || canActivate()); }
+                finally
+                {
+                    if (scene.IsValid && !scene.IsDone) scene.AllowSceneActivation();
+                }
+                if (!scene.IsValid) throw new OperationCanceledException("场景加载已释放。");
+            }
             await scene;
             if (scene.Status == EOperationStatus.Succeeded) return;
             string error = scene.Error;

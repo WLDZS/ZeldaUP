@@ -25,6 +25,8 @@ namespace Zelda.Editor.BattleRoyaleUI
             if (EditorApplication.isPlaying) throw new InvalidOperationException("请在编辑态生成大逃杀HUD。");
             TMP_FontAsset font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
             if (font == null) throw new InvalidOperationException("大逃杀HUD缺少现有LobbySans字体。");
+            var buttonSurface = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameAsset/UI/Menu/RoundedFill.png");
+            if (buttonSurface == null) throw new InvalidOperationException("大逃杀HUD缺少按钮圆角底图 RoundedFill。");
             Sprite meat = LoadIcon("Item_Roast_01");
             Sprite stamina = LoadIcon("Item_Roast_04");
             Sprite smoke = LoadIcon("SmokeFruit");
@@ -117,9 +119,9 @@ namespace Zelda.Editor.BattleRoyaleUI
                 targetText.overflowMode = TextOverflowModes.Ellipsis;
                 Set(fields, "spectatorText", targetText);
                 RectTransform spectatorActions = Row("Actions", spectator, 58f);
-                Set(fields, "previousButton", Button("Previous", spectatorActions, font, "上一位"));
-                Set(fields, "nextButton", Button("Next", spectatorActions, font, "下一位"));
-                Set(fields, "spectatorReturnButton", Button("Return", spectatorActions, font, "返回房间"));
+                Set(fields, "previousButton", Button("Previous", spectatorActions, font, "上一位", buttonSurface));
+                Set(fields, "nextButton", Button("Next", spectatorActions, font, "下一位", buttonSurface));
+                Set(fields, "spectatorReturnButton", Button("Return", spectatorActions, font, "返回房间", buttonSurface));
 
                 RectTransform result = Rect("Result", safe);
                 Stretch(result);
@@ -153,7 +155,7 @@ namespace Zelda.Editor.BattleRoyaleUI
                     metrics.GetArrayElementAtIndex(i).objectReferenceValue = ScoreColumns(row, font, string.Empty, 21);
                     rows.GetArrayElementAtIndex(i).objectReferenceValue = row;
                 }
-                var returnButton = Button("ReturnToRoom", card, font, "返回房间");
+                var returnButton = Button("ReturnToRoom", card, font, "返回房间", buttonSurface);
                 returnButton.GetComponent<UnityEngine.UI.Image>().color = Sage;
                 Set(fields, "resultReturnButton", returnButton);
                 TMP_Text returnStatus = Label("ReturnFeedback", card, font, string.Empty, 18, 34);
@@ -323,10 +325,12 @@ namespace Zelda.Editor.BattleRoyaleUI
             return label;
         }
 
-        private static UnityEngine.UI.Button Button(string name, Transform parent, TMP_FontAsset font, string value)
+        private static UnityEngine.UI.Button Button(string name, Transform parent, TMP_FontAsset font, string value, Sprite surface)
         {
             RectTransform rect = Rect(name, parent);
             var image = rect.gameObject.AddComponent<UnityEngine.UI.Image>();
+            image.sprite = surface;
+            image.type = UnityEngine.UI.Image.Type.Sliced;
             image.color = new Color32(74, 85, 73, 246);
             image.raycastTarget = true;
             var button = rect.gameObject.AddComponent<UnityEngine.UI.Button>();

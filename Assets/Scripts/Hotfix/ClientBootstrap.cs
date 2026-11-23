@@ -35,6 +35,7 @@ namespace Zelda.Client
         private ClientContent Content { get; set; }
 
         private LobbyView lobbyView;
+        private MenuPageLayout.Backdrop? menuBackdrop;
         private GameClient battleClient;
         private CancellationTokenSource lifetime;
         private CancellationToken lifetimeToken;
@@ -139,6 +140,7 @@ namespace Zelda.Client
             {
                 lobbyView = null;
                 BindLogin(FindView<LoginView>(scene));
+                EnterMenu(loginView);
             }
             else if (scene.path == ClientContent.LobbyScenePath && Lobby.Session != null)
             {
@@ -146,6 +148,7 @@ namespace Zelda.Client
                 var view = FindView<LobbyView>(scene);
                 view.Bind(Flow, Lobby, Rooms, () => NavigateAsync(ClientStage.Login),
                     () => BattleFeedback, () => CanReturnToRoom, () => ReturnToRoomAsync());
+                EnterMenu(view);
                 lobbyView = view;
             }
             else if (scene.path == ClientContent.BattleScenePath && (Flow.Stage == ClientStage.BattleLoading
@@ -161,6 +164,12 @@ namespace Zelda.Client
                         view.BindRoomNavigation(ReadBattleNavigationState, RequestReturnToRoom);
                 }
             }
+        }
+
+        private void EnterMenu(Component view)
+        {
+            if (menuBackdrop.HasValue && view.TryGetComponent<MenuPageLayout>(out var menu))
+                menu.EnterFrom(menuBackdrop.Value);
         }
 
         private BattleRoomNavigationState ReadBattleNavigationState() => new BattleRoomNavigationState(
@@ -185,38 +194,73 @@ namespace Zelda.Client
                 : Flow.Stage != ClientStage.Lobby && Flow.Stage != ClientStage.Room && Flow.Stage != ClientStage.Returning)
                 throw new InvalidOperationException($"当前客户端阶段为 {Flow.Stage}，不能进入 {target}。");
 
+            MenuPageLayout outgoing = null;
+            Func<bool> canActivate = null;
             navigating = true;
             try
             {
                 // 重试进入大厅也要确认会话有效；导航不随登录界面销毁而取消。
-                if (target == ClientStage.Lobby) await Lobby.GetMeAsync(lifetimeToken);
-                Rooms.Clear();
+                if (target == ClientStage.Lobby)
+                {
+                    await Lobby.GetMeAsync(lifetimeToken);
+                    lifetimeToken.ThrowIfCancellationRequested();
+                    Rooms.Clear();
+                }
+                else Rooms.Deactivate(); // 房间列表保留至退场结束。
+                Component source = target == ClientStage.Lobby ? (Component)loginView : lobbyView;
+                if (source != null && source.TryGetComponent(out outgoing))
+                    menuBackdrop = outgoing.PlayFormExit();
+                if (menuBackdrop.HasValue)
+                    canActivate = () => lifetimeToken.IsCancellationRequested || outgoing == null || !outgoing.HasPendingTransition;
                 attemptedMatchId = null;
                 string path = target == ClientStage.Lobby ? ClientContent.LobbyScenePath : ClientContent.LoginScenePath;
-                await LoadSceneAsync(path);
+                await LoadSceneAsync(path, canActivate);
                 lifetimeToken.ThrowIfCancellationRequested();
                 if (target == ClientStage.Lobby)
                 {
                     if (lobbyView == null) throw new InvalidOperationException("大厅界面尚未绑定。");
                     Flow.EnterLobby();
                 }
-                else Flow.ReturnToLogin();
+                else
+                {
+                    if (loginView == null) throw new InvalidOperationException("登录界面尚未绑定。");
+                    Rooms.Clear();
+                    Flow.ReturnToLogin();
+                }
             }
             catch (OperationCanceledException) when (lifetimeToken.IsCancellationRequested) { }
             catch (LobbyApiException) { throw; }
             catch (Exception error)
             {
                 Debug.LogError("场景切换失败：" + error.GetType().Name, this);
+                if (target == ClientStage.Lobby && menuBackdrop.HasValue)
+                {
+                    if (outgoing != null) outgoing.RestoreForm();
+                    menuBackdrop = null;
+                    canActivate = null;
+                }
                 if (SceneManager.GetActiveScene().path != ClientContent.LoginScenePath)
-                    await LoadSceneAsync(ClientContent.LoginScenePath);
+                {
+                    try { await LoadSceneAsync(ClientContent.LoginScenePath, canActivate); }
+                    catch (Exception) when (target == ClientStage.Login && !lifetimeToken.IsCancellationRequested && lobbyView != null)
+                    {
+                        if (outgoing != null && menuBackdrop.HasValue) outgoing.RestoreForm();
+                        Rooms.Clear();
+                        Rooms.ShowMessage("登录界面加载失败，请再次点击退出登录。");
+                        return;
+                    }
+                }
                 lifetimeToken.ThrowIfCancellationRequested();
+                Rooms.Clear();
                 Flow.ReturnToLogin();
-                if (loginView != null) loginView.ShowMessage("场景加载失败，请重试。");
+                if (target == ClientStage.Lobby && loginView != null) loginView.ShowMessage("场景加载失败，请重试。");
             }
             finally
             {
+                menuBackdrop = null;
                 navigating = false;
-                if (!lifetimeToken.IsCancellationRequested && Flow.Stage == ClientStage.Lobby) Rooms.Activate();
+                if (!lifetimeToken.IsCancellationRequested && target == ClientStage.Lobby && Flow.Stage == ClientStage.Lobby)
+                    Rooms.Activate();
             }
         }
 
@@ -467,9 +511,9 @@ namespace Zelda.Client
             else Rooms.Activate(message);
         }
 
-        private async UniTask LoadSceneAsync(string path)
+        private async UniTask LoadSceneAsync(string path, Func<bool> canActivate = null)
         {
-            await Content.LoadSceneAsync(path);
+            await Content.LoadSceneAsync(path, canActivate);
             lifetimeToken.ThrowIfCancellationRequested();
             ReleaseBattleCatalog();
         }

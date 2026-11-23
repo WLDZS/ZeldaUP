@@ -6,6 +6,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using HybridCLR;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using YooAsset;
 
 namespace Zelda.Client
@@ -40,29 +41,61 @@ namespace Zelda.Client
         {
             if (preparing) return;
             preparing = true;
+            var token = lifetime.Token;
+            MenuPageLayout loginMenu = null;
             updateView.ShowChecking();
             try
             {
-                await content.PrepareAsync(lobbyBaseUrl, requestTimeoutSeconds, updateView, lifetime.Token);
+                await content.PrepareAsync(lobbyBaseUrl, requestTimeoutSeconds, updateView, token);
                 updateView.ShowVerifying();
-                await UniTask.Yield(PlayerLoopTiming.Update, lifetime.Token);
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
                 Assembly entry = LoadHotUpdate();
                 var start = (Func<ClientContent, string, int, CancellationToken, UniTask>)Delegate.CreateDelegate(
                     typeof(Func<ClientContent, string, int, CancellationToken, UniTask>),
                     entry.GetType("Zelda.Client.ClientBootstrap", throwOnError: true), "StartAsync");
 
-                await start(content, lobbyBaseUrl, requestTimeoutSeconds, lifetime.Token);
-                updateView.ShowReady();
+                var menu = GetComponent<MenuPageLayout>();
+                await UniTask.WaitUntil(() => !menu.HasPendingTransition, cancellationToken: token);
+                // 热更入口装配登录会话；Boot 仍在最上层，先隐藏新场景的前景再交接画面。
+                SceneManager.sceneLoaded += PrepareLogin;
+                try { await start(content, lobbyBaseUrl, requestTimeoutSeconds, token); }
+                finally { SceneManager.sceneLoaded -= PrepareLogin; }
                 content = null;
-                Destroy(gameObject);
+                updateView.ShowReady();
+                menu.PlayExitTo(loginMenu);
+                await UniTask.WaitUntil(() => !menu.HasPendingTransition, cancellationToken: token);
             }
-            catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception error)
             {
                 Debug.LogException(error, this);
-                updateView.ShowFailure("资源准备失败，请重试。", Prepare);
+                if (content != null) updateView.ShowFailure("资源准备失败，请重试。", Prepare);
             }
-            finally { preparing = false; }
+            finally
+            {
+                preparing = false;
+                if (content == null)
+                {
+                    if (this != null)
+                    {
+                        GetComponent<Canvas>().enabled = false;
+                        Destroy(gameObject);
+                    }
+                    if (loginMenu != null) loginMenu.PlayPreparedEntrance();
+                }
+            }
+
+            void PrepareLogin(Scene scene, LoadSceneMode mode)
+            {
+                if (scene.path != ClientContent.LoginScenePath) return;
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    if (!root.TryGetComponent<MenuPageLayout>(out var page)) continue;
+                    loginMenu = page;
+                    loginMenu.PrepareEntrance();
+                    break;
+                }
+            }
         }
 
         private Assembly LoadHotUpdate()
